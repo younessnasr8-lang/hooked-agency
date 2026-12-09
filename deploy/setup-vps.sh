@@ -45,6 +45,9 @@ fi
 
 echo "5/6 Lancement (les migrations de base s'appliquent au démarrage)"
 sudo -u deploy bash -c "cd $APP_DIR && docker compose --env-file .env.production up -d --build"
+echo "    Contenus initiaux (services, villes, pages de référence)…"
+sleep 15
+sudo -u deploy bash -c "cd $APP_DIR && docker compose --env-file .env.production --profile tools run --rm seed" || echo "Seed ignoré (base déjà remplie ?)"
 
 echo "6/6 Nginx + HTTPS"
 cat > /etc/nginx/sites-available/hooked-staging <<NGINX
