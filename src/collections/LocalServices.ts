@@ -45,6 +45,13 @@ export const LocalServices: CollectionConfig = {
     { name: 'h1', type: 'text', required: true, localized: true },
     { name: 'intro', type: 'textarea', required: true, localized: true },
     {
+      name: 'directAnswer',
+      type: 'textarea',
+      localized: true,
+      label: 'Réponse directe (bloc « En bref »)',
+      admin: { description: 'Qui, quoi, où, pour qui, quelle valeur — propre à cette ville.' },
+    },
+    {
       name: 'localContent',
       type: 'textarea',
       required: true,

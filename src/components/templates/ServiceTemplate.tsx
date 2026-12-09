@@ -1,100 +1,201 @@
 import Link from 'next/link'
-import { CheckCircle2 } from 'lucide-react'
+import { ArrowRight, CheckCircle2, ExternalLink, MapPin, Quote } from 'lucide-react'
 import type { Locale } from '@/i18n/config'
 import { getDictionary } from '@/i18n/dictionaries'
-import type { CaseStudy, City, Sector, Service } from '@/payload-types'
-import { getCaseStudiesForService, getCities, getClients, getLocalServicesForService, getSectors, getServices, getSettings } from '@/lib/data'
+import type { City, LocalService, Sector, Service } from '@/payload-types'
+import {
+  getCaseStudiesForService,
+  getCities,
+  getClients,
+  getExperts,
+  getLocalServicesForCity,
+  getLocalServicesForService,
+  getSectors,
+  getServices,
+  getSettings,
+  getTestimonials,
+} from '@/lib/data'
 import { breadcrumbJsonLd, faqJsonLd, serviceJsonLd } from '@/lib/seo'
 import { homePath, pagePath, systemPath } from '@/lib/urls'
 import { Hero } from '../sections/Hero'
 import { Breadcrumbs, CaseStudyCards, ClientsBar, CTABand, FAQ, SectorChips, ServiceCards, StatsRow, WhyHooked } from '../sections/Sections'
 import { Button, SectionHeading } from '../ui/Button'
 import { Icon } from '../ui/Icon'
+import { MediaTile } from '../brand/Brand'
 import { QuoteForm } from '../forms/QuoteForm'
 import { JsonLd } from '../JsonLd'
 
+type LocalProps = { doc: LocalService; city: City }
+
+const idOf = (v: number | { id: number } | null | undefined) => (v == null ? undefined : typeof v === 'object' ? v.id : v)
+const isPublished = (d: unknown) => typeof d === 'object' && d !== null && (d as { _status?: string })._status === 'published'
+
 /**
- * Template service national, réutilisé pour « service × ville » (local).
- * Chaque section est activable depuis le CMS (onglet « Sections »).
+ * Template « service » : page nationale, ou page service × ville quand `local` est fourni.
+ * Les 24 blocs du master prompt ; chaque bloc sans contenu vérifié est masqué automatiquement.
  */
-export async function ServiceTemplate({
-  locale,
-  service,
-  local,
-}: {
-  locale: Locale
-  service: Service
-  local?: { slug: string; h1: string; intro: string; localContent: string; city: City; faqs?: Service['faqs'] }
-}) {
+export async function ServiceTemplate({ locale, service, local }: { locale: Locale; service: Service; local?: LocalProps }) {
   const t = getDictionary(locale)
-  const [settings, cities, clients, sectors, allServices, localPages, relatedCases] = await Promise.all([
+  const city = local?.city
+  const [settings, cities, clients, sectors, allServices, pagesOfService, pagesOfCity, relatedCases, experts, testimonials] = await Promise.all([
     getSettings(locale),
     getCities(locale),
     getClients(),
     getSectors(locale),
     getServices(locale),
     getLocalServicesForService(locale, service.id),
+    city ? getLocalServicesForCity(locale, city.id) : Promise.resolve([] as LocalService[]),
     getCaseStudiesForService(locale, service.id),
+    getExperts(locale, service.id),
+    getTestimonials(locale),
   ])
-  const serviceSectors = (service.sectors?.filter((x) => typeof x === 'object') as Sector[] | undefined) ?? []
-  // Maillage géographique : une ville pointe vers la page « ce service × cette ville » si elle est publiée.
-  const localFor = (cityId: number) => localPages.find((lp) => (typeof lp.city === 'object' ? lp.city.id : lp.city) === cityId)
+
   const sec = service.sections ?? {}
   const show = (k: keyof NonNullable<Service['sections']>) => sec[k] !== false
+  const serviceName = service.title
+  const h1 = local?.doc.h1 ?? service.h1 ?? service.title
+  const intro = local?.doc.intro ?? service.intro ?? service.cardDescription
+  const directAnswer = local?.doc.directAnswer || service.directAnswer
+  const path = pagePath(locale, local?.doc.slug ?? service.slug)
+  const servicesById = new Map(allServices.map((s) => [s.id, s]))
+
+  // Bloc 02 — fil d'Ariane : Accueil > Service > Ville
+  const crumbs = local
+    ? [
+        { name: t.common.breadcrumbHome, path: homePath(locale) },
+        { name: serviceName, path: pagePath(locale, service.slug) },
+        { name: local.city.name, path },
+      ]
+    : [
+        { name: t.common.breadcrumbHome, path: homePath(locale) },
+        { name: t.nav.services, path: systemPath(locale, 'services') },
+        { name: serviceName, path },
+      ]
+
+  // Bloc 07 — sous-services : lien uniquement vers une page publiée
+  const subServices = (service.subServices ?? []).map((ss) => {
+    const target = typeof ss.page === 'object' && ss.page ? servicesById.get(ss.page.id) : undefined
+    return { ...ss, href: target && isPublished(target) ? pagePath(locale, target.slug) : undefined }
+  })
+
+  // Blocs 19 & 20 — maillage local (pages publiées uniquement)
+  const sameCity = pagesOfCity.filter((p) => p.id !== local?.doc.id)
+  const otherCitiesLocal = pagesOfService.filter((p) => p.id !== local?.doc.id)
+  const localByCity = new Map(pagesOfService.map((p) => [idOf(p.city as number), p]))
+
   const related =
-    (service.relatedServices?.filter((s) => typeof s === 'object') as Service[] | undefined)?.filter((s) => s._status !== 'draft') ??
-    []
+    (service.relatedServices?.filter((s) => typeof s === 'object') as Service[] | undefined)?.filter((s) => s._status !== 'draft') ?? []
   const relatedList = related.length ? related : allServices.filter((s) => s.category === service.category && s.id !== service.id).slice(0, 3)
-  const path = pagePath(locale, local?.slug ?? service.slug)
-  const crumbs = [
-    { name: t.common.breadcrumbHome, path: homePath(locale) },
-    { name: t.nav.services, path: systemPath(locale, 'services') },
-    ...(local ? [{ name: service.title, path: pagePath(locale, service.slug) }] : []),
-    { name: local ? local.h1 : service.title, path },
-  ]
-  const faqs = local?.faqs?.length ? local.faqs : service.faqs
+  const serviceSectors = (service.sectors?.filter((x) => typeof x === 'object') as Sector[] | undefined) ?? []
+  const faqs = local?.doc.faqs?.length ? local.doc.faqs : service.faqs
+  const pricing = service.pricing
+  const showPricing = Boolean(pricing?.factors?.length || pricing?.included?.length || (pricing?.rangesValidated && pricing.ranges?.length))
 
   return (
     <>
       <JsonLd
         data={[
           breadcrumbJsonLd(crumbs),
-          serviceJsonLd({
-            name: local?.h1 ?? service.h1 ?? service.title,
-            description: local?.intro ?? service.intro ?? service.cardDescription,
-            path,
-            areaServed: local ? [local.city.name] : cities.map((c) => c.name),
-            locale,
-          }),
+          serviceJsonLd({ name: h1, description: directAnswer || intro, path, areaServed: city ? [city.name] : cities.map((c) => c.name), locale }),
           faqJsonLd(faqs),
         ]}
       />
+
+      {/* Bloc 03 — Hero */}
       <Hero
         compact
         breadcrumbs={<Breadcrumbs items={crumbs.map((c, i) => ({ name: c.name, href: i < crumbs.length - 1 ? c.path : undefined }))} />}
-        eyebrow={local ? local.city.name : t.service.eyebrow}
-        title={<span>{local?.h1 ?? service.h1 ?? service.title}</span>}
-        lead={local?.intro ?? service.intro ?? service.cardDescription}
-        actions={<Button href="#devis">{t.nav.quote}</Button>}
+        eyebrow={city ? `${serviceName} · ${city.name}` : t.service.eyebrow}
+        title={<span>{h1}</span>}
+        lead={intro}
+        actions={
+          <>
+            <Button href="#devis">{t.nav.quote}</Button>
+            <Button href="#prestations" variant="light" icon="play">
+              {t.page.secondaryCta}
+            </Button>
+          </>
+        }
         footer={<StatsRow settings={settings} />}
+        badge={city ? { title: city.name, subtitle: 'Maroc' } : undefined}
       />
+
+      {/* Bloc 04 — Preuve sociale (masquée si rien de vérifié) */}
       <ClientsBar locale={locale} clients={clients} />
 
-      {local && (
-        <section className="container-x py-12">
-          <p className="max-w-3xl text-[17px] leading-relaxed whitespace-pre-line text-ink/85">{local.localContent}</p>
+      {/* Bloc 05 — Réponse directe */}
+      {directAnswer && (
+        <section className="container-x pt-12">
+          <div className="rounded-[var(--radius-card)] border-s-4 border-violet bg-lavande/60 p-6 sm:p-8">
+            <h2 className="text-sm font-bold tracking-wide text-violet uppercase rtl:tracking-normal">{t.page.inBrief}</h2>
+            <p className="mt-2 text-[17px] leading-relaxed text-ink">{directAnswer}</p>
+          </div>
         </section>
       )}
 
+      {/* Bloc 08 — Expertise locale */}
+      {local && (
+        <section className="container-x py-12">
+          <div className="grid gap-8 rounded-[var(--radius-panel)] border border-line bg-white p-7 sm:p-10 lg:grid-cols-[1fr_300px]">
+            <div>
+              <h2 className="text-2xl font-bold text-ink">{t.page.localTitle(serviceName, local.city.name)}</h2>
+              <p className="mt-4 text-[16px] leading-relaxed whitespace-pre-line text-ink/85">{local.doc.localContent}</p>
+              <p className="mt-4 text-sm text-muted">{local.city.isHeadquarters ? t.city.basedIn : t.city.servesFrom(local.city.name)}</p>
+            </div>
+            {local.city.areas && local.city.areas.length > 0 && (
+              <ul className="flex flex-wrap content-start gap-2">
+                {local.city.areas.map((a) => (
+                  <li key={a} className="inline-flex items-center gap-1 rounded-full bg-lavande px-3 py-1 text-sm font-medium text-hooked">
+                    <MapPin className="size-3.5" aria-hidden="true" />
+                    {a}
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        </section>
+      )}
+
+      {/* Bloc 07 — Sous-services */}
+      {subServices.length > 0 && (
+        <section id="prestations" className="container-x scroll-mt-24 py-12">
+          <SectionHeading titleA={t.page.subServicesTitle(serviceName)} />
+          <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {subServices.map((ss) => {
+              const inner = (
+                <>
+                  <Icon name={service.icon} className="size-7 text-violet" />
+                  <h3 className="mt-3 font-bold text-ink">{ss.title}</h3>
+                  {ss.text && <p className="mt-1 text-sm text-muted">{ss.text}</p>}
+                  {ss.href && <ArrowRight className="flip-rtl mt-3 size-4 text-violet" aria-hidden="true" />}
+                </>
+              )
+              return (
+                <li key={ss.id ?? ss.title}>
+                  {ss.href ? (
+                    <Link href={ss.href} className="card card-hover block h-full p-5">
+                      {inner}
+                    </Link>
+                  ) : (
+                    <div className="card h-full p-5">{inner}</div>
+                  )}
+                </li>
+              )
+            })}
+          </ul>
+        </section>
+      )}
+
+      {/* Bloc 09 — Problématiques */}
       {show('problems') && service.problems && service.problems.length > 0 && (
-        <section className="bg-soft py-16">
+        <section id={subServices.length ? undefined : 'prestations'} className="bg-soft scroll-mt-24 py-16">
           <div className="container-x">
             <SectionHeading titleA={t.service.problemsTitle} />
             <ul className="mt-10 grid gap-4 md:grid-cols-3">
               {service.problems.map((p) => (
                 <li key={p.id ?? p.title} className="card p-6">
                   <Icon name={service.icon} className="size-7 text-violet" />
-                  <p className="mt-3 font-bold text-ink">{p.title}</p>
+                  <h3 className="mt-3 font-bold text-ink">{p.title}</h3>
                   {p.text && <p className="mt-1 text-sm text-muted">{p.text}</p>}
                 </li>
               ))}
@@ -103,21 +204,11 @@ export async function ServiceTemplate({
         </section>
       )}
 
+      {/* Bloc 10 — Pourquoi Hooked */}
+      <WhyHooked locale={locale} max={6} city={city?.name} />
+
+      {/* Blocs 11 & 12 — Méthode et livrables */}
       <section className="container-x grid gap-10 py-16 lg:grid-cols-2">
-        {show('deliverables') && service.deliverables && service.deliverables.length > 0 && (
-          <div>
-            <h2 className="text-2xl font-bold text-ink">{t.service.deliverablesTitle}</h2>
-            <ul className="mt-5 space-y-3">
-              {service.deliverables.map((d) => (
-                <li key={d.id ?? d.item} className="flex gap-3 text-ink/85">
-                  <CheckCircle2 className="mt-0.5 size-5 shrink-0 text-violet" aria-hidden="true" />
-                  {d.item}
-                </li>
-              ))}
-            </ul>
-            {service.pricingNote && <p className="mt-6 rounded-2xl bg-lavande p-4 text-sm text-hooked">{service.pricingNote}</p>}
-          </div>
-        )}
         {show('methodology') && service.methodology && service.methodology.length > 0 && (
           <div>
             <h2 className="text-2xl font-bold text-ink">{t.service.methodTitle}</h2>
@@ -134,40 +225,186 @@ export async function ServiceTemplate({
             </ol>
           </div>
         )}
+        {show('deliverables') && service.deliverables && service.deliverables.length > 0 && (
+          <div>
+            <h2 className="text-2xl font-bold text-ink">{t.service.deliverablesTitle}</h2>
+            <ul className="mt-5 space-y-3">
+              {service.deliverables.map((d) => (
+                <li key={d.id ?? d.item} className="flex gap-3 text-ink/85">
+                  <CheckCircle2 className="mt-0.5 size-5 shrink-0 text-violet" aria-hidden="true" />
+                  {d.item}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
       </section>
 
-      <WhyHooked locale={locale} max={4} />
-      <SectorChips title={t.extra.sectorsTitle} sectors={serviceSectors.length ? serviceSectors : sectors.slice(0, 6)} />
+      {/* Bloc 13 — Études de cas */}
       {relatedCases.length > 0 && (
         <section className="container-x pb-14">
-          <h2 className="mb-6 text-xl font-bold text-ink">{t.extra.casesTitle}</h2>
-          <CaseStudyCards locale={locale} cases={relatedCases as CaseStudy[]} />
+          <h2 className="mb-6 text-2xl font-bold text-ink">{t.extra.casesTitle}</h2>
+          <CaseStudyCards locale={locale} cases={relatedCases} />
         </section>
       )}
 
-      {show('cities') && !local && cities.length > 0 && (
-        <section className="container-x pb-12">
-          <div className="bg-panel rounded-[var(--radius-panel)] p-7 sm:p-9">
-            <h2 className="text-2xl font-bold text-white">{t.service.citiesTitle}</h2>
-            <ul className="mt-5 flex flex-wrap gap-2">
-              {cities.map((c) => {
-                const lp = localFor(c.id)
-                return (
-                  <li key={c.id}>
-                    <Link
-                      href={pagePath(locale, lp ? lp.slug : c.slug)}
-                      className={`inline-block rounded-full px-4 py-2 text-sm text-white ${lp ? 'bg-violet hover:bg-violet-light' : 'glass hover:bg-white/15'}`}
-                    >
-                      {lp ? lp.h1 : t.city.eyebrow(c.name)}
-                    </Link>
-                  </li>
+      {/* Bloc 14 — Secteurs */}
+      <SectorChips title={t.extra.sectorsTitle} sectors={serviceSectors.length ? serviceSectors : sectors.slice(0, 6)} />
+
+      {/* Bloc 15 — Équipe (masqué si aucun expert publié) */}
+      {experts.length > 0 && (
+        <section className="container-x pb-14">
+          <h2 className="mb-6 text-2xl font-bold text-ink">{t.page.expertsTitle}</h2>
+          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {experts.map((e) => (
+              <li key={e.id} className="card overflow-hidden">
+                <MediaTile image={e.photo} alt={e.name} tone="night" className="aspect-square" />
+                <div className="p-4">
+                  <p className="font-bold text-ink">{e.name}</p>
+                  <p className="text-sm text-muted">{e.jobTitle}</p>
+                  {e.linkedin && (
+                    <a href={e.linkedin} rel="noopener" target="_blank" className="mt-2 inline-flex items-center gap-1 text-sm text-violet">
+                      <ExternalLink className="size-4" aria-hidden="true" /> LinkedIn
+                    </a>
+                  )}
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {/* Bloc 16 — Tarifs (fourchettes affichées seulement si validées) */}
+      {showPricing && (
+        <section className="container-x pb-14">
+          <div className="bg-panel grid gap-8 rounded-[var(--radius-panel)] p-7 text-white sm:p-10 lg:grid-cols-3">
+            <div>
+              <h2 className="text-2xl font-bold">{t.page.pricingTitle}</h2>
+              <p className="mt-3 text-sm text-white/80">{service.pricingNote || t.page.pricingOnQuote}</p>
+              <Button href="#devis" variant="light" className="mt-6">
+                {t.page.pricingCta}
+              </Button>
+            </div>
+            {pricing?.factors && pricing.factors.length > 0 && (
+              <div>
+                <h3 className="font-semibold text-violet-light">{t.page.pricingFactors}</h3>
+                <ul className="mt-3 space-y-2 text-sm text-white/85">
+                  {pricing.factors.map((f) => (
+                    <li key={f} className="flex gap-2">
+                      <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-violet-light" aria-hidden="true" />
+                      {f}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+            <div>
+              {pricing?.rangesValidated && pricing.ranges && pricing.ranges.length > 0 ? (
+                <dl className="space-y-3">
+                  {pricing.ranges.map((r) => (
+                    <div key={r.id ?? r.label} className="glass rounded-xl px-4 py-3">
+                      <dt className="text-sm text-white/75">{r.label}</dt>
+                      <dd className="font-bold">{r.price}</dd>
+                    </div>
+                  ))}
+                </dl>
+              ) : (
+                pricing?.included &&
+                pricing.included.length > 0 && (
+                  <>
+                    <h3 className="font-semibold text-violet-light">{t.page.pricingIncluded}</h3>
+                    <ul className="mt-3 space-y-2 text-sm text-white/85">
+                      {pricing.included.map((f) => (
+                        <li key={f} className="flex gap-2">
+                          <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-violet-light" aria-hidden="true" />
+                          {f}
+                        </li>
+                      ))}
+                    </ul>
+                  </>
                 )
-              })}
-            </ul>
+              )}
+            </div>
           </div>
         </section>
       )}
 
+      {/* Bloc 18 — Témoignages (vérifiés uniquement) */}
+      {testimonials.length > 0 && (
+        <section className="container-x pb-14">
+          <h2 className="mb-6 text-2xl font-bold text-ink">{t.page.testimonialsTitle}</h2>
+          <ul className="grid gap-4 md:grid-cols-3">
+            {testimonials.map((tm) => (
+              <li key={tm.id} className="card p-6">
+                <Quote className="size-6 text-violet" aria-hidden="true" />
+                <p className="mt-3 text-ink/85">{tm.quote}</p>
+                <p className="mt-4 text-sm font-semibold text-ink">
+                  {tm.author}
+                  {tm.company ? ` — ${tm.company}` : ''}
+                </p>
+                {tm.source && <p className="text-xs text-muted">{tm.source}</p>}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {/* Bloc 19 — Autres services dans la même ville */}
+      {local && (
+        <section className="container-x pb-12">
+          <h2 className="text-2xl font-bold text-ink">{t.page.sameCityTitle(local.city.name)}</h2>
+          <ul className="mt-5 flex flex-wrap gap-2">
+            {sameCity.map((p) => (
+              <li key={p.id}>
+                <Link href={pagePath(locale, p.slug)} className="inline-block rounded-full border border-violet/40 px-4 py-2 text-sm font-medium text-violet hover:bg-violet hover:text-white">
+                  {p.h1}
+                </Link>
+              </li>
+            ))}
+            <li>
+              <Link href={pagePath(locale, local.city.slug)} className="inline-block rounded-full bg-violet px-4 py-2 text-sm font-medium text-white hover:bg-hooked">
+                {t.page.cityPage(local.city.name)}
+              </Link>
+            </li>
+          </ul>
+        </section>
+      )}
+
+      {/* Bloc 20 — Même service dans les autres villes + service national */}
+      {show('cities') && cities.length > 0 && (
+        <section className="container-x pb-12">
+          <div className="bg-panel rounded-[var(--radius-panel)] p-7 sm:p-9">
+            <h2 className="text-2xl font-bold text-white">{local ? t.page.otherCitiesTitle(serviceName) : t.service.citiesTitle}</h2>
+            <ul className="mt-5 flex flex-wrap gap-2">
+              {local && (
+                <li>
+                  <Link href={pagePath(locale, service.slug)} className="inline-block rounded-full bg-white px-4 py-2 text-sm font-semibold text-ink hover:bg-lavande">
+                    {t.page.nationalLink(serviceName)}
+                  </Link>
+                </li>
+              )}
+              {cities
+                .filter((c) => c.id !== city?.id)
+                .map((c) => {
+                  const lp = localByCity.get(c.id)
+                  return (
+                    <li key={c.id}>
+                      <Link
+                        href={pagePath(locale, lp ? lp.slug : c.slug)}
+                        className={`inline-block rounded-full px-4 py-2 text-sm text-white ${lp ? 'bg-violet hover:bg-violet-light' : 'glass hover:bg-white/15'}`}
+                      >
+                        {lp ? lp.h1 : t.city.eyebrow(c.name)}
+                      </Link>
+                    </li>
+                  )
+                })}
+            </ul>
+            {local && otherCitiesLocal.length === 0 && <p className="mt-3 text-xs text-white/60">{t.city.servesFrom(local.city.name)}</p>}
+          </div>
+        </section>
+      )}
+
+      {/* Services complémentaires (sémantique) */}
       {show('related') && relatedList.length > 0 && (
         <section className="bg-soft py-14">
           <div className="container-x">
@@ -179,17 +416,21 @@ export async function ServiceTemplate({
         </section>
       )}
 
+      {/* Bloc 22 — FAQ */}
       {show('faq') && <FAQ locale={locale} faqs={faqs} />}
 
+      {/* Bloc 23 — Formulaire */}
       {show('form') && (
         <section id="devis" className="scroll-mt-24 bg-[linear-gradient(180deg,#ffffff_0%,#ede9ff_100%)] py-16">
-          <div className="container-x max-w-2xl">
+          <div className="container-x max-w-3xl">
             <QuoteForm
               locale={locale}
               t={t.form}
               title={t.service.formTitle}
               sectors={sectors.map((s) => s.name)}
-              context={{ sourcePage: path, pageType: local ? 'local-service' : 'service', service: service.title, city: local?.city.name }}
+              cities={cities.map((c) => c.name)}
+              services={allServices.map((s) => s.title)}
+              context={{ sourcePage: path, pageType: local ? 'local-service' : 'service', service: serviceName, city: city?.name }}
             />
           </div>
         </section>

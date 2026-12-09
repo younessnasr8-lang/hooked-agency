@@ -407,7 +407,7 @@ export function CTABand({ locale }: { locale: Locale }) {
 /* ---------- Pourquoi Hooked ---------- */
 export function WhyHooked({ locale, city, max = 3 }: { locale: Locale; city?: string; max?: number }) {
   const t = getDictionary(locale)
-  const icons = ['layers', 'sparkles', 'target', 'search'] as const
+  const icons = ['layers', 'sparkles', 'target', 'search', 'globe', 'bar-chart'] as const
   return (
     <section className="container-x py-12">
       <div className="grid gap-8 rounded-[var(--radius-panel)] border border-line bg-white p-7 sm:p-10 lg:grid-cols-[340px_1fr] lg:items-center">
@@ -423,7 +423,7 @@ export function WhyHooked({ locale, city, max = 3 }: { locale: Locale; city?: st
             )}
           </h2>
         </div>
-        <ul className={`grid gap-6 sm:grid-cols-2 ${max === 3 ? 'lg:grid-cols-3' : 'lg:grid-cols-2'}`}>
+        <ul className={`grid gap-6 sm:grid-cols-2 ${max === 4 ? 'lg:grid-cols-2' : 'lg:grid-cols-3'}`}>
           {t.why.points.slice(0, max).map((p, i) => (
             <li key={p.title} className={max === 3 && i > 0 ? 'lg:border-s lg:border-line lg:ps-6' : ''}>
               <Icon name={icons[i]} className="size-7 text-violet" />

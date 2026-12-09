@@ -1,9 +1,15 @@
 import * as migration_20261209_230622_initial from './20261209_230622_initial';
+import * as migration_20261209_235215_page_blocks_experts_redirects from './20261209_235215_page_blocks_experts_redirects';
 
 export const migrations = [
   {
     up: migration_20261209_230622_initial.up,
     down: migration_20261209_230622_initial.down,
-    name: '20261209_230622_initial'
+    name: '20261209_230622_initial',
+  },
+  {
+    up: migration_20261209_235215_page_blocks_experts_redirects.up,
+    down: migration_20261209_235215_page_blocks_experts_redirects.down,
+    name: '20261209_235215_page_blocks_experts_redirects'
   },
 ];

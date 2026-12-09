@@ -1,9 +1,9 @@
 import type { Metadata } from 'next'
-import { notFound } from 'next/navigation'
+import { notFound, permanentRedirect, redirect } from 'next/navigation'
 import { isLocale, systemPages, type Locale, type SystemPageKey } from '@/i18n/config'
 import { getDictionary } from '@/i18n/dictionaries'
 import type { City, Service } from '@/payload-types'
-import { getAllSlugs, resolveSlug } from '@/lib/data'
+import { findRedirect, getAllSlugs, resolveSlug } from '@/lib/data'
 import { buildMetadata } from '@/lib/seo'
 import { alternatesForSystem, alternatesFromSlugs, pagePath } from '@/lib/urls'
 import { PageShell } from '@/components/layout/PageShell'
@@ -112,7 +112,12 @@ export default async function SlugPage({ params }: { params: Params }) {
   }
 
   const r = await resolveSlug(locale, slug)
-  if (!r) notFound()
+  if (!r) {
+    // Redirections gérées dans le CMS (anciens slugs)
+    const rd = await findRedirect(`/${locale}/${slug}`)
+    if (rd) (rd.type === '302' ? redirect : permanentRedirect)(rd.to)
+    notFound()
+  }
 
   if (r.type === 'city') {
     return (
@@ -134,11 +139,7 @@ export default async function SlugPage({ params }: { params: Params }) {
   if (typeof service !== 'object' || typeof city !== 'object') notFound()
   return (
     <PageShell locale={locale} alternates={alternatesFromSlugs(await getAllSlugs('local-services', l.id))} active="services">
-      <ServiceTemplate
-        locale={locale}
-        service={service}
-        local={{ slug: l.slug, h1: l.h1, intro: l.intro, localContent: l.localContent, city, faqs: l.faqs }}
-      />
+      <ServiceTemplate locale={locale} service={service} local={{ doc: l, city }} />
     </PageShell>
   )
 }

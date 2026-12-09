@@ -49,6 +49,24 @@ export const Services: CollectionConfig = {
             { name: 'h1', type: 'text', localized: true, label: 'H1 de la page' },
             { name: 'intro', type: 'textarea', localized: true, label: 'Proposition de valeur (sous le H1)' },
             {
+              name: 'directAnswer',
+              type: 'textarea',
+              localized: true,
+              label: 'Réponse directe (bloc « En bref »)',
+              admin: { description: 'Qui est Hooked, quelle prestation, où, pour qui, quelle valeur. Factuel et citable par les moteurs IA (2 à 4 phrases).' },
+            },
+            {
+              name: 'subServices',
+              type: 'array',
+              localized: true,
+              label: 'Sous-services (cartes)',
+              fields: [
+                { name: 'title', type: 'text', required: true },
+                { name: 'text', type: 'textarea' },
+                { name: 'page', type: 'relationship', relationTo: 'services', label: 'Page dédiée (lien affiché seulement si publiée)' },
+              ],
+            },
+            {
               name: 'problems',
               type: 'array',
               localized: true,
@@ -73,6 +91,31 @@ export const Services: CollectionConfig = {
               fields: [
                 { name: 'title', type: 'text', required: true },
                 { name: 'text', type: 'textarea' },
+              ],
+            },
+            {
+              name: 'pricing',
+              type: 'group',
+              label: 'Tarifs et budgets',
+              fields: [
+                { name: 'factors', type: 'text', hasMany: true, localized: true, label: 'Facteurs qui influencent le prix' },
+                { name: 'included', type: 'text', hasMany: true, localized: true, label: 'Prestations incluses / modalités' },
+                {
+                  name: 'ranges',
+                  type: 'array',
+                  localized: true,
+                  label: 'Fourchettes tarifaires',
+                  fields: [
+                    { name: 'label', type: 'text', required: true, label: 'Formule' },
+                    { name: 'price', type: 'text', required: true, label: 'Prix (ex. à partir de 5 000 MAD/mois)' },
+                  ],
+                },
+                {
+                  name: 'rangesValidated',
+                  type: 'checkbox',
+                  defaultValue: false,
+                  label: 'Fourchettes validées par la direction (sinon jamais affichées)',
+                },
               ],
             },
             {

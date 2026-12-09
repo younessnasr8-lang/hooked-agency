@@ -13,6 +13,8 @@ import { Sectors } from './collections/Sectors'
 import { LocalServices } from './collections/LocalServices'
 import { CaseStudies, Clients, Posts, Testimonials } from './collections/Proof'
 import { Leads } from './collections/Leads'
+import { Experts } from './collections/Experts'
+import { Redirects } from './collections/Redirects'
 import { SiteSettings } from './globals/SiteSettings'
 import { migrations } from './migrations'
 
@@ -26,7 +28,7 @@ export default buildConfig({
     meta: { titleSuffix: ' — Hooked OS' },
     importMap: { baseDir: path.resolve(dirname) },
   },
-  collections: [Services, Cities, Sectors, LocalServices, CaseStudies, Clients, Testimonials, Posts, Media, Leads, Users],
+  collections: [Services, Cities, Sectors, LocalServices, CaseStudies, Clients, Testimonials, Experts, Posts, Media, Leads, Redirects, Users],
   globals: [SiteSettings],
   localization: {
     locales: [

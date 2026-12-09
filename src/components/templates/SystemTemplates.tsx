@@ -26,7 +26,7 @@ function crumbsFor(locale: Locale, name: string, path: string) {
 
 export async function QuoteTemplate({ locale }: { locale: Locale }) {
   const t = getDictionary(locale)
-  const [settings, sectors] = await Promise.all([getSettings(locale), getSectors(locale)])
+  const [settings, sectors, cities, services] = await Promise.all([getSettings(locale), getSectors(locale), getCities(locale), getServices(locale)])
   const path = systemPath(locale, 'quote')
   const c = crumbsFor(locale, t.quote.title, path)
   const a = settings.address
@@ -35,7 +35,14 @@ export async function QuoteTemplate({ locale }: { locale: Locale }) {
       <JsonLd data={c.json} />
       <Hero compact breadcrumbs={c.ui} title={t.quote.title} lead={t.quote.lead} />
       <section className="container-x grid gap-10 py-16 lg:grid-cols-[1fr_340px]">
-        <QuoteForm locale={locale} t={t.form} sectors={sectors.map((s) => s.name)} context={{ sourcePage: path, pageType: 'quote' }} />
+        <QuoteForm
+          locale={locale}
+          t={t.form}
+          sectors={sectors.map((s) => s.name)}
+          cities={cities.map((c) => c.name)}
+          services={services.map((s) => s.title)}
+          context={{ sourcePage: path, pageType: 'quote' }}
+        />
         <aside className="card h-fit space-y-4 p-6 text-sm text-ink/85">
           {a?.street && (
             <p className="flex gap-2">

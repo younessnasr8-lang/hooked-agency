@@ -1,0 +1,31 @@
+import type { CollectionConfig } from 'payload'
+import { canEditContent, canManageContent, publicRead } from '../access/roles'
+import { revalidateAfterChange, revalidateAfterDelete } from '../lib/revalidate'
+
+/** Experts de l’équipe (bloc 15 et pages auteurs). Aucune certification non vérifiée. */
+export const Experts: CollectionConfig = {
+  slug: 'experts',
+  labels: { singular: 'Expert', plural: 'Experts' },
+  admin: { useAsTitle: 'name', group: 'Preuves', defaultColumns: ['name', 'jobTitle', 'published'] },
+  access: { read: publicRead, create: canManageContent, update: canEditContent, delete: canManageContent },
+  hooks: { afterChange: [revalidateAfterChange], afterDelete: [revalidateAfterDelete] },
+  fields: [
+    { name: 'name', type: 'text', required: true },
+    { name: 'published', type: 'checkbox', defaultValue: false, label: 'Afficher sur le site (accord de la personne)', admin: { position: 'sidebar' } },
+    { name: 'jobTitle', type: 'text', localized: true, required: true, label: 'Fonction' },
+    { name: 'photo', type: 'upload', relationTo: 'media' },
+    { name: 'bio', type: 'textarea', localized: true, label: 'Expérience' },
+    { name: 'skills', type: 'text', hasMany: true, localized: true, label: 'Compétences' },
+    {
+      name: 'certifications',
+      type: 'array',
+      label: 'Certifications (vérifiées)',
+      fields: [
+        { name: 'name', type: 'text', required: true },
+        { name: 'url', type: 'text', label: 'Lien de vérification' },
+      ],
+    },
+    { name: 'linkedin', type: 'text' },
+    { name: 'services', type: 'relationship', relationTo: 'services', hasMany: true, label: 'Services dont il/elle est responsable' },
+  ],
+}

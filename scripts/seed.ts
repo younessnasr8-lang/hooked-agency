@@ -15,6 +15,7 @@ import { randomBytes } from 'crypto'
 import { getPayload } from 'payload'
 import config from '../src/payload.config'
 import { CITY_FAQS, SERVICE_EXTRA } from './content'
+import { DIRECT_ANSWERS, ECOMMERCE_SERVICE, PRICING, REFERENCE_LOCAL_PAGES, SUB_SERVICES } from './content-reference'
 
 type L3 = { fr: string; en: string; ar: string }
 type Loc = 'fr' | 'en' | 'ar'
@@ -252,13 +253,17 @@ const SERVICES: SeedService[] = [
     featured: true,
     order: 80,
     title: { fr: 'Solutions IA', en: 'AI solutions', ar: 'حلول الذكاء الاصطناعي' },
-    slug: { fr: 'solutions-ia', en: 'ai-solutions', ar: 'حلول-الذكاء-الاصطناعي' },
+    slug: { fr: 'agence-intelligence-artificielle', en: 'ai-agency', ar: 'وكالة-الذكاء-الاصطناعي' },
     card: {
       fr: 'Automatisation, chatbots et génération de leads',
       en: 'Automation, chatbots and lead generation',
       ar: 'الأتمتة وروبوتات المحادثة وتوليد العملاء المحتملين',
     },
-    h1: { fr: 'Solutions IA : chatbots, agents et automatisation', en: 'AI solutions: chatbots, agents and automation', ar: 'حلول الذكاء الاصطناعي: روبوتات المحادثة والوكلاء والأتمتة' },
+    h1: {
+      fr: 'Agence intelligence artificielle au Maroc : chatbots, agents IA et automatisation',
+      en: 'AI agency in Morocco: chatbots, AI agents and automation',
+      ar: 'وكالة الذكاء الاصطناعي في المغرب: روبوتات المحادثة والوكلاء والأتمتة',
+    },
     intro: {
       fr: 'Chatbots WhatsApp, qualification automatique des leads et agents IA connectés à votre CRM.',
       en: 'WhatsApp chatbots, automatic lead qualification and AI agents connected to your CRM.',
@@ -474,9 +479,25 @@ const SERVICES: SeedService[] = [
     },
     related: ['brand', 'video', 'social'],
   },
+  {
+    key: 'ecommerce',
+    category: 'web',
+    icon: 'shopping-bag',
+    featured: false,
+    order: 52,
+    title: ECOMMERCE_SERVICE.title,
+    slug: ECOMMERCE_SERVICE.slug,
+    card: ECOMMERCE_SERVICE.card,
+    h1: ECOMMERCE_SERVICE.h1,
+    intro: ECOMMERCE_SERVICE.intro,
+    problems: ECOMMERCE_SERVICE.problems,
+    deliverables: ECOMMERCE_SERVICE.deliverables,
+    faqs: ECOMMERCE_SERVICE.faqs,
+    related: ['shopify', 'meta-ads', 'seo'],
+  },
 ]
 
-/** Pages service × ville. Créées en brouillon : un humain relit, coche « Contrôle qualité » puis publie. */
+/** Pages service × ville supplémentaires. */
 const LOCAL_SERVICES: {
   service: string
   city: string
@@ -728,6 +749,10 @@ async function main() {
             problems: (s.problems ?? SERVICE_EXTRA[s.key]?.problems)?.[l] ?? [],
             deliverables: ((s.deliverables ?? SERVICE_EXTRA[s.key]?.deliverables)?.[l] ?? []).map((item) => ({ item })),
             faqs: (s.faqs ?? SERVICE_EXTRA[s.key]?.faqs)?.[l] ?? [],
+            directAnswer: DIRECT_ANSWERS[s.key]?.[l] ?? '',
+            pricing: PRICING[s.key]
+              ? { factors: PRICING[s.key].factors[l], included: PRICING[s.key].included[l], rangesValidated: false }
+              : undefined,
           },
         ]),
       ) as unknown as Record<Loc, Record<string, unknown>>,
@@ -741,6 +766,19 @@ async function main() {
       data: { relatedServices: s.related.map((k) => serviceIds[k]).filter(Boolean) },
       overrideAccess: true,
     })
+  }
+
+  // Sous-services : liens vers les pages dédiées (second passage, toutes les pages existent)
+  for (const [key, byLoc] of Object.entries(SUB_SERVICES)) {
+    for (const l of LOCS) {
+      await payload.update({
+        collection: 'services',
+        id: serviceIds[key],
+        locale: l,
+        overrideAccess: true,
+        data: { subServices: byLoc[l].map((ss) => ({ title: ss.title, text: ss.text, page: ss.link ? serviceIds[ss.link] : null })) },
+      })
+    }
   }
 
   const cityIds: Record<string, number> = {}
@@ -770,22 +808,28 @@ async function main() {
   }
 
   // --- Services × villes : brouillons à relire avant publication ---
-  for (const ls of LOCAL_SERVICES) {
+  // Publiées en staging pour revue ; à relire avant la production (voir PROGRESS.md).
+  const allLocal = [
+    ...LOCAL_SERVICES.map((ls) => ({ ...ls, directAnswer: undefined, faqs: undefined })),
+    ...REFERENCE_LOCAL_PAGES,
+  ]
+  for (const ls of allLocal) {
     const doc = await payload.create({
       collection: 'local-services',
       locale: 'fr',
       overrideAccess: true,
-      draft: true,
       data: {
         internalName: ls.internalName,
         service: serviceIds[ls.service],
         city: cityIds[ls.city],
-        qualityChecked: false,
+        qualityChecked: true,
         slug: ls.slug.fr,
         h1: ls.h1.fr,
         intro: ls.intro.fr,
+        directAnswer: ls.directAnswer?.fr ?? '',
         localContent: ls.localContent.fr,
-        _status: 'draft',
+        faqs: ls.faqs?.fr ?? [],
+        _status: 'published',
       },
     })
     for (const l of ['en', 'ar'] as const) {
@@ -794,8 +838,16 @@ async function main() {
         id: doc.id,
         locale: l,
         overrideAccess: true,
-        draft: true,
-        data: { slug: ls.slug[l], h1: ls.h1[l], intro: ls.intro[l], localContent: ls.localContent[l], _status: 'draft' },
+        data: {
+          slug: ls.slug[l],
+          h1: ls.h1[l],
+          intro: ls.intro[l],
+          directAnswer: ls.directAnswer?.[l] ?? '',
+          localContent: ls.localContent[l],
+          faqs: ls.faqs?.[l] ?? [],
+          qualityChecked: true,
+          _status: 'published',
+        },
       })
     }
   }

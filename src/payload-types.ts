@@ -74,9 +74,11 @@ export interface Config {
     'case-studies': CaseStudy;
     clients: Client;
     testimonials: Testimonial;
+    experts: Expert;
     posts: Post;
     media: Media;
     leads: Lead;
+    redirects: Redirect;
     users: User;
     'payload-kv': PayloadKv;
     'payload-jobs': PayloadJob;
@@ -93,9 +95,11 @@ export interface Config {
     'case-studies': CaseStudiesSelect<false> | CaseStudiesSelect<true>;
     clients: ClientsSelect<false> | ClientsSelect<true>;
     testimonials: TestimonialsSelect<false> | TestimonialsSelect<true>;
+    experts: ExpertsSelect<false> | ExpertsSelect<true>;
     posts: PostsSelect<false> | PostsSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     leads: LeadsSelect<false> | LeadsSelect<true>;
+    redirects: RedirectsSelect<false> | RedirectsSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-jobs': PayloadJobsSelect<false> | PayloadJobsSelect<true>;
@@ -192,6 +196,18 @@ export interface Service {
   cardDescription: string;
   h1?: string | null;
   intro?: string | null;
+  /**
+   * Qui est Hooked, quelle prestation, où, pour qui, quelle valeur. Factuel et citable par les moteurs IA (2 à 4 phrases).
+   */
+  directAnswer?: string | null;
+  subServices?:
+    | {
+        title: string;
+        text?: string | null;
+        page?: (number | null) | Service;
+        id?: string | null;
+      }[]
+    | null;
   problems?:
     | {
         title: string;
@@ -212,6 +228,18 @@ export interface Service {
         id?: string | null;
       }[]
     | null;
+  pricing?: {
+    factors?: string[] | null;
+    included?: string[] | null;
+    ranges?:
+      | {
+          label: string;
+          price: string;
+          id?: string | null;
+        }[]
+      | null;
+    rangesValidated?: boolean | null;
+  };
   /**
    * Laisser vide si aucune fourchette validée.
    */
@@ -433,6 +461,10 @@ export interface LocalService {
   qualityChecked?: boolean | null;
   h1: string;
   intro: string;
+  /**
+   * Qui, quoi, où, pour qui, quelle valeur — propre à cette ville.
+   */
+  directAnswer?: string | null;
   localContent: string;
   faqs?:
     | {
@@ -564,6 +596,30 @@ export interface Testimonial {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "experts".
+ */
+export interface Expert {
+  id: number;
+  name: string;
+  published?: boolean | null;
+  jobTitle: string;
+  photo?: (number | null) | Media;
+  bio?: string | null;
+  skills?: string[] | null;
+  certifications?:
+    | {
+        name: string;
+        url?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  linkedin?: string | null;
+  services?: (number | Service)[] | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "posts".
  */
 export interface Post {
@@ -656,6 +712,10 @@ export interface Lead {
   name: string;
   email: string;
   phone: string;
+  company?: string | null;
+  city?: string | null;
+  serviceWanted?: string | null;
+  budget?: string | null;
   sector?: string | null;
   message: string;
   consent: boolean;
@@ -682,6 +742,18 @@ export interface Lead {
         id?: string | null;
       }[]
     | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "redirects".
+ */
+export interface Redirect {
+  id: number;
+  from: string;
+  to: string;
+  type?: ('301' | '302') | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -830,6 +902,10 @@ export interface PayloadLockedDocument {
         value: number | Testimonial;
       } | null)
     | ({
+        relationTo: 'experts';
+        value: number | Expert;
+      } | null)
+    | ({
         relationTo: 'posts';
         value: number | Post;
       } | null)
@@ -840,6 +916,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'leads';
         value: number | Lead;
+      } | null)
+    | ({
+        relationTo: 'redirects';
+        value: number | Redirect;
       } | null)
     | ({
         relationTo: 'users';
@@ -901,6 +981,15 @@ export interface ServicesSelect<T extends boolean = true> {
   cardDescription?: T;
   h1?: T;
   intro?: T;
+  directAnswer?: T;
+  subServices?:
+    | T
+    | {
+        title?: T;
+        text?: T;
+        page?: T;
+        id?: T;
+      };
   problems?:
     | T
     | {
@@ -920,6 +1009,20 @@ export interface ServicesSelect<T extends boolean = true> {
         title?: T;
         text?: T;
         id?: T;
+      };
+  pricing?:
+    | T
+    | {
+        factors?: T;
+        included?: T;
+        ranges?:
+          | T
+          | {
+              label?: T;
+              price?: T;
+              id?: T;
+            };
+        rangesValidated?: T;
       };
   pricingNote?: T;
   faqs?:
@@ -1035,6 +1138,7 @@ export interface LocalServicesSelect<T extends boolean = true> {
   qualityChecked?: T;
   h1?: T;
   intro?: T;
+  directAnswer?: T;
   localContent?: T;
   faqs?:
     | T
@@ -1122,6 +1226,29 @@ export interface TestimonialsSelect<T extends boolean = true> {
   rating?: T;
   source?: T;
   sourceUrl?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "experts_select".
+ */
+export interface ExpertsSelect<T extends boolean = true> {
+  name?: T;
+  published?: T;
+  jobTitle?: T;
+  photo?: T;
+  bio?: T;
+  skills?: T;
+  certifications?:
+    | T
+    | {
+        name?: T;
+        url?: T;
+        id?: T;
+      };
+  linkedin?: T;
+  services?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -1218,6 +1345,10 @@ export interface LeadsSelect<T extends boolean = true> {
   name?: T;
   email?: T;
   phone?: T;
+  company?: T;
+  city?: T;
+  serviceWanted?: T;
+  budget?: T;
   sector?: T;
   message?: T;
   consent?: T;
@@ -1243,6 +1374,17 @@ export interface LeadsSelect<T extends boolean = true> {
         note?: T;
         id?: T;
       };
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "redirects_select".
+ */
+export interface RedirectsSelect<T extends boolean = true> {
+  from?: T;
+  to?: T;
+  type?: T;
   updatedAt?: T;
   createdAt?: T;
 }

@@ -16,7 +16,7 @@ import { JsonLd } from '../JsonLd'
 
 export async function CityTemplate({ locale, city }: { locale: Locale; city: City }) {
   const t = getDictionary(locale)
-  const [settings, featured, cities, clients, cases, allSectors, localServices] = await Promise.all([
+  const [settings, featured, cities, clients, cases, allSectors, localServices, allServices] = await Promise.all([
     getSettings(locale),
     getServices(locale, true),
     getCities(locale),
@@ -24,6 +24,7 @@ export async function CityTemplate({ locale, city }: { locale: Locale; city: Cit
     getCaseStudies(locale, city.id, 1),
     getSectors(locale),
     getLocalServicesForCity(locale, city.id),
+    getServices(locale),
   ])
   const sectors = (city.sectors?.filter((s) => typeof s === 'object') as Sector[] | undefined)?.length
     ? (city.sectors as Sector[])
@@ -138,6 +139,8 @@ export async function CityTemplate({ locale, city }: { locale: Locale; city: Cit
             t={t.form}
             title={t.form.title}
             sectors={allSectors.map((s) => s.name)}
+            cities={cities.map((c) => c.name)}
+            services={allServices.map((s) => s.title)}
             context={{ sourcePage: path, pageType: 'city', city: city.name }}
           />
         </div>

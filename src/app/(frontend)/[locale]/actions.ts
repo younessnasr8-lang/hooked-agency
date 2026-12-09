@@ -19,6 +19,10 @@ const schema = z.object({
     .max(25)
     .regex(/^[+0-9 ().-]+$/),
   sector: z.string().trim().max(80).optional().default(''),
+  company: z.string().trim().max(160).optional().default(''),
+  cityWanted: z.string().trim().max(80).optional().default(''),
+  serviceWanted: z.string().trim().max(120).optional().default(''),
+  budget: z.string().trim().max(80).optional().default(''),
   message: z.string().trim().min(10).max(4000),
   consent: z.literal('on'),
   locale: z.enum(['fr', 'en', 'ar']),
@@ -64,6 +68,10 @@ export async function submitQuote(_prev: QuoteState, formData: FormData): Promis
         email: d.email,
         phone: d.phone,
         sector: d.sector,
+        company: d.company,
+        city: d.cityWanted,
+        serviceWanted: d.serviceWanted,
+        budget: d.budget,
         message: d.message,
         consent: true,
         status: 'new',
@@ -88,7 +96,7 @@ export async function submitQuote(_prev: QuoteState, formData: FormData): Promis
       fetch(hook, {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ name: d.name, email: d.email, phone: d.phone, sector: d.sector, page: d.sourcePage, city: d.city, service: d.service }),
+        body: JSON.stringify({ name: d.name, company: d.company, email: d.email, phone: d.phone, city: d.cityWanted || d.city, service: d.serviceWanted || d.service, budget: d.budget, page: d.sourcePage }),
         signal: AbortSignal.timeout(4000),
       }).catch(() => undefined)
     }

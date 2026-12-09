@@ -1,4 +1,4 @@
-# Progression — 9 décembre 2026 (v0.2.0)
+# Progression — 9 décembre 2026 (v0.3.0)
 
 ## Terminé
 - Projet Next.js 16.5 + Payload 3.95 + PostgreSQL 16, TypeScript strict, Tailwind v4.
@@ -16,6 +16,9 @@
 
 - v0.2.0 : service Agence de communication, page Communication × Casablanca (brouillon), contenus enrichis
   (14 services, 6 villes), sections Pourquoi Hooked / méthode / secteurs / cas liés, maillage géographique.
+
+- v0.3.0 : master prompt « Page architecture » — voir AUDIT-MASTER-PROMPT.md (état bloc par bloc) et CHANGELOG.
+  Les 4 pages service × ville sont publiées **en staging** pour revue : à relire avant la production.
 
 ## En cours / restant
 Voir TASKS.md et ROADMAP.md (semaines 2 à 8).

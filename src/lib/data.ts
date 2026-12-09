@@ -1,7 +1,7 @@
 import { cache } from 'react'
 import type { Where } from 'payload'
 import type { Locale } from '@/i18n/config'
-import type { CaseStudy, City, Client, LocalService, Post, Sector, Service, SiteSetting } from '@/payload-types'
+import type { CaseStudy, City, Client, Expert, LocalService, Post, Sector, Service, SiteSetting, Testimonial } from '@/payload-types'
 import { CONTENT_PREVIEW, getPayloadClient } from './payload'
 import type { LocalizedSlug } from './urls'
 
@@ -67,6 +67,24 @@ export const getCaseStudiesForService = cache(async (locale: Locale, serviceId: 
     limit,
     where: and(published, verifiedOnly(), { services: { contains: serviceId } }),
   })
+  return res.docs
+})
+
+export const getExperts = cache(async (locale: Locale, serviceId: number): Promise<Expert[]> => {
+  const payload = await getPayloadClient()
+  const res = await payload.find({
+    collection: 'experts',
+    locale,
+    depth: 1,
+    limit: 4,
+    where: and({ published: { equals: true } }, { services: { contains: serviceId } }),
+  })
+  return res.docs
+})
+
+export const getTestimonials = cache(async (locale: Locale, limit = 3): Promise<Testimonial[]> => {
+  const payload = await getPayloadClient()
+  const res = await payload.find({ collection: 'testimonials', locale, depth: 0, limit, where: verifiedOnly() })
   return res.docs
 })
 
@@ -153,3 +171,10 @@ export async function getAllRoutableDocs() {
     }),
   )
 }
+
+/** Redirection CMS pour un chemin donné (ex. /fr/ancien-slug). */
+export const findRedirect = cache(async (from: string): Promise<{ to: string; type?: string | null } | null> => {
+  const payload = await getPayloadClient()
+  const res = await payload.find({ collection: 'redirects', depth: 0, limit: 1, where: { from: { equals: from } } })
+  return res.docs[0] ?? null
+})

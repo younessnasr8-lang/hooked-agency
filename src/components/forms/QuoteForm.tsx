@@ -1,7 +1,7 @@
 'use client'
 
 import { useActionState, useEffect, useState } from 'react'
-import { ArrowUpRight, Briefcase, CheckCircle2, Mail, MessageSquare, Phone, User } from 'lucide-react'
+import { ArrowUpRight, Briefcase, Building2, CheckCircle2, Layers, Mail, MapPin, MessageSquare, Phone, User, Wallet } from 'lucide-react'
 import type { Dictionary } from '@/i18n/dictionaries'
 import type { Locale } from '@/i18n/config'
 import { submitQuote, type QuoteState } from '@/app/(frontend)/[locale]/actions'
@@ -10,13 +10,15 @@ type Props = {
   locale: Locale
   t: Dictionary['form']
   sectors: string[]
+  cities?: string[]
+  services?: string[]
   context: { sourcePage: string; pageType: string; city?: string; service?: string }
   title?: string
 }
 
 const UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'gclid'] as const
 
-export function QuoteForm({ locale, t, sectors, context, title }: Props) {
+export function QuoteForm({ locale, t, sectors, cities = [], services = [], context, title }: Props) {
   const [state, action, pending] = useActionState<QuoteState, FormData>(submitQuote, { status: 'idle' })
   const [renderedAt, setRenderedAt] = useState('0')
   const [attr, setAttr] = useState<Record<string, string>>({})
@@ -67,6 +69,46 @@ export function QuoteForm({ locale, t, sectors, context, title }: Props) {
           <span className="sr-only">{t.phone}</span>
           <Phone className="pointer-events-none absolute start-3 top-3.5 size-4 text-muted" aria-hidden="true" />
           <input name="phone" type="tel" required autoComplete="tel" placeholder={`${t.phone} *`} className={`${field} ${border('phone')}`} aria-invalid={!!err('phone')} dir="ltr" />
+        </label>
+        <label className="relative block">
+          <span className="sr-only">{t.company}</span>
+          <Building2 className="pointer-events-none absolute start-3 top-3.5 size-4 text-muted" aria-hidden="true" />
+          <input name="company" autoComplete="organization" placeholder={t.company} className={`${field} border-line`} />
+        </label>
+        {cities.length > 0 && (
+          <label className="relative block">
+            <span className="sr-only">{t.city}</span>
+            <MapPin className="pointer-events-none absolute start-3 top-3.5 size-4 text-muted" aria-hidden="true" />
+            <select name="cityWanted" defaultValue={context.city ?? ''} className={`${field} border-line appearance-none`}>
+              <option value="">{t.cityPlaceholder}</option>
+              {cities.map((c) => (
+                <option key={c}>{c}</option>
+              ))}
+              <option>{t.otherSector}</option>
+            </select>
+          </label>
+        )}
+        {services.length > 0 && (
+          <label className="relative block">
+            <span className="sr-only">{t.service}</span>
+            <Layers className="pointer-events-none absolute start-3 top-3.5 size-4 text-muted" aria-hidden="true" />
+            <select name="serviceWanted" defaultValue={context.service ?? ''} className={`${field} border-line appearance-none`}>
+              <option value="">{t.servicePlaceholder}</option>
+              {services.map((sv) => (
+                <option key={sv}>{sv}</option>
+              ))}
+            </select>
+          </label>
+        )}
+        <label className="relative block">
+          <span className="sr-only">{t.budget}</span>
+          <Wallet className="pointer-events-none absolute start-3 top-3.5 size-4 text-muted" aria-hidden="true" />
+          <select name="budget" defaultValue="" className={`${field} border-line appearance-none`}>
+            <option value="">{t.budgetPlaceholder}</option>
+            {t.budgets.map((b) => (
+              <option key={b}>{b}</option>
+            ))}
+          </select>
         </label>
         <label className="relative block">
           <span className="sr-only">{t.sector}</span>
