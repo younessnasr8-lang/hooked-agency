@@ -1,0 +1,51 @@
+name: Deploy staging
+
+# Déploie la branche develop sur le VPS (staging, noindex).
+# Secrets GitHub requis (Settings → Secrets and variables → Actions) :
+#   VPS_HOST       adresse IP ou nom du VPS Hostinger
+#   VPS_USER       utilisateur de déploiement (ex. deploy)
+#   VPS_SSH_KEY    clé privée SSH de cet utilisateur (format OpenSSH)
+#   VPS_PORT       port SSH (optionnel, 22 par défaut)
+
+on:
+  push:
+    branches: [develop]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-staging
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: staging
+    steps:
+      - name: Préparer la clé SSH
+        run: |
+          mkdir -p ~/.ssh
+          echo "${{ secrets.VPS_SSH_KEY }}" > ~/.ssh/id_deploy
+          chmod 600 ~/.ssh/id_deploy
+          ssh-keyscan -p "${{ secrets.VPS_PORT || 22 }}" "${{ secrets.VPS_HOST }}" >> ~/.ssh/known_hosts
+
+      - name: Mettre à jour et relancer l'application
+        run: |
+          ssh -i ~/.ssh/id_deploy -p "${{ secrets.VPS_PORT || 22 }}" "${{ secrets.VPS_USER }}@${{ secrets.VPS_HOST }}" '
+            set -e
+            cd /srv/hooked-staging
+            git fetch --quiet origin develop
+            git reset --hard origin/develop
+            docker compose --env-file .env.production up -d --build
+            docker image prune -f >/dev/null
+          '
+
+      - name: Vérifier que le site répond
+        run: |
+          ssh -i ~/.ssh/id_deploy -p "${{ secrets.VPS_PORT || 22 }}" "${{ secrets.VPS_USER }}@${{ secrets.VPS_HOST }}" '
+            for i in $(seq 1 30); do
+              code=$(curl -s -o /dev/null -w "%{http_code}" http://127.0.0.1:3010/fr || true)
+              [ "$code" = "200" ] && echo "OK $code" && exit 0
+              sleep 5
+            done
+            echo "Le site ne répond pas" && docker compose -f /srv/hooked-staging/docker-compose.yml logs --tail=80 app && exit 1
+          '
