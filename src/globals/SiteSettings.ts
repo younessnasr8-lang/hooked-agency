@@ -1,0 +1,126 @@
+import type { GlobalConfig } from 'payload'
+import { hasRole, type Role } from '../access/roles'
+import { revalidateGlobal } from '../lib/revalidate'
+
+export const AI_BOTS = [
+  { label: 'OAI-SearchBot (ChatGPT Search)', value: 'OAI-SearchBot' },
+  { label: 'ChatGPT-User (navigation ChatGPT)', value: 'ChatGPT-User' },
+  { label: 'GPTBot (entraînement OpenAI)', value: 'GPTBot' },
+  { label: 'PerplexityBot', value: 'PerplexityBot' },
+  { label: 'Google-Extended (Gemini)', value: 'Google-Extended' },
+  { label: 'ClaudeBot (Anthropic)', value: 'ClaudeBot' },
+  { label: 'Claude-SearchBot (Anthropic)', value: 'Claude-SearchBot' },
+  { label: 'Applebot-Extended', value: 'Applebot-Extended' },
+  { label: 'CCBot (Common Crawl)', value: 'CCBot' },
+] as const
+
+export const SiteSettings: GlobalConfig = {
+  slug: 'site-settings',
+  label: 'Paramètres du site',
+  admin: { group: 'Administration' },
+  access: {
+    read: () => true,
+    update: ({ req }) => hasRole(req.user as { roles?: Role[] }, 'admin'),
+  },
+  hooks: { afterChange: [revalidateGlobal] },
+  fields: [
+    {
+      type: 'tabs',
+      tabs: [
+        {
+          label: 'Entreprise (NAP)',
+          description: 'Ces informations alimentent le footer, le JSON-LD et llms.txt. Elles doivent être identiques à la fiche Google Business Profile.',
+          fields: [
+            { name: 'brandName', type: 'text', required: true, defaultValue: 'Hooked Agency' },
+            { name: 'legalName', type: 'text', required: true, defaultValue: 'Hooked Digital SARL' },
+            { name: 'tagline', type: 'text', localized: true },
+            { name: 'phone', type: 'text', label: 'Téléphone (format international)' },
+            { name: 'whatsapp', type: 'text', label: 'WhatsApp (format international, sans +)' },
+            { name: 'email', type: 'email' },
+            {
+              name: 'address',
+              type: 'group',
+              fields: [
+                { name: 'street', type: 'text', label: 'Rue / bâtiment' },
+                { name: 'office', type: 'text', label: 'Étage / bureau' },
+                { name: 'postalCode', type: 'text' },
+                { name: 'city', type: 'text', defaultValue: 'Casablanca' },
+                { name: 'country', type: 'text', defaultValue: 'MA' },
+              ],
+            },
+            { name: 'latitude', type: 'number', label: 'Latitude du bureau' },
+            { name: 'longitude', type: 'number', label: 'Longitude du bureau' },
+            { name: 'googleMapsUrl', type: 'text', label: 'Lien de la fiche Google Maps' },
+            { name: 'foundingYear', type: 'number' },
+            {
+              name: 'openingHours',
+              type: 'text',
+              label: 'Horaires (format schema.org, ex. Mo-Fr 09:00-18:00)',
+              defaultValue: 'Mo-Fr 09:00-18:00',
+            },
+            {
+              name: 'socials',
+              type: 'array',
+              label: 'Profils officiels (sameAs)',
+              fields: [
+                {
+                  name: 'network',
+                  type: 'select',
+                  required: true,
+                  options: ['linkedin', 'instagram', 'facebook', 'tiktok', 'youtube', 'x', 'clutch', 'sortlist', 'google'].map((v) => ({
+                    label: v,
+                    value: v,
+                  })),
+                },
+                { name: 'url', type: 'text', required: true },
+              ],
+            },
+          ],
+        },
+        {
+          label: 'Chiffres clés',
+          fields: [
+            {
+              name: 'stats',
+              type: 'array',
+              maxRows: 4,
+              fields: [
+                { name: 'value', type: 'text', required: true },
+                { name: 'label', type: 'text', required: true, localized: true },
+                {
+                  name: 'verified',
+                  type: 'checkbox',
+                  defaultValue: false,
+                  label: 'Chiffre vérifié (affiché en production)',
+                },
+              ],
+            },
+          ],
+        },
+        {
+          label: 'Robots & IA',
+          fields: [
+            {
+              name: 'allowedAiBots',
+              type: 'select',
+              hasMany: true,
+              label: 'Robots IA autorisés',
+              defaultValue: ['OAI-SearchBot', 'ChatGPT-User', 'PerplexityBot', 'Google-Extended', 'ClaudeBot', 'Claude-SearchBot'],
+              options: [...AI_BOTS],
+              admin: {
+                description:
+                  'Les robots non cochés reçoivent « Disallow: / ». Les robots de recherche (OAI-SearchBot, PerplexityBot, Claude-SearchBot) conditionnent les citations dans les réponses IA.',
+              },
+            },
+            {
+              name: 'llmsIntro',
+              type: 'textarea',
+              label: 'Présentation pour llms.txt',
+              localized: true,
+            },
+          ],
+        },
+      ],
+    },
+  ],
+}

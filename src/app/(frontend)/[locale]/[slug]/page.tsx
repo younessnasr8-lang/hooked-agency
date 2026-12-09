@@ -1,0 +1,144 @@
+import type { Metadata } from 'next'
+import { notFound } from 'next/navigation'
+import { isLocale, systemPages, type Locale, type SystemPageKey } from '@/i18n/config'
+import { getDictionary } from '@/i18n/dictionaries'
+import type { City, Service } from '@/payload-types'
+import { getAllSlugs, resolveSlug } from '@/lib/data'
+import { buildMetadata } from '@/lib/seo'
+import { alternatesForSystem, alternatesFromSlugs, pagePath } from '@/lib/urls'
+import { PageShell } from '@/components/layout/PageShell'
+import { CityTemplate } from '@/components/templates/CityTemplate'
+import { ServiceTemplate } from '@/components/templates/ServiceTemplate'
+import { CitiesIndexTemplate, QuoteTemplate, ServicesIndexTemplate } from '@/components/templates/SystemTemplates'
+
+export const revalidate = 300
+export const dynamicParams = true
+/** ISR : aucune page pré-rendue au build, chaque page est générée à la première visite puis mise en cache. */
+export function generateStaticParams() {
+  return []
+}
+
+type Params = Promise<{ locale: string; slug: string }>
+
+function decode(slug: string) {
+  try {
+    return decodeURIComponent(slug)
+  } catch {
+    return slug
+  }
+}
+
+function systemKey(locale: Locale, slug: string): SystemPageKey | undefined {
+  return (Object.keys(systemPages) as SystemPageKey[]).find((k) => systemPages[k][locale] === slug)
+}
+
+const SYSTEM_META: Record<SystemPageKey, Record<Locale, { title: string; description: string }>> = {
+  quote: {
+    fr: { title: 'Demander un devis | Hooked Agency', description: 'Décrivez votre projet de marketing digital : réponse sous 24h ouvrées avec une première recommandation.' },
+    en: { title: 'Get a quote | Hooked Agency', description: 'Describe your digital marketing project: reply within one business day with a first recommendation.' },
+    ar: { title: 'اطلب عرض سعر | Hooked Agency', description: 'صف مشروعك في التسويق الرقمي: رد خلال يوم عمل مع توصية أولى.' },
+  },
+  services: {
+    fr: { title: 'Services de marketing digital au Maroc | Hooked Agency', description: 'SEO & GEO, Google Ads, Meta Ads, réseaux sociaux, sites web, branding et IA : toutes nos expertises.' },
+    en: { title: 'Digital marketing services in Morocco | Hooked Agency', description: 'SEO & GEO, Google Ads, Meta Ads, social media, websites, branding and AI: all our expertise.' },
+    ar: { title: 'خدمات التسويق الرقمي في المغرب | Hooked Agency', description: 'تحسين محركات البحث، إعلانات Google وMeta، وسائل التواصل، المواقع، الهوية والذكاء الاصطناعي.' },
+  },
+  cities: {
+    fr: { title: 'Agence marketing digital dans les villes du Maroc | Hooked Agency', description: 'Basée à Casablanca, Hooked Agency accompagne les entreprises à Rabat, Marrakech, Tanger, Agadir et dans tout le Maroc.' },
+    en: { title: 'Digital marketing agency across Morocco | Hooked Agency', description: 'Based in Casablanca, Hooked Agency works with businesses in Rabat, Marrakech, Tangier, Agadir and across Morocco.' },
+    ar: { title: 'وكالة تسويق رقمي في مدن المغرب | Hooked Agency', description: 'من الدار البيضاء، نرافق الشركات في الرباط ومراكش وطنجة وأكادير وجميع أنحاء المغرب.' },
+  },
+}
+
+export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
+  const { locale, slug: raw } = await params
+  if (!isLocale(locale)) return {}
+  const slug = decode(raw)
+  const sys = systemKey(locale, slug)
+  if (sys) return buildMetadata({ locale, ...SYSTEM_META[sys][locale], path: pagePath(locale, slug), alternates: alternatesForSystem(sys) })
+
+  const r = await resolveSlug(locale, slug)
+  if (!r) return {}
+  const t = getDictionary(locale)
+  if (r.type === 'city') {
+    const c = r.doc
+    return buildMetadata({
+      locale,
+      title: c.seo?.title || `${t.city.eyebrow(c.name)} | Hooked Agency`,
+      description: c.seo?.description || c.intro,
+      path: pagePath(locale, slug),
+      alternates: alternatesFromSlugs(await getAllSlugs('cities', c.id)),
+      noindex: c.seo?.noindex,
+      image: c.seo?.ogImage || c.heroImage,
+    })
+  }
+  if (r.type === 'service') {
+    const s = r.doc
+    return buildMetadata({
+      locale,
+      title: s.seo?.title || `${s.h1 || s.title} | Hooked Agency`,
+      description: s.seo?.description || s.intro || s.cardDescription,
+      path: pagePath(locale, slug),
+      alternates: alternatesFromSlugs(await getAllSlugs('services', s.id)),
+      noindex: s.seo?.noindex,
+      image: s.seo?.ogImage,
+    })
+  }
+  const l = r.doc
+  return buildMetadata({
+    locale,
+    title: l.seo?.title || `${l.h1} | Hooked Agency`,
+    description: l.seo?.description || l.intro,
+    path: pagePath(locale, slug),
+    alternates: alternatesFromSlugs(await getAllSlugs('local-services', l.id)),
+    noindex: l.seo?.noindex,
+  })
+}
+
+export default async function SlugPage({ params }: { params: Params }) {
+  const { locale, slug: raw } = await params
+  if (!isLocale(locale)) notFound()
+  const slug = decode(raw)
+
+  const sys = systemKey(locale, slug)
+  if (sys) {
+    return (
+      <PageShell locale={locale} alternates={alternatesForSystem(sys)} active={sys === 'cities' ? 'cities' : sys === 'services' ? 'services' : undefined}>
+        {sys === 'quote' && <QuoteTemplate locale={locale} />}
+        {sys === 'services' && <ServicesIndexTemplate locale={locale} />}
+        {sys === 'cities' && <CitiesIndexTemplate locale={locale} />}
+      </PageShell>
+    )
+  }
+
+  const r = await resolveSlug(locale, slug)
+  if (!r) notFound()
+
+  if (r.type === 'city') {
+    return (
+      <PageShell locale={locale} alternates={alternatesFromSlugs(await getAllSlugs('cities', r.doc.id))} active="cities">
+        <CityTemplate locale={locale} city={r.doc} />
+      </PageShell>
+    )
+  }
+  if (r.type === 'service') {
+    return (
+      <PageShell locale={locale} alternates={alternatesFromSlugs(await getAllSlugs('services', r.doc.id))} active="services">
+        <ServiceTemplate locale={locale} service={r.doc} />
+      </PageShell>
+    )
+  }
+  const l = r.doc
+  const service = l.service as Service
+  const city = l.city as City
+  if (typeof service !== 'object' || typeof city !== 'object') notFound()
+  return (
+    <PageShell locale={locale} alternates={alternatesFromSlugs(await getAllSlugs('local-services', l.id))} active="services">
+      <ServiceTemplate
+        locale={locale}
+        service={service}
+        local={{ slug: l.slug, h1: l.h1, intro: l.intro, localContent: l.localContent, city, faqs: l.faqs }}
+      />
+    </PageShell>
+  )
+}

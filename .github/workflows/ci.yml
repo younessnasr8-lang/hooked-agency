@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [develop, main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: hooked
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      DATABASE_URL: postgres://postgres:postgres@localhost:5432/hooked
+      PAYLOAD_SECRET: ci-secret-not-used-in-prod
+      NEXT_PUBLIC_SITE_URL: http://localhost:3000
+      SITE_INDEXABLE: 'false'
+      CONTENT_PREVIEW: 'true'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npx payload migrate
+      - run: npm run seed
+      - run: npm run build
+      - name: Tests E2E (formulaire, SEO)
+        run: |
+          npx playwright install --with-deps chromium
+          cp -r public .next/standalone/ && cp -r .next/static .next/standalone/.next/
+          (cd .next/standalone && PORT=3000 node server.js &) && sleep 8
+          npx playwright test tests/lead.spec.ts

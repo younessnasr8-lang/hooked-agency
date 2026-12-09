@@ -1,0 +1,33 @@
+# Progression — 9 décembre 2026 (v0.1.0)
+
+## Terminé
+- Projet Next.js 16.5 + Payload 3.95 + PostgreSQL 16, TypeScript strict, Tailwind v4.
+- CMS Hooked OS : services, villes, secteurs, services × villes, études de cas, clients, témoignages, articles,
+  médias, leads, utilisateurs (7 rôles), paramètres du site. Brouillons, versions, localisation FR/EN/AR.
+- Templates : homepage, page ville (maquette Casablanca/Marrakech), page service (sections activables),
+  service × ville, devis, index services, index villes, 404.
+- Design system fidèle aux maquettes ; arabe RTL complet ; responsive 1440 / 768 / 390.
+- SEO/GEO : metadata, hreflang réciproque, sitemaps segmentés, robots.txt + robots IA pilotés par le CMS,
+  llms.txt, JSON-LD (Organization, ProfessionalService, WebSite, Breadcrumb, Service, FAQ).
+- Formulaire de devis → lead avec attribution (page, ville, service, UTM, gclid), anti-spam, webhook optionnel.
+- Garde-fous : contenus non vérifiés invisibles en production ; services × villes non publiables sans contrôle qualité ;
+  staging en noindex.
+- Migration initiale, seed, Dockerfile, docker-compose, vhost Nginx, CI GitHub Actions, documentation.
+
+## En cours / restant
+Voir TASKS.md et ROADMAP.md (semaines 2 à 8).
+
+## Tests effectués
+Voir TESTING.md (typecheck, build, migrations, prod standalone, E2E formulaire + SEO, 18 captures).
+
+## Bugs connus / limites
+- Visuels hero et villes : compositions de marque en attendant les photos.
+- Menus « Agence », « Références », « Ressources » des maquettes non affichés (pages pas encore créées).
+- Mot de passe oublié : pas d'adaptateur email (écrit en console).
+- Image Docker non construite dans l'environnement de dev (accès Docker Hub indisponible).
+
+## Blocages
+Repo GitHub, NAP à confirmer, contenus de preuve à valider.
+
+## Prochaines actions
+Pousser sur GitHub dès réception du nom du repo, puis semaine 2.

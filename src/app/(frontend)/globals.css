@@ -1,0 +1,127 @@
+@import 'tailwindcss';
+
+/* ============================================================
+   Hooked Agency — Design tokens (source : palette officielle du brief)
+   ============================================================ */
+@theme {
+  --color-hooked: #333498; /* Hooked Blue */
+  --color-midnight: #0b0b2b; /* Midnight */
+  --color-midnight-2: #14124a;
+  --color-violet: #6236f5; /* Electric Violet */
+  --color-violet-light: #8b6cff;
+  --color-lavande: #ede9ff; /* Lavande */
+  --color-ice: #f7f8fc; /* Ice White */
+  --color-ink: #0b0b2b;
+  --color-muted: #5b5e7a;
+  --color-line: #e6e4f4;
+
+  --font-sans: 'Inter Variable', 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-arabic: 'IBM Plex Sans Arabic', 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+
+  --radius-card: 1.25rem;
+  --radius-panel: 1.75rem;
+
+  --shadow-card: 0 1px 2px rgb(11 11 43 / 0.04), 0 8px 24px -12px rgb(51 52 152 / 0.18);
+  --shadow-glow: 0 10px 40px -10px rgb(98 54 245 / 0.65);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-white font-sans text-ink antialiased;
+  }
+  html[dir='rtl'] body {
+    font-family: var(--font-arabic);
+  }
+  ::selection {
+    background: var(--color-violet);
+    color: white;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-violet);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-[1200px] px-5 sm:px-8;
+  }
+
+  /* Texte en dégradé violet (mots clés des titres) */
+  .text-gradient {
+    background: linear-gradient(95deg, #a48bff 0%, #7b5cff 45%, #6236f5 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .text-gradient-dark {
+    background: linear-gradient(95deg, #6236f5 0%, #333498 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Fonds sombres de marque */
+  .bg-hero {
+    background:
+      radial-gradient(60% 80% at 85% 20%, rgb(98 54 245 / 0.45) 0%, transparent 60%),
+      radial-gradient(50% 60% at 10% 100%, rgb(51 52 152 / 0.55) 0%, transparent 70%),
+      linear-gradient(180deg, #0b0b2b 0%, #120f3d 100%);
+  }
+  .bg-panel {
+    background:
+      radial-gradient(70% 120% at 0% 0%, rgb(98 54 245 / 0.35) 0%, transparent 60%),
+      linear-gradient(135deg, #14124a 0%, #0b0b2b 100%);
+  }
+  .bg-cta {
+    background:
+      radial-gradient(60% 140% at 15% 50%, rgb(139 108 255 / 0.55) 0%, transparent 60%),
+      linear-gradient(110deg, #2a1f86 0%, #1a1462 45%, #0b0b2b 100%);
+  }
+  .bg-soft {
+    background: linear-gradient(180deg, #ffffff 0%, var(--color-ice) 100%);
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-3 text-xs font-semibold tracking-[0.18em] text-violet uppercase;
+  }
+  html[dir='rtl'] .eyebrow {
+    letter-spacing: 0;
+  }
+  .eyebrow-line::before,
+  .eyebrow-line::after {
+    content: '';
+    @apply h-px w-10 bg-violet/60;
+  }
+
+  .card {
+    @apply rounded-[var(--radius-card)] border border-line bg-white shadow-[var(--shadow-card)] transition duration-300;
+  }
+  .card-hover {
+    @apply hover:-translate-y-0.5 hover:border-violet/40 hover:shadow-[0_18px_40px_-18px_rgb(98_54_245/0.35)];
+  }
+
+  .glass {
+    @apply border border-white/15 bg-white/[0.06] backdrop-blur-md;
+  }
+
+  /* Flèches : retournées automatiquement en RTL */
+  html[dir='rtl'] .flip-rtl {
+    transform: scaleX(-1);
+  }
+}

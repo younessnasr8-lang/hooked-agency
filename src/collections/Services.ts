@@ -1,0 +1,119 @@
+import type { CollectionConfig } from 'payload'
+import { canEditContent, canManageContent, publicRead } from '../access/roles'
+import { faqField, iconField, seoGroup, slugField } from '../fields/common'
+import { revalidateAfterChange, revalidateAfterDelete } from '../lib/revalidate'
+
+export const SERVICE_CATEGORIES = [
+  { label: 'Marketing et stratégie', value: 'strategy' },
+  { label: 'Référencement et visibilité', value: 'seo' },
+  { label: 'Publicité digitale', value: 'ads' },
+  { label: 'Réseaux sociaux', value: 'social' },
+  { label: 'Développement web', value: 'web' },
+  { label: 'Branding et audiovisuel', value: 'brand' },
+  { label: 'IA et technologie', value: 'ai' },
+] as const
+
+export const Services: CollectionConfig = {
+  slug: 'services',
+  labels: { singular: 'Service', plural: 'Services' },
+  admin: {
+    useAsTitle: 'title',
+    group: 'Pages commerciales',
+    defaultColumns: ['title', 'category', 'featured', '_status'],
+    description: 'Une page nationale par service. Fusionner les services dont l’intention de recherche est identique.',
+  },
+  versions: { drafts: true, maxPerDoc: 30 },
+  access: { read: publicRead, create: canManageContent, update: canEditContent, delete: canManageContent },
+  hooks: { afterChange: [revalidateAfterChange], afterDelete: [revalidateAfterDelete] },
+  defaultSort: 'order',
+  fields: [
+    { name: 'title', type: 'text', required: true, localized: true, label: 'Nom du service (menu, cartes)' },
+    slugField(),
+    { name: 'category', type: 'select', required: true, options: [...SERVICE_CATEGORIES], admin: { position: 'sidebar' } },
+    iconField,
+    { name: 'order', type: 'number', defaultValue: 100, admin: { position: 'sidebar' } },
+    {
+      name: 'featured',
+      type: 'checkbox',
+      label: 'Afficher sur la homepage et les pages villes',
+      defaultValue: false,
+      admin: { position: 'sidebar' },
+    },
+    {
+      type: 'tabs',
+      tabs: [
+        {
+          label: 'Contenu',
+          fields: [
+            { name: 'cardDescription', type: 'textarea', required: true, localized: true, label: 'Description courte (cartes)' },
+            { name: 'h1', type: 'text', localized: true, label: 'H1 de la page' },
+            { name: 'intro', type: 'textarea', localized: true, label: 'Proposition de valeur (sous le H1)' },
+            {
+              name: 'problems',
+              type: 'array',
+              localized: true,
+              label: 'Problématiques clients',
+              fields: [
+                { name: 'title', type: 'text', required: true },
+                { name: 'text', type: 'textarea' },
+              ],
+            },
+            {
+              name: 'deliverables',
+              type: 'array',
+              localized: true,
+              label: 'Livrables',
+              fields: [{ name: 'item', type: 'text', required: true }],
+            },
+            {
+              name: 'methodology',
+              type: 'array',
+              localized: true,
+              label: 'Méthodologie (étapes)',
+              fields: [
+                { name: 'title', type: 'text', required: true },
+                { name: 'text', type: 'textarea' },
+              ],
+            },
+            {
+              name: 'pricingNote',
+              type: 'textarea',
+              localized: true,
+              label: 'Tarifs indicatifs',
+              admin: { description: 'Laisser vide si aucune fourchette validée.' },
+            },
+            faqField,
+          ],
+        },
+        {
+          label: 'Maillage',
+          fields: [
+            { name: 'relatedServices', type: 'relationship', relationTo: 'services', hasMany: true, label: 'Services complémentaires' },
+            { name: 'sectors', type: 'relationship', relationTo: 'sectors', hasMany: true, label: 'Secteurs concernés' },
+          ],
+        },
+        {
+          label: 'Sections',
+          description: 'Activer ou désactiver chaque section de la page.',
+          fields: [
+            {
+              name: 'sections',
+              type: 'group',
+              label: false,
+              fields: [
+                { name: 'problems', type: 'checkbox', defaultValue: true, label: 'Problématiques' },
+                { name: 'deliverables', type: 'checkbox', defaultValue: true, label: 'Livrables' },
+                { name: 'methodology', type: 'checkbox', defaultValue: true, label: 'Méthodologie' },
+                { name: 'cities', type: 'checkbox', defaultValue: true, label: 'Villes desservies' },
+                { name: 'related', type: 'checkbox', defaultValue: true, label: 'Services complémentaires' },
+                { name: 'faq', type: 'checkbox', defaultValue: true, label: 'FAQ' },
+                { name: 'form', type: 'checkbox', defaultValue: true, label: 'Formulaire de devis' },
+              ],
+            },
+          ],
+        },
+        { label: 'SEO', fields: [seoGroup] },
+      ],
+    },
+  ],
+}

@@ -1,0 +1,137 @@
+import Link from 'next/link'
+import { Mail, MapPin, Phone } from 'lucide-react'
+import type { Locale } from '@/i18n/config'
+import { getDictionary } from '@/i18n/dictionaries'
+import type { City, Service, SiteSetting } from '@/payload-types'
+import { homePath, pagePath, systemPath } from '@/lib/urls'
+import { Logo } from '../brand/Brand'
+import { Button } from '../ui/Button'
+
+const SOCIAL_LABEL: Record<string, string> = {
+  linkedin: 'in',
+  instagram: 'IG',
+  facebook: 'f',
+  tiktok: 'TT',
+  youtube: 'YT',
+  x: 'X',
+  clutch: 'C',
+  sortlist: 'S',
+  google: 'G',
+}
+
+export function Footer({ locale, settings, services, cities }: { locale: Locale; settings: SiteSetting; services: Service[]; cities: City[] }) {
+  const t = getDictionary(locale)
+  const a = settings.address
+  const year = new Date().getFullYear()
+  return (
+    <footer className="bg-midnight text-white/75">
+      <div className="container-x grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
+        <div>
+          <Logo href={homePath(locale)} />
+          <p className="mt-4 max-w-xs text-sm leading-relaxed">{t.common.footerAbout}</p>
+          {settings.socials && settings.socials.length > 0 && (
+            <ul className="mt-5 flex gap-2">
+              {settings.socials.map((s) => (
+                <li key={s.id ?? s.url}>
+                  <a
+                    href={s.url}
+                    rel="me noopener"
+                    target="_blank"
+                    className="grid size-9 place-items-center rounded-full border border-white/20 text-xs font-bold text-white hover:bg-violet"
+                    aria-label={s.network}
+                  >
+                    {SOCIAL_LABEL[s.network] ?? s.network}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+
+        <nav aria-label={t.nav.services}>
+          <p className="mb-3 font-semibold text-white">{t.nav.services}</p>
+          <ul className="space-y-2 text-sm">
+            {services.filter((s) => s.featured).slice(0, 8).map((s) => (
+              <li key={s.id}>
+                <Link href={pagePath(locale, s.slug)} className="hover:text-white">
+                  {s.title}
+                </Link>
+              </li>
+            ))}
+            <li>
+              <Link href={systemPath(locale, 'services')} className="text-violet-light hover:text-white">
+                {t.nav.allServices}
+              </Link>
+            </li>
+          </ul>
+        </nav>
+
+        <nav aria-label={t.nav.cities}>
+          <p className="mb-3 font-semibold text-white">{t.nav.cities}</p>
+          <ul className="space-y-2 text-sm">
+            {cities.map((c) => (
+              <li key={c.id}>
+                <Link href={pagePath(locale, c.slug)} className="hover:text-white">
+                  {t.city.eyebrow(c.name)}
+                </Link>
+              </li>
+            ))}
+            <li>
+              <Link href={systemPath(locale, 'cities')} className="text-violet-light hover:text-white">
+                {t.nav.allCities}
+              </Link>
+            </li>
+          </ul>
+        </nav>
+
+        <div>
+          <p className="mb-3 font-semibold text-white">{t.nav.contact}</p>
+          {/* NAP : doit rester identique à la fiche Google Business Profile */}
+          <address className="space-y-3 text-sm not-italic">
+            {a?.street && (
+              <p className="flex gap-2">
+                <MapPin className="mt-0.5 size-4 shrink-0 text-violet-light" aria-hidden="true" />
+                <span>
+                  {[a.street, a.office].filter(Boolean).join(', ')}
+                  <br />
+                  {[a.postalCode, a.city].filter(Boolean).join(' ')}
+                </span>
+              </p>
+            )}
+            {settings.phone && (
+              <p className="flex gap-2">
+                <Phone className="size-4 shrink-0 text-violet-light" aria-hidden="true" />
+                <a href={`tel:${settings.phone.replace(/\s/g, '')}`} dir="ltr" className="hover:text-white">
+                  {settings.phone}
+                </a>
+              </p>
+            )}
+            {settings.email && (
+              <p className="flex gap-2">
+                <Mail className="size-4 shrink-0 text-violet-light" aria-hidden="true" />
+                <a href={`mailto:${settings.email}`} className="hover:text-white">
+                  {settings.email}
+                </a>
+              </p>
+            )}
+          </address>
+          <Button href={systemPath(locale, 'quote')} variant="outline-light" size="sm" className="mt-5">
+            {t.nav.quote}
+          </Button>
+        </div>
+      </div>
+      <div className="border-t border-white/10">
+        <div className="container-x flex flex-col gap-3 py-5 text-xs sm:flex-row sm:items-center sm:justify-between">
+          <p>
+            © {year} {settings.brandName} — {settings.legalName}. {t.common.allRightsReserved}
+          </p>
+          <p className="flex gap-5">
+            <span>{t.common.legal}</span>
+            <span>{t.common.privacy}</span>
+            <span>{t.common.cookies}</span>
+          </p>
+        </div>
+      </div>
+    </footer>
+  )
+}
