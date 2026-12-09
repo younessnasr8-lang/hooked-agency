@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import { CalendarCheck, MessageCircle, Receipt } from 'lucide-react'
 import type { Locale } from '@/i18n/config'
 import { getDictionary } from '@/i18n/dictionaries'
@@ -6,7 +7,7 @@ import { getCaseStudies, getCities, getClients, getLocalServicesForCity, getSect
 import { breadcrumbJsonLd, faqJsonLd, organizationJsonLd } from '@/lib/seo'
 import { homePath, pagePath, systemPath } from '@/lib/urls'
 import { Hero } from '../sections/Hero'
-import { Breadcrumbs, CaseStudyBanner, ClientsBar, ExploreLinks, FAQ, SectorsBand, StatsRow } from '../sections/Sections'
+import { Breadcrumbs, CaseStudyBanner, ClientsBar, ExploreLinks, FAQ, MethodSteps, SectorsBand, StatsRow, WhyHooked } from '../sections/Sections'
 import { ServiceCards } from '../sections/Sections'
 import { Button, SectionHeading } from '../ui/Button'
 import { QuoteForm } from '../forms/QuoteForm'
@@ -82,6 +83,17 @@ export async function CityTemplate({ locale, city }: { locale: Locale; city: Cit
             <p className="eyebrow">{t.city.eyebrow(city.name)}</p>
             <p className="mt-4 text-[17px] leading-relaxed whitespace-pre-line text-ink/85">{city.localContext}</p>
             <p className="mt-4 text-sm text-muted">{city.isHeadquarters ? t.city.basedIn : t.city.servesFrom(city.name)}</p>
+            {localServices.length > 0 && (
+              <ul className="mt-5 flex flex-wrap gap-2">
+                {localServices.map((ls) => (
+                  <li key={ls.id}>
+                    <Link href={pagePath(locale, ls.slug)} className="inline-block rounded-full border border-violet/40 px-4 py-1.5 text-sm font-medium text-violet hover:bg-violet hover:text-white">
+                      {ls.h1}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            )}
           </div>
           {city.areas && city.areas.length > 0 && (
             <ul className="flex flex-wrap content-start gap-2">
@@ -97,6 +109,8 @@ export async function CityTemplate({ locale, city }: { locale: Locale; city: Cit
 
       <SectorsBand locale={locale} sectors={sectors} eyebrow={t.city.sectorsEyebrow(city.name)} />
       <CaseStudyBanner locale={locale} study={cases[0]} />
+      <MethodSteps locale={locale} />
+      <WhyHooked locale={locale} city={city.name} />
       <ExploreLinks locale={locale} cities={cities} currentCityId={city.id} />
       <FAQ locale={locale} faqs={city.faqs} />
 

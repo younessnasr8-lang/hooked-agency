@@ -127,6 +127,30 @@ const fr = {
   },
   servicesIndex: { title: 'Nos services de marketing digital', lead: 'Toutes nos expertises, de la stratégie à la technologie.' },
   citiesIndex: { title: 'Nos villes au Maroc', lead: 'Basés à Casablanca, nous accompagnons les entreprises dans tout le Maroc.' },
+  why: {
+    eyebrow: 'Pourquoi Hooked Agency',
+    title: 'Une équipe 360° orientée résultats',
+    cityTitleA: 'Une agence marketing locale,',
+    cityTitleB: 'la puissance d’un partenaire national',
+    points: [
+      { title: 'Une expertise multisectorielle', text: 'Stratégie, acquisition, contenu et technologie réunis dans une même équipe.' },
+      { title: 'Une équipe réactive et proche de vous', text: 'Un interlocuteur dédié, des points réguliers et des réponses rapides.' },
+      { title: 'Une approche 360° orientée résultats', text: 'Des objectifs chiffrés, un suivi des leads et un reporting transparent.' },
+      { title: 'SEO, GEO et IA intégrés', text: 'Votre visibilité travaillée sur Google, Google Maps et les moteurs IA.' },
+    ],
+  },
+  method: {
+    eyebrow: 'Notre méthode',
+    title: 'Cinq étapes pour passer du diagnostic aux résultats',
+    steps: [
+      { title: 'Audit', text: 'Analyse de votre présence digitale, de vos concurrents et de vos données.' },
+      { title: 'Stratégie', text: 'Objectifs chiffrés, priorités et plan d’action sur 90 jours.' },
+      { title: 'Création', text: 'Production des contenus, campagnes, pages ou outils.' },
+      { title: 'Optimisation', text: 'Tests, ajustements et amélioration continue.' },
+      { title: 'Suivi', text: 'Reporting clair et points réguliers avec votre équipe.' },
+    ],
+  },
+  extra: { sectorsTitle: 'Secteurs concernés', casesTitle: 'Projets liés à ce service' },
   notFound: { title: 'Page introuvable', text: 'Cette page n’existe pas ou a été déplacée.', back: 'Retour à l’accueil' },
 }
 
@@ -259,6 +283,30 @@ const en: Dict = {
   },
   servicesIndex: { title: 'Our digital marketing services', lead: 'All our expertise, from strategy to technology.' },
   citiesIndex: { title: 'Our cities in Morocco', lead: 'Based in Casablanca, we work with businesses across Morocco.' },
+  why: {
+    eyebrow: 'Why Hooked Agency',
+    title: 'A results-driven 360° team',
+    cityTitleA: 'A local marketing agency,',
+    cityTitleB: 'with the strength of a national partner',
+    points: [
+      { title: 'Multi-industry expertise', text: 'Strategy, acquisition, content and technology in one team.' },
+      { title: 'A responsive team close to you', text: 'A dedicated contact, regular check-ins and fast answers.' },
+      { title: 'A results-driven 360° approach', text: 'Measurable goals, lead tracking and transparent reporting.' },
+      { title: 'SEO, GEO and AI built in', text: 'Your visibility worked on Google, Google Maps and AI engines.' },
+    ],
+  },
+  method: {
+    eyebrow: 'Our method',
+    title: 'Five steps from diagnosis to results',
+    steps: [
+      { title: 'Audit', text: 'Review of your digital presence, competitors and data.' },
+      { title: 'Strategy', text: 'Measurable goals, priorities and a 90-day action plan.' },
+      { title: 'Build', text: 'Production of content, campaigns, pages or tools.' },
+      { title: 'Optimisation', text: 'Testing, adjustments and continuous improvement.' },
+      { title: 'Reporting', text: 'Clear reporting and regular check-ins with your team.' },
+    ],
+  },
+  extra: { sectorsTitle: 'Industries served', casesTitle: 'Projects related to this service' },
   notFound: { title: 'Page not found', text: 'This page does not exist or has moved.', back: 'Back to home' },
 }
 
@@ -389,6 +437,30 @@ const ar: Dict = {
   },
   servicesIndex: { title: 'خدماتنا في التسويق الرقمي', lead: 'جميع خبراتنا، من الاستراتيجية إلى التكنولوجيا.' },
   citiesIndex: { title: 'مدننا في المغرب', lead: 'من مقرنا في الدار البيضاء، نرافق الشركات في جميع أنحاء المغرب.' },
+  why: {
+    eyebrow: 'لماذا Hooked Agency',
+    title: 'فريق 360° موجه نحو النتائج',
+    cityTitleA: 'وكالة تسويق محلية،',
+    cityTitleB: 'بقوة شريك وطني',
+    points: [
+      { title: 'خبرة متعددة القطاعات', text: 'الاستراتيجية والاستقطاب والمحتوى والتكنولوجيا في فريق واحد.' },
+      { title: 'فريق متجاوب وقريب منك', text: 'محاور مخصص ولقاءات منتظمة وأجوبة سريعة.' },
+      { title: 'مقاربة 360° موجهة نحو النتائج', text: 'أهداف قابلة للقياس وتتبع للعملاء وتقارير شفافة.' },
+      { title: 'السيو والظهور في الذكاء الاصطناعي', text: 'ظهورك على Google وخرائط Google ومحركات الذكاء الاصطناعي.' },
+    ],
+  },
+  method: {
+    eyebrow: 'منهجيتنا',
+    title: 'خمس مراحل من التشخيص إلى النتائج',
+    steps: [
+      { title: 'التشخيص', text: 'تحليل حضورك الرقمي ومنافسيك وبياناتك.' },
+      { title: 'الاستراتيجية', text: 'أهداف قابلة للقياس وأولويات وخطة عمل لمدة 90 يوماً.' },
+      { title: 'الإنتاج', text: 'إنتاج المحتوى والحملات والصفحات أو الأدوات.' },
+      { title: 'التحسين', text: 'اختبارات وتعديلات وتحسين مستمر.' },
+      { title: 'المتابعة', text: 'تقارير واضحة ولقاءات منتظمة مع فريقك.' },
+    ],
+  },
+  extra: { sectorsTitle: 'القطاعات المعنية', casesTitle: 'مشاريع مرتبطة بهذه الخدمة' },
   notFound: { title: 'الصفحة غير موجودة', text: 'هذه الصفحة غير موجودة أو تم نقلها.', back: 'العودة إلى الرئيسية' },
 }
 

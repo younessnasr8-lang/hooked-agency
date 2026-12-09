@@ -1,4 +1,4 @@
-# Progression — 9 décembre 2026 (v0.1.0)
+# Progression — 9 décembre 2026 (v0.2.0)
 
 ## Terminé
 - Projet Next.js 16.5 + Payload 3.95 + PostgreSQL 16, TypeScript strict, Tailwind v4.
@@ -13,6 +13,9 @@
 - Garde-fous : contenus non vérifiés invisibles en production ; services × villes non publiables sans contrôle qualité ;
   staging en noindex.
 - Migration initiale, seed, Dockerfile, docker-compose, vhost Nginx, CI GitHub Actions, documentation.
+
+- v0.2.0 : service Agence de communication, page Communication × Casablanca (brouillon), contenus enrichis
+  (14 services, 6 villes), sections Pourquoi Hooked / méthode / secteurs / cas liés, maillage géographique.
 
 ## En cours / restant
 Voir TASKS.md et ROADMAP.md (semaines 2 à 8).

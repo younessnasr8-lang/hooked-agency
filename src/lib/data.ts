@@ -58,6 +58,18 @@ export const getCaseStudies = cache(async (locale: Locale, cityId?: number, limi
   return res.docs
 })
 
+export const getCaseStudiesForService = cache(async (locale: Locale, serviceId: number, limit = 3): Promise<CaseStudy[]> => {
+  const payload = await getPayloadClient()
+  const res = await payload.find({
+    collection: 'case-studies',
+    locale,
+    depth: 1,
+    limit,
+    where: and(published, verifiedOnly(), { services: { contains: serviceId } }),
+  })
+  return res.docs
+})
+
 export const getPosts = cache(async (locale: Locale, limit = 3): Promise<Post[]> => {
   const payload = await getPayloadClient()
   const res = await payload.find({ collection: 'posts', locale, depth: 1, limit, sort: '-publishedAt', where: published })
@@ -72,6 +84,18 @@ export const getLocalServicesForCity = cache(async (locale: Locale, cityId: numb
     depth: 0,
     limit: 100,
     where: and(published, { city: { equals: cityId } }),
+  })
+  return res.docs
+})
+
+export const getLocalServicesForService = cache(async (locale: Locale, serviceId: number): Promise<LocalService[]> => {
+  const payload = await getPayloadClient()
+  const res = await payload.find({
+    collection: 'local-services',
+    locale,
+    depth: 0,
+    limit: 100,
+    where: and(published, { service: { equals: serviceId } }),
   })
   return res.docs
 })

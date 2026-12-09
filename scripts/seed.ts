@@ -14,6 +14,7 @@ import 'dotenv/config'
 import { randomBytes } from 'crypto'
 import { getPayload } from 'payload'
 import config from '../src/payload.config'
+import { CITY_FAQS, SERVICE_EXTRA } from './content'
 
 type L3 = { fr: string; en: string; ar: string }
 type Loc = 'fr' | 'en' | 'ar'
@@ -368,7 +369,139 @@ const SERVICES: SeedService[] = [
       en: 'A clear, consistent identity across every touchpoint, from logo to website.',
       ar: 'هوية واضحة ومتسقة على جميع الوسائط، من الشعار إلى الموقع.',
     },
-    related: ['video', 'social', 'web'],
+    related: ['communication', 'video', 'social'],
+  },
+  {
+    key: 'communication',
+    category: 'strategy',
+    icon: 'megaphone',
+    featured: false,
+    order: 15,
+    title: { fr: 'Agence de communication', en: 'Communication agency', ar: 'وكالة التواصل' },
+    slug: { fr: 'agence-de-communication', en: 'communication-agency', ar: 'وكالة-التواصل' },
+    card: {
+      fr: 'Stratégie de communication, campagnes 360°, relations presse et événementiel',
+      en: 'Communication strategy, 360° campaigns, PR and events',
+      ar: 'استراتيجية التواصل وحملات 360° والعلاقات الإعلامية والفعاليات',
+    },
+    h1: {
+      fr: 'Agence de communication au Maroc : stratégie, campagnes et image de marque',
+      en: 'Communication agency in Morocco: strategy, campaigns and brand image',
+      ar: 'وكالة تواصل في المغرب: الاستراتيجية والحملات وصورة العلامة',
+    },
+    intro: {
+      fr: 'Nous construisons et diffusons le message de votre marque sur tous les canaux : digital, presse, événements et supports imprimés, avec une stratégie cohérente et mesurable.',
+      en: 'We craft and spread your brand message across every channel: digital, press, events and print, with a consistent and measurable strategy.',
+      ar: 'نبني رسالة علامتك وننشرها عبر جميع القنوات: الرقمية والصحافة والفعاليات والمطبوعات، باستراتيجية متسقة وقابلة للقياس.',
+    },
+    problems: {
+      fr: [
+        { title: 'Une image floue', text: 'Votre marque ne dit pas clairement qui vous êtes ni pourquoi vous choisir.' },
+        { title: 'Des actions dispersées', text: 'Réseaux sociaux, presse, salons et publicité avancent sans fil conducteur.' },
+        { title: 'Peu de notoriété', text: 'Vos prospects ne vous connaissent pas, ou connaissent mieux vos concurrents.' },
+      ],
+      en: [
+        { title: 'A blurry image', text: 'Your brand does not clearly say who you are or why to choose you.' },
+        { title: 'Scattered efforts', text: 'Social media, press, trade shows and ads move forward with no common thread.' },
+        { title: 'Low awareness', text: 'Prospects do not know you, or know your competitors better.' },
+      ],
+      ar: [
+        { title: 'صورة غير واضحة', text: 'علامتك لا تقول بوضوح من أنت ولماذا يختارك العملاء.' },
+        { title: 'جهود متفرقة', text: 'وسائل التواصل والصحافة والمعارض والإعلانات تسير دون خيط ناظم.' },
+        { title: 'شهرة ضعيفة', text: 'العملاء المحتملون لا يعرفونك، أو يعرفون منافسيك أكثر.' },
+      ],
+    },
+    deliverables: {
+      fr: [
+        'Plateforme de marque et stratégie de communication',
+        'Plan de communication annuel multicanal',
+        'Campagnes 360° (digital, affichage, radio, print)',
+        'Relations presse et communiqués',
+        'Communication événementielle (lancements, salons, conférences)',
+        'Supports imprimés et kits de marque',
+      ],
+      en: [
+        'Brand platform and communication strategy',
+        'Annual multichannel communication plan',
+        '360° campaigns (digital, outdoor, radio, print)',
+        'Press relations and press releases',
+        'Event communication (launches, trade shows, conferences)',
+        'Print materials and brand kits',
+      ],
+      ar: [
+        'منصة العلامة واستراتيجية التواصل',
+        'خطة تواصل سنوية متعددة القنوات',
+        'حملات 360° (رقمي، لوحات إعلانية، إذاعة، مطبوعات)',
+        'العلاقات الإعلامية والبلاغات الصحفية',
+        'التواصل في الفعاليات (إطلاق المنتجات، المعارض، المؤتمرات)',
+        'المطبوعات وأدوات الهوية',
+      ],
+    },
+    faqs: {
+      fr: [
+        {
+          question: 'Quelle différence entre une agence de communication et une agence marketing digital ?',
+          answer:
+            'L’agence de communication travaille l’image et le message de la marque sur tous les canaux, y compris hors ligne (presse, événements, print). L’agence marketing digital se concentre sur l’acquisition en ligne : SEO, publicité, réseaux sociaux. Hooked Agency réunit les deux.',
+        },
+        {
+          question: 'Accompagnez-vous les lancements de marque ou de produit ?',
+          answer: 'Oui : stratégie, identité, plan de lancement, relations presse, événement et campagne digitale, coordonnés par une même équipe.',
+        },
+      ],
+      en: [
+        {
+          question: 'What is the difference between a communication agency and a digital marketing agency?',
+          answer:
+            'A communication agency shapes the brand’s image and message on every channel, including offline (press, events, print). A digital marketing agency focuses on online acquisition: SEO, ads, social media. Hooked Agency does both.',
+        },
+        {
+          question: 'Do you support brand or product launches?',
+          answer: 'Yes: strategy, identity, launch plan, press relations, event and digital campaign, coordinated by one team.',
+        },
+      ],
+      ar: [
+        {
+          question: 'ما الفرق بين وكالة التواصل ووكالة التسويق الرقمي؟',
+          answer:
+            'تعمل وكالة التواصل على صورة العلامة ورسالتها في جميع القنوات بما فيها غير الرقمية (الصحافة، الفعاليات، المطبوعات)، بينما تركز وكالة التسويق الرقمي على الاستقطاب عبر الإنترنت: السيو والإعلانات ووسائل التواصل. تجمع Hooked Agency بين الاثنين.',
+        },
+        {
+          question: 'هل ترافقون إطلاق العلامات أو المنتجات؟',
+          answer: 'نعم: الاستراتيجية والهوية وخطة الإطلاق والعلاقات الإعلامية والفعالية والحملة الرقمية، بتنسيق من فريق واحد.',
+        },
+      ],
+    },
+    related: ['brand', 'video', 'social'],
+  },
+]
+
+/** Pages service × ville. Créées en brouillon : un humain relit, coche « Contrôle qualité » puis publie. */
+const LOCAL_SERVICES: {
+  service: string
+  city: string
+  internalName: string
+  slug: L3
+  h1: L3
+  intro: L3
+  localContent: L3
+}[] = [
+  {
+    service: 'communication',
+    city: 'casablanca',
+    internalName: 'Communication × Casablanca',
+    slug: { fr: 'agence-de-communication-casablanca', en: 'communication-agency-casablanca', ar: 'وكالة-التواصل-الدار-البيضاء' },
+    h1: { fr: 'Agence de communication à Casablanca', en: 'Communication agency in Casablanca', ar: 'وكالة التواصل في الدار البيضاء' },
+    intro: {
+      fr: 'Stratégie, campagnes, relations presse et événementiel pour les marques et les entreprises de Casablanca.',
+      en: 'Strategy, campaigns, press relations and events for brands and companies in Casablanca.',
+      ar: 'استراتيجية وحملات وعلاقات إعلامية وفعاليات للعلامات والشركات في الدار البيضاء.',
+    },
+    localContent: {
+      fr: 'Casablanca concentre les sièges des grands groupes, les rédactions de la plupart des médias nationaux et les principaux lieux d’événements professionnels du pays. Pour une marque, se faire entendre y demande un message clair et une présence coordonnée : en ligne, dans la presse économique, sur l’affichage urbain et lors des salons et conférences. Basée au Technopark, notre équipe conçoit des plans de communication qui relient ces canaux, du lancement de produit à la communication institutionnelle, pour les entreprises du Maârif, de Sidi Maârouf, de Casablanca Finance City et de toute la ville.',
+      en: 'Casablanca is home to the headquarters of major groups, the newsrooms of most national media and the country’s main business event venues. For a brand, being heard there takes a clear message and coordinated presence: online, in the business press, on city billboards and at trade shows and conferences. From our base at Technopark, our team builds communication plans that connect these channels, from product launches to corporate communication, for companies in Maarif, Sidi Maarouf, Casablanca Finance City and across the city.',
+      ar: 'تضم الدار البيضاء مقرات كبرى المجموعات وهيئات تحرير معظم وسائل الإعلام الوطنية وأهم فضاءات الفعاليات المهنية في البلاد. لكي تُسمع علامتك هناك، تحتاج إلى رسالة واضحة وحضور منسق: عبر الإنترنت، وفي الصحافة الاقتصادية، وعلى اللوحات الإعلانية، وفي المعارض والمؤتمرات. من مقرنا في التكنوبارك، يصمم فريقنا خطط تواصل تربط هذه القنوات، من إطلاق المنتجات إلى التواصل المؤسساتي، لفائدة شركات المعاريف وسيدي معروف والدار البيضاء فاينانس سيتي وكامل المدينة.',
+    },
   },
 ]
 
@@ -592,9 +725,9 @@ async function main() {
             h1: s.h1[l],
             intro: s.intro[l],
             methodology: METHOD[l],
-            ...(s.problems ? { problems: s.problems[l] } : {}),
-            ...(s.deliverables ? { deliverables: s.deliverables[l].map((item) => ({ item })) } : {}),
-            ...(s.faqs ? { faqs: s.faqs[l] } : {}),
+            problems: (s.problems ?? SERVICE_EXTRA[s.key]?.problems)?.[l] ?? [],
+            deliverables: ((s.deliverables ?? SERVICE_EXTRA[s.key]?.deliverables)?.[l] ?? []).map((item) => ({ item })),
+            faqs: (s.faqs ?? SERVICE_EXTRA[s.key]?.faqs)?.[l] ?? [],
           },
         ]),
       ) as unknown as Record<Loc, Record<string, unknown>>,
@@ -629,11 +762,42 @@ async function main() {
             localContext: c.context[l],
             areas: c.areas[l],
             sectors: c.sectors.map((k) => sectorIds[k]),
-            ...(c.faqs ? { faqs: c.faqs[l] } : {}),
+            faqs: [...(c.faqs?.[l] ?? []), ...(CITY_FAQS[c.key]?.[l] ?? [])],
           },
         ]),
       ) as unknown as Record<Loc, Record<string, unknown>>,
     )
+  }
+
+  // --- Services × villes : brouillons à relire avant publication ---
+  for (const ls of LOCAL_SERVICES) {
+    const doc = await payload.create({
+      collection: 'local-services',
+      locale: 'fr',
+      overrideAccess: true,
+      draft: true,
+      data: {
+        internalName: ls.internalName,
+        service: serviceIds[ls.service],
+        city: cityIds[ls.city],
+        qualityChecked: false,
+        slug: ls.slug.fr,
+        h1: ls.h1.fr,
+        intro: ls.intro.fr,
+        localContent: ls.localContent.fr,
+        _status: 'draft',
+      },
+    })
+    for (const l of ['en', 'ar'] as const) {
+      await payload.update({
+        collection: 'local-services',
+        id: doc.id,
+        locale: l,
+        overrideAccess: true,
+        draft: true,
+        data: { slug: ls.slug[l], h1: ls.h1[l], intro: ls.intro[l], localContent: ls.localContent[l], _status: 'draft' },
+      })
+    }
   }
 
   // --- Preuves issues des maquettes : NON vérifiées (staging uniquement) ---

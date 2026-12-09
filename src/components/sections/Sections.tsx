@@ -403,3 +403,76 @@ export function CTABand({ locale }: { locale: Locale }) {
     </section>
   )
 }
+
+/* ---------- Pourquoi Hooked ---------- */
+export function WhyHooked({ locale, city, max = 3 }: { locale: Locale; city?: string; max?: number }) {
+  const t = getDictionary(locale)
+  const icons = ['layers', 'sparkles', 'target', 'search'] as const
+  return (
+    <section className="container-x py-12">
+      <div className="grid gap-8 rounded-[var(--radius-panel)] border border-line bg-white p-7 sm:p-10 lg:grid-cols-[340px_1fr] lg:items-center">
+        <div>
+          <p className="eyebrow">{city ? `${t.why.eyebrow} — ${city}` : t.why.eyebrow}</p>
+          <h2 className="mt-3 text-[26px] leading-tight font-bold text-ink">
+            {city ? (
+              <>
+                {t.why.cityTitleA} <span className="text-gradient-dark">{t.why.cityTitleB}</span>
+              </>
+            ) : (
+              t.why.title
+            )}
+          </h2>
+        </div>
+        <ul className={`grid gap-6 sm:grid-cols-2 ${max === 3 ? 'lg:grid-cols-3' : 'lg:grid-cols-2'}`}>
+          {t.why.points.slice(0, max).map((p, i) => (
+            <li key={p.title} className={max === 3 && i > 0 ? 'lg:border-s lg:border-line lg:ps-6' : ''}>
+              <Icon name={icons[i]} className="size-7 text-violet" />
+              <p className="mt-3 font-bold text-ink">{p.title}</p>
+              <p className="mt-1 text-sm text-muted">{p.text}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )
+}
+
+/* ---------- Méthode (5 étapes) ---------- */
+export function MethodSteps({ locale, steps }: { locale: Locale; steps?: { title: string; text?: string | null; id?: string | null }[] | null }) {
+  const t = getDictionary(locale)
+  const list = steps?.length ? steps : t.method.steps
+  return (
+    <section className="bg-soft py-16">
+      <div className="container-x">
+        <SectionHeading eyebrow={t.method.eyebrow} titleA={t.method.title} />
+        <ol className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+          {list.map((m, i) => (
+            <li key={m.title} className="card relative p-5">
+              <span className="grid size-9 place-items-center rounded-full bg-gradient-to-br from-violet to-hooked text-sm font-bold text-white">{i + 1}</span>
+              <p className="mt-3 font-bold text-ink">{m.title}</p>
+              {m.text && <p className="mt-1 text-sm text-muted">{m.text}</p>}
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  )
+}
+
+/* ---------- Pastilles secteurs ---------- */
+export function SectorChips({ title, sectors }: { title: string; sectors: Sector[] }) {
+  if (!sectors.length) return null
+  return (
+    <section className="container-x pb-12">
+      <h2 className="text-xl font-bold text-ink">{title}</h2>
+      <ul className="mt-4 flex flex-wrap gap-2">
+        {sectors.map((s) => (
+          <li key={s.id} className="inline-flex items-center gap-2 rounded-full bg-lavande px-4 py-2 text-sm font-medium text-hooked">
+            <Icon name={s.icon} className="size-4" />
+            {s.name}
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}

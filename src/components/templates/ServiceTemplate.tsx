@@ -2,12 +2,12 @@ import Link from 'next/link'
 import { CheckCircle2 } from 'lucide-react'
 import type { Locale } from '@/i18n/config'
 import { getDictionary } from '@/i18n/dictionaries'
-import type { City, Service } from '@/payload-types'
-import { getCities, getClients, getSectors, getServices, getSettings } from '@/lib/data'
+import type { CaseStudy, City, Sector, Service } from '@/payload-types'
+import { getCaseStudiesForService, getCities, getClients, getLocalServicesForService, getSectors, getServices, getSettings } from '@/lib/data'
 import { breadcrumbJsonLd, faqJsonLd, serviceJsonLd } from '@/lib/seo'
 import { homePath, pagePath, systemPath } from '@/lib/urls'
 import { Hero } from '../sections/Hero'
-import { Breadcrumbs, ClientsBar, CTABand, FAQ, ServiceCards, StatsRow } from '../sections/Sections'
+import { Breadcrumbs, CaseStudyCards, ClientsBar, CTABand, FAQ, SectorChips, ServiceCards, StatsRow, WhyHooked } from '../sections/Sections'
 import { Button, SectionHeading } from '../ui/Button'
 import { Icon } from '../ui/Icon'
 import { QuoteForm } from '../forms/QuoteForm'
@@ -27,13 +27,18 @@ export async function ServiceTemplate({
   local?: { slug: string; h1: string; intro: string; localContent: string; city: City; faqs?: Service['faqs'] }
 }) {
   const t = getDictionary(locale)
-  const [settings, cities, clients, sectors, allServices] = await Promise.all([
+  const [settings, cities, clients, sectors, allServices, localPages, relatedCases] = await Promise.all([
     getSettings(locale),
     getCities(locale),
     getClients(),
     getSectors(locale),
     getServices(locale),
+    getLocalServicesForService(locale, service.id),
+    getCaseStudiesForService(locale, service.id),
   ])
+  const serviceSectors = (service.sectors?.filter((x) => typeof x === 'object') as Sector[] | undefined) ?? []
+  // Maillage géographique : une ville pointe vers la page « ce service × cette ville » si elle est publiée.
+  const localFor = (cityId: number) => localPages.find((lp) => (typeof lp.city === 'object' ? lp.city.id : lp.city) === cityId)
   const sec = service.sections ?? {}
   const show = (k: keyof NonNullable<Service['sections']>) => sec[k] !== false
   const related =
@@ -131,18 +136,33 @@ export async function ServiceTemplate({
         )}
       </section>
 
+      <WhyHooked locale={locale} max={4} />
+      <SectorChips title={t.extra.sectorsTitle} sectors={serviceSectors.length ? serviceSectors : sectors.slice(0, 6)} />
+      {relatedCases.length > 0 && (
+        <section className="container-x pb-14">
+          <h2 className="mb-6 text-xl font-bold text-ink">{t.extra.casesTitle}</h2>
+          <CaseStudyCards locale={locale} cases={relatedCases as CaseStudy[]} />
+        </section>
+      )}
+
       {show('cities') && !local && cities.length > 0 && (
         <section className="container-x pb-12">
           <div className="bg-panel rounded-[var(--radius-panel)] p-7 sm:p-9">
             <h2 className="text-2xl font-bold text-white">{t.service.citiesTitle}</h2>
             <ul className="mt-5 flex flex-wrap gap-2">
-              {cities.map((c) => (
-                <li key={c.id}>
-                  <Link href={pagePath(locale, c.slug)} className="glass inline-block rounded-full px-4 py-2 text-sm text-white hover:bg-white/15">
-                    {t.city.eyebrow(c.name)}
-                  </Link>
-                </li>
-              ))}
+              {cities.map((c) => {
+                const lp = localFor(c.id)
+                return (
+                  <li key={c.id}>
+                    <Link
+                      href={pagePath(locale, lp ? lp.slug : c.slug)}
+                      className={`inline-block rounded-full px-4 py-2 text-sm text-white ${lp ? 'bg-violet hover:bg-violet-light' : 'glass hover:bg-white/15'}`}
+                    >
+                      {lp ? lp.h1 : t.city.eyebrow(c.name)}
+                    </Link>
+                  </li>
+                )
+              })}
             </ul>
           </div>
         </section>
