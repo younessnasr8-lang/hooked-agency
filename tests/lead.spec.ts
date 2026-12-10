@@ -10,13 +10,18 @@ test('formulaire de devis : création d’un lead', async ({ page }) => {
   await form.locator('input[name=consent]').check()
   await page.waitForTimeout(3500) // anti-robot : délai minimum
   await form.locator('button[type=submit]').click()
-  await expect(page.getByRole('status').filter({ hasText: 'Merci' })).toBeVisible({ timeout: 15000 })
+  await expect(page.getByRole('status').filter({ hasText: 'Merci' })).toBeVisible({
+    timeout: 15000,
+  })
 })
 
 test('SEO : canonical, hreflang réciproque, un seul H1, JSON-LD', async ({ page }) => {
   await page.goto('/fr/agence-marketing-casablanca')
   await expect(page.locator('h1')).toHaveCount(1)
-  await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href', /\/fr\/agence-marketing-casablanca$/)
+  await expect(page.locator('link[rel=canonical]')).toHaveAttribute(
+    'href',
+    /\/fr\/agence-marketing-casablanca$/,
+  )
   for (const hl of ['fr-MA', 'en', 'ar-MA', 'x-default']) {
     await expect(page.locator(`link[rel=alternate][hreflang="${hl}"]`)).toHaveCount(1)
   }

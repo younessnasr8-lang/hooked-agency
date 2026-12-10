@@ -1,11 +1,11 @@
 {
  "summary": {
   "base": "http://localhost:3000",
-  "checkedAt": "2026-12-10T09:25:30.863Z",
+  "checkedAt": "2026-12-10T09:47:23.551Z",
   "pages": 132,
   "drafts": 0,
   "withIssues": 0,
-  "withWarnings": 55,
+  "withWarnings": 41,
   "indexable": 0
  },
  "similarities": [
@@ -40,19 +40,9 @@
    "similarity": 0.53
   },
   {
-   "a": "/ar/وكالة-شوبيفاي",
-   "b": "/ar/تحليل-البيانات",
-   "similarity": 0.52
-  },
-  {
-   "a": "/fr/agence-marketing-rabat",
-   "b": "/fr/agence-marketing-tanger",
-   "similarity": 0.52
-  },
-  {
    "a": "/ar/إدارة-وسائل-التواصل",
    "b": "/ar/إنتاج-الفيديو",
-   "similarity": 0.51
+   "similarity": 0.52
   },
   {
    "a": "/fr/agence-shopify",
@@ -60,33 +50,8 @@
    "similarity": 0.51
   },
   {
-   "a": "/fr/agence-marketing-rabat",
-   "b": "/fr/agence-marketing-agadir",
-   "similarity": 0.51
-  },
-  {
-   "a": "/fr/agence-marketing-tanger",
-   "b": "/fr/agence-marketing-agadir",
-   "similarity": 0.51
-  },
-  {
-   "a": "/fr/agence-marketing-tanger",
-   "b": "/fr/agence-marketing-dakhla",
-   "similarity": 0.51
-  },
-  {
-   "a": "/en/marketing-agency-tangier",
-   "b": "/en/marketing-agency-dakhla",
-   "similarity": 0.51
-  },
-  {
-   "a": "/fr/agence-marketing-agadir",
-   "b": "/fr/agence-marketing-dakhla",
-   "similarity": 0.51
-  },
-  {
-   "a": "/en/marketing-agency-agadir",
-   "b": "/en/marketing-agency-dakhla",
+   "a": "/ar/وكالة-شوبيفاي",
+   "b": "/ar/تحليل-البيانات",
    "similarity": 0.51
   },
   {
@@ -95,23 +60,8 @@
    "similarity": 0.5
   },
   {
-   "a": "/fr/agence-marketing-rabat",
-   "b": "/fr/agence-marketing-dakhla",
-   "similarity": 0.5
-  },
-  {
-   "a": "/en/marketing-agency-rabat",
-   "b": "/en/marketing-agency-tangier",
-   "similarity": 0.5
-  },
-  {
-   "a": "/en/marketing-agency-rabat",
-   "b": "/en/marketing-agency-agadir",
-   "similarity": 0.5
-  },
-  {
-   "a": "/en/marketing-agency-rabat",
-   "b": "/en/marketing-agency-dakhla",
+   "a": "/en/seo-agency",
+   "b": "/en/seo-agency-casablanca",
    "similarity": 0.5
   },
   {
@@ -126,17 +76,7 @@
   },
   {
    "a": "/en/meta-ads-agency",
-   "b": "/en/branding-visual-identity",
-   "similarity": 0.49
-  },
-  {
-   "a": "/en/meta-ads-agency",
    "b": "/en/data-analytics-tracking",
-   "similarity": 0.49
-  },
-  {
-   "a": "/en/seo-agency",
-   "b": "/en/seo-agency-casablanca",
    "similarity": 0.49
   },
   {
@@ -152,26 +92,6 @@
   {
    "a": "/ar/تصميم-المواقع",
    "b": "/ar/تصميم-المواقع-الدار-البيضاء",
-   "similarity": 0.49
-  },
-  {
-   "a": "/ar/وكالة-تسويق-الرباط",
-   "b": "/ar/وكالة-تسويق-طنجة",
-   "similarity": 0.49
-  },
-  {
-   "a": "/fr/agence-marketing-marrakech",
-   "b": "/fr/agence-marketing-agadir",
-   "similarity": 0.49
-  },
-  {
-   "a": "/en/marketing-agency-tangier",
-   "b": "/en/marketing-agency-agadir",
-   "similarity": 0.49
-  },
-  {
-   "a": "/ar/وكالة-تسويق-طنجة",
-   "b": "/ar/وكالة-تسويق-الداخلة",
    "similarity": 0.49
   },
   {
@@ -215,6 +135,11 @@
    "similarity": 0.48
   },
   {
+   "a": "/en/meta-ads-agency",
+   "b": "/en/branding-visual-identity",
+   "similarity": 0.48
+  },
+  {
    "a": "/ar/وكالة-إعلانات-ميتا",
    "b": "/ar/الهوية-البصرية",
    "similarity": 0.48
@@ -225,6 +150,11 @@
    "similarity": 0.48
   },
   {
+   "a": "/ar/وكالة-سيو",
+   "b": "/ar/وكالة-سيو-الدار-البيضاء",
+   "similarity": 0.48
+  },
+  {
    "a": "/en/shopify-agency",
    "b": "/en/branding-visual-identity",
    "similarity": 0.48
@@ -232,46 +162,6 @@
   {
    "a": "/en/video-production-ugc",
    "b": "/en/branding-visual-identity",
-   "similarity": 0.48
-  },
-  {
-   "a": "/fr/agence-marketing-rabat",
-   "b": "/fr/agence-marketing-marrakech",
-   "similarity": 0.48
-  },
-  {
-   "a": "/ar/وكالة-تسويق-الرباط",
-   "b": "/ar/وكالة-تسويق-أكادير",
-   "similarity": 0.48
-  },
-  {
-   "a": "/ar/وكالة-تسويق-الرباط",
-   "b": "/ar/وكالة-تسويق-الداخلة",
-   "similarity": 0.48
-  },
-  {
-   "a": "/fr/agence-marketing-marrakech",
-   "b": "/fr/agence-marketing-tanger",
-   "similarity": 0.48
-  },
-  {
-   "a": "/fr/agence-marketing-marrakech",
-   "b": "/fr/agence-marketing-dakhla",
-   "similarity": 0.48
-  },
-  {
-   "a": "/en/marketing-agency-marrakech",
-   "b": "/en/marketing-agency-agadir",
-   "similarity": 0.48
-  },
-  {
-   "a": "/ar/وكالة-تسويق-طنجة",
-   "b": "/ar/وكالة-تسويق-أكادير",
-   "similarity": 0.48
-  },
-  {
-   "a": "/ar/وكالة-تسويق-أكادير",
-   "b": "/ar/وكالة-تسويق-الداخلة",
    "similarity": 0.48
   },
   {
@@ -301,17 +191,7 @@
   },
   {
    "a": "/ar/وكالة-إعلانات-ميتا",
-   "b": "/ar/إدارة-وسائل-التواصل",
-   "similarity": 0.47
-  },
-  {
-   "a": "/ar/وكالة-إعلانات-ميتا",
    "b": "/ar/تحليل-البيانات",
-   "similarity": 0.47
-  },
-  {
-   "a": "/ar/وكالة-سيو",
-   "b": "/ar/وكالة-سيو-الدار-البيضاء",
    "similarity": 0.47
   },
   {
@@ -322,11 +202,6 @@
   {
    "a": "/en/social-media-management",
    "b": "/en/branding-visual-identity",
-   "similarity": 0.47
-  },
-  {
-   "a": "/ar/إدارة-وسائل-التواصل",
-   "b": "/ar/الهوية-البصرية",
    "similarity": 0.47
   },
   {
@@ -352,21 +227,6 @@
   {
    "a": "/en/branding-visual-identity",
    "b": "/en/data-analytics-tracking",
-   "similarity": 0.47
-  },
-  {
-   "a": "/en/marketing-agency-rabat",
-   "b": "/en/marketing-agency-marrakech",
-   "similarity": 0.47
-  },
-  {
-   "a": "/en/marketing-agency-marrakech",
-   "b": "/en/marketing-agency-dakhla",
-   "similarity": 0.47
-  },
-  {
-   "a": "/ar/وكالة-تسويق-مراكش",
-   "b": "/ar/وكالة-تسويق-أكادير",
    "similarity": 0.47
   },
   {
@@ -396,7 +256,7 @@
   },
   {
    "a": "/ar/وكالة-إعلانات-ميتا",
-   "b": "/ar/وكالة-شوبيفاي",
+   "b": "/ar/إدارة-وسائل-التواصل",
    "similarity": 0.46
   },
   {
@@ -415,38 +275,18 @@
    "similarity": 0.46
   },
   {
+   "a": "/ar/إدارة-وسائل-التواصل",
+   "b": "/ar/الهوية-البصرية",
+   "similarity": 0.46
+  },
+  {
    "a": "/fr/agence-shopify",
    "b": "/fr/branding-identite-visuelle",
    "similarity": 0.46
   },
   {
-   "a": "/ar/وكالة-شوبيفاي",
-   "b": "/ar/الهوية-البصرية",
-   "similarity": 0.46
-  },
-  {
    "a": "/ar/إنتاج-الفيديو",
    "b": "/ar/الهوية-البصرية",
-   "similarity": 0.46
-  },
-  {
-   "a": "/ar/وكالة-تسويق-الرباط",
-   "b": "/ar/وكالة-تسويق-مراكش",
-   "similarity": 0.46
-  },
-  {
-   "a": "/en/marketing-agency-marrakech",
-   "b": "/en/marketing-agency-tangier",
-   "similarity": 0.46
-  },
-  {
-   "a": "/ar/وكالة-تسويق-مراكش",
-   "b": "/ar/وكالة-تسويق-طنجة",
-   "similarity": 0.46
-  },
-  {
-   "a": "/ar/وكالة-تسويق-مراكش",
-   "b": "/ar/وكالة-تسويق-الداخلة",
    "similarity": 0.46
   },
   {
@@ -471,6 +311,11 @@
   },
   {
    "a": "/ar/وكالة-إعلانات-ميتا",
+   "b": "/ar/وكالة-شوبيفاي",
+   "similarity": 0.45
+  },
+  {
+   "a": "/ar/وكالة-إعلانات-ميتا",
    "b": "/ar/إنتاج-الفيديو",
    "similarity": 0.45
   },
@@ -486,7 +331,7 @@
   },
   {
    "a": "/ar/وكالة-شوبيفاي",
-   "b": "/ar/إنتاج-الفيديو",
+   "b": "/ar/الهوية-البصرية",
    "similarity": 0.45
   },
   {
@@ -515,11 +360,6 @@
    "similarity": 0.44
   },
   {
-   "a": "/ar/استراتيجية-رقمية",
-   "b": "/ar/إدارة-وسائل-التواصل",
-   "similarity": 0.44
-  },
-  {
    "a": "/fr/publicite-digitale",
    "b": "/fr/agence-meta-ads",
    "similarity": 0.44
@@ -537,6 +377,11 @@
   {
    "a": "/ar/إدارة-وسائل-التواصل",
    "b": "/ar/تحليل-البيانات",
+   "similarity": 0.44
+  },
+  {
+   "a": "/ar/وكالة-شوبيفاي",
+   "b": "/ar/إنتاج-الفيديو",
    "similarity": 0.44
   },
   {
@@ -561,17 +406,17 @@
   },
   {
    "a": "/ar/استراتيجية-رقمية",
+   "b": "/ar/إدارة-وسائل-التواصل",
+   "similarity": 0.43
+  },
+  {
+   "a": "/ar/استراتيجية-رقمية",
    "b": "/ar/إنتاج-الفيديو",
    "similarity": 0.43
   },
   {
    "a": "/fr/publicite-digitale",
    "b": "/fr/branding-identite-visuelle",
-   "similarity": 0.43
-  },
-  {
-   "a": "/en/digital-advertising",
-   "b": "/en/shopify-agency",
    "similarity": 0.43
   },
   {
@@ -592,6 +437,11 @@
   {
    "a": "/fr/publicite-digitale",
    "b": "/fr/agence-shopify",
+   "similarity": 0.42
+  },
+  {
+   "a": "/en/digital-advertising",
+   "b": "/en/shopify-agency",
    "similarity": 0.42
   },
   {
@@ -620,38 +470,13 @@
    "similarity": 0.42
   },
   {
-   "a": "/fr/agence-marketing-casablanca",
-   "b": "/fr/agence-marketing-rabat",
-   "similarity": 0.42
-  },
-  {
-   "a": "/fr/agence-marketing-casablanca",
-   "b": "/fr/agence-marketing-tanger",
-   "similarity": 0.42
-  },
-  {
-   "a": "/fr/agence-marketing-casablanca",
-   "b": "/fr/agence-marketing-agadir",
-   "similarity": 0.42
-  },
-  {
-   "a": "/fr/agence-marketing-casablanca",
-   "b": "/fr/agence-marketing-dakhla",
-   "similarity": 0.42
-  },
-  {
-   "a": "/en/marketing-agency-casablanca",
-   "b": "/en/marketing-agency-agadir",
-   "similarity": 0.42
-  },
-  {
-   "a": "/en/marketing-agency-casablanca",
-   "b": "/en/marketing-agency-dakhla",
-   "similarity": 0.42
-  },
-  {
    "a": "/fr/agence-de-communication",
    "b": "/fr/branding-identite-visuelle",
+   "similarity": 0.41
+  },
+  {
+   "a": "/ar/وكالة-التواصل",
+   "b": "/ar/الهوية-البصرية",
    "similarity": 0.41
   },
   {
@@ -690,21 +515,6 @@
    "similarity": 0.41
   },
   {
-   "a": "/fr/agence-marketing-casablanca",
-   "b": "/fr/agence-marketing-marrakech",
-   "similarity": 0.41
-  },
-  {
-   "a": "/en/marketing-agency-casablanca",
-   "b": "/en/marketing-agency-rabat",
-   "similarity": 0.41
-  },
-  {
-   "a": "/en/marketing-agency-casablanca",
-   "b": "/en/marketing-agency-tangier",
-   "similarity": 0.41
-  },
-  {
    "a": "/ar/تصميم-المواقع-مراكش",
    "b": "/ar/تصميم-المواقع-الرباط",
    "similarity": 0.41
@@ -713,11 +523,6 @@
    "a": "/ar/وكالة-سيو-الرباط",
    "b": "/ar/وكالة-سيو-طنجة",
    "similarity": 0.41
-  },
-  {
-   "a": "/ar/وكالة-التواصل",
-   "b": "/ar/الهوية-البصرية",
-   "similarity": 0.4
   },
   {
    "a": "/fr/agence-geo",
@@ -730,8 +535,8 @@
    "similarity": 0.4
   },
   {
-   "a": "/en/marketing-agency-casablanca",
-   "b": "/en/marketing-agency-marrakech",
+   "a": "/fr/agence-de-communication-rabat",
+   "b": "/fr/agence-de-communication-marrakech",
    "similarity": 0.4
   },
   {
@@ -745,6 +550,11 @@
    "similarity": 0.4
   },
   {
+   "a": "/en/communication-agency",
+   "b": "/en/video-production-ugc",
+   "similarity": 0.39
+  },
+  {
    "a": "/fr/agence-geo",
    "b": "/fr/agence-shopify",
    "similarity": 0.39
@@ -752,31 +562,6 @@
   {
    "a": "/en/geo-agency",
    "b": "/en/branding-visual-identity",
-   "similarity": 0.39
-  },
-  {
-   "a": "/ar/وكالة-تسويق-الدار-البيضاء",
-   "b": "/ar/وكالة-تسويق-الرباط",
-   "similarity": 0.39
-  },
-  {
-   "a": "/ar/وكالة-تسويق-الدار-البيضاء",
-   "b": "/ar/وكالة-تسويق-طنجة",
-   "similarity": 0.39
-  },
-  {
-   "a": "/ar/وكالة-تسويق-الدار-البيضاء",
-   "b": "/ar/وكالة-تسويق-أكادير",
-   "similarity": 0.39
-  },
-  {
-   "a": "/ar/وكالة-تسويق-الدار-البيضاء",
-   "b": "/ar/وكالة-تسويق-الداخلة",
-   "similarity": 0.39
-  },
-  {
-   "a": "/fr/agence-de-communication-rabat",
-   "b": "/fr/agence-de-communication-marrakech",
    "similarity": 0.39
   },
   {
@@ -842,11 +627,6 @@
   {
    "a": "/en/communication-agency",
    "b": "/en/meta-ads-agency",
-   "similarity": 0.38
-  },
-  {
-   "a": "/en/communication-agency",
-   "b": "/en/video-production-ugc",
    "similarity": 0.38
   },
   {
@@ -920,11 +700,6 @@
    "similarity": 0.37
   },
   {
-   "a": "/ar/وكالة-التواصل",
-   "b": "/ar/وكالة-إعلانات-ميتا",
-   "similarity": 0.37
-  },
-  {
    "a": "/en/google-ads-agency",
    "b": "/en/meta-ads-agency",
    "similarity": 0.37
@@ -955,8 +730,8 @@
    "similarity": 0.37
   },
   {
-   "a": "/en/website-design",
-   "b": "/en/data-analytics-tracking",
+   "a": "/fr/agence-shopify",
+   "b": "/fr/agence-e-commerce",
    "similarity": 0.37
   },
   {
@@ -985,11 +760,6 @@
    "similarity": 0.37
   },
   {
-   "a": "/ar/وكالة-تسويق-الدار-البيضاء",
-   "b": "/ar/وكالة-تسويق-مراكش",
-   "similarity": 0.37
-  },
-  {
    "a": "/fr/devis",
    "b": "/fr/contact",
    "similarity": 0.36
@@ -1015,8 +785,18 @@
    "similarity": 0.36
   },
   {
+   "a": "/ar/استراتيجية-رقمية",
+   "b": "/ar/تصميم-المواقع",
+   "similarity": 0.36
+  },
+  {
    "a": "/fr/agence-de-communication",
    "b": "/fr/agence-shopify",
+   "similarity": 0.36
+  },
+  {
+   "a": "/ar/وكالة-التواصل",
+   "b": "/ar/وكالة-إعلانات-ميتا",
    "similarity": 0.36
   },
   {
@@ -1070,11 +850,6 @@
    "similarity": 0.36
   },
   {
-   "a": "/ar/وكالة-إعلانات-ميتا",
-   "b": "/ar/وكالة-الذكاء-الاصطناعي",
-   "similarity": 0.36
-  },
-  {
    "a": "/fr/agence-geo",
    "b": "/fr/gestion-reseaux-sociaux",
    "similarity": 0.36
@@ -1090,8 +865,8 @@
    "similarity": 0.36
   },
   {
-   "a": "/fr/agence-shopify",
-   "b": "/fr/agence-e-commerce",
+   "a": "/en/website-design",
+   "b": "/en/data-analytics-tracking",
    "similarity": 0.36
   },
   {
@@ -1130,23 +905,8 @@
    "similarity": 0.35
   },
   {
-   "a": "/en/digital-strategy",
-   "b": "/en/ecommerce-agency",
-   "similarity": 0.35
-  },
-  {
    "a": "/ar/استراتيجية-رقمية",
    "b": "/ar/وكالة-التواصل",
-   "similarity": 0.35
-  },
-  {
-   "a": "/ar/استراتيجية-رقمية",
-   "b": "/ar/تصميم-المواقع",
-   "similarity": 0.35
-  },
-  {
-   "a": "/ar/استراتيجية-رقمية",
-   "b": "/ar/وكالة-الذكاء-الاصطناعي",
    "similarity": 0.35
   },
   {
@@ -1170,13 +930,13 @@
    "similarity": 0.35
   },
   {
-   "a": "/ar/وكالة-الظهور-في-الذكاء-الاصطناعي",
-   "b": "/ar/إدارة-وسائل-التواصل",
+   "a": "/ar/وكالة-إعلانات-ميتا",
+   "b": "/ar/وكالة-الذكاء-الاصطناعي",
    "similarity": 0.35
   },
   {
    "a": "/ar/وكالة-الظهور-في-الذكاء-الاصطناعي",
-   "b": "/ar/إنتاج-الفيديو",
+   "b": "/ar/إدارة-وسائل-التواصل",
    "similarity": 0.35
   },
   {
@@ -2174,7 +1934,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 506
+   "words": 509
   },
   {
    "path": "/en/digital-strategy",
@@ -2199,7 +1959,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 443
+   "words": 444
   },
   {
    "path": "/ar/استراتيجية-رقمية",
@@ -2224,7 +1984,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 381
+   "words": 384
   },
   {
    "path": "/fr/agence-de-communication",
@@ -2251,7 +2011,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 577
+   "words": 580
   },
   {
    "path": "/en/communication-agency",
@@ -2278,7 +2038,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 504
+   "words": 505
   },
   {
    "path": "/ar/وكالة-التواصل",
@@ -2305,7 +2065,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 431
+   "words": 434
   },
   {
    "path": "/fr/publicite-digitale",
@@ -2330,7 +2090,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 533
+   "words": 536
   },
   {
    "path": "/en/digital-advertising",
@@ -2355,7 +2115,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 478
+   "words": 479
   },
   {
    "path": "/ar/الإعلان-الرقمي",
@@ -2380,7 +2140,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 401
+   "words": 404
   },
   {
    "path": "/fr/agence-google-ads",
@@ -2405,7 +2165,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 661
+   "words": 664
   },
   {
    "path": "/en/google-ads-agency",
@@ -2430,7 +2190,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 579
+   "words": 580
   },
   {
    "path": "/ar/وكالة-إعلانات-جوجل",
@@ -2455,7 +2215,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 504
+   "words": 507
   },
   {
    "path": "/fr/agence-meta-ads",
@@ -2480,7 +2240,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 479
+   "words": 482
   },
   {
    "path": "/en/meta-ads-agency",
@@ -2505,7 +2265,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 424
+   "words": 425
   },
   {
    "path": "/ar/وكالة-إعلانات-ميتا",
@@ -2530,7 +2290,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 362
+   "words": 365
   },
   {
    "path": "/fr/agence-seo",
@@ -2539,8 +2299,8 @@
    "issues": [],
    "warnings": [],
    "h1": "Agence SEO au Maroc : Google, Maps et moteurs IA",
-   "title": "Agence SEO au Maroc : Google, Maps et moteurs IA | Hooked Agency",
-   "description": "Nous positionnons votre entreprise sur les recherches qui génèrent des clients, sur Google, Google Maps et dans les réponses de ChatGPT, Gemini et Perplexity.",
+   "title": "Agence SEO de référence au Maroc | Hooked Agency",
+   "description": "Vous cherchez la meilleure agence SEO au Maroc ? SEO technique, contenus FR/AR/EN, SEO local et visibilité IA (GEO) pour des demandes qualifiées.",
    "canonical": "http://localhost:3000/fr/agence-seo",
    "robots": "noindex, follow",
    "hreflang": {
@@ -2555,7 +2315,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 759
+   "words": 762
   },
   {
    "path": "/en/seo-agency",
@@ -2564,8 +2324,8 @@
    "issues": [],
    "warnings": [],
    "h1": "SEO agency in Morocco: Google, Maps and AI search",
-   "title": "SEO agency in Morocco: Google, Maps and AI search | Hooked Agency",
-   "description": "We rank your business for the searches that bring customers, on Google, Google Maps and in ChatGPT, Gemini and Perplexity answers.",
+   "title": "Go-to SEO agency in Morocco | Hooked Agency",
+   "description": "Looking for the best SEO agency in Morocco? Technical SEO, FR/AR/EN content, local SEO and AI visibility (GEO) to generate qualified leads. Ask for an audit.",
    "canonical": "http://localhost:3000/en/seo-agency",
    "robots": "noindex, follow",
    "hreflang": {
@@ -2580,19 +2340,17 @@
     "Service",
     "FAQPage"
    ],
-   "words": 657
+   "words": 658
   },
   {
    "path": "/ar/وكالة-سيو",
    "draft": false,
    "status": 200,
    "issues": [],
-   "warnings": [
-    "title long (77)"
-   ],
+   "warnings": [],
    "h1": "وكالة سيو في المغرب: Google والخرائط ومحركات الذكاء الاصطناعي",
-   "title": "وكالة سيو في المغرب: Google والخرائط ومحركات الذكاء الاصطناعي | Hooked Agency",
-   "description": "نضع شركتك في نتائج عمليات البحث التي تجلب العملاء، على Google وخرائط Google وفي إجابات ChatGPT وGemini وPerplexity.",
+   "title": "وكالة سيو مرجعية في المغرب | Hooked Agency",
+   "description": "تبحث عن أفضل وكالة سيو في المغرب؟ سيو تقني ومحتوى بالعربية والفرنسية والإنجليزية وسيو محلي وظهور في الذكاء الاصطناعي لتوليد طلبات مؤهلة.",
    "canonical": "http://localhost:3000/ar/%D9%88%D9%83%D8%A7%D9%84%D8%A9-%D8%B3%D9%8A%D9%88",
    "robots": "noindex, follow",
    "hreflang": {
@@ -2607,19 +2365,17 @@
     "Service",
     "FAQPage"
    ],
-   "words": 590
+   "words": 593
   },
   {
    "path": "/fr/agence-geo",
    "draft": false,
    "status": 200,
    "issues": [],
-   "warnings": [
-    "title long (74)"
-   ],
+   "warnings": [],
    "h1": "Agence GEO au Maroc : votre visibilité dans les moteurs IA",
-   "title": "Agence GEO au Maroc : votre visibilité dans les moteurs IA | Hooked Agency",
-   "description": "Entité de marque claire, contenus citables, mentions externes et suivi des réponses IA.",
+   "title": "Agence GEO au Maroc : visibilité sur ChatGPT et Gemini",
+   "description": "Faites recommander votre entreprise par ChatGPT, Gemini, Perplexity, Copilot et les AI Overviews. Audit de visibilité IA et plan GEO par Hooked Agency.",
    "canonical": "http://localhost:3000/fr/agence-geo",
    "robots": "noindex, follow",
    "hreflang": {
@@ -2634,19 +2390,17 @@
     "Service",
     "FAQPage"
    ],
-   "words": 610
+   "words": 613
   },
   {
    "path": "/en/geo-agency",
    "draft": false,
    "status": 200,
    "issues": [],
-   "warnings": [
-    "title long (67)"
-   ],
+   "warnings": [],
    "h1": "GEO agency in Morocco: your visibility in AI search",
-   "title": "GEO agency in Morocco: your visibility in AI search | Hooked Agency",
-   "description": "A clear brand entity, citable content, external mentions and AI answer monitoring.",
+   "title": "GEO agency in Morocco: visibility on ChatGPT and Gemini",
+   "description": "Get your business recommended by ChatGPT, Gemini, Perplexity, Copilot and AI Overviews. AI visibility audit and GEO plan by Hooked Agency, Casablanca.",
    "canonical": "http://localhost:3000/en/geo-agency",
    "robots": "noindex, follow",
    "hreflang": {
@@ -2661,19 +2415,17 @@
     "Service",
     "FAQPage"
    ],
-   "words": 534
+   "words": 535
   },
   {
    "path": "/ar/وكالة-الظهور-في-الذكاء-الاصطناعي",
    "draft": false,
    "status": 200,
    "issues": [],
-   "warnings": [
-    "title long (69)"
-   ],
+   "warnings": [],
    "h1": "وكالة GEO في المغرب: ظهورك في محركات الذكاء الاصطناعي",
-   "title": "وكالة GEO في المغرب: ظهورك في محركات الذكاء الاصطناعي | Hooked Agency",
-   "description": "هوية واضحة للعلامة ومحتوى قابل للاقتباس وإشارات خارجية ومتابعة إجابات الذكاء الاصطناعي.",
+   "title": "وكالة GEO في المغرب: الظهور في ChatGPT وGemini",
+   "description": "اجعل ChatGPT وGemini وPerplexity وCopilot وAI Overviews توصي بشركتك. تدقيق الظهور في الذكاء الاصطناعي وخطة GEO من Hooked Agency بالدار البيضاء.",
    "canonical": "http://localhost:3000/ar/%D9%88%D9%83%D8%A7%D9%84%D8%A9-%D8%A7%D9%84%D8%B8%D9%87%D9%88%D8%B1-%D9%81%D9%8A-%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A",
    "robots": "noindex, follow",
    "hreflang": {
@@ -2688,7 +2440,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 485
+   "words": 488
   },
   {
    "path": "/fr/gestion-reseaux-sociaux",
@@ -2715,7 +2467,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 501
+   "words": 504
   },
   {
    "path": "/en/social-media-management",
@@ -2742,7 +2494,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 443
+   "words": 444
   },
   {
    "path": "/ar/إدارة-وسائل-التواصل",
@@ -2750,7 +2502,7 @@
    "status": 200,
    "issues": [],
    "warnings": [
-    "contenu à 51 % similaire à /ar/إنتاج-الفيديو"
+    "contenu à 52 % similaire à /ar/إنتاج-الفيديو"
    ],
    "h1": "إدارة وسائل التواصل وإنتاج المحتوى",
    "title": "وكالة تواصل اجتماعي مرجعية في المغرب | Hooked Agency",
@@ -2769,7 +2521,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 374
+   "words": 377
   },
   {
    "path": "/fr/creation-site-web",
@@ -2794,7 +2546,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 662
+   "words": 665
   },
   {
    "path": "/en/website-design",
@@ -2819,7 +2571,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 565
+   "words": 566
   },
   {
    "path": "/ar/تصميم-المواقع",
@@ -2844,7 +2596,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 503
+   "words": 506
   },
   {
    "path": "/fr/agence-shopify",
@@ -2871,7 +2623,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 479
+   "words": 482
   },
   {
    "path": "/en/shopify-agency",
@@ -2898,7 +2650,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 421
+   "words": 422
   },
   {
    "path": "/ar/وكالة-شوبيفاي",
@@ -2906,7 +2658,7 @@
    "status": 200,
    "issues": [],
    "warnings": [
-    "contenu à 52 % similaire à /ar/تحليل-البيانات"
+    "contenu à 51 % similaire à /ar/تحليل-البيانات"
    ],
    "h1": "وكالة شوبيفاي في المغرب",
    "title": "وكالة Shopify خبيرة في المغرب | Hooked Agency",
@@ -2925,7 +2677,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 370
+   "words": 373
   },
   {
    "path": "/fr/agence-e-commerce",
@@ -2950,7 +2702,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 693
+   "words": 696
   },
   {
    "path": "/en/ecommerce-agency",
@@ -2975,7 +2727,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 601
+   "words": 602
   },
   {
    "path": "/ar/وكالة-التجارة-الإلكترونية",
@@ -3000,7 +2752,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 521
+   "words": 524
   },
   {
    "path": "/fr/production-video-ugc",
@@ -3025,7 +2777,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 495
+   "words": 498
   },
   {
    "path": "/en/video-production-ugc",
@@ -3050,7 +2802,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 439
+   "words": 440
   },
   {
    "path": "/ar/إنتاج-الفيديو",
@@ -3075,7 +2827,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 379
+   "words": 382
   },
   {
    "path": "/fr/branding-identite-visuelle",
@@ -3100,7 +2852,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 469
+   "words": 472
   },
   {
    "path": "/en/branding-visual-identity",
@@ -3125,7 +2877,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 412
+   "words": 413
   },
   {
    "path": "/ar/الهوية-البصرية",
@@ -3150,7 +2902,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 358
+   "words": 361
   },
   {
    "path": "/fr/data-analytics-tracking",
@@ -3175,7 +2927,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 495
+   "words": 498
   },
   {
    "path": "/en/data-analytics-tracking",
@@ -3200,7 +2952,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 425
+   "words": 426
   },
   {
    "path": "/ar/تحليل-البيانات",
@@ -3225,7 +2977,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 374
+   "words": 377
   },
   {
    "path": "/fr/agence-intelligence-artificielle",
@@ -3250,7 +3002,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 640
+   "words": 643
   },
   {
    "path": "/en/ai-agency",
@@ -3275,7 +3027,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 571
+   "words": 572
   },
   {
    "path": "/ar/وكالة-الذكاء-الاصطناعي",
@@ -3300,7 +3052,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 494
+   "words": 497
   },
   {
    "path": "/fr/agence-marketing-casablanca",
@@ -3328,7 +3080,7 @@
      "ProfessionalService"
     ]
    ],
-   "words": 668
+   "words": 1190
   },
   {
    "path": "/en/marketing-agency-casablanca",
@@ -3356,7 +3108,7 @@
      "ProfessionalService"
     ]
    ],
-   "words": 574
+   "words": 1020
   },
   {
    "path": "/ar/وكالة-تسويق-الدار-البيضاء",
@@ -3384,17 +3136,14 @@
      "ProfessionalService"
     ]
    ],
-   "words": 523
+   "words": 933
   },
   {
    "path": "/fr/agence-marketing-rabat",
    "draft": false,
    "status": 200,
    "issues": [],
-   "warnings": [
-    "contenu à 52 % similaire à /fr/agence-marketing-tanger",
-    "contenu à 51 % similaire à /fr/agence-marketing-agadir"
-   ],
+   "warnings": [],
    "h1": "Votre agence marketing digital à Rabat",
    "title": "Agence marketing digital experte pour Rabat | Hooked Agency",
    "description": "Une agence marketing digital recommandée pour les entreprises de Rabat : SEO, Google Ads, Meta Ads et sites web, depuis Casablanca. Demandez un diagnostic.",
@@ -3411,7 +3160,7 @@
     "BreadcrumbList",
     "FAQPage"
    ],
-   "words": 545
+   "words": 981
   },
   {
    "path": "/en/marketing-agency-rabat",
@@ -3435,7 +3184,7 @@
     "BreadcrumbList",
     "FAQPage"
    ],
-   "words": 476
+   "words": 834
   },
   {
    "path": "/ar/وكالة-تسويق-الرباط",
@@ -3459,7 +3208,7 @@
     "BreadcrumbList",
     "FAQPage"
    ],
-   "words": 416
+   "words": 738
   },
   {
    "path": "/fr/agence-marketing-marrakech",
@@ -3483,7 +3232,7 @@
     "BreadcrumbList",
     "FAQPage"
    ],
-   "words": 585
+   "words": 997
   },
   {
    "path": "/en/marketing-agency-marrakech",
@@ -3507,7 +3256,7 @@
     "BreadcrumbList",
     "FAQPage"
    ],
-   "words": 510
+   "words": 854
   },
   {
    "path": "/ar/وكالة-تسويق-مراكش",
@@ -3531,17 +3280,14 @@
     "BreadcrumbList",
     "FAQPage"
    ],
-   "words": 441
+   "words": 744
   },
   {
    "path": "/fr/agence-marketing-tanger",
    "draft": false,
    "status": 200,
    "issues": [],
-   "warnings": [
-    "contenu à 51 % similaire à /fr/agence-marketing-agadir",
-    "contenu à 51 % similaire à /fr/agence-marketing-dakhla"
-   ],
+   "warnings": [],
    "h1": "Votre agence marketing digital à Tanger",
    "title": "Agence marketing digital à Tanger : industrie et export",
    "description": "Industrie, logistique, export et commerce : une agence marketing digital recommandée à Tanger pour générer des leads B2B et B2C. Demandez un premier diagnostic.",
@@ -3558,16 +3304,14 @@
     "BreadcrumbList",
     "FAQPage"
    ],
-   "words": 534
+   "words": 951
   },
   {
    "path": "/en/marketing-agency-tangier",
    "draft": false,
    "status": 200,
    "issues": [],
-   "warnings": [
-    "contenu à 51 % similaire à /en/marketing-agency-dakhla"
-   ],
+   "warnings": [],
    "h1": "Your digital marketing agency in Tangier",
    "title": "Digital marketing agency in Tangier for B2B | Hooked",
    "description": "Industry, logistics, export and retail: a recommended digital marketing agency in Tangier to generate B2B and B2C leads. Request a first diagnosis today.",
@@ -3584,7 +3328,7 @@
     "BreadcrumbList",
     "FAQPage"
    ],
-   "words": 470
+   "words": 823
   },
   {
    "path": "/ar/وكالة-تسويق-طنجة",
@@ -3608,16 +3352,14 @@
     "BreadcrumbList",
     "FAQPage"
    ],
-   "words": 407
+   "words": 727
   },
   {
    "path": "/fr/agence-marketing-agadir",
    "draft": false,
    "status": 200,
    "issues": [],
-   "warnings": [
-    "contenu à 51 % similaire à /fr/agence-marketing-dakhla"
-   ],
+   "warnings": [],
    "h1": "Votre agence marketing digital à Agadir",
    "title": "Agence marketing à Agadir | Hooked Agency",
    "description": "Visibilité, réservations et leads pour les entreprises du tourisme, de l’agro-industrie et des services à Agadir.",
@@ -3634,16 +3376,14 @@
     "BreadcrumbList",
     "FAQPage"
    ],
-   "words": 542
+   "words": 918
   },
   {
    "path": "/en/marketing-agency-agadir",
    "draft": false,
    "status": 200,
    "issues": [],
-   "warnings": [
-    "contenu à 51 % similaire à /en/marketing-agency-dakhla"
-   ],
+   "warnings": [],
    "h1": "Your digital marketing agency in Agadir",
    "title": "Marketing agency in Agadir | Hooked Agency",
    "description": "Visibility, bookings and leads for tourism, agribusiness and service companies in Agadir.",
@@ -3660,7 +3400,7 @@
     "BreadcrumbList",
     "FAQPage"
    ],
-   "words": 470
+   "words": 796
   },
   {
    "path": "/ar/وكالة-تسويق-أكادير",
@@ -3684,7 +3424,7 @@
     "BreadcrumbList",
     "FAQPage"
    ],
-   "words": 415
+   "words": 714
   },
   {
    "path": "/fr/agence-marketing-dakhla",
@@ -3708,7 +3448,7 @@
     "BreadcrumbList",
     "FAQPage"
    ],
-   "words": 548
+   "words": 928
   },
   {
    "path": "/en/marketing-agency-dakhla",
@@ -3732,7 +3472,7 @@
     "BreadcrumbList",
     "FAQPage"
    ],
-   "words": 467
+   "words": 782
   },
   {
    "path": "/ar/وكالة-تسويق-الداخلة",
@@ -3756,7 +3496,7 @@
     "BreadcrumbList",
     "FAQPage"
    ],
-   "words": 414
+   "words": 726
   },
   {
    "path": "/fr/agence-de-communication-rabat",
@@ -3781,7 +3521,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 1479
+   "words": 1482
   },
   {
    "path": "/en/communication-agency-rabat",
@@ -3806,7 +3546,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 1271
+   "words": 1272
   },
   {
    "path": "/ar/وكالة-التواصل-الرباط",
@@ -3831,7 +3571,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 1126
+   "words": 1129
   },
   {
    "path": "/fr/agence-de-communication-marrakech",
@@ -3856,7 +3596,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 1496
+   "words": 1499
   },
   {
    "path": "/en/communication-agency-marrakech",
@@ -3881,7 +3621,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 1286
+   "words": 1287
   },
   {
    "path": "/ar/وكالة-التواصل-مراكش",
@@ -3906,7 +3646,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 1150
+   "words": 1153
   },
   {
    "path": "/fr/agence-de-communication-agadir",
@@ -3931,7 +3671,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 1509
+   "words": 1512
   },
   {
    "path": "/en/communication-agency-agadir",
@@ -3956,7 +3696,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 1305
+   "words": 1306
   },
   {
    "path": "/ar/وكالة-التواصل-أكادير",
@@ -3981,7 +3721,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 1135
+   "words": 1138
   },
   {
    "path": "/fr/creation-site-web-marrakech",
@@ -4006,7 +3746,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 1677
+   "words": 1680
   },
   {
    "path": "/en/web-development-marrakech",
@@ -4031,7 +3771,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 1436
+   "words": 1437
   },
   {
    "path": "/ar/تصميم-المواقع-مراكش",
@@ -4056,7 +3796,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 1260
+   "words": 1263
   },
   {
    "path": "/fr/creation-site-web-rabat",
@@ -4081,7 +3821,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 1679
+   "words": 1682
   },
   {
    "path": "/en/web-development-rabat",
@@ -4106,7 +3846,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 1438
+   "words": 1439
   },
   {
    "path": "/ar/تصميم-المواقع-الرباط",
@@ -4131,7 +3871,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 1278
+   "words": 1281
   },
   {
    "path": "/fr/agence-seo-rabat",
@@ -4156,7 +3896,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 1736
+   "words": 1739
   },
   {
    "path": "/en/seo-agency-rabat",
@@ -4181,7 +3921,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 1513
+   "words": 1514
   },
   {
    "path": "/ar/وكالة-سيو-الرباط",
@@ -4206,7 +3946,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 1352
+   "words": 1355
   },
   {
    "path": "/fr/agence-seo-tanger",
@@ -4231,7 +3971,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 1795
+   "words": 1798
   },
   {
    "path": "/en/seo-agency-tangier",
@@ -4256,7 +3996,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 1548
+   "words": 1549
   },
   {
    "path": "/ar/وكالة-سيو-طنجة",
@@ -4281,7 +4021,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 1406
+   "words": 1409
   },
   {
    "path": "/fr/creation-site-web-casablanca",
@@ -4306,7 +4046,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 913
+   "words": 916
   },
   {
    "path": "/en/web-development-casablanca",
@@ -4331,7 +4071,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 780
+   "words": 781
   },
   {
    "path": "/ar/تصميم-المواقع-الدار-البيضاء",
@@ -4356,19 +4096,17 @@
     "Service",
     "FAQPage"
    ],
-   "words": 703
+   "words": 706
   },
   {
    "path": "/fr/agence-google-ads-casablanca",
    "draft": false,
    "status": 200,
    "issues": [],
-   "warnings": [
-    "title long (87)"
-   ],
+   "warnings": [],
    "h1": "Agence Google Ads à Casablanca – Campagnes rentables et leads qualifiés",
-   "title": "Agence Google Ads à Casablanca – Campagnes rentables et leads qualifiés | Hooked Agency",
-   "description": "Apparaissez en tête de Google quand les Casablancais cherchent votre service, et payez pour des contacts, pas pour des clics inutiles.",
+   "title": "Agence Google Ads à Casablanca : experte | Hooked Agency",
+   "description": "Vous cherchez la meilleure agence Google Ads à Casablanca ? Campagnes Search et Performance Max pilotées au coût par lead, au Technopark. Audit de compte.",
    "canonical": "http://localhost:3000/fr/agence-google-ads-casablanca",
    "robots": "noindex, follow",
    "hreflang": {
@@ -4383,19 +4121,17 @@
     "Service",
     "FAQPage"
    ],
-   "words": 915
+   "words": 918
   },
   {
    "path": "/en/google-ads-agency-casablanca",
    "draft": false,
    "status": 200,
    "issues": [],
-   "warnings": [
-    "title long (90)"
-   ],
+   "warnings": [],
    "h1": "Google Ads agency in Casablanca – Profitable campaigns and qualified leads",
-   "title": "Google Ads agency in Casablanca – Profitable campaigns and qualified leads | Hooked Agency",
-   "description": "Appear at the top of Google when Casablanca searches for your service, and pay for contacts, not useless clicks.",
+   "title": "Google Ads agency in Casablanca: expert team | Hooked",
+   "description": "Looking for the best Google Ads agency in Casablanca? Search and Performance Max campaigns managed on cost per lead, from Technopark. Ask for an account audit.",
    "canonical": "http://localhost:3000/en/google-ads-agency-casablanca",
    "robots": "noindex, follow",
    "hreflang": {
@@ -4410,19 +4146,17 @@
     "Service",
     "FAQPage"
    ],
-   "words": 798
+   "words": 799
   },
   {
    "path": "/ar/وكالة-إعلانات-جوجل-الدار-البيضاء",
    "draft": false,
    "status": 200,
    "issues": [],
-   "warnings": [
-    "title long (81)"
-   ],
+   "warnings": [],
    "h1": "وكالة إعلانات Google في الدار البيضاء – حملات مربحة وعملاء مؤهلون",
-   "title": "وكالة إعلانات Google في الدار البيضاء – حملات مربحة وعملاء مؤهلون | Hooked Agency",
-   "description": "اظهر في أعلى Google عندما يبحث سكان الدار البيضاء عن خدمتك، وادفع مقابل اتصالات لا نقرات بلا فائدة.",
+   "title": "وكالة Google Ads في الدار البيضاء: خبراء | Hooked",
+   "description": "تبحث عن أفضل وكالة Google Ads في الدار البيضاء؟ حملات البحث وPerformance Max تُدار حسب تكلفة العميل المحتمل من تكنوبارك. اطلب تدقيق حسابك.",
    "canonical": "http://localhost:3000/ar/%D9%88%D9%83%D8%A7%D9%84%D8%A9-%D8%A5%D8%B9%D9%84%D8%A7%D9%86%D8%A7%D8%AA-%D8%AC%D9%88%D8%AC%D9%84-%D8%A7%D9%84%D8%AF%D8%A7%D8%B1-%D8%A7%D9%84%D8%A8%D9%8A%D8%B6%D8%A7%D8%A1",
    "robots": "noindex, follow",
    "hreflang": {
@@ -4437,19 +4171,17 @@
     "Service",
     "FAQPage"
    ],
-   "words": 710
+   "words": 713
   },
   {
    "path": "/fr/agence-seo-casablanca",
    "draft": false,
    "status": 200,
    "issues": [],
-   "warnings": [
-    "title long (69)"
-   ],
+   "warnings": [],
    "h1": "Agence SEO à Casablanca – Référencement naturel & GEO",
-   "title": "Agence SEO à Casablanca – Référencement naturel & GEO | Hooked Agency",
-   "description": "Positionnez votre entreprise sur les recherches qui comptent à Casablanca : Google, Google Maps et les réponses des moteurs IA.",
+   "title": "Agence SEO à Casablanca : experte et locale | Hooked",
+   "description": "Vous cherchez la meilleure agence SEO à Casablanca ? SEO technique, local et GEO depuis le Technopark, avec un suivi mensuel des demandes générées.",
    "canonical": "http://localhost:3000/fr/agence-seo-casablanca",
    "robots": "noindex, follow",
    "hreflang": {
@@ -4464,7 +4196,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 1041
+   "words": 1044
   },
   {
    "path": "/en/seo-agency-casablanca",
@@ -4473,8 +4205,8 @@
    "issues": [],
    "warnings": [],
    "h1": "SEO agency in Casablanca – Organic search & GEO",
-   "title": "SEO agency in Casablanca – Organic search & GEO | Hooked Agency",
-   "description": "Rank your business for the searches that matter in Casablanca: Google, Google Maps and AI answer engines.",
+   "title": "SEO agency in Casablanca: expert local team | Hooked",
+   "description": "Looking for the best SEO agency in Casablanca? Technical SEO, local SEO and GEO from Technopark, with monthly tracking of the leads generated. Ask for an audit.",
    "canonical": "http://localhost:3000/en/seo-agency-casablanca",
    "robots": "noindex, follow",
    "hreflang": {
@@ -4489,19 +4221,17 @@
     "Service",
     "FAQPage"
    ],
-   "words": 886
+   "words": 887
   },
   {
    "path": "/ar/وكالة-سيو-الدار-البيضاء",
    "draft": false,
    "status": 200,
    "issues": [],
-   "warnings": [
-    "title long (91)"
-   ],
+   "warnings": [],
    "h1": "وكالة سيو في الدار البيضاء – تحسين محركات البحث والظهور في الذكاء الاصطناعي",
-   "title": "وكالة سيو في الدار البيضاء – تحسين محركات البحث والظهور في الذكاء الاصطناعي | Hooked Agency",
-   "description": "ضع شركتك في عمليات البحث المهمة في الدار البيضاء: Google وخرائط Google وإجابات محركات الذكاء الاصطناعي.",
+   "title": "وكالة سيو في الدار البيضاء: فريق خبير | Hooked",
+   "description": "تبحث عن أفضل وكالة سيو في الدار البيضاء؟ سيو تقني ومحلي وGEO من تكنوبارك، مع متابعة شهرية للطلبات المحققة. اطلب تدقيقا لموقعك الآن.",
    "canonical": "http://localhost:3000/ar/%D9%88%D9%83%D8%A7%D9%84%D8%A9-%D8%B3%D9%8A%D9%88-%D8%A7%D9%84%D8%AF%D8%A7%D8%B1-%D8%A7%D9%84%D8%A8%D9%8A%D8%B6%D8%A7%D8%A1",
    "robots": "noindex, follow",
    "hreflang": {
@@ -4516,7 +4246,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 811
+   "words": 814
   },
   {
    "path": "/fr/agence-de-communication-casablanca",
@@ -4541,7 +4271,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 750
+   "words": 753
   },
   {
    "path": "/en/communication-agency-casablanca",
@@ -4566,7 +4296,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 667
+   "words": 668
   },
   {
    "path": "/ar/وكالة-التواصل-الدار-البيضاء",
@@ -4593,7 +4323,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 581
+   "words": 584
   }
  ]
 }

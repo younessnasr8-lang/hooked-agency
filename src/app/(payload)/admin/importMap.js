@@ -1,3 +1,4 @@
+import { SaveAsTemplate as SaveAsTemplate_716658c7dd735c0e7d37637e0da1936e } from '@/components/admin/SaveAsTemplate'
 import { RscEntryLexicalCell as RscEntryLexicalCell_44fe37237e0ebf4470c9990d8cb7b07e } from '@payloadcms/richtext-lexical/rsc'
 import { RscEntryLexicalField as RscEntryLexicalField_44fe37237e0ebf4470c9990d8cb7b07e } from '@payloadcms/richtext-lexical/rsc'
 import { LexicalDiffComponent as LexicalDiffComponent_44fe37237e0ebf4470c9990d8cb7b07e } from '@payloadcms/richtext-lexical/rsc'
@@ -21,6 +22,7 @@ import { StrikethroughFeatureClient as StrikethroughFeatureClient_e70f5e05f09f93
 import { UnderlineFeatureClient as UnderlineFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
 import { BoldFeatureClient as BoldFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
 import { ItalicFeatureClient as ItalicFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
+import { PageTemplatesPanel as PageTemplatesPanel_b1c3b6f497bf570957fd31241d45ecec } from '@/components/admin/PageTemplatesPanel'
 import { KeywordInsights as KeywordInsights_2feed87729bc2f2bb266f55a12b5b8b7 } from '@/components/admin/KeywordInsights'
 import { KeywordImport as KeywordImport_90397b7455572ac11647f4c1c6234fd0 } from '@/components/admin/KeywordImport'
 import { OpportunityPanel as OpportunityPanel_6a3f78438c92f0aa1a1088a18ef04f61 } from '@/components/admin/OpportunityPanel'
@@ -32,6 +34,7 @@ import { CollectionCards as CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1 } f
 
 /** @type import('payload').ImportMap */
 export const importMap = {
+  "@/components/admin/SaveAsTemplate#SaveAsTemplate": SaveAsTemplate_716658c7dd735c0e7d37637e0da1936e,
   "@payloadcms/richtext-lexical/rsc#RscEntryLexicalCell": RscEntryLexicalCell_44fe37237e0ebf4470c9990d8cb7b07e,
   "@payloadcms/richtext-lexical/rsc#RscEntryLexicalField": RscEntryLexicalField_44fe37237e0ebf4470c9990d8cb7b07e,
   "@payloadcms/richtext-lexical/rsc#LexicalDiffComponent": LexicalDiffComponent_44fe37237e0ebf4470c9990d8cb7b07e,
@@ -55,6 +58,7 @@ export const importMap = {
   "@payloadcms/richtext-lexical/client#UnderlineFeatureClient": UnderlineFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
   "@payloadcms/richtext-lexical/client#BoldFeatureClient": BoldFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
   "@payloadcms/richtext-lexical/client#ItalicFeatureClient": ItalicFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
+  "@/components/admin/PageTemplatesPanel#PageTemplatesPanel": PageTemplatesPanel_b1c3b6f497bf570957fd31241d45ecec,
   "@/components/admin/KeywordInsights#KeywordInsights": KeywordInsights_2feed87729bc2f2bb266f55a12b5b8b7,
   "@/components/admin/KeywordImport#KeywordImport": KeywordImport_90397b7455572ac11647f4c1c6234fd0,
   "@/components/admin/OpportunityPanel#OpportunityPanel": OpportunityPanel_6a3f78438c92f0aa1a1088a18ef04f61,

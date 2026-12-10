@@ -1,4 +1,5 @@
-import { APIError, type CollectionConfig } from 'payload'
+import { APIError, type CollectionConfig, type Field } from 'payload'
+import { createPageFromTemplate, savePageAsTemplate } from '../lib/pageTemplates'
 import { canEditContent, canManageContent, publicRead } from '../access/roles'
 import { PAGE_BLOCKS } from '../blocks'
 import { reviewField, seoGroup, slugField } from '../fields/common'
@@ -30,7 +31,43 @@ export const Pages: CollectionConfig = {
       ],
     },
     preview: (doc, { locale }) => previewPath(doc as { slug?: string }, locale),
+    components: { beforeListTable: ['@/components/admin/PageTemplatesPanel#PageTemplatesPanel'] },
   },
+  endpoints: [
+    {
+      path: '/from-template',
+      method: 'post',
+      handler: async (req) => {
+        if (!req.user) return Response.json({ error: 'Connexion requise' }, { status: 401 })
+        const body = (await req.json?.()) as { templateId?: number; title?: string; slug?: string }
+        try {
+          const page = await createPageFromTemplate(
+            req,
+            Number(body.templateId),
+            body.title ?? '',
+            body.slug ?? '',
+          )
+          return Response.json({ id: page.id })
+        } catch (e) {
+          return Response.json({ error: (e as Error).message }, { status: 400 })
+        }
+      },
+    },
+    {
+      path: '/:id/save-as-template',
+      method: 'post',
+      handler: async (req) => {
+        if (!req.user) return Response.json({ error: 'Connexion requise' }, { status: 401 })
+        const body = (await req.json?.()) as { name?: string }
+        try {
+          const tpl = await savePageAsTemplate(req, Number(req.routeParams?.id), body.name ?? '')
+          return Response.json({ id: tpl.id })
+        } catch (e) {
+          return Response.json({ error: (e as Error).message }, { status: 400 })
+        }
+      },
+    },
+  ],
   versions: { drafts: { autosave: { interval: 1500 }, schedulePublish: true }, maxPerDoc: 50 },
   access: {
     read: publicRead,
@@ -68,10 +105,20 @@ export const Pages: CollectionConfig = {
       localized: true,
       required: true,
       label: 'Titre interne / fil d’Ariane',
+      hooks: { beforeDuplicate: [({ value }) => (value ? `${value} (copie)` : value)] },
     },
-    slugField('Ex. a-propos, mentions-legales'),
+    {
+      // Duplication (bouton « Dupliquer » de l'admin) : slug suffixé, rôle retiré, copie en brouillon
+      ...slugField('Ex. a-propos, mentions-legales'),
+      hooks: {
+        beforeDuplicate: [
+          ({ value }) => (value ? `${value}-copie-${Date.now().toString(36)}` : value),
+        ],
+      },
+    } as Field,
     {
       name: 'systemKey',
+      hooks: { beforeDuplicate: [() => null] },
       type: 'select',
       label: 'Rôle de la page (liens automatiques)',
       unique: true,
@@ -97,6 +144,14 @@ export const Pages: CollectionConfig = {
       ],
     },
     reviewField,
+    {
+      name: 'templateTools',
+      type: 'ui',
+      admin: {
+        position: 'sidebar',
+        components: { Field: '@/components/admin/SaveAsTemplate#SaveAsTemplate' },
+      },
+    },
     {
       name: 'pageType',
       type: 'select',

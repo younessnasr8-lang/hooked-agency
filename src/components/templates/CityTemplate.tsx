@@ -166,6 +166,49 @@ export async function CityTemplate({ locale, city }: { locale: Locale; city: Cit
         </div>
       </section>
 
+      {(city.challenges?.length ?? 0) > 0 && (
+        <section className="container-x py-10" aria-labelledby="city-challenges">
+          <h2 id="city-challenges" className="text-2xl font-bold text-ink sm:text-3xl">
+            {t.city.challengesTitle(city.name)}
+          </h2>
+          <ul className="mt-6 grid gap-4 md:grid-cols-3">
+            {city.challenges!.map((c) => (
+              <li key={c.id ?? c.title} className="card p-6">
+                <h3 className="font-semibold text-ink">{c.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted">{c.text}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+      {(city.playbooks?.length ?? 0) > 0 && (
+        <section className="bg-soft py-12" aria-labelledby="city-playbooks">
+          <div className="container-x">
+            <h2 id="city-playbooks" className="text-2xl font-bold text-ink sm:text-3xl">
+              {t.city.playbooksTitle(city.name)}
+            </h2>
+            <ul className="mt-6 grid gap-4 md:grid-cols-3">
+              {city.playbooks!.map((c) => (
+                <li
+                  key={c.id ?? c.title}
+                  className="rounded-[var(--radius-card)] border border-line bg-white p-6"
+                >
+                  <h3 className="font-semibold text-hooked">{c.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-ink/80">{c.text}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
+      {city.howWeWork && (
+        <section className="container-x py-10" aria-labelledby="city-how">
+          <h2 id="city-how" className="text-2xl font-bold text-ink">
+            {t.city.howWeWorkTitle(city.name)}
+          </h2>
+          <p className="mt-4 max-w-3xl text-[17px] leading-relaxed text-ink/85">{city.howWeWork}</p>
+        </section>
+      )}
       <SectorsBand locale={locale} sectors={sectors} eyebrow={t.city.sectorsEyebrow(city.name)} />
       <CaseStudyBanner locale={locale} study={cases[0]} />
       <MethodSteps locale={locale} />

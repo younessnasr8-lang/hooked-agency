@@ -68,6 +68,7 @@ export interface Config {
   blocks: {};
   collections: {
     pages: Page;
+    'page-templates': PageTemplate;
     faqs: Faq;
     'pricing-offers': PricingOffer;
     reviews: Review;
@@ -100,6 +101,7 @@ export interface Config {
   collectionsJoins: {};
   collectionsSelect: {
     pages: PagesSelect<false> | PagesSelect<true>;
+    'page-templates': PageTemplatesSelect<false> | PageTemplatesSelect<true>;
     faqs: FaqsSelect<false> | FaqsSelect<true>;
     'pricing-offers': PricingOffersSelect<false> | PricingOffersSelect<true>;
     reviews: ReviewsSelect<false> | ReviewsSelect<true>;
@@ -851,6 +853,27 @@ export interface City {
    */
   localContext: string;
   areas?: string[] | null;
+  challenges?:
+    | {
+        title: string;
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Comment Hooked aborde les secteurs clés de cette ville (texte propre à la ville).
+   */
+  playbooks?:
+    | {
+        title: string;
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Sans revendiquer de bureau local (siège unique : Technopark Casablanca).
+   */
+  howWeWork?: string | null;
   sectors?: (number | Sector)[] | null;
   faqs?:
     | {
@@ -1121,6 +1144,345 @@ export interface PricingOffer {
     | null;
   ctaLabel?: string | null;
   validated?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "page-templates".
+ */
+export interface PageTemplate {
+  id: number;
+  name: string;
+  description?: string | null;
+  pageType:
+    | 'institutional'
+    | 'legal'
+    | 'contact'
+    | 'landing'
+    | 'sector'
+    | 'service-sector'
+    | 'pricing'
+    | 'comparison'
+    | 'references'
+    | 'tool';
+  schemaType?: ('WebPage' | 'AboutPage' | 'ContactPage' | 'CollectionPage' | 'FAQPage' | 'ItemPage') | null;
+  layout?:
+    | (
+        | {
+            eyebrow?: string | null;
+            title: string;
+            lead?: string | null;
+            buttons?:
+              | {
+                  type?: ('internal' | 'external' | 'anchor') | null;
+                  newTab?: boolean | null;
+                  style?: ('primary' | 'light' | 'text') | null;
+                  reference?:
+                    | ({
+                        relationTo: 'pages';
+                        value: number | Page;
+                      } | null)
+                    | ({
+                        relationTo: 'services';
+                        value: number | Service;
+                      } | null)
+                    | ({
+                        relationTo: 'cities';
+                        value: number | City;
+                      } | null)
+                    | ({
+                        relationTo: 'local-services';
+                        value: number | LocalService;
+                      } | null);
+                  url?: string | null;
+                  anchor?: ('devis' | 'contact' | 'faq') | null;
+                  label?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            image?: (number | null) | Media;
+            variant?: ('dark' | 'light') | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'hero';
+          }
+        | {
+            heading?: string | null;
+            headingLevel?: ('h2' | 'h3') | null;
+            content: {
+              root: {
+                type: string;
+                children: {
+                  type: any;
+                  version: number;
+                  [k: string]: unknown;
+                }[];
+                direction: ('ltr' | 'rtl') | null;
+                format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+                indent: number;
+                version: number;
+              };
+              [k: string]: unknown;
+            };
+            narrow?: boolean | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'richText';
+          }
+        | {
+            heading?: string | null;
+            headingLevel?: ('h2' | 'h3') | null;
+            intro?: string | null;
+            columns?: ('2' | '3' | '4') | null;
+            items?:
+              | {
+                  icon?:
+                    | (
+                        | 'chart'
+                        | 'megaphone'
+                        | 'search'
+                        | 'layers'
+                        | 'laptop'
+                        | 'video'
+                        | 'bar-chart'
+                        | 'cpu'
+                        | 'target'
+                        | 'sparkles'
+                        | 'palette'
+                        | 'globe'
+                        | 'bed'
+                        | 'utensils'
+                        | 'building'
+                        | 'shopping-bag'
+                        | 'flower'
+                        | 'briefcase'
+                        | 'car'
+                        | 'heart-pulse'
+                        | 'hard-hat'
+                        | 'graduation-cap'
+                      )
+                    | null;
+                  title: string;
+                  text?: string | null;
+                  link?: {
+                    type?: ('internal' | 'external' | 'anchor') | null;
+                    newTab?: boolean | null;
+                    reference?:
+                      | ({
+                          relationTo: 'pages';
+                          value: number | Page;
+                        } | null)
+                      | ({
+                          relationTo: 'services';
+                          value: number | Service;
+                        } | null)
+                      | ({
+                          relationTo: 'cities';
+                          value: number | City;
+                        } | null)
+                      | ({
+                          relationTo: 'local-services';
+                          value: number | LocalService;
+                        } | null);
+                    url?: string | null;
+                    anchor?: ('devis' | 'contact' | 'faq') | null;
+                    label?: string | null;
+                  };
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'cards';
+          }
+        | {
+            heading?: string | null;
+            headingLevel?: ('h2' | 'h3') | null;
+            services?: (number | Service)[] | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'services';
+          }
+        | {
+            heading?: string | null;
+            headingLevel?: ('h2' | 'h3') | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'cities';
+          }
+        | {
+            heading?: string | null;
+            headingLevel?: ('h2' | 'h3') | null;
+            source?: ('library' | 'inline') | null;
+            faqs?: (number | Faq)[] | null;
+            items?:
+              | {
+                  question: string;
+                  answer: string;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'faq';
+          }
+        | {
+            heading: string;
+            headingLevel?: ('h2' | 'h3') | null;
+            text?: string | null;
+            buttons?:
+              | {
+                  type?: ('internal' | 'external' | 'anchor') | null;
+                  newTab?: boolean | null;
+                  style?: ('primary' | 'light' | 'text') | null;
+                  reference?:
+                    | ({
+                        relationTo: 'pages';
+                        value: number | Page;
+                      } | null)
+                    | ({
+                        relationTo: 'services';
+                        value: number | Service;
+                      } | null)
+                    | ({
+                        relationTo: 'cities';
+                        value: number | City;
+                      } | null)
+                    | ({
+                        relationTo: 'local-services';
+                        value: number | LocalService;
+                      } | null);
+                  url?: string | null;
+                  anchor?: ('devis' | 'contact' | 'faq') | null;
+                  label?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'cta';
+          }
+        | {
+            formType?: ('quote' | 'contact') | null;
+            heading?: string | null;
+            headingLevel?: ('h2' | 'h3') | null;
+            intro?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'form';
+          }
+        | {
+            heading?: string | null;
+            headingLevel?: ('h2' | 'h3') | null;
+            intro?: string | null;
+            showBio?: boolean | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'team';
+          }
+        | {
+            heading?: string | null;
+            headingLevel?: ('h2' | 'h3') | null;
+            intro?: string | null;
+            emptyText?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'references';
+          }
+        | {
+            heading?: string | null;
+            headingLevel?: ('h2' | 'h3') | null;
+            emptyText?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'caseStudies';
+          }
+        | {
+            heading?: string | null;
+            headingLevel?: ('h2' | 'h3') | null;
+            emptyText?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'reviews';
+          }
+        | {
+            heading?: string | null;
+            headingLevel?: ('h2' | 'h3') | null;
+            intro?: string | null;
+            offers?: (number | PricingOffer)[] | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'pricing';
+          }
+        | {
+            heading?: string | null;
+            headingLevel?: ('h2' | 'h3') | null;
+            caption?: string | null;
+            columns?: string[] | null;
+            rows?:
+              | {
+                  cells?: string[] | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'table';
+          }
+        | {
+            media: number | Media;
+            caption?: string | null;
+            size?: ('narrow' | 'wide') | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'media';
+          }
+        | {
+            heading?: string | null;
+            headingLevel?: ('h2' | 'h3') | null;
+            showLegal?: boolean | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'contactInfo';
+          }
+        | {
+            heading?: string | null;
+            headingLevel?: ('h2' | 'h3') | null;
+            mode?: ('manual' | 'auto') | null;
+            items?:
+              | {
+                  type?: ('internal' | 'external' | 'anchor') | null;
+                  newTab?: boolean | null;
+                  reference?:
+                    | ({
+                        relationTo: 'pages';
+                        value: number | Page;
+                      } | null)
+                    | ({
+                        relationTo: 'services';
+                        value: number | Service;
+                      } | null)
+                    | ({
+                        relationTo: 'cities';
+                        value: number | City;
+                      } | null)
+                    | ({
+                        relationTo: 'local-services';
+                        value: number | LocalService;
+                      } | null);
+                  url?: string | null;
+                  anchor?: ('devis' | 'contact' | 'faq') | null;
+                  label?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'links';
+          }
+      )[]
+    | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -1732,6 +2094,10 @@ export interface PayloadLockedDocument {
         value: number | Page;
       } | null)
     | ({
+        relationTo: 'page-templates';
+        value: number | PageTemplate;
+      } | null)
+    | ({
         relationTo: 'faqs';
         value: number | Faq;
       } | null)
@@ -2128,6 +2494,250 @@ export interface PagesSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "page-templates_select".
+ */
+export interface PageTemplatesSelect<T extends boolean = true> {
+  name?: T;
+  description?: T;
+  pageType?: T;
+  schemaType?: T;
+  layout?:
+    | T
+    | {
+        hero?:
+          | T
+          | {
+              eyebrow?: T;
+              title?: T;
+              lead?: T;
+              buttons?:
+                | T
+                | {
+                    type?: T;
+                    newTab?: T;
+                    style?: T;
+                    reference?: T;
+                    url?: T;
+                    anchor?: T;
+                    label?: T;
+                    id?: T;
+                  };
+              image?: T;
+              variant?: T;
+              id?: T;
+              blockName?: T;
+            };
+        richText?:
+          | T
+          | {
+              heading?: T;
+              headingLevel?: T;
+              content?: T;
+              narrow?: T;
+              id?: T;
+              blockName?: T;
+            };
+        cards?:
+          | T
+          | {
+              heading?: T;
+              headingLevel?: T;
+              intro?: T;
+              columns?: T;
+              items?:
+                | T
+                | {
+                    icon?: T;
+                    title?: T;
+                    text?: T;
+                    link?:
+                      | T
+                      | {
+                          type?: T;
+                          newTab?: T;
+                          reference?: T;
+                          url?: T;
+                          anchor?: T;
+                          label?: T;
+                        };
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        services?:
+          | T
+          | {
+              heading?: T;
+              headingLevel?: T;
+              services?: T;
+              id?: T;
+              blockName?: T;
+            };
+        cities?:
+          | T
+          | {
+              heading?: T;
+              headingLevel?: T;
+              id?: T;
+              blockName?: T;
+            };
+        faq?:
+          | T
+          | {
+              heading?: T;
+              headingLevel?: T;
+              source?: T;
+              faqs?: T;
+              items?:
+                | T
+                | {
+                    question?: T;
+                    answer?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        cta?:
+          | T
+          | {
+              heading?: T;
+              headingLevel?: T;
+              text?: T;
+              buttons?:
+                | T
+                | {
+                    type?: T;
+                    newTab?: T;
+                    style?: T;
+                    reference?: T;
+                    url?: T;
+                    anchor?: T;
+                    label?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        form?:
+          | T
+          | {
+              formType?: T;
+              heading?: T;
+              headingLevel?: T;
+              intro?: T;
+              id?: T;
+              blockName?: T;
+            };
+        team?:
+          | T
+          | {
+              heading?: T;
+              headingLevel?: T;
+              intro?: T;
+              showBio?: T;
+              id?: T;
+              blockName?: T;
+            };
+        references?:
+          | T
+          | {
+              heading?: T;
+              headingLevel?: T;
+              intro?: T;
+              emptyText?: T;
+              id?: T;
+              blockName?: T;
+            };
+        caseStudies?:
+          | T
+          | {
+              heading?: T;
+              headingLevel?: T;
+              emptyText?: T;
+              id?: T;
+              blockName?: T;
+            };
+        reviews?:
+          | T
+          | {
+              heading?: T;
+              headingLevel?: T;
+              emptyText?: T;
+              id?: T;
+              blockName?: T;
+            };
+        pricing?:
+          | T
+          | {
+              heading?: T;
+              headingLevel?: T;
+              intro?: T;
+              offers?: T;
+              id?: T;
+              blockName?: T;
+            };
+        table?:
+          | T
+          | {
+              heading?: T;
+              headingLevel?: T;
+              caption?: T;
+              columns?: T;
+              rows?:
+                | T
+                | {
+                    cells?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        media?:
+          | T
+          | {
+              media?: T;
+              caption?: T;
+              size?: T;
+              id?: T;
+              blockName?: T;
+            };
+        contactInfo?:
+          | T
+          | {
+              heading?: T;
+              headingLevel?: T;
+              showLegal?: T;
+              id?: T;
+              blockName?: T;
+            };
+        links?:
+          | T
+          | {
+              heading?: T;
+              headingLevel?: T;
+              mode?: T;
+              items?:
+                | T
+                | {
+                    type?: T;
+                    newTab?: T;
+                    reference?: T;
+                    url?: T;
+                    anchor?: T;
+                    label?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+      };
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "faqs_select".
  */
 export interface FaqsSelect<T extends boolean = true> {
@@ -2305,6 +2915,21 @@ export interface CitiesSelect<T extends boolean = true> {
   intro?: T;
   localContext?: T;
   areas?: T;
+  challenges?:
+    | T
+    | {
+        title?: T;
+        text?: T;
+        id?: T;
+      };
+  playbooks?:
+    | T
+    | {
+        title?: T;
+        text?: T;
+        id?: T;
+      };
+  howWeWork?: T;
   sectors?: T;
   faqs?:
     | T

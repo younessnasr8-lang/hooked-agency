@@ -11,8 +11,10 @@ import config from '../src/payload.config'
 
 const IDS = [19, 20, 21, 22, 23, 24, 25]
 const DRY = process.argv.includes('--dry')
-const CLAIM = /num[ée]ro\s?1|n°\s?1|number one|\bleader\b|#1|الأولى في المغرب|classement officiel de|officially ranked/i
-const LOCAL_OFFICE = /(notre|our) (bureau|agence|office) (à|in) (tanger|rabat|marrakech|agadir|tangier)/i
+const CLAIM =
+  /num[ée]ro\s?1|n°\s?1|number one|\bleader\b|#1|الأولى في المغرب|classement officiel de|officially ranked/i
+const LOCAL_OFFICE =
+  /(notre|our) (bureau|agence|office) (à|in) (tanger|rabat|marrakech|agadir|tangier)/i
 const words = (s: string) => s.trim().split(/\s+/).length
 
 async function main() {
@@ -22,12 +24,21 @@ async function main() {
     const issues: string[] = []
     const docs: Record<string, Record<string, unknown>> = {}
     for (const loc of ['fr', 'en', 'ar'] as const) {
-      const d = (await payload.findByID({ collection: 'local-services', id, locale: loc, fallbackLocale: false, draft: true, overrideAccess: true, depth: 0 })) as unknown as Record<string, any>
+      const d = (await payload.findByID({
+        collection: 'local-services',
+        id,
+        locale: loc,
+        fallbackLocale: false,
+        draft: true,
+        overrideAccess: true,
+        depth: 0,
+      })) as unknown as Record<string, any>
       docs[loc] = d
       const tag = `${loc}`
       if (!d.slug) issues.push(`${tag} slug`)
       if (!d.h1) issues.push(`${tag} H1`)
-      if (!d.seo?.title || d.seo.title.length > 65) issues.push(`${tag} title ${d.seo?.title?.length}`)
+      if (!d.seo?.title || d.seo.title.length > 65)
+        issues.push(`${tag} title ${d.seo?.title?.length}`)
       const md = d.seo?.description?.length ?? 0
       if (md < 110 || md > 165) issues.push(`${tag} meta ${md}`)
       if (!d.intro) issues.push(`${tag} intro`)
@@ -58,7 +69,12 @@ async function main() {
           id,
           locale: loc,
           overrideAccess: true,
-          data: { ...(docs[loc] as object), qualityChecked: true, review: 'approved', _status: 'published' } as never,
+          data: {
+            ...(docs[loc] as object),
+            qualityChecked: true,
+            review: 'approved',
+            _status: 'published',
+          } as never,
         })
     }
     console.log(`✔ ${id} ${name} : QA OK${DRY ? ' (simulation)' : ' — publiée'}`)

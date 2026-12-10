@@ -29,7 +29,9 @@ for (const [name, path] of PAGES) {
       const res = await page.goto(path, { waitUntil: 'networkidle' })
       expect(res?.status()).toBe(200)
       await expect(page.locator('h1')).toHaveCount(1)
-      const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)
+      const overflow = await page.evaluate(
+        () => document.documentElement.scrollWidth - window.innerWidth,
+      )
       expect(overflow, 'pas de débordement horizontal').toBeLessThanOrEqual(1)
       await page.screenshot({ path: `screenshots/ref/${name}-${v.label}.png`, fullPage: true })
     })

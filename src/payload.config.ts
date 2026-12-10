@@ -19,6 +19,7 @@ import { Keywords } from './collections/Keywords'
 import { SeoOpportunities } from './collections/SeoOpportunities'
 import { Pages } from './collections/Pages'
 import { withPublishGuard } from './lib/publishGuard'
+import { PageTemplates } from './collections/PageTemplates'
 import { InternalLinks } from './collections/InternalLinks'
 import { Faqs, PricingOffers, Reviews } from './collections/Business'
 import { CompetitorObservations, Competitors } from './collections/Competitors'
@@ -37,7 +38,7 @@ export default buildConfig({
     components: { beforeDashboard: ['@/components/admin/Readiness#Readiness'] },
     importMap: { baseDir: path.resolve(dirname) },
   },
-  collections: withPublishGuard([Pages, Faqs, PricingOffers, Reviews, Services, Cities, Sectors, LocalServices, CaseStudies, Clients, Testimonials, Experts, Posts, Media, Leads, Keywords, SeoOpportunities, Competitors, CompetitorObservations, InternalLinks, AiPrompts, AiObservations, Redirects, Users]),
+  collections: withPublishGuard([Pages, PageTemplates, Faqs, PricingOffers, Reviews, Services, Cities, Sectors, LocalServices, CaseStudies, Clients, Testimonials, Experts, Posts, Media, Leads, Keywords, SeoOpportunities, Competitors, CompetitorObservations, InternalLinks, AiPrompts, AiObservations, Redirects, Users]),
   globals: [SiteSettings],
   localization: {
     locales: [

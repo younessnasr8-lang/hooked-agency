@@ -1,6 +1,6 @@
-# Contrôle qualité SEO — 2026-12-10T09:25
+# Contrôle qualité SEO — 2026-12-10T09:47
 
-132 pages (0 brouillons en aperçu) · 0 avec erreurs · 55 avec avertissements · 0 indexables
+132 pages (0 brouillons en aperçu) · 0 avec erreurs · 41 avec avertissements · 0 indexables
 
 ## Erreurs
 
@@ -39,26 +39,12 @@
 - /fr/agence-de-communication : contenu à 62 % similaire à /fr/agence-de-communication-casablanca
 - /en/communication-agency : contenu à 61 % similaire à /en/communication-agency-casablanca
 - /ar/وكالة-التواصل : contenu à 59 % similaire à /ar/وكالة-التواصل-الدار-البيضاء
-- /ar/وكالة-سيو : title long (77)
-- /fr/agence-geo : title long (74)
-- /en/geo-agency : title long (67)
-- /ar/وكالة-الظهور-في-الذكاء-الاصطناعي : title long (69)
 - /fr/gestion-reseaux-sociaux : contenu à 53 % similaire à /fr/production-video-ugc
 - /en/social-media-management : contenu à 54 % similaire à /en/video-production-ugc
-- /ar/إدارة-وسائل-التواصل : contenu à 51 % similaire à /ar/إنتاج-الفيديو
+- /ar/إدارة-وسائل-التواصل : contenu à 52 % similaire à /ar/إنتاج-الفيديو
 - /fr/agence-shopify : contenu à 51 % similaire à /fr/data-analytics-tracking
 - /en/shopify-agency : contenu à 53 % similaire à /en/data-analytics-tracking
-- /ar/وكالة-شوبيفاي : contenu à 52 % similaire à /ar/تحليل-البيانات
-- /fr/agence-marketing-rabat : contenu à 52 % similaire à /fr/agence-marketing-tanger ; contenu à 51 % similaire à /fr/agence-marketing-agadir
-- /fr/agence-marketing-tanger : contenu à 51 % similaire à /fr/agence-marketing-agadir ; contenu à 51 % similaire à /fr/agence-marketing-dakhla
-- /en/marketing-agency-tangier : contenu à 51 % similaire à /en/marketing-agency-dakhla
-- /fr/agence-marketing-agadir : contenu à 51 % similaire à /fr/agence-marketing-dakhla
-- /en/marketing-agency-agadir : contenu à 51 % similaire à /en/marketing-agency-dakhla
-- /fr/agence-google-ads-casablanca : title long (87)
-- /en/google-ads-agency-casablanca : title long (90)
-- /ar/وكالة-إعلانات-جوجل-الدار-البيضاء : title long (81)
-- /fr/agence-seo-casablanca : title long (69)
-- /ar/وكالة-سيو-الدار-البيضاء : title long (91)
+- /ar/وكالة-شوبيفاي : contenu à 51 % similaire à /ar/تحليل-البيانات
 - /ar/وكالة-التواصل-الدار-البيضاء : meta 69 car.
 
 ## Paires de pages les plus proches (même langue)
@@ -68,22 +54,22 @@
 - 54 % : /en/social-media-management ↔ /en/video-production-ugc
 - 53 % : /fr/gestion-reseaux-sociaux ↔ /fr/production-video-ugc
 - 53 % : /en/shopify-agency ↔ /en/data-analytics-tracking
-- 52 % : /ar/وكالة-شوبيفاي ↔ /ar/تحليل-البيانات
-- 52 % : /fr/agence-marketing-rabat ↔ /fr/agence-marketing-tanger
-- 51 % : /ar/إدارة-وسائل-التواصل ↔ /ar/إنتاج-الفيديو
+- 52 % : /ar/إدارة-وسائل-التواصل ↔ /ar/إنتاج-الفيديو
 - 51 % : /fr/agence-shopify ↔ /fr/data-analytics-tracking
-- 51 % : /fr/agence-marketing-rabat ↔ /fr/agence-marketing-agadir
-- 51 % : /fr/agence-marketing-tanger ↔ /fr/agence-marketing-agadir
-- 51 % : /fr/agence-marketing-tanger ↔ /fr/agence-marketing-dakhla
-- 51 % : /en/marketing-agency-tangier ↔ /en/marketing-agency-dakhla
-- 51 % : /fr/agence-marketing-agadir ↔ /fr/agence-marketing-dakhla
-- 51 % : /en/marketing-agency-agadir ↔ /en/marketing-agency-dakhla
+- 51 % : /ar/وكالة-شوبيفاي ↔ /ar/تحليل-البيانات
 - 50 % : /en/digital-strategy ↔ /en/data-analytics-tracking
-- 50 % : /fr/agence-marketing-rabat ↔ /fr/agence-marketing-dakhla
-- 50 % : /en/marketing-agency-rabat ↔ /en/marketing-agency-tangier
-- 50 % : /en/marketing-agency-rabat ↔ /en/marketing-agency-agadir
-- 50 % : /en/marketing-agency-rabat ↔ /en/marketing-agency-dakhla
+- 50 % : /en/seo-agency ↔ /en/seo-agency-casablanca
 - 49 % : /en/digital-strategy ↔ /en/shopify-agency
 - 49 % : /ar/استراتيجية-رقمية ↔ /ar/تحليل-البيانات
-- 49 % : /en/meta-ads-agency ↔ /en/branding-visual-identity
 - 49 % : /en/meta-ads-agency ↔ /en/data-analytics-tracking
+- 49 % : /fr/creation-site-web ↔ /fr/creation-site-web-casablanca
+- 49 % : /en/website-design ↔ /en/web-development-casablanca
+- 49 % : /ar/تصميم-المواقع ↔ /ar/تصميم-المواقع-الدار-البيضاء
+- 48 % : /fr/strategie-digitale ↔ /fr/agence-shopify
+- 48 % : /fr/strategie-digitale ↔ /fr/data-analytics-tracking
+- 48 % : /en/digital-strategy ↔ /en/meta-ads-agency
+- 48 % : /ar/استراتيجية-رقمية ↔ /ar/وكالة-شوبيفاي
+- 48 % : /fr/agence-google-ads ↔ /fr/agence-google-ads-casablanca
+- 48 % : /en/google-ads-agency ↔ /en/google-ads-agency-casablanca
+- 48 % : /fr/agence-meta-ads ↔ /fr/branding-identite-visuelle
+- 48 % : /en/meta-ads-agency ↔ /en/shopify-agency

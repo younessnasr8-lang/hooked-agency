@@ -96,6 +96,42 @@ export const Cities: CollectionConfig = {
               label: 'Quartiers et zones économiques',
             },
             {
+              name: 'challenges',
+              type: 'array',
+              localized: true,
+              label: 'Enjeux digitaux propres à la ville',
+              maxRows: 6,
+              fields: [
+                { name: 'title', type: 'text', required: true },
+                { name: 'text', type: 'textarea', required: true },
+              ],
+            },
+            {
+              name: 'playbooks',
+              type: 'array',
+              localized: true,
+              label: 'Approche par secteur local',
+              admin: {
+                description:
+                  'Comment Hooked aborde les secteurs clés de cette ville (texte propre à la ville).',
+              },
+              maxRows: 6,
+              fields: [
+                { name: 'title', type: 'text', required: true },
+                { name: 'text', type: 'textarea', required: true },
+              ],
+            },
+            {
+              name: 'howWeWork',
+              type: 'textarea',
+              localized: true,
+              label: 'Comment nous travaillons avec cette ville',
+              admin: {
+                description:
+                  'Sans revendiquer de bureau local (siège unique : Technopark Casablanca).',
+              },
+            },
+            {
               name: 'sectors',
               type: 'relationship',
               relationTo: 'sectors',

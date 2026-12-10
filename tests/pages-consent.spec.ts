@@ -2,12 +2,28 @@ import { expect, test } from '@playwright/test'
 
 /** Page Builder : pages institutionnelles et légales, pied de page, consentement cookies et suivi. */
 const PUBLISHED = [
-  '/fr/a-propos', '/en/about', '/ar/من-نحن',
-  '/fr/notre-agence', '/fr/expertises', '/fr/contact', '/en/contact', '/ar/اتصل-بنا',
-  '/fr/mentions-legales', '/en/legal-notice', '/ar/الإشعار-القانوني',
-  '/fr/politique-de-confidentialite', '/fr/politique-cookies', '/fr/gestion-du-consentement',
+  '/fr/a-propos',
+  '/en/about',
+  '/ar/من-نحن',
+  '/fr/notre-agence',
+  '/fr/expertises',
+  '/fr/contact',
+  '/en/contact',
+  '/ar/اتصل-بنا',
+  '/fr/mentions-legales',
+  '/en/legal-notice',
+  '/ar/الإشعار-القانوني',
+  '/fr/politique-de-confidentialite',
+  '/fr/politique-cookies',
+  '/fr/gestion-du-consentement',
 ]
-const DRAFTS = ['/fr/equipe', '/fr/references', '/fr/realisations', '/fr/etudes-de-cas', '/fr/tarifs']
+const DRAFTS = [
+  '/fr/equipe',
+  '/fr/references',
+  '/fr/realisations',
+  '/fr/etudes-de-cas',
+  '/fr/tarifs',
+]
 
 for (const path of PUBLISHED)
   test(`page publiée ${path} : 200, un seul H1, canonical, hreflang`, async ({ request }) => {
@@ -28,26 +44,43 @@ for (const path of DRAFTS)
 
 test('mentions légales : informations officielles', async ({ request }) => {
   const html = await (await request.get('/fr/mentions-legales')).text()
-  for (const s of ['HOOKED DIGITAL SARL', '620129', '003479646000072', '60291632', 'Youness NASR', 'bureau 462', 'Hostinger'])
+  for (const s of [
+    'HOOKED DIGITAL SARL',
+    '620129',
+    '003479646000072',
+    '60291632',
+    'Youness NASR',
+    'bureau 462',
+    'Hostinger',
+  ])
     expect(html).toContain(s)
 })
 
-test('consentement : aucune balise avant accord, chargement après « Tout accepter »', async ({ page, context }) => {
+test('consentement : aucune balise avant accord, chargement après « Tout accepter »', async ({
+  page,
+  context,
+}) => {
   await context.clearCookies()
   await page.goto('/fr/contact')
   const dialog = page.getByRole('dialog')
   await expect(dialog).toBeVisible()
   // Consent Mode v2 : défaut « denied » posé, aucun script Google / Meta chargé
-  const defaults = await page.evaluate(() => JSON.stringify((window as unknown as { dataLayer: unknown[] }).dataLayer?.[0]))
+  const defaults = await page.evaluate(() =>
+    JSON.stringify((window as unknown as { dataLayer: unknown[] }).dataLayer?.[0]),
+  )
   expect(defaults).toContain('"analytics_storage":"denied"')
-  expect(await page.locator('script[src*="googletagmanager"], script[src*="fbevents"]').count()).toBe(0)
+  expect(
+    await page.locator('script[src*="googletagmanager"], script[src*="fbevents"]').count(),
+  ).toBe(0)
   // Refuser = même niveau de visibilité qu'accepter
   await expect(dialog.getByRole('button', { name: 'Tout refuser' })).toBeVisible()
   await dialog.getByRole('button', { name: 'Tout accepter' }).click()
   await expect(dialog).toBeHidden()
   const cookie = (await context.cookies()).find((c) => c.name === 'hooked_consent')
   expect(decodeURIComponent(cookie!.value)).toContain('"a":true')
-  const update = await page.evaluate(() => JSON.stringify((window as unknown as { dataLayer: unknown[] }).dataLayer))
+  const update = await page.evaluate(() =>
+    JSON.stringify((window as unknown as { dataLayer: unknown[] }).dataLayer),
+  )
   expect(update).toContain('consent_update')
   // Rouvrir depuis le pied de page
   await page.getByRole('link', { name: 'Gestion des cookies' }).click()
@@ -58,20 +91,41 @@ test('consentement : aucune balise avant accord, chargement après « Tout accep
 })
 
 test('suivi des clics WhatsApp / téléphone dans le dataLayer', async ({ page, context }) => {
-  await context.addCookies([{ name: 'hooked_consent', value: encodeURIComponent(JSON.stringify({ v: 1, a: false, m: false, t: Date.now() })), url: 'http://localhost:3000' }])
+  await context.addCookies([
+    {
+      name: 'hooked_consent',
+      value: encodeURIComponent(JSON.stringify({ v: 1, a: false, m: false, t: Date.now() })),
+      url: 'http://localhost:3000',
+    },
+  ])
   await page.goto('/fr/contact')
   await expect(page.getByRole('dialog')).toHaveCount(0)
-  await page.evaluate(() => document.querySelectorAll('a[href^="https://wa.me"]').forEach((a) => a.removeAttribute('target')))
+  await page.evaluate(() =>
+    document
+      .querySelectorAll('a[href^="https://wa.me"]')
+      .forEach((a) => a.removeAttribute('target')),
+  )
   await page.route('https://wa.me/**', (r) => r.abort())
-  await page.locator('a[data-track="phone_click"]').first().evaluate((a) => a.addEventListener('click', (e) => e.preventDefault()))
+  await page
+    .locator('a[data-track="phone_click"]')
+    .first()
+    .evaluate((a) => a.addEventListener('click', (e) => e.preventDefault()))
   await page.locator('a[data-track="phone_click"]').first().click()
-  const dl = await page.evaluate(() => JSON.stringify((window as unknown as { dataLayer: unknown[] }).dataLayer))
+  const dl = await page.evaluate(() =>
+    JSON.stringify((window as unknown as { dataLayer: unknown[] }).dataLayer),
+  )
   expect(dl).toContain('"event":"phone_click"')
 })
 
 test('pied de page : liens légaux réels et bouton WhatsApp', async ({ request }) => {
   const html = await (await request.get('/en')).text()
-  for (const href of ['/en/legal-notice', '/en/privacy-policy', '/en/cookie-policy', '/en/about', '/en/contact'])
+  for (const href of [
+    '/en/legal-notice',
+    '/en/privacy-policy',
+    '/en/cookie-policy',
+    '/en/about',
+    '/en/contact',
+  ])
     expect(html).toContain(`href="${href}"`)
   expect(html).toContain('href="https://wa.me/212666755105"')
 })

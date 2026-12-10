@@ -76,12 +76,12 @@ export const contactInfo = (heading: string, showLegal = true): BlockData => ({
   headingLevel: 'h2',
   showLegal,
 })
-const services = (heading: string): BlockData => ({
+export const services = (heading: string): BlockData => ({
   blockType: 'services',
   heading,
   headingLevel: 'h2',
 })
-const cities = (heading: string): BlockData => ({
+export const cities = (heading: string): BlockData => ({
   blockType: 'cities',
   heading,
   headingLevel: 'h2',
@@ -93,7 +93,7 @@ const team = (heading: string, intro: string): BlockData => ({
   intro,
   showBio: true,
 })
-const references = (heading: string, intro: string, emptyText: string): BlockData => ({
+export const references = (heading: string, intro: string, emptyText: string): BlockData => ({
   blockType: 'references',
   heading,
   headingLevel: 'h2',
@@ -106,13 +106,13 @@ const caseStudies = (heading: string, emptyText: string): BlockData => ({
   headingLevel: 'h2',
   emptyText,
 })
-const pricing = (heading: string, intro: string): BlockData => ({
+export const pricing = (heading: string, intro: string): BlockData => ({
   blockType: 'pricing',
   heading,
   headingLevel: 'h2',
   intro,
 })
-const links = (heading: string): BlockData => ({
+export const links = (heading: string): BlockData => ({
   blockType: 'links',
   heading,
   headingLevel: 'h2',
