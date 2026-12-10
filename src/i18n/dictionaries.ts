@@ -268,6 +268,31 @@ const fr = {
     langs: { fr: 'Français', en: 'Anglais', ar: 'Arabe' },
     preview: 'Observatoire en validation : visible uniquement en staging.',
   },
+  pricingPage: {
+    hubTitle: 'Tarifs des services de marketing digital au Maroc',
+    hubIntro:
+      'Nos prix sont établis sur devis, après un diagnostic de vos objectifs et de votre marché. Pour chaque service, découvrez ce qui est inclus, ce qui fait varier le budget et les formats d’accompagnement possibles.',
+    title: (s: string) => `Tarifs ${s} : prix, prestations et devis`,
+    answer: (s: string) =>
+      `Le prix d’une prestation « ${s} » dépend du périmètre, des objectifs et du volume de travail. Hooked Agency établit un devis après un diagnostic, avec un détail des prestations incluses et une séparation claire entre honoraires et budgets tiers (publicité, abonnements).`,
+    meta: (s: string) =>
+      `Tarifs ${s} au Maroc : prestations incluses, facteurs de budget, formats d’accompagnement et livrables. Prix sur devis après diagnostic.`,
+    onQuote: 'Sur devis',
+    onQuoteText:
+      'Aucun tarif standard : chaque proposition est chiffrée selon votre situation, par écrit et avant tout engagement.',
+    included: 'Ce qui est inclus',
+    factors: 'Ce qui fait varier le budget',
+    formats: 'Formats d’accompagnement',
+    deliverables: 'Livrables',
+    excluded: 'Non inclus dans les honoraires',
+    service: 'Découvrir le service',
+    cost: 'Combien coûte une agence de marketing digital ?',
+    cta: 'Recevoir un devis détaillé',
+    ctaText:
+      'Décrivez votre projet : nous revenons vers vous avec un diagnostic et une proposition chiffrée.',
+    others: 'Tarifs des autres services',
+    open: 'Voir les tarifs',
+  },
   pricing: {
     onQuote: 'Sur devis',
     ht: 'HT',
@@ -631,6 +656,30 @@ const en: Dict = {
     langs: { fr: 'French', en: 'English', ar: 'Arabic' },
     preview: 'Observatory under review: visible on staging only.',
   },
+  pricingPage: {
+    hubTitle: 'Digital marketing service pricing in Morocco',
+    hubIntro:
+      'Our prices are quoted after a diagnosis of your goals and market. For each service, see what is included, what drives the budget and the possible engagement formats.',
+    title: (s: string) => `${s} pricing: costs, scope and quotes`,
+    answer: (s: string) =>
+      `The price of a “${s}” engagement depends on scope, goals and workload. Hooked Agency provides a quote after a diagnosis, detailing what is included and clearly separating fees from third-party budgets (advertising, subscriptions).`,
+    meta: (s: string) =>
+      `${s} pricing in Morocco: what is included, budget drivers, engagement formats and deliverables. Price on quote after a diagnosis.`,
+    onQuote: 'On quote',
+    onQuoteText:
+      'No standard price: every proposal is costed for your situation, in writing and before any commitment.',
+    included: 'What is included',
+    factors: 'What drives the budget',
+    formats: 'Engagement formats',
+    deliverables: 'Deliverables',
+    excluded: 'Not included in fees',
+    service: 'Discover the service',
+    cost: 'How much does a digital marketing agency cost?',
+    cta: 'Get a detailed quote',
+    ctaText: 'Describe your project: we will come back with a diagnosis and a costed proposal.',
+    others: 'Pricing for other services',
+    open: 'See pricing',
+  },
   pricing: {
     onQuote: 'On quote',
     ht: 'excl. VAT',
@@ -982,6 +1031,29 @@ const ar: Dict = {
     city: 'المدينة',
     langs: { fr: 'الفرنسية', en: 'الإنجليزية', ar: 'العربية' },
     preview: 'المرصد قيد المراجعة: يظهر في بيئة الاختبار فقط.',
+  },
+  pricingPage: {
+    hubTitle: 'أسعار خدمات التسويق الرقمي في المغرب',
+    hubIntro:
+      'نحدد أسعارنا حسب عرض سعر بعد تشخيص أهدافك وسوقك. اكتشف لكل خدمة ما يشمله العرض وما يغير الميزانية وصيغ المواكبة الممكنة.',
+    title: (s: string) => `أسعار ${s}: التكلفة والخدمات وعرض السعر`,
+    answer: (s: string) =>
+      `يتوقف ثمن خدمة «${s}» على النطاق والأهداف وحجم العمل. تقدم Hooked Agency عرض سعر بعد التشخيص، مع تفصيل الخدمات المشمولة وفصل واضح بين الأتعاب والميزانيات الخارجية (الإعلان والاشتراكات).`,
+    meta: (s: string) =>
+      `أسعار ${s} في المغرب: الخدمات المشمولة وعوامل الميزانية وصيغ المواكبة والمخرجات. الثمن حسب عرض سعر بعد التشخيص.`,
+    onQuote: 'حسب عرض السعر',
+    onQuoteText: 'لا يوجد سعر موحد: يُسعَّر كل عرض حسب وضعك، كتابيا وقبل أي التزام.',
+    included: 'ما يشمله العرض',
+    factors: 'ما يغير الميزانية',
+    formats: 'صيغ المواكبة',
+    deliverables: 'المخرجات',
+    excluded: 'غير مشمول في الأتعاب',
+    service: 'اكتشف الخدمة',
+    cost: 'كم تكلف وكالة تسويق رقمي؟',
+    cta: 'احصل على عرض سعر مفصل',
+    ctaText: 'صف مشروعك وسنعود إليك بتشخيص وعرض مرقم.',
+    others: 'أسعار خدمات أخرى',
+    open: 'عرض الأسعار',
   },
   pricing: {
     onQuote: 'حسب عرض السعر',

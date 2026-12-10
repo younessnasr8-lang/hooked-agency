@@ -4,7 +4,8 @@ import { notFound, permanentRedirect, redirect } from 'next/navigation'
 import { isLocale, systemPages, type Locale, type SystemPageKey } from '@/i18n/config'
 import { getDictionary } from '@/i18n/dictionaries'
 import type { City, Service } from '@/payload-types'
-import { findRedirect, getAllSlugs, resolveSlug } from '@/lib/data'
+import { findRedirect, getAllSlugs, getServices, resolveSlug } from '@/lib/data'
+import { PricingHub } from '@/components/templates/PricingTemplate'
 import { buildMetadata } from '@/lib/seo'
 import { alternatesForSystem, alternatesFromSlugs, pagePath } from '@/lib/urls'
 import { PageShell } from '@/components/layout/PageShell'
@@ -50,6 +51,23 @@ function systemKey(locale: Locale, slug: string): SystemPageKey | undefined {
 }
 
 const SYSTEM_META: Record<SystemPageKey, Record<Locale, { title: string; description: string }>> = {
+  pricing: {
+    fr: {
+      title: 'Tarifs marketing digital au Maroc : prix sur devis | Hooked',
+      description:
+        'SEO, Google Ads, Meta Ads, sites web, e-commerce, branding, IA : ce qui est inclus, ce qui fait varier le budget et les formats d’accompagnement de chaque service.',
+    },
+    en: {
+      title: 'Digital marketing pricing in Morocco: on quote | Hooked',
+      description:
+        'SEO, Google Ads, Meta Ads, websites, e-commerce, branding, AI: what is included, what drives the budget and the engagement formats for each service.',
+    },
+    ar: {
+      title: 'أسعار التسويق الرقمي في المغرب: حسب عرض السعر | Hooked',
+      description:
+        'SEO وإعلانات Google وMeta والمواقع والتجارة الإلكترونية والهوية والذكاء الاصطناعي: ما يشمله كل عرض وما يغير الميزانية وصيغ المواكبة لكل خدمة.',
+    },
+  },
   academy: {
     fr: {
       title: 'Hooked Academy : apprendre le marketing digital',
@@ -254,6 +272,7 @@ export default async function SlugPage({ params }: { params: Params }) {
         {sys === 'services' && <ServicesIndexTemplate locale={locale} />}
         {sys === 'cities' && <CitiesIndexTemplate locale={locale} />}
         {sys === 'tools' && <ToolsIndexTemplate locale={locale} />}
+        {sys === 'pricing' && <PricingHub locale={locale} services={await getServices(locale)} />}
         {sys === 'academy' && <AcademyTemplate locale={locale} />}
         {sys === 'observatory' && <ObservatoryTemplate locale={locale} />}
       </PageShell>

@@ -6,7 +6,8 @@ import {
   type Locale,
   type SystemPageKey,
 } from '@/i18n/config'
-import { getAllRoutableDocs } from './data'
+import { getAllRoutableDocs, getAllSlugs, getServices } from './data'
+import { PRICING, PRICING_SECTION } from '@/content/pricing'
 import { TOOLS, toolPath } from './tools/registry'
 import { OBSERVATORY_PUBLIC } from './observatory'
 import { ACADEMY_MIN_GUIDES } from './academy'
@@ -21,6 +22,7 @@ export const SITEMAP_SEGMENTS = [
   'sectors',
   'blog',
   'tools',
+  'pricing',
 ] as const
 export type SitemapSegment = (typeof SITEMAP_SEGMENTS)[number]
 
@@ -84,6 +86,21 @@ async function blogEntries(): Promise<Entry[]> {
 
 export async function buildSegment(segment: SitemapSegment): Promise<string> {
   if (segment === 'blog') return render(await blogEntries())
+  if (segment === 'pricing') {
+    const published = new Set((await getServices('fr')).map((x) => x.id))
+    const entries: Entry[] = []
+    for (const p of PRICING) {
+      if (!published.has(p.service)) continue
+      const slugs = await getAllSlugs('services', p.service)
+      const alternates: Partial<Record<Locale, string>> = {}
+      for (const l of locales) {
+        const sl = typeof slugs === 'object' && slugs ? slugs[l] : null
+        if (sl) alternates[l] = `/${l}/${PRICING_SECTION[l]}/${sl}`
+      }
+      entries.push({ alternates })
+    }
+    return render(entries)
+  }
   if (segment === 'tools')
     return render(
       TOOLS.map((t) => ({

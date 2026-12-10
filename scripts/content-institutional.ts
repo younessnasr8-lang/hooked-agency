@@ -1107,7 +1107,7 @@ Google Ads, Meta, Google Analytics, Search Console and Google Business Profile a
     loc: {
       fr: {
         title: 'Tarifs',
-        slug: 'tarifs',
+        slug: 'grille-tarifaire',
         seoTitle: 'Tarifs agence marketing digital au Maroc | Hooked Agency',
         seoDescription:
           'Combien coûte une agence marketing digital au Maroc ? Découvrez comment Hooked Agency construit ses offres et demandez un devis personnalisé.',
@@ -1129,7 +1129,7 @@ Google Ads, Meta, Google Analytics, Search Console and Google Business Profile a
       },
       en: {
         title: 'Pricing',
-        slug: 'pricing',
+        slug: 'pricing-grid',
         seoTitle: 'Digital marketing agency pricing in Morocco | Hooked Agency',
         seoDescription:
           'How much does a digital marketing agency cost in Morocco? See how Hooked Agency builds its offers and request a tailored quote.',
@@ -1151,7 +1151,7 @@ Google Ads, Meta, Google Analytics, Search Console and Google Business Profile a
       },
       ar: {
         title: 'الأسعار',
-        slug: 'الأسعار',
+        slug: 'جدول-الأسعار',
         seoTitle: 'أسعار وكالة التسويق الرقمي في المغرب | Hooked Agency',
         seoDescription:
           'كم تكلف وكالة تسويق رقمي في المغرب؟ اكتشف كيف تبني Hooked Agency عروضها واطلب عرض سعر مخصص.',

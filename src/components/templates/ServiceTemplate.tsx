@@ -3,6 +3,8 @@ import { centralFaqs, mergeFaqs } from '@/lib/faq'
 import { getPostsForService } from '@/lib/blog'
 import { RelatedLinks } from '../sections/RelatedLinks'
 import { TOOLS, toolPath } from '@/lib/tools/registry'
+import { pricingFor } from '@/content/pricing'
+import { pricingPath } from './PricingTemplate'
 import Link from 'next/link'
 import { ArrowRight, CheckCircle2, ExternalLink, MapPin, Quote } from 'lucide-react'
 import type { Locale } from '@/i18n/config'
@@ -492,6 +494,16 @@ export async function ServiceTemplate({
               <Button href="#devis" variant="light" className="mt-6">
                 {t.page.pricingCta}
               </Button>
+              {pricingFor(service.id) && (
+                <p className="mt-4 text-sm">
+                  <Link
+                    href={pricingPath(locale, service.slug)}
+                    className="font-semibold text-white underline underline-offset-4 hover:text-violet-light"
+                  >
+                    {t.pricingPage.open}
+                  </Link>
+                </p>
+              )}
             </div>
             {pricing?.factors && pricing.factors.length > 0 && (
               <div>

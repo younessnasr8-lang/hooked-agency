@@ -27,6 +27,7 @@ export const systemPages = {
   tools: { fr: 'outils', en: 'tools', ar: 'ادوات' },
   academy: { fr: 'academie', en: 'academy', ar: 'الاكاديمية' },
   observatory: { fr: 'observatoire', en: 'observatory', ar: 'المرصد' },
+  pricing: { fr: 'tarifs', en: 'pricing', ar: 'الاسعار' },
 } as const satisfies Record<string, Record<Locale, string>>
 
 export type SystemPageKey = keyof typeof systemPages

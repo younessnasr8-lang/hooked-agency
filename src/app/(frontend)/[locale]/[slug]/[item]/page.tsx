@@ -1,12 +1,24 @@
 import type { Metadata } from 'next'
+import { draftMode } from 'next/headers'
 import { notFound } from 'next/navigation'
 import { isLocale, locales, type Locale } from '@/i18n/config'
+import { getDictionary } from '@/i18n/dictionaries'
+import type { Service } from '@/payload-types'
 import { buildMetadata } from '@/lib/seo'
+import { getAllSlugs, getServices, resolveSlug } from '@/lib/data'
+import { getPost } from '@/lib/blog'
+import { slugFor } from '@/lib/urls'
 import { TOOLS_SECTION, toolBySlug, toolPath, type ToolDef } from '@/lib/tools/registry'
+import { PRICING, PRICING_SECTION, pricingFor } from '@/content/pricing'
 import { PageShell } from '@/components/layout/PageShell'
 import { ToolTemplate } from '@/components/templates/ToolTemplate'
+import { PricingTemplate, pricingPath } from '@/components/templates/PricingTemplate'
 
-/** Sous-pages de section : aujourd'hui uniquement les outils gratuits (/fr/outils/…, /en/tools/…, /ar/ادوات/…). */
+/**
+ * Sous-pages de section :
+ * - outils gratuits (/fr/outils/…, /en/tools/…, /ar/ادوات/…)
+ * - tarifs par service (/fr/tarifs/<slug du service>, /en/pricing/…, /ar/الاسعار/…), « Sur devis »
+ */
 export const revalidate = 300
 export const dynamicParams = true
 /** ISR comme le reste du site : rien n'est pré-rendu au build (le rendu interroge la base). */
@@ -22,35 +34,106 @@ const dec = (s: string) => {
     return s
   }
 }
-function resolve(locale: string, slug: string, item: string) {
-  if (!isLocale(locale) || dec(slug) !== TOOLS_SECTION[locale]) return null
-  const tool = toolBySlug(locale, dec(item))
-  return tool ? { locale, tool } : null
+
+type Resolved =
+  | { kind: 'tool'; locale: Locale; tool: ToolDef; alternates: Record<Locale, string> }
+  | {
+      kind: 'pricing'
+      locale: Locale
+      service: Service
+      alternates: Partial<Record<Locale, string>>
+    }
+
+async function resolve(
+  locale: string,
+  slug: string,
+  item: string,
+  preview: boolean,
+): Promise<Resolved | null> {
+  if (!isLocale(locale)) return null
+  const section = dec(slug)
+  if (section === TOOLS_SECTION[locale]) {
+    const tool = toolBySlug(locale, dec(item))
+    if (!tool) return null
+    const alternates = Object.fromEntries(locales.map((l) => [l, toolPath(l, tool)])) as Record<
+      Locale,
+      string
+    >
+    return { kind: 'tool', locale, tool, alternates }
+  }
+  if (section === PRICING_SECTION[locale]) {
+    const r = await resolveSlug(locale, dec(item), preview)
+    if (!r || r.type !== 'service' || !pricingFor(r.doc.id)) return null
+    const slugs = await getAllSlugs('services', r.doc.id, preview)
+    const alternates: Partial<Record<Locale, string>> = {}
+    for (const l of locales) {
+      const s = slugFor(slugs, l)
+      if (s) alternates[l] = pricingPath(l, s)
+    }
+    return { kind: 'pricing', locale, service: r.doc as Service, alternates }
+  }
+  return null
 }
-const alternates = (tool: ToolDef) =>
-  Object.fromEntries(locales.map((l) => [l, toolPath(l, tool)])) as Record<Locale, string>
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const p = await params
-  const r = resolve(p.locale, p.slug, p.item)
+  const preview = (await draftMode()).isEnabled
+  const r = await resolve(p.locale, p.slug, p.item, preview)
   if (!r) return {}
-  const L = r.tool.loc[r.locale]
+  if (r.kind === 'tool') {
+    const L = r.tool.loc[r.locale]
+    return buildMetadata({
+      locale: r.locale,
+      title: `${L.title} | Hooked`.length <= 65 ? `${L.title} | Hooked` : L.title,
+      description: L.description,
+      path: toolPath(r.locale, r.tool),
+      alternates: r.alternates,
+    })
+  }
+  const P = getDictionary(r.locale).pricingPage
+  const full = `${P.title(r.service.title)} | Hooked`
   return buildMetadata({
     locale: r.locale,
-    title: `${L.title} | Hooked`.length <= 65 ? `${L.title} | Hooked` : L.title,
-    description: L.description,
-    path: toolPath(r.locale, r.tool),
-    alternates: alternates(r.tool),
+    title: full.length <= 65 ? full : P.title(r.service.title).slice(0, 65),
+    description: P.meta(r.service.title),
+    path: pricingPath(r.locale, r.service.slug),
+    alternates: r.alternates,
+    noindex: preview,
   })
 }
 
-export default async function ToolPage({ params }: { params: Params }) {
+export default async function SectionItemPage({ params }: { params: Params }) {
   const p = await params
-  const r = resolve(p.locale, p.slug, p.item)
+  const preview = (await draftMode()).isEnabled
+  const r = await resolve(p.locale, p.slug, p.item, preview)
   if (!r) notFound()
+  if (r.kind === 'tool')
+    return (
+      <PageShell locale={r.locale} alternates={r.alternates}>
+        <ToolTemplate locale={r.locale} tool={r.tool} />
+      </PageShell>
+    )
+  const services = await getServices(r.locale)
+  const others = PRICING.filter((x) => x.service !== r.service.id)
+    .map((x) => services.find((s) => s.id === x.service))
+    .filter(Boolean)
+    .slice(0, 8)
+    .map((s) => ({ href: pricingPath(r.locale, s!.slug), label: s!.title }))
+  const costSlug = {
+    fr: 'combien-coute-agence-marketing-digital-maroc',
+    en: 'how-much-does-digital-marketing-agency-cost-morocco',
+    ar: '',
+  }[r.locale]
+  const costArticlePublished = Boolean(costSlug && (await getPost(r.locale, costSlug, false)))
   return (
-    <PageShell locale={r.locale} alternates={alternates(r.tool)}>
-      <ToolTemplate locale={r.locale} tool={r.tool} />
+    <PageShell locale={r.locale} alternates={r.alternates}>
+      <PricingTemplate
+        locale={r.locale}
+        service={r.service}
+        def={pricingFor(r.service.id)!}
+        others={others}
+        costArticlePublished={costArticlePublished}
+      />
     </PageShell>
   )
 }
