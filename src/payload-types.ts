@@ -89,6 +89,9 @@ export interface Config {
     competitors: Competitor;
     'competitor-observations': CompetitorObservation;
     'internal-links': InternalLink;
+    'search-performance': SearchPerformance;
+    'performance-audits': PerformanceAudit;
+    'integration-runs': IntegrationRun;
     'ai-prompts': AiPrompt;
     'ai-observations': AiObservation;
     redirects: Redirect;
@@ -123,6 +126,9 @@ export interface Config {
     competitors: CompetitorsSelect<false> | CompetitorsSelect<true>;
     'competitor-observations': CompetitorObservationsSelect<false> | CompetitorObservationsSelect<true>;
     'internal-links': InternalLinksSelect<false> | InternalLinksSelect<true>;
+    'search-performance': SearchPerformanceSelect<false> | SearchPerformanceSelect<true>;
+    'performance-audits': PerformanceAuditsSelect<false> | PerformanceAuditsSelect<true>;
+    'integration-runs': IntegrationRunsSelect<false> | IntegrationRunsSelect<true>;
     'ai-prompts': AiPromptsSelect<false> | AiPromptsSelect<true>;
     'ai-observations': AiObservationsSelect<false> | AiObservationsSelect<true>;
     redirects: RedirectsSelect<false> | RedirectsSelect<true>;
@@ -1998,6 +2004,60 @@ export interface InternalLink {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "search-performance".
+ */
+export interface SearchPerformance {
+  id: number;
+  source: 'gsc' | 'bing';
+  method: 'csv' | 'api';
+  periodStart?: string | null;
+  periodEnd?: string | null;
+  query?: string | null;
+  page?: string | null;
+  clicks?: number | null;
+  impressions?: number | null;
+  ctr?: number | null;
+  position?: number | null;
+  country?: string | null;
+  device?: string | null;
+  batch?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "performance-audits".
+ */
+export interface PerformanceAudit {
+  id: number;
+  url: string;
+  strategy?: ('mobile' | 'desktop') | null;
+  score?: number | null;
+  lcpMs?: number | null;
+  cls?: number | null;
+  tbtMs?: number | null;
+  inpMs?: number | null;
+  fieldLcpMs?: number | null;
+  passes?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "integration-runs".
+ */
+export interface IntegrationRun {
+  id: number;
+  integration: string;
+  status: 'ok' | 'error' | 'skipped';
+  imported?: number | null;
+  costUsd?: number | null;
+  message?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "ai-prompts".
  */
 export interface AiPrompt {
@@ -2022,9 +2082,10 @@ export interface AiPrompt {
 export interface AiObservation {
   id: number;
   prompt: number | AiPrompt;
-  engine: 'chatgpt' | 'gemini' | 'perplexity' | 'claude' | 'copilot' | 'google-ai';
+  engine: 'chatgpt' | 'gemini' | 'perplexity' | 'claude' | 'copilot' | 'google-ai' | 'google-ai-mode';
   observedAt: string;
   method: 'manual-ui' | 'api';
+  model?: string | null;
   summary?: string | null;
   response?: string | null;
   hookedMentioned?: boolean | null;
@@ -2250,6 +2311,18 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'internal-links';
         value: number | InternalLink;
+      } | null)
+    | ({
+        relationTo: 'search-performance';
+        value: number | SearchPerformance;
+      } | null)
+    | ({
+        relationTo: 'performance-audits';
+        value: number | PerformanceAudit;
+      } | null)
+    | ({
+        relationTo: 'integration-runs';
+        value: number | IntegrationRun;
       } | null)
     | ({
         relationTo: 'ai-prompts';
@@ -3565,6 +3638,57 @@ export interface InternalLinksSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "search-performance_select".
+ */
+export interface SearchPerformanceSelect<T extends boolean = true> {
+  source?: T;
+  method?: T;
+  periodStart?: T;
+  periodEnd?: T;
+  query?: T;
+  page?: T;
+  clicks?: T;
+  impressions?: T;
+  ctr?: T;
+  position?: T;
+  country?: T;
+  device?: T;
+  batch?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "performance-audits_select".
+ */
+export interface PerformanceAuditsSelect<T extends boolean = true> {
+  url?: T;
+  strategy?: T;
+  score?: T;
+  lcpMs?: T;
+  cls?: T;
+  tbtMs?: T;
+  inpMs?: T;
+  fieldLcpMs?: T;
+  passes?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "integration-runs_select".
+ */
+export interface IntegrationRunsSelect<T extends boolean = true> {
+  integration?: T;
+  status?: T;
+  imported?: T;
+  costUsd?: T;
+  message?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "ai-prompts_select".
  */
 export interface AiPromptsSelect<T extends boolean = true> {
@@ -3590,6 +3714,7 @@ export interface AiObservationsSelect<T extends boolean = true> {
   engine?: T;
   observedAt?: T;
   method?: T;
+  model?: T;
   summary?: T;
   response?: T;
   hookedMentioned?: T;

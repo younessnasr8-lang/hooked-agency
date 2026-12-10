@@ -115,7 +115,7 @@ export const AiObservations: CollectionConfig = {
           name: 'engine',
           type: 'select',
           required: true,
-          options: ['chatgpt', 'gemini', 'perplexity', 'claude', 'copilot', 'google-ai'].map(
+          options: ['chatgpt', 'gemini', 'perplexity', 'claude', 'copilot', 'google-ai', 'google-ai-mode'].map(
             (v) => ({ label: v, value: v }),
           ),
           admin: { width: '33%' },
@@ -141,6 +141,7 @@ export const AiObservations: CollectionConfig = {
         },
       ],
     },
+    { name: 'model', type: 'text', label: 'Modèle (API)', admin: { condition: (d) => d?.method === 'api' } },
     { name: 'summary', type: 'text', label: 'Résumé de la réponse' },
     { name: 'response', type: 'textarea', label: 'Réponse (extrait)' },
     {

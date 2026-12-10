@@ -30,6 +30,8 @@ import { CompetitorPanel as CompetitorPanel_cac9012097e6348a6c25513dbc511ec6 } f
 import { LinkingPanel as LinkingPanel_1ac85384a55ef0b5e665593f3502b50f } from '@/components/admin/LinkingPanel'
 import { GeoInsights as GeoInsights_57cae4705c26b59ac5af1529620b58fa } from '@/components/admin/GeoInsights'
 import { Readiness as Readiness_20f2a1150c1bef3739f043ac9a328357 } from '@/components/admin/Readiness'
+import { IntelligenceNavLink as IntelligenceNavLink_af8f1e1e764358f9062ccd5c5ef461f7 } from '@/components/admin/IntelligenceNavLink'
+import { IntelligenceView as IntelligenceView_966c5cbc986e6c594e97c73d3eabdbf4 } from '@/components/admin/IntelligenceView'
 import { CollectionCards as CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1 } from '@payloadcms/next/rsc'
 
 /** @type import('payload').ImportMap */
@@ -66,5 +68,7 @@ export const importMap = {
   "@/components/admin/LinkingPanel#LinkingPanel": LinkingPanel_1ac85384a55ef0b5e665593f3502b50f,
   "@/components/admin/GeoInsights#GeoInsights": GeoInsights_57cae4705c26b59ac5af1529620b58fa,
   "@/components/admin/Readiness#Readiness": Readiness_20f2a1150c1bef3739f043ac9a328357,
+  "@/components/admin/IntelligenceNavLink#IntelligenceNavLink": IntelligenceNavLink_af8f1e1e764358f9062ccd5c5ef461f7,
+  "@/components/admin/IntelligenceView#IntelligenceView": IntelligenceView_966c5cbc986e6c594e97c73d3eabdbf4,
   "@payloadcms/next/rsc#CollectionCards": CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1
 }

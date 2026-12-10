@@ -8,6 +8,7 @@ import * as migration_20261210_084015_page_builder_tracking_business from './202
 import * as migration_20261210_094732_page_templates_city_content from './20261210_094732_page_templates_city_content';
 import * as migration_20261210_115705_sector_pages from './20261210_115705_sector_pages';
 import * as migration_20261210_120826_blog_insights from './20261210_120826_blog_insights';
+import * as migration_20261210_121547_intelligence_dashboard from './20261210_121547_intelligence_dashboard';
 
 export const migrations = [
   {
@@ -58,6 +59,11 @@ export const migrations = [
   {
     up: migration_20261210_120826_blog_insights.up,
     down: migration_20261210_120826_blog_insights.down,
-    name: '20261210_120826_blog_insights'
+    name: '20261210_120826_blog_insights',
+  },
+  {
+    up: migration_20261210_121547_intelligence_dashboard.up,
+    down: migration_20261210_121547_intelligence_dashboard.down,
+    name: '20261210_121547_intelligence_dashboard'
   },
 ];

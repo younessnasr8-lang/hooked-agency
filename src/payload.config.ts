@@ -20,6 +20,7 @@ import { SeoOpportunities } from './collections/SeoOpportunities'
 import { Pages } from './collections/Pages'
 import { withPublishGuard } from './lib/publishGuard'
 import { PageTemplates } from './collections/PageTemplates'
+import { IntegrationRuns, PerformanceAudits, SearchPerformance } from './collections/Intelligence'
 import { InternalLinks } from './collections/InternalLinks'
 import { Faqs, PricingOffers, Reviews } from './collections/Business'
 import { CompetitorObservations, Competitors } from './collections/Competitors'
@@ -35,10 +36,16 @@ export default buildConfig({
   admin: {
     user: Users.slug,
     meta: { titleSuffix: ' — Hooked OS' },
-    components: { beforeDashboard: ['@/components/admin/Readiness#Readiness'] },
+    components: {
+      beforeDashboard: ['@/components/admin/Readiness#Readiness'],
+      beforeNavLinks: ['@/components/admin/IntelligenceNavLink#IntelligenceNavLink'],
+      views: {
+        intelligence: { Component: '@/components/admin/IntelligenceView#IntelligenceView', path: '/intelligence' },
+      },
+    },
     importMap: { baseDir: path.resolve(dirname) },
   },
-  collections: withPublishGuard([Pages, PageTemplates, Faqs, PricingOffers, Reviews, Services, Cities, Sectors, LocalServices, CaseStudies, Clients, Testimonials, Experts, Posts, PostCategories, Media, Leads, Keywords, SeoOpportunities, Competitors, CompetitorObservations, InternalLinks, AiPrompts, AiObservations, Redirects, Users]),
+  collections: withPublishGuard([Pages, PageTemplates, Faqs, PricingOffers, Reviews, Services, Cities, Sectors, LocalServices, CaseStudies, Clients, Testimonials, Experts, Posts, PostCategories, Media, Leads, Keywords, SeoOpportunities, Competitors, CompetitorObservations, InternalLinks, SearchPerformance, PerformanceAudits, IntegrationRuns, AiPrompts, AiObservations, Redirects, Users]),
   globals: [SiteSettings],
   localization: {
     locales: [
