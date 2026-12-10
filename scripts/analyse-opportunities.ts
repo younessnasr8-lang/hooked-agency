@@ -105,7 +105,7 @@ const SERVICES: { key: string; slug: string | null; label: string; re: RegExp }[
     label: 'Marketing automation',
     re: /automati|أتمتة|اتمتة/i,
   },
-  { key: 'growth', slug: null, label: 'Growth marketing', re: /growth/i },
+  { key: 'growth', slug: 'agence-growth-marketing', label: 'Growth marketing', re: /growth|تسويق النمو/i },
   {
     key: 'local-seo',
     slug: 'agence-seo',

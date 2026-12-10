@@ -1,19 +1,31 @@
-# Contrôle qualité SEO — 2026-12-10T17:27
+# Contrôle qualité SEO — 2026-12-10T18:21
 
-345 pages (117 brouillons en aperçu) · 3 avec erreurs · 96 avec avertissements · 0 indexables
+390 pages (162 brouillons en aperçu) · 15 avec erreurs · 96 avec avertissements · 0 indexables
 
 ## Erreurs
-- /ar/كيف-تختار-وكالة-سيو-في-المغرب (brouillon) : liens cassés : /ar/blog/كيف-تختار-وكالة-تسويق-رقمي-في-المغرب
-- /en/how-to-choose-seo-agency-morocco (brouillon) : liens cassés : /en/blog/how-to-choose-digital-marketing-agency-morocco
-- /fr/choisir-agence-seo-maroc (brouillon) : liens cassés : /fr/blog/comment-choisir-agence-marketing-digital-maroc
+- /fr/automatisation-marketing (brouillon) : liens cassés : /fr/tarifs/automatisation-marketing
+- /fr/generation-leads-b2b (brouillon) : liens cassés : /fr/tarifs/generation-leads-b2b
+- /fr/marketing-influence (brouillon) : liens cassés : /fr/tarifs/marketing-influence
+- /fr/agence-linkedin-ads (brouillon) : liens cassés : /fr/tarifs/agence-linkedin-ads
+- /fr/agence-tiktok-ads (brouillon) : liens cassés : /fr/tarifs/agence-tiktok-ads
+- /en/marketing-automation (brouillon) : liens cassés : /en/pricing/marketing-automation
+- /en/b2b-lead-generation (brouillon) : liens cassés : /en/pricing/b2b-lead-generation
+- /en/influencer-marketing (brouillon) : liens cassés : /en/pricing/influencer-marketing
+- /en/linkedin-ads-agency (brouillon) : liens cassés : /en/pricing/linkedin-ads-agency
+- /en/tiktok-ads-agency (brouillon) : liens cassés : /en/pricing/tiktok-ads-agency
+- /ar/أتمتة-التسويق (brouillon) : liens cassés : /ar/الاسعار/أتمتة-التسويق
+- /ar/توليد-العملاء-للشركات (brouillon) : liens cassés : /ar/الاسعار/توليد-العملاء-للشركات
+- /ar/التسويق-عبر-المؤثرين (brouillon) : liens cassés : /ar/الاسعار/التسويق-عبر-المؤثرين
+- /ar/وكالة-إعلانات-لينكدإن (brouillon) : liens cassés : /ar/الاسعار/وكالة-إعلانات-لينكدإن
+- /ar/وكالة-إعلانات-تيك-توك (brouillon) : liens cassés : /ar/الاسعار/وكالة-إعلانات-تيك-توك
 
 ## Avertissements
 - /fr/devis : contenu court (121 mots)
 - /en/quote : contenu court (114 mots)
 - /ar/طلب-عرض-سعر : meta 59 car. ; contenu court (103 mots)
-- /fr/services : contenu court (219 mots)
-- /en/services : contenu court (190 mots)
-- /ar/خدمات : contenu court (169 mots)
+- /fr/services : contenu court (226 mots)
+- /en/services : contenu court (195 mots)
+- /ar/خدمات : contenu court (174 mots)
 - /fr/villes : contenu court (170 mots)
 - /en/cities : contenu court (144 mots)
 - /ar/المدن : contenu court (119 mots)
@@ -40,7 +52,6 @@
 - /fr/notre-agence : contenu court (252 mots)
 - /en/our-agency : contenu court (215 mots)
 - /ar/وكالتنا : contenu court (197 mots)
-- /ar/وكالة-التواصل-الدار-البيضاء : meta 69 car.
 - /en/tools/google-ads-budget-calculator : contenu court (275 mots)
 - /ar/ادوات/حاسبة-ميزانية-اعلانات-جوجل : contenu court (232 mots)
 - /en/tools/roas-roi-calculator : contenu court (267 mots)
@@ -49,32 +60,31 @@
 - /ar/ادوات/حاسبة-تكلفة-العميل-المقبولة : contenu court (216 mots)
 - /fr/outils/generateur-utm : contenu court (266 mots)
 - /en/tools/utm-builder : contenu court (225 mots)
-- /ar/ادوات/مولد-روابط-utm : meta 64 car. ; contenu court (183 mots)
-- /ar/ادوات/محاكي-العنوان-والوصف : meta 54 car. ; contenu court (278 mots)
+- /ar/ادوات/مولد-روابط-utm : contenu court (183 mots)
+- /ar/ادوات/محاكي-العنوان-والوصف : contenu court (278 mots)
 - /en/tools/hreflang-generator : contenu court (273 mots)
 - /ar/ادوات/مولد-وسوم-hreflang : contenu court (245 mots)
 - /en/tools/faq-schema-generator : contenu court (278 mots)
 - /ar/ادوات/مولد-بيانات-الاسئلة-الشائعة : contenu court (242 mots)
 - /en/tools/localbusiness-schema-generator : contenu court (277 mots)
-- /ar/ادوات/مولد-بيانات-النشاط-المحلي : meta 68 car. ; contenu court (248 mots)
+- /ar/ادوات/مولد-بيانات-النشاط-المحلي : contenu court (248 mots)
 - /fr/outils/generateur-lien-whatsapp : contenu court (275 mots)
 - /en/tools/whatsapp-link-generator : contenu court (241 mots)
-- /ar/ادوات/مولد-رابط-واتساب : meta 54 car. ; contenu court (202 mots)
+- /ar/ادوات/مولد-رابط-واتساب : contenu court (202 mots)
 - /fr/outils/calculateur-taux-de-conversion : contenu court (293 mots)
 - /en/tools/conversion-rate-calculator : contenu court (254 mots)
-- /ar/ادوات/حاسبة-معدل-التحويل : meta 58 car. ; contenu court (223 mots)
+- /ar/ادوات/حاسبة-معدل-التحويل : contenu court (223 mots)
 - /fr/outils/compteur-mots-densite-mots-cles : contenu court (299 mots)
-- /en/tools/word-counter-keyword-density : meta 65 car. ; contenu court (249 mots)
-- /ar/ادوات/عداد-الكلمات-وكثافة-الكلمات-المفتاحية : meta 57 car. ; contenu court (215 mots)
+- /en/tools/word-counter-keyword-density : contenu court (249 mots)
+- /ar/ادوات/عداد-الكلمات-وكثافة-الكلمات-المفتاحية : contenu court (215 mots)
 - /ar/ادوات/مولد-robots-txt : contenu court (286 mots)
 - /en/tools/llms-txt-generator : contenu court (260 mots)
 - /ar/ادوات/مولد-ملف-llms-txt : contenu court (221 mots)
 - /en/tools/engagement-rate-calculator : contenu court (261 mots)
-- /ar/ادوات/حاسبة-معدل-التفاعل : meta 67 car. ; contenu court (226 mots)
+- /ar/ادوات/حاسبة-معدل-التفاعل : contenu court (226 mots)
 - /fr/outils/calculateur-valeur-vie-client : contenu court (285 mots)
 - /en/tools/customer-lifetime-value-calculator : contenu court (246 mots)
-- /ar/ادوات/حاسبة-القيمة-الدائمة-للعميل : meta 57 car. ; contenu court (208 mots)
-- /fr/outils/audit-geo-checklist : title long (75)
+- /ar/ادوات/حاسبة-القيمة-الدائمة-للعميل : contenu court (208 mots)
 - /ar/ادوات/تشخيص-جاهزية-geo : contenu court (296 mots)
 - /en/pricing/digital-strategy : contenu court (284 mots)
 - /ar/الاسعار/استراتيجية-رقمية : contenu court (233 mots)
@@ -104,6 +114,8 @@
 - /ar/الاسعار/وكالة-التواصل : contenu court (207 mots)
 - /en/pricing/ecommerce-agency : contenu court (258 mots)
 - /ar/الاسعار/وكالة-التجارة-الإلكترونية : contenu court (221 mots)
+- /ar/أعمالنا (brouillon) : meta 66 car.
+- /ar/المراجع (brouillon) : meta 53 car.
 
 ## Paires de pages les plus proches (même langue)
 - 45 % : /fr/gestion-reseaux-sociaux ↔ /fr/production-video-ugc
@@ -124,9 +136,9 @@
 - 42 % : /ar/وكالة-إعلانات-ميتا ↔ /ar/الهوية-البصرية
 - 42 % : /fr/agence-shopify ↔ /fr/branding-identite-visuelle
 - 42 % : /fr/production-video-ugc ↔ /fr/branding-identite-visuelle
+- 42 % : /fr/agence-publicite-tanger ↔ /fr/agence-publicite-marrakech
+- 42 % : /en/advertising-agency-tangier ↔ /en/advertising-agency-marrakesh
 - 42 % : /ar/وكالة-اشهار-طنجة ↔ /ar/وكالة-اشهار-مراكش
-- 42 % : /en/advertising-agency-marrakesh ↔ /en/advertising-agency-tangier
-- 42 % : /fr/agence-publicite-marrakech ↔ /fr/agence-publicite-tanger
 - 41 % : /fr/strategie-digitale ↔ /fr/agence-meta-ads
 - 41 % : /fr/strategie-digitale ↔ /fr/data-analytics-tracking
 - 41 % : /en/digital-strategy ↔ /en/meta-ads-agency

@@ -56,8 +56,8 @@ Source : 17692 mots-clés Google Keyword Planner qualifiés (fourchettes, Maroc)
 | Marketing automation | fr | 47 | 0 | 28 | 6 | draft /fr/automatisation-marketing |
 | Marketing automation | en | 1 | 0 | 1 | 0 | draft /fr/automatisation-marketing |
 | Marketing automation | ar | 3 | 0 | 3 | 0 | draft /fr/automatisation-marketing |
-| Growth marketing | fr | 3 | 0 | 3 | 1 | **non couvert** |
-| Growth marketing | en | 13 | 0 | 8 | 11 | **non couvert** |
+| Growth marketing | fr | 3 | 0 | 3 | 1 | draft /fr/agence-growth-marketing |
+| Growth marketing | en | 13 | 0 | 8 | 11 | draft /fr/agence-growth-marketing |
 | Référencement local / Google Maps | fr | 30 | 0 | 18 | 8 | published /fr/agence-seo |
 | Référencement local / Google Maps | en | 288 | 0 | 126 | 92 | published /fr/agence-seo |
 | IA / agents IA / chatbots | fr | 43 | 3 | 32 | 7 | published /fr/agence-intelligence-artificielle |
@@ -86,16 +86,16 @@ Source : 17692 mots-clés Google Keyword Planner qualifiés (fourchettes, Maroc)
 | Création de site web | marrakech | fr | 4 | 1 | 3 | 4 | published: /fr/creation-site-web-marrakech | Enrichir / suivre | agence web Marrakech (100 – 1 000) · agence web digitale marrakech (10 – 100) · agence webmarketing marrakech (10 – 100) |
 | Marketing digital (générique) | rabat | fr | 2 | 1 | 1 | 2 | published: page ville /fr/agence-marketing-rabat | Enrichir / suivre | agence marketing digital Rabat (100 – 1 000) · agence de marketing digital rabat (10 – 100) |
 | Marketing digital (générique) | tanger | fr | 2 | 1 | 1 | 2 | published: page ville /fr/agence-marketing-tanger | Enrichir / suivre | agence marketing digital Tanger (100 – 1 000) · agence de marketing digital tanger (10 – 100) |
-| Publicité / agence de pub | casablanca | fr | 6 | 0 | 6 | 6 | — | P3 — section dans la page ville ou service | agence de publicité casablanca (10 – 100) · agence de pub casablanca (10 – 100) · agence publicitaire casablanca (10 – 100) |
+| Publicité / agence de pub | casablanca | fr | 6 | 0 | 6 | 6 | draft: /fr/agence-publicite-casablanca | P3 — section dans la page ville ou service | agence de publicité casablanca (10 – 100) · agence de pub casablanca (10 – 100) · agence publicitaire casablanca (10 – 100) |
 | Communication | casablanca | fr | 6 | 0 | 5 | 6 | published: /fr/agence-de-communication-casablanca | Enrichir / suivre | agence de communication casablanca maarif (10 – 100) · agence de communication maroc casablanca (10 – 100) · agence marketing et communication casablanca (10 – 100) |
 | Publicité / agence de pub | maroc | fr | 5 | 0 | 5 | 5 | — | Couvert par la page service nationale | agence de publicité maroc (10 – 100) · agence de publicité au maroc (10 – 100) · agence de pub maroc (10 – 100) |
-| Communication | tanger | fr | 5 | 0 | 5 | 4 | — | P3 — section dans la page ville ou service | agence de communication a tanger (10 – 100) · agence de communication à tanger (10 – 100) · boite de communication tanger (10 – 100) |
+| Communication | tanger | fr | 5 | 0 | 5 | 4 | draft: /fr/agence-communication-tanger | P3 — section dans la page ville ou service | agence de communication a tanger (10 – 100) · agence de communication à tanger (10 – 100) · boite de communication tanger (10 – 100) |
 | Marketing digital (générique) | maroc | en | 3 | 0 | 3 | 2 | — | Couvert par la page service nationale | digital marketing in morocco (10 – 100) · digital marketing agency in morocco (10 – 100) · digital marketing agency Morocco (10 – 100) |
 | SEO / référencement | maroc | en | 3 | 0 | 3 | 1 | — | Couvert par la page service nationale | seo consultant in morocco (10 – 100) · seo specialist in morocco (10 – 100) · seo expert in morocco (10 – 100) |
-| Publicité / agence de pub | tanger | fr | 2 | 0 | 2 | 2 | — | Ne pas créer (demande insuffisante) | agence de publicité tanger (10 – 100) · agence publicité Tanger (10 – 100) |
-| SEO / référencement | marrakech | fr | 2 | 0 | 2 | 2 | — | Ne pas créer (demande insuffisante) | agence referencement marrakech (10 – 100) · agence de référencement marrakech (10 – 100) |
+| Publicité / agence de pub | tanger | fr | 2 | 0 | 2 | 2 | draft: /fr/agence-publicite-tanger | Ne pas créer (demande insuffisante) | agence de publicité tanger (10 – 100) · agence publicité Tanger (10 – 100) |
+| SEO / référencement | marrakech | fr | 2 | 0 | 2 | 2 | draft: /fr/agence-seo-marrakech | Ne pas créer (demande insuffisante) | agence referencement marrakech (10 – 100) · agence de référencement marrakech (10 – 100) |
 | Création de site web | maroc | fr | 2 | 0 | 2 | 2 | — | Couvert par la page service nationale | agence webmarketing maroc (10 – 100) · agence web marketing maroc (10 – 100) |
-| Publicité / agence de pub | marrakech | fr | 2 | 0 | 2 | 2 | — | Ne pas créer (demande insuffisante) | agence publicité Marrakech (10 – 100) · agence de publicité marrakech (10 – 100) |
+| Publicité / agence de pub | marrakech | fr | 2 | 0 | 2 | 2 | draft: /fr/agence-publicite-marrakech | Ne pas créer (demande insuffisante) | agence publicité Marrakech (10 – 100) · agence de publicité marrakech (10 – 100) |
 | Réseaux sociaux / community management | maroc | fr | 2 | 0 | 2 | 1 | — | Couvert par la page service nationale | social media marketing maroc (10 – 100) · agence social media Maroc (10 – 100) |
 
 ## 3. Service × Secteur

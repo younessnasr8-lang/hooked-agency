@@ -1,4 +1,15 @@
-# Progression — 10 décembre 2026 (v0.8.0)
+# Progression — 10 décembre 2026 (v0.11.0)
+
+## v0.11.0
+| Fonctionnalité | Statut |
+| --- | --- |
+| Inventaire exhaustif (Excel 14 onglets + rapport) | Terminée |
+| Growth marketing FR/EN/AR (service + page tarif) | En attente de validation (brouillon) |
+| Analyse des opportunités par valeur commerciale / leads / GEO | Terminée (reports/commercial-value.json) |
+| Repositionnement Community management | En attente de validation (recommandation, section 7 du rapport) |
+| Sous-services des 9 services sans détail | À développer (propositions dans l'Excel) |
+| Illustrations personnalisées | À développer (0 image) |
+| QA SEO 390 pages | Terminée — 0 erreur sur les pages publiées |
 
 ## v0.10.0
 | Fonctionnalité | Statut |

@@ -1,4 +1,4 @@
-# Blocages et éléments en attente — 10 décembre 2026 (v0.10.0)
+# Blocages et éléments en attente — 10 décembre 2026 (v0.11.0)
 
 Liste détaillée des accès : **ACCESS-CHECKLIST.md**.
 
@@ -21,10 +21,15 @@ Statuts : **En attente d'informations** · **En attente de validation** · **Blo
 | 13 | « 268 nouveaux mots-clés » | En attente d'informations | Fichier à fournir | Analyse d'opportunités |
 | 14 | Monitoring externe / stockage de sauvegardes hors serveur | En attente de validation | Choix du service (plans gratuits possibles) — aucune dépense sans accord | Résilience |
 | 15 | Page nationale « Agence de communication » | En attente de validation | Relecture (radio et événementiel retirés de l'offre, réactivables) | Publiée en staging |
-| 16 | 7 services, 8 secteurs, 2 articles | En attente de validation | Relecture puis publication (CMS) | Pages en brouillon / désactivées |
+| 16 | 8 services (dont Growth marketing), 8 secteurs, 2 articles | En attente de validation | Relecture puis publication (CMS) | Pages en brouillon / désactivées |
 | 17 | Suivi GEO par API | En attente de validation | Clés API + autorisation de dépense (`GEO_API_ENABLED`) | Observations automatiques |
 | 18 | 25 guides × 3 langues (34 opportunités Keyword Planner) | En attente de validation | Relecture puis publication (CMS, statut « à relire ») | Brouillons ; Academy en noindex tant que < 3 guides publiés |
 | 19 | 9 comparatifs × 3 langues | En attente de validation | Relecture puis publication ; publier **en même temps** l'article « Comment choisir une agence marketing digital » (lien depuis le comparatif SEO) | Brouillons |
 | 20 | 5 pages locales P2 (publicité Casablanca, communication Tanger, SEO Marrakech, publicité Marrakech, publicité Tanger) | En attente de validation | Relecture puis case « Contenu local vérifié » | Brouillons |
 | 21 | Hooked Observatory | En attente de validation | Valider la publication des agrégats Keyword Planner (`OBSERVATORY_PUBLIC=true`) | Visible seulement en staging ; blocs « Ce que le Maroc recherche » masqués en production |
 | 22 | Formulations à confirmer | En attente de validation | Technologies listées sur l'accueil (plateformes utilisées, sans badge partenaire) ; « recommandation écrite avant engagement » | Accueil, comparatifs |
+| 23 | Growth marketing (nouvelle expertise) | En attente de validation | Relecture FR/EN/AR puis publication ; ajout au menu et liens depuis Stratégie digitale, 360°, Leads B2B | Brouillon `/fr/agence-growth-marketing` ; page tarif masquée |
+| 24 | Positionnement Community management | En attente de validation | Choix : pilier Réseaux sociaux + offre CM PME ; page tarif CM ; correction du mapping « gestion réseaux sociaux » ; title « de référence » | Risque de cannibalisation avec la page Réseaux sociaux |
+| 25 | Illustrations et photos | En attente d'informations | Photos équipe / bureau / villes ou validation d'illustrations à produire | 0 image : visuel de marque générique sur toutes les pages |
+| 26 | Leads de test (8, e2e@example.com) | En attente de validation | Accord pour les supprimer avant la production (action irréversible) | CRM et rapports faussés en production sinon |
+| 27 | Sous-services manquants (9 services, 49 propositions) | En attente de validation | Choisir les sous-services à intégrer | Pages services moins détaillées |

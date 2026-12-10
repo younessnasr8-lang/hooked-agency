@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.11.0 — 2026-12-10 (inventaire exhaustif, Growth marketing, opportunités par valeur)
+- **Inventaire** `reports/inventory/Hooked-Agency-Inventaire-2026-12-10.xlsx` (14 onglets) généré depuis le CMS et le code :
+  492 URL FR/EN/AR, 23 services, sous-services existants / proposés, matrices services × villes et × secteurs, guides,
+  comparatifs, outils, modules du dashboard, illustrations, avancement. Rapport : `reports/RAPPORT-INVENTAIRE-2026-12-10.md`.
+- **Growth marketing** (services/123) créé en brouillon FR/EN/AR avec contrôle qualité, page tarif « Sur devis » masquée
+  tant que le service n'est pas publié. Positionnement distinct de Stratégie digitale, 360° et Leads B2B.
+- **Opportunités par valeur** (`scripts/analyse-commercial-value.ts`) : demande KP, intention commerciale (hors emploi /
+  formation), enchère haut de page (MAD), potentiel de leads, poids ville / secteur, prompts GEO ; niveaux A–D.
+- **QA SEO** relancé sur 390 pages (162 brouillons) : 0 erreur sur les pages publiées ; 15 erreurs conditionnelles
+  (liens tarifs des services brouillons, résolus à la publication).
+- **Correctif** : slugs EN/AR du brouillon « grille tarifaire » (`pricing-grid`, `جدول-الأسعار`) en conflit avec le hub tarifs.
+- Aucune publication, aucun déploiement ; `check:published` : aucune page publiée perdue.
+
 ## 0.10.0 — 2026-12-10 (accueil, 25 guides, comparatifs, tarifs, P2, écosystème, QA)
 - **Vérification** des modules CRM, FAQ centrales, différenciation et maillage sur le HTML rendu : specs dédiées vertes, crawl des
   liens internes (0 lien cassé), FAQPage sur 100 % des pages services, villes, locales et outils, similarité max 45 %.

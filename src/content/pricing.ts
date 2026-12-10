@@ -1,7 +1,7 @@
 import type { Locale } from '@/i18n/config'
 
 /**
- * Pages tarifs par service (19). Aucun montant : « Sur devis » tant que la grille n'est pas validée
+ * Pages tarifs par service (20, dont Growth marketing en brouillon). Aucun montant : « Sur devis » tant que la grille n'est pas validée
  * (champ services.pricing.rangesValidated). Contenu : prestations incluses, facteurs de budget,
  * formats d'accompagnement, exclusions, FAQ propres à la page (distinctes de la FAQ « prix » de la page service).
  * `factors` / `included` absents = valeurs déjà saisies dans le service (CMS).
@@ -1656,6 +1656,99 @@ export const PRICING: PricingDef[] = [
             question: 'هل يمكن البدء بشكل محدود؟',
             answer:
               'نعم، فسيناريوهان مختاران جيدا مثل الرد الفوري على الطلبات ومتابعة عروض الأسعار يكفيان غالبا لإثبات الفائدة.',
+          },
+        ],
+      },
+    },
+  },
+  {
+    service: 123,
+    formats: ['audit', 'monthly'],
+    loc: {
+      fr: {
+        factors: [
+          'Nombre d’étapes du parcours client à travailler (acquisition, conversion, rétention)',
+          'Qualité du tracking existant et données disponibles',
+          'Volume de trafic, qui détermine le type et le rythme des tests',
+          'Production nécessaire : landing pages, visuels, séquences e-mail ou WhatsApp',
+          'Nombre de canaux d’acquisition testés',
+        ],
+        included: [
+          'Audit du funnel et carte des pertes',
+          'Backlog d’hypothèses priorisées',
+          'Conception, lancement et analyse des tests',
+          'Tableau de bord des indicateurs de croissance',
+          'Point mensuel et décisions documentées',
+        ],
+        excluded: [MEDIA.fr, THIRD.fr],
+        faqs: [
+          {
+            question: 'Combien de tests par mois ?',
+            answer:
+              'Le rythme dépend de votre trafic et de la production nécessaire ; il est fixé dans la proposition après l’audit du funnel, avec un plan de tests mensuel validé avec vous.',
+          },
+          {
+            question: 'Peut-on commencer par un audit seul ?',
+            answer:
+              'Oui : l’audit du funnel livre la carte des pertes et un backlog priorisé que votre équipe peut exécuter elle-même, ou avec nous ensuite.',
+          },
+        ],
+      },
+      en: {
+        factors: [
+          'Number of customer-journey stages to work on (acquisition, conversion, retention)',
+          'Quality of existing tracking and available data',
+          'Traffic volume, which sets the type and pace of tests',
+          'Production needed: landing pages, creatives, email or WhatsApp sequences',
+          'Number of acquisition channels tested',
+        ],
+        included: [
+          'Funnel audit and drop-off map',
+          'Prioritised hypothesis backlog',
+          'Test design, launch and analysis',
+          'Growth metrics dashboard',
+          'Monthly review and documented decisions',
+        ],
+        excluded: [MEDIA.en, THIRD.en],
+        faqs: [
+          {
+            question: 'How many tests per month?',
+            answer:
+              'The pace depends on your traffic and the production required; it is set in the proposal after the funnel audit, with a monthly test plan agreed with you.',
+          },
+          {
+            question: 'Can we start with an audit only?',
+            answer:
+              'Yes: the funnel audit delivers the drop-off map and a prioritised backlog your team can run itself, or with us afterwards.',
+          },
+        ],
+      },
+      ar: {
+        factors: [
+          'عدد مراحل رحلة العميل المطلوب العمل عليها (الاكتساب والتحويل والاحتفاظ)',
+          'جودة التتبع الحالي والبيانات المتاحة',
+          'حجم الزيارات الذي يحدد نوع الاختبارات ووتيرتها',
+          'الإنتاج المطلوب: صفحات هبوط وتصاميم وسلاسل رسائل بالبريد أو واتساب',
+          'عدد قنوات الاكتساب المختبرة',
+        ],
+        included: [
+          'تدقيق مسار التحويل وخريطة الخسائر',
+          'قائمة فرضيات مرتبة حسب الأولوية',
+          'تصميم الاختبارات وإطلاقها وتحليلها',
+          'لوحة مؤشرات النمو',
+          'اجتماع شهري وقرارات موثقة',
+        ],
+        excluded: [MEDIA.ar, THIRD.ar],
+        faqs: [
+          {
+            question: 'كم عدد الاختبارات في الشهر؟',
+            answer:
+              'تعتمد الوتيرة على حجم زياراتك والإنتاج المطلوب، وتُحدد في العرض بعد تدقيق مسار التحويل، مع خطة اختبارات شهرية نتفق عليها معك.',
+          },
+          {
+            question: 'هل يمكن البدء بالتدقيق فقط؟',
+            answer:
+              'نعم، يقدم تدقيق مسار التحويل خريطة الخسائر وقائمة أولويات يمكن لفريقك تنفيذها بنفسه أو معنا لاحقا.',
           },
         ],
       },
