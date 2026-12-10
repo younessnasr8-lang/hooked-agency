@@ -11,6 +11,8 @@ import { Breadcrumbs, CitiesBand, CTABand, ServiceCards } from '../sections/Sect
 import { categoryLabel } from '../layout/Header'
 import { QuoteForm } from '../forms/QuoteForm'
 import { JsonLd } from '../JsonLd'
+import { TOOLS, toolPath } from '@/lib/tools/registry'
+import { SITE_URL } from '@/lib/payload'
 
 function crumbsFor(locale: Locale, name: string, path: string) {
   const t = getDictionary(locale)
@@ -127,6 +129,54 @@ export async function CitiesIndexTemplate({ locale }: { locale: Locale }) {
           ))}
         </ul>
       </section>
+      <CTABand locale={locale} />
+    </>
+  )
+}
+
+export async function ToolsIndexTemplate({ locale }: { locale: Locale }) {
+  const t = getDictionary(locale)
+  const path = systemPath(locale, 'tools')
+  const c = crumbsFor(locale, t.tools.name, path)
+  const cats = ['ads', 'business', 'seo', 'geo', 'social'] as const
+  const list = {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: t.tools.title,
+    itemListElement: TOOLS.map((tool, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: tool.loc[locale].title,
+      url: `${SITE_URL}${toolPath(locale, tool)}`,
+    })),
+  }
+  return (
+    <>
+      <JsonLd data={[c.json, list]} />
+      <Hero compact breadcrumbs={c.ui} title={t.tools.title} lead={t.tools.intro} />
+      {cats.map((cat) => {
+        const items = TOOLS.filter((x) => x.category === cat)
+        if (!items.length) return null
+        return (
+          <section key={cat} className="container-x py-8" aria-labelledby={`tools-${cat}`}>
+            <h2 id={`tools-${cat}`} className="text-2xl font-bold text-ink">
+              {t.tools.categories[cat]}
+            </h2>
+            <ul className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {items.map((tool) => (
+                <li key={tool.key}>
+                  <Link href={toolPath(locale, tool)} className="card card-hover block h-full p-5">
+                    <span className="font-bold text-ink">{tool.loc[locale].title}</span>
+                    <span className="mt-2 line-clamp-3 block text-sm text-muted">
+                      {tool.loc[locale].description}
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )
+      })}
       <CTABand locale={locale} />
     </>
   )

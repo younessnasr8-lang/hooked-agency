@@ -1,52 +1,42 @@
 {
  "summary": {
   "base": "http://localhost:3000",
-  "checkedAt": "2026-12-10T12:52:28.046Z",
-  "pages": 132,
+  "checkedAt": "2026-12-10T13:38:50.307Z",
+  "pages": 183,
   "drafts": 0,
   "withIssues": 0,
-  "withWarnings": 32,
+  "withWarnings": 81,
   "indexable": 0
  },
  "similarities": [
   {
    "a": "/en/social-media-management",
    "b": "/en/video-production-ugc",
-   "similarity": 0.5
+   "similarity": 0.49
   },
   {
    "a": "/en/shopify-agency",
    "b": "/en/data-analytics-tracking",
-   "similarity": 0.5
+   "similarity": 0.49
   },
   {
    "a": "/fr/gestion-reseaux-sociaux",
    "b": "/fr/production-video-ugc",
-   "similarity": 0.49
+   "similarity": 0.48
   },
   {
    "a": "/fr/agence-shopify",
    "b": "/fr/data-analytics-tracking",
-   "similarity": 0.49
+   "similarity": 0.48
   },
   {
    "a": "/ar/وكالة-شوبيفاي",
    "b": "/ar/تحليل-البيانات",
-   "similarity": 0.49
+   "similarity": 0.48
   },
   {
    "a": "/ar/إدارة-وسائل-التواصل",
    "b": "/ar/إنتاج-الفيديو",
-   "similarity": 0.48
-  },
-  {
-   "a": "/en/digital-strategy",
-   "b": "/en/data-analytics-tracking",
-   "similarity": 0.47
-  },
-  {
-   "a": "/ar/استراتيجية-رقمية",
-   "b": "/ar/تحليل-البيانات",
    "similarity": 0.47
   },
   {
@@ -60,8 +50,18 @@
    "similarity": 0.46
   },
   {
+   "a": "/en/digital-strategy",
+   "b": "/en/data-analytics-tracking",
+   "similarity": 0.46
+  },
+  {
    "a": "/ar/استراتيجية-رقمية",
    "b": "/ar/وكالة-شوبيفاي",
+   "similarity": 0.46
+  },
+  {
+   "a": "/ar/استراتيجية-رقمية",
+   "b": "/ar/تحليل-البيانات",
    "similarity": 0.46
   },
   {
@@ -82,11 +82,6 @@
   {
    "a": "/en/meta-ads-agency",
    "b": "/en/branding-visual-identity",
-   "similarity": 0.46
-  },
-  {
-   "a": "/en/meta-ads-agency",
-   "b": "/en/data-analytics-tracking",
    "similarity": 0.46
   },
   {
@@ -110,53 +105,13 @@
    "similarity": 0.45
   },
   {
-   "a": "/fr/agence-meta-ads",
-   "b": "/fr/gestion-reseaux-sociaux",
-   "similarity": 0.45
-  },
-  {
-   "a": "/fr/agence-meta-ads",
-   "b": "/fr/data-analytics-tracking",
-   "similarity": 0.45
-  },
-  {
    "a": "/en/meta-ads-agency",
-   "b": "/en/social-media-management",
-   "similarity": 0.45
-  },
-  {
-   "a": "/ar/وكالة-إعلانات-ميتا",
-   "b": "/ar/إدارة-وسائل-التواصل",
-   "similarity": 0.45
-  },
-  {
-   "a": "/ar/وكالة-إعلانات-ميتا",
-   "b": "/ar/تحليل-البيانات",
-   "similarity": 0.45
-  },
-  {
-   "a": "/fr/gestion-reseaux-sociaux",
-   "b": "/fr/agence-shopify",
-   "similarity": 0.45
-  },
-  {
-   "a": "/fr/gestion-reseaux-sociaux",
-   "b": "/fr/branding-identite-visuelle",
+   "b": "/en/data-analytics-tracking",
    "similarity": 0.45
   },
   {
    "a": "/en/social-media-management",
    "b": "/en/shopify-agency",
-   "similarity": 0.45
-  },
-  {
-   "a": "/en/social-media-management",
-   "b": "/en/branding-visual-identity",
-   "similarity": 0.45
-  },
-  {
-   "a": "/ar/إدارة-وسائل-التواصل",
-   "b": "/ar/الهوية-البصرية",
    "similarity": 0.45
   },
   {
@@ -190,18 +145,8 @@
    "similarity": 0.45
   },
   {
-   "a": "/en/video-production-ugc",
-   "b": "/en/data-analytics-tracking",
-   "similarity": 0.45
-  },
-  {
    "a": "/ar/إنتاج-الفيديو",
    "b": "/ar/الهوية-البصرية",
-   "similarity": 0.45
-  },
-  {
-   "a": "/en/branding-visual-identity",
-   "b": "/en/data-analytics-tracking",
    "similarity": 0.45
   },
   {
@@ -226,7 +171,22 @@
   },
   {
    "a": "/fr/agence-meta-ads",
+   "b": "/fr/gestion-reseaux-sociaux",
+   "similarity": 0.44
+  },
+  {
+   "a": "/fr/agence-meta-ads",
    "b": "/fr/production-video-ugc",
+   "similarity": 0.44
+  },
+  {
+   "a": "/fr/agence-meta-ads",
+   "b": "/fr/data-analytics-tracking",
+   "similarity": 0.44
+  },
+  {
+   "a": "/en/meta-ads-agency",
+   "b": "/en/social-media-management",
    "similarity": 0.44
   },
   {
@@ -236,7 +196,32 @@
   },
   {
    "a": "/ar/وكالة-إعلانات-ميتا",
+   "b": "/ar/إدارة-وسائل-التواصل",
+   "similarity": 0.44
+  },
+  {
+   "a": "/ar/وكالة-إعلانات-ميتا",
    "b": "/ar/وكالة-شوبيفاي",
+   "similarity": 0.44
+  },
+  {
+   "a": "/ar/وكالة-إعلانات-ميتا",
+   "b": "/ar/تحليل-البيانات",
+   "similarity": 0.44
+  },
+  {
+   "a": "/fr/gestion-reseaux-sociaux",
+   "b": "/fr/agence-shopify",
+   "similarity": 0.44
+  },
+  {
+   "a": "/fr/gestion-reseaux-sociaux",
+   "b": "/fr/branding-identite-visuelle",
+   "similarity": 0.44
+  },
+  {
+   "a": "/en/social-media-management",
+   "b": "/en/branding-visual-identity",
    "similarity": 0.44
   },
   {
@@ -246,22 +231,17 @@
   },
   {
    "a": "/ar/إدارة-وسائل-التواصل",
-   "b": "/ar/وكالة-شوبيفاي",
+   "b": "/ar/الهوية-البصرية",
    "similarity": 0.44
   },
   {
-   "a": "/fr/production-video-ugc",
-   "b": "/fr/data-analytics-tracking",
+   "a": "/en/video-production-ugc",
+   "b": "/en/data-analytics-tracking",
    "similarity": 0.44
   },
   {
-   "a": "/fr/branding-identite-visuelle",
-   "b": "/fr/data-analytics-tracking",
-   "similarity": 0.44
-  },
-  {
-   "a": "/ar/الهوية-البصرية",
-   "b": "/ar/تحليل-البيانات",
+   "a": "/en/branding-visual-identity",
+   "b": "/en/data-analytics-tracking",
    "similarity": 0.44
   },
   {
@@ -285,38 +265,13 @@
    "similarity": 0.43
   },
   {
-   "a": "/ar/استراتيجية-رقمية",
-   "b": "/ar/الإعلان-الرقمي",
-   "similarity": 0.43
-  },
-  {
-   "a": "/ar/استراتيجية-رقمية",
-   "b": "/ar/إدارة-وسائل-التواصل",
-   "similarity": 0.43
-  },
-  {
-   "a": "/fr/publicite-digitale",
-   "b": "/fr/agence-meta-ads",
-   "similarity": 0.43
-  },
-  {
-   "a": "/ar/الإعلان-الرقمي",
-   "b": "/ar/وكالة-إعلانات-ميتا",
-   "similarity": 0.43
-  },
-  {
    "a": "/ar/وكالة-إعلانات-ميتا",
    "b": "/ar/إنتاج-الفيديو",
    "similarity": 0.43
   },
   {
-   "a": "/fr/gestion-reseaux-sociaux",
-   "b": "/fr/data-analytics-tracking",
-   "similarity": 0.43
-  },
-  {
    "a": "/ar/إدارة-وسائل-التواصل",
-   "b": "/ar/تحليل-البيانات",
+   "b": "/ar/وكالة-شوبيفاي",
    "similarity": 0.43
   },
   {
@@ -325,23 +280,23 @@
    "similarity": 0.43
   },
   {
-   "a": "/ar/إنتاج-الفيديو",
+   "a": "/fr/production-video-ugc",
+   "b": "/fr/data-analytics-tracking",
+   "similarity": 0.43
+  },
+  {
+   "a": "/fr/branding-identite-visuelle",
+   "b": "/fr/data-analytics-tracking",
+   "similarity": 0.43
+  },
+  {
+   "a": "/ar/الهوية-البصرية",
    "b": "/ar/تحليل-البيانات",
    "similarity": 0.43
   },
   {
-   "a": "/fr/strategie-digitale",
-   "b": "/fr/publicite-digitale",
-   "similarity": 0.42
-  },
-  {
-   "a": "/fr/strategie-digitale",
-   "b": "/fr/gestion-reseaux-sociaux",
-   "similarity": 0.42
-  },
-  {
-   "a": "/en/digital-strategy",
-   "b": "/en/digital-advertising",
+   "a": "/ar/استراتيجية-رقمية",
+   "b": "/ar/إدارة-وسائل-التواصل",
    "similarity": 0.42
   },
   {
@@ -366,12 +321,7 @@
   },
   {
    "a": "/fr/publicite-digitale",
-   "b": "/fr/agence-shopify",
-   "similarity": 0.42
-  },
-  {
-   "a": "/fr/publicite-digitale",
-   "b": "/fr/branding-identite-visuelle",
+   "b": "/fr/agence-meta-ads",
    "similarity": 0.42
   },
   {
@@ -380,28 +330,58 @@
    "similarity": 0.42
   },
   {
+   "a": "/ar/الإعلان-الرقمي",
+   "b": "/ar/وكالة-إعلانات-ميتا",
+   "similarity": 0.42
+  },
+  {
+   "a": "/fr/gestion-reseaux-sociaux",
+   "b": "/fr/data-analytics-tracking",
+   "similarity": 0.42
+  },
+  {
+   "a": "/ar/إدارة-وسائل-التواصل",
+   "b": "/ar/تحليل-البيانات",
+   "similarity": 0.42
+  },
+  {
+   "a": "/ar/إنتاج-الفيديو",
+   "b": "/ar/تحليل-البيانات",
+   "similarity": 0.42
+  },
+  {
+   "a": "/fr/strategie-digitale",
+   "b": "/fr/publicite-digitale",
+   "similarity": 0.41
+  },
+  {
+   "a": "/fr/strategie-digitale",
+   "b": "/fr/gestion-reseaux-sociaux",
+   "similarity": 0.41
+  },
+  {
+   "a": "/en/digital-strategy",
+   "b": "/en/digital-advertising",
+   "similarity": 0.41
+  },
+  {
+   "a": "/ar/استراتيجية-رقمية",
+   "b": "/ar/الإعلان-الرقمي",
+   "similarity": 0.41
+  },
+  {
+   "a": "/fr/publicite-digitale",
+   "b": "/fr/agence-shopify",
+   "similarity": 0.41
+  },
+  {
+   "a": "/fr/publicite-digitale",
+   "b": "/fr/branding-identite-visuelle",
+   "similarity": 0.41
+  },
+  {
    "a": "/en/digital-advertising",
    "b": "/en/shopify-agency",
-   "similarity": 0.42
-  },
-  {
-   "a": "/ar/الإعلان-الرقمي",
-   "b": "/ar/الهوية-البصرية",
-   "similarity": 0.42
-  },
-  {
-   "a": "/fr/publicite-digitale",
-   "b": "/fr/production-video-ugc",
-   "similarity": 0.41
-  },
-  {
-   "a": "/fr/publicite-digitale",
-   "b": "/fr/data-analytics-tracking",
-   "similarity": 0.41
-  },
-  {
-   "a": "/en/digital-advertising",
-   "b": "/en/video-production-ugc",
    "similarity": 0.41
   },
   {
@@ -416,22 +396,7 @@
   },
   {
    "a": "/ar/الإعلان-الرقمي",
-   "b": "/ar/إدارة-وسائل-التواصل",
-   "similarity": 0.41
-  },
-  {
-   "a": "/ar/الإعلان-الرقمي",
-   "b": "/ar/وكالة-شوبيفاي",
-   "similarity": 0.41
-  },
-  {
-   "a": "/ar/الإعلان-الرقمي",
-   "b": "/ar/تحليل-البيانات",
-   "similarity": 0.41
-  },
-  {
-   "a": "/en/geo-agency",
-   "b": "/en/data-analytics-tracking",
+   "b": "/ar/الهوية-البصرية",
    "similarity": 0.41
   },
   {
@@ -450,27 +415,37 @@
    "similarity": 0.4
   },
   {
+   "a": "/fr/publicite-digitale",
+   "b": "/fr/production-video-ugc",
+   "similarity": 0.4
+  },
+  {
+   "a": "/fr/publicite-digitale",
+   "b": "/fr/data-analytics-tracking",
+   "similarity": 0.4
+  },
+  {
    "a": "/en/digital-advertising",
    "b": "/en/social-media-management",
    "similarity": 0.4
   },
   {
+   "a": "/en/digital-advertising",
+   "b": "/en/video-production-ugc",
+   "similarity": 0.4
+  },
+  {
    "a": "/ar/الإعلان-الرقمي",
-   "b": "/ar/إنتاج-الفيديو",
+   "b": "/ar/إدارة-وسائل-التواصل",
    "similarity": 0.4
   },
   {
-   "a": "/fr/agence-geo",
-   "b": "/fr/data-analytics-tracking",
+   "a": "/ar/الإعلان-الرقمي",
+   "b": "/ar/وكالة-شوبيفاي",
    "similarity": 0.4
   },
   {
-   "a": "/en/geo-agency",
-   "b": "/en/shopify-agency",
-   "similarity": 0.4
-  },
-  {
-   "a": "/ar/وكالة-الظهور-في-الذكاء-الاصطناعي",
+   "a": "/ar/الإعلان-الرقمي",
    "b": "/ar/تحليل-البيانات",
    "similarity": 0.4
   },
@@ -490,13 +465,23 @@
    "similarity": 0.4
   },
   {
-   "a": "/fr/agence-de-communication",
-   "b": "/fr/agence-meta-ads",
-   "similarity": 0.39
+   "a": "/fr/creation-site-web-marrakech",
+   "b": "/fr/creation-site-web-rabat",
+   "similarity": 0.4
+  },
+  {
+   "a": "/fr/agence-seo-rabat",
+   "b": "/fr/agence-seo-tanger",
+   "similarity": 0.4
+  },
+  {
+   "a": "/en/seo-agency-rabat",
+   "b": "/en/seo-agency-tangier",
+   "similarity": 0.4
   },
   {
    "a": "/fr/agence-de-communication",
-   "b": "/fr/gestion-reseaux-sociaux",
+   "b": "/fr/agence-meta-ads",
    "similarity": 0.39
   },
   {
@@ -511,11 +496,6 @@
   },
   {
    "a": "/en/communication-agency",
-   "b": "/en/social-media-management",
-   "similarity": 0.39
-  },
-  {
-   "a": "/en/communication-agency",
    "b": "/en/shopify-agency",
    "similarity": 0.39
   },
@@ -525,8 +505,28 @@
    "similarity": 0.39
   },
   {
+   "a": "/ar/الإعلان-الرقمي",
+   "b": "/ar/إنتاج-الفيديو",
+   "similarity": 0.39
+  },
+  {
    "a": "/fr/agence-geo",
-   "b": "/fr/agence-shopify",
+   "b": "/fr/data-analytics-tracking",
+   "similarity": 0.39
+  },
+  {
+   "a": "/en/geo-agency",
+   "b": "/en/shopify-agency",
+   "similarity": 0.39
+  },
+  {
+   "a": "/en/geo-agency",
+   "b": "/en/data-analytics-tracking",
+   "similarity": 0.39
+  },
+  {
+   "a": "/ar/وكالة-الظهور-في-الذكاء-الاصطناعي",
+   "b": "/ar/تحليل-البيانات",
    "similarity": 0.39
   },
   {
@@ -560,48 +560,23 @@
    "similarity": 0.39
   },
   {
-   "a": "/fr/creation-site-web-marrakech",
-   "b": "/fr/creation-site-web-rabat",
-   "similarity": 0.39
-  },
-  {
-   "a": "/fr/agence-seo-rabat",
-   "b": "/fr/agence-seo-tanger",
-   "similarity": 0.39
-  },
-  {
-   "a": "/en/seo-agency-rabat",
-   "b": "/en/seo-agency-tangier",
-   "similarity": 0.39
-  },
-  {
-   "a": "/fr/strategie-digitale",
-   "b": "/fr/agence-geo",
-   "similarity": 0.38
-  },
-  {
    "a": "/en/digital-strategy",
    "b": "/en/communication-agency",
    "similarity": 0.38
   },
   {
-   "a": "/en/digital-strategy",
-   "b": "/en/geo-agency",
-   "similarity": 0.38
-  },
-  {
-   "a": "/en/digital-strategy",
-   "b": "/en/website-design",
-   "similarity": 0.38
-  },
-  {
-   "a": "/ar/استراتيجية-رقمية",
-   "b": "/ar/وكالة-الظهور-في-الذكاء-الاصطناعي",
+   "a": "/fr/agence-de-communication",
+   "b": "/fr/gestion-reseaux-sociaux",
    "similarity": 0.38
   },
   {
    "a": "/fr/agence-de-communication",
    "b": "/fr/agence-shopify",
+   "similarity": 0.38
+  },
+  {
+   "a": "/en/communication-agency",
+   "b": "/en/social-media-management",
    "similarity": 0.38
   },
   {
@@ -615,48 +590,8 @@
    "similarity": 0.38
   },
   {
-   "a": "/ar/وكالة-التواصل",
-   "b": "/ar/إدارة-وسائل-التواصل",
-   "similarity": 0.38
-  },
-  {
-   "a": "/en/google-ads-agency",
-   "b": "/en/meta-ads-agency",
-   "similarity": 0.38
-  },
-  {
-   "a": "/ar/وكالة-إعلانات-جوجل",
-   "b": "/ar/وكالة-إعلانات-ميتا",
-   "similarity": 0.38
-  },
-  {
-   "a": "/en/meta-ads-agency",
-   "b": "/en/geo-agency",
-   "similarity": 0.38
-  },
-  {
    "a": "/fr/agence-geo",
-   "b": "/fr/branding-identite-visuelle",
-   "similarity": 0.38
-  },
-  {
-   "a": "/en/geo-agency",
-   "b": "/en/branding-visual-identity",
-   "similarity": 0.38
-  },
-  {
-   "a": "/ar/وكالة-الظهور-في-الذكاء-الاصطناعي",
-   "b": "/ar/وكالة-شوبيفاي",
-   "similarity": 0.38
-  },
-  {
-   "a": "/en/website-design",
-   "b": "/en/shopify-agency",
-   "similarity": 0.38
-  },
-  {
-   "a": "/fr/agence-shopify",
-   "b": "/fr/agence-e-commerce",
+   "b": "/fr/agence-shopify",
    "similarity": 0.38
   },
   {
@@ -666,22 +601,7 @@
   },
   {
    "a": "/en/shopify-agency",
-   "b": "/en/ecommerce-agency",
-   "similarity": 0.38
-  },
-  {
-   "a": "/en/shopify-agency",
    "b": "/en/ai-agency",
-   "similarity": 0.38
-  },
-  {
-   "a": "/ar/وكالة-شوبيفاي",
-   "b": "/ar/وكالة-التجارة-الإلكترونية",
-   "similarity": 0.38
-  },
-  {
-   "a": "/ar/وكالة-التجارة-الإلكترونية",
-   "b": "/ar/تحليل-البيانات",
    "similarity": 0.38
   },
   {
@@ -706,17 +626,22 @@
   },
   {
    "a": "/fr/strategie-digitale",
-   "b": "/fr/agence-google-ads",
-   "similarity": 0.37
-  },
-  {
-   "a": "/fr/strategie-digitale",
    "b": "/fr/agence-intelligence-artificielle",
    "similarity": 0.37
   },
   {
    "a": "/en/digital-strategy",
    "b": "/en/google-ads-agency",
+   "similarity": 0.37
+  },
+  {
+   "a": "/en/digital-strategy",
+   "b": "/en/geo-agency",
+   "similarity": 0.37
+  },
+  {
+   "a": "/en/digital-strategy",
+   "b": "/en/website-design",
    "similarity": 0.37
   },
   {
@@ -730,13 +655,13 @@
    "similarity": 0.37
   },
   {
-   "a": "/ar/استراتيجية-رقمية",
-   "b": "/ar/وكالة-إعلانات-جوجل",
+   "a": "/fr/agence-de-communication",
+   "b": "/fr/data-analytics-tracking",
    "similarity": 0.37
   },
   {
-   "a": "/fr/agence-de-communication",
-   "b": "/fr/data-analytics-tracking",
+   "a": "/ar/وكالة-التواصل",
+   "b": "/ar/إدارة-وسائل-التواصل",
    "similarity": 0.37
   },
   {
@@ -750,23 +675,13 @@
    "similarity": 0.37
   },
   {
-   "a": "/ar/وكالة-التواصل",
-   "b": "/ar/تحليل-البيانات",
-   "similarity": 0.37
-  },
-  {
-   "a": "/en/digital-advertising",
-   "b": "/en/google-ads-agency",
-   "similarity": 0.37
-  },
-  {
    "a": "/fr/agence-google-ads",
    "b": "/fr/agence-meta-ads",
    "similarity": 0.37
   },
   {
-   "a": "/fr/agence-google-ads",
-   "b": "/fr/agence-shopify",
+   "a": "/en/google-ads-agency",
+   "b": "/en/meta-ads-agency",
    "similarity": 0.37
   },
   {
@@ -780,8 +695,8 @@
    "similarity": 0.37
   },
   {
-   "a": "/fr/agence-meta-ads",
-   "b": "/fr/agence-geo",
+   "a": "/ar/وكالة-إعلانات-جوجل",
+   "b": "/ar/وكالة-إعلانات-ميتا",
    "similarity": 0.37
   },
   {
@@ -800,38 +715,38 @@
    "similarity": 0.37
   },
   {
-   "a": "/fr/agence-geo",
-   "b": "/fr/gestion-reseaux-sociaux",
-   "similarity": 0.37
-  },
-  {
-   "a": "/fr/agence-geo",
-   "b": "/fr/production-video-ugc",
-   "similarity": 0.37
-  },
-  {
    "a": "/en/geo-agency",
-   "b": "/en/social-media-management",
-   "similarity": 0.37
-  },
-  {
-   "a": "/en/geo-agency",
-   "b": "/en/video-production-ugc",
+   "b": "/en/branding-visual-identity",
    "similarity": 0.37
   },
   {
    "a": "/ar/وكالة-الظهور-في-الذكاء-الاصطناعي",
-   "b": "/ar/الهوية-البصرية",
+   "b": "/ar/وكالة-شوبيفاي",
    "similarity": 0.37
   },
   {
-   "a": "/fr/creation-site-web",
-   "b": "/fr/agence-shopify",
+   "a": "/en/website-design",
+   "b": "/en/shopify-agency",
    "similarity": 0.37
   },
   {
    "a": "/en/website-design",
    "b": "/en/data-analytics-tracking",
+   "similarity": 0.37
+  },
+  {
+   "a": "/fr/agence-shopify",
+   "b": "/fr/agence-e-commerce",
+   "similarity": 0.37
+  },
+  {
+   "a": "/en/shopify-agency",
+   "b": "/en/ecommerce-agency",
+   "similarity": 0.37
+  },
+  {
+   "a": "/ar/وكالة-شوبيفاي",
+   "b": "/ar/وكالة-التجارة-الإلكترونية",
    "similarity": 0.37
   },
   {
@@ -841,12 +756,12 @@
   },
   {
    "a": "/en/ecommerce-agency",
-   "b": "/en/branding-visual-identity",
+   "b": "/en/data-analytics-tracking",
    "similarity": 0.37
   },
   {
-   "a": "/en/ecommerce-agency",
-   "b": "/en/data-analytics-tracking",
+   "a": "/ar/وكالة-التجارة-الإلكترونية",
+   "b": "/ar/تحليل-البيانات",
    "similarity": 0.37
   },
   {
@@ -870,11 +785,6 @@
    "similarity": 0.37
   },
   {
-   "a": "/fr/data-analytics-tracking",
-   "b": "/fr/agence-intelligence-artificielle",
-   "similarity": 0.37
-  },
-  {
    "a": "/en/data-analytics-tracking",
    "b": "/en/ai-agency",
    "similarity": 0.37
@@ -886,7 +796,12 @@
   },
   {
    "a": "/fr/strategie-digitale",
-   "b": "/fr/creation-site-web",
+   "b": "/fr/agence-google-ads",
+   "similarity": 0.36
+  },
+  {
+   "a": "/fr/strategie-digitale",
+   "b": "/fr/agence-geo",
    "similarity": 0.36
   },
   {
@@ -896,7 +811,12 @@
   },
   {
    "a": "/ar/استراتيجية-رقمية",
-   "b": "/ar/تصميم-المواقع",
+   "b": "/ar/وكالة-إعلانات-جوجل",
+   "similarity": 0.36
+  },
+  {
+   "a": "/ar/استراتيجية-رقمية",
+   "b": "/ar/وكالة-الظهور-في-الذكاء-الاصطناعي",
    "similarity": 0.36
   },
   {
@@ -910,58 +830,23 @@
    "similarity": 0.36
   },
   {
-   "a": "/fr/agence-de-communication",
-   "b": "/fr/publicite-digitale",
-   "similarity": 0.36
-  },
-  {
    "a": "/en/communication-agency",
    "b": "/en/digital-advertising",
    "similarity": 0.36
   },
   {
    "a": "/ar/وكالة-التواصل",
-   "b": "/ar/الإعلان-الرقمي",
-   "similarity": 0.36
-  },
-  {
-   "a": "/fr/publicite-digitale",
-   "b": "/fr/agence-google-ads",
-   "similarity": 0.36
-  },
-  {
-   "a": "/fr/publicite-digitale",
-   "b": "/fr/agence-geo",
-   "similarity": 0.36
-  },
-  {
-   "a": "/fr/publicite-digitale",
-   "b": "/fr/agence-intelligence-artificielle",
+   "b": "/ar/تحليل-البيانات",
    "similarity": 0.36
   },
   {
    "a": "/en/digital-advertising",
-   "b": "/en/geo-agency",
-   "similarity": 0.36
-  },
-  {
-   "a": "/ar/الإعلان-الرقمي",
-   "b": "/ar/وكالة-إعلانات-جوجل",
+   "b": "/en/google-ads-agency",
    "similarity": 0.36
   },
   {
    "a": "/fr/agence-google-ads",
-   "b": "/fr/production-video-ugc",
-   "similarity": 0.36
-  },
-  {
-   "a": "/fr/agence-google-ads",
-   "b": "/fr/branding-identite-visuelle",
-   "similarity": 0.36
-  },
-  {
-   "a": "/fr/agence-google-ads",
-   "b": "/fr/data-analytics-tracking",
+   "b": "/fr/agence-shopify",
    "similarity": 0.36
   },
   {
@@ -981,42 +866,32 @@
   },
   {
    "a": "/ar/وكالة-إعلانات-جوجل",
-   "b": "/ar/وكالة-شوبيفاي",
-   "similarity": 0.36
-  },
-  {
-   "a": "/ar/وكالة-إعلانات-جوجل",
-   "b": "/ar/الهوية-البصرية",
-   "similarity": 0.36
-  },
-  {
-   "a": "/ar/وكالة-إعلانات-جوجل",
    "b": "/ar/تحليل-البيانات",
    "similarity": 0.36
   },
   {
+   "a": "/fr/agence-meta-ads",
+   "b": "/fr/agence-geo",
+   "similarity": 0.36
+  },
+  {
    "a": "/en/meta-ads-agency",
-   "b": "/en/ecommerce-agency",
+   "b": "/en/geo-agency",
    "similarity": 0.36
   },
   {
-   "a": "/ar/وكالة-إعلانات-ميتا",
-   "b": "/ar/وكالة-الظهور-في-الذكاء-الاصطناعي",
+   "a": "/fr/agence-geo",
+   "b": "/fr/branding-identite-visuelle",
    "similarity": 0.36
   },
   {
-   "a": "/ar/وكالة-إعلانات-ميتا",
-   "b": "/ar/وكالة-التجارة-الإلكترونية",
+   "a": "/en/geo-agency",
+   "b": "/en/social-media-management",
    "similarity": 0.36
   },
   {
-   "a": "/ar/وكالة-الظهور-في-الذكاء-الاصطناعي",
-   "b": "/ar/إدارة-وسائل-التواصل",
-   "similarity": 0.36
-  },
-  {
-   "a": "/ar/وكالة-الظهور-في-الذكاء-الاصطناعي",
-   "b": "/ar/إنتاج-الفيديو",
+   "a": "/en/geo-agency",
+   "b": "/en/video-production-ugc",
    "similarity": 0.36
   },
   {
@@ -1030,13 +905,8 @@
    "similarity": 0.36
   },
   {
-   "a": "/ar/إدارة-وسائل-التواصل",
-   "b": "/ar/وكالة-الذكاء-الاصطناعي",
-   "similarity": 0.36
-  },
-  {
    "a": "/fr/creation-site-web",
-   "b": "/fr/data-analytics-tracking",
+   "b": "/fr/agence-shopify",
    "similarity": 0.36
   },
   {
@@ -1050,18 +920,8 @@
    "similarity": 0.36
   },
   {
-   "a": "/ar/تصميم-المواقع",
-   "b": "/ar/تحليل-البيانات",
-   "similarity": 0.36
-  },
-  {
-   "a": "/fr/agence-e-commerce",
-   "b": "/fr/branding-identite-visuelle",
-   "similarity": 0.36
-  },
-  {
-   "a": "/fr/agence-e-commerce",
-   "b": "/fr/data-analytics-tracking",
+   "a": "/en/ecommerce-agency",
+   "b": "/en/branding-visual-identity",
    "similarity": 0.36
   },
   {
@@ -1075,48 +935,58 @@
    "similarity": 0.36
   },
   {
+   "a": "/fr/data-analytics-tracking",
+   "b": "/fr/agence-intelligence-artificielle",
+   "similarity": 0.36
+  },
+  {
    "a": "/ar/تحليل-البيانات",
    "b": "/ar/وكالة-الذكاء-الاصطناعي",
    "similarity": 0.36
   },
   {
    "a": "/fr/strategie-digitale",
-   "b": "/fr/agence-e-commerce",
+   "b": "/fr/creation-site-web",
    "similarity": 0.35
   },
   {
-   "a": "/en/digital-advertising",
-   "b": "/en/ai-agency",
+   "a": "/ar/استراتيجية-رقمية",
+   "b": "/ar/تصميم-المواقع",
+   "similarity": 0.35
+  },
+  {
+   "a": "/fr/agence-de-communication",
+   "b": "/fr/publicite-digitale",
+   "similarity": 0.35
+  },
+  {
+   "a": "/fr/publicite-digitale",
+   "b": "/fr/agence-google-ads",
+   "similarity": 0.35
+  },
+  {
+   "a": "/fr/publicite-digitale",
+   "b": "/fr/agence-intelligence-artificielle",
    "similarity": 0.35
   },
   {
    "a": "/ar/الإعلان-الرقمي",
-   "b": "/ar/وكالة-الظهور-في-الذكاء-الاصطناعي",
-   "similarity": 0.35
-  },
-  {
-   "a": "/ar/الإعلان-الرقمي",
-   "b": "/ar/وكالة-الذكاء-الاصطناعي",
+   "b": "/ar/وكالة-إعلانات-جوجل",
    "similarity": 0.35
   },
   {
    "a": "/fr/agence-google-ads",
-   "b": "/fr/gestion-reseaux-sociaux",
+   "b": "/fr/data-analytics-tracking",
    "similarity": 0.35
   },
   {
    "a": "/ar/وكالة-إعلانات-جوجل",
-   "b": "/ar/إدارة-وسائل-التواصل",
+   "b": "/ar/وكالة-شوبيفاي",
    "similarity": 0.35
   },
   {
    "a": "/ar/وكالة-إعلانات-جوجل",
-   "b": "/ar/إنتاج-الفيديو",
-   "similarity": 0.35
-  },
-  {
-   "a": "/fr/agence-meta-ads",
-   "b": "/fr/agence-e-commerce",
+   "b": "/ar/الهوية-البصرية",
    "similarity": 0.35
   },
   {
@@ -1125,33 +995,53 @@
    "similarity": 0.35
   },
   {
+   "a": "/en/meta-ads-agency",
+   "b": "/en/ecommerce-agency",
+   "similarity": 0.35
+  },
+  {
+   "a": "/fr/agence-geo",
+   "b": "/fr/gestion-reseaux-sociaux",
+   "similarity": 0.35
+  },
+  {
+   "a": "/fr/agence-geo",
+   "b": "/fr/production-video-ugc",
+   "similarity": 0.35
+  },
+  {
+   "a": "/ar/وكالة-الظهور-في-الذكاء-الاصطناعي",
+   "b": "/ar/الهوية-البصرية",
+   "similarity": 0.35
+  },
+  {
    "a": "/en/social-media-management",
    "b": "/en/website-design",
    "similarity": 0.35
   },
   {
-   "a": "/en/social-media-management",
-   "b": "/en/ecommerce-agency",
-   "similarity": 0.35
-  },
-  {
    "a": "/ar/إدارة-وسائل-التواصل",
-   "b": "/ar/وكالة-التجارة-الإلكترونية",
+   "b": "/ar/وكالة-الذكاء-الاصطناعي",
    "similarity": 0.35
   },
   {
    "a": "/fr/creation-site-web",
+   "b": "/fr/data-analytics-tracking",
+   "similarity": 0.35
+  },
+  {
+   "a": "/ar/تصميم-المواقع",
+   "b": "/ar/تحليل-البيانات",
+   "similarity": 0.35
+  },
+  {
+   "a": "/fr/agence-e-commerce",
    "b": "/fr/branding-identite-visuelle",
    "similarity": 0.35
   },
   {
-   "a": "/en/website-design",
-   "b": "/en/video-production-ugc",
-   "similarity": 0.35
-  },
-  {
-   "a": "/en/ecommerce-agency",
-   "b": "/en/video-production-ugc",
+   "a": "/fr/agence-e-commerce",
+   "b": "/fr/data-analytics-tracking",
    "similarity": 0.35
   }
  ],
@@ -1470,6 +1360,80 @@
     "BreadcrumbList"
    ],
    "words": 116
+  },
+  {
+   "path": "/fr/outils",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [],
+   "h1": "Outils marketing gratuits : Google Ads, SEO, GEO et réseaux sociaux",
+   "title": "Outils marketing gratuits : Ads, SEO et GEO | Hooked",
+   "description": "Calculateurs Google Ads, ROAS, coût par lead, générateurs UTM, schema, robots.txt et llms.txt : 16 outils gratuits, sans inscription.",
+   "canonical": "http://localhost:3000/fr/outils",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/outils",
+    "en": "/en/tools",
+    "ar-MA": "/ar/ادوات",
+    "x-default": "/fr/outils"
+   },
+   "lang": "fr",
+   "jsonld": [
+    "BreadcrumbList",
+    "ItemList"
+   ],
+   "words": 405
+  },
+  {
+   "path": "/en/tools",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [],
+   "h1": "Free marketing tools: Google Ads, SEO, GEO and social media",
+   "title": "Free marketing tools: Ads, SEO and GEO | Hooked Agency",
+   "description": "Google Ads, ROAS and cost-per-lead calculators, UTM, schema, robots.txt and llms.txt generators: 16 free tools, no sign-up.",
+   "canonical": "http://localhost:3000/en/tools",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/outils",
+    "en": "/en/tools",
+    "ar-MA": "/ar/ادوات",
+    "x-default": "/fr/outils"
+   },
+   "lang": "en",
+   "jsonld": [
+    "BreadcrumbList",
+    "ItemList"
+   ],
+   "words": 341
+  },
+  {
+   "path": "/ar/ادوات",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [
+    "contenu court (267 mots)"
+   ],
+   "h1": "أدوات تسويق مجانية: إعلانات Google وSEO وGEO ووسائل التواصل",
+   "title": "أدوات تسويق مجانية: الإعلانات وSEO وGEO | Hooked Agency",
+   "description": "حاسبات ميزانية Google Ads والعائد وتكلفة العميل، ومولدات UTM وschema وrobots.txt وllms.txt: 16 أداة مجانية دون تسجيل.",
+   "canonical": "http://localhost:3000/ar/%D8%A7%D8%AF%D9%88%D8%A7%D8%AA",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/outils",
+    "en": "/en/tools",
+    "ar-MA": "/ar/ادوات",
+    "x-default": "/fr/outils"
+   },
+   "lang": "ar",
+   "jsonld": [
+    "BreadcrumbList",
+    "ItemList"
+   ],
+   "words": 267
   },
   {
    "path": "/fr/gestion-du-consentement",
@@ -2264,7 +2228,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 736
+   "words": 742
   },
   {
    "path": "/en/digital-advertising",
@@ -2289,7 +2253,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 655
+   "words": 659
   },
   {
    "path": "/ar/الإعلان-الرقمي",
@@ -2314,7 +2278,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 552
+   "words": 557
   },
   {
    "path": "/fr/agence-google-ads",
@@ -2339,7 +2303,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 859
+   "words": 863
   },
   {
    "path": "/en/google-ads-agency",
@@ -2364,7 +2328,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 747
+   "words": 750
   },
   {
    "path": "/ar/وكالة-إعلانات-جوجل",
@@ -2389,7 +2353,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 632
+   "words": 635
   },
   {
    "path": "/fr/agence-meta-ads",
@@ -2489,7 +2453,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 917
+   "words": 935
   },
   {
    "path": "/en/seo-agency",
@@ -2514,7 +2478,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 822
+   "words": 835
   },
   {
    "path": "/ar/وكالة-سيو",
@@ -2539,7 +2503,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 711
+   "words": 725
   },
   {
    "path": "/fr/agence-geo",
@@ -2564,7 +2528,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 823
+   "words": 849
   },
   {
    "path": "/en/geo-agency",
@@ -2589,7 +2553,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 714
+   "words": 733
   },
   {
    "path": "/ar/وكالة-الظهور-في-الذكاء-الاصطناعي",
@@ -2614,7 +2578,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 648
+   "words": 669
   },
   {
    "path": "/fr/gestion-reseaux-sociaux",
@@ -2639,7 +2603,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 698
+   "words": 701
   },
   {
    "path": "/en/social-media-management",
@@ -2664,7 +2628,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 607
+   "words": 609
   },
   {
    "path": "/ar/إدارة-وسائل-التواصل",
@@ -2689,7 +2653,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 520
+   "words": 522
   },
   {
    "path": "/fr/creation-site-web",
@@ -2714,7 +2678,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 857
+   "words": 861
   },
   {
    "path": "/en/website-design",
@@ -2739,7 +2703,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 729
+   "words": 731
   },
   {
    "path": "/ar/تصميم-المواقع",
@@ -2764,7 +2728,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 654
+   "words": 656
   },
   {
    "path": "/fr/agence-shopify",
@@ -2864,7 +2828,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 876
+   "words": 881
   },
   {
    "path": "/en/ecommerce-agency",
@@ -2889,7 +2853,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 753
+   "words": 757
   },
   {
    "path": "/ar/وكالة-التجارة-الإلكترونية",
@@ -2914,7 +2878,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 662
+   "words": 665
   },
   {
    "path": "/fr/production-video-ugc",
@@ -3089,7 +3053,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 685
+   "words": 688
   },
   {
    "path": "/en/data-analytics-tracking",
@@ -3114,7 +3078,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 591
+   "words": 593
   },
   {
    "path": "/ar/تحليل-البيانات",
@@ -3139,7 +3103,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 515
+   "words": 517
   },
   {
    "path": "/fr/agence-intelligence-artificielle",
@@ -3908,7 +3872,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 1680
+   "words": 1684
   },
   {
    "path": "/en/web-development-marrakech",
@@ -3933,7 +3897,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 1437
+   "words": 1439
   },
   {
    "path": "/ar/تصميم-المواقع-مراكش",
@@ -3958,7 +3922,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 1263
+   "words": 1265
   },
   {
    "path": "/fr/creation-site-web-rabat",
@@ -3983,7 +3947,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 1682
+   "words": 1686
   },
   {
    "path": "/en/web-development-rabat",
@@ -4008,7 +3972,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 1439
+   "words": 1441
   },
   {
    "path": "/ar/تصميم-المواقع-الرباط",
@@ -4033,7 +3997,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 1281
+   "words": 1283
   },
   {
    "path": "/fr/agence-seo-rabat",
@@ -4058,7 +4022,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 1739
+   "words": 1757
   },
   {
    "path": "/en/seo-agency-rabat",
@@ -4083,7 +4047,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 1514
+   "words": 1527
   },
   {
    "path": "/ar/وكالة-سيو-الرباط",
@@ -4108,7 +4072,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 1355
+   "words": 1369
   },
   {
    "path": "/fr/agence-seo-tanger",
@@ -4133,7 +4097,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 1798
+   "words": 1816
   },
   {
    "path": "/en/seo-agency-tangier",
@@ -4158,7 +4122,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 1549
+   "words": 1562
   },
   {
    "path": "/ar/وكالة-سيو-طنجة",
@@ -4183,7 +4147,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 1409
+   "words": 1423
   },
   {
    "path": "/fr/creation-site-web-casablanca",
@@ -4208,7 +4172,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 1228
+   "words": 1232
   },
   {
    "path": "/en/web-development-casablanca",
@@ -4233,7 +4197,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 1035
+   "words": 1037
   },
   {
    "path": "/ar/تصميم-المواقع-الدار-البيضاء",
@@ -4258,7 +4222,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 953
+   "words": 955
   },
   {
    "path": "/fr/agence-google-ads-casablanca",
@@ -4283,7 +4247,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 1216
+   "words": 1220
   },
   {
    "path": "/en/google-ads-agency-casablanca",
@@ -4308,7 +4272,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 1047
+   "words": 1050
   },
   {
    "path": "/ar/وكالة-إعلانات-جوجل-الدار-البيضاء",
@@ -4333,7 +4297,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 958
+   "words": 961
   },
   {
    "path": "/fr/agence-seo-casablanca",
@@ -4358,7 +4322,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 1347
+   "words": 1365
   },
   {
    "path": "/en/seo-agency-casablanca",
@@ -4383,7 +4347,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 1145
+   "words": 1158
   },
   {
    "path": "/ar/وكالة-سيو-الدار-البيضاء",
@@ -4408,7 +4372,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 1073
+   "words": 1087
   },
   {
    "path": "/fr/agence-de-communication-casablanca",
@@ -4486,6 +4450,1311 @@
     "FAQPage"
    ],
    "words": 780
+  },
+  {
+   "path": "/fr/outils/calculateur-budget-google-ads",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [
+    "contenu court (286 mots)"
+   ],
+   "h1": "Calculateur de budget Google Ads",
+   "title": "Calculateur de budget Google Ads | Hooked",
+   "description": "Estimez le budget publicitaire nécessaire à partir de vos propres hypothèses : coût par clic, taux de conversion et objectif de leads.",
+   "canonical": "http://localhost:3000/fr/outils/calculateur-budget-google-ads",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/outils/calculateur-budget-google-ads",
+    "en": "/en/tools/google-ads-budget-calculator",
+    "ar-MA": "/ar/ادوات/حاسبة-ميزانية-اعلانات-جوجل",
+    "x-default": "/fr/outils/calculateur-budget-google-ads"
+   },
+   "lang": "fr",
+   "jsonld": [
+    "WebApplication",
+    "BreadcrumbList",
+    "FAQPage"
+   ],
+   "words": 286
+  },
+  {
+   "path": "/en/tools/google-ads-budget-calculator",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [
+    "contenu court (239 mots)"
+   ],
+   "h1": "Google Ads budget calculator",
+   "title": "Google Ads budget calculator | Hooked",
+   "description": "Estimate the ad budget you need from your own assumptions: cost per click, conversion rate and lead target.",
+   "canonical": "http://localhost:3000/en/tools/google-ads-budget-calculator",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/outils/calculateur-budget-google-ads",
+    "en": "/en/tools/google-ads-budget-calculator",
+    "ar-MA": "/ar/ادوات/حاسبة-ميزانية-اعلانات-جوجل",
+    "x-default": "/fr/outils/calculateur-budget-google-ads"
+   },
+   "lang": "en",
+   "jsonld": [
+    "WebApplication",
+    "BreadcrumbList",
+    "FAQPage"
+   ],
+   "words": 239
+  },
+  {
+   "path": "/ar/ادوات/حاسبة-ميزانية-اعلانات-جوجل",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [
+    "contenu court (199 mots)"
+   ],
+   "h1": "حاسبة ميزانية إعلانات Google",
+   "title": "حاسبة ميزانية إعلانات Google | Hooked",
+   "description": "قدّر الميزانية الإعلانية اللازمة انطلاقا من فرضياتك: تكلفة النقرة ومعدل التحويل وعدد الطلبات المستهدف.",
+   "canonical": "http://localhost:3000/ar/%D8%A7%D8%AF%D9%88%D8%A7%D8%AA/%D8%AD%D8%A7%D8%B3%D8%A8%D8%A9-%D9%85%D9%8A%D8%B2%D8%A7%D9%86%D9%8A%D8%A9-%D8%A7%D8%B9%D9%84%D8%A7%D9%86%D8%A7%D8%AA-%D8%AC%D9%88%D8%AC%D9%84",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/outils/calculateur-budget-google-ads",
+    "en": "/en/tools/google-ads-budget-calculator",
+    "ar-MA": "/ar/ادوات/حاسبة-ميزانية-اعلانات-جوجل",
+    "x-default": "/fr/outils/calculateur-budget-google-ads"
+   },
+   "lang": "ar",
+   "jsonld": [
+    "WebApplication",
+    "BreadcrumbList",
+    "FAQPage"
+   ],
+   "words": 199
+  },
+  {
+   "path": "/fr/outils/calculateur-roas-roi",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [
+    "contenu court (258 mots)"
+   ],
+   "h1": "Calculateur de ROAS et de ROI publicitaire",
+   "title": "Calculateur de ROAS et de ROI publicitaire | Hooked",
+   "description": "Calculez le retour sur dépense publicitaire (ROAS), le ROI et le seuil de rentabilité de vos campagnes à partir de votre marge.",
+   "canonical": "http://localhost:3000/fr/outils/calculateur-roas-roi",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/outils/calculateur-roas-roi",
+    "en": "/en/tools/roas-roi-calculator",
+    "ar-MA": "/ar/ادوات/حاسبة-العائد-على-الاعلانات",
+    "x-default": "/fr/outils/calculateur-roas-roi"
+   },
+   "lang": "fr",
+   "jsonld": [
+    "WebApplication",
+    "BreadcrumbList",
+    "FAQPage"
+   ],
+   "words": 258
+  },
+  {
+   "path": "/en/tools/roas-roi-calculator",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [
+    "contenu court (213 mots)"
+   ],
+   "h1": "ROAS and advertising ROI calculator",
+   "title": "ROAS and advertising ROI calculator | Hooked",
+   "description": "Calculate return on ad spend (ROAS), ROI and the break-even point of your campaigns from your margin.",
+   "canonical": "http://localhost:3000/en/tools/roas-roi-calculator",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/outils/calculateur-roas-roi",
+    "en": "/en/tools/roas-roi-calculator",
+    "ar-MA": "/ar/ادوات/حاسبة-العائد-على-الاعلانات",
+    "x-default": "/fr/outils/calculateur-roas-roi"
+   },
+   "lang": "en",
+   "jsonld": [
+    "WebApplication",
+    "BreadcrumbList",
+    "FAQPage"
+   ],
+   "words": 213
+  },
+  {
+   "path": "/ar/ادوات/حاسبة-العائد-على-الاعلانات",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [
+    "contenu court (183 mots)"
+   ],
+   "h1": "حاسبة العائد على الإنفاق الإعلاني والربحية",
+   "title": "حاسبة العائد على الإنفاق الإعلاني والربحية | Hooked",
+   "description": "احسب العائد على الإنفاق الإعلاني (ROAS) والعائد على الاستثمار ونقطة التعادل انطلاقا من هامشك.",
+   "canonical": "http://localhost:3000/ar/%D8%A7%D8%AF%D9%88%D8%A7%D8%AA/%D8%AD%D8%A7%D8%B3%D8%A8%D8%A9-%D8%A7%D9%84%D8%B9%D8%A7%D8%A6%D8%AF-%D8%B9%D9%84%D9%89-%D8%A7%D9%84%D8%A7%D8%B9%D9%84%D8%A7%D9%86%D8%A7%D8%AA",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/outils/calculateur-roas-roi",
+    "en": "/en/tools/roas-roi-calculator",
+    "ar-MA": "/ar/ادوات/حاسبة-العائد-على-الاعلانات",
+    "x-default": "/fr/outils/calculateur-roas-roi"
+   },
+   "lang": "ar",
+   "jsonld": [
+    "WebApplication",
+    "BreadcrumbList",
+    "FAQPage"
+   ],
+   "words": 183
+  },
+  {
+   "path": "/fr/outils/calculateur-cout-par-lead-cible",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [
+    "contenu court (252 mots)"
+   ],
+   "h1": "Calculateur de coût par lead acceptable",
+   "title": "Calculateur de coût par lead acceptable | Hooked",
+   "description": "Déterminez combien vous pouvez payer un lead à partir de votre panier moyen, de votre marge et de votre taux de signature.",
+   "canonical": "http://localhost:3000/fr/outils/calculateur-cout-par-lead-cible",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/outils/calculateur-cout-par-lead-cible",
+    "en": "/en/tools/target-cost-per-lead-calculator",
+    "ar-MA": "/ar/ادوات/حاسبة-تكلفة-العميل-المقبولة",
+    "x-default": "/fr/outils/calculateur-cout-par-lead-cible"
+   },
+   "lang": "fr",
+   "jsonld": [
+    "WebApplication",
+    "BreadcrumbList",
+    "FAQPage"
+   ],
+   "words": 252
+  },
+  {
+   "path": "/en/tools/target-cost-per-lead-calculator",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [
+    "contenu court (210 mots)"
+   ],
+   "h1": "Acceptable cost-per-lead calculator",
+   "title": "Acceptable cost-per-lead calculator | Hooked",
+   "description": "Work out how much you can pay per lead from your average deal value, margin and close rate.",
+   "canonical": "http://localhost:3000/en/tools/target-cost-per-lead-calculator",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/outils/calculateur-cout-par-lead-cible",
+    "en": "/en/tools/target-cost-per-lead-calculator",
+    "ar-MA": "/ar/ادوات/حاسبة-تكلفة-العميل-المقبولة",
+    "x-default": "/fr/outils/calculateur-cout-par-lead-cible"
+   },
+   "lang": "en",
+   "jsonld": [
+    "WebApplication",
+    "BreadcrumbList",
+    "FAQPage"
+   ],
+   "words": 210
+  },
+  {
+   "path": "/ar/ادوات/حاسبة-تكلفة-العميل-المقبولة",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [
+    "contenu court (179 mots)"
+   ],
+   "h1": "حاسبة تكلفة العميل المحتمل المقبولة",
+   "title": "حاسبة تكلفة العميل المحتمل المقبولة | Hooked",
+   "description": "حدد المبلغ الذي يمكنك دفعه مقابل كل عميل محتمل انطلاقا من متوسط قيمة الصفقة والهامش ونسبة التوقيع.",
+   "canonical": "http://localhost:3000/ar/%D8%A7%D8%AF%D9%88%D8%A7%D8%AA/%D8%AD%D8%A7%D8%B3%D8%A8%D8%A9-%D8%AA%D9%83%D9%84%D9%81%D8%A9-%D8%A7%D9%84%D8%B9%D9%85%D9%8A%D9%84-%D8%A7%D9%84%D9%85%D9%82%D8%A8%D9%88%D9%84%D8%A9",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/outils/calculateur-cout-par-lead-cible",
+    "en": "/en/tools/target-cost-per-lead-calculator",
+    "ar-MA": "/ar/ادوات/حاسبة-تكلفة-العميل-المقبولة",
+    "x-default": "/fr/outils/calculateur-cout-par-lead-cible"
+   },
+   "lang": "ar",
+   "jsonld": [
+    "WebApplication",
+    "BreadcrumbList",
+    "FAQPage"
+   ],
+   "words": 179
+  },
+  {
+   "path": "/fr/outils/generateur-utm",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [
+    "contenu court (242 mots)"
+   ],
+   "h1": "Générateur de liens UTM",
+   "title": "Générateur de liens UTM | Hooked",
+   "description": "Créez des liens UTM propres pour suivre vos campagnes dans Google Analytics 4 et dans le CRM.",
+   "canonical": "http://localhost:3000/fr/outils/generateur-utm",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/outils/generateur-utm",
+    "en": "/en/tools/utm-builder",
+    "ar-MA": "/ar/ادوات/مولد-روابط-utm",
+    "x-default": "/fr/outils/generateur-utm"
+   },
+   "lang": "fr",
+   "jsonld": [
+    "WebApplication",
+    "BreadcrumbList",
+    "FAQPage"
+   ],
+   "words": 242
+  },
+  {
+   "path": "/en/tools/utm-builder",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [
+    "contenu court (207 mots)"
+   ],
+   "h1": "UTM link builder",
+   "title": "UTM link builder | Hooked",
+   "description": "Create clean UTM links to track your campaigns in Google Analytics 4 and your CRM.",
+   "canonical": "http://localhost:3000/en/tools/utm-builder",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/outils/generateur-utm",
+    "en": "/en/tools/utm-builder",
+    "ar-MA": "/ar/ادوات/مولد-روابط-utm",
+    "x-default": "/fr/outils/generateur-utm"
+   },
+   "lang": "en",
+   "jsonld": [
+    "WebApplication",
+    "BreadcrumbList",
+    "FAQPage"
+   ],
+   "words": 207
+  },
+  {
+   "path": "/ar/ادوات/مولد-روابط-utm",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [
+    "meta 64 car.",
+    "contenu court (169 mots)"
+   ],
+   "h1": "مولد روابط UTM",
+   "title": "مولد روابط UTM | Hooked",
+   "description": "أنشئ روابط UTM نظيفة لتتبع حملاتك في Google Analytics 4 وفي CRM.",
+   "canonical": "http://localhost:3000/ar/%D8%A7%D8%AF%D9%88%D8%A7%D8%AA/%D9%85%D9%88%D9%84%D8%AF-%D8%B1%D9%88%D8%A7%D8%A8%D8%B7-utm",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/outils/generateur-utm",
+    "en": "/en/tools/utm-builder",
+    "ar-MA": "/ar/ادوات/مولد-روابط-utm",
+    "x-default": "/fr/outils/generateur-utm"
+   },
+   "lang": "ar",
+   "jsonld": [
+    "WebApplication",
+    "BreadcrumbList",
+    "FAQPage"
+   ],
+   "words": 169
+  },
+  {
+   "path": "/fr/outils/simulateur-title-meta-description",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [
+    "contenu court (296 mots)"
+   ],
+   "h1": "Simulateur de title et meta description",
+   "title": "Simulateur de title et meta description | Hooked",
+   "description": "Prévisualisez l’affichage de votre page dans Google et vérifiez la longueur du title et de la meta description.",
+   "canonical": "http://localhost:3000/fr/outils/simulateur-title-meta-description",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/outils/simulateur-title-meta-description",
+    "en": "/en/tools/title-meta-description-preview",
+    "ar-MA": "/ar/ادوات/محاكي-العنوان-والوصف",
+    "x-default": "/fr/outils/simulateur-title-meta-description"
+   },
+   "lang": "fr",
+   "jsonld": [
+    "WebApplication",
+    "BreadcrumbList",
+    "FAQPage"
+   ],
+   "words": 296
+  },
+  {
+   "path": "/en/tools/title-meta-description-preview",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [
+    "contenu court (265 mots)"
+   ],
+   "h1": "Title and meta description preview",
+   "title": "Title and meta description preview | Hooked",
+   "description": "Preview how your page appears in Google and check title and meta description length.",
+   "canonical": "http://localhost:3000/en/tools/title-meta-description-preview",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/outils/simulateur-title-meta-description",
+    "en": "/en/tools/title-meta-description-preview",
+    "ar-MA": "/ar/ادوات/محاكي-العنوان-والوصف",
+    "x-default": "/fr/outils/simulateur-title-meta-description"
+   },
+   "lang": "en",
+   "jsonld": [
+    "WebApplication",
+    "BreadcrumbList",
+    "FAQPage"
+   ],
+   "words": 265
+  },
+  {
+   "path": "/ar/ادوات/محاكي-العنوان-والوصف",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [
+    "meta 54 car.",
+    "contenu court (219 mots)"
+   ],
+   "h1": "محاكي العنوان والوصف في Google",
+   "title": "محاكي العنوان والوصف في Google | Hooked",
+   "description": "عاين ظهور صفحتك في Google وتحقق من طول العنوان والوصف.",
+   "canonical": "http://localhost:3000/ar/%D8%A7%D8%AF%D9%88%D8%A7%D8%AA/%D9%85%D8%AD%D8%A7%D9%83%D9%8A-%D8%A7%D9%84%D8%B9%D9%86%D9%88%D8%A7%D9%86-%D9%88%D8%A7%D9%84%D9%88%D8%B5%D9%81",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/outils/simulateur-title-meta-description",
+    "en": "/en/tools/title-meta-description-preview",
+    "ar-MA": "/ar/ادوات/محاكي-العنوان-والوصف",
+    "x-default": "/fr/outils/simulateur-title-meta-description"
+   },
+   "lang": "ar",
+   "jsonld": [
+    "WebApplication",
+    "BreadcrumbList",
+    "FAQPage"
+   ],
+   "words": 219
+  },
+  {
+   "path": "/fr/outils/generateur-hreflang",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [
+    "contenu court (234 mots)"
+   ],
+   "h1": "Générateur de balises hreflang",
+   "title": "Générateur de balises hreflang | Hooked",
+   "description": "Générez les balises hreflang réciproques d’un site multilingue (français, arabe, anglais) avec x-default.",
+   "canonical": "http://localhost:3000/fr/outils/generateur-hreflang",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/outils/generateur-hreflang",
+    "en": "/en/tools/hreflang-generator",
+    "ar-MA": "/ar/ادوات/مولد-وسوم-hreflang",
+    "x-default": "/fr/outils/generateur-hreflang"
+   },
+   "lang": "fr",
+   "jsonld": [
+    "WebApplication",
+    "BreadcrumbList",
+    "FAQPage"
+   ],
+   "words": 234
+  },
+  {
+   "path": "/en/tools/hreflang-generator",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [
+    "contenu court (210 mots)"
+   ],
+   "h1": "Hreflang tag generator",
+   "title": "Hreflang tag generator | Hooked",
+   "description": "Generate reciprocal hreflang tags for a multilingual site (French, Arabic, English) with x-default.",
+   "canonical": "http://localhost:3000/en/tools/hreflang-generator",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/outils/generateur-hreflang",
+    "en": "/en/tools/hreflang-generator",
+    "ar-MA": "/ar/ادوات/مولد-وسوم-hreflang",
+    "x-default": "/fr/outils/generateur-hreflang"
+   },
+   "lang": "en",
+   "jsonld": [
+    "WebApplication",
+    "BreadcrumbList",
+    "FAQPage"
+   ],
+   "words": 210
+  },
+  {
+   "path": "/ar/ادوات/مولد-وسوم-hreflang",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [
+    "contenu court (186 mots)"
+   ],
+   "h1": "مولد وسوم hreflang",
+   "title": "مولد وسوم hreflang | Hooked",
+   "description": "أنشئ وسوم hreflang متبادلة لموقع متعدد اللغات (الفرنسية والعربية والإنجليزية) مع x-default.",
+   "canonical": "http://localhost:3000/ar/%D8%A7%D8%AF%D9%88%D8%A7%D8%AA/%D9%85%D9%88%D9%84%D8%AF-%D9%88%D8%B3%D9%88%D9%85-hreflang",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/outils/generateur-hreflang",
+    "en": "/en/tools/hreflang-generator",
+    "ar-MA": "/ar/ادوات/مولد-وسوم-hreflang",
+    "x-default": "/fr/outils/generateur-hreflang"
+   },
+   "lang": "ar",
+   "jsonld": [
+    "WebApplication",
+    "BreadcrumbList",
+    "FAQPage"
+   ],
+   "words": 186
+  },
+  {
+   "path": "/fr/outils/generateur-schema-faq",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [
+    "contenu court (250 mots)"
+   ],
+   "h1": "Générateur de données structurées FAQ (JSON-LD)",
+   "title": "Générateur de données structurées FAQ (JSON-LD) | Hooked",
+   "description": "Créez le balisage FAQPage de vos questions-réponses, utile au SEO et à la reprise par les moteurs IA.",
+   "canonical": "http://localhost:3000/fr/outils/generateur-schema-faq",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/outils/generateur-schema-faq",
+    "en": "/en/tools/faq-schema-generator",
+    "ar-MA": "/ar/ادوات/مولد-بيانات-الاسئلة-الشائعة",
+    "x-default": "/fr/outils/generateur-schema-faq"
+   },
+   "lang": "fr",
+   "jsonld": [
+    "WebApplication",
+    "BreadcrumbList",
+    "FAQPage"
+   ],
+   "words": 250
+  },
+  {
+   "path": "/en/tools/faq-schema-generator",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [
+    "contenu court (215 mots)"
+   ],
+   "h1": "FAQ structured data generator (JSON-LD)",
+   "title": "FAQ structured data generator (JSON-LD) | Hooked",
+   "description": "Create FAQPage markup for your Q&A, useful for SEO and for AI engines to reuse your answers.",
+   "canonical": "http://localhost:3000/en/tools/faq-schema-generator",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/outils/generateur-schema-faq",
+    "en": "/en/tools/faq-schema-generator",
+    "ar-MA": "/ar/ادوات/مولد-بيانات-الاسئلة-الشائعة",
+    "x-default": "/fr/outils/generateur-schema-faq"
+   },
+   "lang": "en",
+   "jsonld": [
+    "WebApplication",
+    "BreadcrumbList",
+    "FAQPage"
+   ],
+   "words": 215
+  },
+  {
+   "path": "/ar/ادوات/مولد-بيانات-الاسئلة-الشائعة",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [
+    "contenu court (183 mots)"
+   ],
+   "h1": "مولد البيانات المنظمة للأسئلة الشائعة (JSON-LD)",
+   "title": "مولد البيانات المنظمة للأسئلة الشائعة (JSON-LD) | Hooked",
+   "description": "أنشئ وسوم FAQPage لأسئلتك وأجوبتك، المفيدة للسيو ولمحركات الذكاء الاصطناعي.",
+   "canonical": "http://localhost:3000/ar/%D8%A7%D8%AF%D9%88%D8%A7%D8%AA/%D9%85%D9%88%D9%84%D8%AF-%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA-%D8%A7%D9%84%D8%A7%D8%B3%D8%A6%D9%84%D8%A9-%D8%A7%D9%84%D8%B4%D8%A7%D8%A6%D8%B9%D8%A9",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/outils/generateur-schema-faq",
+    "en": "/en/tools/faq-schema-generator",
+    "ar-MA": "/ar/ادوات/مولد-بيانات-الاسئلة-الشائعة",
+    "x-default": "/fr/outils/generateur-schema-faq"
+   },
+   "lang": "ar",
+   "jsonld": [
+    "WebApplication",
+    "BreadcrumbList",
+    "FAQPage"
+   ],
+   "words": 183
+  },
+  {
+   "path": "/fr/outils/generateur-schema-localbusiness",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [
+    "contenu court (246 mots)"
+   ],
+   "h1": "Générateur de données structurées LocalBusiness",
+   "title": "Générateur de données structurées LocalBusiness | Hooked",
+   "description": "Générez le JSON-LD LocalBusiness de votre entreprise : nom, adresse, téléphone, horaires et zone desservie.",
+   "canonical": "http://localhost:3000/fr/outils/generateur-schema-localbusiness",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/outils/generateur-schema-localbusiness",
+    "en": "/en/tools/localbusiness-schema-generator",
+    "ar-MA": "/ar/ادوات/مولد-بيانات-النشاط-المحلي",
+    "x-default": "/fr/outils/generateur-schema-localbusiness"
+   },
+   "lang": "fr",
+   "jsonld": [
+    "WebApplication",
+    "BreadcrumbList",
+    "FAQPage"
+   ],
+   "words": 246
+  },
+  {
+   "path": "/en/tools/localbusiness-schema-generator",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [
+    "contenu court (214 mots)"
+   ],
+   "h1": "LocalBusiness structured data generator",
+   "title": "LocalBusiness structured data generator | Hooked",
+   "description": "Generate your business LocalBusiness JSON-LD: name, address, phone, opening hours and service area.",
+   "canonical": "http://localhost:3000/en/tools/localbusiness-schema-generator",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/outils/generateur-schema-localbusiness",
+    "en": "/en/tools/localbusiness-schema-generator",
+    "ar-MA": "/ar/ادوات/مولد-بيانات-النشاط-المحلي",
+    "x-default": "/fr/outils/generateur-schema-localbusiness"
+   },
+   "lang": "en",
+   "jsonld": [
+    "WebApplication",
+    "BreadcrumbList",
+    "FAQPage"
+   ],
+   "words": 214
+  },
+  {
+   "path": "/ar/ادوات/مولد-بيانات-النشاط-المحلي",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [
+    "meta 68 car.",
+    "contenu court (189 mots)"
+   ],
+   "h1": "مولد البيانات المنظمة للنشاط المحلي",
+   "title": "مولد البيانات المنظمة للنشاط المحلي | Hooked",
+   "description": "أنشئ JSON-LD لنشاطك: الاسم والعنوان والهاتف والمواعيد ومنطقة الخدمة.",
+   "canonical": "http://localhost:3000/ar/%D8%A7%D8%AF%D9%88%D8%A7%D8%AA/%D9%85%D9%88%D9%84%D8%AF-%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA-%D8%A7%D9%84%D9%86%D8%B4%D8%A7%D8%B7-%D8%A7%D9%84%D9%85%D8%AD%D9%84%D9%8A",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/outils/generateur-schema-localbusiness",
+    "en": "/en/tools/localbusiness-schema-generator",
+    "ar-MA": "/ar/ادوات/مولد-بيانات-النشاط-المحلي",
+    "x-default": "/fr/outils/generateur-schema-localbusiness"
+   },
+   "lang": "ar",
+   "jsonld": [
+    "WebApplication",
+    "BreadcrumbList",
+    "FAQPage"
+   ],
+   "words": 189
+  },
+  {
+   "path": "/fr/outils/generateur-lien-whatsapp",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [
+    "contenu court (207 mots)"
+   ],
+   "h1": "Générateur de lien WhatsApp",
+   "title": "Générateur de lien WhatsApp | Hooked",
+   "description": "Créez un lien wa.me avec message pré-rempli pour votre site, vos publicités et vos réseaux sociaux.",
+   "canonical": "http://localhost:3000/fr/outils/generateur-lien-whatsapp",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/outils/generateur-lien-whatsapp",
+    "en": "/en/tools/whatsapp-link-generator",
+    "ar-MA": "/ar/ادوات/مولد-رابط-واتساب",
+    "x-default": "/fr/outils/generateur-lien-whatsapp"
+   },
+   "lang": "fr",
+   "jsonld": [
+    "WebApplication",
+    "BreadcrumbList",
+    "FAQPage"
+   ],
+   "words": 207
+  },
+  {
+   "path": "/en/tools/whatsapp-link-generator",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [
+    "contenu court (177 mots)"
+   ],
+   "h1": "WhatsApp link generator",
+   "title": "WhatsApp link generator | Hooked",
+   "description": "Create a wa.me link with a pre-filled message for your website, ads and social media.",
+   "canonical": "http://localhost:3000/en/tools/whatsapp-link-generator",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/outils/generateur-lien-whatsapp",
+    "en": "/en/tools/whatsapp-link-generator",
+    "ar-MA": "/ar/ادوات/مولد-رابط-واتساب",
+    "x-default": "/fr/outils/generateur-lien-whatsapp"
+   },
+   "lang": "en",
+   "jsonld": [
+    "WebApplication",
+    "BreadcrumbList",
+    "FAQPage"
+   ],
+   "words": 177
+  },
+  {
+   "path": "/ar/ادوات/مولد-رابط-واتساب",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [
+    "meta 54 car.",
+    "contenu court (141 mots)"
+   ],
+   "h1": "مولد رابط واتساب",
+   "title": "مولد رابط واتساب | Hooked",
+   "description": "أنشئ رابط wa.me برسالة جاهزة لموقعك وإعلاناتك وشبكاتك.",
+   "canonical": "http://localhost:3000/ar/%D8%A7%D8%AF%D9%88%D8%A7%D8%AA/%D9%85%D9%88%D9%84%D8%AF-%D8%B1%D8%A7%D8%A8%D8%B7-%D9%88%D8%A7%D8%AA%D8%B3%D8%A7%D8%A8",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/outils/generateur-lien-whatsapp",
+    "en": "/en/tools/whatsapp-link-generator",
+    "ar-MA": "/ar/ادوات/مولد-رابط-واتساب",
+    "x-default": "/fr/outils/generateur-lien-whatsapp"
+   },
+   "lang": "ar",
+   "jsonld": [
+    "WebApplication",
+    "BreadcrumbList",
+    "FAQPage"
+   ],
+   "words": 141
+  },
+  {
+   "path": "/fr/outils/calculateur-taux-de-conversion",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [
+    "contenu court (221 mots)"
+   ],
+   "h1": "Calculateur de taux de conversion",
+   "title": "Calculateur de taux de conversion | Hooked",
+   "description": "Calculez le taux de conversion de votre site et l’impact d’une amélioration sur vos demandes ou vos ventes.",
+   "canonical": "http://localhost:3000/fr/outils/calculateur-taux-de-conversion",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/outils/calculateur-taux-de-conversion",
+    "en": "/en/tools/conversion-rate-calculator",
+    "ar-MA": "/ar/ادوات/حاسبة-معدل-التحويل",
+    "x-default": "/fr/outils/calculateur-taux-de-conversion"
+   },
+   "lang": "fr",
+   "jsonld": [
+    "WebApplication",
+    "BreadcrumbList",
+    "FAQPage"
+   ],
+   "words": 221
+  },
+  {
+   "path": "/en/tools/conversion-rate-calculator",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [
+    "contenu court (191 mots)"
+   ],
+   "h1": "Conversion rate calculator",
+   "title": "Conversion rate calculator | Hooked",
+   "description": "Calculate your website conversion rate and the impact of an improvement on leads or sales.",
+   "canonical": "http://localhost:3000/en/tools/conversion-rate-calculator",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/outils/calculateur-taux-de-conversion",
+    "en": "/en/tools/conversion-rate-calculator",
+    "ar-MA": "/ar/ادوات/حاسبة-معدل-التحويل",
+    "x-default": "/fr/outils/calculateur-taux-de-conversion"
+   },
+   "lang": "en",
+   "jsonld": [
+    "WebApplication",
+    "BreadcrumbList",
+    "FAQPage"
+   ],
+   "words": 191
+  },
+  {
+   "path": "/ar/ادوات/حاسبة-معدل-التحويل",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [
+    "meta 58 car.",
+    "contenu court (165 mots)"
+   ],
+   "h1": "حاسبة معدل التحويل",
+   "title": "حاسبة معدل التحويل | Hooked",
+   "description": "احسب معدل تحويل موقعك وأثر تحسينه على الطلبات أو المبيعات.",
+   "canonical": "http://localhost:3000/ar/%D8%A7%D8%AF%D9%88%D8%A7%D8%AA/%D8%AD%D8%A7%D8%B3%D8%A8%D8%A9-%D9%85%D8%B9%D8%AF%D9%84-%D8%A7%D9%84%D8%AA%D8%AD%D9%88%D9%8A%D9%84",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/outils/calculateur-taux-de-conversion",
+    "en": "/en/tools/conversion-rate-calculator",
+    "ar-MA": "/ar/ادوات/حاسبة-معدل-التحويل",
+    "x-default": "/fr/outils/calculateur-taux-de-conversion"
+   },
+   "lang": "ar",
+   "jsonld": [
+    "WebApplication",
+    "BreadcrumbList",
+    "FAQPage"
+   ],
+   "words": 165
+  },
+  {
+   "path": "/fr/outils/compteur-mots-densite-mots-cles",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [
+    "contenu court (228 mots)"
+   ],
+   "h1": "Compteur de mots et densité de mots-clés",
+   "title": "Compteur de mots et densité de mots-clés | Hooked",
+   "description": "Comptez les mots d’un texte, estimez le temps de lecture et repérez les répétitions excessives.",
+   "canonical": "http://localhost:3000/fr/outils/compteur-mots-densite-mots-cles",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/outils/compteur-mots-densite-mots-cles",
+    "en": "/en/tools/word-counter-keyword-density",
+    "ar-MA": "/ar/ادوات/عداد-الكلمات-وكثافة-الكلمات-المفتاحية",
+    "x-default": "/fr/outils/compteur-mots-densite-mots-cles"
+   },
+   "lang": "fr",
+   "jsonld": [
+    "WebApplication",
+    "BreadcrumbList",
+    "FAQPage"
+   ],
+   "words": 228
+  },
+  {
+   "path": "/en/tools/word-counter-keyword-density",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [
+    "meta 65 car.",
+    "contenu court (186 mots)"
+   ],
+   "h1": "Word counter and keyword density",
+   "title": "Word counter and keyword density | Hooked",
+   "description": "Count words, estimate reading time and spot excessive repetition.",
+   "canonical": "http://localhost:3000/en/tools/word-counter-keyword-density",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/outils/compteur-mots-densite-mots-cles",
+    "en": "/en/tools/word-counter-keyword-density",
+    "ar-MA": "/ar/ادوات/عداد-الكلمات-وكثافة-الكلمات-المفتاحية",
+    "x-default": "/fr/outils/compteur-mots-densite-mots-cles"
+   },
+   "lang": "en",
+   "jsonld": [
+    "WebApplication",
+    "BreadcrumbList",
+    "FAQPage"
+   ],
+   "words": 186
+  },
+  {
+   "path": "/ar/ادوات/عداد-الكلمات-وكثافة-الكلمات-المفتاحية",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [
+    "meta 57 car.",
+    "contenu court (156 mots)"
+   ],
+   "h1": "عداد الكلمات وكثافة الكلمات المفتاحية",
+   "title": "عداد الكلمات وكثافة الكلمات المفتاحية | Hooked",
+   "description": "احسب عدد الكلمات وقدّر مدة القراءة واكتشف التكرار المفرط.",
+   "canonical": "http://localhost:3000/ar/%D8%A7%D8%AF%D9%88%D8%A7%D8%AA/%D8%B9%D8%AF%D8%A7%D8%AF-%D8%A7%D9%84%D9%83%D9%84%D9%85%D8%A7%D8%AA-%D9%88%D9%83%D8%AB%D8%A7%D9%81%D8%A9-%D8%A7%D9%84%D9%83%D9%84%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D9%81%D8%AA%D8%A7%D8%AD%D9%8A%D8%A9",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/outils/compteur-mots-densite-mots-cles",
+    "en": "/en/tools/word-counter-keyword-density",
+    "ar-MA": "/ar/ادوات/عداد-الكلمات-وكثافة-الكلمات-المفتاحية",
+    "x-default": "/fr/outils/compteur-mots-densite-mots-cles"
+   },
+   "lang": "ar",
+   "jsonld": [
+    "WebApplication",
+    "BreadcrumbList",
+    "FAQPage"
+   ],
+   "words": 156
+  },
+  {
+   "path": "/fr/outils/generateur-robots-txt",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [
+    "contenu court (293 mots)"
+   ],
+   "h1": "Générateur de robots.txt (moteurs de recherche et IA)",
+   "title": "Générateur de robots.txt (moteurs de recherche et IA) | Hooked",
+   "description": "Générez un robots.txt qui autorise ou bloque les moteurs de recherche et les robots des assistants IA (GPTBot, ClaudeBot, PerplexityBot…).",
+   "canonical": "http://localhost:3000/fr/outils/generateur-robots-txt",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/outils/generateur-robots-txt",
+    "en": "/en/tools/robots-txt-generator",
+    "ar-MA": "/ar/ادوات/مولد-robots-txt",
+    "x-default": "/fr/outils/generateur-robots-txt"
+   },
+   "lang": "fr",
+   "jsonld": [
+    "WebApplication",
+    "BreadcrumbList",
+    "FAQPage"
+   ],
+   "words": 293
+  },
+  {
+   "path": "/en/tools/robots-txt-generator",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [
+    "contenu court (256 mots)"
+   ],
+   "h1": "Robots.txt generator (search and AI bots)",
+   "title": "Robots.txt generator (search and AI bots) | Hooked",
+   "description": "Generate a robots.txt that allows or blocks search engines and AI assistant crawlers (GPTBot, ClaudeBot, PerplexityBot…).",
+   "canonical": "http://localhost:3000/en/tools/robots-txt-generator",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/outils/generateur-robots-txt",
+    "en": "/en/tools/robots-txt-generator",
+    "ar-MA": "/ar/ادوات/مولد-robots-txt",
+    "x-default": "/fr/outils/generateur-robots-txt"
+   },
+   "lang": "en",
+   "jsonld": [
+    "WebApplication",
+    "BreadcrumbList",
+    "FAQPage"
+   ],
+   "words": 256
+  },
+  {
+   "path": "/ar/ادوات/مولد-robots-txt",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [
+    "contenu court (227 mots)"
+   ],
+   "h1": "مولد ملف robots.txt (محركات البحث والذكاء الاصطناعي)",
+   "title": "مولد ملف robots.txt (محركات البحث والذكاء الاصطناعي) | Hooked",
+   "description": "أنشئ ملف robots.txt يسمح أو يمنع محركات البحث وروبوتات مساعدي الذكاء الاصطناعي.",
+   "canonical": "http://localhost:3000/ar/%D8%A7%D8%AF%D9%88%D8%A7%D8%AA/%D9%85%D9%88%D9%84%D8%AF-robots-txt",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/outils/generateur-robots-txt",
+    "en": "/en/tools/robots-txt-generator",
+    "ar-MA": "/ar/ادوات/مولد-robots-txt",
+    "x-default": "/fr/outils/generateur-robots-txt"
+   },
+   "lang": "ar",
+   "jsonld": [
+    "WebApplication",
+    "BreadcrumbList",
+    "FAQPage"
+   ],
+   "words": 227
+  },
+  {
+   "path": "/fr/outils/generateur-llms-txt",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [
+    "contenu court (249 mots)"
+   ],
+   "h1": "Générateur de fichier llms.txt",
+   "title": "Générateur de fichier llms.txt | Hooked",
+   "description": "Créez un fichier llms.txt qui présente votre entreprise et vos pages clés aux assistants IA.",
+   "canonical": "http://localhost:3000/fr/outils/generateur-llms-txt",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/outils/generateur-llms-txt",
+    "en": "/en/tools/llms-txt-generator",
+    "ar-MA": "/ar/ادوات/مولد-ملف-llms-txt",
+    "x-default": "/fr/outils/generateur-llms-txt"
+   },
+   "lang": "fr",
+   "jsonld": [
+    "WebApplication",
+    "BreadcrumbList",
+    "FAQPage"
+   ],
+   "words": 249
+  },
+  {
+   "path": "/en/tools/llms-txt-generator",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [
+    "contenu court (215 mots)"
+   ],
+   "h1": "llms.txt file generator",
+   "title": "llms.txt file generator | Hooked",
+   "description": "Create an llms.txt file presenting your company and key pages to AI assistants.",
+   "canonical": "http://localhost:3000/en/tools/llms-txt-generator",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/outils/generateur-llms-txt",
+    "en": "/en/tools/llms-txt-generator",
+    "ar-MA": "/ar/ادوات/مولد-ملف-llms-txt",
+    "x-default": "/fr/outils/generateur-llms-txt"
+   },
+   "lang": "en",
+   "jsonld": [
+    "WebApplication",
+    "BreadcrumbList",
+    "FAQPage"
+   ],
+   "words": 215
+  },
+  {
+   "path": "/ar/ادوات/مولد-ملف-llms-txt",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [
+    "contenu court (182 mots)"
+   ],
+   "h1": "مولد ملف llms.txt",
+   "title": "مولد ملف llms.txt | Hooked",
+   "description": "أنشئ ملف llms.txt يقدم شركتك وصفحاتك الأساسية لمساعدي الذكاء الاصطناعي.",
+   "canonical": "http://localhost:3000/ar/%D8%A7%D8%AF%D9%88%D8%A7%D8%AA/%D9%85%D9%88%D9%84%D8%AF-%D9%85%D9%84%D9%81-llms-txt",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/outils/generateur-llms-txt",
+    "en": "/en/tools/llms-txt-generator",
+    "ar-MA": "/ar/ادوات/مولد-ملف-llms-txt",
+    "x-default": "/fr/outils/generateur-llms-txt"
+   },
+   "lang": "ar",
+   "jsonld": [
+    "WebApplication",
+    "BreadcrumbList",
+    "FAQPage"
+   ],
+   "words": 182
+  },
+  {
+   "path": "/fr/outils/calculateur-taux-engagement",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [
+    "contenu court (233 mots)"
+   ],
+   "h1": "Calculateur de taux d’engagement",
+   "title": "Calculateur de taux d’engagement | Hooked",
+   "description": "Calculez le taux d’engagement de vos publications Instagram, Facebook, TikTok ou LinkedIn.",
+   "canonical": "http://localhost:3000/fr/outils/calculateur-taux-engagement",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/outils/calculateur-taux-engagement",
+    "en": "/en/tools/engagement-rate-calculator",
+    "ar-MA": "/ar/ادوات/حاسبة-معدل-التفاعل",
+    "x-default": "/fr/outils/calculateur-taux-engagement"
+   },
+   "lang": "fr",
+   "jsonld": [
+    "WebApplication",
+    "BreadcrumbList",
+    "FAQPage"
+   ],
+   "words": 233
+  },
+  {
+   "path": "/en/tools/engagement-rate-calculator",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [
+    "contenu court (197 mots)"
+   ],
+   "h1": "Engagement rate calculator",
+   "title": "Engagement rate calculator | Hooked",
+   "description": "Calculate the engagement rate of your Instagram, Facebook, TikTok or LinkedIn posts.",
+   "canonical": "http://localhost:3000/en/tools/engagement-rate-calculator",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/outils/calculateur-taux-engagement",
+    "en": "/en/tools/engagement-rate-calculator",
+    "ar-MA": "/ar/ادوات/حاسبة-معدل-التفاعل",
+    "x-default": "/fr/outils/calculateur-taux-engagement"
+   },
+   "lang": "en",
+   "jsonld": [
+    "WebApplication",
+    "BreadcrumbList",
+    "FAQPage"
+   ],
+   "words": 197
+  },
+  {
+   "path": "/ar/ادوات/حاسبة-معدل-التفاعل",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [
+    "meta 67 car.",
+    "contenu court (165 mots)"
+   ],
+   "h1": "حاسبة معدل التفاعل",
+   "title": "حاسبة معدل التفاعل | Hooked",
+   "description": "احسب معدل التفاعل لمنشوراتك على إنستغرام وفيسبوك وTikTok وLinkedIn.",
+   "canonical": "http://localhost:3000/ar/%D8%A7%D8%AF%D9%88%D8%A7%D8%AA/%D8%AD%D8%A7%D8%B3%D8%A8%D8%A9-%D9%85%D8%B9%D8%AF%D9%84-%D8%A7%D9%84%D8%AA%D9%81%D8%A7%D8%B9%D9%84",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/outils/calculateur-taux-engagement",
+    "en": "/en/tools/engagement-rate-calculator",
+    "ar-MA": "/ar/ادوات/حاسبة-معدل-التفاعل",
+    "x-default": "/fr/outils/calculateur-taux-engagement"
+   },
+   "lang": "ar",
+   "jsonld": [
+    "WebApplication",
+    "BreadcrumbList",
+    "FAQPage"
+   ],
+   "words": 165
+  },
+  {
+   "path": "/fr/outils/calculateur-valeur-vie-client",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [
+    "contenu court (235 mots)"
+   ],
+   "h1": "Calculateur de valeur vie client (CLV)",
+   "title": "Calculateur de valeur vie client (CLV) | Hooked",
+   "description": "Estimez la valeur d’un client sur toute la relation pour fixer un coût d’acquisition raisonnable.",
+   "canonical": "http://localhost:3000/fr/outils/calculateur-valeur-vie-client",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/outils/calculateur-valeur-vie-client",
+    "en": "/en/tools/customer-lifetime-value-calculator",
+    "ar-MA": "/ar/ادوات/حاسبة-القيمة-الدائمة-للعميل",
+    "x-default": "/fr/outils/calculateur-valeur-vie-client"
+   },
+   "lang": "fr",
+   "jsonld": [
+    "WebApplication",
+    "BreadcrumbList",
+    "FAQPage"
+   ],
+   "words": 235
+  },
+  {
+   "path": "/en/tools/customer-lifetime-value-calculator",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [
+    "contenu court (203 mots)"
+   ],
+   "h1": "Customer lifetime value (CLV) calculator",
+   "title": "Customer lifetime value (CLV) calculator | Hooked",
+   "description": "Estimate a customer’s value over the whole relationship to set a sensible acquisition cost.",
+   "canonical": "http://localhost:3000/en/tools/customer-lifetime-value-calculator",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/outils/calculateur-valeur-vie-client",
+    "en": "/en/tools/customer-lifetime-value-calculator",
+    "ar-MA": "/ar/ادوات/حاسبة-القيمة-الدائمة-للعميل",
+    "x-default": "/fr/outils/calculateur-valeur-vie-client"
+   },
+   "lang": "en",
+   "jsonld": [
+    "WebApplication",
+    "BreadcrumbList",
+    "FAQPage"
+   ],
+   "words": 203
+  },
+  {
+   "path": "/ar/ادوات/حاسبة-القيمة-الدائمة-للعميل",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [
+    "meta 57 car.",
+    "contenu court (169 mots)"
+   ],
+   "h1": "حاسبة القيمة الدائمة للعميل",
+   "title": "حاسبة القيمة الدائمة للعميل | Hooked",
+   "description": "قدّر قيمة العميل طوال العلاقة لتحديد تكلفة اكتساب معقولة.",
+   "canonical": "http://localhost:3000/ar/%D8%A7%D8%AF%D9%88%D8%A7%D8%AA/%D8%AD%D8%A7%D8%B3%D8%A8%D8%A9-%D8%A7%D9%84%D9%82%D9%8A%D9%85%D8%A9-%D8%A7%D9%84%D8%AF%D8%A7%D8%A6%D9%85%D8%A9-%D9%84%D9%84%D8%B9%D9%85%D9%8A%D9%84",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/outils/calculateur-valeur-vie-client",
+    "en": "/en/tools/customer-lifetime-value-calculator",
+    "ar-MA": "/ar/ادوات/حاسبة-القيمة-الدائمة-للعميل",
+    "x-default": "/fr/outils/calculateur-valeur-vie-client"
+   },
+   "lang": "ar",
+   "jsonld": [
+    "WebApplication",
+    "BreadcrumbList",
+    "FAQPage"
+   ],
+   "words": 169
+  },
+  {
+   "path": "/fr/outils/audit-geo-checklist",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [
+    "title long (75)"
+   ],
+   "h1": "Auto-diagnostic GEO : votre entreprise est-elle prête pour les moteurs IA ?",
+   "title": "Auto-diagnostic GEO : votre entreprise est-elle prête pour les moteurs IA ?",
+   "description": "Évaluez en 2 minutes votre préparation à la visibilité dans ChatGPT, Gemini, Perplexity et Copilot.",
+   "canonical": "http://localhost:3000/fr/outils/audit-geo-checklist",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/outils/audit-geo-checklist",
+    "en": "/en/tools/geo-readiness-checklist",
+    "ar-MA": "/ar/ادوات/تشخيص-جاهزية-geo",
+    "x-default": "/fr/outils/audit-geo-checklist"
+   },
+   "lang": "fr",
+   "jsonld": [
+    "WebApplication",
+    "BreadcrumbList",
+    "FAQPage"
+   ],
+   "words": 347
+  },
+  {
+   "path": "/en/tools/geo-readiness-checklist",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [
+    "contenu court (299 mots)"
+   ],
+   "h1": "GEO self-assessment: is your business ready for AI engines?",
+   "title": "GEO self-assessment: is your business ready for AI engines?",
+   "description": "Assess in 2 minutes how ready you are to be visible in ChatGPT, Gemini, Perplexity and Copilot.",
+   "canonical": "http://localhost:3000/en/tools/geo-readiness-checklist",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/outils/audit-geo-checklist",
+    "en": "/en/tools/geo-readiness-checklist",
+    "ar-MA": "/ar/ادوات/تشخيص-جاهزية-geo",
+    "x-default": "/fr/outils/audit-geo-checklist"
+   },
+   "lang": "en",
+   "jsonld": [
+    "WebApplication",
+    "BreadcrumbList",
+    "FAQPage"
+   ],
+   "words": 299
+  },
+  {
+   "path": "/ar/ادوات/تشخيص-جاهزية-geo",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [
+    "contenu court (257 mots)"
+   ],
+   "h1": "تشخيص ذاتي GEO: هل شركتك جاهزة لمحركات الذكاء الاصطناعي؟",
+   "title": "تشخيص ذاتي GEO: هل شركتك جاهزة لمحركات الذكاء الاصطناعي؟ | Hooked",
+   "description": "قيّم في دقيقتين جاهزيتك للظهور في ChatGPT وGemini وPerplexity وCopilot.",
+   "canonical": "http://localhost:3000/ar/%D8%A7%D8%AF%D9%88%D8%A7%D8%AA/%D8%AA%D8%B4%D8%AE%D9%8A%D8%B5-%D8%AC%D8%A7%D9%87%D8%B2%D9%8A%D8%A9-geo",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/outils/audit-geo-checklist",
+    "en": "/en/tools/geo-readiness-checklist",
+    "ar-MA": "/ar/ادوات/تشخيص-جاهزية-geo",
+    "x-default": "/fr/outils/audit-geo-checklist"
+   },
+   "lang": "ar",
+   "jsonld": [
+    "WebApplication",
+    "BreadcrumbList",
+    "FAQPage"
+   ],
+   "words": 257
   }
  ]
 }

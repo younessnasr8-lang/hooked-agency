@@ -1,5 +1,18 @@
 # Progression — 10 décembre 2026 (v0.8.0)
 
+## v0.9.0
+| Fonctionnalité | Statut |
+| --- | --- |
+| CRM (pipeline, score, attribution, tâches, dépenses Ads, rapport, relances) | Terminée et testée — relances en attente du webhook |
+| FAQ centrales (moteur + 45 FAQ services × 3 langues) | Terminée et testée (publiées staging) |
+| Pages locales Casablanca enrichies (4) | Terminée et testée (publiées staging) |
+| 16 outils gratuits FR/EN/AR + hub | Terminée et testée |
+| Hooked Academy (5 parcours) | Terminée et testée — noindex tant que < 3 guides publiés |
+| Hooked Observatory (données Keyword Planner) | Terminée et testée — en attente de validation (`OBSERVATORY_PUBLIC`) |
+| 34 guides (rédaction) | À développer |
+| Pages comparatifs, pages tarifs, 5 pages locales P2 | À développer |
+| Hébergement / VPS | Reporté à la fin (décision client) |
+
 ## v0.8.0
 | Fonctionnalité | Statut |
 | --- | --- |

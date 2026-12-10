@@ -2,6 +2,7 @@ import { linkPolicy } from '@/lib/linking'
 import { centralFaqs, mergeFaqs } from '@/lib/faq'
 import { getPostsForService } from '@/lib/blog'
 import { RelatedLinks } from '../sections/RelatedLinks'
+import { TOOLS, toolPath } from '@/lib/tools/registry'
 import Link from 'next/link'
 import { ArrowRight, CheckCircle2, ExternalLink, MapPin, Quote } from 'lucide-react'
 import type { Locale } from '@/i18n/config'
@@ -155,7 +156,13 @@ export async function ServiceTemplate({
     ...cities.map((c) => pagePath(locale, c.slug)),
     ...relatedList.map((s) => pagePath(locale, s.slug)),
   ]
-  const extraLinks = await policy.extra(shownHrefs)
+  // Outils gratuits liés à ce service (registre indexé par slug FR)
+  const frSlug = (await getServices('fr')).find((x) => x.id === service.id)?.slug
+  const toolLinks = TOOLS.filter((x) => x.service && x.service === frSlug).map((x) => ({
+    href: toolPath(locale, x),
+    label: x.loc[locale].title,
+  }))
+  const extraLinks = [...(await policy.extra(shownHrefs)), ...toolLinks]
   const serviceSectors =
     (service.sectors?.filter((x) => typeof x === 'object') as Sector[] | undefined) ?? []
   const ownFaqs = local?.doc.faqs?.length ? local.doc.faqs : service.faqs

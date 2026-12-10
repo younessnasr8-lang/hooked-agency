@@ -7,6 +7,10 @@ import {
   type SystemPageKey,
 } from '@/i18n/config'
 import { getAllRoutableDocs } from './data'
+import { TOOLS, toolPath } from './tools/registry'
+import { OBSERVATORY_PUBLIC } from './observatory'
+import { ACADEMY_MIN_GUIDES } from './academy'
+import { publishedGuideCount } from '@/components/templates/HubTemplates'
 import { absolute, alternatesForHome, alternatesForSystem, alternatesFromSlugs } from './urls'
 
 export const SITEMAP_SEGMENTS = [
@@ -16,6 +20,7 @@ export const SITEMAP_SEGMENTS = [
   'local-services',
   'sectors',
   'blog',
+  'tools',
 ] as const
 export type SitemapSegment = (typeof SITEMAP_SEGMENTS)[number]
 
@@ -79,10 +84,22 @@ async function blogEntries(): Promise<Entry[]> {
 
 export async function buildSegment(segment: SitemapSegment): Promise<string> {
   if (segment === 'blog') return render(await blogEntries())
+  if (segment === 'tools')
+    return render(
+      TOOLS.map((t) => ({
+        alternates: Object.fromEntries(locales.map((l) => [l, toolPath(l, t)])),
+      })),
+    )
   if (segment === 'pages') {
-    const sys = (Object.keys(systemPages) as SystemPageKey[]).map((k) => ({
-      alternates: alternatesForSystem(k),
-    }))
+    // Observatory hors sitemap tant qu'il n'est pas validé ; Academy hors sitemap tant qu'elle est mince
+    const hidden = new Set<SystemPageKey>()
+    if (!OBSERVATORY_PUBLIC) hidden.add('observatory')
+    if ((await publishedGuideCount('fr')) < ACADEMY_MIN_GUIDES) hidden.add('academy')
+    const sys = (Object.keys(systemPages) as SystemPageKey[])
+      .filter((k) => !hidden.has(k))
+      .map((k) => ({
+        alternates: alternatesForSystem(k),
+      }))
     // + pages du Page Builder publiées (institutionnelles, légales, contact…)
     const built = (await getAllRoutableDocs())
       .filter((d) => d.collection === 'pages' && !d.seo?.noindex)

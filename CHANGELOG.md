@@ -1,5 +1,26 @@
 # Changelog
 
+## 0.9.0 — 2026-12-10 (CRM, FAQ centrales, Casablanca, outils gratuits, Academy, Observatory)
+- **CRM complet** : pipeline (nouveau → gagné / perdu / spam), score transparent et grade, canal d'acquisition, attribution
+  automatique au commercial le moins chargé, journal d'activité, délais (première réponse, qualification, clôture), tâches
+  (`lead-tasks`), dépenses publicitaires (`ad-spend`, rapport coût par lead / par client par canal), tableau CRM dans l'admin,
+  relances horaires via webhook.
+- **Moteur de FAQ centrales** (ciblage exact service / ville / secteur, dédoublonnage) intégré aux templates ; 45 FAQ services
+  (meilleure agence, tarifs, délais) × 3 langues.
+- **Pages locales Casablanca** (communication, SEO, Google Ads, web) enrichies : contexte, secteurs, problèmes, solutions, FAQ.
+- **16 outils gratuits** FR/EN/AR (`/fr/outils`, `/en/tools`, `/ar/ادوات`) : budget Google Ads, ROAS/ROI, coût par lead cible,
+  UTM, aperçu SERP, hreflang, FAQ schema, LocalBusiness schema, lien WhatsApp, taux de conversion, densité de mots-clés,
+  robots.txt (robots IA), llms.txt, taux d'engagement, valeur vie client, checklist GEO. Calcul dans le navigateur, aucune donnée
+  envoyée, aucun benchmark inventé. Chaque page : H1, outil, mode d'emploi, méthode de calcul, bonnes pratiques, FAQ, service lié,
+  JSON-LD WebApplication + FAQPage + fil d'Ariane, hreflang. Hub avec ItemList, sitemap `tools`, lien pied de page, liens depuis
+  les pages services concernées, événement `tool_use`.
+- **Hooked Academy** (`/fr/academie`) : 5 parcours construits à partir des guides publiés du blog et des outils ; noindex et hors
+  sitemap tant que moins de 3 guides sont publiés.
+- **Hooked Observatory** (`/fr/observatoire`) : agrégats des 17 692 mots-clés Keyword Planner qualifiés (fourchettes, langues,
+  thématiques, tendances annuelles, villes), méthodologie et limites affichées, JSON-LD Dataset. Visible seulement en staging tant
+  que `OBSERVATORY_PUBLIC=true` n'est pas défini (validation requise).
+- Tests : CRM, FAQ, outils (48 pages, calculs), Academy / Observatory. Suite complète verte, build de production OK.
+
 ## 0.8.0 — 2026-12-10 (Page Builder complet, maillage dans les templates, villes, services, secteurs, blog, Intelligence)
 - **Garde anti-dépublication** (`src/lib/publishGuard.ts`) sur toutes les collections à brouillons : une mise à jour non-brouillon
   d'une page publiée reste publiée ; dépublier exige `_status: 'draft'` explicite. Tests : `npm run test:publish-guard` (reproduit

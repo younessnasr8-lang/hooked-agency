@@ -1,6 +1,6 @@
-# Contrôle qualité SEO — 2026-12-10T12:52
+# Contrôle qualité SEO — 2026-12-10T13:38
 
-132 pages (0 brouillons en aperçu) · 0 avec erreurs · 32 avec avertissements · 0 indexables
+183 pages (0 brouillons en aperçu) · 0 avec erreurs · 81 avec avertissements · 0 indexables
 
 ## Erreurs
 
@@ -17,6 +17,7 @@
 - /fr/villes : contenu court (168 mots)
 - /en/cities : contenu court (141 mots)
 - /ar/المدن : contenu court (116 mots)
+- /ar/ادوات : contenu court (267 mots)
 - /fr/gestion-du-consentement : contenu court (84 mots)
 - /en/consent-management : contenu court (78 mots)
 - /ar/إدارة-الموافقة : contenu court (59 mots)
@@ -37,30 +38,78 @@
 - /en/our-agency : contenu court (212 mots)
 - /ar/وكالتنا : contenu court (194 mots)
 - /ar/وكالة-التواصل-الدار-البيضاء : meta 69 car.
+- /fr/outils/calculateur-budget-google-ads : contenu court (286 mots)
+- /en/tools/google-ads-budget-calculator : contenu court (239 mots)
+- /ar/ادوات/حاسبة-ميزانية-اعلانات-جوجل : contenu court (199 mots)
+- /fr/outils/calculateur-roas-roi : contenu court (258 mots)
+- /en/tools/roas-roi-calculator : contenu court (213 mots)
+- /ar/ادوات/حاسبة-العائد-على-الاعلانات : contenu court (183 mots)
+- /fr/outils/calculateur-cout-par-lead-cible : contenu court (252 mots)
+- /en/tools/target-cost-per-lead-calculator : contenu court (210 mots)
+- /ar/ادوات/حاسبة-تكلفة-العميل-المقبولة : contenu court (179 mots)
+- /fr/outils/generateur-utm : contenu court (242 mots)
+- /en/tools/utm-builder : contenu court (207 mots)
+- /ar/ادوات/مولد-روابط-utm : meta 64 car. ; contenu court (169 mots)
+- /fr/outils/simulateur-title-meta-description : contenu court (296 mots)
+- /en/tools/title-meta-description-preview : contenu court (265 mots)
+- /ar/ادوات/محاكي-العنوان-والوصف : meta 54 car. ; contenu court (219 mots)
+- /fr/outils/generateur-hreflang : contenu court (234 mots)
+- /en/tools/hreflang-generator : contenu court (210 mots)
+- /ar/ادوات/مولد-وسوم-hreflang : contenu court (186 mots)
+- /fr/outils/generateur-schema-faq : contenu court (250 mots)
+- /en/tools/faq-schema-generator : contenu court (215 mots)
+- /ar/ادوات/مولد-بيانات-الاسئلة-الشائعة : contenu court (183 mots)
+- /fr/outils/generateur-schema-localbusiness : contenu court (246 mots)
+- /en/tools/localbusiness-schema-generator : contenu court (214 mots)
+- /ar/ادوات/مولد-بيانات-النشاط-المحلي : meta 68 car. ; contenu court (189 mots)
+- /fr/outils/generateur-lien-whatsapp : contenu court (207 mots)
+- /en/tools/whatsapp-link-generator : contenu court (177 mots)
+- /ar/ادوات/مولد-رابط-واتساب : meta 54 car. ; contenu court (141 mots)
+- /fr/outils/calculateur-taux-de-conversion : contenu court (221 mots)
+- /en/tools/conversion-rate-calculator : contenu court (191 mots)
+- /ar/ادوات/حاسبة-معدل-التحويل : meta 58 car. ; contenu court (165 mots)
+- /fr/outils/compteur-mots-densite-mots-cles : contenu court (228 mots)
+- /en/tools/word-counter-keyword-density : meta 65 car. ; contenu court (186 mots)
+- /ar/ادوات/عداد-الكلمات-وكثافة-الكلمات-المفتاحية : meta 57 car. ; contenu court (156 mots)
+- /fr/outils/generateur-robots-txt : contenu court (293 mots)
+- /en/tools/robots-txt-generator : contenu court (256 mots)
+- /ar/ادوات/مولد-robots-txt : contenu court (227 mots)
+- /fr/outils/generateur-llms-txt : contenu court (249 mots)
+- /en/tools/llms-txt-generator : contenu court (215 mots)
+- /ar/ادوات/مولد-ملف-llms-txt : contenu court (182 mots)
+- /fr/outils/calculateur-taux-engagement : contenu court (233 mots)
+- /en/tools/engagement-rate-calculator : contenu court (197 mots)
+- /ar/ادوات/حاسبة-معدل-التفاعل : meta 67 car. ; contenu court (165 mots)
+- /fr/outils/calculateur-valeur-vie-client : contenu court (235 mots)
+- /en/tools/customer-lifetime-value-calculator : contenu court (203 mots)
+- /ar/ادوات/حاسبة-القيمة-الدائمة-للعميل : meta 57 car. ; contenu court (169 mots)
+- /fr/outils/audit-geo-checklist : title long (75)
+- /en/tools/geo-readiness-checklist : contenu court (299 mots)
+- /ar/ادوات/تشخيص-جاهزية-geo : contenu court (257 mots)
 
 ## Paires de pages les plus proches (même langue)
-- 50 % : /en/social-media-management ↔ /en/video-production-ugc
-- 50 % : /en/shopify-agency ↔ /en/data-analytics-tracking
-- 49 % : /fr/gestion-reseaux-sociaux ↔ /fr/production-video-ugc
-- 49 % : /fr/agence-shopify ↔ /fr/data-analytics-tracking
-- 49 % : /ar/وكالة-شوبيفاي ↔ /ar/تحليل-البيانات
-- 48 % : /ar/إدارة-وسائل-التواصل ↔ /ar/إنتاج-الفيديو
-- 47 % : /en/digital-strategy ↔ /en/data-analytics-tracking
-- 47 % : /ar/استراتيجية-رقمية ↔ /ar/تحليل-البيانات
+- 49 % : /en/social-media-management ↔ /en/video-production-ugc
+- 49 % : /en/shopify-agency ↔ /en/data-analytics-tracking
+- 48 % : /fr/gestion-reseaux-sociaux ↔ /fr/production-video-ugc
+- 48 % : /fr/agence-shopify ↔ /fr/data-analytics-tracking
+- 48 % : /ar/وكالة-شوبيفاي ↔ /ar/تحليل-البيانات
+- 47 % : /ar/إدارة-وسائل-التواصل ↔ /ar/إنتاج-الفيديو
 - 46 % : /fr/strategie-digitale ↔ /fr/agence-shopify
 - 46 % : /en/digital-strategy ↔ /en/shopify-agency
+- 46 % : /en/digital-strategy ↔ /en/data-analytics-tracking
 - 46 % : /ar/استراتيجية-رقمية ↔ /ar/وكالة-شوبيفاي
+- 46 % : /ar/استراتيجية-رقمية ↔ /ar/تحليل-البيانات
 - 46 % : /fr/agence-meta-ads ↔ /fr/agence-shopify
 - 46 % : /fr/agence-meta-ads ↔ /fr/branding-identite-visuelle
 - 46 % : /en/meta-ads-agency ↔ /en/shopify-agency
 - 46 % : /en/meta-ads-agency ↔ /en/branding-visual-identity
-- 46 % : /en/meta-ads-agency ↔ /en/data-analytics-tracking
 - 46 % : /ar/وكالة-إعلانات-ميتا ↔ /ar/الهوية-البصرية
 - 46 % : /fr/agence-shopify ↔ /fr/branding-identite-visuelle
 - 45 % : /fr/strategie-digitale ↔ /fr/data-analytics-tracking
 - 45 % : /en/digital-strategy ↔ /en/meta-ads-agency
-- 45 % : /fr/agence-meta-ads ↔ /fr/gestion-reseaux-sociaux
-- 45 % : /fr/agence-meta-ads ↔ /fr/data-analytics-tracking
-- 45 % : /en/meta-ads-agency ↔ /en/social-media-management
-- 45 % : /ar/وكالة-إعلانات-ميتا ↔ /ar/إدارة-وسائل-التواصل
-- 45 % : /ar/وكالة-إعلانات-ميتا ↔ /ar/تحليل-البيانات
+- 45 % : /en/meta-ads-agency ↔ /en/data-analytics-tracking
+- 45 % : /en/social-media-management ↔ /en/shopify-agency
+- 45 % : /fr/agence-shopify ↔ /fr/production-video-ugc
+- 45 % : /en/shopify-agency ↔ /en/video-production-ugc
+- 45 % : /en/shopify-agency ↔ /en/branding-visual-identity
+- 45 % : /ar/وكالة-شوبيفاي ↔ /ar/الهوية-البصرية

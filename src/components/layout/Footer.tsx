@@ -128,6 +128,16 @@ export function Footer({
                     {t.blog.name}
                   </Link>
                 </li>
+                <li>
+                  <Link href={systemPath(locale, 'tools')} className="hover:text-white">
+                    {t.tools.name}
+                  </Link>
+                </li>
+                <li>
+                  <Link href={systemPath(locale, 'academy')} className="hover:text-white">
+                    {t.academy.name}
+                  </Link>
+                </li>
               </ul>
             </nav>
           )}

@@ -17,8 +17,16 @@ import { SITE_URL } from '@/lib/payload'
 import {
   CitiesIndexTemplate,
   QuoteTemplate,
+  ToolsIndexTemplate,
   ServicesIndexTemplate,
 } from '@/components/templates/SystemTemplates'
+import {
+  AcademyTemplate,
+  ObservatoryTemplate,
+  publishedGuideCount,
+} from '@/components/templates/HubTemplates'
+import { ACADEMY_MIN_GUIDES } from '@/lib/academy'
+import { OBSERVATORY_PUBLIC, observatoryVisible } from '@/lib/observatory'
 
 export const revalidate = 300
 export const dynamicParams = true
@@ -42,6 +50,57 @@ function systemKey(locale: Locale, slug: string): SystemPageKey | undefined {
 }
 
 const SYSTEM_META: Record<SystemPageKey, Record<Locale, { title: string; description: string }>> = {
+  academy: {
+    fr: {
+      title: 'Hooked Academy : apprendre le marketing digital',
+      description:
+        'Parcours gratuits SEO, GEO, Google Ads, Meta Ads, réseaux sociaux et e-commerce : guides pratiques et outils pour le marché marocain.',
+    },
+    en: {
+      title: 'Hooked Academy: learn digital marketing in Morocco',
+      description:
+        'Free SEO, GEO, Google Ads, Meta Ads, social media and e-commerce tracks: practical guides and tools for the Moroccan market.',
+    },
+    ar: {
+      title: 'Hooked Academy: تعلّم التسويق الرقمي في المغرب',
+      description:
+        'مسارات مجانية في SEO وGEO وإعلانات Google وMeta ووسائل التواصل والتجارة الإلكترونية: أدلة عملية وأدوات للسوق المغربي.',
+    },
+  },
+  observatory: {
+    fr: {
+      title: 'Observatoire de la recherche marketing au Maroc | Hooked',
+      description:
+        'Ce que le Maroc recherche sur Google en marketing digital : thématiques, langues, villes et tendances, d’après les fourchettes Keyword Planner.',
+    },
+    en: {
+      title: 'Marketing search observatory, Morocco | Hooked Agency',
+      description:
+        'What Morocco searches for on Google in digital marketing: topics, languages, cities and trends, based on Keyword Planner ranges.',
+    },
+    ar: {
+      title: 'مرصد البحث التسويقي في المغرب | Hooked Agency',
+      description:
+        'ما يبحث عنه المغاربة على Google في التسويق الرقمي: المواضيع واللغات والمدن والتوجهات، حسب نطاقات Keyword Planner.',
+    },
+  },
+  tools: {
+    fr: {
+      title: 'Outils marketing gratuits : Ads, SEO et GEO | Hooked',
+      description:
+        'Calculateurs Google Ads, ROAS, coût par lead, générateurs UTM, schema, robots.txt et llms.txt : 16 outils gratuits, sans inscription.',
+    },
+    en: {
+      title: 'Free marketing tools: Ads, SEO and GEO | Hooked Agency',
+      description:
+        'Google Ads, ROAS and cost-per-lead calculators, UTM, schema, robots.txt and llms.txt generators: 16 free tools, no sign-up.',
+    },
+    ar: {
+      title: 'أدوات تسويق مجانية: الإعلانات وSEO وGEO | Hooked Agency',
+      description:
+        'حاسبات ميزانية Google Ads والعائد وتكلفة العميل، ومولدات UTM وschema وrobots.txt وllms.txt: 16 أداة مجانية دون تسجيل.',
+    },
+  },
   quote: {
     fr: {
       title: 'Demander un devis | Hooked Agency',
@@ -99,13 +158,20 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   if (!isLocale(locale)) return {}
   const slug = decode(raw)
   const sys = systemKey(locale, slug)
-  if (sys)
+  if (sys) {
+    if (sys === 'observatory' && !observatoryVisible()) return {}
+    // Academy : noindex tant que trop peu de guides publiés ; Observatory : noindex avant validation
+    const noindex =
+      (sys === 'academy' && (await publishedGuideCount(locale)) < ACADEMY_MIN_GUIDES) ||
+      (sys === 'observatory' && !OBSERVATORY_PUBLIC)
     return buildMetadata({
       locale,
       ...SYSTEM_META[sys][locale],
       path: pagePath(locale, slug),
       alternates: alternatesForSystem(sys),
+      noindex,
     })
+  }
 
   const preview = (await draftMode()).isEnabled
   const r = await resolveSlug(locale, slug, preview)
@@ -177,6 +243,7 @@ export default async function SlugPage({ params }: { params: Params }) {
 
   const sys = systemKey(locale, slug)
   if (sys) {
+    if (sys === 'observatory' && !observatoryVisible()) notFound()
     return (
       <PageShell
         locale={locale}
@@ -186,6 +253,9 @@ export default async function SlugPage({ params }: { params: Params }) {
         {sys === 'quote' && <QuoteTemplate locale={locale} />}
         {sys === 'services' && <ServicesIndexTemplate locale={locale} />}
         {sys === 'cities' && <CitiesIndexTemplate locale={locale} />}
+        {sys === 'tools' && <ToolsIndexTemplate locale={locale} />}
+        {sys === 'academy' && <AcademyTemplate locale={locale} />}
+        {sys === 'observatory' && <ObservatoryTemplate locale={locale} />}
       </PageShell>
     )
   }
