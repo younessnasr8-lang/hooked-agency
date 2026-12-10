@@ -276,6 +276,7 @@ export const SERVICE_SCENES: Record<number, Scene> = {
   101: { family: 'strategy', focal: ['roadmap', 'checklist'], tile: 'Compass' },
   102: { family: 'ads', focal: ['target', 'bars'], tile: 'Megaphone' },
   103: { family: 'seo', focal: ['serp', 'gauge'], tile: 'Search' },
+  124: { family: 'seo', focal: ['map', 'chat'], tile: 'MapPin' },
   104: { family: 'social', focal: ['post', 'calendar'], tile: 'MessagesSquare' },
   105: { family: 'web', focal: ['phone-site', 'gauge'], tile: 'Laptop' },
   106: { family: 'brand', focal: ['camera', 'film'], tile: 'Clapperboard' },
@@ -314,6 +315,7 @@ export function serviceSVG2(id: number, seed: string) {
 
 /* ------------------------------ Sous-services ------------------------------ */
 export const SUB_FOCAL: [RegExp, Focal][] = [
+  [/citations? locales?/i, 'checklist'], [/r[ée]putation locale/i, 'chat'], [/locale dans les moteurs ia/i, 'ai-chat'], [/google business profile/i, 'store'],
   [/audit|diagnostic|bilan/i, 'audit'], [/technique|vitesse|server|serveur/i, 'code'], [/local|maps|google business/i, 'map'],
   [/seo e-?commerce|seo shopify|référencement site e/i, 'product'], [/international|multiling/i, 'globe'], [/netlinking|mentions|backlink/i, 'network'],
   [/content|contenus? citables|rédaction|contenus d.expertise/i, 'docs'], [/geo|aeo|visibilit|chatgpt|entity/i, 'ai-chat'], [/données structurées|schema|pixel|api/i, 'schema'],

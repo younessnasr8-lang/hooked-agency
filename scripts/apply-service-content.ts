@@ -2,6 +2,7 @@
  * Enregistre le contenu d'un service en BROUILLON FR/EN/AR après contrôle qualité (jamais de publication ici).
  *   growth : Growth marketing (crée le service s'il n'existe pas)
  *   cm     : Community management mensuel (services/119, repositionné le 10/12/2026)
+ *   local  : Référencement local (crée le service s'il n'existe pas, validé le 10/12/2026)
  * Usage : npx tsx scripts/apply-service-content.ts --service=growth|cm [--check]
  */
 import 'dotenv/config'
@@ -9,12 +10,14 @@ import { getPayload } from 'payload'
 import config from '../src/payload.config'
 import { GROWTH_SERVICE } from './content-service-growth'
 import { CM_SERVICE } from './content-service-cm'
+import { LOCAL_SEO_SERVICE } from './content-service-local'
 import type { ServiceDef } from './content-services-new'
 
 type Def = Omit<ServiceDef, 'id'> & { category?: string; icon?: string; order?: number }
 const DEFS: Record<string, { def: Def; id?: number }> = {
   growth: { def: GROWTH_SERVICE },
   cm: { def: CM_SERVICE, id: 119 },
+  local: { def: LOCAL_SEO_SERVICE as unknown as Def },
 }
 const key = process.argv.find((a) => a.startsWith('--service='))?.split('=')[1] ?? ''
 const entry = DEFS[key]

@@ -46,7 +46,9 @@ export function suggestMeta(d: { title?: string; h1?: string; intro?: string; di
   if ((title + SUFFIX).length <= 65) title += SUFFIX
   else if ((title + ' | Hooked').length <= 65) title += ' | Hooked'
   else title = cut(title, 65)
-  const src = (d.description || d.directAnswer || d.intro || base).replace(/\s+/g, ' ').trim()
+  let src = (d.description || d.directAnswer || d.intro || '').replace(/\s+/g, ' ').trim()
+  // Description trop courte : on la complète par le sujet de la page (cible 110–165 caractères)
+  if (src.length < 90) src = [`${base}${geo}`, src].filter(Boolean).join(' : ')
   let desc = cut(src, 165 - CTA[locale].length - 1)
   if (desc.length + CTA[locale].length + 1 <= 165) desc = `${desc.replace(/…$/, '').replace(/[.\s]+$/, '')}. ${CTA[locale]}`
   const kwIn = !d.keyword || d.keyword.toLowerCase().split(/\s+/).filter((w) => w.length > 3).every((w) => desc.toLowerCase().includes(w))
@@ -55,25 +57,29 @@ export function suggestMeta(d: { title?: string; h1?: string; intro?: string; di
 
 /* ------------------------------------------------------------------ Mots-clés */
 const RANK: Record<string, number> = { '0 – 10': 0, '10 – 100': 1, '100 – 1 000': 2, '1 000 – 10 000': 3, '10 000 – 100 000': 4 }
+const STOP = new Set(['pour', 'les', 'des', 'une', 'avec', 'dans', 'sur', 'aux', 'maroc', 'test', 'for', 'the', 'and', 'with', 'morocco', 'في', 'من', 'على', 'إلى', 'المغرب', 'hooked', 'agency'])
+/** Mots utiles d'une requête, réduits à une racine courte (dentaires → dent, cliniques → clin) pour rapprocher les formes proches. */
+export const topicTokens = (q: string) =>
+  [...new Set(q.toLowerCase().replace(/\[[^\]]*\]/g, ' ').split(/[^\p{L}\p{N}]+/u).filter((t) => t.length > 2 && !STOP.has(t)).map((t) => (t.length >= 7 ? t.slice(0, 4) : t.replace(/[sx]$/, ''))))].slice(0, 5)
+const hasWord = (kw: string, t: string) => new RegExp(`(^|[^\\p{L}])${t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`, 'iu').test(kw)
 export async function suggestKeywords(payload: Payload, q: string, locale: Locale, limit = 15) {
-  const tokens = q.toLowerCase().split(/[^\p{L}\p{N}]+/u).filter((t) => t.length > 2).slice(0, 4)
+  const tokens = topicTokens(q)
   if (!tokens.length) return []
-  const res = await payload.find({
+  const docs = (await payload.find({
     collection: 'keywords',
-    where: { and: [{ language: { equals: locale } }, ...tokens.map((t) => ({ keyword: { like: t } }))] },
-    limit: 200,
-    depth: 0,
-    overrideAccess: true,
-    select: { keyword: true, volumeRange: true, cpc: true, intent: true, targetUrl: true, mapping: true } as never,
-  })
-  // Élargissement : n'importe lequel des mots, classé par nombre de mots communs puis par volume
-  const loose = res.docs.length < 15 && tokens.length > 1
-    ? (await payload.find({ collection: 'keywords', where: { and: [{ language: { equals: locale } }, { or: tokens.map((t) => ({ keyword: { like: t } })) }] }, limit: 500, depth: 0, overrideAccess: true })).docs
-    : []
-  return [...res.docs, ...loose]
-    .map((k: any) => ({ keyword: k.keyword, volumeRange: k.volumeRange ?? '—', rank: RANK[k.volumeRange] ?? -1, match: tokens.filter((t) => k.keyword.toLowerCase().includes(t)).length, cpc: k.cpc ?? null, intent: k.intent ?? null, targetUrl: k.targetUrl ?? null }))
-    .filter((k, i, a) => a.findIndex((x) => x.keyword === k.keyword) === i)
-    .sort((a, b) => b.match - a.match || b.rank - a.rank || (b.cpc ?? 0) - (a.cpc ?? 0))
+    where: { and: [{ language: { equals: locale } }, { or: tokens.map((t) => ({ keyword: { like: t } })) }] },
+    limit: 3000, depth: 0, overrideAccess: true,
+    select: { keyword: true, volumeRange: true, cpc: true, intent: true, targetUrl: true } as never,
+  })).docs as any[]
+  // Poids d'un mot = rareté : « dent » (3 mots-clés) pèse plus que « seo » (1 500 mots-clés)
+  const freq = Object.fromEntries(tokens.map((t) => [t, docs.filter((k) => hasWord(k.keyword, t)).length || 1]))
+  return docs
+    .map((k) => {
+      const hit = tokens.filter((t) => hasWord(k.keyword, t))
+      return { keyword: k.keyword, volumeRange: k.volumeRange ?? '—', rank: RANK[k.volumeRange] ?? -1, match: hit.length, score: hit.reduce((a, t) => a + 1 / Math.log2(1 + freq[t]), 0), cpc: k.cpc ?? null, intent: k.intent ?? null, targetUrl: k.targetUrl ?? null }
+    })
+    .filter((k, i, a) => k.match > 0 && a.findIndex((x) => x.keyword === k.keyword) === i)
+    .sort((a, b) => b.score - a.score || b.rank - a.rank || (b.cpc ?? 0) - (a.cpc ?? 0))
     .slice(0, limit)
 }
 
@@ -84,16 +90,19 @@ const QUESTION: Record<Locale, RegExp> = {
   ar: /^(كيف|كم|لماذا|ما|ماذا|هل|أفضل|افضل|سعر|اسعار)/,
 }
 export async function suggestFaq(payload: Payload, q: string, locale: Locale, serviceId?: number) {
-  const kws = (await suggestKeywords(payload, q, locale, 200)).filter((k) => QUESTION[locale].test(k.keyword)).slice(0, 6)
+  // Questions réellement recherchées ET liées au sujet : au moins deux mots du sujet, ou le plus rare
+  const all = await suggestKeywords(payload, q, locale, 400)
+  const best = all[0]?.score ?? 0
+  const kws = all.filter((k) => QUESTION[locale].test(k.keyword) && (k.match >= 2 || k.score >= best * 0.8)).slice(0, 6)
   const prompts = serviceId
     ? (await payload.find({ collection: 'ai-prompts', where: { and: [{ language: { equals: locale } }, { service: { equals: serviceId } }] }, limit: 30, depth: 0, overrideAccess: true })).docs
     : []
   const central = (await payload.find({ collection: 'faqs', locale, limit: 200, depth: 0, overrideAccess: true })).docs as any[]
-  const tokens = q.toLowerCase().split(/\s+/).filter((t) => t.length > 3)
+  const tokens = topicTokens(q)
   return {
     fromSearch: kws.map((k) => ({ question: k.keyword.charAt(0).toUpperCase() + k.keyword.slice(1) + (locale === 'ar' ? '؟' : ' ?'), source: `Keyword Planner (${k.volumeRange})` })),
     fromAi: prompts.slice(0, 6).map((p: any) => ({ question: p.prompt, source: `Prompt IA suivi (${p.intentType ?? 'suggestion'})` })),
-    library: central.filter((f) => tokens.some((t) => String(f.question ?? '').toLowerCase().includes(t))).slice(0, 6).map((f) => ({ id: f.id, question: f.question, source: 'Bibliothèque FAQ centrale' })),
+    library: central.filter((f) => tokens.filter((t) => hasWord(String(f.question ?? ''), t)).length >= Math.min(2, tokens.length)).slice(0, 6).map((f) => ({ id: f.id, question: f.question, source: 'Bibliothèque FAQ centrale' })),
     note: 'Questions seulement : la réponse est rédigée et validée par l’équipe (aucune réponse générée sans relecture).',
   }
 }
@@ -165,11 +174,23 @@ export async function slugConflicts(payload: Payload, collection: Routable, id: 
 /* ------------------------------------------------------------------ Audit avant publication */
 export type Check = { level: 'error' | 'warning' | 'ok'; label: string }
 const GEO_TYPES: Routable[] = ['services', 'local-services', 'cities']
-export async function auditDoc(payload: Payload, collection: Routable, doc: any, locale: Locale): Promise<{ score: number; checks: Check[] }> {
+export async function auditDoc(payload: Payload, collection: Routable, docIn: any, locale: Locale): Promise<{ score: number; checks: Check[] }> {
   const checks: Check[] = []
+  let doc = docIn
   const title = doc.title ?? doc.name ?? doc.h1
   const push = (ok: boolean, level: 'error' | 'warning', label: string) => checks.push({ level: ok ? 'ok' : level, label })
   push(!!title, 'error', 'Titre renseigné')
+  // Page Builder : H1 et image dans le bloc Hero ; un seul H1 ; aucun texte d'exemple du modèle
+  const layout: any[] = Array.isArray(doc.layout) ? doc.layout : []
+  if (collection === 'pages') {
+    const heroes = layout.filter((b) => b?.blockType === 'hero')
+    push(heroes.length === 1, 'error', heroes.length === 1 ? 'Un seul H1 (bloc Hero)' : `${heroes.length} bloc(s) Hero : un seul H1 attendu`)
+    if (heroes[0]?.title) doc = { ...doc, h1: heroes[0].title, image: doc.image ?? heroes[0].image ?? layout.find((b) => b?.blockType === 'media')?.image }
+    const placeholders = JSON.stringify(layout).match(/\[(?=[^\]]*[\p{L}…])[^\]\["{}]{1,40}\]/gu) ?? []
+    push(!placeholders.length, 'error', placeholders.length ? `Texte d’exemple du modèle à remplacer : ${[...new Set(placeholders)].slice(0, 3).join(', ')}` : 'Aucun texte d’exemple du modèle')
+    const faqBlock = layout.find((b) => b?.blockType === 'faq')
+    if (faqBlock) push((faqBlock.items ?? []).length + (faqBlock.faqs ?? []).length >= 2, 'warning', 'Bloc FAQ : au moins 2 questions')
+  }
   push(!!doc.slug, 'error', 'Alias (slug) renseigné')
   if (doc.slug) {
     const conflicts = await slugConflicts(payload, collection, doc.id, locale, doc.slug)

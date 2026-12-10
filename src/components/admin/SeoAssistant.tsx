@@ -18,17 +18,22 @@ const color = { ok: '#16a34a', warning: '#d97706', error: '#dc2626' }
 export function SeoAssistant() {
   const { id, collectionSlug } = useDocumentInfo()
   const { code: locale } = useLocale()
-  const { getData, dispatchFields } = useForm()
+  const { getData, dispatchFields, setModified } = useForm()
   const [busy, setBusy] = useState('')
   const [msg, setMsg] = useState('')
   const [audit, setAudit] = useState<{ score: number; checks: Check[] } | null>(null)
   const [kws, setKws] = useState<Kw[] | null>(null)
   const [faq, setFaq] = useState<{ question: string; source: string }[] | null>(null)
   const data = () => getData() as Record<string, any>
-  const set = (path: string, value: unknown) => dispatchFields({ type: 'UPDATE', path, value } as never)
+  const set = (path: string, value: unknown) => {
+    dispatchFields({ type: 'UPDATE', path, value } as never)
+    setModified(true) // déclenche l'enregistrement automatique du brouillon
+  }
+  /** Page Builder : le H1 et l'introduction sont dans le bloc Hero (le titre est interne / fil d'Ariane). */
+  const hero = () => (Array.isArray(data().layout) ? data().layout.find((b: any) => b?.blockType === 'hero') : undefined) as Record<string, any> | undefined
   const mainText = () => {
     const d = data()
-    return String(d.h1 || d.title || d.name || '')
+    return String(d.h1 || hero()?.title || d.title || d.name || '')
   }
   async function call<T>(key: string, url: string, init?: RequestInit): Promise<T | null> {
     setBusy(key)
@@ -56,7 +61,7 @@ export function SeoAssistant() {
     const d = data()
     const j = await call<{ title: string; description: string }>('meta', '/api/seo/meta', {
       method: 'POST',
-      body: JSON.stringify({ locale, fields: { title: d.title || d.name, h1: d.h1, intro: d.intro, directAnswer: d.directAnswer, description: d.description || d.excerpt, keyword: d.seo?.primaryKeyword } }),
+      body: JSON.stringify({ locale, fields: { title: d.title || d.name, h1: d.h1 || hero()?.title, intro: d.intro || hero()?.lead, directAnswer: d.directAnswer, description: d.description || d.excerpt, keyword: d.seo?.primaryKeyword } }),
     })
     if (j) {
       set('seo.title', j.title)

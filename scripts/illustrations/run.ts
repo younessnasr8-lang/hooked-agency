@@ -24,16 +24,19 @@ const OUT = 'design/illustrations'
 const force = process.argv.includes('--force')
 const link = !process.argv.includes('--no-link')
 const only = process.argv.find((a) => a.startsWith('--only='))?.split('=')[1]
+/** --service=124 : ne traite qu'un service (et ses sous-services), sans toucher aux autres brouillons */
+const onlyService = Number(process.argv.find((a) => a.startsWith('--service='))?.split('=')[1] ?? 0)
 
 /** Icône principale de chaque service (id CMS). */
 const SERVICE_ICON: Record<number, string> = {
   101: 'Compass', 102: 'Megaphone', 103: 'Search', 104: 'MessagesSquare', 105: 'Laptop', 106: 'Clapperboard',
   107: 'BarChart3', 108: 'Bot', 109: 'Sparkles', 110: 'MousePointerClick', 111: 'ThumbsUp', 112: 'ShoppingBag',
   113: 'Palette', 114: 'Presentation', 115: 'ShoppingCart', 116: 'Orbit', 117: 'Music', 118: 'Briefcase',
-  119: 'MessageCircle', 120: 'Star', 121: 'Magnet', 122: 'Workflow', 123: 'Rocket',
+  119: 'MessageCircle', 120: 'Star', 121: 'Magnet', 122: 'Workflow', 123: 'Rocket', 124: 'MapPin',
 }
 /** Icône d'un sous-service selon son intitulé FR (repli : icône du service). */
 const SUB_ICON: [RegExp, string][] = [
+  [/citations? locales?/i, 'ListChecks'], [/r[ée]putation/i, 'Star'], [/moteurs ia/i, 'Sparkles'], [/google business/i, 'Store'],
   [/audit|diagnostic/i, 'ScanSearch'], [/technique/i, 'Wrench'], [/local|maps/i, 'MapPin'], [/shopping|e-?commerce|boutique|shopify/i, 'ShoppingCart'],
   [/international/i, 'Globe'], [/netlinking|backlink|mentions/i, 'Link2'], [/content|contenus? citables/i, 'Quote'], [/contenu|rédaction|éditorial/i, 'FileText'],
   [/geo|aeo|visibilit/i, 'Sparkles'], [/entity/i, 'Network'], [/données structurées/i, 'Braces'], [/suivi mensuel|reporting|rapport|mesure/i, 'ChartLine'],
@@ -116,6 +119,7 @@ let nSvc = 0
 let nSub = 0
 for (const s of services.sort((a, b) => a.id - b.id)) {
   if (only && !['services', 'subservices'].includes(only)) break
+  if (onlyService && s.id !== onlyService) continue
   const d = await byLoc('services', s.id)
   const main = SERVICE_ICON[s.id] ?? 'Sparkles'
   const subsFr: Doc[] = d.fr.subServices ?? []
@@ -157,6 +161,10 @@ for (const s of services.sort((a, b) => a.id - b.id)) {
   }
 }
 
+if (onlyService) {
+  console.log(`✔ service ${onlyService} : ${nSvc} hero · ${nSub} sous-services — reliés en brouillon`)
+  process.exit(0)
+}
 /* ------------------------------ Villes ------------------------------ */
 const cities = (await payload.find({ collection: 'cities', limit: 50, depth: 0, draft: true, overrideAccess: true, pagination: false, locale: 'fr' })).docs as Doc[]
 let nCity = 0
