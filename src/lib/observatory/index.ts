@@ -165,3 +165,10 @@ export const getObservatory = cache(async (): Promise<ObservatoryData> => {
     cities: [...cities.values()].sort((a, b) => b.total - a.total),
   }
 })
+
+/** Requêtes les plus recherchées d'un thème (fourchettes Keyword Planner), pour les outils et les guides. */
+export async function topSearchesForTheme(theme: string, limit = 5) {
+  if (!observatoryVisible()) return []
+  const d = await getObservatory()
+  return (d.themes.find((t) => t.theme === theme)?.top ?? []).slice(0, limit)
+}

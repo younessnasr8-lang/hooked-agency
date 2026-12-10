@@ -1,0 +1,160 @@
+type;service;dimension;langue;kw_total;kw_100plus;kw_10_100;kw_commerciaux;page_existante;action;exemples
+service;seo;-;fr;711;5;373;245;published /fr/agence-seo;-;agence seo pas cher / referencement google pas cher / tarif referencement naturel
+service;seo;-;en;2400;30;1366;922;published /fr/agence-seo;-;seo management near me / seo site audit services / expert seo company
+service;google-ads;-;fr;68;0;32;42;published /fr/agence-google-ads;-;agence gestion adwords / gestion campagne sea / agence marketing adwords
+service;google-ads;-;en;127;0;55;79;published /fr/agence-google-ads;-;google ads marketing agency / google ads agency near me / best google ads agency
+service;google-ads;-;ar;1;0;1;1;published /fr/agence-google-ads;-;شركة اعلانات جوجل
+service;meta-ads;-;fr;42;0;32;17;published /fr/agence-meta-ads;-;gestion facebook ads / tarif facebook ads / agence facebook ads
+service;meta-ads;-;en;40;0;18;27;published /fr/agence-meta-ads;-;facebook ads agency / facebook ads company / facebook ads marketing agency
+service;pub;-;fr;461;3;298;188;published /fr/publicite-digitale;-;gestion des publicités facebook / photographe publicitaire / créateur de publicité
+service;pub;-;en;567;7;283;276;published /fr/publicite-digitale;-;services offered by advertising agency / google ppc online advertising / online advertising in digital marketing
+service;pub;-;ar;1;0;1;1;published /fr/publicite-digitale;-;وكالة إشهار
+service;social;-;fr;276;1;175;109;published /fr/gestion-reseaux-sociaux;-;community management tarif / tarif community management / plateforme gestion réseaux sociaux
+service;social;-;en;1042;4;389;387;published /fr/gestion-reseaux-sociaux;-;best real estate social media marketing companies / social media agency for small business / social media marketing agency services
+service;social;-;ar;30;0;19;2;published /fr/gestion-reseaux-sociaux;-;اسعار ادارة مواقع التواصل الاجتماعي / شركات إدارة حسابات مواقع التواصل الاجتماعي / ادارة محتوى مواقع التواصل الاجتماعي
+service;web;-;fr;1497;15;946;552;published /fr/creation-site-web;-;analyse site web seo / referencement de site internet / prix faire un site internet
+service;web;-;en;1100;3;596;609;published /fr/creation-site-web;-;small business website development company / shopify ecommerce website development company / seo web design agency
+service;web;-;ar;173;2;123;12;published /fr/creation-site-web;-;خطوات بناء موقع الكتروني / شرح موقع شوبيفاي / طريقة إنشاء موقع إلكتروني
+service;ecommerce;-;fr;77;0;49;12;published /fr/agence-e-commerce;-;creation d une boutique en ligne / tarif site ecommerce wordpress / créer une boutique en ligne shopify
+service;ecommerce;-;en;257;0;113;155;published /fr/agence-e-commerce;-;shopify ecommerce website development company / shopify ecommerce development company / shopify ecommerce development agency
+service;ecommerce;-;ar;121;1;87;6;published /fr/agence-e-commerce;-;طريقة انشاء متجر الكتروني على مدونة ووردبريس / عمل متجر شوبيفاي / كيفية انشاء متجر شوبيفاي
+service;shopify;-;fr;34;0;24;11;published /fr/agence-shopify;-;créer une boutique en ligne shopify / créer un logo shopify / creer une boutique sur shopify
+service;shopify;-;en;63;0;33;34;published /fr/agence-shopify;-;shopify ecommerce website development company / shopify ecommerce development company / shopify ecommerce development agency
+service;shopify;-;ar;15;0;14;0;published /fr/agence-shopify;-;شرح موقع شوبيفاي / عمل متجر شوبيفاي / كيفية انشاء متجر شوبيفاي
+service;branding;-;fr;696;11;430;128;published /fr/branding-identite-visuelle;-;créer un logo d entreprise / realisation logo / créer logo professionnel
+service;branding;-;en;50;0;34;38;published /fr/branding-identite-visuelle;-;branding agency / branding company / branding agency near me
+service;branding;-;ar;670;4;510;31;published /fr/branding-identite-visuelle;-;تصميم شعار جمعية / تصميم شعار تويتش / تصميم شعار تويتر
+service;communication;-;fr;557;18;337;429;published /fr/agence-de-communication;-;agence de communication branding / agence communication réseaux sociaux / agence communication Maroc
+service;communication;-;en;160;0;66;87;published /fr/agence-de-communication;-;smart communication agency / dc communications firms / integrated internet marketing communication in digital marketing
+service;communication;-;ar;31;0;20;3;published /fr/agence-de-communication;-;اسعار ادارة مواقع التواصل الاجتماعي / شركات إدارة حسابات مواقع التواصل الاجتماعي / ادارة محتوى مواقع التواصل الاجتماعي
+service;video;-;fr;241;5;157;87;published /fr/production-video-ugc;-;production video entreprise / devis tournage vidéo / agence vidéo motion design
+service;video;-;en;64;0;31;40;published /fr/production-video-ugc;-;video seo services / digital production company / video marketing agency
+service;video;-;ar;3;0;3;0;published /fr/production-video-ugc;-;تصميم شعار فيديو / تصوير فيديو احترافي بالجوال / طريقة عمل شعار متحرك على الفيديو
+service;marketing;-;fr;125;11;87;72;published /fr/strategie-digitale;-;marketing digital marrakech / cabinet de marketing digital / agence marketing digital
+service;marketing;-;en;649;9;377;243;published /fr/strategie-digitale;-;remarketing in digital marketing / digital marketing and media / integrated digital marketing strategy
+service;marketing;-;ar;5;0;5;2;published /fr/strategie-digitale;-;وكالة تسويق رقمي / وكالة التسويق الرقمي / خدمة التسويق الرقمي
+service;tiktok;-;fr;4;0;3;3;draft /fr/agence-tiktok-ads;-;agence tiktok ads / tiktok ads agence / agence publicité tiktok
+service;tiktok;-;en;65;0;28;40;draft /fr/agence-tiktok-ads;-;tiktok marketing agency / tiktok agency / tiktok influencer agency
+service;tiktok;-;ar;2;0;2;0;draft /fr/agence-tiktok-ads;-;تصميم شعار تيك توك / تصميم لوجو تيك توك
+service;linkedin;-;fr;11;0;9;1;draft /fr/agence-linkedin-ads;-;community manager linkedin / photo professionnelle linkedin / gestion page entreprise linkedin
+service;linkedin;-;en;43;0;23;25;draft /fr/agence-linkedin-ads;-;linkedin marketing agency / linkedin ads agency / linkedin advertising agency
+service;influence;-;fr;91;0;39;80;draft /fr/marketing-influence;-;agence smile influenceur / agence influence / agence marketing influence
+service;influence;-;en;73;0;28;37;draft /fr/marketing-influence;-;influencer public relations / social media influencers in marketing / influencer agency
+service;influence;-;ar;4;0;3;0;draft /fr/marketing-influence;-;التسويق عبر المؤثرين / التسويق عن طريق المؤثرين / تسويق المؤثرين
+service;leads;-;fr;97;1;70;13;draft /fr/generation-leads-b2b;-;agence de distribution de prospectus / génération leads définition / générer des leads sur linkedin
+service;leads;-;en;62;1;28;25;draft /fr/generation-leads-b2b;-;lead generation marketing company / ppc b2b lead generation / lead digital marketing
+service;leads;-;ar;2;0;2;0;draft /fr/generation-leads-b2b;-;نظام إدارة علاقات العملاء crm / نظام crm العملاء
+service;b2b;-;fr;101;0;59;14;draft /fr/generation-leads-b2b;-;agence social media b2b / community manager b2b / community management b2b
+service;b2b;-;en;120;0;62;65;draft /fr/generation-leads-b2b;-;ppc b2b lead generation / b2b internet marketing / b2b saas marketing agency
+service;automation;-;fr;47;0;28;6;draft /fr/automatisation-marketing;-;création logo automatique / création de logo automatique / création automatique de logo
+service;automation;-;en;1;0;1;0;draft /fr/automatisation-marketing;-;automatic seo audit
+service;automation;-;ar;3;0;3;0;draft /fr/automatisation-marketing;-;أتمتة التسويق / اتمتة التسويق / اتمتة الاعمال
+service;growth;-;fr;3;0;3;1;**non couvert**;-;agence growth marketing / growth marketing b2b / growth b2b
+service;growth;-;en;13;0;8;11;**non couvert**;-;growth marketing agency / ecommerce growth agency / digital growth agency
+service;local-seo;-;fr;30;0;18;8;published /fr/agence-seo;-;référencement local google / creer un site avec google my business / referencement seo local
+service;local-seo;-;en;288;0;126;92;published /fr/agence-seo;-;local seo companies near me / local seo marketing services / local seo agency near me
+service;ai-agents;-;fr;43;3;32;7;published /fr/agence-intelligence-artificielle;-;creation logo ia / creation logo ai / ia creation logo
+service;ai-agents;-;en;93;1;36;43;published /fr/agence-intelligence-artificielle;-;best advertising for real estate agents / web development with ai / real estate agent advertising
+service;ai-agents;-;ar;1;0;1;1;published /fr/agence-intelligence-artificielle;-;شركة ذكاء اصطناعي
+service;content;-;fr;85;2;54;38;published /fr/production-video-ugc;-;création de contenu médias sociaux / création contenu / creation de contenu ugc
+service;content;-;en;232;1;117;106;published /fr/production-video-ugc;-;seo content company / seo content audit / content & social media manager
+service;content;-;ar;29;3;15;0;published /fr/production-video-ugc;-;صناعة المحتوى / كتابة محتوى تسويقي / الفرق بين كتابة المحتوى وصناعة المحتوى
+service;pr;-;fr;28;0;14;22;published /fr/agence-de-communication;-;agence relation presse / agence de relations publiques / agence de relation presse
+service;pr;-;en;144;1;52;68;published /fr/agence-de-communication;-;health tech pr agency / top pr firm / pr and communications agency
+service;email;-;fr;16;0;9;10;draft /fr/automatisation-marketing;-;agence emailing / newsletter agence de communication / agence d emailing
+service;email;-;en;8;0;6;4;draft /fr/automatisation-marketing;-;sms marketing agency / sms agency / sms advertising agency
+ville;communication;maroc;fr;12;2;9;10;;Couvert par la page service nationale;agence de communication maroc (100 – 1 000) · agence de communication au maroc (100 – 1 000) · agence communication Maroc (10 – 100)
+ville;marketing;maroc;fr;10;2;8;6;;Couvert par la page service nationale;digital marketing maroc (100 – 1 000) · agence marketing digital Maroc (100 – 1 000) · agence de marketing digital maroc (10 – 100)
+ville;communication;rabat;fr;9;2;7;7;published: /fr/agence-de-communication-rabat;Enrichir / suivre;agence de communication rabat (100 – 1 000) · agence de communication à rabat (100 – 1 000) · agence communication Rabat (10 – 100)
+ville;communication;marrakech;fr;9;2;7;7;published: /fr/agence-de-communication-marrakech;Enrichir / suivre;agence de communication à marrakech (100 – 1 000) · agence de communication marrakech (100 – 1 000) · agence communication web marrakech (10 – 100)
+ville;marketing;marrakech;fr;7;2;5;5;published: page ville /fr/agence-marketing-marrakech;Enrichir / suivre;agence de marketing digital marrakech (100 – 1 000) · agence marketing digital Marrakech (100 – 1 000) · marketing digital marrakech (10 – 100)
+ville;marketing;casablanca;fr;6;2;4;5;published: page ville /fr/agence-marketing-casablanca;Enrichir / suivre;agence marketing digital Casablanca (100 – 1 000) · agence de marketing digital casablanca (100 – 1 000) · agence de marketing digital à casablanca (10 – 100)
+ville;communication;agadir;fr;5;1;4;4;published: /fr/agence-de-communication-agadir;Enrichir / suivre;agence de communication agadir (100 – 1 000) · agence de communication digitale agadir (10 – 100) · agence de communication a agadir (10 – 100)
+ville;web;casablanca;fr;4;1;3;4;published: /fr/creation-site-web-casablanca;Enrichir / suivre;agence web Casablanca (100 – 1 000) · agence web casa (10 – 100) · agence webmarketing casablanca (10 – 100)
+ville;web;marrakech;fr;4;1;3;4;published: /fr/creation-site-web-marrakech;Enrichir / suivre;agence web Marrakech (100 – 1 000) · agence web digitale marrakech (10 – 100) · agence webmarketing marrakech (10 – 100)
+ville;marketing;rabat;fr;2;1;1;2;published: page ville /fr/agence-marketing-rabat;Enrichir / suivre;agence marketing digital Rabat (100 – 1 000) · agence de marketing digital rabat (10 – 100)
+ville;marketing;tanger;fr;2;1;1;2;published: page ville /fr/agence-marketing-tanger;Enrichir / suivre;agence marketing digital Tanger (100 – 1 000) · agence de marketing digital tanger (10 – 100)
+ville;pub;casablanca;fr;6;0;6;6;;P3 — section dans la page ville ou service;agence de publicité casablanca (10 – 100) · agence de pub casablanca (10 – 100) · agence publicitaire casablanca (10 – 100)
+ville;communication;casablanca;fr;6;0;5;6;published: /fr/agence-de-communication-casablanca;Enrichir / suivre;agence de communication casablanca maarif (10 – 100) · agence de communication maroc casablanca (10 – 100) · agence marketing et communication casablanca (10 – 100)
+ville;pub;maroc;fr;5;0;5;5;;Couvert par la page service nationale;agence de publicité maroc (10 – 100) · agence de publicité au maroc (10 – 100) · agence de pub maroc (10 – 100)
+ville;communication;tanger;fr;5;0;5;4;;P3 — section dans la page ville ou service;agence de communication a tanger (10 – 100) · agence de communication à tanger (10 – 100) · boite de communication tanger (10 – 100)
+ville;marketing;maroc;en;3;0;3;2;;Couvert par la page service nationale;digital marketing in morocco (10 – 100) · digital marketing agency in morocco (10 – 100) · digital marketing agency Morocco (10 – 100)
+ville;seo;maroc;en;3;0;3;1;;Couvert par la page service nationale;seo consultant in morocco (10 – 100) · seo specialist in morocco (10 – 100) · seo expert in morocco (10 – 100)
+ville;pub;tanger;fr;2;0;2;2;;Ne pas créer (demande insuffisante);agence de publicité tanger (10 – 100) · agence publicité Tanger (10 – 100)
+ville;seo;marrakech;fr;2;0;2;2;;Ne pas créer (demande insuffisante);agence referencement marrakech (10 – 100) · agence de référencement marrakech (10 – 100)
+ville;web;maroc;fr;2;0;2;2;;Couvert par la page service nationale;agence webmarketing maroc (10 – 100) · agence web marketing maroc (10 – 100)
+ville;pub;marrakech;fr;2;0;2;2;;Ne pas créer (demande insuffisante);agence publicité Marrakech (10 – 100) · agence de publicité marrakech (10 – 100)
+ville;social;maroc;fr;2;0;2;1;;Couvert par la page service nationale;social media marketing maroc (10 – 100) · agence social media Maroc (10 – 100)
+secteur;ecommerce;retail;en;257;0;113;155;;Section sectorielle sur la page service + guide;shopify ecommerce website development company · shopify ecommerce development company · shopify ecommerce development agency
+secteur;b2b;b2b-industrie;en;119;0;62;64;;Section sectorielle sur la page service + guide;ppc b2b lead generation · b2b internet marketing · b2b saas marketing agency
+secteur;b2b;b2b-industrie;fr;78;0;51;9;;Section sectorielle sur la page service + guide;agence social media b2b · community manager b2b · community management b2b
+secteur;seo;retail;en;87;0;43;49;;Section sectorielle sur la page service + guide;best ecommerce seo services · seo audit for ecommerce site · woocommerce seo services
+secteur;seo;b2b-industrie;en;50;0;33;23;;Section sectorielle sur la page service + guide;saas seo agency · b2b seo agency · b2b seo services
+secteur;web;retail;en;71;0;29;40;;Section sectorielle sur la page service + guide;shopify ecommerce website development company · maintenance cost of e commerce website · ecommerce website design development
+secteur;web;retail;fr;46;0;29;12;;Section sectorielle sur la page service + guide;creer un site web e commerce · site internet e commerce · creation site internet e commerce
+secteur;ecommerce;retail;fr;32;0;20;7;;Section sectorielle sur la page service + guide;tarif site ecommerce wordpress · créer boutique ecommerce · créer un site ecommerce avec wordpress
+secteur;seo;sante;en;29;0;19;13;;Section sectorielle sur la page service + guide;medical seo services · dental seo company · dental seo agency
+secteur;marketing;retail;en;14;0;13;6;;Section sectorielle sur la page service + guide;digital marketing & e commerce · fashion digital marketing agency · ecommerce digital marketing agency
+secteur;seo;immobilier;en;18;0;11;7;;Section sectorielle sur la page service + guide;real estate seo company · seo for real estate · seo for real estate agents
+secteur;web;tourisme;en;15;0;10;13;;Section sectorielle sur la page service + guide;travel website design company · hotel website design company · travel agency website design
+secteur;leads;b2b-industrie;fr;13;0;10;0;;Mention dans la page secteur;prospection b2b techniques · prospection client b2b · prospection b2b
+secteur;communication;b2b-industrie;fr;16;0;9;4;;Section sectorielle sur la page service + guide;agence de communication b2b · cabinet de communication · agence communication b2b
+secteur;web;sante;en;10;0;9;5;;Section sectorielle sur la page service + guide;dental website seo · dental website design companies · best dental website design companies
+secteur;web;immobilier;en;14;0;8;8;;Section sectorielle sur la page service + guide;real estate website development services · best real estate websites for agents · real estate web design agency
+secteur;web;b2b-industrie;en;11;0;8;10;;Section sectorielle sur la page service + guide;b2b web design services · b2b web design agency · b2b website audit
+secteur;seo;automobile;en;8;0;7;2;;Mention dans la page secteur;automotive seo services · automotive seo companies · automotive search engine optimization
+secteur;social;immobilier;en;22;0;6;10;;Section sectorielle sur la page service + guide;best real estate social media marketing companies · real estate social media marketing companies · real estate social media companies
+secteur;ai-agents;immobilier;en;22;0;6;5;;Section sectorielle sur la page service + guide;best advertising for real estate agents · real estate agent advertising · ads for real estate agents
+secteur;social;b2b-industrie;en;14;0;6;6;;Section sectorielle sur la page service + guide;b2b social media companies · b2b social media marketing companies · social media management saas
+secteur;marketing;b2b-industrie;fr;10;0;6;2;;Mention dans la page secteur;cabinet de marketing digital · cabinet marketing digital · agence marketing digital b2b
+secteur;marketing;b2b-industrie;en;9;0;6;3;;Section sectorielle sur la page service + guide;saas digital marketing agency · b2b digital marketing company · b2b digital marketing agencies
+secteur;communication;tourisme;fr;6;0;6;6;;Section sectorielle sur la page service + guide;agence de communication hotellerie · agence de communication tourisme · agence communication hotellerie
+secteur;web;b2b-industrie;fr;11;0;5;4;;Section sectorielle sur la page service + guide;agence webmarketing b2b · création site internet avocat · creation site internet avocat
+secteur;local-seo;sante;en;10;0;5;3;;Section sectorielle sur la page service + guide;local seo for medical professionals · local seo for dentists · dentist local seo
+secteur;seo;restauration;en;7;0;5;3;;Section sectorielle sur la page service + guide;restaurant seo services · seo strategy for restaurants · local seo for restaurants
+secteur;communication;sante;fr;6;0;5;6;;Section sectorielle sur la page service + guide;agence communication santé · agence de communication médicale · agence de communication medicale
+secteur;marketing;immobilier;en;5;0;5;2;;Mention dans la page secteur;digital marketing strategy for real estate · real estate digital marketing services · real estate digital marketing agency
+secteur;ai-agents;retail;en;10;0;4;7;;Section sectorielle sur la page service + guide;magento ecommerce web development · seo for magento ecommerce · magento ecommerce development company
+secteur;social;restauration;en;10;0;4;7;;Section sectorielle sur la page service + guide;social media marketing agency for restaurants · restaurant social media agency · food social media agency
+secteur;web;restauration;fr;7;0;4;1;;Mention dans la page secteur;creation de site internet restaurant · création site internet restaurant · creation site internet restaurant
+secteur;web;restauration;en;7;0;4;5;;Section sectorielle sur la page service + guide;restaurant website design agency · restaurant website development company · restaurant web design companies
+secteur;seo;tourisme;en;5;0;4;3;;Section sectorielle sur la page service + guide;hospitality seo agency · hotel seo · hotel seo services
+secteur;branding;education;ar;4;0;4;0;;Mention dans la page secteur;تصميم شعار تعليمي · تصميم شعار وزارة التعليم · تعليم logo design
+secteur;web;sante;fr;4;0;4;1;;Mention dans la page secteur;agence web santé · création site internet dentiste · création site web dentiste
+secteur;marketing;automobile;en;4;0;4;1;;Mention dans la page secteur;automotive digital marketing agency · automotive digital marketing companies · automotive digital marketing
+secteur;branding;automobile;ar;4;0;4;0;;Mention dans la page secteur;تصميم شعار سيارات · تصميم شعار لوجو مغسلة سيارات · تصميم شعار معرض سيارات
+secteur;branding;restauration;fr;7;0;3;1;;Mention dans la page secteur;création logo restaurant · agence branding food · conception logo restaurant
+secteur;seo;retail;fr;7;0;3;3;;Section sectorielle sur la page service + guide;agence référencement e commerce · agence seo e commerce · referencement site e commerce
+secteur;pub;b2b-industrie;en;7;0;3;2;;Mention dans la page secteur;b2b advertising agency · b2b digital advertising · b2b display advertising
+secteur;communication;retail;fr;6;0;3;6;;Section sectorielle sur la page service + guide;agence de communication mode · agence communication mode · agence communication mode luxe
+secteur;marketing;sante;en;5;0;3;2;;Mention dans la page secteur;digital marketing agency for dentists · dental digital marketing company · dental digital marketing
+secteur;communication;sante;en;5;0;3;1;;Mention dans la page secteur;top medical communications companies · medical communications agency · medical communications companies
+secteur;leads;b2b-industrie;en;4;0;3;2;;Mention dans la page secteur;ppc b2b lead generation · b2b lead generation agency · b2b linkedin lead generation agency
+secteur;local-seo;immobilier;en;4;0;3;0;;Mention dans la page secteur;local seo for real estate agents · local seo for real estate · local seo real estate
+secteur;meta-ads;tourisme;en;4;0;3;3;;Section sectorielle sur la page service + guide;facebook ads travel agency · travel agency facebook ads · facebook ads for travel agents
+secteur;branding;restauration;ar;3;0;3;0;;Mention dans la page secteur;تصميم شعار مطعم · تصميم شعار لمطعم · شعار مطعم شاورما
+secteur;automation;b2b-industrie;fr;3;0;3;0;;Mention dans la page secteur;marketing automation b2b · automatisation marketing b2b · automation marketing b2b
+secteur;content;b2b-industrie;en;9;0;2;5;;Section sectorielle sur la page service + guide;saas content marketing agency · b2b content marketing agencies · b2b content marketing services
+secteur;social;sante;en;9;0;2;4;;Section sectorielle sur la page service + guide;dental social media companies · dental social media marketing agency · dental social media marketing companies
+secteur;shopify;retail;en;7;0;2;4;;Section sectorielle sur la page service + guide;shopify ecommerce website development company · shopify ecommerce development company · shopify ecommerce development agency
+secteur;pub;immobilier;en;5;0;2;2;;Mention dans la page secteur;best advertising for real estate agents · real estate agent advertising · real estate advertising companies
+secteur;local-seo;b2b-industrie;en;5;0;2;1;;Mention dans la page secteur;local seo for lawyers · local seo services for lawyers · local seo b2b
+secteur;linkedin;b2b-industrie;en;5;0;2;3;;Section sectorielle sur la page service + guide;linkedin b2b marketing agency · b2b linkedin marketing agency · b2b linkedin lead generation agency
+secteur;social;tourisme;en;5;0;2;1;;Mention dans la page secteur;hospitality social media agency · hospitality social media management · social media marketing in hospitality industry
+secteur;web;immobilier;fr;4;0;2;0;;Mention dans la page secteur;création site internet immobilier · creation site web immobilier · refonte site web immobilier
+secteur;seo;b2b-industrie;fr;4;0;2;2;;Mention dans la page secteur;agence seo avocat · referencement site internet avocat · audit seo saas
+secteur;pub;retail;en;4;0;2;3;;Section sectorielle sur la page service + guide;ecommerce advertising agency · advertising on the internet in e commerce · retail advertising agency
+secteur;social;tourisme;fr;3;0;2;0;;Mention dans la page secteur;community manager hôtel · community manager hotellerie · community manager tourisme
+secteur;shopify;retail;fr;3;0;2;2;;Mention dans la page secteur;prix d un site e commerce shopify · agence e commerce shopify · creer un site e commerce avec shopify
+secteur;branding;immobilier;ar;3;0;2;0;;Mention dans la page secteur;تصميم شعار عقاري · تصميم شعار عقارات · تصميم شعار مكتب عقار
+secteur;content;b2b-industrie;fr;3;0;2;0;;Mention dans la page secteur;content b2b · contenu b2b · marketing de contenu b2b
+secteur;social;retail;en;9;0;1;7;;Mention dans la page secteur;ecommerce social media marketing agency · social media moderation companies · social media marketing agency for ecommerce
+secteur;ecommerce;b2b-industrie;en;7;0;1;5;;Mention dans la page secteur;b2b ecommerce agency · b2b ecommerce development agency · b2b ecommerce website design agency
+secteur;b2b;retail;en;7;0;1;5;;Mention dans la page secteur;b2b ecommerce agency · b2b ecommerce development agency · b2b ecommerce website design agency
+secteur;social;b2b-industrie;fr;3;0;1;1;;Mention dans la page secteur;agence social media b2b · community manager b2b · community management b2b
+secteur;communication;restauration;fr;3;0;1;3;;Mention dans la page secteur;agence de communication food · agence communication food · agence de communication fast food
+secteur;email;b2b-industrie;fr;3;0;1;0;;Mention dans la page secteur;emailing b2b · emailing b2b rgpd · rgpd emailing b2b
+secteur;pub;automobile;en;3;0;1;0;;Mention dans la page secteur;automotive advertising agencies · automotive advertising group · automotive digital advertising
+secteur;pub;sante;en;3;0;1;2;;Mention dans la page secteur;dental advertising firm · medical advertising agency · dental advertising agency
+secteur;google-ads;b2b-industrie;en;3;0;1;1;;Mention dans la page secteur;saas google ads company · b2b adwords management · google ads for saas companies
+secteur;communication;b2b-industrie;en;3;0;0;2;;Mention dans la page secteur;b2b communications firm · b2b communications agency · b2b marketing communications agency

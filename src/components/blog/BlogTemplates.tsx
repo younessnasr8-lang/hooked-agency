@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import type { Locale } from '@/i18n/config'
+import { getCategories } from '@/lib/blog'
 import { getDictionary } from '@/i18n/dictionaries'
 import type { Expert, Post, PostCategory, Service } from '@/payload-types'
 import { tocAndReading } from '@/lib/blog'
@@ -8,6 +9,8 @@ import { breadcrumbJsonLd, faqJsonLd } from '@/lib/seo'
 import { absolute, homePath, pagePath, systemPath } from '@/lib/urls'
 import { JsonLd } from '../JsonLd'
 import { RelatedLinks } from '../sections/RelatedLinks'
+import { EcosystemBlock } from '../sections/Ecosystem'
+import { CATEGORY_THEME, trackForCategory } from '@/lib/ecosystem'
 import { Breadcrumbs, FAQ } from '../sections/Sections'
 import { Button } from '../ui/Button'
 import { PostBody } from './PostBody'
@@ -222,6 +225,7 @@ export async function PostTemplate({ locale, post }: { locale: Locale; post: Pos
         />
       )}
       <FAQ locale={locale} faqs={post.faqs} />
+      <PostEcosystem locale={locale} categoryIds={cats.map((c) => c.id)} />
       <section className="container-x pb-16">
         <div className="bg-panel rounded-[var(--radius-panel)] p-8 text-white sm:p-10">
           <h2 className="text-2xl font-bold">{post.cta?.title || t.ctaTitle}</h2>
@@ -233,4 +237,13 @@ export async function PostTemplate({ locale, post }: { locale: Locale; post: Pos
       </section>
     </>
   )
+}
+
+/** Écosystème d'un guide : recherches du thème (Observatory), parcours Academy de sa catégorie. */
+async function PostEcosystem({ locale, categoryIds }: { locale: Locale; categoryIds: number[] }) {
+  const fr = await getCategories('fr')
+  const slugs = fr.filter((c) => categoryIds.includes(c.id)).map((c) => c.slug)
+  const theme = slugs.map((x) => CATEGORY_THEME[x]).find(Boolean)
+  const track = slugs.map((x) => trackForCategory(x)).find(Boolean)
+  return <EcosystemBlock locale={locale} theme={theme} guides={[]} track={track} />
 }

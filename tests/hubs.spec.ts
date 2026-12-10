@@ -35,3 +35,12 @@ test('observatory : agrégats Keyword Planner, méthodologie, hors sitemap avant
   expect(sm).not.toContain('/fr/observatoire')
   expect(sm).toContain('/fr/outils')
 })
+
+test('écosystème : une page outil relie Observatory (staging) et parcours Academy', async ({
+  request,
+}) => {
+  const html = await (await request.get('/fr/outils/calculateur-budget-google-ads')).text()
+  expect(html).toContain('id="eco-block"')
+  expect(html).toContain('href="/fr/academie#publicite"')
+  expect(html).toContain('href="/fr/observatoire"')
+})

@@ -2,6 +2,10 @@ import Link from 'next/link'
 import type { Locale } from '@/i18n/config'
 import { getDictionary } from '@/i18n/dictionaries'
 import { serviceLink } from '@/lib/serviceLinks'
+import { getServices } from '@/lib/data'
+import { getPostsForService } from '@/lib/blog'
+import { TOOL_THEME, trackForTool } from '@/lib/ecosystem'
+import { EcosystemBlock } from '../sections/Ecosystem'
 import { breadcrumbJsonLd, faqJsonLd } from '@/lib/seo'
 import { homePath, systemPath } from '@/lib/urls'
 import { SITE_URL } from '@/lib/payload'
@@ -25,6 +29,15 @@ export async function ToolTemplate({ locale, tool }: { locale: Locale; tool: Too
     { name: L.title, path },
   ]
   const service = await serviceLink(locale, tool.service)
+  const svcId = tool.service
+    ? (await getServices('fr')).find((x) => x.slug === tool.service)?.id
+    : undefined
+  const guides = svcId
+    ? (await getPostsForService(locale, svcId, 3)).map((p) => ({
+        href: `/${locale}/blog/${p.slug}`,
+        label: p.title,
+      }))
+    : []
   const others = TOOLS.filter((x) => x.key !== tool.key)
     .sort((a, b) => Number(b.category === tool.category) - Number(a.category === tool.category))
     .slice(0, 6)
@@ -98,6 +111,12 @@ export async function ToolTemplate({ locale, tool }: { locale: Locale; tool: Too
         </div>
       </section>
       <FAQ locale={locale} faqs={L.faq} />
+      <EcosystemBlock
+        locale={locale}
+        theme={TOOL_THEME[tool.key]}
+        guides={guides}
+        track={trackForTool(tool.key)}
+      />
       <RelatedLinks title={t.tools.others} links={others} />
       <CTABand locale={locale} />
     </>

@@ -293,6 +293,12 @@ const fr = {
     others: 'Tarifs des autres services',
     open: 'Voir les tarifs',
   },
+  ecosystem: {
+    title: 'Pour aller plus loin',
+    searches: (t: string) => `Ce que le Maroc recherche · ${t}`,
+    source: 'Fourchettes mensuelles Google Keyword Planner —',
+    guides: 'Guides pratiques liés',
+  },
   pricing: {
     onQuote: 'Sur devis',
     ht: 'HT',
@@ -680,6 +686,12 @@ const en: Dict = {
     others: 'Pricing for other services',
     open: 'See pricing',
   },
+  ecosystem: {
+    title: 'Go further',
+    searches: (t: string) => `What Morocco searches for · ${t}`,
+    source: 'Monthly Google Keyword Planner ranges —',
+    guides: 'Related practical guides',
+  },
   pricing: {
     onQuote: 'On quote',
     ht: 'excl. VAT',
@@ -1054,6 +1066,12 @@ const ar: Dict = {
     ctaText: 'صف مشروعك وسنعود إليك بتشخيص وعرض مرقم.',
     others: 'أسعار خدمات أخرى',
     open: 'عرض الأسعار',
+  },
+  ecosystem: {
+    title: 'للمزيد',
+    searches: (t: string) => `ما يبحث عنه المغاربة · ${t}`,
+    source: 'نطاقات شهرية من Google Keyword Planner —',
+    guides: 'أدلة عملية مرتبطة',
   },
   pricing: {
     onQuote: 'حسب عرض السعر',
