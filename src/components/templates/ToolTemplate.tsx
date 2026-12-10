@@ -1,9 +1,9 @@
 import Link from 'next/link'
 import type { Locale } from '@/i18n/config'
 import { getDictionary } from '@/i18n/dictionaries'
-import { getServices } from '@/lib/data'
+import { serviceLink } from '@/lib/serviceLinks'
 import { breadcrumbJsonLd, faqJsonLd } from '@/lib/seo'
-import { homePath, pagePath, systemPath } from '@/lib/urls'
+import { homePath, systemPath } from '@/lib/urls'
 import { SITE_URL } from '@/lib/payload'
 import { TOOLS, toolPath, type ToolDef } from '@/lib/tools/registry'
 import { TOOL_GUIDES } from '@/lib/tools/guides'
@@ -12,15 +12,6 @@ import { Breadcrumbs, CTABand, FAQ } from '../sections/Sections'
 import { RelatedLinks } from '../sections/RelatedLinks'
 import { JsonLd } from '../JsonLd'
 import { Tool } from '../tools/Tools'
-
-/** Lien vers le service associé, seulement s'il est publié dans cette langue. */
-async function serviceLink(locale: Locale, frSlug?: string) {
-  if (!frSlug) return null
-  const fr = (await getServices('fr')).find((s) => s.slug === frSlug)
-  if (!fr) return null
-  const doc = (await getServices(locale)).find((s) => s.id === fr.id)
-  return doc ? { href: pagePath(locale, doc.slug), label: doc.title } : null
-}
 
 export async function ToolTemplate({ locale, tool }: { locale: Locale; tool: ToolDef }) {
   const t = getDictionary(locale)

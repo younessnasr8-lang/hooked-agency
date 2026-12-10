@@ -7,10 +7,21 @@ import {
   getCities,
   getClients,
   getPosts,
+  getSectors,
   getServices,
   getSettings,
+  getSystemPageLinks,
 } from '@/lib/data'
-import { buildMetadata, organizationJsonLd, websiteJsonLd } from '@/lib/seo'
+import { buildMetadata, faqJsonLd, organizationJsonLd, websiteJsonLd } from '@/lib/seo'
+import { HOME } from '@/content/home'
+import {
+  HomeEcosystem,
+  HomeIntro,
+  HomeLeads,
+  HomeSectorLinks,
+  HomeSeoGeo,
+  HomeTech,
+} from '@/components/templates/HomeSections'
 import { alternatesForHome, homePath, pagePath, systemPath } from '@/lib/urls'
 import { PageShell } from '@/components/layout/PageShell'
 import { Hero, Pillars } from '@/components/sections/Hero'
@@ -20,7 +31,9 @@ import {
   CitiesBand,
   ClientsBar,
   CTABand,
+  FAQ,
   InsightCards,
+  MethodSteps,
   StatsRow,
 } from '@/components/sections/Sections'
 import { ServiceCards } from '@/components/sections/Sections'
@@ -33,17 +46,17 @@ const META: Record<Locale, { title: string; description: string }> = {
   fr: {
     title: 'Agence Marketing Digital au Maroc | Hooked Agency — Casablanca',
     description:
-      'Hooked Agency, agence de marketing digital 360° basée à Casablanca : SEO & GEO, Google Ads, Meta Ads, réseaux sociaux, sites web et solutions IA pour les entreprises au Maroc.',
+      'Agence de marketing digital à Casablanca pour tout le Maroc : SEO & GEO, Google Ads, Meta Ads, réseaux sociaux, sites web et IA. Demandez un diagnostic.',
   },
   en: {
     title: 'Digital Marketing Agency in Morocco | Hooked Agency — Casablanca',
     description:
-      'Hooked Agency is a 360° digital marketing agency based in Casablanca: SEO & GEO, Google Ads, Meta Ads, social media, websites and AI solutions for businesses in Morocco.',
+      'Casablanca-based digital marketing agency serving all of Morocco: SEO & GEO, Google Ads, Meta Ads, social media, websites and AI. Request a diagnosis.',
   },
   ar: {
     title: 'وكالة تسويق رقمي في المغرب | Hooked Agency — الدار البيضاء',
     description:
-      'Hooked Agency وكالة تسويق رقمي 360° مقرها الدار البيضاء: تحسين محركات البحث والظهور في الذكاء الاصطناعي، إعلانات Google وMeta، وسائل التواصل، المواقع وحلول الذكاء الاصطناعي.',
+      'وكالة تسويق رقمي من الدار البيضاء لكل المغرب: SEO وGEO وإعلانات Google وMeta ووسائل التواصل والمواقع والذكاء الاصطناعي. اطلب تشخيصا.',
   },
 }
 
@@ -66,20 +79,26 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   const { locale } = await params
   if (!isLocale(locale)) notFound()
   const t = getDictionary(locale)
-  const [settings, featured, cities, clients, cases, posts, allServices] = await Promise.all([
-    getSettings(locale),
-    getServices(locale, true),
-    getCities(locale),
-    getClients(),
-    getCaseStudies(locale, undefined, 3),
-    getPosts(locale, 3),
-    getServices(locale),
-  ])
+  const h = HOME[locale]
+  const [settings, featured, cities, clients, cases, posts, allServices, sectors, sysLinks] =
+    await Promise.all([
+      getSettings(locale),
+      getServices(locale, true),
+      getCities(locale),
+      getClients(),
+      getCaseStudies(locale, undefined, 3),
+      getPosts(locale, 3),
+      getServices(locale),
+      getSectors(locale),
+      getSystemPageLinks(locale),
+    ])
   const aiService = allServices.find((s) => s.category === 'ai')
 
   return (
     <PageShell locale={locale} alternates={alternatesForHome()} active="home">
-      <JsonLd data={[organizationJsonLd(settings, locale), websiteJsonLd(locale)]} />
+      <JsonLd
+        data={[organizationJsonLd(settings, locale), websiteJsonLd(locale), faqJsonLd(h.faqs)]}
+      />
       <Hero
         eyebrow={t.home.eyebrow}
         title={
@@ -111,6 +130,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
       <ClientsBar locale={locale} clients={clients} />
 
+      <HomeIntro c={h.intro} aboutHref={sysLinks.about?.path ?? sysLinks.agency?.path} />
+
       <section id="expertises" className="bg-soft scroll-mt-20 py-16">
         <div className="container-x">
           <SectionHeading
@@ -118,17 +139,29 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             titleA={t.home.expertisesTitleA}
             titleB={t.home.expertisesTitleB}
           />
+          <p className="mx-auto mt-3 max-w-2xl text-center text-muted">{h.services.text}</p>
           <div className="mt-10">
             <ServiceCards locale={locale} services={featured} limit={6} />
           </div>
+          <p className="mt-8 text-center">
+            <Button href={systemPath(locale, 'services')} variant="light">
+              {h.services.all}
+            </Button>
+          </p>
         </div>
       </section>
+
+      <HomeLeads locale={locale} c={h.leads} />
+      <HomeSeoGeo locale={locale} c={h.seoGeo} />
 
       <AIBanner
         locale={locale}
         href={aiService ? pagePath(locale, aiService.slug) : systemPath(locale, 'services')}
       />
       <CitiesBand locale={locale} cities={cities} />
+      <HomeSectorLinks locale={locale} sectors={sectors} c={h.sectors} />
+      <MethodSteps locale={locale} />
+      <HomeTech c={h.tech} />
 
       {cases.length > 0 && (
         <section className="container-x py-14">
@@ -160,6 +193,14 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         </section>
       )}
 
+      <HomeEcosystem
+        locale={locale}
+        c={h.ecosystem}
+        academyName={t.academy.name}
+        observatoryName={t.observatory.name}
+        insightsName={t.blog.name}
+      />
+      <FAQ locale={locale} faqs={h.faqs} />
       <CTABand locale={locale} />
     </PageShell>
   )

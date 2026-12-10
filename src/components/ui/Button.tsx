@@ -51,7 +51,9 @@ export function SectionHeading({
   align = 'center',
   dark = false,
   as: Tag = 'h2',
+  id,
 }: {
+  id?: string
   eyebrow?: string
   titleA: string
   titleB?: string
@@ -67,6 +69,7 @@ export function SectionHeading({
         </p>
       )}
       <Tag
+        id={id}
         className={`mt-3 text-[28px] leading-[1.15] font-bold tracking-tight text-balance sm:text-[36px] ${dark ? 'text-white' : 'text-ink'}`}
       >
         {titleA}{' '}
