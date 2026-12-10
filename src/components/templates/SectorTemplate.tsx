@@ -3,6 +3,7 @@ import { getDictionary } from '@/i18n/dictionaries'
 import type { Sector, Service } from '@/payload-types'
 import { getCities } from '@/lib/data'
 import { linkPolicy } from '@/lib/linking'
+import { centralFaqs, mergeFaqs } from '@/lib/faq'
 import { breadcrumbJsonLd, faqJsonLd, serviceJsonLd } from '@/lib/seo'
 import { homePath, pagePath, systemPath } from '@/lib/urls'
 import { QuoteForm } from '../forms/QuoteForm'
@@ -21,6 +22,7 @@ export async function SectorTemplate({ locale, sector }: { locale: Locale; secto
   const services = (
     (sector.recommendedServices ?? []).filter((s) => typeof s === 'object') as Service[]
   ).filter((s) => s._status !== 'draft')
+  const faqs = mergeFaqs(sector.faqs, await centralFaqs(locale, { sector: sector.id }))
   const policy = await linkPolicy(locale, { collection: 'sectors', id: sector.id })
   const extra = await policy.extra([path, ...services.map((s) => pagePath(locale, s.slug))])
   const crumbs = [
@@ -40,7 +42,7 @@ export async function SectorTemplate({ locale, sector }: { locale: Locale; secto
             areaServed: cities.map((c) => c.name),
             locale,
           }),
-          faqJsonLd(sector.faqs),
+          faqJsonLd(faqs),
         ]}
       />
       <Hero
@@ -93,7 +95,7 @@ export async function SectorTemplate({ locale, sector }: { locale: Locale; secto
       )}
       <MethodSteps locale={locale} />
       <RelatedLinks title={t.common.alsoExplore} links={extra} />
-      <FAQ locale={locale} faqs={sector.faqs} />
+      <FAQ locale={locale} faqs={faqs} />
       <section id="devis" className="container-x scroll-mt-24 py-14">
         <QuoteForm
           locale={locale}

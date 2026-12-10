@@ -1,4 +1,5 @@
 import { linkPolicy } from '@/lib/linking'
+import { centralFaqs, mergeFaqs } from '@/lib/faq'
 import { RelatedLinks } from '../sections/RelatedLinks'
 import Link from 'next/link'
 import { CalendarCheck, MessageCircle, Receipt } from 'lucide-react'
@@ -47,6 +48,7 @@ export async function CityTemplate({ locale, city }: { locale: Locale; city: Cit
       getLocalServicesForCity(locale, city.id),
       getServices(locale),
     ])
+  const faqs = mergeFaqs(city.faqs, await centralFaqs(locale, { city: city.id }))
   const policy = await linkPolicy(locale, { collection: 'cities', id: city.id })
   const extraLinks = await policy.extra([
     pagePath(locale, city.slug),
@@ -77,7 +79,7 @@ export async function CityTemplate({ locale, city }: { locale: Locale; city: Cit
       <JsonLd
         data={[
           breadcrumbJsonLd(crumbs),
-          faqJsonLd(city.faqs),
+          faqJsonLd(faqs),
           city.isHeadquarters ? organizationJsonLd(settings, locale) : null,
         ]}
       />
@@ -219,7 +221,7 @@ export async function CityTemplate({ locale, city }: { locale: Locale; city: Cit
         currentCityId={city.id}
       />
       <RelatedLinks title={t.common.alsoExplore} links={extraLinks} />
-      <FAQ locale={locale} faqs={city.faqs} />
+      <FAQ locale={locale} faqs={faqs} />
 
       <section
         id="devis"

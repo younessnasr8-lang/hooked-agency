@@ -1,4 +1,5 @@
 import { linkPolicy } from '@/lib/linking'
+import { centralFaqs, mergeFaqs } from '@/lib/faq'
 import { getPostsForService } from '@/lib/blog'
 import { RelatedLinks } from '../sections/RelatedLinks'
 import Link from 'next/link'
@@ -157,7 +158,14 @@ export async function ServiceTemplate({
   const extraLinks = await policy.extra(shownHrefs)
   const serviceSectors =
     (service.sectors?.filter((x) => typeof x === 'object') as Sector[] | undefined) ?? []
-  const faqs = local?.doc.faqs?.length ? local.doc.faqs : service.faqs
+  const ownFaqs = local?.doc.faqs?.length ? local.doc.faqs : service.faqs
+  const faqs = mergeFaqs(
+    ownFaqs,
+    await centralFaqs(
+      locale,
+      local ? { service: service.id, city: local.city.id } : { service: service.id },
+    ),
+  )
   // Prestations masquées depuis le dashboard (ex. radio, événementiel) : jamais affichées
   const deliverables = (service.deliverables ?? []).filter((d) => d.available !== false)
   const localSectors = local?.doc.localSectors ?? []
