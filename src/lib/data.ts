@@ -184,6 +184,7 @@ type Resolved =
   | { type: 'city'; doc: City }
   | { type: 'local-service'; doc: LocalService }
   | { type: 'page'; doc: Page }
+  | { type: 'sector'; doc: Sector }
   | null
 
 /** Résout un slug d’URL vers le document publié correspondant (service, ville, service × ville). */
@@ -193,16 +194,26 @@ export const resolveSlug = cache(
     const payload = await getPayloadClient()
     const where = preview ? { slug: { equals: slug } } : and(published, { slug: { equals: slug } })
     const opts = preview ? { draft: true, overrideAccess: true } : {}
-    const [svc, city, local, page] = await Promise.all([
+    const sectorWhere = preview ? where : and(where, { pageEnabled: { equals: true } })
+    const [svc, city, local, page, sector] = await Promise.all([
       payload.find({ collection: 'services', locale, where, depth: 1, limit: 1, ...opts }),
       payload.find({ collection: 'cities', locale, where, depth: 2, limit: 1, ...opts }),
       payload.find({ collection: 'local-services', locale, where, depth: 2, limit: 1, ...opts }),
       payload.find({ collection: 'pages', locale, where, depth: 2, limit: 1, ...opts }),
+      payload.find({
+        collection: 'sectors',
+        locale,
+        where: sectorWhere,
+        depth: 1,
+        limit: 1,
+        ...opts,
+      }),
     ])
     if (svc.docs[0]) return { type: 'service', doc: svc.docs[0] }
     if (city.docs[0]) return { type: 'city', doc: city.docs[0] }
     if (local.docs[0]) return { type: 'local-service', doc: local.docs[0] }
     if (page.docs[0]) return { type: 'page', doc: page.docs[0] }
+    if (sector.docs[0]) return { type: 'sector', doc: sector.docs[0] }
     return null
   },
 )
@@ -230,7 +241,7 @@ export const getAllSlugs = cache(
 /** Tous les documents publiés avec leurs slugs par langue, pour le sitemap et la génération statique. */
 export async function getAllRoutableDocs() {
   const payload = await getPayloadClient()
-  const collections = ['services', 'cities', 'local-services', 'pages'] as const
+  const collections = ['services', 'cities', 'local-services', 'pages', 'sectors'] as const
   const results = await Promise.all(
     collections.map((collection) =>
       payload.find({
@@ -238,7 +249,8 @@ export async function getAllRoutableDocs() {
         locale: 'all',
         depth: 0,
         limit: 2000,
-        where: published,
+        where:
+          collection === 'sectors' ? and(published, { pageEnabled: { equals: true } }) : published,
         select: { slug: true, updatedAt: true, seo: true },
       }),
     ),

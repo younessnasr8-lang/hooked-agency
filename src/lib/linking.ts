@@ -11,7 +11,10 @@ import { pagePath } from './urls'
  * - Les liens modifiés à la main (« manuel ») ou désactivés ne sont jamais écrasés par une reconstruction.
  * - Seules les pages publiées sont reliées, par langue (pas de lien vers un brouillon).
  */
-export type Node = { collection: 'services' | 'cities' | 'local-services' | 'pages'; id: number }
+export type Node = {
+  collection: 'services' | 'cities' | 'local-services' | 'pages' | 'sectors'
+  id: number
+}
 export type Rule =
   | 'parent'
   | 'child'
@@ -29,7 +32,7 @@ export const RULE_LABELS: Record<Rule, string> = {
   'same-service': 'Même service, autre ville',
   'related-service': 'Service complémentaire',
   'city-hub': 'Page ville (hub local)',
-  'sibling-city': 'Autre ville desservie',
+  'sibling-city': 'Autre ville ou autre secteur',
   conversion: 'Conversion (devis, contact)',
   institutional: 'Pages de confiance (agence, équipe, références)',
 }
@@ -73,7 +76,7 @@ async function loadGraph(payload: Payload) {
     overrideAccess: true,
     draft: false,
   }
-  const [svc, cities, locals, pages] = await Promise.all([
+  const [svc, cities, locals, pages, sectors] = await Promise.all([
     payload.find({
       collection: 'services',
       ...opts,
@@ -98,6 +101,17 @@ async function loadGraph(payload: Payload) {
         pageType: true,
         schemaType: true,
         breadcrumbParent: true,
+        _status: true,
+      },
+    }),
+    payload.find({
+      collection: 'sectors',
+      ...opts,
+      select: {
+        slug: true,
+        name: true,
+        pageEnabled: true,
+        recommendedServices: true,
         _status: true,
       },
     }),
@@ -164,6 +178,23 @@ async function loadGraph(payload: Payload) {
       schemaType: d.schemaType,
       parent: d.breadcrumbParent,
     })
+  // Secteurs : une page n'existe que si « Page secteur en ligne » est cochée
+  for (const d of sectors.docs as unknown as {
+    id: number
+    slug: L3
+    name: L3
+    pageEnabled?: boolean
+    recommendedServices?: number[]
+    _status?: string
+  }[])
+    docs.push({
+      key: `sectors:${d.id}`,
+      node: { collection: 'sectors', id: d.id },
+      slug: d.slug,
+      title: d.name,
+      published: pub(d) && !!d.pageEnabled,
+      related: d.recommendedServices ?? [],
+    })
   return docs
 }
 
@@ -178,6 +209,20 @@ function candidates(src: Doc, all: Doc[]): { target: Doc; rule: Rule; score: num
   const cities = all.filter((d) => d.node.collection === 'cities')
   const locals = all.filter((d) => d.node.collection === 'local-services')
   const pages = all.filter((d) => d.node.collection === 'pages')
+  const sectorDocs = all.filter((d) => d.node.collection === 'sectors')
+  if (src.node.collection === 'sectors') {
+    for (const r of src.related ?? [])
+      add(
+        services.find((s) => s.node.id === r),
+        'child',
+        80,
+      )
+    for (const x of sectorDocs) add(x, 'sibling-city', 35)
+  }
+  // Service → pages secteurs qui le recommandent
+  if (src.node.collection === 'services')
+    for (const x of sectorDocs.filter((x) => x.related?.includes(src.node.id)))
+      add(x, 'related-service', 45)
   if (src.node.collection === 'local-services') {
     add(
       services.find((s) => s.node.id === src.service),
@@ -333,11 +378,14 @@ export async function autoLinksFor(
         locale,
         depth: 0,
         overrideAccess: true,
-        select: { slug: true, _status: true } as never,
+        select: (collection === 'sectors'
+          ? { slug: true, _status: true, pageEnabled: true }
+          : { slug: true, _status: true }) as never,
       })
       .catch(() => null)
-    const doc = d as unknown as { slug?: string; _status?: string } | null
-    if (!doc?.slug || doc._status !== 'published') continue
+    const doc = d as unknown as { slug?: string; _status?: string; pageEnabled?: boolean } | null
+    if (!doc?.slug || doc._status !== 'published' || (collection === 'sectors' && !doc.pageEnabled))
+      continue
     out.push({ href: pagePath(locale, doc.slug), label: l.anchor })
     if (out.length >= limit) break
   }

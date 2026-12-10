@@ -9,7 +9,13 @@ import {
 import { getAllRoutableDocs } from './data'
 import { absolute, alternatesForHome, alternatesForSystem, alternatesFromSlugs } from './urls'
 
-export const SITEMAP_SEGMENTS = ['pages', 'services', 'cities', 'local-services'] as const
+export const SITEMAP_SEGMENTS = [
+  'pages',
+  'services',
+  'cities',
+  'local-services',
+  'sectors',
+] as const
 export type SitemapSegment = (typeof SITEMAP_SEGMENTS)[number]
 
 type Entry = { alternates: Partial<Record<Locale, string>>; lastmod?: string }

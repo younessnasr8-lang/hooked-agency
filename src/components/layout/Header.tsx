@@ -165,12 +165,21 @@ export function Header({ locale, alternates, services, cities, sectors, active }
               <div className="invisible absolute start-0 top-full z-50 w-60 pt-4 opacity-0 transition duration-200 group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
                 <ul className="rounded-2xl border border-line bg-white p-3 shadow-2xl">
                   {sectors.map((s) => (
-                    <li
-                      key={s.id}
-                      className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-ink"
-                    >
-                      <Icon name={s.icon} className="size-4 text-violet" />
-                      {s.name}
+                    <li key={s.id}>
+                      {s.pageEnabled ? (
+                        <Link
+                          href={pagePath(locale, s.slug)}
+                          className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-ink hover:bg-lavande"
+                        >
+                          <Icon name={s.icon} className="size-4 text-violet" />
+                          {s.name}
+                        </Link>
+                      ) : (
+                        <span className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-ink">
+                          <Icon name={s.icon} className="size-4 text-violet" />
+                          {s.name}
+                        </span>
+                      )}
                     </li>
                   ))}
                 </ul>

@@ -1,6 +1,6 @@
 import type { CollectionConfig } from 'payload'
 import { canEditContent, canManageContent, publicRead } from '../access/roles'
-import { iconField, seoGroup, slugField } from '../fields/common'
+import { faqField, iconField, seoGroup, slugField } from '../fields/common'
 import { revalidateAfterChange, revalidateAfterDelete } from '../lib/revalidate'
 
 export const Sectors: CollectionConfig = {
@@ -23,6 +23,38 @@ export const Sectors: CollectionConfig = {
     { name: 'order', type: 'number', defaultValue: 100, admin: { position: 'sidebar' } },
     { name: 'image', type: 'upload', relationTo: 'media' },
     { name: 'description', type: 'textarea', localized: true },
+    {
+      name: 'pageEnabled',
+      type: 'checkbox',
+      defaultValue: false,
+      label: 'Page secteur en ligne',
+      admin: {
+        position: 'sidebar',
+        description: 'La page publique /<langue>/<slug> n’existe que si cette case est cochée et le secteur publié. Aperçu possible avant.',
+      },
+    },
+    {
+      type: 'collapsible',
+      label: 'Page secteur',
+      fields: [
+        { name: 'h1', type: 'text', localized: true, label: 'H1' },
+        { name: 'intro', type: 'textarea', localized: true, label: 'Accroche' },
+        {
+          name: 'challenges',
+          type: 'array',
+          localized: true,
+          label: 'Enjeux du secteur',
+          maxRows: 6,
+          fields: [
+            { name: 'title', type: 'text', required: true },
+            { name: 'text', type: 'textarea', required: true },
+          ],
+        },
+        { name: 'approach', type: 'textarea', localized: true, label: 'Approche de Hooked pour ce secteur' },
+        { name: 'recommendedServices', type: 'relationship', relationTo: 'services', hasMany: true, label: 'Services recommandés' },
+        faqField,
+      ],
+    },
     seoGroup,
   ],
 }

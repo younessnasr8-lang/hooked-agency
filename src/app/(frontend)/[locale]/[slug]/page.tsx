@@ -11,6 +11,7 @@ import { PageShell } from '@/components/layout/PageShell'
 import { CityTemplate } from '@/components/templates/CityTemplate'
 import { ServiceTemplate } from '@/components/templates/ServiceTemplate'
 import { PageTemplate } from '@/components/templates/PageTemplate'
+import { SectorTemplate } from '@/components/templates/SectorTemplate'
 import { LivePreviewRefresh } from '@/components/preview/LivePreviewRefresh'
 import { SITE_URL } from '@/lib/payload'
 import {
@@ -134,6 +135,17 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
       image: s.seo?.ogImage,
     })
   }
+  if (r.type === 'sector') {
+    const se = r.doc
+    return buildMetadata({
+      locale,
+      title: se.seo?.title || `${se.h1 || se.name} | Hooked Agency`,
+      description: se.seo?.description || se.intro || se.description || '',
+      path: pagePath(locale, slug),
+      alternates: alternatesFromSlugs(await getAllSlugs('sectors', se.id, preview)),
+      noindex: preview || se.seo?.noindex,
+    })
+  }
   if (r.type === 'page') {
     const p = r.doc
     return buildMetadata({
@@ -228,6 +240,28 @@ export default async function SlugPage({ params }: { params: Params }) {
           </div>
         )}
         <ServiceTemplate locale={locale} service={r.doc} />
+      </PageShell>
+    )
+  }
+  if (r.type === 'sector') {
+    return (
+      <PageShell
+        locale={locale}
+        alternates={alternatesFromSlugs(await getAllSlugs('sectors', r.doc.id, preview))}
+        active="sectors"
+      >
+        {preview && (
+          <div
+            role="status"
+            className="sticky top-0 z-50 bg-violet px-4 py-2 text-center text-sm font-medium text-white"
+          >
+            Aperçu — non publié, non indexé ·{' '}
+            <a className="underline" href="/preview/exit">
+              Quitter l’aperçu
+            </a>
+          </div>
+        )}
+        <SectorTemplate locale={locale} sector={r.doc} />
       </PageShell>
     )
   }

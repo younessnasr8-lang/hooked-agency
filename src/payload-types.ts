@@ -749,6 +749,28 @@ export interface Sector {
   image?: (number | null) | Media;
   description?: string | null;
   /**
+   * La page publique /<langue>/<slug> n’existe que si cette case est cochée et le secteur publié. Aperçu possible avant.
+   */
+  pageEnabled?: boolean | null;
+  h1?: string | null;
+  intro?: string | null;
+  challenges?:
+    | {
+        title: string;
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  approach?: string | null;
+  recommendedServices?: (number | Service)[] | null;
+  faqs?:
+    | {
+        question: string;
+        answer: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
    * Laisser vide pour utiliser les valeurs générées automatiquement.
    */
   seo?: {
@@ -2964,6 +2986,25 @@ export interface SectorsSelect<T extends boolean = true> {
   order?: T;
   image?: T;
   description?: T;
+  pageEnabled?: T;
+  h1?: T;
+  intro?: T;
+  challenges?:
+    | T
+    | {
+        title?: T;
+        text?: T;
+        id?: T;
+      };
+  approach?: T;
+  recommendedServices?: T;
+  faqs?:
+    | T
+    | {
+        question?: T;
+        answer?: T;
+        id?: T;
+      };
   seo?:
     | T
     | {

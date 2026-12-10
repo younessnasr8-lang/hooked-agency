@@ -165,6 +165,13 @@ const fr = {
     title: 'Nos villes au Maroc',
     lead: 'Basés à Casablanca, nous accompagnons les entreprises dans tout le Maroc.',
   },
+  sector: {
+    crumb: 'Secteurs',
+    eyebrow: 'Secteur',
+    challengesTitle: (s: string) => `Les enjeux digitaux du secteur ${s}`,
+    approachTitle: 'Notre approche',
+    servicesTitle: 'Services recommandés',
+  },
   cookieBanner: {
     title: 'Vos choix de cookies',
     text: 'Nous utilisons des cookies de mesure d’audience et de publicité uniquement avec votre accord. Les cookies nécessaires au fonctionnement du site sont toujours actifs.',
@@ -441,6 +448,13 @@ const en: Dict = {
     title: 'Our cities in Morocco',
     lead: 'Based in Casablanca, we work with businesses across Morocco.',
   },
+  sector: {
+    crumb: 'Industries',
+    eyebrow: 'Industry',
+    challengesTitle: (s: string) => `Digital challenges in ${s}`,
+    approachTitle: 'Our approach',
+    servicesTitle: 'Recommended services',
+  },
   cookieBanner: {
     title: 'Your cookie choices',
     text: 'We use analytics and advertising cookies only with your consent. Cookies required for the site to work are always active.',
@@ -706,6 +720,13 @@ const ar: Dict = {
   citiesIndex: {
     title: 'مدننا في المغرب',
     lead: 'من مقرنا في الدار البيضاء، نرافق الشركات في جميع أنحاء المغرب.',
+  },
+  sector: {
+    crumb: 'القطاعات',
+    eyebrow: 'القطاع',
+    challengesTitle: (s: string) => `التحديات الرقمية لقطاع ${s}`,
+    approachTitle: 'مقاربتنا',
+    servicesTitle: 'الخدمات الموصى بها',
   },
   cookieBanner: {
     title: 'اختياراتك لملفات الارتباط',
