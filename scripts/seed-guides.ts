@@ -17,8 +17,9 @@ import { CATEGORIES } from './content-blog'
 import type { Guide, Loc } from './guides/types'
 import { BATCH1 } from './guides/batch1'
 import { BATCH2 } from './guides/batch2'
+import { BATCH3 } from './guides/batch3'
 
-export const GUIDES: Guide[] = [...BATCH1, ...BATCH2]
+export const GUIDES: Guide[] = [...BATCH1, ...BATCH2, ...BATCH3]
 
 const LOCS: Loc[] = ['fr', 'en', 'ar']
 const words = (s: string) => s.trim().split(/\s+/).length
