@@ -33,8 +33,22 @@ export const SiteSettings: GlobalConfig = {
           fields: [
             { name: 'brandName', type: 'text', required: true, defaultValue: 'Hooked Agency' },
             { name: 'legalName', type: 'text', required: true, defaultValue: 'Hooked Digital SARL' },
+            {
+              type: 'row',
+              fields: [
+                { name: 'shareCapital', type: 'text', label: 'Capital social', admin: { width: '33%' } },
+                { name: 'rc', type: 'text', label: 'RC', admin: { width: '33%' } },
+                { name: 'ice', type: 'text', label: 'ICE', admin: { width: '33%' } },
+              ],
+            },
+            { name: 'currentWebsite', type: 'text', label: 'Site actuel (non modifié)', defaultValue: 'https://hookeddigital.net' },
             { name: 'tagline', type: 'text', localized: true },
-            { name: 'phone', type: 'text', label: 'Téléphone (format international)' },
+            {
+              name: 'phone',
+              type: 'text',
+              label: 'Téléphone (format international)',
+              admin: { description: 'Doit être identique à la fiche Google Business Profile. Laisser vide tant qu’il n’est pas confirmé : il est alors masqué partout.' },
+            },
             { name: 'whatsapp', type: 'text', label: 'WhatsApp (format international, sans +)' },
             { name: 'email', type: 'email' },
             {

@@ -46,7 +46,7 @@ export const Clients: CollectionConfig = {
   admin: {
     useAsTitle: 'name',
     group: 'Preuves',
-    defaultColumns: ['name', 'verified', 'order'],
+    defaultColumns: ['name', 'permission', 'verified', 'order'],
     description: 'Afficher un logo uniquement avec l’accord du client. Importer le fichier officiel du logo.',
   },
   access,
@@ -55,6 +55,22 @@ export const Clients: CollectionConfig = {
   fields: [
     { name: 'name', type: 'text', required: true },
     verifiedField('Client réel et accord d’affichage obtenu'),
+    {
+      name: 'permission',
+      type: 'select',
+      defaultValue: 'to-check',
+      label: 'Droits de publication',
+      options: [
+        { label: 'À vérifier', value: 'to-check' },
+        { label: 'Demandé', value: 'requested' },
+        { label: 'Accordé', value: 'granted' },
+        { label: 'Refusé', value: 'refused' },
+      ],
+      admin: { position: 'sidebar' },
+    },
+    { name: 'collaboration', type: 'textarea', localized: true, label: 'Nature de la collaboration' },
+    { name: 'services', type: 'relationship', relationTo: 'services', hasMany: true, label: 'Services réalisés' },
+    { name: 'sector', type: 'relationship', relationTo: 'sectors' },
     { name: 'logo', type: 'upload', relationTo: 'media' },
     { name: 'website', type: 'text' },
     { name: 'order', type: 'number', defaultValue: 100 },

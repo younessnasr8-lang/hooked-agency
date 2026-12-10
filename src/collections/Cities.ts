@@ -1,6 +1,6 @@
 import type { CollectionConfig } from 'payload'
 import { canEditContent, canManageContent, publicRead } from '../access/roles'
-import { faqField, seoGroup, slugField } from '../fields/common'
+import { faqField, reviewField, seoGroup, slugField } from '../fields/common'
 import { revalidateAfterChange, revalidateAfterDelete } from '../lib/revalidate'
 
 export const Cities: CollectionConfig = {
@@ -9,7 +9,7 @@ export const Cities: CollectionConfig = {
   admin: {
     useAsTitle: 'name',
     group: 'Pages commerciales',
-    defaultColumns: ['name', 'priority', 'isHeadquarters', '_status'],
+    defaultColumns: ['name', 'priority', 'review', 'isHeadquarters', '_status'],
     description:
       'Pages « agence marketing [ville] ». Chaque page doit apporter un contexte local réel : ne jamais dupliquer un texte en changeant seulement le nom de la ville. Aucune fausse adresse.',
   },
@@ -20,6 +20,7 @@ export const Cities: CollectionConfig = {
   fields: [
     { name: 'name', type: 'text', required: true, localized: true, label: 'Nom de la ville' },
     slugField('Ex. agence-marketing-casablanca / marketing-agency-casablanca'),
+    reviewField,
     {
       name: 'priority',
       type: 'select',

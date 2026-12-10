@@ -16,6 +16,8 @@ import { getPayload } from 'payload'
 import config from '../src/payload.config'
 import { CITY_FAQS, SERVICE_EXTRA } from './content'
 import { DIRECT_ANSWERS, ECOMMERCE_SERVICE, PRICING, REFERENCE_LOCAL_PAGES, SUB_SERVICES } from './content-reference'
+import { CLIENT_REFERENCES, COMPANY, DRAFT_SERVICES, PRICE_GRID, TEAM, priceText } from './content-company'
+import { GEO_PROMPTS, KEYWORD_PATTERNS, KEYWORD_ZONES, TRANSACTIONAL } from './content-keywords'
 
 type L3 = { fr: string; en: string; ar: string }
 type Loc = 'fr' | 'en' | 'ar'
@@ -703,7 +705,10 @@ async function main() {
     process.exit(0)
   }
   if (reset) {
-    for (const c of ['local-services', 'case-studies', 'services', 'cities', 'sectors', 'clients', 'testimonials', 'posts'] as const) {
+    // Ne supprime que les données générées (les imports Keyword Planner et les prompts observés sont conservés)
+    await payload.delete({ collection: 'keywords', where: { source: { equals: 'generator' } }, overrideAccess: true })
+    await payload.delete({ collection: 'ai-prompts', where: { origin: { equals: 'suggested' } }, overrideAccess: true })
+    for (const c of ['local-services', 'case-studies', 'experts', 'services', 'cities', 'sectors', 'clients', 'testimonials', 'posts'] as const) {
       await payload.delete({ collection: c, where: { id: { exists: true } }, overrideAccess: true })
     }
   }
@@ -766,6 +771,51 @@ async function main() {
       data: { relatedServices: s.related.map((k) => serviceIds[k]).filter(Boolean) },
       overrideAccess: true,
     })
+  }
+
+  // Services de la grille tarifaire sans page : brouillons (non publiés), à compléter dans le dashboard
+  for (const d of DRAFT_SERVICES) {
+    const doc = await payload.create({
+      collection: 'services',
+      locale: 'fr',
+      draft: true,
+      overrideAccess: true,
+      data: { title: d.title.fr, slug: d.slug.fr, category: d.category as never, icon: d.icon as never, cardDescription: d.card.fr, review: 'todo', _status: 'draft' } as never,
+    })
+    for (const l of ['en', 'ar'] as const) {
+      await payload.update({
+        collection: 'services',
+        id: doc.id,
+        locale: l,
+        draft: true,
+        overrideAccess: true,
+        data: { title: d.title[l], slug: d.slug[l], cardDescription: d.card[l], review: 'todo', _status: 'draft' } as never,
+      })
+    }
+    serviceIds[d.key] = doc.id as number
+  }
+
+  // Grille tarifaire : EN BROUILLON (rangesValidated = false) → jamais affichée avant validation
+  for (const [key, ranges] of Object.entries(PRICE_GRID)) {
+    if (!serviceIds[key]) continue
+    const isDraft = DRAFT_SERVICES.some((d) => d.key === key)
+    for (const l of LOCS) {
+      await payload.update({
+        collection: 'services',
+        id: serviceIds[key],
+        locale: l,
+        overrideAccess: true,
+        ...(isDraft ? { draft: true } : {}),
+        data: {
+          pricing: {
+            factors: PRICING[key]?.factors[l] ?? [],
+            included: PRICING[key]?.included[l] ?? [],
+            ranges: ranges.map((r) => ({ label: r.label[l], price: priceText(r.value, l) })),
+            rangesValidated: false,
+          },
+        } as never,
+      })
+    }
   }
 
   // Sous-services : liens vers les pages dédiées (second passage, toutes les pages existent)
@@ -852,9 +902,122 @@ async function main() {
     }
   }
 
+  // --- Keyword Map : 714 mots-clés générés (À analyser) + transactionnels + prompts GEO suggérés ---
+  {
+    const draftKeys = new Set(DRAFT_SERVICES.map((d) => d.key))
+    const svcSlug = (key: string, l: Loc) => SERVICES.find((x) => x.key === key)?.slug[l]
+    const citySlug = (key: string, l: Loc) => CITIES.find((x) => x.key === key)?.slug[l]
+    const localSlug = (svc: string, city: string, l: Loc) => allLocal.find((x) => x.service === svc && x.city === city)?.slug[l]
+    const today = new Date().toISOString().slice(0, 10)
+    // Les mots-clés déjà importés (Keyword Planner, Ahrefs…) sont conservés : pas de doublon généré
+    const kept = await payload.find({ collection: 'keywords', depth: 0, limit: 50000, pagination: false, overrideAccess: true, select: { keyword: true, language: true } })
+    const keptSet = new Set(kept.docs.map((d) => `${(d as { language?: string }).language}|${String((d as { keyword?: string }).keyword).toLowerCase()}`))
+    let n = 0
+    for (const l of LOCS) {
+      for (const z of KEYWORD_ZONES) {
+        for (const [i, pt] of KEYWORD_PATTERNS.entries()) {
+          let targetUrl: string | undefined
+          let mapping: 'mapped' | 'missing-page' | 'unmapped' = 'unmapped'
+          if (!pt.service) {
+            targetUrl = z.city ? `/${l}/${citySlug(z.city, l)}` : `/${l}`
+            mapping = 'mapped'
+          } else if (!draftKeys.has(pt.service) && svcSlug(pt.service, l)) {
+            const local = z.city ? localSlug(pt.service, z.city, l) : undefined
+            if (!z.city) {
+              targetUrl = `/${l}/${svcSlug(pt.service, l)}`
+              mapping = 'mapped'
+            } else if (local) {
+              targetUrl = `/${l}/${local}`
+              mapping = 'mapped'
+            } else {
+              targetUrl = `/${l}/${svcSlug(pt.service, l)}`
+              mapping = 'missing-page'
+            }
+          }
+          if (keptSet.has(`${l}|${`${pt.t[l]} ${z.t[l]}`.toLowerCase()}`)) continue
+          await payload.create({
+            collection: 'keywords',
+            overrideAccess: true,
+            data: {
+              keyword: `${pt.t[l]} ${z.t[l]}`,
+              language: l,
+              country: 'MA',
+              keywordType: pt.type,
+              service: pt.service ? serviceIds[pt.service] : undefined,
+              city: z.city ? cityIds[z.city] : undefined,
+              dataLocation: z.city ? undefined : 'Maroc',
+              cluster: `${pt.cluster}-${z.key}`,
+              intent: z.city ? 'local-commercial' : 'commercial',
+              priority: pt.service && draftKeys.has(pt.service) ? '3' : z.key === 'maroc' || z.key === 'casablanca' ? '1' : '2',
+              targetUrl,
+              mapping,
+              source: 'generator',
+              collectedAt: today,
+              notes: i === 0 && z.key === 'maroc' ? 'Base générée : volumes à importer depuis Keyword Planner.' : undefined,
+            } as never,
+          })
+          n++
+        }
+      }
+    }
+    for (const t of TRANSACTIONAL) {
+      const target =
+        t.target === 'home' ? '/fr' : t.target === 'local' && t.service && t.city ? `/fr/${localSlug(t.service, t.city, 'fr')}` : t.target ? `/fr/${svcSlug(t.target, 'fr')}` : undefined
+      await payload.create({
+        collection: 'keywords',
+        overrideAccess: true,
+        data: {
+          keyword: t.kw,
+          language: 'fr',
+          country: 'MA',
+          keywordType: t.type,
+          intent: t.intent,
+          service: t.service ? serviceIds[t.service] : undefined,
+          city: t.city ? cityIds[t.city] : undefined,
+          cluster: t.type === 'question' || t.type === 'comparison' ? `contenu-${t.type}` : undefined,
+          targetUrl: target,
+          mapping: target ? 'mapped' : 'unmapped',
+          notes: target ? undefined : 'Page à créer (tarifs, secteur ou guide) — ne pas créer automatiquement.',
+          priority: '2',
+          source: 'generator',
+          collectedAt: today,
+        } as never,
+      })
+      n++
+    }
+    for (const g of GEO_PROMPTS) {
+      await payload.create({
+        collection: 'ai-prompts',
+        overrideAccess: true,
+        data: {
+          prompt: g.prompt,
+          language: g.language,
+          city: g.city ? cityIds[g.city] : undefined,
+          service: g.service ? serviceIds[g.service] : undefined,
+          origin: 'suggested',
+          active: true,
+        } as never,
+      })
+    }
+    payload.logger.info(`Keyword Map : ${n} mots-clés (à analyser), ${GEO_PROMPTS.length} prompts GEO suggérés.`)
+  }
+
   // --- Preuves issues des maquettes : NON vérifiées (staging uniquement) ---
-  for (const [i, name] of ['OCP', 'Royal Air Maroc', 'Renault', 'Marjane', 'Tanger Med', 'Arab Open University'].entries()) {
-    await payload.create({ collection: 'clients', data: { name, verified: false, order: (i + 1) * 10 }, overrideAccess: true })
+  for (const [i, name] of CLIENT_REFERENCES.entries()) {
+    await payload.create({ collection: 'clients', data: { name, verified: false, permission: 'to-check', order: (i + 1) * 10 }, overrideAccess: true })
+  }
+
+  // --- Équipe (prénoms uniquement), liée aux services ---
+  for (const [i, m] of TEAM.entries()) {
+    const doc = await payload.create({
+      collection: 'experts',
+      locale: 'fr',
+      overrideAccess: true,
+      data: { name: m.name, jobTitle: m.role.fr, published: true, order: (i + 1) * 10, services: m.services.map((k) => serviceIds[k]).filter(Boolean) },
+    })
+    for (const l of ['en', 'ar'] as const) {
+      await payload.update({ collection: 'experts', id: doc.id, locale: l, overrideAccess: true, data: { jobTitle: m.role[l] } })
+    }
   }
 
   const cases: { title: L3; summary: L3; sector: string; cities: string[]; services: string[]; metrics: Record<Loc, { value: string; label: string }[]>; slug: L3 }[] = [
@@ -911,7 +1074,7 @@ async function main() {
     )
   }
 
-  // --- Paramètres (NAP issus des maquettes : à confirmer, voir PROGRESS.md) ---
+  // --- Paramètres : NAP officiel fourni par la direction (téléphone à confirmer) ---
   await payload.updateGlobal({
     slug: 'site-settings',
     locale: 'fr',
@@ -920,9 +1083,13 @@ async function main() {
       brandName: 'Hooked Agency',
       legalName: 'Hooked Digital SARL',
       tagline: 'Agence de marketing digital 360°',
-      phone: '+212 6 27 58 69 29',
-      email: 'contact@hookedagency.com',
-      address: { street: 'Technopark Casablanca', office: 'Bureau 462', postalCode: '', city: 'Casablanca', country: 'MA' },
+      phone: COMPANY.phone,
+      email: COMPANY.email,
+      shareCapital: COMPANY.shareCapital,
+      rc: COMPANY.rc,
+      ice: COMPANY.ice,
+      currentWebsite: 'https://hookeddigital.net',
+      address: { street: COMPANY.street, office: COMPANY.office.fr, postalCode: '', city: 'Casablanca', country: 'MA' },
       openingHours: 'Mo-Fr 09:00-18:00',
       stats: [
         { value: '+400', label: 'Projets réalisés', verified: false },

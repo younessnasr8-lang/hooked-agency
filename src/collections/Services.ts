@@ -1,6 +1,6 @@
 import type { CollectionConfig } from 'payload'
 import { canEditContent, canManageContent, publicRead } from '../access/roles'
-import { faqField, iconField, seoGroup, slugField } from '../fields/common'
+import { faqField, iconField, reviewField, seoGroup, slugField } from '../fields/common'
 import { revalidateAfterChange, revalidateAfterDelete } from '../lib/revalidate'
 
 export const SERVICE_CATEGORIES = [
@@ -19,7 +19,7 @@ export const Services: CollectionConfig = {
   admin: {
     useAsTitle: 'title',
     group: 'Pages commerciales',
-    defaultColumns: ['title', 'category', 'featured', '_status'],
+    defaultColumns: ['title', 'category', 'review', 'featured', '_status'],
     description: 'Une page nationale par service. Fusionner les services dont l’intention de recherche est identique.',
   },
   versions: { drafts: true, maxPerDoc: 30 },
@@ -29,6 +29,7 @@ export const Services: CollectionConfig = {
   fields: [
     { name: 'title', type: 'text', required: true, localized: true, label: 'Nom du service (menu, cartes)' },
     slugField(),
+    reviewField,
     { name: 'category', type: 'select', required: true, options: [...SERVICE_CATEGORIES], admin: { position: 'sidebar' } },
     iconField,
     { name: 'order', type: 'number', defaultValue: 100, admin: { position: 'sidebar' } },

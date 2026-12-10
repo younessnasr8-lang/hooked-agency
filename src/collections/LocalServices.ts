@@ -1,6 +1,6 @@
 import type { CollectionConfig } from 'payload'
 import { canEditContent, canManageContent, publicRead } from '../access/roles'
-import { faqField, seoGroup, slugField } from '../fields/common'
+import { faqField, reviewField, seoGroup, slugField } from '../fields/common'
 import { revalidateAfterChange, revalidateAfterDelete } from '../lib/revalidate'
 
 /**
@@ -14,7 +14,7 @@ export const LocalServices: CollectionConfig = {
   admin: {
     useAsTitle: 'internalName',
     group: 'Pages commerciales',
-    defaultColumns: ['internalName', 'service', 'city', 'qualityChecked', '_status'],
+    defaultColumns: ['internalName', 'service', 'city', 'review', 'qualityChecked', '_status'],
   },
   versions: { drafts: true, maxPerDoc: 30 },
   access: { read: publicRead, create: canManageContent, update: canEditContent, delete: canManageContent },
@@ -33,6 +33,7 @@ export const LocalServices: CollectionConfig = {
   fields: [
     { name: 'internalName', type: 'text', required: true, label: 'Nom interne (ex. SEO × Casablanca)' },
     slugField('Ex. agence-seo-casablanca'),
+    reviewField,
     { name: 'service', type: 'relationship', relationTo: 'services', required: true },
     { name: 'city', type: 'relationship', relationTo: 'cities', required: true },
     {

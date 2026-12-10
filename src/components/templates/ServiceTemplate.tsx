@@ -255,10 +255,16 @@ export async function ServiceTemplate({ locale, service, local }: { locale: Loca
       {experts.length > 0 && (
         <section className="container-x pb-14">
           <h2 className="mb-6 text-2xl font-bold text-ink">{t.page.expertsTitle}</h2>
-          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <ul className="grid grid-cols-2 gap-4 lg:grid-cols-4">
             {experts.map((e) => (
               <li key={e.id} className="card overflow-hidden">
-                <MediaTile image={e.photo} alt={e.name} tone="night" className="aspect-square" />
+                {typeof e.photo === 'object' && e.photo?.url ? (
+                  <MediaTile image={e.photo} alt={e.name} tone="night" className="aspect-square" />
+                ) : (
+                  <div className="bg-panel grid aspect-square place-items-center" aria-hidden="true">
+                    <span className="text-gradient text-6xl font-bold">{e.name.slice(0, 1)}</span>
+                  </div>
+                )}
                 <div className="p-4">
                   <p className="font-bold text-ink">{e.name}</p>
                   <p className="text-sm text-muted">{e.jobTitle}</p>
@@ -301,6 +307,7 @@ export async function ServiceTemplate({ locale, service, local }: { locale: Loca
             <div>
               {pricing?.rangesValidated && pricing.ranges && pricing.ranges.length > 0 ? (
                 <dl className="space-y-3">
+                  <p className="text-xs text-white/70">{t.page.pricingExcl}</p>
                   {pricing.ranges.map((r) => (
                     <div key={r.id ?? r.label} className="glass rounded-xl px-4 py-3">
                       <dt className="text-sm text-white/75">{r.label}</dt>

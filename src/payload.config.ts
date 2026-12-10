@@ -15,6 +15,8 @@ import { CaseStudies, Clients, Posts, Testimonials } from './collections/Proof'
 import { Leads } from './collections/Leads'
 import { Experts } from './collections/Experts'
 import { Redirects } from './collections/Redirects'
+import { Keywords } from './collections/Keywords'
+import { AiObservations, AiPrompts } from './collections/AiVisibility'
 import { SiteSettings } from './globals/SiteSettings'
 import { migrations } from './migrations'
 
@@ -26,9 +28,10 @@ export default buildConfig({
   admin: {
     user: Users.slug,
     meta: { titleSuffix: ' — Hooked OS' },
+    components: { beforeDashboard: ['@/components/admin/Readiness#Readiness'] },
     importMap: { baseDir: path.resolve(dirname) },
   },
-  collections: [Services, Cities, Sectors, LocalServices, CaseStudies, Clients, Testimonials, Experts, Posts, Media, Leads, Redirects, Users],
+  collections: [Services, Cities, Sectors, LocalServices, CaseStudies, Clients, Testimonials, Experts, Posts, Media, Leads, Keywords, AiPrompts, AiObservations, Redirects, Users],
   globals: [SiteSettings],
   localization: {
     locales: [

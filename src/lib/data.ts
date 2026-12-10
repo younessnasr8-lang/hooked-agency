@@ -42,7 +42,9 @@ export const getSectors = cache(async (locale: Locale): Promise<Sector[]> => {
 
 export const getClients = cache(async (): Promise<Client[]> => {
   const payload = await getPayloadClient()
-  const res = await payload.find({ collection: 'clients', depth: 1, limit: 24, sort: 'order', where: verifiedOnly() })
+  // Production : uniquement les clients vérifiés ET dont les droits de publication sont accordés
+  const where: Where | undefined = CONTENT_PREVIEW ? undefined : and({ verified: { equals: true } }, { permission: { equals: 'granted' } })
+  const res = await payload.find({ collection: 'clients', depth: 1, limit: 24, sort: 'order', where })
   return res.docs
 })
 
@@ -77,6 +79,7 @@ export const getExperts = cache(async (locale: Locale, serviceId: number): Promi
     locale,
     depth: 1,
     limit: 4,
+    sort: 'order',
     where: and({ published: { equals: true } }, { services: { contains: serviceId } }),
   })
   return res.docs

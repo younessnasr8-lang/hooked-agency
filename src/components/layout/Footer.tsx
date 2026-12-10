@@ -123,7 +123,10 @@ export function Footer({ locale, settings, services, cities }: { locale: Locale;
       <div className="border-t border-white/10">
         <div className="container-x flex flex-col gap-3 py-5 text-xs sm:flex-row sm:items-center sm:justify-between">
           <p>
-            © {year} {settings.brandName} — {settings.legalName}. {t.common.allRightsReserved}
+            © {year} {settings.brandName} — {settings.legalName}
+            {settings.shareCapital ? ` · ${t.common.capital} ${settings.shareCapital}` : ''}
+            {settings.rc ? ` · RC ${settings.rc}` : ''}
+            {settings.ice ? ` · ICE ${settings.ice}` : ''}. {t.common.allRightsReserved}
           </p>
           <p className="flex gap-5">
             <span>{t.common.legal}</span>

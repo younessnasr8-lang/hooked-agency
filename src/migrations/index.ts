@@ -1,5 +1,6 @@
 import * as migration_20261209_230622_initial from './20261209_230622_initial';
 import * as migration_20261209_235215_page_blocks_experts_redirects from './20261209_235215_page_blocks_experts_redirects';
+import * as migration_20261210_002857_company_keywords_geo from './20261210_002857_company_keywords_geo';
 
 export const migrations = [
   {
@@ -10,6 +11,11 @@ export const migrations = [
   {
     up: migration_20261209_235215_page_blocks_experts_redirects.up,
     down: migration_20261209_235215_page_blocks_experts_redirects.down,
-    name: '20261209_235215_page_blocks_experts_redirects'
+    name: '20261209_235215_page_blocks_experts_redirects',
+  },
+  {
+    up: migration_20261210_002857_company_keywords_geo.up,
+    down: migration_20261210_002857_company_keywords_geo.down,
+    name: '20261210_002857_company_keywords_geo'
   },
 ];

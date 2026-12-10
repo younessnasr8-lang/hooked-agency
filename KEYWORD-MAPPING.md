@@ -19,3 +19,14 @@ Planner (ciblage Maroc) — aucune donnée inventée.
 
 Exclusions (négatifs Ads, pas de page) : emploi, recrutement, alternance, stage, formation gratuite, pdf, code naf.
 Le mot-clé principal et les secondaires de chaque page se saisissent dans l'onglet SEO du CMS et alimentent URL-INVENTORY.csv.
+
+## Keyword Intelligence (v0.4.0)
+- Dashboard : Hooked OS → Intelligence SEO / GEO → « Mots-clés & prompts » (synthèse, import, export) et « Prompts IA (GEO) ».
+- Base : 727 mots-clés générés (statut « À analyser », source « Générateur ») ; les imports réels remplacent leurs métriques
+  sans créer de doublon (correspondance exacte, insensible à la casse, par langue).
+- Mapping automatique : page dédiée publiée → `mapped` ; service × ville sans page → URL du service national + `missing-page`
+  (liste « Pages locales manquantes », bouton « Créer un brouillon », jamais publié automatiquement) ; service en brouillon → `unmapped`.
+- Clusters `service-zone` (ex. `seo-casablanca`) : une intention = une URL ; plusieurs URL dans un cluster = alerte cannibalisation.
+- API : `GET /api/keywords/analysis`, `GET /api/keywords/export`, `GET /api/keywords/brief?language=fr&cluster=seo-casablanca`,
+  `POST /api/keywords/import`, `POST /api/keywords/create-draft`, `GET /api/ai-prompts/stats`.
+- ⏭ Connexion au page builder et au moteur de maillage (modules pas encore construits) ; intégrations API GSC / Bing / Trends.

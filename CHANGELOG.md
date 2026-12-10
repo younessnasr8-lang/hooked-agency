@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.4.0 — 2026-12-10 (informations entreprise + Keyword Intelligence)
+- Paramètres : NAP officiel (Technopark, 4ᵉ étage, bureau 462 ; contact@hookeddigital.net), capital, RC, ICE affichés
+  dans le footer et le JSON-LD (taxID, identifier). Téléphone vide = masqué partout tant qu’il n’est pas confirmé.
+- 17 références clients (droits « À vérifier » : masquées en production tant que non accordées), nature de collaboration.
+- Équipe : 8 experts (prénoms uniquement, fonctions FR/EN/AR) liés à leurs services ; avatar initiale en attendant les photos.
+- Tarifs : grille indicative HT en brouillon (rangesValidated = false, jamais affichée avant validation) ;
+  7 services de la grille créés en brouillon (360°, TikTok Ads, LinkedIn Ads, community management, influence, leads B2B, automatisation).
+- Médiathèque : catégories, associations villes/services/secteurs, crédits, droits d’utilisation, vidéos MP4/WebM.
+- Relecture indépendante par langue (champ `review` localisé) sur services, villes, services × villes.
+- Keyword Intelligence : collection `keywords` (tous les champs obligatoires), import CSV/XLSX (Keyword Planner UTF-16,
+  Ahrefs, Semrush, Keyword Tool, Search Console ; volumes masqués détectés), statut « À analyser » automatique,
+  mapping URL / page manquante, analyse (pages manquantes, cannibalisation, opportunités, concurrents), export CSV,
+  briefs SEO Markdown, création de brouillon service × ville. Base de 727 mots-clés générés (34 × 7 zones × 3 langues + 13 transactionnels).
+- GEO Intelligence : collections `ai-prompts` (suggéré / observé) et `ai-observations` (moteur, méthode API ou relevé manuel,
+  mention, citation, rang, concurrents, sources) ; taux de mention/citation et part de voix.
+- Dashboard « Avancement avant mise en ligne » (14 indicateurs). Migration `company_keywords_geo`.
+
 ## 0.3.0 — 2026-12-09 (master prompt « Page architecture »)
 - Template service / service × ville à 24 blocs : réponse directe, sous-services liés, expertise locale, Pourquoi Hooked (6 points),
   équipe, tarifs (fourchettes masquées tant que non validées), témoignages vérifiés, services de la même ville,

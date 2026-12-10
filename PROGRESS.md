@@ -1,4 +1,4 @@
-# Progression — 9 décembre 2026 (v0.3.0)
+# Progression — 10 décembre 2026 (v0.4.0)
 
 ## Terminé
 - Projet Next.js 16.5 + Payload 3.95 + PostgreSQL 16, TypeScript strict, Tailwind v4.
@@ -19,6 +19,14 @@
 
 - v0.3.0 : master prompt « Page architecture » — voir AUDIT-MASTER-PROMPT.md (état bloc par bloc) et CHANGELOG.
   Les 4 pages service × ville sont publiées **en staging** pour revue : à relire avant la production.
+
+- v0.4.0 : informations entreprise, références, équipe, tarifs en brouillon, médiathèque, relecture par langue,
+  Keyword Intelligence + GEO Intelligence, dashboard d’avancement. Voir CHANGELOG.
+
+## En attente de la direction
+- Téléphone officiel (identique à Google Business Profile) · droits de publication des 17 références
+- Validation de la grille tarifaire · photos (équipe, bureau, villes, secteurs) · relecture FR/EN/AR
+- Export Keyword Planner (Maroc puis chaque ville, FR/AR/EN, 12 mois) à importer dans « Mots-clés & prompts »
 
 ## En cours / restant
 Voir TASKS.md et ROADMAP.md (semaines 2 à 8).

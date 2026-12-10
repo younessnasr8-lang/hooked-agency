@@ -119,3 +119,19 @@ export const verifiedField = (label = 'Information vérifiée'): Field => ({
     description: 'Non cochée : visible uniquement en staging (mode aperçu), jamais en production.',
   },
 })
+
+/** Statut de relecture propre à chaque langue (FR, EN et AR sont validés séparément). */
+export const reviewField: Field = {
+  name: 'review',
+  type: 'select',
+  localized: true,
+  defaultValue: 'draft',
+  label: 'Relecture (cette langue)',
+  options: [
+    { label: 'À rédiger', value: 'todo' },
+    { label: 'Premier jet', value: 'draft' },
+    { label: 'À relire', value: 'to-review' },
+    { label: 'Validé', value: 'approved' },
+  ],
+  admin: { position: 'sidebar', description: 'Changer de langue en haut de l’écran pour valider FR, EN et AR indépendamment.' },
+}

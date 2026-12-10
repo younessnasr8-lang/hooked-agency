@@ -1,0 +1,136 @@
+import type { Payload } from 'payload'
+
+type K = {
+  id: number
+  keyword: string
+  language: string
+  service?: number | null
+  city?: number | null
+  cluster?: string | null
+  intent?: string | null
+  volume?: number | null
+  position?: number | null
+  targetUrl?: string | null
+  mapping?: string | null
+  dataStatus?: string | null
+  priority?: string | null
+  competitorUrls?: string[] | null
+}
+
+export async function loadKeywords(payload: Payload, where?: object): Promise<K[]> {
+  const res = await payload.find({
+    collection: 'keywords',
+    depth: 0,
+    limit: 20000,
+    overrideAccess: true,
+    pagination: false,
+    where: where as never,
+    select: { keyword: true, language: true, service: true, city: true, cluster: true, intent: true, volume: true, position: true, targetUrl: true, mapping: true, dataStatus: true, priority: true, competitorUrls: true },
+  })
+  return res.docs as unknown as K[]
+}
+
+/** Opportunités, pages manquantes et cannibalisation, calculées uniquement sur les données présentes. */
+export async function analyseKeywords(payload: Payload) {
+  const kws = await loadKeywords(payload)
+  const [services, cities] = await Promise.all([
+    payload.find({ collection: 'services', depth: 0, limit: 500, overrideAccess: true, draft: true, select: { title: true } }),
+    payload.find({ collection: 'cities', depth: 0, limit: 200, overrideAccess: true, select: { name: true } }),
+  ])
+  const sName = new Map(services.docs.map((d) => [d.id, (d as { title?: string }).title ?? `#${d.id}`]))
+  const cName = new Map(cities.docs.map((d) => [d.id, (d as { name?: string }).name ?? `#${d.id}`]))
+
+  const byLang: Record<string, number> = {}
+  for (const k of kws) byLang[k.language] = (byLang[k.language] ?? 0) + 1
+
+  // Pages locales manquantes : mots-clés service × ville sans page dédiée publiée
+  const missing = new Map<string, { serviceId: number; cityId: number; service: string; city: string; keywords: number; volume: number; measured: number }>()
+  for (const k of kws) {
+    if (k.mapping !== 'missing-page' || !k.service || !k.city) continue
+    const key = `${k.service}:${k.city}`
+    const m = missing.get(key) ?? { serviceId: k.service, cityId: k.city, service: sName.get(k.service) ?? '', city: cName.get(k.city) ?? '', keywords: 0, volume: 0, measured: 0 }
+    m.keywords++
+    if (typeof k.volume === 'number') {
+      m.volume += k.volume
+      m.measured++
+    }
+    missing.set(key, m)
+  }
+
+  // Cannibalisation : une même intention (cluster + langue) répartie sur plusieurs URL
+  const clusters = new Map<string, Set<string>>()
+  for (const k of kws) {
+    if (!k.cluster || !k.targetUrl) continue
+    const key = `${k.language}|${k.cluster}`
+    if (!clusters.has(key)) clusters.set(key, new Set())
+    clusters.get(key)!.add(k.targetUrl)
+  }
+  const cannibalisation = [...clusters]
+    .filter(([, urls]) => urls.size > 1)
+    .map(([key, urls]) => ({ language: key.split('|')[0], cluster: key.split('|')[1], urls: [...urls] }))
+
+  // Opportunités : volume réel, page absente du top 10 (ou position inconnue)
+  const opportunities = kws
+    .filter((k) => typeof k.volume === 'number' && k.volume > 0 && (k.position == null || k.position > 10))
+    .sort((a, b) => (b.volume ?? 0) - (a.volume ?? 0))
+    .slice(0, 25)
+    .map((k) => ({ id: k.id, keyword: k.keyword, language: k.language, volume: k.volume, position: k.position, targetUrl: k.targetUrl }))
+
+  // Concurrents : domaines les plus présents sur nos mots-clés (saisis ou importés)
+  const dom = new Map<string, number>()
+  for (const k of kws)
+    for (const u of k.competitorUrls ?? []) {
+      let h = u
+      try {
+        h = new URL(u).hostname.replace(/^www\./, '')
+      } catch {}
+      dom.set(h, (dom.get(h) ?? 0) + 1)
+    }
+  const competitors = [...dom].sort((a, b) => b[1] - a[1]).slice(0, 15).map(([domain, keywords]) => ({ domain, keywords }))
+
+  return {
+    total: kws.length,
+    competitors,
+    measured: kws.filter((k) => k.dataStatus === 'measured').length,
+    toAnalyze: kws.filter((k) => k.dataStatus !== 'measured').length,
+    unmapped: kws.filter((k) => k.mapping === 'unmapped' || !k.mapping).length,
+    byLang,
+    missingPages: [...missing.values()].sort((a, b) => b.volume - a.volume || b.keywords - a.keywords),
+    cannibalisation,
+    opportunities,
+  }
+}
+
+/** Brief SEO d'un cluster (Markdown). Ne contient que les données présentes dans la base. */
+export async function buildBrief(payload: Payload, language: string, cluster: string): Promise<string> {
+  const kws = (await loadKeywords(payload, { and: [{ language: { equals: language } }, { cluster: { equals: cluster } }] })).sort(
+    (a, b) => (b.volume ?? -1) - (a.volume ?? -1),
+  )
+  if (!kws.length) return `# Brief SEO\n\nAucun mot-clé pour le cluster « ${cluster} » (${language}).\n`
+  const primary = kws[0]
+  const fmtV = (v?: number | null) => (typeof v === 'number' ? `${v}/mois` : 'à analyser')
+  const questions = kws.filter((k) => /\?|^(comment|quel|quelle|combien|pourquoi|how|what|which|why|ما|كيف|كم|لماذا)/i.test(k.keyword))
+  const urls = [...new Set(kws.map((k) => k.targetUrl).filter(Boolean))]
+  return [
+    `# Brief SEO — ${cluster} (${language.toUpperCase()})`,
+    '',
+    `**URL cible :** ${urls[0] ?? 'à définir'}${urls.length > 1 ? `  \n⚠️ Cannibalisation possible : ${urls.join(', ')}` : ''}`,
+    `**Mot-clé principal :** ${primary.keyword} (${fmtV(primary.volume)})`,
+    `**Intention :** ${primary.intent ?? 'à qualifier'}`,
+    '',
+    '## Mots-clés secondaires',
+    ...kws.slice(1, 15).map((k) => `- ${k.keyword} (${fmtV(k.volume)})`),
+    '',
+    '## Questions à traiter (FAQ)',
+    ...(questions.length ? questions.map((q) => `- ${q.keyword}`) : ['- À compléter (aucune question dans le cluster)']),
+    '',
+    '## Structure recommandée (voir PAGE-STRUCTURE.md)',
+    `- H1 : intégrer « ${primary.keyword} » naturellement`,
+    '- Bloc « En bref » : qui, quoi, où, pour qui, quelle valeur (2 à 4 phrases citables)',
+    '- H2 : prestations (sous-services en H3), expertise locale, méthode, tarifs, cas, FAQ',
+    '- Liens internes : service national, page ville, services de la même ville, même service dans les autres villes',
+    '',
+    `_Généré le ${new Date().toISOString().slice(0, 10)} — volumes issus des imports uniquement._`,
+    '',
+  ].join('\n')
+}

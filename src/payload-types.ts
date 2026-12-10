@@ -78,6 +78,9 @@ export interface Config {
     posts: Post;
     media: Media;
     leads: Lead;
+    keywords: Keyword;
+    'ai-prompts': AiPrompt;
+    'ai-observations': AiObservation;
     redirects: Redirect;
     users: User;
     'payload-kv': PayloadKv;
@@ -99,6 +102,9 @@ export interface Config {
     posts: PostsSelect<false> | PostsSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     leads: LeadsSelect<false> | LeadsSelect<true>;
+    keywords: KeywordsSelect<false> | KeywordsSelect<true>;
+    'ai-prompts': AiPromptsSelect<false> | AiPromptsSelect<true>;
+    'ai-observations': AiObservationsSelect<false> | AiObservationsSelect<true>;
     redirects: RedirectsSelect<false> | RedirectsSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
@@ -164,6 +170,10 @@ export interface Service {
    * Partie finale de l’URL, propre à chaque langue. Ne pas modifier après indexation sans créer de redirection 301.
    */
   slug: string;
+  /**
+   * Changer de langue en haut de l’écran pour valider FR, EN et AR indépendamment.
+   */
+  review?: ('todo' | 'draft' | 'to-review' | 'approved') | null;
   category: 'strategy' | 'seo' | 'ads' | 'social' | 'web' | 'brand' | 'ai';
   icon?:
     | (
@@ -347,7 +357,14 @@ export interface Sector {
 export interface Media {
   id: number;
   alt: string;
+  category?:
+    ('office' | 'team' | 'work' | 'shooting' | 'clients' | 'sectors' | 'city' | 'logos' | 'video' | 'other') | null;
+  cities?: (number | City)[] | null;
+  services?: (number | Service)[] | null;
+  sectors?: (number | Sector)[] | null;
   credit?: string | null;
+  rights?: ('own' | 'client' | 'licensed' | 'to-check') | null;
+  rightsExpireAt?: string | null;
   updatedAt: string;
   createdAt: string;
   url?: string | null;
@@ -399,6 +416,10 @@ export interface City {
    * Ex. agence-marketing-casablanca / marketing-agency-casablanca
    */
   slug: string;
+  /**
+   * Changer de langue en haut de l’écran pour valider FR, EN et AR indépendamment.
+   */
+  review?: ('todo' | 'draft' | 'to-review' | 'approved') | null;
   priority?: ('1' | '2' | '3') | null;
   order?: number | null;
   /**
@@ -453,6 +474,10 @@ export interface LocalService {
    * Ex. agence-seo-casablanca
    */
   slug: string;
+  /**
+   * Changer de langue en haut de l’écran pour valider FR, EN et AR indépendamment.
+   */
+  review?: ('todo' | 'draft' | 'to-review' | 'approved') | null;
   service: number | Service;
   city: number | City;
   /**
@@ -568,6 +593,10 @@ export interface Client {
    * Non cochée : visible uniquement en staging (mode aperçu), jamais en production.
    */
   verified?: boolean | null;
+  permission?: ('to-check' | 'requested' | 'granted' | 'refused') | null;
+  collaboration?: string | null;
+  services?: (number | Service)[] | null;
+  sector?: (number | null) | Sector;
   logo?: (number | null) | Media;
   website?: string | null;
   order?: number | null;
@@ -600,6 +629,9 @@ export interface Testimonial {
  */
 export interface Expert {
   id: number;
+  /**
+   * Prénom uniquement (consigne de la direction).
+   */
   name: string;
   published?: boolean | null;
   jobTitle: string;
@@ -614,6 +646,7 @@ export interface Expert {
       }[]
     | null;
   linkedin?: string | null;
+  order?: number | null;
   services?: (number | Service)[] | null;
   updatedAt: string;
   createdAt: string;
@@ -742,6 +775,91 @@ export interface Lead {
         id?: string | null;
       }[]
     | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "keywords".
+ */
+export interface Keyword {
+  id: number;
+  keyword: string;
+  keywordType?: ('primary' | 'secondary' | 'long-tail' | 'question' | 'price' | 'comparison' | 'sector') | null;
+  /**
+   * Calculé : « Mesuré » dès qu’un volume réel est importé.
+   */
+  dataStatus?: ('to-analyze' | 'measured') | null;
+  language: 'fr' | 'en' | 'ar';
+  country?: string | null;
+  service?: (number | null) | Service;
+  subService?: string | null;
+  city?: (number | null) | City;
+  dataLocation?: string | null;
+  sector?: (number | null) | Sector;
+  cluster?: string | null;
+  intent?: ('local-commercial' | 'commercial' | 'transactional' | 'informational' | 'navigational') | null;
+  volume?: number | null;
+  difficulty?: number | null;
+  cpc?: number | null;
+  adCompetition?: string | null;
+  position?: number | null;
+  priority?: ('1' | '2' | '3') | null;
+  targetUrl?: string | null;
+  mapping?: ('mapped' | 'missing-page' | 'unmapped') | null;
+  source:
+    | 'keyword-planner'
+    | 'ahrefs'
+    | 'semrush'
+    | 'keyword-tool'
+    | 'search-console'
+    | 'google-trends'
+    | 'google-autocomplete'
+    | 'bing-webmaster'
+    | 'generator'
+    | 'manual'
+    | 'other';
+  collectedAt?: string | null;
+  competitorUrls?: string[] | null;
+  notes?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ai-prompts".
+ */
+export interface AiPrompt {
+  id: number;
+  prompt: string;
+  language: 'fr' | 'en' | 'ar';
+  city?: (number | null) | City;
+  service?: (number | null) | Service;
+  sector?: (number | null) | Sector;
+  origin: 'suggested' | 'observed';
+  evidence?: string | null;
+  engines?: ('chatgpt' | 'gemini' | 'perplexity' | 'claude' | 'copilot' | 'google-ai')[] | null;
+  active?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ai-observations".
+ */
+export interface AiObservation {
+  id: number;
+  prompt: number | AiPrompt;
+  engine: 'chatgpt' | 'gemini' | 'perplexity' | 'claude' | 'copilot' | 'google-ai';
+  observedAt: string;
+  method: 'manual-ui' | 'api';
+  summary?: string | null;
+  response?: string | null;
+  hookedMentioned?: boolean | null;
+  hookedCited?: boolean | null;
+  rank?: number | null;
+  competitors?: string[] | null;
+  sources?: string[] | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -918,6 +1036,18 @@ export interface PayloadLockedDocument {
         value: number | Lead;
       } | null)
     | ({
+        relationTo: 'keywords';
+        value: number | Keyword;
+      } | null)
+    | ({
+        relationTo: 'ai-prompts';
+        value: number | AiPrompt;
+      } | null)
+    | ({
+        relationTo: 'ai-observations';
+        value: number | AiObservation;
+      } | null)
+    | ({
         relationTo: 'redirects';
         value: number | Redirect;
       } | null)
@@ -974,6 +1104,7 @@ export interface PayloadMigration {
 export interface ServicesSelect<T extends boolean = true> {
   title?: T;
   slug?: T;
+  review?: T;
   category?: T;
   icon?: T;
   order?: T;
@@ -1067,6 +1198,7 @@ export interface ServicesSelect<T extends boolean = true> {
 export interface CitiesSelect<T extends boolean = true> {
   name?: T;
   slug?: T;
+  review?: T;
   priority?: T;
   order?: T;
   isHeadquarters?: T;
@@ -1133,6 +1265,7 @@ export interface SectorsSelect<T extends boolean = true> {
 export interface LocalServicesSelect<T extends boolean = true> {
   internalName?: T;
   slug?: T;
+  review?: T;
   service?: T;
   city?: T;
   qualityChecked?: T;
@@ -1207,6 +1340,10 @@ export interface CaseStudiesSelect<T extends boolean = true> {
 export interface ClientsSelect<T extends boolean = true> {
   name?: T;
   verified?: T;
+  permission?: T;
+  collaboration?: T;
+  services?: T;
+  sector?: T;
   logo?: T;
   website?: T;
   order?: T;
@@ -1248,6 +1385,7 @@ export interface ExpertsSelect<T extends boolean = true> {
         id?: T;
       };
   linkedin?: T;
+  order?: T;
   services?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -1288,7 +1426,13 @@ export interface PostsSelect<T extends boolean = true> {
  */
 export interface MediaSelect<T extends boolean = true> {
   alt?: T;
+  category?: T;
+  cities?: T;
+  services?: T;
+  sectors?: T;
   credit?: T;
+  rights?: T;
+  rightsExpireAt?: T;
   updatedAt?: T;
   createdAt?: T;
   url?: T;
@@ -1374,6 +1518,74 @@ export interface LeadsSelect<T extends boolean = true> {
         note?: T;
         id?: T;
       };
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "keywords_select".
+ */
+export interface KeywordsSelect<T extends boolean = true> {
+  keyword?: T;
+  keywordType?: T;
+  dataStatus?: T;
+  language?: T;
+  country?: T;
+  service?: T;
+  subService?: T;
+  city?: T;
+  dataLocation?: T;
+  sector?: T;
+  cluster?: T;
+  intent?: T;
+  volume?: T;
+  difficulty?: T;
+  cpc?: T;
+  adCompetition?: T;
+  position?: T;
+  priority?: T;
+  targetUrl?: T;
+  mapping?: T;
+  source?: T;
+  collectedAt?: T;
+  competitorUrls?: T;
+  notes?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ai-prompts_select".
+ */
+export interface AiPromptsSelect<T extends boolean = true> {
+  prompt?: T;
+  language?: T;
+  city?: T;
+  service?: T;
+  sector?: T;
+  origin?: T;
+  evidence?: T;
+  engines?: T;
+  active?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ai-observations_select".
+ */
+export interface AiObservationsSelect<T extends boolean = true> {
+  prompt?: T;
+  engine?: T;
+  observedAt?: T;
+  method?: T;
+  summary?: T;
+  response?: T;
+  hookedMentioned?: T;
+  hookedCited?: T;
+  rank?: T;
+  competitors?: T;
+  sources?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -1495,7 +1707,14 @@ export interface SiteSetting {
   id: number;
   brandName: string;
   legalName: string;
+  shareCapital?: string | null;
+  rc?: string | null;
+  ice?: string | null;
+  currentWebsite?: string | null;
   tagline?: string | null;
+  /**
+   * Doit être identique à la fiche Google Business Profile. Laisser vide tant qu’il n’est pas confirmé : il est alors masqué partout.
+   */
   phone?: string | null;
   whatsapp?: string | null;
   email?: string | null;
@@ -1553,6 +1772,10 @@ export interface SiteSetting {
 export interface SiteSettingsSelect<T extends boolean = true> {
   brandName?: T;
   legalName?: T;
+  shareCapital?: T;
+  rc?: T;
+  ice?: T;
+  currentWebsite?: T;
   tagline?: T;
   phone?: T;
   whatsapp?: T;

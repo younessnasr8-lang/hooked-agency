@@ -59,6 +59,8 @@ export function organizationJsonLd(settings: SiteSetting, locale: Locale) {
     ...(settings.email ? { email: settings.email } : {}),
     ...(settings.phone ? { telephone: settings.phone } : {}),
     ...(settings.foundingYear ? { foundingDate: String(settings.foundingYear) } : {}),
+    ...(settings.ice ? { taxID: settings.ice } : {}),
+    ...(settings.rc ? { identifier: { '@type': 'PropertyValue', propertyID: 'RC', value: settings.rc } } : {}),
     ...(a?.street
       ? {
           address: {
