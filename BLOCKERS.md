@@ -1,4 +1,4 @@
-# Blocages et éléments en attente — 10 décembre 2026 (v0.8.0)
+# Blocages et éléments en attente — 10 décembre 2026 (v0.10.0)
 
 Liste détaillée des accès : **ACCESS-CHECKLIST.md**.
 
@@ -15,7 +15,7 @@ Statuts : **En attente d'informations** · **En attente de validation** · **Blo
 | 7 | IDs de tracking | En attente d'informations | GTM, GA4, Google Ads (ID + libellé de conversion), Meta Pixel, jeton CAPI (en variable d'environnement), codes de vérification GSC / Bing | Mesure ; tout est prêt côté code |
 | 8 | Équipe (8 profils) | En attente de validation | Confirmation des prénoms, rôles, bios, photos et accord de chaque personne | Page Équipe en brouillon |
 | 9 | Références (17) | En attente d'autorisation | Accord écrit de chaque client ; aucune référence Hooked Digital transférée sans justification | Pages Références / Réalisations / Études de cas en brouillon |
-| 10 | Tarifs | En attente de validation | Grille validée (type de prix, montants HT, engagement) | Page Tarifs en brouillon, « Sur devis » partout |
+| 10 | Tarifs | En attente de validation | Grille validée (type de prix, montants HT, engagement) | 19 pages tarifs publiées en staging avec « Sur devis » ; fourchettes affichées seulement si « Fourchettes validées » est coché |
 | 11 | Avis clients | En attente d'informations | Liens des fiches Google / Clutch **de Hooked Agency** ; aucun avis Hooked Digital transféré | Bloc Avis vide |
 | 12 | Lighthouse local | En attente de validation | Autoriser l'exécution de Lighthouse (refusée par la politique de sécurité de l'environnement) ou mesurer avec PSI sur le staging | Rapport de performance |
 | 13 | « 268 nouveaux mots-clés » | En attente d'informations | Fichier à fournir | Analyse d'opportunités |
@@ -23,3 +23,8 @@ Statuts : **En attente d'informations** · **En attente de validation** · **Blo
 | 15 | Page nationale « Agence de communication » | En attente de validation | Relecture (radio et événementiel retirés de l'offre, réactivables) | Publiée en staging |
 | 16 | 7 services, 8 secteurs, 2 articles | En attente de validation | Relecture puis publication (CMS) | Pages en brouillon / désactivées |
 | 17 | Suivi GEO par API | En attente de validation | Clés API + autorisation de dépense (`GEO_API_ENABLED`) | Observations automatiques |
+| 18 | 25 guides × 3 langues (34 opportunités Keyword Planner) | En attente de validation | Relecture puis publication (CMS, statut « à relire ») | Brouillons ; Academy en noindex tant que < 3 guides publiés |
+| 19 | 9 comparatifs × 3 langues | En attente de validation | Relecture puis publication ; publier **en même temps** l'article « Comment choisir une agence marketing digital » (lien depuis le comparatif SEO) | Brouillons |
+| 20 | 5 pages locales P2 (publicité Casablanca, communication Tanger, SEO Marrakech, publicité Marrakech, publicité Tanger) | En attente de validation | Relecture puis case « Contenu local vérifié » | Brouillons |
+| 21 | Hooked Observatory | En attente de validation | Valider la publication des agrégats Keyword Planner (`OBSERVATORY_PUBLIC=true`) | Visible seulement en staging ; blocs « Ce que le Maroc recherche » masqués en production |
+| 22 | Formulations à confirmer | En attente de validation | Technologies listées sur l'accueil (plateformes utilisées, sans badge partenaire) ; « recommandation écrite avant engagement » | Accueil, comparatifs |

@@ -93,7 +93,8 @@ export function PricingTemplate({
             items={[
               { name: crumbs[0].name, href: crumbs[0].path },
               { name: crumbs[2].name, href: crumbs[2].path },
-              { name: P.onQuote },
+              { name: P.onQuote, href: systemPath(locale, 'pricing') },
+              { name: service.title },
             ]}
           />
         }

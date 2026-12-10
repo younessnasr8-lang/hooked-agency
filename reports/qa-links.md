@@ -1,12 +1,18 @@
-# QA liens internes — 2026-12-10T14:16
-183 pages du sitemap · 189 URL internes vérifiées · 0 liens cassés · 3 pages sans lien entrant dans le contenu · 0 liens vers une autre langue dans le contenu
+# QA liens internes — 2026-12-10T17:25
+228 pages du sitemap · 237 URL internes vérifiées · 0 liens cassés · 6 pages sans lien entrant dans le contenu · 0 liens vers une autre langue dans le contenu
 ## Liens cassés
 ## Pages sans lien entrant (hors menu et pied de page)
+- /fr/tarifs
+- /en/pricing
+- /ar/الاسعار
 - /fr/mentions-legales
 - /en/legal-notice
 - /ar/الإشعار-القانوني
 ## Liens de contenu vers une autre langue
 ## Liens entrants par page (min)
+- 0 : /fr/tarifs
+- 0 : /en/pricing
+- 0 : /ar/الاسعار
 - 0 : /fr/mentions-legales
 - 0 : /en/legal-notice
 - 0 : /ar/الإشعار-القانوني
@@ -25,10 +31,7 @@
 - 2 : /fr/outils/calculateur-taux-engagement
 - 2 : /en/tools/engagement-rate-calculator
 - 2 : /ar/ادوات/حاسبة-معدل-التفاعل
-- 3 : /fr/politique-cookies
-- 3 : /en/cookie-policy
-- 3 : /ar/سياسة-ملفات-الارتباط
-- 4 : /fr/agence-seo-tanger
-- 4 : /en/seo-agency-tangier
-- 4 : /ar/وكالة-سيو-طنجة
-- 4 : /fr/outils/generateur-lien-whatsapp
+- 2 : /fr/tarifs/agence-meta-ads
+- 2 : /en/pricing/meta-ads-agency
+- 2 : /ar/الاسعار/وكالة-إعلانات-ميتا
+- 2 : /fr/tarifs/agence-shopify

@@ -82,10 +82,20 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   if (!r) return {}
   if (r.kind === 'tool') {
     const L = r.tool.loc[r.locale]
+    const short = L.title.split(/ [:：–-] /)[0]
+    const title =
+      `${L.title} | Hooked`.length <= 65 ? `${L.title} | Hooked` : `${short} | Hooked`.slice(0, 65)
+    const suffix = {
+      fr: ' Outil gratuit Hooked Agency, calcul dans votre navigateur.',
+      en: ' Free Hooked Agency tool that runs in your browser.',
+      ar: ' أداة مجانية من Hooked Agency تعمل في متصفحك دون إرسال بياناتك.',
+    }[r.locale]
+    const description =
+      L.description.length < 110 ? `${L.description}${suffix}`.slice(0, 165) : L.description
     return buildMetadata({
       locale: r.locale,
-      title: `${L.title} | Hooked`.length <= 65 ? `${L.title} | Hooked` : L.title,
-      description: L.description,
+      title,
+      description,
       path: toolPath(r.locale, r.tool),
       alternates: r.alternates,
     })

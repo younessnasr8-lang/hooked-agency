@@ -269,6 +269,7 @@ const fr = {
     preview: 'Observatoire en validation : visible uniquement en staging.',
   },
   pricingPage: {
+    navLabel: 'Tarifs',
     hubTitle: 'Tarifs des services de marketing digital au Maroc',
     hubIntro:
       'Nos prix sont établis sur devis, après un diagnostic de vos objectifs et de votre marché. Pour chaque service, découvrez ce qui est inclus, ce qui fait varier le budget et les formats d’accompagnement possibles.',
@@ -663,6 +664,7 @@ const en: Dict = {
     preview: 'Observatory under review: visible on staging only.',
   },
   pricingPage: {
+    navLabel: 'Pricing',
     hubTitle: 'Digital marketing service pricing in Morocco',
     hubIntro:
       'Our prices are quoted after a diagnosis of your goals and market. For each service, see what is included, what drives the budget and the possible engagement formats.',
@@ -1045,6 +1047,7 @@ const ar: Dict = {
     preview: 'المرصد قيد المراجعة: يظهر في بيئة الاختبار فقط.',
   },
   pricingPage: {
+    navLabel: 'الأسعار',
     hubTitle: 'أسعار خدمات التسويق الرقمي في المغرب',
     hubIntro:
       'نحدد أسعارنا حسب عرض سعر بعد تشخيص أهدافك وسوقك. اكتشف لكل خدمة ما يشمله العرض وما يغير الميزانية وصيغ المواكبة الممكنة.',

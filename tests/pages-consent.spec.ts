@@ -22,7 +22,7 @@ const DRAFTS = [
   '/fr/references',
   '/fr/realisations',
   '/fr/etudes-de-cas',
-  '/fr/tarifs',
+  '/fr/grille-tarifaire',
 ]
 
 for (const path of PUBLISHED)
@@ -136,6 +136,6 @@ test('sitemap : pages publiées incluses, brouillons exclus', async ({ request }
   const xml = await (await request.get('/sitemaps/pages.xml')).text()
   expect(xml).toContain('/fr/mentions-legales')
   expect(xml).toContain('/en/about')
-  expect(xml).not.toContain('/fr/tarifs')
+  expect(xml).not.toContain('/fr/grille-tarifaire')
   expect(xml).not.toContain('/fr/equipe')
 })

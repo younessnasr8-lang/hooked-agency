@@ -46,11 +46,11 @@ test('aperçu des brouillons locaux', async ({ page, browser }) => {
   const anon = await browser.newContext()
   const p2 = await anon.newPage()
   expect((await p2.goto('/fr/agence-de-communication-rabat'))?.status()).toBe(200)
-  expect((await p2.goto('/fr/tarifs'))?.status()).toBe(404)
-  const r2 = await p2.goto('/preview?url=/fr/tarifs')
+  expect((await p2.goto('/fr/grille-tarifaire'))?.status()).toBe(404)
+  const r2 = await p2.goto('/preview?url=/fr/grille-tarifaire')
   expect(r2?.status()).toBe(401)
   // Connecté : le brouillon Tarifs s'affiche en aperçu (Page Builder), avec « Sur devis »
-  await page.goto(`/preview?url=${encodeURIComponent('/fr/tarifs')}`)
+  await page.goto(`/preview?url=${encodeURIComponent('/fr/grille-tarifaire')}`)
   await expect(page.getByRole('status').filter({ hasText: 'non indexé' })).toBeVisible({
     timeout: 90_000,
   })

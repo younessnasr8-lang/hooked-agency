@@ -1,5 +1,27 @@
 # Changelog
 
+## 0.10.0 — 2026-12-10 (accueil, 25 guides, comparatifs, tarifs, P2, écosystème, QA)
+- **Vérification** des modules CRM, FAQ centrales, différenciation et maillage sur le HTML rendu : specs dédiées vertes, crawl des
+  liens internes (0 lien cassé), FAQPage sur 100 % des pages services, villes, locales et outils, similarité max 45 %.
+- **Page d’accueil** FR/EN/AR : H1 avec le mot-clé principal, présentation factuelle (réponse directe GEO), expertises,
+  génération de leads, SEO & GEO, villes, secteurs, méthode, technologies, références vérifiées, écosystème (outils, Academy,
+  Observatory, Insights), 6 FAQ + FAQPage, metas ≤ 160 caractères. Formulations « présence locale » retirées.
+- **25 guides × 3 langues** couvrant les 34 opportunités Keyword Planner (sujets identiques fusionnés pour éviter la cannibalisation),
+  sources officielles, FAQ, exemples, liens services et outils ; QA bloquante (longueurs, allégations, langue, slugs) ;
+  similarité max entre guides 2 %. Brouillons « à relire ».
+- **9 pages comparatives** (Page Builder) : agence SEO, agences de communication, SEO vs Google Ads, SEO vs GEO, Google Ads vs
+  Meta Ads, Shopify vs WooCommerce, agence SEO ou freelance, agence ou équipe interne, agence de leads B2B. Aucun classement,
+  aucun concurrent nommé. Brouillons.
+- **19 pages tarifs** `/fr/tarifs/<service>` + hub, « Sur devis » (aucun montant), prestations incluses, facteurs de budget,
+  formats d’accompagnement, livrables, exclusions, FAQ, Service/Offer JSON-LD, sitemap `pricing`, liens depuis les services.
+- **Matrice d’opportunités** Service × Ville × Secteur × Langue (`reports/opportunities-matrix.md/.csv`) à partir des fourchettes
+  Keyword Planner et des catégories d’annuaires ; **5 pages locales P2** FR/EN/AR en brouillon.
+- **Écosystème** : bloc « Pour aller plus loin » sur outils et guides (recherches du thème issues de l’Observatory si validé,
+  guides publiés liés, parcours Academy).
+- **Outils** : formules extraites en fonctions pures, 12 tests unitaires (cas limites, divisions par zéro → « — »).
+- **QA** : `scripts/qa-links.mjs` (liens sur HTML rendu), QA SEO des brouillons en aperçu (cookie de draft mode), copie de base
+  `scripts/qa-db-clone.sh` pour tester le build de production. Suite Playwright complète verte, build OK.
+
 ## 0.9.0 — 2026-12-10 (CRM, FAQ centrales, Casablanca, outils gratuits, Academy, Observatory)
 - **CRM complet** : pipeline (nouveau → gagné / perdu / spam), score transparent et grade, canal d'acquisition, attribution
   automatique au commercial le moins chargé, journal d'activité, délais (première réponse, qualification, clôture), tâches

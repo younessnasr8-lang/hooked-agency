@@ -134,6 +134,11 @@ export function Footer({
                   </Link>
                 </li>
                 <li>
+                  <Link href={systemPath(locale, 'pricing')} className="hover:text-white">
+                    {t.pricingPage.navLabel}
+                  </Link>
+                </li>
+                <li>
                   <Link href={systemPath(locale, 'academy')} className="hover:text-white">
                     {t.academy.name}
                   </Link>

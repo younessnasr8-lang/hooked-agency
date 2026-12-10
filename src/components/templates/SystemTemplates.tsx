@@ -99,6 +99,14 @@ export async function ServicesIndexTemplate({ locale }: { locale: Locale }) {
             </section>
           )
         })}
+        <p className="text-center">
+          <Link
+            href={systemPath(locale, 'pricing')}
+            className="font-semibold text-violet hover:underline"
+          >
+            {t.pricingPage.hubTitle}
+          </Link>
+        </p>
       </div>
       <CTABand locale={locale} />
     </>

@@ -1,5 +1,19 @@
 # Progression — 10 décembre 2026 (v0.8.0)
 
+## v0.10.0
+| Fonctionnalité | Statut |
+| --- | --- |
+| Vérification CRM / FAQ / différenciation / maillage (HTML rendu) | Terminée et testée |
+| Page d’accueil complète FR/EN/AR | Terminée et testée (staging) |
+| 25 guides × 3 langues (34 opportunités KP) | En attente de validation (brouillons) |
+| 9 comparatifs × 3 langues | En attente de validation (brouillons) |
+| 19 pages tarifs + hub (« Sur devis ») | Terminée et testée (staging) — montants en attente de validation |
+| Matrice Service × Ville × Secteur × Langue | Terminée (reports/opportunities-matrix.md) |
+| 5 pages locales P2 | En attente de validation (brouillons) |
+| Écosystème outils ↔ guides ↔ Academy ↔ Observatory | Terminée et testée |
+| Tests unitaires des outils | Terminée (12 tests) |
+| Hébergement / VPS | Reporté à la fin (décision client) |
+
 ## v0.9.0
 | Fonctionnalité | Statut |
 | --- | --- |

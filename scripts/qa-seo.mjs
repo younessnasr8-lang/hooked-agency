@@ -45,7 +45,7 @@ const jaccard = (a, b) => {
 }
 
 async function audit(path, draft) {
-  const res = await fetch(BASE + enc(path), { headers: draft && COOKIE ? { cookie: COOKIE } : {}, redirect: 'manual' })
+  const res = await fetch(BASE + enc(path), { headers: draft && COOKIE ? { cookie: COOKIE, origin: process.env.QA_ORIGIN || BASE } : {}, redirect: 'manual' })
   const r = { path, draft, status: res.status, issues: [], warnings: [] }
   if (res.status !== 200) {
     r.issues.push(`statut ${res.status}`)
