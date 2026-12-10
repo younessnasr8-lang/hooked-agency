@@ -1,5 +1,30 @@
 # Changelog
 
+## 0.8.0 — 2026-12-10 (Page Builder complet, maillage dans les templates, villes, services, secteurs, blog, Intelligence)
+- **Garde anti-dépublication** (`src/lib/publishGuard.ts`) sur toutes les collections à brouillons : une mise à jour non-brouillon
+  d'une page publiée reste publiée ; dépublier exige `_status: 'draft'` explicite. Tests : `npm run test:publish-guard` (reproduit
+  l'incident et échoue si la garde est retirée) et `npm run check:published` (aucune page publiée perdue par rapport à la référence).
+- **Page Builder** : modèles réutilisables (`page-templates`, 5 modèles FR/EN/AR : page secteur, comparatif, landing Ads,
+  service × secteur, page légale), « Créer depuis un modèle », « Enregistrer comme modèle », duplication (slug suffixé, copie en brouillon).
+- **Internal Linking Engine dans les templates** service, service × ville, ville et secteur : liens désactivés masqués, ancres manuelles
+  appliquées, liens restants ajoutés (« À découvrir aussi »).
+- **9 titres** restants corrigés (SEO, GEO, SEO Casablanca, Google Ads Casablanca) — 21 pages × 3 langues optimisées au total.
+- **6 villes différenciées** : contexte enrichi, enjeux, approche par secteur, mode de travail (sans bureau local), FAQ locales
+  (recommandation 80–180 mots). Plus aucune page ville au-dessus de 50 % de similarité.
+- **7 services** complétés en FR/EN/AR (360°, TikTok Ads, LinkedIn Ads, community management, influence, leads B2B, automatisation),
+  en brouillon « à relire » après QA automatique ; aperçu avec bandeau.
+- **8 pages secteurs** FR/EN/AR (route, template, JSON-LD, FAQ, services recommandés, maillage, menu, sitemap) activables par la case
+  « Page secteur en ligne ».
+- **Blog Hooked Insights** : index, 18 catégories, pages catégories (noindex si vides), article avec sommaire, auteur, dates, sources,
+  FAQ, CTA, services associés, BlogPosting ; sitemap `blog` ; articles associés sur les pages services. 2 articles commerciaux complets
+  FR/EN/AR (choisir une agence, coût d'une agence) et 34 guides en brouillon issus du Keyword Planner.
+- **SEO & GEO Intelligence** (`/admin/intelligence`) : contenus, mots-clés, opportunités, Google / Bing, GEO (API et manuel séparés),
+  Core Web Vitals, maillage, annuaires concurrents, intégrations (statut, quota, dernière synchro, erreurs, volume, coût).
+  Import CSV Search Console / Bing ; connecteurs GSC (compte de service), Bing, PageSpeed ; suivi GEO par API (OpenAI, Gemini, Perplexity,
+  Claude) bloqué sans `GEO_API_ENABLED=true`. Journal `integration-runs`.
+- Tests : publication-garde, maillage (désactivation / ancre manuelle), Page Builder (modèles, duplication), secteurs, blog,
+  Intelligence ; test unitaire de l'analyse des réponses IA.
+
 ## 0.7.0 — 2026-12-10 (Phase 1 : conformité, Page Builder, tracking, déploiement)
 - Informations officielles (HOOKED DIGITAL SARL, Technopark bureau 462, +212 666 755 105, contact@…, RC / ICE / IF / CNSS, fondateur)
   centralisées dans les Paramètres du site et utilisées partout (pied de page, contact, mentions légales, JSON-LD Organization).

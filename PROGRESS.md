@@ -1,4 +1,24 @@
-# Progression — 10 décembre 2026 (v0.7.0)
+# Progression — 10 décembre 2026 (v0.8.0)
+
+## v0.8.0
+| Fonctionnalité | Statut |
+| --- | --- |
+| Garde anti-dépublication + tests de régression | Terminée et testée |
+| Page Builder : modèles réutilisables, duplication, enregistrer comme modèle | Terminée et testée |
+| Moteur de maillage intégré aux templates (service, local, ville, secteur) | Terminée et testée |
+| 9 titres restants | Terminée et testée (publiés) |
+| Différenciation des 6 villes FR/EN/AR | Terminée et testée (publiée en staging) |
+| 7 services manquants FR/EN/AR | En attente de validation (brouillons QA) |
+| 8 pages secteurs FR/EN/AR | En attente de validation (désactivées, aperçu) |
+| Blog Hooked Insights (module) | Terminée et testée |
+| 2 articles commerciaux FR/EN/AR | En attente de validation |
+| 34 guides | À développer (plans en brouillon, rédaction à faire) |
+| SEO & GEO Intelligence (tableau de bord, imports, connecteurs) | Terminée et testée — en attente des accès API |
+| Suivi GEO par API | Terminée — bloquée sans autorisation de dépense |
+| PageSpeed / Core Web Vitals | Terminée — en attente du staging en ligne |
+| Accès et configurations | Voir ACCESS-CHECKLIST.md |
+
+## v0.7.0
 
 ## v0.7.0 — Phase 1 (infrastructure et conformité) + début des phases 2 et 3
 | Fonctionnalité | Statut |

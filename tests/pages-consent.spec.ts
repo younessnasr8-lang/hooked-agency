@@ -100,6 +100,8 @@ test('suivi des clics WhatsApp / téléphone dans le dataLayer', async ({ page, 
   ])
   await page.goto('/fr/contact')
   await expect(page.getByRole('dialog')).toHaveCount(0)
+  // Attendre l'hydratation (le gestionnaire de clics est posé avec la mise à jour du consentement)
+  await page.waitForFunction(() => JSON.stringify((window as unknown as { dataLayer?: unknown[] }).dataLayer ?? []).includes('"update"'))
   await page.evaluate(() =>
     document
       .querySelectorAll('a[href^="https://wa.me"]')
