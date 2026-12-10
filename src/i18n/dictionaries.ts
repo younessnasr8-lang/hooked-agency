@@ -57,6 +57,7 @@ const fr = {
   },
   common: {
     trustedBy: 'Ils nous font confiance',
+    alsoExplore: 'À découvrir aussi',
     learnMore: 'En savoir plus',
     seeCase: 'Voir l’étude complète',
     caseStudy: 'Étude de cas',
@@ -330,6 +331,7 @@ const en: Dict = {
   },
   common: {
     trustedBy: 'They trust us',
+    alsoExplore: 'Explore more',
     learnMore: 'Learn more',
     seeCase: 'Read the case study',
     caseStudy: 'Case study',
@@ -595,6 +597,7 @@ const ar: Dict = {
   },
   common: {
     trustedBy: 'يثقون بنا',
+    alsoExplore: 'اكتشف أيضا',
     learnMore: 'اعرف المزيد',
     seeCase: 'اقرأ دراسة الحالة',
     caseStudy: 'دراسة حالة',

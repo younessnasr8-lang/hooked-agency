@@ -1,3 +1,5 @@
+import { linkPolicy } from '@/lib/linking'
+import { RelatedLinks } from '../sections/RelatedLinks'
 import Link from 'next/link'
 import { ArrowRight, CheckCircle2, ExternalLink, MapPin, Quote } from 'lucide-react'
 import type { Locale } from '@/i18n/config'
@@ -117,18 +119,41 @@ export async function ServiceTemplate({
       }
     })
 
+  // Internal Linking Engine : liens désactivés masqués, ancres manuelles appliquées, liens restants ajoutés
+  const node = local
+    ? { collection: 'local-services' as const, id: local.doc.id }
+    : { collection: 'services' as const, id: service.id }
+  const policy = await linkPolicy(locale, node)
   // Blocs 19 & 20 — maillage local (pages publiées uniquement)
-  const sameCity = pagesOfCity.filter((p) => p.id !== local?.doc.id)
-  const otherCitiesLocal = pagesOfService.filter((p) => p.id !== local?.doc.id)
+  const sameCity = pagesOfCity.filter(
+    (p) => p.id !== local?.doc.id && !policy.isDisabled('local-services', p.id),
+  )
+  const otherCitiesLocal = pagesOfService.filter(
+    (p) => p.id !== local?.doc.id && !policy.isDisabled('local-services', p.id),
+  )
   const localByCity = new Map(pagesOfService.map((p) => [idOf(p.city as number), p]))
 
   const related =
     (
       service.relatedServices?.filter((s) => typeof s === 'object') as Service[] | undefined
     )?.filter((s) => s._status !== 'draft') ?? []
-  const relatedList = related.length
-    ? related
-    : allServices.filter((s) => s.category === service.category && s.id !== service.id).slice(0, 3)
+  const relatedList = (
+    related.length
+      ? related
+      : allServices
+          .filter((s) => s.category === service.category && s.id !== service.id)
+          .slice(0, 3)
+  ).filter((s) => !policy.isDisabled('services', s.id))
+  const shownHrefs = [
+    path,
+    pagePath(locale, service.slug),
+    ...(local ? [pagePath(locale, local.city.slug)] : []),
+    ...sameCity.map((p) => pagePath(locale, p.slug)),
+    ...pagesOfService.map((p) => pagePath(locale, p.slug)),
+    ...cities.map((c) => pagePath(locale, c.slug)),
+    ...relatedList.map((s) => pagePath(locale, s.slug)),
+  ]
+  const extraLinks = await policy.extra(shownHrefs)
   const serviceSectors =
     (service.sectors?.filter((x) => typeof x === 'object') as Sector[] | undefined) ?? []
   const faqs = local?.doc.faqs?.length ? local.doc.faqs : service.faqs
@@ -175,7 +200,8 @@ export async function ServiceTemplate({
           <Breadcrumbs
             items={crumbs.map((c, i) => ({
               name: c.name,
-              href: i < crumbs.length - 1 && !(local && i === 1 && !parentLive) ? c.path : undefined,
+              href:
+                i < crumbs.length - 1 && !(local && i === 1 && !parentLive) ? c.path : undefined,
             }))}
           />
         }
@@ -545,7 +571,7 @@ export async function ServiceTemplate({
                   href={pagePath(locale, p.slug)}
                   className="inline-block rounded-full border border-violet/40 px-4 py-2 text-sm font-medium text-violet hover:bg-violet hover:text-white"
                 >
-                  {p.h1}
+                  {policy.anchorFor('local-services', p.id) ?? p.h1}
                 </Link>
               </li>
             ))}
@@ -582,14 +608,17 @@ export async function ServiceTemplate({
               {cities
                 .filter((c) => c.id !== city?.id)
                 .map((c) => {
-                  const lp = localByCity.get(c.id)
+                  const lp0 = localByCity.get(c.id)
+                  const lp = lp0 && !policy.isDisabled('local-services', lp0.id) ? lp0 : undefined
                   return (
                     <li key={c.id}>
                       <Link
                         href={pagePath(locale, lp ? lp.slug : c.slug)}
                         className={`inline-block rounded-full px-4 py-2 text-sm text-white ${lp ? 'bg-violet hover:bg-violet-light' : 'glass hover:bg-white/15'}`}
                       >
-                        {lp ? lp.h1 : t.city.eyebrow(c.name)}
+                        {lp
+                          ? (policy.anchorFor('local-services', lp.id) ?? lp.h1)
+                          : t.city.eyebrow(c.name)}
                       </Link>
                     </li>
                   )
@@ -632,6 +661,8 @@ export async function ServiceTemplate({
           </ul>
         </section>
       )}
+
+      <RelatedLinks title={t.common.alsoExplore} links={extraLinks} />
 
       {/* Bloc 22 — FAQ */}
       {show('faq') && <FAQ locale={locale} faqs={faqs} />}

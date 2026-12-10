@@ -408,3 +408,40 @@ export async function analyseLinks(payload: Payload) {
     ),
   }
 }
+
+/**
+ * Politique de liens d'une page pour les templates (service, service × ville, ville) :
+ * - `isDisabled(collection, id)` : lien désactivé dans le CMS → le template ne l'affiche pas ;
+ * - `anchorFor(collection, id)` : ancre modifiée à la main (statut « manuel ») ;
+ * - `extra(excludeHrefs)` : liens actifs du moteur que le template n'affiche pas déjà (section « À découvrir aussi »).
+ */
+export async function linkPolicy(locale: Locale, node: Node) {
+  const payload = await getPayloadClient()
+  const res = await payload.find({
+    collection: 'internal-links',
+    depth: 0,
+    limit: 200,
+    pagination: false,
+    overrideAccess: true,
+    where: { and: [{ sourceKey: { equals: keyOf(node) } }, { language: { equals: locale } }] },
+  })
+  const rows = res.docs as unknown as {
+    targetKey: string
+    anchor: string
+    status: string
+    score?: number
+  }[]
+  const disabled = new Set(rows.filter((r) => r.status === 'disabled').map((r) => r.targetKey))
+  const manual = new Map(
+    rows.filter((r) => r.status === 'manual').map((r) => [r.targetKey, r.anchor]),
+  )
+  return {
+    isDisabled: (collection: Node['collection'], id: number) => disabled.has(`${collection}:${id}`),
+    anchorFor: (collection: Node['collection'], id: number) => manual.get(`${collection}:${id}`),
+    extra: async (excludeHrefs: string[], limit = 6) => {
+      const all = await autoLinksFor(locale, node, 30)
+      const ex = new Set(excludeHrefs.map((h) => decodeURI(h)))
+      return all.filter((l) => !ex.has(decodeURI(l.href))).slice(0, limit)
+    },
+  }
+}

@@ -1,3 +1,5 @@
+import { linkPolicy } from '@/lib/linking'
+import { RelatedLinks } from '../sections/RelatedLinks'
 import Link from 'next/link'
 import { CalendarCheck, MessageCircle, Receipt } from 'lucide-react'
 import type { Locale } from '@/i18n/config'
@@ -45,6 +47,13 @@ export async function CityTemplate({ locale, city }: { locale: Locale; city: Cit
       getLocalServicesForCity(locale, city.id),
       getServices(locale),
     ])
+  const policy = await linkPolicy(locale, { collection: 'cities', id: city.id })
+  const extraLinks = await policy.extra([
+    pagePath(locale, city.slug),
+    ...cities.map((c) => pagePath(locale, c.slug)),
+    ...localServices.map((l) => pagePath(locale, l.slug)),
+    ...featured.map((s) => pagePath(locale, s.slug)),
+  ])
   const sectors = (city.sectors?.filter((s) => typeof s === 'object') as Sector[] | undefined)
     ?.length
     ? (city.sectors as Sector[])
@@ -161,7 +170,12 @@ export async function CityTemplate({ locale, city }: { locale: Locale; city: Cit
       <CaseStudyBanner locale={locale} study={cases[0]} />
       <MethodSteps locale={locale} />
       <WhyHooked locale={locale} city={city.name} />
-      <ExploreLinks locale={locale} cities={cities} currentCityId={city.id} />
+      <ExploreLinks
+        locale={locale}
+        cities={cities.filter((c) => !policy.isDisabled('cities', c.id))}
+        currentCityId={city.id}
+      />
+      <RelatedLinks title={t.common.alsoExplore} links={extraLinks} />
       <FAQ locale={locale} faqs={city.faqs} />
 
       <section
