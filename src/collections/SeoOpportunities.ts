@@ -1,6 +1,7 @@
 import type { CollectionConfig, PayloadRequest } from 'payload'
 import { hasRole, type Role } from '../access/roles'
 import { syncOpportunities } from '../lib/keywords/opportunities'
+import { createDraftFromOpportunity } from '../lib/keywords/drafts'
 
 const canSeo = ({ req }: { req: PayloadRequest }) =>
   hasRole(req.user as { roles?: Role[] }, 'admin', 'seo', 'analyst', 'editor')
@@ -340,109 +341,10 @@ export const SeoOpportunities: CollectionConfig = {
       handler: async (req) => {
         if (!hasRole(req.user as { roles?: Role[] }, 'admin', 'seo'))
           return Response.json({ error: 'Accès refusé' }, { status: 403 })
-        const id = Number(req.routeParams?.id)
-        const o = (await req.payload.findByID({
-          collection: 'seo-opportunities',
-          id,
-          depth: 0,
-          overrideAccess: true,
-        })) as unknown as {
-          id: number
-          kind: string
-          status: string
-          language: 'fr' | 'en' | 'ar'
-          service?: number
-          city?: number
-          recommendedUrl?: string
-          h1?: string
-          seoTitle?: string
-          metaDescription?: string
-          outline?: { h2: string; h3?: string }[]
-          secondaryText?: string
-          primaryKeywordText?: string
-          internalLinks?: { url: string; anchor: string }[]
-          localServiceDraft?: number
-        }
-        if (o.kind !== 'new-local-page' || !o.service || !o.city)
-          return Response.json(
-            {
-              error:
-                'Seules les opportunités « Nouvelle page service × ville » créent un brouillon.',
-            },
-            { status: 400 },
-          )
-        if (o.status !== 'validated' && o.status !== 'draft-created')
-          return Response.json({ error: 'Validez d’abord l’opportunité.' }, { status: 400 })
-        if (o.localServiceDraft) return Response.json({ id: o.localServiceDraft, existed: true })
-        const exists = await req.payload.find({
-          collection: 'local-services',
-          depth: 0,
-          limit: 1,
-          draft: true,
-          overrideAccess: true,
-          where: { and: [{ service: { equals: o.service } }, { city: { equals: o.city } }] },
-        })
-        let draftId = exists.docs[0]?.id as number | undefined
-        const brief = [
-          `Mot-clé principal : ${o.primaryKeywordText}`,
-          '',
-          'Plan :',
-          ...(o.outline ?? []).map((x) => `H2 ${x.h2}${x.h3 ? `\n   H3 ${x.h3}` : ''}`),
-          '',
-          'Mots-clés secondaires :',
-          o.secondaryText ?? '',
-          '',
-          'Liens internes :',
-          ...(o.internalLinks ?? []).map((l) => `${l.anchor} → ${l.url}`),
-        ].join('\n')
-        if (!draftId) {
-          const [svc, city] = await Promise.all([
-            req.payload.findByID({
-              collection: 'services',
-              id: o.service,
-              locale: 'fr',
-              depth: 0,
-              draft: true,
-              overrideAccess: true,
-            }),
-            req.payload.findByID({
-              collection: 'cities',
-              id: o.city,
-              locale: 'fr',
-              depth: 0,
-              overrideAccess: true,
-            }),
-          ])
-          const slug = (o.recommendedUrl ?? '').split('/').pop() || `${svc.slug}-${city.slug}`
-          const doc = await req.payload.create({
-            collection: 'local-services',
-            locale: o.language,
-            draft: true,
-            overrideAccess: true,
-            data: {
-              internalName: `${svc.title} × ${city.name} (${o.language.toUpperCase()})`,
-              service: o.service,
-              city: o.city,
-              slug,
-              h1: o.h1,
-              intro: '',
-              localContent: '',
-              qualityChecked: false,
-              review: 'todo',
-              editorialBrief: brief,
-              seo: { title: o.seoTitle, description: o.metaDescription },
-              _status: 'draft',
-            } as never,
-          })
-          draftId = doc.id as number
-        }
-        await req.payload.update({
-          collection: 'seo-opportunities',
-          id,
-          overrideAccess: true,
-          data: { status: 'draft-created', localServiceDraft: draftId } as never,
-        })
-        return Response.json({ id: draftId, existed: Boolean(exists.docs[0]) })
+        const res = await createDraftFromOpportunity(req.payload, Number(req.routeParams?.id))
+        return 'error' in res
+          ? Response.json({ error: res.error }, { status: 400 })
+          : Response.json(res)
       },
     },
     {

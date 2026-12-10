@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.1 — 2026-12-10 (validation P1)
+- 74 opportunités P1 validées par la direction ; 109 questions GEO ajoutées au suivi des prompts IA (origine « suggérée »).
+- 7 brouillons de pages service × ville créés (SEO Tanger / Rabat, web Rabat / Marrakech, communication Agadir / Marrakech / Rabat) :
+  H1, title, meta et brief éditorial ; intro et contenu local à rédiger ; non publiés, `qualityChecked` à faux.
+- `src/lib/keywords/drafts.ts` (logique partagée bouton + script), `scripts/validate-opportunities.ts`.
+
 ## 0.5.0 — 2026-12-10 (base Keyword Planner + Opportunity Engine)
 - Import de la base Keyword Planner consolidée : 22 255 mots-clés (FR 8 647, EN 11 548, AR 2 060), sans doublon ;
   volumes en tranches (statut « Tranche »), enchères basse / haute, variations 3 mois / 1 an, fichier d'origine.

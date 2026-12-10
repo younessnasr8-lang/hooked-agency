@@ -32,7 +32,8 @@
 ## En attente de la direction
 - Téléphone officiel (identique à Google Business Profile) · droits de publication des 17 références
 - Validation de la grille tarifaire · photos (équipe, bureau, villes, secteurs) · relecture FR/EN/AR
-- Validation des opportunités P1 dans « Opportunités SEO / GEO » (statut Proposée → Validée)
+- Rédiger le contenu local réel des 7 brouillons validés (Local services, statut brouillon), puis relecture et mise en ligne
+- Validation des opportunités P2 (98 opportunités encore « Proposée »)
 - Confirmer la zone utilisée dans Keyword Planner (Maroc) ; exports par ville si possible (volumes locaux plus fins)
 
 ## En cours / restant

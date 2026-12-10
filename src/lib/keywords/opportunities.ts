@@ -427,6 +427,8 @@ export async function computeOpportunities(payload: Payload): Promise<Opportunit
       const share = head.length ? head.filter((w) => n.includes(w)).length / head.length : 0
       const agency = /\b(agence|agency|societe|company)\b|وكالة|شركة/.test(n) ? 0.3 : 0
       const local = cityTok && n.includes(cityTok) ? 0.5 : 0
+      // Forme naturelle du libellé (« agence de communication » plutôt que « communication agence »)
+      const natural = n.includes(normalizeKw(label)) ? 0.2 : 0
       const penalty = /freelance|gratuit|\bfree\b|\bjobs?\b|c est quoi|definition/.test(n) ? 0.1 : 1
       // Terme distinctif d'un autre service (« … et production audiovisuelle » sur la page communication) ou mot répété
       const foreign = [
@@ -442,7 +444,7 @@ export async function computeOpportunities(payload: Payload): Promise<Opportunit
       const repeated = new Set(words).size < words.length
       return (
         ((k.volume ?? 0) + 1) *
-        (1 + share + agency + local) *
+        (1 + share + agency + local + natural) *
         penalty *
         (foreign ? 0.4 : 1) *
         (repeated ? 0.4 : 1)
