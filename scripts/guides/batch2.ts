@@ -262,7 +262,7 @@ An architecture firm in Tangier holds a half-day shoot. List: portraits of the t
   },
   {
     key: 'gestion-reseaux-sociaux',
-    opps: [68, 191],
+    opps: [68, 191, 15],
     category: 'social',
     services: [104, 119],
     tools: ['engagement-rate', 'utm', 'whatsapp-link'],

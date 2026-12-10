@@ -19,8 +19,9 @@ import { BATCH1 } from './guides/batch1'
 import { BATCH2 } from './guides/batch2'
 import { BATCH3 } from './guides/batch3'
 import { BATCH4 } from './guides/batch4'
+import { BATCH5 } from './guides/batch5'
 
-export const GUIDES: Guide[] = [...BATCH1, ...BATCH2, ...BATCH3, ...BATCH4]
+export const GUIDES: Guide[] = [...BATCH1, ...BATCH2, ...BATCH3, ...BATCH4, ...BATCH5]
 
 const LOCS: Loc[] = ['fr', 'en', 'ar']
 const words = (s: string) => s.trim().split(/\s+/).length
