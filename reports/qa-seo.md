@@ -1,0 +1,101 @@
+# Contrôle qualité SEO — 2026-12-10T07:13
+
+108 pages (21 brouillons en aperçu) · 14 avec erreurs · 53 avec avertissements · 0 indexables
+
+## Erreurs
+- /en/seo-agency-tangier (brouillon) : hreflang : la page ne se référence pas elle-même
+- /en/seo-agency-rabat (brouillon) : hreflang : la page ne se référence pas elle-même
+- /en/web-development-rabat (brouillon) : hreflang : la page ne se référence pas elle-même
+- /en/web-development-marrakech (brouillon) : hreflang : la page ne se référence pas elle-même
+- /en/communication-agency-agadir (brouillon) : hreflang : la page ne se référence pas elle-même
+- /en/communication-agency-marrakech (brouillon) : hreflang : la page ne se référence pas elle-même
+- /en/communication-agency-rabat (brouillon) : hreflang : la page ne se référence pas elle-même
+- /ar/وكالة-سيو-طنجة (brouillon) : hreflang : la page ne se référence pas elle-même
+- /ar/وكالة-سيو-الرباط (brouillon) : hreflang : la page ne se référence pas elle-même
+- /ar/تصميم-المواقع-الرباط (brouillon) : hreflang : la page ne se référence pas elle-même
+- /ar/تصميم-المواقع-مراكش (brouillon) : hreflang : la page ne se référence pas elle-même
+- /ar/وكالة-التواصل-أكادير (brouillon) : hreflang : la page ne se référence pas elle-même
+- /ar/وكالة-التواصل-مراكش (brouillon) : hreflang : la page ne se référence pas elle-même
+- /ar/وكالة-التواصل-الرباط (brouillon) : hreflang : la page ne se référence pas elle-même
+
+## Avertissements
+- /fr : meta 175 car. ; contenu court (258 mots)
+- /en : contenu court (220 mots)
+- /ar : meta 173 car. ; contenu court (198 mots)
+- /fr/devis : contenu court (118 mots)
+- /en/quote : contenu court (111 mots)
+- /ar/طلب-عرض-سعر : meta 59 car. ; contenu court (100 mots)
+- /fr/services : contenu court (220 mots)
+- /en/services : contenu court (191 mots)
+- /ar/خدمات : contenu court (170 mots)
+- /fr/villes : contenu court (168 mots)
+- /en/cities : contenu court (141 mots)
+- /ar/المدن : contenu court (116 mots)
+- /fr/agence-de-communication : title long (90) ; meta 172 car. ; contenu à 59 % similaire à /fr/agence-de-communication-casablanca
+- /en/communication-agency : title long (84) ; contenu à 59 % similaire à /en/communication-agency-casablanca
+- /ar/وكالة-التواصل : title long (74) ; contenu à 57 % similaire à /ar/وكالة-التواصل-الدار-البيضاء
+- /ar/وكالة-إعلانات-جوجل : meta 65 car.
+- /ar/وكالة-سيو : title long (77)
+- /fr/agence-geo : title long (74)
+- /en/geo-agency : title long (67)
+- /ar/وكالة-الظهور-في-الذكاء-الاصطناعي : title long (69)
+- /fr/gestion-reseaux-sociaux : title long (66) ; contenu à 53 % similaire à /fr/production-video-ugc
+- /en/social-media-management : contenu à 54 % similaire à /en/video-production-ugc
+- /ar/إدارة-وسائل-التواصل : meta 50 car. ; contenu à 51 % similaire à /ar/إنتاج-الفيديو
+- /en/website-design : meta 69 car.
+- /ar/تصميم-المواقع : meta 64 car.
+- /fr/agence-shopify : contenu à 51 % similaire à /fr/data-analytics-tracking
+- /en/shopify-agency : contenu à 53 % similaire à /en/data-analytics-tracking
+- /ar/وكالة-شوبيفاي : meta 56 car. ; contenu à 52 % similaire à /ar/تحليل-البيانات
+- /fr/agence-e-commerce : title long (91)
+- /en/ecommerce-agency : title long (78)
+- /ar/وكالة-التجارة-الإلكترونية : title long (80)
+- /en/video-production-ugc : meta 60 car.
+- /ar/إنتاج-الفيديو : meta 67 car.
+- /ar/الهوية-البصرية : meta 57 car.
+- /fr/agence-intelligence-artificielle : title long (97)
+- /en/ai-agency : title long (72)
+- /ar/وكالة-الذكاء-الاصطناعي : title long (84)
+- /fr/agence-marketing-rabat : contenu à 53 % similaire à /fr/agence-marketing-tanger ; contenu à 51 % similaire à /fr/agence-marketing-agadir ; contenu à 51 % similaire à /fr/agence-marketing-dakhla
+- /en/marketing-agency-rabat : contenu à 51 % similaire à /en/marketing-agency-tangier ; contenu à 51 % similaire à /en/marketing-agency-dakhla
+- /ar/وكالة-تسويق-الرباط : meta 57 car.
+- /fr/agence-marketing-tanger : contenu à 52 % similaire à /fr/agence-marketing-agadir ; contenu à 51 % similaire à /fr/agence-marketing-dakhla
+- /en/marketing-agency-tangier : contenu à 51 % similaire à /en/marketing-agency-dakhla
+- /ar/وكالة-تسويق-طنجة : meta 59 car.
+- /fr/agence-marketing-agadir : contenu à 52 % similaire à /fr/agence-marketing-dakhla
+- /en/marketing-agency-agadir : contenu à 51 % similaire à /en/marketing-agency-dakhla
+- /fr/creation-site-web-casablanca : title long (100)
+- /en/web-development-casablanca : title long (91)
+- /ar/تصميم-المواقع-الدار-البيضاء : title long (88)
+- /fr/agence-google-ads-casablanca : title long (87)
+- /en/google-ads-agency-casablanca : title long (90)
+- /ar/وكالة-إعلانات-جوجل-الدار-البيضاء : title long (81)
+- /fr/agence-seo-casablanca : title long (69)
+- /ar/وكالة-سيو-الدار-البيضاء : title long (91)
+
+## Paires de pages les plus proches (même langue)
+- 59 % : /fr/agence-de-communication ↔ /fr/agence-de-communication-casablanca
+- 59 % : /en/communication-agency ↔ /en/communication-agency-casablanca
+- 57 % : /ar/وكالة-التواصل ↔ /ar/وكالة-التواصل-الدار-البيضاء
+- 54 % : /en/social-media-management ↔ /en/video-production-ugc
+- 53 % : /fr/gestion-reseaux-sociaux ↔ /fr/production-video-ugc
+- 53 % : /en/shopify-agency ↔ /en/data-analytics-tracking
+- 53 % : /fr/agence-marketing-rabat ↔ /fr/agence-marketing-tanger
+- 52 % : /ar/وكالة-شوبيفاي ↔ /ar/تحليل-البيانات
+- 52 % : /fr/agence-marketing-tanger ↔ /fr/agence-marketing-agadir
+- 52 % : /fr/agence-marketing-agadir ↔ /fr/agence-marketing-dakhla
+- 51 % : /ar/إدارة-وسائل-التواصل ↔ /ar/إنتاج-الفيديو
+- 51 % : /fr/agence-shopify ↔ /fr/data-analytics-tracking
+- 51 % : /fr/agence-marketing-rabat ↔ /fr/agence-marketing-agadir
+- 51 % : /fr/agence-marketing-rabat ↔ /fr/agence-marketing-dakhla
+- 51 % : /en/marketing-agency-rabat ↔ /en/marketing-agency-tangier
+- 51 % : /en/marketing-agency-rabat ↔ /en/marketing-agency-dakhla
+- 51 % : /fr/agence-marketing-tanger ↔ /fr/agence-marketing-dakhla
+- 51 % : /en/marketing-agency-tangier ↔ /en/marketing-agency-dakhla
+- 51 % : /en/marketing-agency-agadir ↔ /en/marketing-agency-dakhla
+- 50 % : /en/digital-strategy ↔ /en/data-analytics-tracking
+- 50 % : /en/marketing-agency-rabat ↔ /en/marketing-agency-agadir
+- 50 % : /ar/وكالة-تسويق-الرباط ↔ /ar/وكالة-تسويق-طنجة
+- 50 % : /en/marketing-agency-tangier ↔ /en/marketing-agency-agadir
+- 49 % : /en/digital-strategy ↔ /en/shopify-agency
+- 49 % : /ar/استراتيجية-رقمية ↔ /ar/تحليل-البيانات

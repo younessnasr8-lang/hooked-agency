@@ -1,13 +1,25 @@
 import { cache } from 'react'
 import type { Where } from 'payload'
 import type { Locale } from '@/i18n/config'
-import type { CaseStudy, City, Client, Expert, LocalService, Post, Sector, Service, SiteSetting, Testimonial } from '@/payload-types'
+import type {
+  CaseStudy,
+  City,
+  Client,
+  Expert,
+  LocalService,
+  Post,
+  Sector,
+  Service,
+  SiteSetting,
+  Testimonial,
+} from '@/payload-types'
 import { CONTENT_PREVIEW, getPayloadClient } from './payload'
 import type { LocalizedSlug } from './urls'
 
 const published: Where = { _status: { equals: 'published' } }
 /** En production, seuls les contenus vérifiés sont visibles. En staging (CONTENT_PREVIEW), tout l’est. */
-const verifiedOnly = (): Where | undefined => (CONTENT_PREVIEW ? undefined : { verified: { equals: true } })
+const verifiedOnly = (): Where | undefined =>
+  CONTENT_PREVIEW ? undefined : { verified: { equals: true } }
 const and = (...w: (Where | undefined)[]): Where => ({ and: w.filter(Boolean) as Where[] })
 
 export const getSettings = cache(async (locale: Locale): Promise<SiteSetting> => {
@@ -15,62 +27,90 @@ export const getSettings = cache(async (locale: Locale): Promise<SiteSetting> =>
   return payload.findGlobal({ slug: 'site-settings', locale, depth: 1 })
 })
 
-export const getServices = cache(async (locale: Locale, featuredOnly = false): Promise<Service[]> => {
-  const payload = await getPayloadClient()
-  const res = await payload.find({
-    collection: 'services',
-    locale,
-    depth: 0,
-    limit: 200,
-    sort: 'order',
-    where: and(published, featuredOnly ? { featured: { equals: true } } : undefined),
-  })
-  return res.docs
-})
+export const getServices = cache(
+  async (locale: Locale, featuredOnly = false): Promise<Service[]> => {
+    const payload = await getPayloadClient()
+    const res = await payload.find({
+      collection: 'services',
+      locale,
+      depth: 0,
+      limit: 200,
+      sort: 'order',
+      where: and(published, featuredOnly ? { featured: { equals: true } } : undefined),
+    })
+    return res.docs
+  },
+)
 
 export const getCities = cache(async (locale: Locale): Promise<City[]> => {
   const payload = await getPayloadClient()
-  const res = await payload.find({ collection: 'cities', locale, depth: 1, limit: 100, sort: 'order', where: published })
+  const res = await payload.find({
+    collection: 'cities',
+    locale,
+    depth: 1,
+    limit: 100,
+    sort: 'order',
+    where: published,
+  })
   return res.docs
 })
 
 export const getSectors = cache(async (locale: Locale): Promise<Sector[]> => {
   const payload = await getPayloadClient()
-  const res = await payload.find({ collection: 'sectors', locale, depth: 1, limit: 100, sort: 'order', where: published })
+  const res = await payload.find({
+    collection: 'sectors',
+    locale,
+    depth: 1,
+    limit: 100,
+    sort: 'order',
+    where: published,
+  })
   return res.docs
 })
 
 export const getClients = cache(async (): Promise<Client[]> => {
   const payload = await getPayloadClient()
   // Production : uniquement les clients vérifiés ET dont les droits de publication sont accordés
-  const where: Where | undefined = CONTENT_PREVIEW ? undefined : and({ verified: { equals: true } }, { permission: { equals: 'granted' } })
-  const res = await payload.find({ collection: 'clients', depth: 1, limit: 24, sort: 'order', where })
-  return res.docs
-})
-
-export const getCaseStudies = cache(async (locale: Locale, cityId?: number, limit = 3): Promise<CaseStudy[]> => {
-  const payload = await getPayloadClient()
+  const where: Where | undefined = CONTENT_PREVIEW
+    ? undefined
+    : and({ verified: { equals: true } }, { permission: { equals: 'granted' } })
   const res = await payload.find({
-    collection: 'case-studies',
-    locale,
+    collection: 'clients',
     depth: 1,
-    limit,
-    where: and(published, verifiedOnly(), cityId ? { cities: { contains: cityId } } : undefined),
+    limit: 24,
+    sort: 'order',
+    where,
   })
   return res.docs
 })
 
-export const getCaseStudiesForService = cache(async (locale: Locale, serviceId: number, limit = 3): Promise<CaseStudy[]> => {
-  const payload = await getPayloadClient()
-  const res = await payload.find({
-    collection: 'case-studies',
-    locale,
-    depth: 1,
-    limit,
-    where: and(published, verifiedOnly(), { services: { contains: serviceId } }),
-  })
-  return res.docs
-})
+export const getCaseStudies = cache(
+  async (locale: Locale, cityId?: number, limit = 3): Promise<CaseStudy[]> => {
+    const payload = await getPayloadClient()
+    const res = await payload.find({
+      collection: 'case-studies',
+      locale,
+      depth: 1,
+      limit,
+      where: and(published, verifiedOnly(), cityId ? { cities: { contains: cityId } } : undefined),
+    })
+    return res.docs
+  },
+)
+
+export const getCaseStudiesForService = cache(
+  async (locale: Locale, serviceId: number, limit = 3): Promise<CaseStudy[]> => {
+    const payload = await getPayloadClient()
+    const res = await payload.find({
+      collection: 'case-studies',
+      locale,
+      depth: 1,
+      limit,
+      where: and(published, verifiedOnly(), { services: { contains: serviceId } }),
+    })
+    return res.docs
+  },
+)
 
 export const getExperts = cache(async (locale: Locale, serviceId: number): Promise<Expert[]> => {
   const payload = await getPayloadClient()
@@ -87,39 +127,56 @@ export const getExperts = cache(async (locale: Locale, serviceId: number): Promi
 
 export const getTestimonials = cache(async (locale: Locale, limit = 3): Promise<Testimonial[]> => {
   const payload = await getPayloadClient()
-  const res = await payload.find({ collection: 'testimonials', locale, depth: 0, limit, where: verifiedOnly() })
+  const res = await payload.find({
+    collection: 'testimonials',
+    locale,
+    depth: 0,
+    limit,
+    where: verifiedOnly(),
+  })
   return res.docs
 })
 
 export const getPosts = cache(async (locale: Locale, limit = 3): Promise<Post[]> => {
   const payload = await getPayloadClient()
-  const res = await payload.find({ collection: 'posts', locale, depth: 1, limit, sort: '-publishedAt', where: published })
-  return res.docs
-})
-
-export const getLocalServicesForCity = cache(async (locale: Locale, cityId: number): Promise<LocalService[]> => {
-  const payload = await getPayloadClient()
   const res = await payload.find({
-    collection: 'local-services',
+    collection: 'posts',
     locale,
-    depth: 0,
-    limit: 100,
-    where: and(published, { city: { equals: cityId } }),
+    depth: 1,
+    limit,
+    sort: '-publishedAt',
+    where: published,
   })
   return res.docs
 })
 
-export const getLocalServicesForService = cache(async (locale: Locale, serviceId: number): Promise<LocalService[]> => {
-  const payload = await getPayloadClient()
-  const res = await payload.find({
-    collection: 'local-services',
-    locale,
-    depth: 0,
-    limit: 100,
-    where: and(published, { service: { equals: serviceId } }),
-  })
-  return res.docs
-})
+export const getLocalServicesForCity = cache(
+  async (locale: Locale, cityId: number): Promise<LocalService[]> => {
+    const payload = await getPayloadClient()
+    const res = await payload.find({
+      collection: 'local-services',
+      locale,
+      depth: 0,
+      limit: 100,
+      where: and(published, { city: { equals: cityId } }),
+    })
+    return res.docs
+  },
+)
+
+export const getLocalServicesForService = cache(
+  async (locale: Locale, serviceId: number): Promise<LocalService[]> => {
+    const payload = await getPayloadClient()
+    const res = await payload.find({
+      collection: 'local-services',
+      locale,
+      depth: 0,
+      limit: 100,
+      where: and(published, { service: { equals: serviceId } }),
+    })
+    return res.docs
+  },
+)
 
 type Resolved =
   | { type: 'service'; doc: Service }
@@ -128,25 +185,40 @@ type Resolved =
   | null
 
 /** Résout un slug d’URL vers le document publié correspondant (service, ville, service × ville). */
-export const resolveSlug = cache(async (locale: Locale, slug: string): Promise<Resolved> => {
-  const payload = await getPayloadClient()
-  const where = and(published, { slug: { equals: slug } })
-  const [svc, city, local] = await Promise.all([
-    payload.find({ collection: 'services', locale, where, depth: 1, limit: 1 }),
-    payload.find({ collection: 'cities', locale, where, depth: 2, limit: 1 }),
-    payload.find({ collection: 'local-services', locale, where, depth: 2, limit: 1 }),
-  ])
-  if (svc.docs[0]) return { type: 'service', doc: svc.docs[0] }
-  if (city.docs[0]) return { type: 'city', doc: city.docs[0] }
-  if (local.docs[0]) return { type: 'local-service', doc: local.docs[0] }
-  return null
-})
+/** `preview` : aperçu des brouillons (draftMode activé par un utilisateur connecté), jamais indexé. */
+export const resolveSlug = cache(
+  async (locale: Locale, slug: string, preview = false): Promise<Resolved> => {
+    const payload = await getPayloadClient()
+    const where = preview ? { slug: { equals: slug } } : and(published, { slug: { equals: slug } })
+    const opts = preview ? { draft: true, overrideAccess: true } : {}
+    const [svc, city, local] = await Promise.all([
+      payload.find({ collection: 'services', locale, where, depth: 1, limit: 1, ...opts }),
+      payload.find({ collection: 'cities', locale, where, depth: 2, limit: 1, ...opts }),
+      payload.find({ collection: 'local-services', locale, where, depth: 2, limit: 1, ...opts }),
+    ])
+    if (svc.docs[0]) return { type: 'service', doc: svc.docs[0] }
+    if (city.docs[0]) return { type: 'city', doc: city.docs[0] }
+    if (local.docs[0]) return { type: 'local-service', doc: local.docs[0] }
+    return null
+  },
+)
 
 /** Slugs de toutes les langues pour un document (sert au hreflang et au sélecteur de langue). */
 export const getAllSlugs = cache(
-  async (collection: 'services' | 'cities' | 'local-services' | 'sectors', id: number): Promise<LocalizedSlug> => {
+  async (
+    collection: 'services' | 'cities' | 'local-services' | 'sectors',
+    id: number,
+    preview = false,
+  ): Promise<LocalizedSlug> => {
     const payload = await getPayloadClient()
-    const doc = await payload.findByID({ collection, id, locale: 'all', depth: 0, select: { slug: true } })
+    const doc = await payload.findByID({
+      collection,
+      id,
+      locale: 'all',
+      depth: 0,
+      select: { slug: true },
+      ...(preview ? { draft: true, overrideAccess: true } : {}),
+    })
     return (doc as unknown as { slug: LocalizedSlug }).slug
   },
 )
@@ -169,15 +241,26 @@ export async function getAllRoutableDocs() {
   )
   return results.flatMap((r, i) =>
     r.docs.map((d) => {
-      const doc = d as unknown as { slug: LocalizedSlug; updatedAt: string; seo?: { noindex?: Partial<Record<Locale, boolean>> | boolean } }
+      const doc = d as unknown as {
+        slug: LocalizedSlug
+        updatedAt: string
+        seo?: { noindex?: Partial<Record<Locale, boolean>> | boolean }
+      }
       return { collection: collections[i], slug: doc.slug, updatedAt: doc.updatedAt, seo: doc.seo }
     }),
   )
 }
 
 /** Redirection CMS pour un chemin donné (ex. /fr/ancien-slug). */
-export const findRedirect = cache(async (from: string): Promise<{ to: string; type?: string | null } | null> => {
-  const payload = await getPayloadClient()
-  const res = await payload.find({ collection: 'redirects', depth: 0, limit: 1, where: { from: { equals: from } } })
-  return res.docs[0] ?? null
-})
+export const findRedirect = cache(
+  async (from: string): Promise<{ to: string; type?: string | null } | null> => {
+    const payload = await getPayloadClient()
+    const res = await payload.find({
+      collection: 'redirects',
+      depth: 0,
+      limit: 1,
+      where: { from: { equals: from } },
+    })
+    return res.docs[0] ?? null
+  },
+)

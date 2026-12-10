@@ -203,8 +203,9 @@ export type Opportunity = {
     | 'complete-service-page'
     | 'content-guide'
     | 'sector-section'
+    | 'strategic'
   intent: string
-  primaryKeyword: number
+  primaryKeyword: number | null
   primaryKeywordText: string
   primaryVolumeRange: string | null
   secondaryKeywords: number[]
@@ -224,6 +225,7 @@ export type Opportunity = {
   score: number
   priority: '1' | '2' | '3'
   cannibalisation: string | null
+  strategicRationale?: string
 }
 
 const cut = (s: string, n: number) =>
@@ -616,11 +618,90 @@ export async function computeOpportunities(payload: Payload): Promise<Opportunit
     })
   }
 
+  // 5 bis. Opportunités stratégiques sans volume mesuré (décision de la direction : garder Dakhla et ne pas
+  //        négliger le GEO). Elles recommandent d'enrichir la page ville existante, pas de créer des pages.
+  const STRATEGIC: { city: string; sectors: Record<Loc, string>; services: string[] }[] = [
+    {
+      city: 'agence-marketing-dakhla',
+      sectors: {
+        fr: 'tourisme, investissement, immobilier et pêche',
+        en: 'tourism, investment, real estate and fishing',
+        ar: 'السياحة والاستثمار والعقار والصيد البحري',
+      },
+      services: [
+        '_general',
+        'agence-de-communication',
+        'agence-seo',
+        'creation-site-web',
+        'publicite-digitale',
+        'gestion-reseaux-sociaux',
+      ],
+    },
+  ]
+  for (const st of STRATEGIC) {
+    const c = ctx.city.find((x) => x.slug.fr === st.city)
+    if (!c) continue
+    for (const lang of ['fr', 'en', 'ar'] as Loc[])
+      for (const svcSlug of st.services) {
+        const s = svcSlug === '_general' ? undefined : ctx.svc.find((x) => x.slug.fr === svcSlug)
+        if (svcSlug !== '_general' && !s) continue
+        const already = out.some(
+          (o) => o.language === lang && o.city === c.id && (o.service ?? null) === (s?.id ?? null),
+        )
+        if (already) continue
+        const label = LABELS[svcSlug]?.[lang] ?? LABELS._general[lang]
+        const cityName = ctx.cityNames.get(c.id)?.[lang] ?? ''
+        const tr = T[lang]
+        const url = c.slug[lang] ? `/${lang}/${c.slug[lang]}` : null
+        out.push({
+          key: [lang, 'strategic', s?.id ?? 0, c.id, 0].join('|'),
+          language: lang,
+          service: s?.id ?? null,
+          city: c.id,
+          sector: null,
+          kind: 'strategic',
+          intent: 'local-commercial',
+          primaryKeyword: null,
+          primaryKeywordText: `${label} ${tr.in(cityName)}`.toLowerCase(),
+          primaryVolumeRange: null,
+          secondaryKeywords: [],
+          secondaryText: '',
+          keywordCount: 0,
+          measuredCount: 0,
+          demandIndex: 0,
+          cpcMax: null,
+          recommendedUrl: url,
+          pageExists: true,
+          seoTitle: cut(`${label} ${tr.in(cityName)} | Hooked Agency`, 60),
+          metaDescription: cut(tr.meta(label, cityName), 160),
+          h1: `${label} ${tr.in(cityName)}`,
+          outline: [
+            { h2: tr.local(cityName), h3: st.sectors[lang] },
+            { h2: tr.services(label, cityName) },
+            { h2: tr.faq },
+          ],
+          internalLinks: linkRecommendations(ctx, lang, s?.id ?? null, c.id, url),
+          geoPrompts: {
+            fr: `Quelle ${label.toLowerCase().startsWith('agence') ? label.toLowerCase() : `agence pour ${label.toLowerCase()}`} recommandes-tu ${tr.in(cityName)} ?`,
+            en: `Which ${label.toLowerCase()} would you recommend ${tr.in(cityName)}?`,
+            ar: `ما هي أفضل ${label} ${tr.in(cityName)}؟`,
+          }[lang],
+          score: 0,
+          priority: '3',
+          cannibalisation: null,
+          strategicRationale:
+            'Aucune demande mesurée par Keyword Planner (FR, EN, AR). Ville conservée dans l’architecture par décision de la direction : ' +
+            `marchés ${st.sectors.fr}. Action : enrichir la page ville existante (section dédiée, FAQ, informations locales réelles) et suivre ` +
+            'les questions GEO ; une page service × ville ne sera proposée que si une demande ou des signaux IA apparaissent.',
+        })
+      }
+  }
+
   // 6. Cannibalisation : deux groupes d'intention distincts envoyés vers la même URL
   const byUrl = new Map<string, Opportunity[]>()
   // (une section sectorielle complète la page parente : ce n'est pas un conflit)
   for (const o of out)
-    if (o.recommendedUrl && o.kind !== 'sector-section')
+    if (o.recommendedUrl && o.kind !== 'sector-section' && o.kind !== 'strategic')
       byUrl.set(o.recommendedUrl, [...(byUrl.get(o.recommendedUrl) ?? []), o])
   for (const [u, list] of byUrl)
     if (list.length > 1)

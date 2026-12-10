@@ -80,6 +80,8 @@ export interface Config {
     leads: Lead;
     keywords: Keyword;
     'seo-opportunities': SeoOpportunity;
+    competitors: Competitor;
+    'competitor-observations': CompetitorObservation;
     'ai-prompts': AiPrompt;
     'ai-observations': AiObservation;
     redirects: Redirect;
@@ -105,6 +107,8 @@ export interface Config {
     leads: LeadsSelect<false> | LeadsSelect<true>;
     keywords: KeywordsSelect<false> | KeywordsSelect<true>;
     'seo-opportunities': SeoOpportunitiesSelect<false> | SeoOpportunitiesSelect<true>;
+    competitors: CompetitorsSelect<false> | CompetitorsSelect<true>;
+    'competitor-observations': CompetitorObservationsSelect<false> | CompetitorObservationsSelect<true>;
     'ai-prompts': AiPromptsSelect<false> | AiPromptsSelect<true>;
     'ai-observations': AiObservationsSelect<false> | AiObservationsSelect<true>;
     redirects: RedirectsSelect<false> | RedirectsSelect<true>;
@@ -493,6 +497,44 @@ export interface LocalService {
    */
   directAnswer?: string | null;
   localContent: string;
+  /**
+   * Qui est Hooked, d’où elle intervient (Casablanca), ce qu’elle fait ici. Aucun bureau local fictif.
+   */
+  aboutHooked?: string | null;
+  /**
+   * Secteurs du tissu économique local et ce que Hooked y apporte. Ce ne sont pas des références clients.
+   */
+  localSectors?:
+    | {
+        title: string;
+        text?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Remplace les problématiques du service national.
+   */
+  localProblems?:
+    | {
+        title: string;
+        text?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Réponse concrète de Hooked à chaque problématique.
+   */
+  localSolutions?:
+    | {
+        title: string;
+        text?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Affichés seulement une fois publiés.
+   */
+  relatedArticles?: (number | Post)[] | null;
   faqs?:
     | {
         question: string;
@@ -522,6 +564,89 @@ export interface LocalService {
   updatedAt: string;
   createdAt: string;
   _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "posts".
+ */
+export interface Post {
+  id: number;
+  title: string;
+  /**
+   * Partie finale de l’URL, propre à chaque langue. Ne pas modifier après indexation sans créer de redirection 301.
+   */
+  slug: string;
+  category?: ('guide' | 'trends' | 'tips' | 'study') | null;
+  publishedAt?: string | null;
+  updatedOn?: string | null;
+  author?: (number | null) | User;
+  image?: (number | null) | Media;
+  excerpt?: string | null;
+  body?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  relatedServices?: (number | Service)[] | null;
+  /**
+   * Laisser vide pour utiliser les valeurs générées automatiquement.
+   */
+  seo?: {
+    title?: string | null;
+    description?: string | null;
+    primaryKeyword?: string | null;
+    secondaryKeywords?: string[] | null;
+    intent?: ('local-commercial' | 'commercial' | 'transactional' | 'informational') | null;
+    /**
+     * Exclut aussi la page du sitemap.
+     */
+    noindex?: boolean | null;
+    ogImage?: (number | null) | Media;
+  };
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "users".
+ */
+export interface User {
+  id: number;
+  name?: string | null;
+  roles?: ('super-admin' | 'admin' | 'seo' | 'editor' | 'translator' | 'sales' | 'analyst')[] | null;
+  jobTitle?: string | null;
+  bio?: string | null;
+  linkedin?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  email: string;
+  resetPasswordToken?: string | null;
+  resetPasswordExpiration?: string | null;
+  salt?: string | null;
+  hash?: string | null;
+  resetPasswordRequestedAt?: string | null;
+  loginAttempts?: number | null;
+  lockUntil?: string | null;
+  sessions?:
+    | {
+        id: string;
+        createdAt?: string | null;
+        expiresAt: string;
+      }[]
+    | null;
+  password?: string | null;
+  collection: 'users';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -659,89 +784,6 @@ export interface Expert {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "posts".
- */
-export interface Post {
-  id: number;
-  title: string;
-  /**
-   * Partie finale de l’URL, propre à chaque langue. Ne pas modifier après indexation sans créer de redirection 301.
-   */
-  slug: string;
-  category?: ('guide' | 'trends' | 'tips' | 'study') | null;
-  publishedAt?: string | null;
-  updatedOn?: string | null;
-  author?: (number | null) | User;
-  image?: (number | null) | Media;
-  excerpt?: string | null;
-  body?: {
-    root: {
-      type: string;
-      children: {
-        type: any;
-        version: number;
-        [k: string]: unknown;
-      }[];
-      direction: ('ltr' | 'rtl') | null;
-      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
-      indent: number;
-      version: number;
-    };
-    [k: string]: unknown;
-  } | null;
-  relatedServices?: (number | Service)[] | null;
-  /**
-   * Laisser vide pour utiliser les valeurs générées automatiquement.
-   */
-  seo?: {
-    title?: string | null;
-    description?: string | null;
-    primaryKeyword?: string | null;
-    secondaryKeywords?: string[] | null;
-    intent?: ('local-commercial' | 'commercial' | 'transactional' | 'informational') | null;
-    /**
-     * Exclut aussi la page du sitemap.
-     */
-    noindex?: boolean | null;
-    ogImage?: (number | null) | Media;
-  };
-  updatedAt: string;
-  createdAt: string;
-  _status?: ('draft' | 'published') | null;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "users".
- */
-export interface User {
-  id: number;
-  name?: string | null;
-  roles?: ('super-admin' | 'admin' | 'seo' | 'editor' | 'translator' | 'sales' | 'analyst')[] | null;
-  jobTitle?: string | null;
-  bio?: string | null;
-  linkedin?: string | null;
-  updatedAt: string;
-  createdAt: string;
-  email: string;
-  resetPasswordToken?: string | null;
-  resetPasswordExpiration?: string | null;
-  salt?: string | null;
-  hash?: string | null;
-  resetPasswordRequestedAt?: string | null;
-  loginAttempts?: number | null;
-  lockUntil?: string | null;
-  sessions?:
-    | {
-        id: string;
-        createdAt?: string | null;
-        expiresAt: string;
-      }[]
-    | null;
-  password?: string | null;
-  collection: 'users';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "leads".
  */
 export interface Lead {
@@ -864,7 +906,16 @@ export interface SeoOpportunity {
   score?: number | null;
   localServiceDraft?: (number | null) | LocalService;
   computedAt?: string | null;
-  kind?: ('optimize-existing' | 'new-local-page' | 'complete-service-page' | 'sector-section' | 'content-guide') | null;
+  kind?:
+    | (
+        | 'optimize-existing'
+        | 'new-local-page'
+        | 'complete-service-page'
+        | 'sector-section'
+        | 'content-guide'
+        | 'strategic'
+      )
+    | null;
   language?: ('fr' | 'en' | 'ar') | null;
   intent?: ('local-commercial' | 'commercial' | 'transactional' | 'informational' | 'navigational') | null;
   pageExists?: boolean | null;
@@ -908,7 +959,68 @@ export interface SeoOpportunity {
    * Suggestions (fréquence réelle inconnue). Ajoutées aux « Prompts IA » quand l’opportunité est validée.
    */
   geoPrompts?: string | null;
+  coverageScore?: number | null;
+  auditedAt?: string | null;
+  /**
+   * Title / meta proposés enregistrés comme version brouillon de la page.
+   */
+  optimizationDraft?: boolean | null;
+  onPageAudit?: string | null;
+  strategicRationale?: string | null;
   notes?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Concurrents identifiés sur Google, Google Maps, les moteurs IA ou par la direction. Chaque donnée vient d’une observation datée.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "competitors".
+ */
+export interface Competitor {
+  id: number;
+  name: string;
+  /**
+   * Sans https:// ni www.
+   */
+  domain?: string | null;
+  kind?: ('agency' | 'freelance' | 'directory' | 'media' | 'other') | null;
+  cities?: (number | City)[] | null;
+  services?: (number | Service)[] | null;
+  domainRating?: number | null;
+  domainRatingAt?: string | null;
+  observationCount?: number | null;
+  lastSeenAt?: string | null;
+  strengths?: string | null;
+  contentGaps?: string | null;
+  differentiation?: string | null;
+  actions?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "competitor-observations".
+ */
+export interface CompetitorObservation {
+  id: number;
+  query: string;
+  channel: 'google-organic' | 'google-maps' | 'google-ads' | 'llm' | 'web' | 'backlinks';
+  /**
+   * Une observation d’interface publique n’est jamais présentée comme une donnée d’API, et inversement.
+   */
+  method: 'manual-ui' | 'api' | 'web-search' | 'client-provided';
+  engine?: string | null;
+  competitor?: (number | null) | Competitor;
+  position?: number | null;
+  hookedPosition?: number | null;
+  language?: ('fr' | 'en' | 'ar') | null;
+  observedAt: string;
+  city?: (number | null) | City;
+  service?: (number | null) | Service;
+  url?: string | null;
+  sourcesCited?: string[] | null;
+  evidence: string;
   updatedAt: string;
   createdAt: string;
 }
@@ -919,6 +1031,7 @@ export interface SeoOpportunity {
 export interface AiPrompt {
   id: number;
   prompt: string;
+  intentType?: ('best' | 'top' | 'recommended' | 'pricing' | 'comparison' | 'business-solution' | 'sector') | null;
   language: 'fr' | 'en' | 'ar';
   city?: (number | null) | City;
   service?: (number | null) | Service;
@@ -1129,6 +1242,14 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'seo-opportunities';
         value: number | SeoOpportunity;
+      } | null)
+    | ({
+        relationTo: 'competitors';
+        value: number | Competitor;
+      } | null)
+    | ({
+        relationTo: 'competitor-observations';
+        value: number | CompetitorObservation;
       } | null)
     | ({
         relationTo: 'ai-prompts';
@@ -1364,6 +1485,29 @@ export interface LocalServicesSelect<T extends boolean = true> {
   intro?: T;
   directAnswer?: T;
   localContent?: T;
+  aboutHooked?: T;
+  localSectors?:
+    | T
+    | {
+        title?: T;
+        text?: T;
+        id?: T;
+      };
+  localProblems?:
+    | T
+    | {
+        title?: T;
+        text?: T;
+        id?: T;
+      };
+  localSolutions?:
+    | T
+    | {
+        title?: T;
+        text?: T;
+        id?: T;
+      };
+  relatedArticles?: T;
   faqs?:
     | T
     | {
@@ -1701,7 +1845,55 @@ export interface SeoOpportunitiesSelect<T extends boolean = true> {
         id?: T;
       };
   geoPrompts?: T;
+  coverageScore?: T;
+  auditedAt?: T;
+  optimizationDraft?: T;
+  onPageAudit?: T;
+  strategicRationale?: T;
   notes?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "competitors_select".
+ */
+export interface CompetitorsSelect<T extends boolean = true> {
+  name?: T;
+  domain?: T;
+  kind?: T;
+  cities?: T;
+  services?: T;
+  domainRating?: T;
+  domainRatingAt?: T;
+  observationCount?: T;
+  lastSeenAt?: T;
+  strengths?: T;
+  contentGaps?: T;
+  differentiation?: T;
+  actions?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "competitor-observations_select".
+ */
+export interface CompetitorObservationsSelect<T extends boolean = true> {
+  query?: T;
+  channel?: T;
+  method?: T;
+  engine?: T;
+  competitor?: T;
+  position?: T;
+  hookedPosition?: T;
+  language?: T;
+  observedAt?: T;
+  city?: T;
+  service?: T;
+  url?: T;
+  sourcesCited?: T;
+  evidence?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -1711,6 +1903,7 @@ export interface SeoOpportunitiesSelect<T extends boolean = true> {
  */
 export interface AiPromptsSelect<T extends boolean = true> {
   prompt?: T;
+  intentType?: T;
   language?: T;
   city?: T;
   service?: T;

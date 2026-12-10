@@ -181,6 +181,22 @@ export function detectSector(keyword: string): string | null {
 /** Requêtes à ne pas cibler : on les garde pour l'historique, mais hors plan de contenu. */
 const OFF_TARGET: { re: RegExp; reason: string }[] = [
   {
+    re: /\b(corse|waterloo|974|reunion|guadeloupe|martinique|bretagne|normandie|alsace|annecy|grenoble|montpellier|toulon|rouen|reims|dijon|liege|namur|charleroi|luxembourg|monaco|quimper|vendee|oise|isere|gironde|var|nord pas de calais|ile de france|idf|lorraine|savoie)\b/,
+    reason: 'Autre pays ou autre langue',
+  },
+  {
+    re: /\b(oujda|fes|fez|meknes|tetouan|kenitra|el jadida|safi|nador|beni mellal|laayoune|mohammedia|sale|temara|khouribga|settat|errachidia|ouarzazate|essaouira|ifrane|berrechid|taza|guelmim|al hoceima|larache)\b/,
+    reason: 'Ville marocaine hors architecture actuelle (à réévaluer)',
+  },
+  {
+    re: /\b(uplix|optimize360|nike|adidas|apple|amazon|zara|coca|jumia|avito|inwi|orange|maroc telecom|iam)\b/,
+    reason: 'Marque ou outil tiers (navigationnel)',
+  },
+  {
+    re: /\b(eclairage|cadeau|mini studio|appareil photo|objectif|trepied|camera|imprimante|logiciel de montage|application de montage)\b/,
+    reason: 'Matériel ou outil (pas une demande de service)',
+  },
+  {
     re: /\b(france|paris|lyon|marseille|lille|bordeaux|toulouse|nantes|nice|rennes|strasbourg|suisse|geneve|lausanne|belgique|bruxelles|canada|montreal|quebec|tunisie|tunis|algerie|alger|senegal|dakar|abidjan|cote d ivoire|nord|espagne|madrid|usa|us|dubai|uk|london|manchester|birmingham|nyc|new york|long island|los angeles|chicago|texas|florida|california|houston|dallas|miami|atlanta|boston|seattle|denver|phoenix|toronto|vancouver|sydney|melbourne|australia|india|delhi|mumbai|bangalore|pakistan|karachi|lagos|nigeria|kenya|south africa|south african|philippines|singapore|malaysia|ireland|scotland|nj|bay area|world|worldwide|global)\b|\bpara\b|\by ventas\b|\btecnica\b|estrategias|empresas|plataforma|مصر|السعودية|الرياض|دبي|الامارات|الإمارات|الكويت|قطر|الجزائر|تونس/,
     reason: 'Autre pays ou autre langue',
   },

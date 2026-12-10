@@ -140,6 +140,7 @@ export const SeoOpportunities: CollectionConfig = {
             { label: 'Compléter une page service (brouillon)', value: 'complete-service-page' },
             { label: 'Section sectorielle', value: 'sector-section' },
             { label: 'Guide / article (informationnel)', value: 'content-guide' },
+            { label: 'Stratégique (demande non mesurée)', value: 'strategic' },
           ],
           admin: { width: '34%' },
         },
@@ -318,6 +319,52 @@ export const SeoOpportunities: CollectionConfig = {
               },
             },
           ],
+        },
+      ],
+    },
+    {
+      type: 'collapsible',
+      label: 'Audit on-page (page existante vs brief)',
+      fields: [
+        {
+          type: 'row',
+          fields: [
+            {
+              name: 'coverageScore',
+              type: 'number',
+              label: 'Couverture des mots-clés (%)',
+              admin: { width: '33%', readOnly: true },
+            },
+            {
+              name: 'auditedAt',
+              type: 'date',
+              label: 'Audité le',
+              admin: { width: '33%', readOnly: true },
+            },
+            {
+              name: 'optimizationDraft',
+              type: 'checkbox',
+              label: 'Optimisation préparée en brouillon',
+              admin: {
+                width: '34%',
+                readOnly: true,
+                description:
+                  'Title / meta proposés enregistrés comme version brouillon de la page.',
+              },
+            },
+          ],
+        },
+        {
+          name: 'onPageAudit',
+          type: 'textarea',
+          label: 'Constats et actions',
+          admin: { rows: 10, readOnly: true },
+        },
+        {
+          name: 'strategicRationale',
+          type: 'textarea',
+          label: 'Justification stratégique',
+          admin: { condition: (d) => d?.kind === 'strategic' },
         },
       ],
     },

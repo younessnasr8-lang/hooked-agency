@@ -1,0 +1,4043 @@
+{
+ "summary": {
+  "base": "http://localhost:3000",
+  "checkedAt": "2026-12-10T07:13:35.329Z",
+  "pages": 108,
+  "drafts": 21,
+  "withIssues": 14,
+  "withWarnings": 53,
+  "indexable": 0
+ },
+ "similarities": [
+  {
+   "a": "/fr/agence-de-communication",
+   "b": "/fr/agence-de-communication-casablanca",
+   "similarity": 0.59
+  },
+  {
+   "a": "/en/communication-agency",
+   "b": "/en/communication-agency-casablanca",
+   "similarity": 0.59
+  },
+  {
+   "a": "/ar/وكالة-التواصل",
+   "b": "/ar/وكالة-التواصل-الدار-البيضاء",
+   "similarity": 0.57
+  },
+  {
+   "a": "/en/social-media-management",
+   "b": "/en/video-production-ugc",
+   "similarity": 0.54
+  },
+  {
+   "a": "/fr/gestion-reseaux-sociaux",
+   "b": "/fr/production-video-ugc",
+   "similarity": 0.53
+  },
+  {
+   "a": "/en/shopify-agency",
+   "b": "/en/data-analytics-tracking",
+   "similarity": 0.53
+  },
+  {
+   "a": "/fr/agence-marketing-rabat",
+   "b": "/fr/agence-marketing-tanger",
+   "similarity": 0.53
+  },
+  {
+   "a": "/ar/وكالة-شوبيفاي",
+   "b": "/ar/تحليل-البيانات",
+   "similarity": 0.52
+  },
+  {
+   "a": "/fr/agence-marketing-tanger",
+   "b": "/fr/agence-marketing-agadir",
+   "similarity": 0.52
+  },
+  {
+   "a": "/fr/agence-marketing-agadir",
+   "b": "/fr/agence-marketing-dakhla",
+   "similarity": 0.52
+  },
+  {
+   "a": "/ar/إدارة-وسائل-التواصل",
+   "b": "/ar/إنتاج-الفيديو",
+   "similarity": 0.51
+  },
+  {
+   "a": "/fr/agence-shopify",
+   "b": "/fr/data-analytics-tracking",
+   "similarity": 0.51
+  },
+  {
+   "a": "/fr/agence-marketing-rabat",
+   "b": "/fr/agence-marketing-agadir",
+   "similarity": 0.51
+  },
+  {
+   "a": "/fr/agence-marketing-rabat",
+   "b": "/fr/agence-marketing-dakhla",
+   "similarity": 0.51
+  },
+  {
+   "a": "/en/marketing-agency-rabat",
+   "b": "/en/marketing-agency-tangier",
+   "similarity": 0.51
+  },
+  {
+   "a": "/en/marketing-agency-rabat",
+   "b": "/en/marketing-agency-dakhla",
+   "similarity": 0.51
+  },
+  {
+   "a": "/fr/agence-marketing-tanger",
+   "b": "/fr/agence-marketing-dakhla",
+   "similarity": 0.51
+  },
+  {
+   "a": "/en/marketing-agency-tangier",
+   "b": "/en/marketing-agency-dakhla",
+   "similarity": 0.51
+  },
+  {
+   "a": "/en/marketing-agency-agadir",
+   "b": "/en/marketing-agency-dakhla",
+   "similarity": 0.51
+  },
+  {
+   "a": "/en/digital-strategy",
+   "b": "/en/data-analytics-tracking",
+   "similarity": 0.5
+  },
+  {
+   "a": "/en/marketing-agency-rabat",
+   "b": "/en/marketing-agency-agadir",
+   "similarity": 0.5
+  },
+  {
+   "a": "/ar/وكالة-تسويق-الرباط",
+   "b": "/ar/وكالة-تسويق-طنجة",
+   "similarity": 0.5
+  },
+  {
+   "a": "/en/marketing-agency-tangier",
+   "b": "/en/marketing-agency-agadir",
+   "similarity": 0.5
+  },
+  {
+   "a": "/en/digital-strategy",
+   "b": "/en/shopify-agency",
+   "similarity": 0.49
+  },
+  {
+   "a": "/ar/استراتيجية-رقمية",
+   "b": "/ar/تحليل-البيانات",
+   "similarity": 0.49
+  },
+  {
+   "a": "/en/meta-ads-agency",
+   "b": "/en/data-analytics-tracking",
+   "similarity": 0.49
+  },
+  {
+   "a": "/fr/agence-marketing-rabat",
+   "b": "/fr/agence-marketing-marrakech",
+   "similarity": 0.49
+  },
+  {
+   "a": "/ar/وكالة-تسويق-الرباط",
+   "b": "/ar/وكالة-تسويق-الداخلة",
+   "similarity": 0.49
+  },
+  {
+   "a": "/fr/agence-marketing-marrakech",
+   "b": "/fr/agence-marketing-tanger",
+   "similarity": 0.49
+  },
+  {
+   "a": "/fr/agence-marketing-marrakech",
+   "b": "/fr/agence-marketing-agadir",
+   "similarity": 0.49
+  },
+  {
+   "a": "/fr/agence-marketing-marrakech",
+   "b": "/fr/agence-marketing-dakhla",
+   "similarity": 0.49
+  },
+  {
+   "a": "/ar/وكالة-تسويق-طنجة",
+   "b": "/ar/وكالة-تسويق-أكادير",
+   "similarity": 0.49
+  },
+  {
+   "a": "/ar/وكالة-تسويق-طنجة",
+   "b": "/ar/وكالة-تسويق-الداخلة",
+   "similarity": 0.49
+  },
+  {
+   "a": "/ar/وكالة-تسويق-أكادير",
+   "b": "/ar/وكالة-تسويق-الداخلة",
+   "similarity": 0.49
+  },
+  {
+   "a": "/fr/strategie-digitale",
+   "b": "/fr/agence-shopify",
+   "similarity": 0.48
+  },
+  {
+   "a": "/fr/strategie-digitale",
+   "b": "/fr/data-analytics-tracking",
+   "similarity": 0.48
+  },
+  {
+   "a": "/en/digital-strategy",
+   "b": "/en/meta-ads-agency",
+   "similarity": 0.48
+  },
+  {
+   "a": "/ar/استراتيجية-رقمية",
+   "b": "/ar/وكالة-شوبيفاي",
+   "similarity": 0.48
+  },
+  {
+   "a": "/fr/agence-google-ads",
+   "b": "/fr/agence-google-ads-casablanca",
+   "similarity": 0.48
+  },
+  {
+   "a": "/en/google-ads-agency",
+   "b": "/en/google-ads-agency-casablanca",
+   "similarity": 0.48
+  },
+  {
+   "a": "/fr/agence-meta-ads",
+   "b": "/fr/branding-identite-visuelle",
+   "similarity": 0.48
+  },
+  {
+   "a": "/en/meta-ads-agency",
+   "b": "/en/shopify-agency",
+   "similarity": 0.48
+  },
+  {
+   "a": "/en/meta-ads-agency",
+   "b": "/en/branding-visual-identity",
+   "similarity": 0.48
+  },
+  {
+   "a": "/ar/وكالة-إعلانات-ميتا",
+   "b": "/ar/الهوية-البصرية",
+   "similarity": 0.48
+  },
+  {
+   "a": "/en/seo-agency",
+   "b": "/en/seo-agency-casablanca",
+   "similarity": 0.48
+  },
+  {
+   "a": "/en/website-design",
+   "b": "/en/web-development-casablanca",
+   "similarity": 0.48
+  },
+  {
+   "a": "/en/shopify-agency",
+   "b": "/en/branding-visual-identity",
+   "similarity": 0.48
+  },
+  {
+   "a": "/en/video-production-ugc",
+   "b": "/en/branding-visual-identity",
+   "similarity": 0.48
+  },
+  {
+   "a": "/ar/وكالة-تسويق-الرباط",
+   "b": "/ar/وكالة-تسويق-أكادير",
+   "similarity": 0.48
+  },
+  {
+   "a": "/en/marketing-agency-marrakech",
+   "b": "/en/marketing-agency-agadir",
+   "similarity": 0.48
+  },
+  {
+   "a": "/en/marketing-agency-marrakech",
+   "b": "/en/marketing-agency-dakhla",
+   "similarity": 0.48
+  },
+  {
+   "a": "/fr/agence-meta-ads",
+   "b": "/fr/gestion-reseaux-sociaux",
+   "similarity": 0.47
+  },
+  {
+   "a": "/fr/agence-meta-ads",
+   "b": "/fr/agence-shopify",
+   "similarity": 0.47
+  },
+  {
+   "a": "/fr/agence-meta-ads",
+   "b": "/fr/data-analytics-tracking",
+   "similarity": 0.47
+  },
+  {
+   "a": "/en/meta-ads-agency",
+   "b": "/en/social-media-management",
+   "similarity": 0.47
+  },
+  {
+   "a": "/en/meta-ads-agency",
+   "b": "/en/video-production-ugc",
+   "similarity": 0.47
+  },
+  {
+   "a": "/ar/وكالة-إعلانات-ميتا",
+   "b": "/ar/إدارة-وسائل-التواصل",
+   "similarity": 0.47
+  },
+  {
+   "a": "/ar/وكالة-إعلانات-ميتا",
+   "b": "/ar/تحليل-البيانات",
+   "similarity": 0.47
+  },
+  {
+   "a": "/en/social-media-management",
+   "b": "/en/shopify-agency",
+   "similarity": 0.47
+  },
+  {
+   "a": "/en/social-media-management",
+   "b": "/en/branding-visual-identity",
+   "similarity": 0.47
+  },
+  {
+   "a": "/ar/إدارة-وسائل-التواصل",
+   "b": "/ar/الهوية-البصرية",
+   "similarity": 0.47
+  },
+  {
+   "a": "/fr/creation-site-web",
+   "b": "/fr/creation-site-web-casablanca",
+   "similarity": 0.47
+  },
+  {
+   "a": "/ar/تصميم-المواقع",
+   "b": "/ar/تصميم-المواقع-الدار-البيضاء",
+   "similarity": 0.47
+  },
+  {
+   "a": "/fr/agence-shopify",
+   "b": "/fr/production-video-ugc",
+   "similarity": 0.47
+  },
+  {
+   "a": "/en/shopify-agency",
+   "b": "/en/video-production-ugc",
+   "similarity": 0.47
+  },
+  {
+   "a": "/fr/production-video-ugc",
+   "b": "/fr/branding-identite-visuelle",
+   "similarity": 0.47
+  },
+  {
+   "a": "/en/video-production-ugc",
+   "b": "/en/data-analytics-tracking",
+   "similarity": 0.47
+  },
+  {
+   "a": "/en/branding-visual-identity",
+   "b": "/en/data-analytics-tracking",
+   "similarity": 0.47
+  },
+  {
+   "a": "/en/marketing-agency-rabat",
+   "b": "/en/marketing-agency-marrakech",
+   "similarity": 0.47
+  },
+  {
+   "a": "/en/marketing-agency-marrakech",
+   "b": "/en/marketing-agency-tangier",
+   "similarity": 0.47
+  },
+  {
+   "a": "/ar/وكالة-تسويق-مراكش",
+   "b": "/ar/وكالة-تسويق-طنجة",
+   "similarity": 0.47
+  },
+  {
+   "a": "/ar/وكالة-تسويق-مراكش",
+   "b": "/ar/وكالة-تسويق-أكادير",
+   "similarity": 0.47
+  },
+  {
+   "a": "/ar/وكالة-تسويق-مراكش",
+   "b": "/ar/وكالة-تسويق-الداخلة",
+   "similarity": 0.47
+  },
+  {
+   "a": "/fr/strategie-digitale",
+   "b": "/fr/agence-meta-ads",
+   "similarity": 0.46
+  },
+  {
+   "a": "/en/digital-strategy",
+   "b": "/en/branding-visual-identity",
+   "similarity": 0.46
+  },
+  {
+   "a": "/ar/استراتيجية-رقمية",
+   "b": "/ar/وكالة-إعلانات-ميتا",
+   "similarity": 0.46
+  },
+  {
+   "a": "/ar/وكالة-إعلانات-جوجل",
+   "b": "/ar/وكالة-إعلانات-جوجل-الدار-البيضاء",
+   "similarity": 0.46
+  },
+  {
+   "a": "/fr/agence-meta-ads",
+   "b": "/fr/production-video-ugc",
+   "similarity": 0.46
+  },
+  {
+   "a": "/ar/وكالة-إعلانات-ميتا",
+   "b": "/ar/وكالة-شوبيفاي",
+   "similarity": 0.46
+  },
+  {
+   "a": "/fr/agence-seo",
+   "b": "/fr/agence-seo-casablanca",
+   "similarity": 0.46
+  },
+  {
+   "a": "/ar/وكالة-سيو",
+   "b": "/ar/وكالة-سيو-الدار-البيضاء",
+   "similarity": 0.46
+  },
+  {
+   "a": "/fr/gestion-reseaux-sociaux",
+   "b": "/fr/agence-shopify",
+   "similarity": 0.46
+  },
+  {
+   "a": "/fr/gestion-reseaux-sociaux",
+   "b": "/fr/branding-identite-visuelle",
+   "similarity": 0.46
+  },
+  {
+   "a": "/en/social-media-management",
+   "b": "/en/data-analytics-tracking",
+   "similarity": 0.46
+  },
+  {
+   "a": "/fr/agence-shopify",
+   "b": "/fr/branding-identite-visuelle",
+   "similarity": 0.46
+  },
+  {
+   "a": "/ar/إنتاج-الفيديو",
+   "b": "/ar/الهوية-البصرية",
+   "similarity": 0.46
+  },
+  {
+   "a": "/ar/وكالة-تسويق-الرباط",
+   "b": "/ar/وكالة-تسويق-مراكش",
+   "similarity": 0.46
+  },
+  {
+   "a": "/fr/strategie-digitale",
+   "b": "/fr/branding-identite-visuelle",
+   "similarity": 0.45
+  },
+  {
+   "a": "/en/digital-strategy",
+   "b": "/en/social-media-management",
+   "similarity": 0.45
+  },
+  {
+   "a": "/en/digital-strategy",
+   "b": "/en/video-production-ugc",
+   "similarity": 0.45
+  },
+  {
+   "a": "/ar/وكالة-إعلانات-ميتا",
+   "b": "/ar/إنتاج-الفيديو",
+   "similarity": 0.45
+  },
+  {
+   "a": "/fr/gestion-reseaux-sociaux",
+   "b": "/fr/data-analytics-tracking",
+   "similarity": 0.45
+  },
+  {
+   "a": "/ar/إدارة-وسائل-التواصل",
+   "b": "/ar/وكالة-شوبيفاي",
+   "similarity": 0.45
+  },
+  {
+   "a": "/ar/وكالة-شوبيفاي",
+   "b": "/ar/إنتاج-الفيديو",
+   "similarity": 0.45
+  },
+  {
+   "a": "/ar/وكالة-شوبيفاي",
+   "b": "/ar/الهوية-البصرية",
+   "similarity": 0.45
+  },
+  {
+   "a": "/fr/production-video-ugc",
+   "b": "/fr/data-analytics-tracking",
+   "similarity": 0.45
+  },
+  {
+   "a": "/fr/branding-identite-visuelle",
+   "b": "/fr/data-analytics-tracking",
+   "similarity": 0.45
+  },
+  {
+   "a": "/ar/الهوية-البصرية",
+   "b": "/ar/تحليل-البيانات",
+   "similarity": 0.45
+  },
+  {
+   "a": "/fr/strategie-digitale",
+   "b": "/fr/gestion-reseaux-sociaux",
+   "similarity": 0.44
+  },
+  {
+   "a": "/fr/strategie-digitale",
+   "b": "/fr/production-video-ugc",
+   "similarity": 0.44
+  },
+  {
+   "a": "/ar/استراتيجية-رقمية",
+   "b": "/ar/إدارة-وسائل-التواصل",
+   "similarity": 0.44
+  },
+  {
+   "a": "/ar/استراتيجية-رقمية",
+   "b": "/ar/الهوية-البصرية",
+   "similarity": 0.44
+  },
+  {
+   "a": "/en/communication-agency",
+   "b": "/en/branding-visual-identity",
+   "similarity": 0.44
+  },
+  {
+   "a": "/fr/publicite-digitale",
+   "b": "/fr/agence-meta-ads",
+   "similarity": 0.44
+  },
+  {
+   "a": "/en/digital-advertising",
+   "b": "/en/meta-ads-agency",
+   "similarity": 0.44
+  },
+  {
+   "a": "/ar/الإعلان-الرقمي",
+   "b": "/ar/وكالة-إعلانات-ميتا",
+   "similarity": 0.44
+  },
+  {
+   "a": "/ar/إدارة-وسائل-التواصل",
+   "b": "/ar/تحليل-البيانات",
+   "similarity": 0.44
+  },
+  {
+   "a": "/ar/إنتاج-الفيديو",
+   "b": "/ar/تحليل-البيانات",
+   "similarity": 0.44
+  },
+  {
+   "a": "/fr/strategie-digitale",
+   "b": "/fr/publicite-digitale",
+   "similarity": 0.43
+  },
+  {
+   "a": "/en/digital-strategy",
+   "b": "/en/digital-advertising",
+   "similarity": 0.43
+  },
+  {
+   "a": "/ar/استراتيجية-رقمية",
+   "b": "/ar/الإعلان-الرقمي",
+   "similarity": 0.43
+  },
+  {
+   "a": "/ar/استراتيجية-رقمية",
+   "b": "/ar/إنتاج-الفيديو",
+   "similarity": 0.43
+  },
+  {
+   "a": "/fr/agence-de-communication",
+   "b": "/fr/branding-identite-visuelle",
+   "similarity": 0.43
+  },
+  {
+   "a": "/ar/وكالة-التواصل",
+   "b": "/ar/الهوية-البصرية",
+   "similarity": 0.43
+  },
+  {
+   "a": "/fr/publicite-digitale",
+   "b": "/fr/branding-identite-visuelle",
+   "similarity": 0.43
+  },
+  {
+   "a": "/en/digital-advertising",
+   "b": "/en/shopify-agency",
+   "similarity": 0.43
+  },
+  {
+   "a": "/en/digital-advertising",
+   "b": "/en/branding-visual-identity",
+   "similarity": 0.43
+  },
+  {
+   "a": "/ar/الإعلان-الرقمي",
+   "b": "/ar/الهوية-البصرية",
+   "similarity": 0.43
+  },
+  {
+   "a": "/fr/agence-marketing-casablanca",
+   "b": "/fr/agence-marketing-rabat",
+   "similarity": 0.43
+  },
+  {
+   "a": "/fr/agence-marketing-casablanca",
+   "b": "/fr/agence-marketing-tanger",
+   "similarity": 0.43
+  },
+  {
+   "a": "/fr/agence-marketing-casablanca",
+   "b": "/fr/agence-marketing-agadir",
+   "similarity": 0.43
+  },
+  {
+   "a": "/fr/publicite-digitale",
+   "b": "/fr/agence-shopify",
+   "similarity": 0.42
+  },
+  {
+   "a": "/en/digital-advertising",
+   "b": "/en/data-analytics-tracking",
+   "similarity": 0.42
+  },
+  {
+   "a": "/ar/الإعلان-الرقمي",
+   "b": "/ar/إدارة-وسائل-التواصل",
+   "similarity": 0.42
+  },
+  {
+   "a": "/ar/الإعلان-الرقمي",
+   "b": "/ar/وكالة-شوبيفاي",
+   "similarity": 0.42
+  },
+  {
+   "a": "/ar/الإعلان-الرقمي",
+   "b": "/ar/تحليل-البيانات",
+   "similarity": 0.42
+  },
+  {
+   "a": "/en/geo-agency",
+   "b": "/en/data-analytics-tracking",
+   "similarity": 0.42
+  },
+  {
+   "a": "/fr/agence-marketing-casablanca",
+   "b": "/fr/agence-marketing-dakhla",
+   "similarity": 0.42
+  },
+  {
+   "a": "/en/marketing-agency-casablanca",
+   "b": "/en/marketing-agency-rabat",
+   "similarity": 0.42
+  },
+  {
+   "a": "/en/marketing-agency-casablanca",
+   "b": "/en/marketing-agency-tangier",
+   "similarity": 0.42
+  },
+  {
+   "a": "/en/marketing-agency-casablanca",
+   "b": "/en/marketing-agency-agadir",
+   "similarity": 0.42
+  },
+  {
+   "a": "/en/marketing-agency-casablanca",
+   "b": "/en/marketing-agency-dakhla",
+   "similarity": 0.42
+  },
+  {
+   "a": "/fr/publicite-digitale",
+   "b": "/fr/gestion-reseaux-sociaux",
+   "similarity": 0.41
+  },
+  {
+   "a": "/fr/publicite-digitale",
+   "b": "/fr/production-video-ugc",
+   "similarity": 0.41
+  },
+  {
+   "a": "/fr/publicite-digitale",
+   "b": "/fr/data-analytics-tracking",
+   "similarity": 0.41
+  },
+  {
+   "a": "/en/digital-advertising",
+   "b": "/en/social-media-management",
+   "similarity": 0.41
+  },
+  {
+   "a": "/en/digital-advertising",
+   "b": "/en/video-production-ugc",
+   "similarity": 0.41
+  },
+  {
+   "a": "/ar/الإعلان-الرقمي",
+   "b": "/ar/إنتاج-الفيديو",
+   "similarity": 0.41
+  },
+  {
+   "a": "/ar/وكالة-الظهور-في-الذكاء-الاصطناعي",
+   "b": "/ar/تحليل-البيانات",
+   "similarity": 0.41
+  },
+  {
+   "a": "/fr/agence-marketing-casablanca",
+   "b": "/fr/agence-marketing-marrakech",
+   "similarity": 0.41
+  },
+  {
+   "a": "/en/communication-agency",
+   "b": "/en/meta-ads-agency",
+   "similarity": 0.4
+  },
+  {
+   "a": "/en/communication-agency",
+   "b": "/en/video-production-ugc",
+   "similarity": 0.4
+  },
+  {
+   "a": "/fr/agence-geo",
+   "b": "/fr/data-analytics-tracking",
+   "similarity": 0.4
+  },
+  {
+   "a": "/en/geo-agency",
+   "b": "/en/shopify-agency",
+   "similarity": 0.4
+  },
+  {
+   "a": "/en/marketing-agency-casablanca",
+   "b": "/en/marketing-agency-marrakech",
+   "similarity": 0.4
+  },
+  {
+   "a": "/ar/وكالة-سيو-طنجة",
+   "b": "/ar/وكالة-سيو-الرباط",
+   "similarity": 0.4
+  },
+  {
+   "a": "/ar/تصميم-المواقع-الرباط",
+   "b": "/ar/تصميم-المواقع-مراكش",
+   "similarity": 0.4
+  },
+  {
+   "a": "/fr/agence-de-communication",
+   "b": "/fr/agence-meta-ads",
+   "similarity": 0.39
+  },
+  {
+   "a": "/fr/agence-de-communication",
+   "b": "/fr/gestion-reseaux-sociaux",
+   "similarity": 0.39
+  },
+  {
+   "a": "/fr/agence-de-communication",
+   "b": "/fr/production-video-ugc",
+   "similarity": 0.39
+  },
+  {
+   "a": "/en/communication-agency",
+   "b": "/en/social-media-management",
+   "similarity": 0.39
+  },
+  {
+   "a": "/en/communication-agency",
+   "b": "/en/shopify-agency",
+   "similarity": 0.39
+  },
+  {
+   "a": "/en/communication-agency",
+   "b": "/en/data-analytics-tracking",
+   "similarity": 0.39
+  },
+  {
+   "a": "/ar/وكالة-التواصل",
+   "b": "/ar/وكالة-إعلانات-ميتا",
+   "similarity": 0.39
+  },
+  {
+   "a": "/fr/agence-geo",
+   "b": "/fr/agence-shopify",
+   "similarity": 0.39
+  },
+  {
+   "a": "/en/geo-agency",
+   "b": "/en/branding-visual-identity",
+   "similarity": 0.39
+  },
+  {
+   "a": "/ar/وكالة-تسويق-الدار-البيضاء",
+   "b": "/ar/وكالة-تسويق-الرباط",
+   "similarity": 0.39
+  },
+  {
+   "a": "/ar/وكالة-تسويق-الدار-البيضاء",
+   "b": "/ar/وكالة-تسويق-طنجة",
+   "similarity": 0.39
+  },
+  {
+   "a": "/ar/وكالة-تسويق-الدار-البيضاء",
+   "b": "/ar/وكالة-تسويق-أكادير",
+   "similarity": 0.39
+  },
+  {
+   "a": "/ar/وكالة-تسويق-الدار-البيضاء",
+   "b": "/ar/وكالة-تسويق-الداخلة",
+   "similarity": 0.39
+  },
+  {
+   "a": "/fr/agence-seo-tanger",
+   "b": "/fr/agence-seo-rabat",
+   "similarity": 0.39
+  },
+  {
+   "a": "/fr/creation-site-web-rabat",
+   "b": "/fr/creation-site-web-marrakech",
+   "similarity": 0.39
+  },
+  {
+   "a": "/fr/agence-de-communication-agadir",
+   "b": "/fr/agence-de-communication-marrakech",
+   "similarity": 0.39
+  },
+  {
+   "a": "/fr/agence-de-communication-agadir",
+   "b": "/fr/agence-de-communication-rabat",
+   "similarity": 0.39
+  },
+  {
+   "a": "/fr/agence-de-communication-marrakech",
+   "b": "/fr/agence-de-communication-rabat",
+   "similarity": 0.39
+  },
+  {
+   "a": "/en/seo-agency-tangier",
+   "b": "/en/seo-agency-rabat",
+   "similarity": 0.39
+  },
+  {
+   "a": "/en/communication-agency-agadir",
+   "b": "/en/communication-agency-marrakech",
+   "similarity": 0.39
+  },
+  {
+   "a": "/en/communication-agency-agadir",
+   "b": "/en/communication-agency-rabat",
+   "similarity": 0.39
+  },
+  {
+   "a": "/en/communication-agency-marrakech",
+   "b": "/en/communication-agency-rabat",
+   "similarity": 0.39
+  },
+  {
+   "a": "/ar/وكالة-التواصل-مراكش",
+   "b": "/ar/وكالة-التواصل-الرباط",
+   "similarity": 0.39
+  },
+  {
+   "a": "/fr/strategie-digitale",
+   "b": "/fr/agence-geo",
+   "similarity": 0.38
+  },
+  {
+   "a": "/en/digital-strategy",
+   "b": "/en/communication-agency",
+   "similarity": 0.38
+  },
+  {
+   "a": "/en/digital-strategy",
+   "b": "/en/geo-agency",
+   "similarity": 0.38
+  },
+  {
+   "a": "/en/digital-strategy",
+   "b": "/en/website-design",
+   "similarity": 0.38
+  },
+  {
+   "a": "/fr/agence-de-communication",
+   "b": "/fr/agence-shopify",
+   "similarity": 0.38
+  },
+  {
+   "a": "/ar/وكالة-التواصل",
+   "b": "/ar/إدارة-وسائل-التواصل",
+   "similarity": 0.38
+  },
+  {
+   "a": "/ar/وكالة-التواصل",
+   "b": "/ar/إنتاج-الفيديو",
+   "similarity": 0.38
+  },
+  {
+   "a": "/en/meta-ads-agency",
+   "b": "/en/geo-agency",
+   "similarity": 0.38
+  },
+  {
+   "a": "/ar/وكالة-الظهور-في-الذكاء-الاصطناعي",
+   "b": "/ar/وكالة-شوبيفاي",
+   "similarity": 0.38
+  },
+  {
+   "a": "/en/website-design",
+   "b": "/en/shopify-agency",
+   "similarity": 0.38
+  },
+  {
+   "a": "/ar/وكالة-تسويق-الدار-البيضاء",
+   "b": "/ar/وكالة-تسويق-مراكش",
+   "similarity": 0.38
+  },
+  {
+   "a": "/en/web-development-rabat",
+   "b": "/en/web-development-marrakech",
+   "similarity": 0.38
+  },
+  {
+   "a": "/ar/وكالة-التواصل-أكادير",
+   "b": "/ar/وكالة-التواصل-مراكش",
+   "similarity": 0.38
+  },
+  {
+   "a": "/ar/وكالة-التواصل-أكادير",
+   "b": "/ar/وكالة-التواصل-الرباط",
+   "similarity": 0.38
+  },
+  {
+   "a": "/fr/strategie-digitale",
+   "b": "/fr/agence-de-communication",
+   "similarity": 0.37
+  },
+  {
+   "a": "/en/digital-strategy",
+   "b": "/en/google-ads-agency",
+   "similarity": 0.37
+  },
+  {
+   "a": "/ar/استراتيجية-رقمية",
+   "b": "/ar/وكالة-التواصل",
+   "similarity": 0.37
+  },
+  {
+   "a": "/ar/استراتيجية-رقمية",
+   "b": "/ar/وكالة-الظهور-في-الذكاء-الاصطناعي",
+   "similarity": 0.37
+  },
+  {
+   "a": "/fr/agence-de-communication",
+   "b": "/fr/data-analytics-tracking",
+   "similarity": 0.37
+  },
+  {
+   "a": "/ar/وكالة-التواصل",
+   "b": "/ar/وكالة-شوبيفاي",
+   "similarity": 0.37
+  },
+  {
+   "a": "/ar/وكالة-التواصل",
+   "b": "/ar/تحليل-البيانات",
+   "similarity": 0.37
+  },
+  {
+   "a": "/en/google-ads-agency",
+   "b": "/en/meta-ads-agency",
+   "similarity": 0.37
+  },
+  {
+   "a": "/en/google-ads-agency",
+   "b": "/en/data-analytics-tracking",
+   "similarity": 0.37
+  },
+  {
+   "a": "/fr/agence-meta-ads",
+   "b": "/fr/agence-geo",
+   "similarity": 0.37
+  },
+  {
+   "a": "/fr/agence-geo",
+   "b": "/fr/branding-identite-visuelle",
+   "similarity": 0.37
+  },
+  {
+   "a": "/en/geo-agency",
+   "b": "/en/social-media-management",
+   "similarity": 0.37
+  },
+  {
+   "a": "/en/geo-agency",
+   "b": "/en/video-production-ugc",
+   "similarity": 0.37
+  },
+  {
+   "a": "/en/website-design",
+   "b": "/en/data-analytics-tracking",
+   "similarity": 0.37
+  },
+  {
+   "a": "/fr/agence-shopify",
+   "b": "/fr/agence-intelligence-artificielle",
+   "similarity": 0.37
+  },
+  {
+   "a": "/en/shopify-agency",
+   "b": "/en/ecommerce-agency",
+   "similarity": 0.37
+  },
+  {
+   "a": "/en/shopify-agency",
+   "b": "/en/ai-agency",
+   "similarity": 0.37
+  },
+  {
+   "a": "/ar/وكالة-شوبيفاي",
+   "b": "/ar/وكالة-التجارة-الإلكترونية",
+   "similarity": 0.37
+  },
+  {
+   "a": "/en/branding-visual-identity",
+   "b": "/en/ai-agency",
+   "similarity": 0.37
+  },
+  {
+   "a": "/fr/strategie-digitale",
+   "b": "/fr/agence-google-ads",
+   "similarity": 0.36
+  },
+  {
+   "a": "/fr/strategie-digitale",
+   "b": "/fr/creation-site-web",
+   "similarity": 0.36
+  },
+  {
+   "a": "/fr/strategie-digitale",
+   "b": "/fr/agence-intelligence-artificielle",
+   "similarity": 0.36
+  },
+  {
+   "a": "/en/digital-strategy",
+   "b": "/en/ai-agency",
+   "similarity": 0.36
+  },
+  {
+   "a": "/ar/استراتيجية-رقمية",
+   "b": "/ar/تصميم-المواقع",
+   "similarity": 0.36
+  },
+  {
+   "a": "/en/communication-agency",
+   "b": "/en/digital-advertising",
+   "similarity": 0.36
+  },
+  {
+   "a": "/ar/وكالة-التواصل",
+   "b": "/ar/الإعلان-الرقمي",
+   "similarity": 0.36
+  },
+  {
+   "a": "/en/digital-advertising",
+   "b": "/en/google-ads-agency",
+   "similarity": 0.36
+  },
+  {
+   "a": "/en/digital-advertising",
+   "b": "/en/geo-agency",
+   "similarity": 0.36
+  },
+  {
+   "a": "/fr/agence-google-ads",
+   "b": "/fr/agence-meta-ads",
+   "similarity": 0.36
+  },
+  {
+   "a": "/en/google-ads-agency",
+   "b": "/en/shopify-agency",
+   "similarity": 0.36
+  },
+  {
+   "a": "/ar/وكالة-إعلانات-جوجل",
+   "b": "/ar/وكالة-إعلانات-ميتا",
+   "similarity": 0.36
+  },
+  {
+   "a": "/fr/agence-meta-ads",
+   "b": "/fr/agence-intelligence-artificielle",
+   "similarity": 0.36
+  },
+  {
+   "a": "/en/meta-ads-agency",
+   "b": "/en/ai-agency",
+   "similarity": 0.36
+  },
+  {
+   "a": "/ar/وكالة-إعلانات-ميتا",
+   "b": "/ar/وكالة-الظهور-في-الذكاء-الاصطناعي",
+   "similarity": 0.36
+  },
+  {
+   "a": "/ar/وكالة-إعلانات-ميتا",
+   "b": "/ar/وكالة-الذكاء-الاصطناعي",
+   "similarity": 0.36
+  },
+  {
+   "a": "/fr/agence-geo",
+   "b": "/fr/gestion-reseaux-sociaux",
+   "similarity": 0.36
+  },
+  {
+   "a": "/fr/agence-geo",
+   "b": "/fr/production-video-ugc",
+   "similarity": 0.36
+  },
+  {
+   "a": "/ar/وكالة-الظهور-في-الذكاء-الاصطناعي",
+   "b": "/ar/الهوية-البصرية",
+   "similarity": 0.36
+  },
+  {
+   "a": "/fr/creation-site-web",
+   "b": "/fr/agence-shopify",
+   "similarity": 0.36
+  },
+  {
+   "a": "/en/website-design",
+   "b": "/en/branding-visual-identity",
+   "similarity": 0.36
+  },
+  {
+   "a": "/ar/تصميم-المواقع",
+   "b": "/ar/وكالة-شوبيفاي",
+   "similarity": 0.36
+  },
+  {
+   "a": "/ar/تصميم-المواقع",
+   "b": "/ar/تحليل-البيانات",
+   "similarity": 0.36
+  },
+  {
+   "a": "/fr/agence-shopify",
+   "b": "/fr/agence-e-commerce",
+   "similarity": 0.36
+  },
+  {
+   "a": "/ar/وكالة-شوبيفاي",
+   "b": "/ar/وكالة-الذكاء-الاصطناعي",
+   "similarity": 0.36
+  },
+  {
+   "a": "/en/ecommerce-agency",
+   "b": "/en/data-analytics-tracking",
+   "similarity": 0.36
+  },
+  {
+   "a": "/ar/وكالة-التجارة-الإلكترونية",
+   "b": "/ar/تحليل-البيانات",
+   "similarity": 0.36
+  },
+  {
+   "a": "/fr/branding-identite-visuelle",
+   "b": "/fr/agence-intelligence-artificielle",
+   "similarity": 0.36
+  },
+  {
+   "a": "/ar/الهوية-البصرية",
+   "b": "/ar/وكالة-الذكاء-الاصطناعي",
+   "similarity": 0.36
+  },
+  {
+   "a": "/en/data-analytics-tracking",
+   "b": "/en/ai-agency",
+   "similarity": 0.36
+  },
+  {
+   "a": "/en/digital-strategy",
+   "b": "/en/ecommerce-agency",
+   "similarity": 0.35
+  },
+  {
+   "a": "/ar/استراتيجية-رقمية",
+   "b": "/ar/وكالة-الذكاء-الاصطناعي",
+   "similarity": 0.35
+  },
+  {
+   "a": "/fr/agence-de-communication",
+   "b": "/fr/publicite-digitale",
+   "similarity": 0.35
+  },
+  {
+   "a": "/fr/publicite-digitale",
+   "b": "/fr/agence-geo",
+   "similarity": 0.35
+  },
+  {
+   "a": "/en/google-ads-agency",
+   "b": "/en/video-production-ugc",
+   "similarity": 0.35
+  },
+  {
+   "a": "/en/google-ads-agency",
+   "b": "/en/branding-visual-identity",
+   "similarity": 0.35
+  },
+  {
+   "a": "/en/meta-ads-agency",
+   "b": "/en/website-design",
+   "similarity": 0.35
+  },
+  {
+   "a": "/ar/وكالة-الظهور-في-الذكاء-الاصطناعي",
+   "b": "/ar/إدارة-وسائل-التواصل",
+   "similarity": 0.35
+  },
+  {
+   "a": "/ar/وكالة-الظهور-في-الذكاء-الاصطناعي",
+   "b": "/ar/إنتاج-الفيديو",
+   "similarity": 0.35
+  },
+  {
+   "a": "/en/social-media-management",
+   "b": "/en/ai-agency",
+   "similarity": 0.35
+  },
+  {
+   "a": "/fr/creation-site-web",
+   "b": "/fr/data-analytics-tracking",
+   "similarity": 0.35
+  },
+  {
+   "a": "/en/ecommerce-agency",
+   "b": "/en/branding-visual-identity",
+   "similarity": 0.35
+  },
+  {
+   "a": "/fr/production-video-ugc",
+   "b": "/fr/agence-intelligence-artificielle",
+   "similarity": 0.35
+  },
+  {
+   "a": "/en/video-production-ugc",
+   "b": "/en/ai-agency",
+   "similarity": 0.35
+  },
+  {
+   "a": "/fr/data-analytics-tracking",
+   "b": "/fr/agence-intelligence-artificielle",
+   "similarity": 0.35
+  }
+ ],
+ "results": [
+  {
+   "path": "/fr",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [
+    "meta 175 car.",
+    "contenu court (258 mots)"
+   ],
+   "h1": "Accélérez votre croissance digitale au Maroc",
+   "title": "Agence Marketing Digital au Maroc | Hooked Agency — Casablanca",
+   "description": "Hooked Agency, agence de marketing digital 360° basée à Casablanca : SEO & GEO, Google Ads, Meta Ads, réseaux sociaux, sites web et solutions IA pour les entreprises au Maroc.",
+   "canonical": "http://localhost:3000/fr",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr",
+    "en": "/en",
+    "ar-MA": "/ar",
+    "x-default": "/fr"
+   },
+   "lang": "fr",
+   "jsonld": [
+    [
+     "Organization",
+     "ProfessionalService"
+    ],
+    "WebSite"
+   ],
+   "words": 258
+  },
+  {
+   "path": "/en",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [
+    "contenu court (220 mots)"
+   ],
+   "h1": "Accelerate your digital growth in Morocco",
+   "title": "Digital Marketing Agency in Morocco | Hooked Agency — Casablanca",
+   "description": "Hooked Agency is a 360° digital marketing agency based in Casablanca: SEO & GEO, Google Ads, Meta Ads, social media, websites and AI solutions for businesses in Morocco.",
+   "canonical": "http://localhost:3000/en",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr",
+    "en": "/en",
+    "ar-MA": "/ar",
+    "x-default": "/fr"
+   },
+   "lang": "en",
+   "jsonld": [
+    [
+     "Organization",
+     "ProfessionalService"
+    ],
+    "WebSite"
+   ],
+   "words": 220
+  },
+  {
+   "path": "/ar",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [
+    "meta 173 car.",
+    "contenu court (198 mots)"
+   ],
+   "h1": "سرّع نموك الرقمي في المغرب",
+   "title": "وكالة تسويق رقمي في المغرب | Hooked Agency — الدار البيضاء",
+   "description": "Hooked Agency وكالة تسويق رقمي 360° مقرها الدار البيضاء: تحسين محركات البحث والظهور في الذكاء الاصطناعي، إعلانات Google وMeta، وسائل التواصل، المواقع وحلول الذكاء الاصطناعي.",
+   "canonical": "http://localhost:3000/ar",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr",
+    "en": "/en",
+    "ar-MA": "/ar",
+    "x-default": "/fr"
+   },
+   "lang": "ar",
+   "jsonld": [
+    [
+     "Organization",
+     "ProfessionalService"
+    ],
+    "WebSite"
+   ],
+   "words": 198
+  },
+  {
+   "path": "/fr/devis",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [
+    "contenu court (118 mots)"
+   ],
+   "h1": "Demander un devis",
+   "title": "Demander un devis | Hooked Agency",
+   "description": "Décrivez votre projet de marketing digital : réponse sous 24h ouvrées avec une première recommandation.",
+   "canonical": "http://localhost:3000/fr/devis",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/devis",
+    "en": "/en/quote",
+    "ar-MA": "/ar/طلب-عرض-سعر",
+    "x-default": "/fr/devis"
+   },
+   "lang": "fr",
+   "jsonld": [
+    "BreadcrumbList"
+   ],
+   "words": 118
+  },
+  {
+   "path": "/en/quote",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [
+    "contenu court (111 mots)"
+   ],
+   "h1": "Get a quote",
+   "title": "Get a quote | Hooked Agency",
+   "description": "Describe your digital marketing project: reply within one business day with a first recommendation.",
+   "canonical": "http://localhost:3000/en/quote",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/devis",
+    "en": "/en/quote",
+    "ar-MA": "/ar/طلب-عرض-سعر",
+    "x-default": "/fr/devis"
+   },
+   "lang": "en",
+   "jsonld": [
+    "BreadcrumbList"
+   ],
+   "words": 111
+  },
+  {
+   "path": "/ar/طلب-عرض-سعر",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [
+    "meta 59 car.",
+    "contenu court (100 mots)"
+   ],
+   "h1": "اطلب عرض سعر",
+   "title": "اطلب عرض سعر | Hooked Agency",
+   "description": "صف مشروعك في التسويق الرقمي: رد خلال يوم عمل مع توصية أولى.",
+   "canonical": "http://localhost:3000/ar/%D8%B7%D9%84%D8%A8-%D8%B9%D8%B1%D8%B6-%D8%B3%D8%B9%D8%B1",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/devis",
+    "en": "/en/quote",
+    "ar-MA": "/ar/طلب-عرض-سعر",
+    "x-default": "/fr/devis"
+   },
+   "lang": "ar",
+   "jsonld": [
+    "BreadcrumbList"
+   ],
+   "words": 100
+  },
+  {
+   "path": "/fr/services",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [
+    "contenu court (220 mots)"
+   ],
+   "h1": "Nos services de marketing digital",
+   "title": "Services de marketing digital au Maroc | Hooked Agency",
+   "description": "SEO & GEO, Google Ads, Meta Ads, réseaux sociaux, sites web, branding et IA : toutes nos expertises.",
+   "canonical": "http://localhost:3000/fr/services",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/services",
+    "en": "/en/services",
+    "ar-MA": "/ar/خدمات",
+    "x-default": "/fr/services"
+   },
+   "lang": "fr",
+   "jsonld": [
+    "BreadcrumbList"
+   ],
+   "words": 220
+  },
+  {
+   "path": "/en/services",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [
+    "contenu court (191 mots)"
+   ],
+   "h1": "Our digital marketing services",
+   "title": "Digital marketing services in Morocco | Hooked Agency",
+   "description": "SEO & GEO, Google Ads, Meta Ads, social media, websites, branding and AI: all our expertise.",
+   "canonical": "http://localhost:3000/en/services",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/services",
+    "en": "/en/services",
+    "ar-MA": "/ar/خدمات",
+    "x-default": "/fr/services"
+   },
+   "lang": "en",
+   "jsonld": [
+    "BreadcrumbList"
+   ],
+   "words": 191
+  },
+  {
+   "path": "/ar/خدمات",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [
+    "contenu court (170 mots)"
+   ],
+   "h1": "خدماتنا في التسويق الرقمي",
+   "title": "خدمات التسويق الرقمي في المغرب | Hooked Agency",
+   "description": "تحسين محركات البحث، إعلانات Google وMeta، وسائل التواصل، المواقع، الهوية والذكاء الاصطناعي.",
+   "canonical": "http://localhost:3000/ar/%D8%AE%D8%AF%D9%85%D8%A7%D8%AA",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/services",
+    "en": "/en/services",
+    "ar-MA": "/ar/خدمات",
+    "x-default": "/fr/services"
+   },
+   "lang": "ar",
+   "jsonld": [
+    "BreadcrumbList"
+   ],
+   "words": 170
+  },
+  {
+   "path": "/fr/villes",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [
+    "contenu court (168 mots)"
+   ],
+   "h1": "Nos villes au Maroc",
+   "title": "Agence marketing digital dans les villes du Maroc | Hooked Agency",
+   "description": "Basée à Casablanca, Hooked Agency accompagne les entreprises à Rabat, Marrakech, Tanger, Agadir et dans tout le Maroc.",
+   "canonical": "http://localhost:3000/fr/villes",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/villes",
+    "en": "/en/cities",
+    "ar-MA": "/ar/المدن",
+    "x-default": "/fr/villes"
+   },
+   "lang": "fr",
+   "jsonld": [
+    "BreadcrumbList"
+   ],
+   "words": 168
+  },
+  {
+   "path": "/en/cities",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [
+    "contenu court (141 mots)"
+   ],
+   "h1": "Our cities in Morocco",
+   "title": "Digital marketing agency across Morocco | Hooked Agency",
+   "description": "Based in Casablanca, Hooked Agency works with businesses in Rabat, Marrakech, Tangier, Agadir and across Morocco.",
+   "canonical": "http://localhost:3000/en/cities",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/villes",
+    "en": "/en/cities",
+    "ar-MA": "/ar/المدن",
+    "x-default": "/fr/villes"
+   },
+   "lang": "en",
+   "jsonld": [
+    "BreadcrumbList"
+   ],
+   "words": 141
+  },
+  {
+   "path": "/ar/المدن",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [
+    "contenu court (116 mots)"
+   ],
+   "h1": "مدننا في المغرب",
+   "title": "وكالة تسويق رقمي في مدن المغرب | Hooked Agency",
+   "description": "من الدار البيضاء، نرافق الشركات في الرباط ومراكش وطنجة وأكادير وجميع أنحاء المغرب.",
+   "canonical": "http://localhost:3000/ar/%D8%A7%D9%84%D9%85%D8%AF%D9%86",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/villes",
+    "en": "/en/cities",
+    "ar-MA": "/ar/المدن",
+    "x-default": "/fr/villes"
+   },
+   "lang": "ar",
+   "jsonld": [
+    "BreadcrumbList"
+   ],
+   "words": 116
+  },
+  {
+   "path": "/fr/strategie-digitale",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [],
+   "h1": "Stratégie digitale pour les entreprises au Maroc",
+   "title": "Stratégie digitale pour les entreprises au Maroc | Hooked Agency",
+   "description": "Nous définissons vos priorités digitales à partir de vos objectifs commerciaux : canaux, budget, messages et indicateurs de réussite.",
+   "canonical": "http://localhost:3000/fr/strategie-digitale",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/strategie-digitale",
+    "en": "/en/digital-strategy",
+    "ar-MA": "/ar/استراتيجية-رقمية",
+    "x-default": "/fr/strategie-digitale"
+   },
+   "lang": "fr",
+   "jsonld": [
+    "BreadcrumbList",
+    "Service",
+    "FAQPage"
+   ],
+   "words": 506
+  },
+  {
+   "path": "/en/digital-strategy",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [],
+   "h1": "Digital strategy for businesses in Morocco",
+   "title": "Digital strategy for businesses in Morocco | Hooked Agency",
+   "description": "We set your digital priorities from your business goals: channels, budget, messaging and success metrics.",
+   "canonical": "http://localhost:3000/en/digital-strategy",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/strategie-digitale",
+    "en": "/en/digital-strategy",
+    "ar-MA": "/ar/استراتيجية-رقمية",
+    "x-default": "/fr/strategie-digitale"
+   },
+   "lang": "en",
+   "jsonld": [
+    "BreadcrumbList",
+    "Service",
+    "FAQPage"
+   ],
+   "words": 443
+  },
+  {
+   "path": "/ar/استراتيجية-رقمية",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [],
+   "h1": "استراتيجية رقمية للشركات في المغرب",
+   "title": "استراتيجية رقمية للشركات في المغرب | Hooked Agency",
+   "description": "نحدد أولوياتك الرقمية انطلاقاً من أهدافك التجارية: القنوات والميزانية والرسائل ومؤشرات النجاح.",
+   "canonical": "http://localhost:3000/ar/%D8%A7%D8%B3%D8%AA%D8%B1%D8%A7%D8%AA%D9%8A%D8%AC%D9%8A%D8%A9-%D8%B1%D9%82%D9%85%D9%8A%D8%A9",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/strategie-digitale",
+    "en": "/en/digital-strategy",
+    "ar-MA": "/ar/استراتيجية-رقمية",
+    "x-default": "/fr/strategie-digitale"
+   },
+   "lang": "ar",
+   "jsonld": [
+    "BreadcrumbList",
+    "Service",
+    "FAQPage"
+   ],
+   "words": 381
+  },
+  {
+   "path": "/fr/agence-de-communication",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [
+    "title long (90)",
+    "meta 172 car.",
+    "contenu à 59 % similaire à /fr/agence-de-communication-casablanca"
+   ],
+   "h1": "Agence de communication au Maroc : stratégie, campagnes et image de marque",
+   "title": "Agence de communication au Maroc : stratégie, campagnes et image de marque | Hooked Agency",
+   "description": "Nous construisons et diffusons le message de votre marque sur tous les canaux : digital, presse, événements et supports imprimés, avec une stratégie cohérente et mesurable.",
+   "canonical": "http://localhost:3000/fr/agence-de-communication",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/agence-de-communication",
+    "en": "/en/communication-agency",
+    "ar-MA": "/ar/وكالة-التواصل",
+    "x-default": "/fr/agence-de-communication"
+   },
+   "lang": "fr",
+   "jsonld": [
+    "BreadcrumbList",
+    "Service",
+    "FAQPage"
+   ],
+   "words": 580
+  },
+  {
+   "path": "/en/communication-agency",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [
+    "title long (84)",
+    "contenu à 59 % similaire à /en/communication-agency-casablanca"
+   ],
+   "h1": "Communication agency in Morocco: strategy, campaigns and brand image",
+   "title": "Communication agency in Morocco: strategy, campaigns and brand image | Hooked Agency",
+   "description": "We craft and spread your brand message across every channel: digital, press, events and print, with a consistent and measurable strategy.",
+   "canonical": "http://localhost:3000/en/communication-agency",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/agence-de-communication",
+    "en": "/en/communication-agency",
+    "ar-MA": "/ar/وكالة-التواصل",
+    "x-default": "/fr/agence-de-communication"
+   },
+   "lang": "en",
+   "jsonld": [
+    "BreadcrumbList",
+    "Service",
+    "FAQPage"
+   ],
+   "words": 511
+  },
+  {
+   "path": "/ar/وكالة-التواصل",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [
+    "title long (74)",
+    "contenu à 57 % similaire à /ar/وكالة-التواصل-الدار-البيضاء"
+   ],
+   "h1": "وكالة تواصل في المغرب: الاستراتيجية والحملات وصورة العلامة",
+   "title": "وكالة تواصل في المغرب: الاستراتيجية والحملات وصورة العلامة | Hooked Agency",
+   "description": "نبني رسالة علامتك وننشرها عبر جميع القنوات: الرقمية والصحافة والفعاليات والمطبوعات، باستراتيجية متسقة وقابلة للقياس.",
+   "canonical": "http://localhost:3000/ar/%D9%88%D9%83%D8%A7%D9%84%D8%A9-%D8%A7%D9%84%D8%AA%D9%88%D8%A7%D8%B5%D9%84",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/agence-de-communication",
+    "en": "/en/communication-agency",
+    "ar-MA": "/ar/وكالة-التواصل",
+    "x-default": "/fr/agence-de-communication"
+   },
+   "lang": "ar",
+   "jsonld": [
+    "BreadcrumbList",
+    "Service",
+    "FAQPage"
+   ],
+   "words": 440
+  },
+  {
+   "path": "/fr/publicite-digitale",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [],
+   "h1": "Publicité digitale : Google, Meta et TikTok Ads",
+   "title": "Publicité digitale : Google, Meta et TikTok Ads | Hooked Agency",
+   "description": "Des campagnes pilotées au coût par lead et au retour sur investissement, avec un suivi des conversions fiable.",
+   "canonical": "http://localhost:3000/fr/publicite-digitale",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/publicite-digitale",
+    "en": "/en/digital-advertising",
+    "ar-MA": "/ar/الإعلان-الرقمي",
+    "x-default": "/fr/publicite-digitale"
+   },
+   "lang": "fr",
+   "jsonld": [
+    "BreadcrumbList",
+    "Service",
+    "FAQPage"
+   ],
+   "words": 533
+  },
+  {
+   "path": "/en/digital-advertising",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [],
+   "h1": "Digital advertising: Google, Meta and TikTok Ads",
+   "title": "Digital advertising: Google, Meta and TikTok Ads | Hooked Agency",
+   "description": "Campaigns managed on cost per lead and return on ad spend, with reliable conversion tracking.",
+   "canonical": "http://localhost:3000/en/digital-advertising",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/publicite-digitale",
+    "en": "/en/digital-advertising",
+    "ar-MA": "/ar/الإعلان-الرقمي",
+    "x-default": "/fr/publicite-digitale"
+   },
+   "lang": "en",
+   "jsonld": [
+    "BreadcrumbList",
+    "Service",
+    "FAQPage"
+   ],
+   "words": 478
+  },
+  {
+   "path": "/ar/الإعلان-الرقمي",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [],
+   "h1": "الإعلان الرقمي: Google وMeta وTikTok",
+   "title": "الإعلان الرقمي: Google وMeta وTikTok | Hooked Agency",
+   "description": "حملات تُدار وفق تكلفة العميل المحتمل والعائد على الإنفاق، مع تتبع موثوق للتحويلات.",
+   "canonical": "http://localhost:3000/ar/%D8%A7%D9%84%D8%A5%D8%B9%D9%84%D8%A7%D9%86-%D8%A7%D9%84%D8%B1%D9%82%D9%85%D9%8A",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/publicite-digitale",
+    "en": "/en/digital-advertising",
+    "ar-MA": "/ar/الإعلان-الرقمي",
+    "x-default": "/fr/publicite-digitale"
+   },
+   "lang": "ar",
+   "jsonld": [
+    "BreadcrumbList",
+    "Service",
+    "FAQPage"
+   ],
+   "words": 401
+  },
+  {
+   "path": "/fr/agence-google-ads",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [],
+   "h1": "Agence Google Ads au Maroc",
+   "title": "Agence Google Ads au Maroc | Hooked Agency",
+   "description": "Des campagnes Google Ads structurées par intention, avec suivi des conversions hors ligne.",
+   "canonical": "http://localhost:3000/fr/agence-google-ads",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/agence-google-ads",
+    "en": "/en/google-ads-agency",
+    "ar-MA": "/ar/وكالة-إعلانات-جوجل",
+    "x-default": "/fr/agence-google-ads"
+   },
+   "lang": "fr",
+   "jsonld": [
+    "BreadcrumbList",
+    "Service",
+    "FAQPage"
+   ],
+   "words": 661
+  },
+  {
+   "path": "/en/google-ads-agency",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [],
+   "h1": "Google Ads agency in Morocco",
+   "title": "Google Ads agency in Morocco | Hooked Agency",
+   "description": "Google Ads campaigns structured by intent, with offline conversion tracking.",
+   "canonical": "http://localhost:3000/en/google-ads-agency",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/agence-google-ads",
+    "en": "/en/google-ads-agency",
+    "ar-MA": "/ar/وكالة-إعلانات-جوجل",
+    "x-default": "/fr/agence-google-ads"
+   },
+   "lang": "en",
+   "jsonld": [
+    "BreadcrumbList",
+    "Service",
+    "FAQPage"
+   ],
+   "words": 579
+  },
+  {
+   "path": "/ar/وكالة-إعلانات-جوجل",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [
+    "meta 65 car."
+   ],
+   "h1": "وكالة إعلانات Google في المغرب",
+   "title": "وكالة إعلانات Google في المغرب | Hooked Agency",
+   "description": "حملات Google Ads منظمة حسب النية مع تتبع التحويلات خارج الإنترنت.",
+   "canonical": "http://localhost:3000/ar/%D9%88%D9%83%D8%A7%D9%84%D8%A9-%D8%A5%D8%B9%D9%84%D8%A7%D9%86%D8%A7%D8%AA-%D8%AC%D9%88%D8%AC%D9%84",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/agence-google-ads",
+    "en": "/en/google-ads-agency",
+    "ar-MA": "/ar/وكالة-إعلانات-جوجل",
+    "x-default": "/fr/agence-google-ads"
+   },
+   "lang": "ar",
+   "jsonld": [
+    "BreadcrumbList",
+    "Service",
+    "FAQPage"
+   ],
+   "words": 504
+  },
+  {
+   "path": "/fr/agence-meta-ads",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [],
+   "h1": "Agence Meta Ads (Facebook & Instagram) au Maroc",
+   "title": "Agence Meta Ads (Facebook & Instagram) au Maroc | Hooked Agency",
+   "description": "Campagnes Facebook et Instagram orientées leads et ventes, avec l’API de conversions.",
+   "canonical": "http://localhost:3000/fr/agence-meta-ads",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/agence-meta-ads",
+    "en": "/en/meta-ads-agency",
+    "ar-MA": "/ar/وكالة-إعلانات-ميتا",
+    "x-default": "/fr/agence-meta-ads"
+   },
+   "lang": "fr",
+   "jsonld": [
+    "BreadcrumbList",
+    "Service",
+    "FAQPage"
+   ],
+   "words": 479
+  },
+  {
+   "path": "/en/meta-ads-agency",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [],
+   "h1": "Meta Ads agency (Facebook & Instagram) in Morocco",
+   "title": "Meta Ads agency (Facebook & Instagram) in Morocco | Hooked Agency",
+   "description": "Facebook and Instagram campaigns focused on leads and sales, with the Conversions API.",
+   "canonical": "http://localhost:3000/en/meta-ads-agency",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/agence-meta-ads",
+    "en": "/en/meta-ads-agency",
+    "ar-MA": "/ar/وكالة-إعلانات-ميتا",
+    "x-default": "/fr/agence-meta-ads"
+   },
+   "lang": "en",
+   "jsonld": [
+    "BreadcrumbList",
+    "Service",
+    "FAQPage"
+   ],
+   "words": 424
+  },
+  {
+   "path": "/ar/وكالة-إعلانات-ميتا",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [],
+   "h1": "وكالة إعلانات Meta (فيسبوك وإنستغرام) في المغرب",
+   "title": "وكالة إعلانات Meta (فيسبوك وإنستغرام) في المغرب | Hooked Agency",
+   "description": "حملات فيسبوك وإنستغرام موجهة نحو العملاء والمبيعات مع واجهة التحويلات.",
+   "canonical": "http://localhost:3000/ar/%D9%88%D9%83%D8%A7%D9%84%D8%A9-%D8%A5%D8%B9%D9%84%D8%A7%D9%86%D8%A7%D8%AA-%D9%85%D9%8A%D8%AA%D8%A7",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/agence-meta-ads",
+    "en": "/en/meta-ads-agency",
+    "ar-MA": "/ar/وكالة-إعلانات-ميتا",
+    "x-default": "/fr/agence-meta-ads"
+   },
+   "lang": "ar",
+   "jsonld": [
+    "BreadcrumbList",
+    "Service",
+    "FAQPage"
+   ],
+   "words": 362
+  },
+  {
+   "path": "/fr/agence-seo",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [],
+   "h1": "Agence SEO au Maroc : Google, Maps et moteurs IA",
+   "title": "Agence SEO au Maroc : Google, Maps et moteurs IA | Hooked Agency",
+   "description": "Nous positionnons votre entreprise sur les recherches qui génèrent des clients, sur Google, Google Maps et dans les réponses de ChatGPT, Gemini et Perplexity.",
+   "canonical": "http://localhost:3000/fr/agence-seo",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/agence-seo",
+    "en": "/en/seo-agency",
+    "ar-MA": "/ar/وكالة-سيو",
+    "x-default": "/fr/agence-seo"
+   },
+   "lang": "fr",
+   "jsonld": [
+    "BreadcrumbList",
+    "Service",
+    "FAQPage"
+   ],
+   "words": 759
+  },
+  {
+   "path": "/en/seo-agency",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [],
+   "h1": "SEO agency in Morocco: Google, Maps and AI search",
+   "title": "SEO agency in Morocco: Google, Maps and AI search | Hooked Agency",
+   "description": "We rank your business for the searches that bring customers, on Google, Google Maps and in ChatGPT, Gemini and Perplexity answers.",
+   "canonical": "http://localhost:3000/en/seo-agency",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/agence-seo",
+    "en": "/en/seo-agency",
+    "ar-MA": "/ar/وكالة-سيو",
+    "x-default": "/fr/agence-seo"
+   },
+   "lang": "en",
+   "jsonld": [
+    "BreadcrumbList",
+    "Service",
+    "FAQPage"
+   ],
+   "words": 657
+  },
+  {
+   "path": "/ar/وكالة-سيو",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [
+    "title long (77)"
+   ],
+   "h1": "وكالة سيو في المغرب: Google والخرائط ومحركات الذكاء الاصطناعي",
+   "title": "وكالة سيو في المغرب: Google والخرائط ومحركات الذكاء الاصطناعي | Hooked Agency",
+   "description": "نضع شركتك في نتائج عمليات البحث التي تجلب العملاء، على Google وخرائط Google وفي إجابات ChatGPT وGemini وPerplexity.",
+   "canonical": "http://localhost:3000/ar/%D9%88%D9%83%D8%A7%D9%84%D8%A9-%D8%B3%D9%8A%D9%88",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/agence-seo",
+    "en": "/en/seo-agency",
+    "ar-MA": "/ar/وكالة-سيو",
+    "x-default": "/fr/agence-seo"
+   },
+   "lang": "ar",
+   "jsonld": [
+    "BreadcrumbList",
+    "Service",
+    "FAQPage"
+   ],
+   "words": 590
+  },
+  {
+   "path": "/fr/agence-geo",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [
+    "title long (74)"
+   ],
+   "h1": "Agence GEO au Maroc : votre visibilité dans les moteurs IA",
+   "title": "Agence GEO au Maroc : votre visibilité dans les moteurs IA | Hooked Agency",
+   "description": "Entité de marque claire, contenus citables, mentions externes et suivi des réponses IA.",
+   "canonical": "http://localhost:3000/fr/agence-geo",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/agence-geo",
+    "en": "/en/geo-agency",
+    "ar-MA": "/ar/وكالة-الظهور-في-الذكاء-الاصطناعي",
+    "x-default": "/fr/agence-geo"
+   },
+   "lang": "fr",
+   "jsonld": [
+    "BreadcrumbList",
+    "Service",
+    "FAQPage"
+   ],
+   "words": 610
+  },
+  {
+   "path": "/en/geo-agency",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [
+    "title long (67)"
+   ],
+   "h1": "GEO agency in Morocco: your visibility in AI search",
+   "title": "GEO agency in Morocco: your visibility in AI search | Hooked Agency",
+   "description": "A clear brand entity, citable content, external mentions and AI answer monitoring.",
+   "canonical": "http://localhost:3000/en/geo-agency",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/agence-geo",
+    "en": "/en/geo-agency",
+    "ar-MA": "/ar/وكالة-الظهور-في-الذكاء-الاصطناعي",
+    "x-default": "/fr/agence-geo"
+   },
+   "lang": "en",
+   "jsonld": [
+    "BreadcrumbList",
+    "Service",
+    "FAQPage"
+   ],
+   "words": 534
+  },
+  {
+   "path": "/ar/وكالة-الظهور-في-الذكاء-الاصطناعي",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [
+    "title long (69)"
+   ],
+   "h1": "وكالة GEO في المغرب: ظهورك في محركات الذكاء الاصطناعي",
+   "title": "وكالة GEO في المغرب: ظهورك في محركات الذكاء الاصطناعي | Hooked Agency",
+   "description": "هوية واضحة للعلامة ومحتوى قابل للاقتباس وإشارات خارجية ومتابعة إجابات الذكاء الاصطناعي.",
+   "canonical": "http://localhost:3000/ar/%D9%88%D9%83%D8%A7%D9%84%D8%A9-%D8%A7%D9%84%D8%B8%D9%87%D9%88%D8%B1-%D9%81%D9%8A-%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/agence-geo",
+    "en": "/en/geo-agency",
+    "ar-MA": "/ar/وكالة-الظهور-في-الذكاء-الاصطناعي",
+    "x-default": "/fr/agence-geo"
+   },
+   "lang": "ar",
+   "jsonld": [
+    "BreadcrumbList",
+    "Service",
+    "FAQPage"
+   ],
+   "words": 485
+  },
+  {
+   "path": "/fr/gestion-reseaux-sociaux",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [
+    "title long (66)",
+    "contenu à 53 % similaire à /fr/production-video-ugc"
+   ],
+   "h1": "Gestion des réseaux sociaux et création de contenu",
+   "title": "Gestion des réseaux sociaux et création de contenu | Hooked Agency",
+   "description": "Une ligne éditoriale, des contenus réguliers et une communauté animée pour faire connaître votre marque.",
+   "canonical": "http://localhost:3000/fr/gestion-reseaux-sociaux",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/gestion-reseaux-sociaux",
+    "en": "/en/social-media-management",
+    "ar-MA": "/ar/إدارة-وسائل-التواصل",
+    "x-default": "/fr/gestion-reseaux-sociaux"
+   },
+   "lang": "fr",
+   "jsonld": [
+    "BreadcrumbList",
+    "Service",
+    "FAQPage"
+   ],
+   "words": 501
+  },
+  {
+   "path": "/en/social-media-management",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [
+    "contenu à 54 % similaire à /en/video-production-ugc"
+   ],
+   "h1": "Social media management and content creation",
+   "title": "Social media management and content creation | Hooked Agency",
+   "description": "An editorial line, regular content and an engaged community to grow your brand.",
+   "canonical": "http://localhost:3000/en/social-media-management",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/gestion-reseaux-sociaux",
+    "en": "/en/social-media-management",
+    "ar-MA": "/ar/إدارة-وسائل-التواصل",
+    "x-default": "/fr/gestion-reseaux-sociaux"
+   },
+   "lang": "en",
+   "jsonld": [
+    "BreadcrumbList",
+    "Service",
+    "FAQPage"
+   ],
+   "words": 443
+  },
+  {
+   "path": "/ar/إدارة-وسائل-التواصل",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [
+    "meta 50 car.",
+    "contenu à 51 % similaire à /ar/إنتاج-الفيديو"
+   ],
+   "h1": "إدارة وسائل التواصل وإنتاج المحتوى",
+   "title": "إدارة وسائل التواصل وإنتاج المحتوى | Hooked Agency",
+   "description": "خط تحريري ومحتوى منتظم ومجتمع نشط للتعريف بعلامتك.",
+   "canonical": "http://localhost:3000/ar/%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9-%D9%88%D8%B3%D8%A7%D8%A6%D9%84-%D8%A7%D9%84%D8%AA%D9%88%D8%A7%D8%B5%D9%84",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/gestion-reseaux-sociaux",
+    "en": "/en/social-media-management",
+    "ar-MA": "/ar/إدارة-وسائل-التواصل",
+    "x-default": "/fr/gestion-reseaux-sociaux"
+   },
+   "lang": "ar",
+   "jsonld": [
+    "BreadcrumbList",
+    "Service",
+    "FAQPage"
+   ],
+   "words": 374
+  },
+  {
+   "path": "/fr/creation-site-web",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [],
+   "h1": "Création de site web et e-commerce au Maroc",
+   "title": "Création de site web et e-commerce au Maroc | Hooked Agency",
+   "description": "Des sites rapides, bien référencés et pensés pour transformer les visiteurs en clients.",
+   "canonical": "http://localhost:3000/fr/creation-site-web",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/creation-site-web",
+    "en": "/en/website-design",
+    "ar-MA": "/ar/تصميم-المواقع",
+    "x-default": "/fr/creation-site-web"
+   },
+   "lang": "fr",
+   "jsonld": [
+    "BreadcrumbList",
+    "Service",
+    "FAQPage"
+   ],
+   "words": 658
+  },
+  {
+   "path": "/en/website-design",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [
+    "meta 69 car."
+   ],
+   "h1": "Website and e-commerce design in Morocco",
+   "title": "Website and e-commerce design in Morocco | Hooked Agency",
+   "description": "Fast, search-friendly websites built to turn visitors into customers.",
+   "canonical": "http://localhost:3000/en/website-design",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/creation-site-web",
+    "en": "/en/website-design",
+    "ar-MA": "/ar/تصميم-المواقع",
+    "x-default": "/fr/creation-site-web"
+   },
+   "lang": "en",
+   "jsonld": [
+    "BreadcrumbList",
+    "Service",
+    "FAQPage"
+   ],
+   "words": 565
+  },
+  {
+   "path": "/ar/تصميم-المواقع",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [
+    "meta 64 car."
+   ],
+   "h1": "تصميم المواقع والمتاجر الإلكترونية في المغرب",
+   "title": "تصميم المواقع والمتاجر الإلكترونية في المغرب | Hooked Agency",
+   "description": "مواقع سريعة ومهيأة لمحركات البحث ومصممة لتحويل الزوار إلى عملاء.",
+   "canonical": "http://localhost:3000/ar/%D8%AA%D8%B5%D9%85%D9%8A%D9%85-%D8%A7%D9%84%D9%85%D9%88%D8%A7%D9%82%D8%B9",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/creation-site-web",
+    "en": "/en/website-design",
+    "ar-MA": "/ar/تصميم-المواقع",
+    "x-default": "/fr/creation-site-web"
+   },
+   "lang": "ar",
+   "jsonld": [
+    "BreadcrumbList",
+    "Service",
+    "FAQPage"
+   ],
+   "words": 501
+  },
+  {
+   "path": "/fr/agence-shopify",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [
+    "contenu à 51 % similaire à /fr/data-analytics-tracking"
+   ],
+   "h1": "Agence Shopify au Maroc",
+   "title": "Agence Shopify au Maroc | Hooked Agency",
+   "description": "Création, migration et optimisation de boutiques Shopify pour le marché marocain et l’international.",
+   "canonical": "http://localhost:3000/fr/agence-shopify",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/agence-shopify",
+    "en": "/en/shopify-agency",
+    "ar-MA": "/ar/وكالة-شوبيفاي",
+    "x-default": "/fr/agence-shopify"
+   },
+   "lang": "fr",
+   "jsonld": [
+    "BreadcrumbList",
+    "Service",
+    "FAQPage"
+   ],
+   "words": 479
+  },
+  {
+   "path": "/en/shopify-agency",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [
+    "contenu à 53 % similaire à /en/data-analytics-tracking"
+   ],
+   "h1": "Shopify agency in Morocco",
+   "title": "Shopify agency in Morocco | Hooked Agency",
+   "description": "Shopify store builds, migrations and optimisation for Morocco and international markets.",
+   "canonical": "http://localhost:3000/en/shopify-agency",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/agence-shopify",
+    "en": "/en/shopify-agency",
+    "ar-MA": "/ar/وكالة-شوبيفاي",
+    "x-default": "/fr/agence-shopify"
+   },
+   "lang": "en",
+   "jsonld": [
+    "BreadcrumbList",
+    "Service",
+    "FAQPage"
+   ],
+   "words": 421
+  },
+  {
+   "path": "/ar/وكالة-شوبيفاي",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [
+    "meta 56 car.",
+    "contenu à 52 % similaire à /ar/تحليل-البيانات"
+   ],
+   "h1": "وكالة شوبيفاي في المغرب",
+   "title": "وكالة شوبيفاي في المغرب | Hooked Agency",
+   "description": "إنشاء ونقل وتحسين متاجر شوبيفاي للسوق المغربية والدولية.",
+   "canonical": "http://localhost:3000/ar/%D9%88%D9%83%D8%A7%D9%84%D8%A9-%D8%B4%D9%88%D8%A8%D9%8A%D9%81%D8%A7%D9%8A",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/agence-shopify",
+    "en": "/en/shopify-agency",
+    "ar-MA": "/ar/وكالة-شوبيفاي",
+    "x-default": "/fr/agence-shopify"
+   },
+   "lang": "ar",
+   "jsonld": [
+    "BreadcrumbList",
+    "Service",
+    "FAQPage"
+   ],
+   "words": 370
+  },
+  {
+   "path": "/fr/agence-e-commerce",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [
+    "title long (91)"
+   ],
+   "h1": "Agence e-commerce au Maroc : créer et faire grandir votre boutique en ligne",
+   "title": "Agence e-commerce au Maroc : créer et faire grandir votre boutique en ligne | Hooked Agency",
+   "description": "De la création de la boutique aux premières ventes puis à la croissance : plateforme, paiement, logistique, acquisition et conversion, avec une seule équipe.",
+   "canonical": "http://localhost:3000/fr/agence-e-commerce",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/agence-e-commerce",
+    "en": "/en/ecommerce-agency",
+    "ar-MA": "/ar/وكالة-التجارة-الإلكترونية",
+    "x-default": "/fr/agence-e-commerce"
+   },
+   "lang": "fr",
+   "jsonld": [
+    "BreadcrumbList",
+    "Service",
+    "FAQPage"
+   ],
+   "words": 693
+  },
+  {
+   "path": "/en/ecommerce-agency",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [
+    "title long (78)"
+   ],
+   "h1": "E-commerce agency in Morocco: build and grow your online store",
+   "title": "E-commerce agency in Morocco: build and grow your online store | Hooked Agency",
+   "description": "From store build to first sales and growth: platform, payment, logistics, acquisition and conversion, with one team.",
+   "canonical": "http://localhost:3000/en/ecommerce-agency",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/agence-e-commerce",
+    "en": "/en/ecommerce-agency",
+    "ar-MA": "/ar/وكالة-التجارة-الإلكترونية",
+    "x-default": "/fr/agence-e-commerce"
+   },
+   "lang": "en",
+   "jsonld": [
+    "BreadcrumbList",
+    "Service",
+    "FAQPage"
+   ],
+   "words": 601
+  },
+  {
+   "path": "/ar/وكالة-التجارة-الإلكترونية",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [
+    "title long (80)"
+   ],
+   "h1": "وكالة التجارة الإلكترونية في المغرب: أنشئ متجرك الإلكتروني ونمّه",
+   "title": "وكالة التجارة الإلكترونية في المغرب: أنشئ متجرك الإلكتروني ونمّه | Hooked Agency",
+   "description": "من إنشاء المتجر إلى المبيعات الأولى ثم النمو: المنصة والدفع واللوجستيك والاستقطاب والتحويل، مع فريق واحد.",
+   "canonical": "http://localhost:3000/ar/%D9%88%D9%83%D8%A7%D9%84%D8%A9-%D8%A7%D9%84%D8%AA%D8%AC%D8%A7%D8%B1%D8%A9-%D8%A7%D9%84%D8%A5%D9%84%D9%83%D8%AA%D8%B1%D9%88%D9%86%D9%8A%D8%A9",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/agence-e-commerce",
+    "en": "/en/ecommerce-agency",
+    "ar-MA": "/ar/وكالة-التجارة-الإلكترونية",
+    "x-default": "/fr/agence-e-commerce"
+   },
+   "lang": "ar",
+   "jsonld": [
+    "BreadcrumbList",
+    "Service",
+    "FAQPage"
+   ],
+   "words": 521
+  },
+  {
+   "path": "/fr/production-video-ugc",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [],
+   "h1": "Production vidéo et contenus UGC",
+   "title": "Production vidéo et contenus UGC | Hooked Agency",
+   "description": "Films, reels et contenus UGC conçus pour les réseaux sociaux et la publicité.",
+   "canonical": "http://localhost:3000/fr/production-video-ugc",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/production-video-ugc",
+    "en": "/en/video-production-ugc",
+    "ar-MA": "/ar/إنتاج-الفيديو",
+    "x-default": "/fr/production-video-ugc"
+   },
+   "lang": "fr",
+   "jsonld": [
+    "BreadcrumbList",
+    "Service",
+    "FAQPage"
+   ],
+   "words": 495
+  },
+  {
+   "path": "/en/video-production-ugc",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [
+    "meta 60 car."
+   ],
+   "h1": "Video production and UGC content",
+   "title": "Video production and UGC content | Hooked Agency",
+   "description": "Films, reels and UGC built for social media and advertising.",
+   "canonical": "http://localhost:3000/en/video-production-ugc",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/production-video-ugc",
+    "en": "/en/video-production-ugc",
+    "ar-MA": "/ar/إنتاج-الفيديو",
+    "x-default": "/fr/production-video-ugc"
+   },
+   "lang": "en",
+   "jsonld": [
+    "BreadcrumbList",
+    "Service",
+    "FAQPage"
+   ],
+   "words": 439
+  },
+  {
+   "path": "/ar/إنتاج-الفيديو",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [
+    "meta 67 car."
+   ],
+   "h1": "إنتاج الفيديو ومحتوى المستخدمين",
+   "title": "إنتاج الفيديو ومحتوى المستخدمين | Hooked Agency",
+   "description": "أفلام ومقاطع قصيرة ومحتوى المستخدمين مصممة لوسائل التواصل والإعلان.",
+   "canonical": "http://localhost:3000/ar/%D8%A5%D9%86%D8%AA%D8%A7%D8%AC-%D8%A7%D9%84%D9%81%D9%8A%D8%AF%D9%8A%D9%88",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/production-video-ugc",
+    "en": "/en/video-production-ugc",
+    "ar-MA": "/ar/إنتاج-الفيديو",
+    "x-default": "/fr/production-video-ugc"
+   },
+   "lang": "ar",
+   "jsonld": [
+    "BreadcrumbList",
+    "Service",
+    "FAQPage"
+   ],
+   "words": 379
+  },
+  {
+   "path": "/fr/branding-identite-visuelle",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [],
+   "h1": "Branding et identité visuelle",
+   "title": "Branding et identité visuelle | Hooked Agency",
+   "description": "Une identité claire et cohérente sur tous vos supports, du logo au site web.",
+   "canonical": "http://localhost:3000/fr/branding-identite-visuelle",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/branding-identite-visuelle",
+    "en": "/en/branding-visual-identity",
+    "ar-MA": "/ar/الهوية-البصرية",
+    "x-default": "/fr/branding-identite-visuelle"
+   },
+   "lang": "fr",
+   "jsonld": [
+    "BreadcrumbList",
+    "Service",
+    "FAQPage"
+   ],
+   "words": 470
+  },
+  {
+   "path": "/en/branding-visual-identity",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [],
+   "h1": "Branding and visual identity",
+   "title": "Branding and visual identity | Hooked Agency",
+   "description": "A clear, consistent identity across every touchpoint, from logo to website.",
+   "canonical": "http://localhost:3000/en/branding-visual-identity",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/branding-identite-visuelle",
+    "en": "/en/branding-visual-identity",
+    "ar-MA": "/ar/الهوية-البصرية",
+    "x-default": "/fr/branding-identite-visuelle"
+   },
+   "lang": "en",
+   "jsonld": [
+    "BreadcrumbList",
+    "Service",
+    "FAQPage"
+   ],
+   "words": 413
+  },
+  {
+   "path": "/ar/الهوية-البصرية",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [
+    "meta 57 car."
+   ],
+   "h1": "العلامة التجارية والهوية البصرية",
+   "title": "العلامة التجارية والهوية البصرية | Hooked Agency",
+   "description": "هوية واضحة ومتسقة على جميع الوسائط، من الشعار إلى الموقع.",
+   "canonical": "http://localhost:3000/ar/%D8%A7%D9%84%D9%87%D9%88%D9%8A%D8%A9-%D8%A7%D9%84%D8%A8%D8%B5%D8%B1%D9%8A%D8%A9",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/branding-identite-visuelle",
+    "en": "/en/branding-visual-identity",
+    "ar-MA": "/ar/الهوية-البصرية",
+    "x-default": "/fr/branding-identite-visuelle"
+   },
+   "lang": "ar",
+   "jsonld": [
+    "BreadcrumbList",
+    "Service",
+    "FAQPage"
+   ],
+   "words": 359
+  },
+  {
+   "path": "/fr/data-analytics-tracking",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [],
+   "h1": "Data analytics, tracking et attribution",
+   "title": "Data analytics, tracking et attribution | Hooked Agency",
+   "description": "Mesurez ce qui génère vraiment des leads et des ventes grâce à un tracking fiable et des tableaux de bord clairs.",
+   "canonical": "http://localhost:3000/fr/data-analytics-tracking",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/data-analytics-tracking",
+    "en": "/en/data-analytics-tracking",
+    "ar-MA": "/ar/تحليل-البيانات",
+    "x-default": "/fr/data-analytics-tracking"
+   },
+   "lang": "fr",
+   "jsonld": [
+    "BreadcrumbList",
+    "Service",
+    "FAQPage"
+   ],
+   "words": 495
+  },
+  {
+   "path": "/en/data-analytics-tracking",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [],
+   "h1": "Data analytics, tracking and attribution",
+   "title": "Data analytics, tracking and attribution | Hooked Agency",
+   "description": "Measure what really drives leads and sales with reliable tracking and clear dashboards.",
+   "canonical": "http://localhost:3000/en/data-analytics-tracking",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/data-analytics-tracking",
+    "en": "/en/data-analytics-tracking",
+    "ar-MA": "/ar/تحليل-البيانات",
+    "x-default": "/fr/data-analytics-tracking"
+   },
+   "lang": "en",
+   "jsonld": [
+    "BreadcrumbList",
+    "Service",
+    "FAQPage"
+   ],
+   "words": 425
+  },
+  {
+   "path": "/ar/تحليل-البيانات",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [],
+   "h1": "تحليل البيانات والتتبع وإسناد النتائج",
+   "title": "تحليل البيانات والتتبع وإسناد النتائج | Hooked Agency",
+   "description": "قِس ما يجلب العملاء والمبيعات فعلاً بفضل تتبع موثوق ولوحات قيادة واضحة.",
+   "canonical": "http://localhost:3000/ar/%D8%AA%D8%AD%D9%84%D9%8A%D9%84-%D8%A7%D9%84%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/data-analytics-tracking",
+    "en": "/en/data-analytics-tracking",
+    "ar-MA": "/ar/تحليل-البيانات",
+    "x-default": "/fr/data-analytics-tracking"
+   },
+   "lang": "ar",
+   "jsonld": [
+    "BreadcrumbList",
+    "Service",
+    "FAQPage"
+   ],
+   "words": 374
+  },
+  {
+   "path": "/fr/agence-intelligence-artificielle",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [
+    "title long (97)"
+   ],
+   "h1": "Agence intelligence artificielle au Maroc : chatbots, agents IA et automatisation",
+   "title": "Agence intelligence artificielle au Maroc : chatbots, agents IA et automatisation | Hooked Agency",
+   "description": "Chatbots WhatsApp, qualification automatique des leads et agents IA connectés à votre CRM.",
+   "canonical": "http://localhost:3000/fr/agence-intelligence-artificielle",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/agence-intelligence-artificielle",
+    "en": "/en/ai-agency",
+    "ar-MA": "/ar/وكالة-الذكاء-الاصطناعي",
+    "x-default": "/fr/agence-intelligence-artificielle"
+   },
+   "lang": "fr",
+   "jsonld": [
+    "BreadcrumbList",
+    "Service",
+    "FAQPage"
+   ],
+   "words": 640
+  },
+  {
+   "path": "/en/ai-agency",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [
+    "title long (72)"
+   ],
+   "h1": "AI agency in Morocco: chatbots, AI agents and automation",
+   "title": "AI agency in Morocco: chatbots, AI agents and automation | Hooked Agency",
+   "description": "WhatsApp chatbots, automatic lead qualification and AI agents connected to your CRM.",
+   "canonical": "http://localhost:3000/en/ai-agency",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/agence-intelligence-artificielle",
+    "en": "/en/ai-agency",
+    "ar-MA": "/ar/وكالة-الذكاء-الاصطناعي",
+    "x-default": "/fr/agence-intelligence-artificielle"
+   },
+   "lang": "en",
+   "jsonld": [
+    "BreadcrumbList",
+    "Service",
+    "FAQPage"
+   ],
+   "words": 571
+  },
+  {
+   "path": "/ar/وكالة-الذكاء-الاصطناعي",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [
+    "title long (84)"
+   ],
+   "h1": "وكالة الذكاء الاصطناعي في المغرب: روبوتات المحادثة والوكلاء والأتمتة",
+   "title": "وكالة الذكاء الاصطناعي في المغرب: روبوتات المحادثة والوكلاء والأتمتة | Hooked Agency",
+   "description": "روبوتات محادثة على واتساب وتأهيل تلقائي للعملاء ووكلاء ذكاء اصطناعي مرتبطون بنظام CRM.",
+   "canonical": "http://localhost:3000/ar/%D9%88%D9%83%D8%A7%D9%84%D8%A9-%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/agence-intelligence-artificielle",
+    "en": "/en/ai-agency",
+    "ar-MA": "/ar/وكالة-الذكاء-الاصطناعي",
+    "x-default": "/fr/agence-intelligence-artificielle"
+   },
+   "lang": "ar",
+   "jsonld": [
+    "BreadcrumbList",
+    "Service",
+    "FAQPage"
+   ],
+   "words": 494
+  },
+  {
+   "path": "/fr/agence-marketing-casablanca",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [],
+   "h1": "Votre agence marketing digital à Casablanca",
+   "title": "Agence marketing à Casablanca | Hooked Agency",
+   "description": "Stratégie, acquisition, contenu et technologie pour développer la notoriété, générer des leads et accélérer la croissance de votre entreprise à Casablanca.",
+   "canonical": "http://localhost:3000/fr/agence-marketing-casablanca",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/agence-marketing-casablanca",
+    "en": "/en/marketing-agency-casablanca",
+    "ar-MA": "/ar/وكالة-تسويق-الدار-البيضاء",
+    "x-default": "/fr/agence-marketing-casablanca"
+   },
+   "lang": "fr",
+   "jsonld": [
+    "BreadcrumbList",
+    "FAQPage",
+    [
+     "Organization",
+     "ProfessionalService"
+    ]
+   ],
+   "words": 668
+  },
+  {
+   "path": "/en/marketing-agency-casablanca",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [],
+   "h1": "Your digital marketing agency in Casablanca",
+   "title": "Marketing agency in Casablanca | Hooked Agency",
+   "description": "Strategy, acquisition, content and technology to build awareness, generate leads and accelerate your business growth in Casablanca.",
+   "canonical": "http://localhost:3000/en/marketing-agency-casablanca",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/agence-marketing-casablanca",
+    "en": "/en/marketing-agency-casablanca",
+    "ar-MA": "/ar/وكالة-تسويق-الدار-البيضاء",
+    "x-default": "/fr/agence-marketing-casablanca"
+   },
+   "lang": "en",
+   "jsonld": [
+    "BreadcrumbList",
+    "FAQPage",
+    [
+     "Organization",
+     "ProfessionalService"
+    ]
+   ],
+   "words": 574
+  },
+  {
+   "path": "/ar/وكالة-تسويق-الدار-البيضاء",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [],
+   "h1": "وكالتك للتسويق الرقمي في الدار البيضاء",
+   "title": "وكالة تسويق في الدار البيضاء | Hooked Agency",
+   "description": "استراتيجية واستقطاب ومحتوى وتكنولوجيا لتعزيز شهرتك وتوليد العملاء المحتملين وتسريع نمو شركتك في الدار البيضاء.",
+   "canonical": "http://localhost:3000/ar/%D9%88%D9%83%D8%A7%D9%84%D8%A9-%D8%AA%D8%B3%D9%88%D9%8A%D9%82-%D8%A7%D9%84%D8%AF%D8%A7%D8%B1-%D8%A7%D9%84%D8%A8%D9%8A%D8%B6%D8%A7%D8%A1",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/agence-marketing-casablanca",
+    "en": "/en/marketing-agency-casablanca",
+    "ar-MA": "/ar/وكالة-تسويق-الدار-البيضاء",
+    "x-default": "/fr/agence-marketing-casablanca"
+   },
+   "lang": "ar",
+   "jsonld": [
+    "BreadcrumbList",
+    "FAQPage",
+    [
+     "Organization",
+     "ProfessionalService"
+    ]
+   ],
+   "words": 523
+  },
+  {
+   "path": "/fr/agence-marketing-rabat",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [
+    "contenu à 53 % similaire à /fr/agence-marketing-tanger",
+    "contenu à 51 % similaire à /fr/agence-marketing-agadir",
+    "contenu à 51 % similaire à /fr/agence-marketing-dakhla"
+   ],
+   "h1": "Votre agence marketing digital à Rabat",
+   "title": "Agence marketing à Rabat | Hooked Agency",
+   "description": "Un accompagnement digital pour les entreprises, institutions et écoles de Rabat et de sa région.",
+   "canonical": "http://localhost:3000/fr/agence-marketing-rabat",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/agence-marketing-rabat",
+    "en": "/en/marketing-agency-rabat",
+    "ar-MA": "/ar/وكالة-تسويق-الرباط",
+    "x-default": "/fr/agence-marketing-rabat"
+   },
+   "lang": "fr",
+   "jsonld": [
+    "BreadcrumbList",
+    "FAQPage"
+   ],
+   "words": 533
+  },
+  {
+   "path": "/en/marketing-agency-rabat",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [
+    "contenu à 51 % similaire à /en/marketing-agency-tangier",
+    "contenu à 51 % similaire à /en/marketing-agency-dakhla"
+   ],
+   "h1": "Your digital marketing agency in Rabat",
+   "title": "Marketing agency in Rabat | Hooked Agency",
+   "description": "Digital support for businesses, institutions and schools in Rabat and its region.",
+   "canonical": "http://localhost:3000/en/marketing-agency-rabat",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/agence-marketing-rabat",
+    "en": "/en/marketing-agency-rabat",
+    "ar-MA": "/ar/وكالة-تسويق-الرباط",
+    "x-default": "/fr/agence-marketing-rabat"
+   },
+   "lang": "en",
+   "jsonld": [
+    "BreadcrumbList",
+    "FAQPage"
+   ],
+   "words": 467
+  },
+  {
+   "path": "/ar/وكالة-تسويق-الرباط",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [
+    "meta 57 car."
+   ],
+   "h1": "وكالتك للتسويق الرقمي في الرباط",
+   "title": "وكالة تسويق في الرباط | Hooked Agency",
+   "description": "مواكبة رقمية للشركات والمؤسسات والمدارس في الرباط وجهتها.",
+   "canonical": "http://localhost:3000/ar/%D9%88%D9%83%D8%A7%D9%84%D8%A9-%D8%AA%D8%B3%D9%88%D9%8A%D9%82-%D8%A7%D9%84%D8%B1%D8%A8%D8%A7%D8%B7",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/agence-marketing-rabat",
+    "en": "/en/marketing-agency-rabat",
+    "ar-MA": "/ar/وكالة-تسويق-الرباط",
+    "x-default": "/fr/agence-marketing-rabat"
+   },
+   "lang": "ar",
+   "jsonld": [
+    "BreadcrumbList",
+    "FAQPage"
+   ],
+   "words": 406
+  },
+  {
+   "path": "/fr/agence-marketing-marrakech",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [],
+   "h1": "Votre agence marketing digital à Marrakech",
+   "title": "Agence marketing à Marrakech | Hooked Agency",
+   "description": "Stratégie, acquisition, contenu et technologie pour accélérer la croissance de votre entreprise à Marrakech et dans toute la région.",
+   "canonical": "http://localhost:3000/fr/agence-marketing-marrakech",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/agence-marketing-marrakech",
+    "en": "/en/marketing-agency-marrakech",
+    "ar-MA": "/ar/وكالة-تسويق-مراكش",
+    "x-default": "/fr/agence-marketing-marrakech"
+   },
+   "lang": "fr",
+   "jsonld": [
+    "BreadcrumbList",
+    "FAQPage"
+   ],
+   "words": 576
+  },
+  {
+   "path": "/en/marketing-agency-marrakech",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [],
+   "h1": "Your digital marketing agency in Marrakech",
+   "title": "Marketing agency in Marrakech | Hooked Agency",
+   "description": "Strategy, acquisition, content and technology to accelerate your business growth in Marrakech and the wider region.",
+   "canonical": "http://localhost:3000/en/marketing-agency-marrakech",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/agence-marketing-marrakech",
+    "en": "/en/marketing-agency-marrakech",
+    "ar-MA": "/ar/وكالة-تسويق-مراكش",
+    "x-default": "/fr/agence-marketing-marrakech"
+   },
+   "lang": "en",
+   "jsonld": [
+    "BreadcrumbList",
+    "FAQPage"
+   ],
+   "words": 504
+  },
+  {
+   "path": "/ar/وكالة-تسويق-مراكش",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [],
+   "h1": "وكالتك للتسويق الرقمي في مراكش",
+   "title": "وكالة تسويق في مراكش | Hooked Agency",
+   "description": "استراتيجية واستقطاب ومحتوى وتكنولوجيا لتسريع نمو شركتك في مراكش وكامل الجهة.",
+   "canonical": "http://localhost:3000/ar/%D9%88%D9%83%D8%A7%D9%84%D8%A9-%D8%AA%D8%B3%D9%88%D9%8A%D9%82-%D9%85%D8%B1%D8%A7%D9%83%D8%B4",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/agence-marketing-marrakech",
+    "en": "/en/marketing-agency-marrakech",
+    "ar-MA": "/ar/وكالة-تسويق-مراكش",
+    "x-default": "/fr/agence-marketing-marrakech"
+   },
+   "lang": "ar",
+   "jsonld": [
+    "BreadcrumbList",
+    "FAQPage"
+   ],
+   "words": 434
+  },
+  {
+   "path": "/fr/agence-marketing-tanger",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [
+    "contenu à 52 % similaire à /fr/agence-marketing-agadir",
+    "contenu à 51 % similaire à /fr/agence-marketing-dakhla"
+   ],
+   "h1": "Votre agence marketing digital à Tanger",
+   "title": "Agence marketing à Tanger | Hooked Agency",
+   "description": "Un partenaire digital pour les industriels, exportateurs et commerces de Tanger et du Nord.",
+   "canonical": "http://localhost:3000/fr/agence-marketing-tanger",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/agence-marketing-tanger",
+    "en": "/en/marketing-agency-tangier",
+    "ar-MA": "/ar/وكالة-تسويق-طنجة",
+    "x-default": "/fr/agence-marketing-tanger"
+   },
+   "lang": "fr",
+   "jsonld": [
+    "BreadcrumbList",
+    "FAQPage"
+   ],
+   "words": 531
+  },
+  {
+   "path": "/en/marketing-agency-tangier",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [
+    "contenu à 51 % similaire à /en/marketing-agency-dakhla"
+   ],
+   "h1": "Your digital marketing agency in Tangier",
+   "title": "Marketing agency in Tangier | Hooked Agency",
+   "description": "A digital partner for manufacturers, exporters and retailers in Tangier and northern Morocco.",
+   "canonical": "http://localhost:3000/en/marketing-agency-tangier",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/agence-marketing-tanger",
+    "en": "/en/marketing-agency-tangier",
+    "ar-MA": "/ar/وكالة-تسويق-طنجة",
+    "x-default": "/fr/agence-marketing-tanger"
+   },
+   "lang": "en",
+   "jsonld": [
+    "BreadcrumbList",
+    "FAQPage"
+   ],
+   "words": 467
+  },
+  {
+   "path": "/ar/وكالة-تسويق-طنجة",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [
+    "meta 59 car."
+   ],
+   "h1": "وكالتك للتسويق الرقمي في طنجة",
+   "title": "وكالة تسويق في طنجة | Hooked Agency",
+   "description": "شريك رقمي للصناعيين والمصدرين والتجار في طنجة وشمال المغرب.",
+   "canonical": "http://localhost:3000/ar/%D9%88%D9%83%D8%A7%D9%84%D8%A9-%D8%AA%D8%B3%D9%88%D9%8A%D9%82-%D8%B7%D9%86%D8%AC%D8%A9",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/agence-marketing-tanger",
+    "en": "/en/marketing-agency-tangier",
+    "ar-MA": "/ar/وكالة-تسويق-طنجة",
+    "x-default": "/fr/agence-marketing-tanger"
+   },
+   "lang": "ar",
+   "jsonld": [
+    "BreadcrumbList",
+    "FAQPage"
+   ],
+   "words": 404
+  },
+  {
+   "path": "/fr/agence-marketing-agadir",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [
+    "contenu à 52 % similaire à /fr/agence-marketing-dakhla"
+   ],
+   "h1": "Votre agence marketing digital à Agadir",
+   "title": "Agence marketing à Agadir | Hooked Agency",
+   "description": "Visibilité, réservations et leads pour les entreprises du tourisme, de l’agro-industrie et des services à Agadir.",
+   "canonical": "http://localhost:3000/fr/agence-marketing-agadir",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/agence-marketing-agadir",
+    "en": "/en/marketing-agency-agadir",
+    "ar-MA": "/ar/وكالة-تسويق-أكادير",
+    "x-default": "/fr/agence-marketing-agadir"
+   },
+   "lang": "fr",
+   "jsonld": [
+    "BreadcrumbList",
+    "FAQPage"
+   ],
+   "words": 538
+  },
+  {
+   "path": "/en/marketing-agency-agadir",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [
+    "contenu à 51 % similaire à /en/marketing-agency-dakhla"
+   ],
+   "h1": "Your digital marketing agency in Agadir",
+   "title": "Marketing agency in Agadir | Hooked Agency",
+   "description": "Visibility, bookings and leads for tourism, agribusiness and service companies in Agadir.",
+   "canonical": "http://localhost:3000/en/marketing-agency-agadir",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/agence-marketing-agadir",
+    "en": "/en/marketing-agency-agadir",
+    "ar-MA": "/ar/وكالة-تسويق-أكادير",
+    "x-default": "/fr/agence-marketing-agadir"
+   },
+   "lang": "en",
+   "jsonld": [
+    "BreadcrumbList",
+    "FAQPage"
+   ],
+   "words": 467
+  },
+  {
+   "path": "/ar/وكالة-تسويق-أكادير",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [],
+   "h1": "وكالتك للتسويق الرقمي في أكادير",
+   "title": "وكالة تسويق في أكادير | Hooked Agency",
+   "description": "ظهور وحجوزات وعملاء محتملون لشركات السياحة والصناعة الغذائية والخدمات في أكادير.",
+   "canonical": "http://localhost:3000/ar/%D9%88%D9%83%D8%A7%D9%84%D8%A9-%D8%AA%D8%B3%D9%88%D9%8A%D9%82-%D8%A3%D9%83%D8%A7%D8%AF%D9%8A%D8%B1",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/agence-marketing-agadir",
+    "en": "/en/marketing-agency-agadir",
+    "ar-MA": "/ar/وكالة-تسويق-أكادير",
+    "x-default": "/fr/agence-marketing-agadir"
+   },
+   "lang": "ar",
+   "jsonld": [
+    "BreadcrumbList",
+    "FAQPage"
+   ],
+   "words": 412
+  },
+  {
+   "path": "/fr/agence-marketing-dakhla",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [],
+   "h1": "Votre agence marketing digital à Dakhla",
+   "title": "Agence marketing à Dakhla | Hooked Agency",
+   "description": "Un accompagnement digital pour les acteurs du tourisme, de la pêche et des nouveaux projets économiques de Dakhla.",
+   "canonical": "http://localhost:3000/fr/agence-marketing-dakhla",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/agence-marketing-dakhla",
+    "en": "/en/marketing-agency-dakhla",
+    "ar-MA": "/ar/وكالة-تسويق-الداخلة",
+    "x-default": "/fr/agence-marketing-dakhla"
+   },
+   "lang": "fr",
+   "jsonld": [
+    "BreadcrumbList",
+    "FAQPage"
+   ],
+   "words": 548
+  },
+  {
+   "path": "/en/marketing-agency-dakhla",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [],
+   "h1": "Your digital marketing agency in Dakhla",
+   "title": "Marketing agency in Dakhla | Hooked Agency",
+   "description": "Digital support for tourism, fishing and emerging business projects in Dakhla.",
+   "canonical": "http://localhost:3000/en/marketing-agency-dakhla",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/agence-marketing-dakhla",
+    "en": "/en/marketing-agency-dakhla",
+    "ar-MA": "/ar/وكالة-تسويق-الداخلة",
+    "x-default": "/fr/agence-marketing-dakhla"
+   },
+   "lang": "en",
+   "jsonld": [
+    "BreadcrumbList",
+    "FAQPage"
+   ],
+   "words": 467
+  },
+  {
+   "path": "/ar/وكالة-تسويق-الداخلة",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [],
+   "h1": "وكالتك للتسويق الرقمي في الداخلة",
+   "title": "وكالة تسويق في الداخلة | Hooked Agency",
+   "description": "مواكبة رقمية لفاعلي السياحة والصيد والمشاريع الاقتصادية الجديدة في الداخلة.",
+   "canonical": "http://localhost:3000/ar/%D9%88%D9%83%D8%A7%D9%84%D8%A9-%D8%AA%D8%B3%D9%88%D9%8A%D9%82-%D8%A7%D9%84%D8%AF%D8%A7%D8%AE%D9%84%D8%A9",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/agence-marketing-dakhla",
+    "en": "/en/marketing-agency-dakhla",
+    "ar-MA": "/ar/وكالة-تسويق-الداخلة",
+    "x-default": "/fr/agence-marketing-dakhla"
+   },
+   "lang": "ar",
+   "jsonld": [
+    "BreadcrumbList",
+    "FAQPage"
+   ],
+   "words": 414
+  },
+  {
+   "path": "/fr/creation-site-web-casablanca",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [
+    "title long (100)"
+   ],
+   "h1": "Création de site web à Casablanca – Sites rapides, référencés et orientés conversion",
+   "title": "Création de site web à Casablanca – Sites rapides, référencés et orientés conversion | Hooked Agency",
+   "description": "Un site qui présente clairement votre offre, rassure vos clients casablancais et transforme les visites en demandes.",
+   "canonical": "http://localhost:3000/fr/creation-site-web-casablanca",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/creation-site-web-casablanca",
+    "en": "/en/web-development-casablanca",
+    "ar-MA": "/ar/تصميم-المواقع-الدار-البيضاء",
+    "x-default": "/fr/creation-site-web-casablanca"
+   },
+   "lang": "fr",
+   "jsonld": [
+    "BreadcrumbList",
+    "Service",
+    "FAQPage"
+   ],
+   "words": 928
+  },
+  {
+   "path": "/en/web-development-casablanca",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [
+    "title long (91)"
+   ],
+   "h1": "Website design in Casablanca – Fast, search-ready, conversion-focused sites",
+   "title": "Website design in Casablanca – Fast, search-ready, conversion-focused sites | Hooked Agency",
+   "description": "A website that presents your offer clearly, reassures Casablanca customers and turns visits into enquiries.",
+   "canonical": "http://localhost:3000/en/web-development-casablanca",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/creation-site-web-casablanca",
+    "en": "/en/web-development-casablanca",
+    "ar-MA": "/ar/تصميم-المواقع-الدار-البيضاء",
+    "x-default": "/fr/creation-site-web-casablanca"
+   },
+   "lang": "en",
+   "jsonld": [
+    "BreadcrumbList",
+    "Service",
+    "FAQPage"
+   ],
+   "words": 796
+  },
+  {
+   "path": "/ar/تصميم-المواقع-الدار-البيضاء",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [
+    "title long (88)"
+   ],
+   "h1": "تصميم المواقع في الدار البيضاء – مواقع سريعة ومهيأة للبحث وموجهة للتحويل",
+   "title": "تصميم المواقع في الدار البيضاء – مواقع سريعة ومهيأة للبحث وموجهة للتحويل | Hooked Agency",
+   "description": "موقع يعرض خدماتك بوضوح ويطمئن زبناءك في الدار البيضاء ويحول الزيارات إلى طلبات.",
+   "canonical": "http://localhost:3000/ar/%D8%AA%D8%B5%D9%85%D9%8A%D9%85-%D8%A7%D9%84%D9%85%D9%88%D8%A7%D9%82%D8%B9-%D8%A7%D9%84%D8%AF%D8%A7%D8%B1-%D8%A7%D9%84%D8%A8%D9%8A%D8%B6%D8%A7%D8%A1",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/creation-site-web-casablanca",
+    "en": "/en/web-development-casablanca",
+    "ar-MA": "/ar/تصميم-المواقع-الدار-البيضاء",
+    "x-default": "/fr/creation-site-web-casablanca"
+   },
+   "lang": "ar",
+   "jsonld": [
+    "BreadcrumbList",
+    "Service",
+    "FAQPage"
+   ],
+   "words": 717
+  },
+  {
+   "path": "/fr/agence-google-ads-casablanca",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [
+    "title long (87)"
+   ],
+   "h1": "Agence Google Ads à Casablanca – Campagnes rentables et leads qualifiés",
+   "title": "Agence Google Ads à Casablanca – Campagnes rentables et leads qualifiés | Hooked Agency",
+   "description": "Apparaissez en tête de Google quand les Casablancais cherchent votre service, et payez pour des contacts, pas pour des clics inutiles.",
+   "canonical": "http://localhost:3000/fr/agence-google-ads-casablanca",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/agence-google-ads-casablanca",
+    "en": "/en/google-ads-agency-casablanca",
+    "ar-MA": "/ar/وكالة-إعلانات-جوجل-الدار-البيضاء",
+    "x-default": "/fr/agence-google-ads-casablanca"
+   },
+   "lang": "fr",
+   "jsonld": [
+    "BreadcrumbList",
+    "Service",
+    "FAQPage"
+   ],
+   "words": 915
+  },
+  {
+   "path": "/en/google-ads-agency-casablanca",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [
+    "title long (90)"
+   ],
+   "h1": "Google Ads agency in Casablanca – Profitable campaigns and qualified leads",
+   "title": "Google Ads agency in Casablanca – Profitable campaigns and qualified leads | Hooked Agency",
+   "description": "Appear at the top of Google when Casablanca searches for your service, and pay for contacts, not useless clicks.",
+   "canonical": "http://localhost:3000/en/google-ads-agency-casablanca",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/agence-google-ads-casablanca",
+    "en": "/en/google-ads-agency-casablanca",
+    "ar-MA": "/ar/وكالة-إعلانات-جوجل-الدار-البيضاء",
+    "x-default": "/fr/agence-google-ads-casablanca"
+   },
+   "lang": "en",
+   "jsonld": [
+    "BreadcrumbList",
+    "Service",
+    "FAQPage"
+   ],
+   "words": 798
+  },
+  {
+   "path": "/ar/وكالة-إعلانات-جوجل-الدار-البيضاء",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [
+    "title long (81)"
+   ],
+   "h1": "وكالة إعلانات Google في الدار البيضاء – حملات مربحة وعملاء مؤهلون",
+   "title": "وكالة إعلانات Google في الدار البيضاء – حملات مربحة وعملاء مؤهلون | Hooked Agency",
+   "description": "اظهر في أعلى Google عندما يبحث سكان الدار البيضاء عن خدمتك، وادفع مقابل اتصالات لا نقرات بلا فائدة.",
+   "canonical": "http://localhost:3000/ar/%D9%88%D9%83%D8%A7%D9%84%D8%A9-%D8%A5%D8%B9%D9%84%D8%A7%D9%86%D8%A7%D8%AA-%D8%AC%D9%88%D8%AC%D9%84-%D8%A7%D9%84%D8%AF%D8%A7%D8%B1-%D8%A7%D9%84%D8%A8%D9%8A%D8%B6%D8%A7%D8%A1",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/agence-google-ads-casablanca",
+    "en": "/en/google-ads-agency-casablanca",
+    "ar-MA": "/ar/وكالة-إعلانات-جوجل-الدار-البيضاء",
+    "x-default": "/fr/agence-google-ads-casablanca"
+   },
+   "lang": "ar",
+   "jsonld": [
+    "BreadcrumbList",
+    "Service",
+    "FAQPage"
+   ],
+   "words": 710
+  },
+  {
+   "path": "/fr/agence-seo-casablanca",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [
+    "title long (69)"
+   ],
+   "h1": "Agence SEO à Casablanca – Référencement naturel & GEO",
+   "title": "Agence SEO à Casablanca – Référencement naturel & GEO | Hooked Agency",
+   "description": "Positionnez votre entreprise sur les recherches qui comptent à Casablanca : Google, Google Maps et les réponses des moteurs IA.",
+   "canonical": "http://localhost:3000/fr/agence-seo-casablanca",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/agence-seo-casablanca",
+    "en": "/en/seo-agency-casablanca",
+    "ar-MA": "/ar/وكالة-سيو-الدار-البيضاء",
+    "x-default": "/fr/agence-seo-casablanca"
+   },
+   "lang": "fr",
+   "jsonld": [
+    "BreadcrumbList",
+    "Service",
+    "FAQPage"
+   ],
+   "words": 1060
+  },
+  {
+   "path": "/en/seo-agency-casablanca",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [],
+   "h1": "SEO agency in Casablanca – Organic search & GEO",
+   "title": "SEO agency in Casablanca – Organic search & GEO | Hooked Agency",
+   "description": "Rank your business for the searches that matter in Casablanca: Google, Google Maps and AI answer engines.",
+   "canonical": "http://localhost:3000/en/seo-agency-casablanca",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/agence-seo-casablanca",
+    "en": "/en/seo-agency-casablanca",
+    "ar-MA": "/ar/وكالة-سيو-الدار-البيضاء",
+    "x-default": "/fr/agence-seo-casablanca"
+   },
+   "lang": "en",
+   "jsonld": [
+    "BreadcrumbList",
+    "Service",
+    "FAQPage"
+   ],
+   "words": 902
+  },
+  {
+   "path": "/ar/وكالة-سيو-الدار-البيضاء",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [
+    "title long (91)"
+   ],
+   "h1": "وكالة سيو في الدار البيضاء – تحسين محركات البحث والظهور في الذكاء الاصطناعي",
+   "title": "وكالة سيو في الدار البيضاء – تحسين محركات البحث والظهور في الذكاء الاصطناعي | Hooked Agency",
+   "description": "ضع شركتك في عمليات البحث المهمة في الدار البيضاء: Google وخرائط Google وإجابات محركات الذكاء الاصطناعي.",
+   "canonical": "http://localhost:3000/ar/%D9%88%D9%83%D8%A7%D9%84%D8%A9-%D8%B3%D9%8A%D9%88-%D8%A7%D9%84%D8%AF%D8%A7%D8%B1-%D8%A7%D9%84%D8%A8%D9%8A%D8%B6%D8%A7%D8%A1",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/agence-seo-casablanca",
+    "en": "/en/seo-agency-casablanca",
+    "ar-MA": "/ar/وكالة-سيو-الدار-البيضاء",
+    "x-default": "/fr/agence-seo-casablanca"
+   },
+   "lang": "ar",
+   "jsonld": [
+    "BreadcrumbList",
+    "Service",
+    "FAQPage"
+   ],
+   "words": 827
+  },
+  {
+   "path": "/fr/agence-de-communication-casablanca",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [],
+   "h1": "Agence de communication à Casablanca",
+   "title": "Agence de communication à Casablanca | Hooked Agency",
+   "description": "Stratégie, campagnes, relations presse et événementiel pour les marques et les entreprises de Casablanca.",
+   "canonical": "http://localhost:3000/fr/agence-de-communication-casablanca",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/agence-de-communication-casablanca",
+    "en": "/en/communication-agency-casablanca",
+    "ar-MA": "/ar/وكالة-التواصل-الدار-البيضاء",
+    "x-default": "/fr/agence-de-communication-casablanca"
+   },
+   "lang": "fr",
+   "jsonld": [
+    "BreadcrumbList",
+    "Service",
+    "FAQPage"
+   ],
+   "words": 773
+  },
+  {
+   "path": "/en/communication-agency-casablanca",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [],
+   "h1": "Communication agency in Casablanca",
+   "title": "Communication agency in Casablanca | Hooked Agency",
+   "description": "Strategy, campaigns, press relations and events for brands and companies in Casablanca.",
+   "canonical": "http://localhost:3000/en/communication-agency-casablanca",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/agence-de-communication-casablanca",
+    "en": "/en/communication-agency-casablanca",
+    "ar-MA": "/ar/وكالة-التواصل-الدار-البيضاء",
+    "x-default": "/fr/agence-de-communication-casablanca"
+   },
+   "lang": "en",
+   "jsonld": [
+    "BreadcrumbList",
+    "Service",
+    "FAQPage"
+   ],
+   "words": 691
+  },
+  {
+   "path": "/ar/وكالة-التواصل-الدار-البيضاء",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [],
+   "h1": "وكالة التواصل في الدار البيضاء",
+   "title": "وكالة التواصل في الدار البيضاء | Hooked Agency",
+   "description": "استراتيجية وحملات وعلاقات إعلامية وفعاليات للعلامات والشركات في الدار البيضاء.",
+   "canonical": "http://localhost:3000/ar/%D9%88%D9%83%D8%A7%D9%84%D8%A9-%D8%A7%D9%84%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D8%A7%D9%84%D8%AF%D8%A7%D8%B1-%D8%A7%D9%84%D8%A8%D9%8A%D8%B6%D8%A7%D8%A1",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/agence-de-communication-casablanca",
+    "en": "/en/communication-agency-casablanca",
+    "ar-MA": "/ar/وكالة-التواصل-الدار-البيضاء",
+    "x-default": "/fr/agence-de-communication-casablanca"
+   },
+   "lang": "ar",
+   "jsonld": [
+    "BreadcrumbList",
+    "Service",
+    "FAQPage"
+   ],
+   "words": 607
+  },
+  {
+   "path": "/fr/agence-seo-tanger",
+   "draft": true,
+   "status": 200,
+   "issues": [],
+   "warnings": [],
+   "h1": "Agence SEO à Tanger",
+   "title": "Agence SEO à Tanger | Hooked Agency",
+   "description": "Agence SEO à Tanger : audit, SEO local, contenus FR/EN/AR et visibilité IA pour l’industrie, la logistique et l’export. Basée à Casablanca. Demandez un devis.",
+   "canonical": "http://localhost:3000/fr/agence-seo-tanger",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/agence-seo-tanger",
+    "x-default": "/fr/agence-seo-tanger"
+   },
+   "lang": "fr",
+   "jsonld": [
+    "BreadcrumbList",
+    "Service",
+    "FAQPage"
+   ],
+   "words": 1774
+  },
+  {
+   "path": "/fr/agence-seo-rabat",
+   "draft": true,
+   "status": 200,
+   "issues": [],
+   "warnings": [],
+   "h1": "Agence SEO à Rabat",
+   "title": "Agence SEO à Rabat | Hooked Agency",
+   "description": "Agence SEO à Rabat : audit, contenus FR/AR/EN, SEO local et visibilité IA pour conseil, santé, éducation et services. Basée à Casablanca. Devis sur demande.",
+   "canonical": "http://localhost:3000/fr/agence-seo-rabat",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/agence-seo-rabat",
+    "x-default": "/fr/agence-seo-rabat"
+   },
+   "lang": "fr",
+   "jsonld": [
+    "BreadcrumbList",
+    "Service",
+    "FAQPage"
+   ],
+   "words": 1706
+  },
+  {
+   "path": "/fr/creation-site-web-rabat",
+   "draft": true,
+   "status": 200,
+   "issues": [],
+   "warnings": [],
+   "h1": "Création de site web à Rabat",
+   "title": "Création de site web à Rabat | Hooked Agency",
+   "description": "Création de site web à Rabat : sites institutionnels et vitrines bilingues FR/AR, rapides, accessibles et prêts pour le SEO. Basée à Casablanca. Demandez un devis.",
+   "canonical": "http://localhost:3000/fr/creation-site-web-rabat",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/creation-site-web-rabat",
+    "x-default": "/fr/creation-site-web-rabat"
+   },
+   "lang": "fr",
+   "jsonld": [
+    "BreadcrumbList",
+    "Service",
+    "FAQPage"
+   ],
+   "words": 1649
+  },
+  {
+   "path": "/fr/creation-site-web-marrakech",
+   "draft": true,
+   "status": 200,
+   "issues": [],
+   "warnings": [],
+   "h1": "Création de site web à Marrakech",
+   "title": "Création de site web à Marrakech | Hooked Agency",
+   "description": "Création de site web à Marrakech pour hôtels, riads, restaurants, immobilier et luxe : design premium, photo/vidéo, FR/EN/AR et réservation directe. Devis.",
+   "canonical": "http://localhost:3000/fr/creation-site-web-marrakech",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/creation-site-web-marrakech",
+    "x-default": "/fr/creation-site-web-marrakech"
+   },
+   "lang": "fr",
+   "jsonld": [
+    "BreadcrumbList",
+    "Service",
+    "FAQPage"
+   ],
+   "words": 1650
+  },
+  {
+   "path": "/fr/agence-de-communication-agadir",
+   "draft": true,
+   "status": 200,
+   "issues": [],
+   "warnings": [],
+   "h1": "Agence de communication à Agadir",
+   "title": "Agence de communication à Agadir | Hooked Agency",
+   "description": "Agence de communication à Agadir : stratégie, identité visuelle, photo/vidéo, réseaux sociaux et campagnes pour tourisme, hôtellerie et agroalimentaire. Devis.",
+   "canonical": "http://localhost:3000/fr/agence-de-communication-agadir",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/agence-de-communication-agadir",
+    "x-default": "/fr/agence-de-communication-agadir"
+   },
+   "lang": "fr",
+   "jsonld": [
+    "BreadcrumbList",
+    "Service",
+    "FAQPage"
+   ],
+   "words": 1491
+  },
+  {
+   "path": "/fr/agence-de-communication-marrakech",
+   "draft": true,
+   "status": 200,
+   "issues": [],
+   "warnings": [],
+   "h1": "Agence de communication à Marrakech",
+   "title": "Agence de communication à Marrakech | Hooked Agency",
+   "description": "Agence de communication à Marrakech : image de marque, photo/vidéo, réseaux sociaux, influence et campagnes pour hôtellerie, immobilier et luxe. Devis.",
+   "canonical": "http://localhost:3000/fr/agence-de-communication-marrakech",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/agence-de-communication-marrakech",
+    "x-default": "/fr/agence-de-communication-marrakech"
+   },
+   "lang": "fr",
+   "jsonld": [
+    "BreadcrumbList",
+    "Service",
+    "FAQPage"
+   ],
+   "words": 1473
+  },
+  {
+   "path": "/fr/agence-de-communication-rabat",
+   "draft": true,
+   "status": 200,
+   "issues": [],
+   "warnings": [],
+   "h1": "Agence de communication à Rabat",
+   "title": "Agence de communication à Rabat | Hooked Agency",
+   "description": "Agence de communication à Rabat : stratégie, identité, contenus FR/AR, vidéo, réseaux sociaux et campagnes pour institutions, éducation, santé et conseil. Devis.",
+   "canonical": "http://localhost:3000/fr/agence-de-communication-rabat",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/agence-de-communication-rabat",
+    "x-default": "/fr/agence-de-communication-rabat"
+   },
+   "lang": "fr",
+   "jsonld": [
+    "BreadcrumbList",
+    "Service",
+    "FAQPage"
+   ],
+   "words": 1453
+  },
+  {
+   "path": "/en/seo-agency-tangier",
+   "draft": true,
+   "status": 200,
+   "issues": [
+    "hreflang : la page ne se référence pas elle-même"
+   ],
+   "warnings": [],
+   "h1": "SEO agency in Tangier",
+   "title": "SEO agency in Tangier | Hooked Agency",
+   "description": "SEO agency in Tangier: audits, local SEO, EN/FR/AR content and AI visibility for industry, logistics and export. Casablanca-based. Request a quote.",
+   "canonical": "http://localhost:3000/en/seo-agency-tangier",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/agence-seo-tanger",
+    "x-default": "/fr/agence-seo-tanger"
+   },
+   "lang": "en",
+   "jsonld": [
+    "BreadcrumbList",
+    "Service",
+    "FAQPage"
+   ],
+   "words": 1527
+  },
+  {
+   "path": "/en/seo-agency-rabat",
+   "draft": true,
+   "status": 200,
+   "issues": [
+    "hreflang : la page ne se référence pas elle-même"
+   ],
+   "warnings": [],
+   "h1": "SEO agency in Rabat",
+   "title": "SEO agency in Rabat | Hooked Agency",
+   "description": "SEO agency in Rabat: audits, FR/AR/EN content, local SEO and AI visibility for consulting, healthcare, education and services. Casablanca-based. Get a quote.",
+   "canonical": "http://localhost:3000/en/seo-agency-rabat",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/agence-seo-rabat",
+    "x-default": "/fr/agence-seo-rabat"
+   },
+   "lang": "en",
+   "jsonld": [
+    "BreadcrumbList",
+    "Service",
+    "FAQPage"
+   ],
+   "words": 1486
+  },
+  {
+   "path": "/en/web-development-rabat",
+   "draft": true,
+   "status": 200,
+   "issues": [
+    "hreflang : la page ne se référence pas elle-même"
+   ],
+   "warnings": [],
+   "h1": "Website design in Rabat",
+   "title": "Website design in Rabat | Hooked Agency",
+   "description": "Website design in Rabat: bilingual FR/AR institutional and corporate sites, fast, accessible and SEO-ready. Casablanca-based agency. Request a quote.",
+   "canonical": "http://localhost:3000/en/web-development-rabat",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/creation-site-web-rabat",
+    "x-default": "/fr/creation-site-web-rabat"
+   },
+   "lang": "en",
+   "jsonld": [
+    "BreadcrumbList",
+    "Service",
+    "FAQPage"
+   ],
+   "words": 1411
+  },
+  {
+   "path": "/en/web-development-marrakech",
+   "draft": true,
+   "status": 200,
+   "issues": [
+    "hreflang : la page ne se référence pas elle-même"
+   ],
+   "warnings": [],
+   "h1": "Website design in Marrakech",
+   "title": "Website design in Marrakech | Hooked Agency",
+   "description": "Website design in Marrakech for hotels, riads, restaurants, real estate and luxury: premium design, photo/video, EN/FR/AR and direct booking. Get a quote.",
+   "canonical": "http://localhost:3000/en/web-development-marrakech",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/creation-site-web-marrakech",
+    "x-default": "/fr/creation-site-web-marrakech"
+   },
+   "lang": "en",
+   "jsonld": [
+    "BreadcrumbList",
+    "Service",
+    "FAQPage"
+   ],
+   "words": 1412
+  },
+  {
+   "path": "/en/communication-agency-agadir",
+   "draft": true,
+   "status": 200,
+   "issues": [
+    "hreflang : la page ne se référence pas elle-même"
+   ],
+   "warnings": [],
+   "h1": "Communication agency in Agadir",
+   "title": "Communication agency in Agadir | Hooked Agency",
+   "description": "Communication agency in Agadir: strategy, visual identity, photo/video, social media and campaigns for tourism, hospitality and agri-food. Get a quote.",
+   "canonical": "http://localhost:3000/en/communication-agency-agadir",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/agence-de-communication-agadir",
+    "x-default": "/fr/agence-de-communication-agadir"
+   },
+   "lang": "en",
+   "jsonld": [
+    "BreadcrumbList",
+    "Service",
+    "FAQPage"
+   ],
+   "words": 1290
+  },
+  {
+   "path": "/en/communication-agency-marrakech",
+   "draft": true,
+   "status": 200,
+   "issues": [
+    "hreflang : la page ne se référence pas elle-même"
+   ],
+   "warnings": [],
+   "h1": "Communication agency in Marrakech",
+   "title": "Communication agency in Marrakech | Hooked Agency",
+   "description": "Communication agency in Marrakech: brand image, photo/video, social media, influence and campaigns for hospitality, real estate and luxury. Get a quote.",
+   "canonical": "http://localhost:3000/en/communication-agency-marrakech",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/agence-de-communication-marrakech",
+    "x-default": "/fr/agence-de-communication-marrakech"
+   },
+   "lang": "en",
+   "jsonld": [
+    "BreadcrumbList",
+    "Service",
+    "FAQPage"
+   ],
+   "words": 1268
+  },
+  {
+   "path": "/en/communication-agency-rabat",
+   "draft": true,
+   "status": 200,
+   "issues": [
+    "hreflang : la page ne se référence pas elle-même"
+   ],
+   "warnings": [],
+   "h1": "Communication agency in Rabat",
+   "title": "Communication agency in Rabat | Hooked Agency",
+   "description": "Communication agency in Rabat: strategy, identity, FR/AR content, video, social media and campaigns for institutions, education, healthcare and consulting.",
+   "canonical": "http://localhost:3000/en/communication-agency-rabat",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/agence-de-communication-rabat",
+    "x-default": "/fr/agence-de-communication-rabat"
+   },
+   "lang": "en",
+   "jsonld": [
+    "BreadcrumbList",
+    "Service",
+    "FAQPage"
+   ],
+   "words": 1250
+  },
+  {
+   "path": "/ar/وكالة-سيو-طنجة",
+   "draft": true,
+   "status": 200,
+   "issues": [
+    "hreflang : la page ne se référence pas elle-même"
+   ],
+   "warnings": [],
+   "h1": "وكالة سيو في طنجة",
+   "title": "وكالة سيو في طنجة | Hooked Agency",
+   "description": "وكالة سيو في طنجة: تدقيق، سيو محلي، محتوى بالعربية والفرنسية والإنجليزية وظهور في محركات الذكاء الاصطناعي للصناعة واللوجستيك والتصدير. اطلب عرض سعر.",
+   "canonical": "http://localhost:3000/ar/%D9%88%D9%83%D8%A7%D9%84%D8%A9-%D8%B3%D9%8A%D9%88-%D8%B7%D9%86%D8%AC%D8%A9",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/agence-seo-tanger",
+    "x-default": "/fr/agence-seo-tanger"
+   },
+   "lang": "ar",
+   "jsonld": [
+    "BreadcrumbList",
+    "Service",
+    "FAQPage"
+   ],
+   "words": 1374
+  },
+  {
+   "path": "/ar/وكالة-سيو-الرباط",
+   "draft": true,
+   "status": 200,
+   "issues": [
+    "hreflang : la page ne se référence pas elle-même"
+   ],
+   "warnings": [],
+   "h1": "وكالة سيو في الرباط",
+   "title": "وكالة سيو في الرباط | Hooked Agency",
+   "description": "وكالة سيو في الرباط: تدقيق، محتوى بثلاث لغات، سيو محلي وظهور في محركات الذكاء الاصطناعي للاستشارة والصحة والتعليم والخدمات. اطلب عرض سعر.",
+   "canonical": "http://localhost:3000/ar/%D9%88%D9%83%D8%A7%D9%84%D8%A9-%D8%B3%D9%8A%D9%88-%D8%A7%D9%84%D8%B1%D8%A8%D8%A7%D8%B7",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/agence-seo-rabat",
+    "x-default": "/fr/agence-seo-rabat"
+   },
+   "lang": "ar",
+   "jsonld": [
+    "BreadcrumbList",
+    "Service",
+    "FAQPage"
+   ],
+   "words": 1313
+  },
+  {
+   "path": "/ar/تصميم-المواقع-الرباط",
+   "draft": true,
+   "status": 200,
+   "issues": [
+    "hreflang : la page ne se référence pas elle-même"
+   ],
+   "warnings": [],
+   "h1": "تصميم المواقع الإلكترونية في الرباط",
+   "title": "تصميم المواقع في الرباط | Hooked Agency",
+   "description": "تصميم المواقع الإلكترونية في الرباط: مواقع مؤسساتية وتعريفية بالعربية والفرنسية، سريعة وسهلة الولوج وجاهزة للسيو. وكالة مقرها الدار البيضاء. اطلب عرض سعر.",
+   "canonical": "http://localhost:3000/ar/%D8%AA%D8%B5%D9%85%D9%8A%D9%85-%D8%A7%D9%84%D9%85%D9%88%D8%A7%D9%82%D8%B9-%D8%A7%D9%84%D8%B1%D8%A8%D8%A7%D8%B7",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/creation-site-web-rabat",
+    "x-default": "/fr/creation-site-web-rabat"
+   },
+   "lang": "ar",
+   "jsonld": [
+    "BreadcrumbList",
+    "Service",
+    "FAQPage"
+   ],
+   "words": 1239
+  },
+  {
+   "path": "/ar/تصميم-المواقع-مراكش",
+   "draft": true,
+   "status": 200,
+   "issues": [
+    "hreflang : la page ne se référence pas elle-même"
+   ],
+   "warnings": [],
+   "h1": "تصميم المواقع الإلكترونية في مراكش",
+   "title": "تصميم المواقع في مراكش | Hooked Agency",
+   "description": "تصميم المواقع في مراكش للفنادق والرياضات والمطاعم والعقار والمنتجات الفاخرة: تصميم راق، صور وفيديو، ثلاث لغات وحجز مباشر. اطلب عرض سعر.",
+   "canonical": "http://localhost:3000/ar/%D8%AA%D8%B5%D9%85%D9%8A%D9%85-%D8%A7%D9%84%D9%85%D9%88%D8%A7%D9%82%D8%B9-%D9%85%D8%B1%D8%A7%D9%83%D8%B4",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/creation-site-web-marrakech",
+    "x-default": "/fr/creation-site-web-marrakech"
+   },
+   "lang": "ar",
+   "jsonld": [
+    "BreadcrumbList",
+    "Service",
+    "FAQPage"
+   ],
+   "words": 1224
+  },
+  {
+   "path": "/ar/وكالة-التواصل-أكادير",
+   "draft": true,
+   "status": 200,
+   "issues": [
+    "hreflang : la page ne se référence pas elle-même"
+   ],
+   "warnings": [],
+   "h1": "وكالة تواصل في أكادير",
+   "title": "وكالة تواصل في أكادير | Hooked Agency",
+   "description": "وكالة تواصل في أكادير: استراتيجية، هوية بصرية، صور وفيديو، وسائل التواصل الاجتماعي وحملات للسياحة والفندقة والصناعات الغذائية. اطلب عرض سعر.",
+   "canonical": "http://localhost:3000/ar/%D9%88%D9%83%D8%A7%D9%84%D8%A9-%D8%A7%D9%84%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D8%A3%D9%83%D8%A7%D8%AF%D9%8A%D8%B1",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/agence-de-communication-agadir",
+    "x-default": "/fr/agence-de-communication-agadir"
+   },
+   "lang": "ar",
+   "jsonld": [
+    "BreadcrumbList",
+    "Service",
+    "FAQPage"
+   ],
+   "words": 1110
+  },
+  {
+   "path": "/ar/وكالة-التواصل-مراكش",
+   "draft": true,
+   "status": 200,
+   "issues": [
+    "hreflang : la page ne se référence pas elle-même"
+   ],
+   "warnings": [],
+   "h1": "وكالة تواصل في مراكش",
+   "title": "وكالة تواصل في مراكش | Hooked Agency",
+   "description": "وكالة تواصل في مراكش: صورة العلامة، صور وفيديو، وسائل التواصل الاجتماعي، مؤثرون وحملات للفندقة والعقار والمنتجات الفاخرة. اطلب عرض سعر.",
+   "canonical": "http://localhost:3000/ar/%D9%88%D9%83%D8%A7%D9%84%D8%A9-%D8%A7%D9%84%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B1%D8%A7%D9%83%D8%B4",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/agence-de-communication-marrakech",
+    "x-default": "/fr/agence-de-communication-marrakech"
+   },
+   "lang": "ar",
+   "jsonld": [
+    "BreadcrumbList",
+    "Service",
+    "FAQPage"
+   ],
+   "words": 1121
+  },
+  {
+   "path": "/ar/وكالة-التواصل-الرباط",
+   "draft": true,
+   "status": 200,
+   "issues": [
+    "hreflang : la page ne se référence pas elle-même"
+   ],
+   "warnings": [],
+   "h1": "وكالة تواصل في الرباط",
+   "title": "وكالة تواصل في الرباط | Hooked Agency",
+   "description": "وكالة تواصل في الرباط: استراتيجية، هوية، محتوى بالعربية والفرنسية، فيديو، وسائل التواصل الاجتماعي وحملات للمؤسسات والتعليم والصحة والاستشارة.",
+   "canonical": "http://localhost:3000/ar/%D9%88%D9%83%D8%A7%D9%84%D8%A9-%D8%A7%D9%84%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D8%A7%D9%84%D8%B1%D8%A8%D8%A7%D8%B7",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/agence-de-communication-rabat",
+    "x-default": "/fr/agence-de-communication-rabat"
+   },
+   "lang": "ar",
+   "jsonld": [
+    "BreadcrumbList",
+    "Service",
+    "FAQPage"
+   ],
+   "words": 1094
+  }
+ ]
+}

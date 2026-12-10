@@ -18,7 +18,17 @@ import {
 import { breadcrumbJsonLd, faqJsonLd, serviceJsonLd } from '@/lib/seo'
 import { homePath, pagePath, systemPath } from '@/lib/urls'
 import { Hero } from '../sections/Hero'
-import { Breadcrumbs, CaseStudyCards, ClientsBar, CTABand, FAQ, SectorChips, ServiceCards, StatsRow, WhyHooked } from '../sections/Sections'
+import {
+  Breadcrumbs,
+  CaseStudyCards,
+  ClientsBar,
+  CTABand,
+  FAQ,
+  SectorChips,
+  ServiceCards,
+  StatsRow,
+  WhyHooked,
+} from '../sections/Sections'
 import { Button, SectionHeading } from '../ui/Button'
 import { Icon } from '../ui/Icon'
 import { MediaTile } from '../brand/Brand'
@@ -27,17 +37,38 @@ import { JsonLd } from '../JsonLd'
 
 type LocalProps = { doc: LocalService; city: City }
 
-const idOf = (v: number | { id: number } | null | undefined) => (v == null ? undefined : typeof v === 'object' ? v.id : v)
-const isPublished = (d: unknown) => typeof d === 'object' && d !== null && (d as { _status?: string })._status === 'published'
+const idOf = (v: number | { id: number } | null | undefined) =>
+  v == null ? undefined : typeof v === 'object' ? v.id : v
+const isPublished = (d: unknown) =>
+  typeof d === 'object' && d !== null && (d as { _status?: string })._status === 'published'
 
 /**
  * Template « service » : page nationale, ou page service × ville quand `local` est fourni.
  * Les 24 blocs du master prompt ; chaque bloc sans contenu vérifié est masqué automatiquement.
  */
-export async function ServiceTemplate({ locale, service, local }: { locale: Locale; service: Service; local?: LocalProps }) {
+export async function ServiceTemplate({
+  locale,
+  service,
+  local,
+}: {
+  locale: Locale
+  service: Service
+  local?: LocalProps
+}) {
   const t = getDictionary(locale)
   const city = local?.city
-  const [settings, cities, clients, sectors, allServices, pagesOfService, pagesOfCity, relatedCases, experts, testimonials] = await Promise.all([
+  const [
+    settings,
+    cities,
+    clients,
+    sectors,
+    allServices,
+    pagesOfService,
+    pagesOfCity,
+    relatedCases,
+    experts,
+    testimonials,
+  ] = await Promise.all([
     getSettings(locale),
     getCities(locale),
     getClients(),
@@ -75,7 +106,10 @@ export async function ServiceTemplate({ locale, service, local }: { locale: Loca
   // Bloc 07 — sous-services : lien uniquement vers une page publiée
   const subServices = (service.subServices ?? []).map((ss) => {
     const target = typeof ss.page === 'object' && ss.page ? servicesById.get(ss.page.id) : undefined
-    return { ...ss, href: target && isPublished(target) ? pagePath(locale, target.slug) : undefined }
+    return {
+      ...ss,
+      href: target && isPublished(target) ? pagePath(locale, target.slug) : undefined,
+    }
   })
 
   // Blocs 19 & 20 — maillage local (pages publiées uniquement)
@@ -84,19 +118,45 @@ export async function ServiceTemplate({ locale, service, local }: { locale: Loca
   const localByCity = new Map(pagesOfService.map((p) => [idOf(p.city as number), p]))
 
   const related =
-    (service.relatedServices?.filter((s) => typeof s === 'object') as Service[] | undefined)?.filter((s) => s._status !== 'draft') ?? []
-  const relatedList = related.length ? related : allServices.filter((s) => s.category === service.category && s.id !== service.id).slice(0, 3)
-  const serviceSectors = (service.sectors?.filter((x) => typeof x === 'object') as Sector[] | undefined) ?? []
+    (
+      service.relatedServices?.filter((s) => typeof s === 'object') as Service[] | undefined
+    )?.filter((s) => s._status !== 'draft') ?? []
+  const relatedList = related.length
+    ? related
+    : allServices.filter((s) => s.category === service.category && s.id !== service.id).slice(0, 3)
+  const serviceSectors =
+    (service.sectors?.filter((x) => typeof x === 'object') as Sector[] | undefined) ?? []
   const faqs = local?.doc.faqs?.length ? local.doc.faqs : service.faqs
+  const localSectors = local?.doc.localSectors ?? []
+  const localProblems = local?.doc.localProblems ?? []
+  const localSolutions = local?.doc.localSolutions ?? []
+  const problems = localProblems.length ? localProblems : (service.problems ?? [])
+  // Le bloc s'active quand la route du blog existe (pas de lien vers une page absente)
+  const BLOG_ROUTE_READY = false
+  const articles = !BLOG_ROUTE_READY
+    ? []
+    : ((local?.doc.relatedArticles ?? []).filter(
+        (a) => typeof a === 'object' && isPublished(a),
+      ) as { id: number; title: string; slug: string }[])
   const pricing = service.pricing
-  const showPricing = Boolean(pricing?.factors?.length || pricing?.included?.length || (pricing?.rangesValidated && pricing.ranges?.length))
+  const showPricing = Boolean(
+    pricing?.factors?.length ||
+    pricing?.included?.length ||
+    (pricing?.rangesValidated && pricing.ranges?.length),
+  )
 
   return (
     <>
       <JsonLd
         data={[
           breadcrumbJsonLd(crumbs),
-          serviceJsonLd({ name: h1, description: directAnswer || intro, path, areaServed: city ? [city.name] : cities.map((c) => c.name), locale }),
+          serviceJsonLd({
+            name: h1,
+            description: directAnswer || intro,
+            path,
+            areaServed: city ? [city.name] : cities.map((c) => c.name),
+            locale,
+          }),
           faqJsonLd(faqs),
         ]}
       />
@@ -104,7 +164,14 @@ export async function ServiceTemplate({ locale, service, local }: { locale: Loca
       {/* Bloc 03 — Hero */}
       <Hero
         compact
-        breadcrumbs={<Breadcrumbs items={crumbs.map((c, i) => ({ name: c.name, href: i < crumbs.length - 1 ? c.path : undefined }))} />}
+        breadcrumbs={
+          <Breadcrumbs
+            items={crumbs.map((c, i) => ({
+              name: c.name,
+              href: i < crumbs.length - 1 ? c.path : undefined,
+            }))}
+          />
+        }
         eyebrow={city ? `${serviceName} · ${city.name}` : t.service.eyebrow}
         title={<span>{h1}</span>}
         lead={intro}
@@ -127,9 +194,21 @@ export async function ServiceTemplate({ locale, service, local }: { locale: Loca
       {directAnswer && (
         <section className="container-x pt-12">
           <div className="rounded-[var(--radius-card)] border-s-4 border-violet bg-lavande/60 p-6 sm:p-8">
-            <h2 className="text-sm font-bold tracking-wide text-violet uppercase rtl:tracking-normal">{t.page.inBrief}</h2>
+            <h2 className="text-sm font-bold tracking-wide text-violet uppercase rtl:tracking-normal">
+              {t.page.inBrief}
+            </h2>
             <p className="mt-2 text-[17px] leading-relaxed text-ink">{directAnswer}</p>
           </div>
+        </section>
+      )}
+
+      {/* Présentation directe de Hooked (page locale) */}
+      {local?.doc.aboutHooked && (
+        <section className="container-x pt-12">
+          <h2 className="text-2xl font-bold text-ink">{t.page.aboutTitle}</h2>
+          <p className="mt-3 max-w-3xl text-[16px] leading-relaxed whitespace-pre-line text-ink/85">
+            {local.doc.aboutHooked}
+          </p>
         </section>
       )}
 
@@ -138,14 +217,23 @@ export async function ServiceTemplate({ locale, service, local }: { locale: Loca
         <section className="container-x py-12">
           <div className="grid gap-8 rounded-[var(--radius-panel)] border border-line bg-white p-7 sm:p-10 lg:grid-cols-[1fr_300px]">
             <div>
-              <h2 className="text-2xl font-bold text-ink">{t.page.localTitle(serviceName, local.city.name)}</h2>
-              <p className="mt-4 text-[16px] leading-relaxed whitespace-pre-line text-ink/85">{local.doc.localContent}</p>
-              <p className="mt-4 text-sm text-muted">{local.city.isHeadquarters ? t.city.basedIn : t.city.servesFrom(local.city.name)}</p>
+              <h2 className="text-2xl font-bold text-ink">
+                {t.page.localTitle(serviceName, local.city.name)}
+              </h2>
+              <p className="mt-4 text-[16px] leading-relaxed whitespace-pre-line text-ink/85">
+                {local.doc.localContent}
+              </p>
+              <p className="mt-4 text-sm text-muted">
+                {local.city.isHeadquarters ? t.city.basedIn : t.city.servesFrom(local.city.name)}
+              </p>
             </div>
             {local.city.areas && local.city.areas.length > 0 && (
               <ul className="flex flex-wrap content-start gap-2">
                 {local.city.areas.map((a) => (
-                  <li key={a} className="inline-flex items-center gap-1 rounded-full bg-lavande px-3 py-1 text-sm font-medium text-hooked">
+                  <li
+                    key={a}
+                    className="inline-flex items-center gap-1 rounded-full bg-lavande px-3 py-1 text-sm font-medium text-hooked"
+                  >
                     <MapPin className="size-3.5" aria-hidden="true" />
                     {a}
                   </li>
@@ -167,7 +255,9 @@ export async function ServiceTemplate({ locale, service, local }: { locale: Loca
                   <Icon name={service.icon} className="size-7 text-violet" />
                   <h3 className="mt-3 font-bold text-ink">{ss.title}</h3>
                   {ss.text && <p className="mt-1 text-sm text-muted">{ss.text}</p>}
-                  {ss.href && <ArrowRight className="flip-rtl mt-3 size-4 text-violet" aria-hidden="true" />}
+                  {ss.href && (
+                    <ArrowRight className="flip-rtl mt-3 size-4 text-violet" aria-hidden="true" />
+                  )}
                 </>
               )
               return (
@@ -186,13 +276,38 @@ export async function ServiceTemplate({ locale, service, local }: { locale: Loca
         </section>
       )}
 
-      {/* Bloc 09 — Problématiques */}
-      {show('problems') && service.problems && service.problems.length > 0 && (
-        <section id={subServices.length ? undefined : 'prestations'} className="bg-soft scroll-mt-24 py-16">
+      {/* Expertise sectorielle locale (tissu économique, pas des références) */}
+      {localSectors.length > 0 && (
+        <section className="container-x py-12">
+          <SectionHeading titleA={t.page.sectorsLocalTitle(local!.city.name)} />
+          <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {localSectors.map((x) => (
+              <li key={x.id ?? x.title} className="card p-6">
+                <h3 className="font-bold text-ink">{x.title}</h3>
+                {x.text && <p className="mt-2 text-sm leading-relaxed text-muted">{x.text}</p>}
+              </li>
+            ))}
+          </ul>
+          <p className="mt-4 text-xs text-muted">{t.page.sectorsLocalNote}</p>
+        </section>
+      )}
+
+      {/* Bloc 09 — Problématiques (locales si renseignées) et solutions */}
+      {show('problems') && problems.length > 0 && (
+        <section
+          id={subServices.length ? undefined : 'prestations'}
+          className="bg-soft scroll-mt-24 py-16"
+        >
           <div className="container-x">
-            <SectionHeading titleA={t.service.problemsTitle} />
+            <SectionHeading
+              titleA={
+                local && localProblems.length
+                  ? t.page.problemsLocalTitle(local.city.name)
+                  : t.service.problemsTitle
+              }
+            />
             <ul className="mt-10 grid gap-4 md:grid-cols-3">
-              {service.problems.map((p) => (
+              {problems.map((p) => (
                 <li key={p.id ?? p.title} className="card p-6">
                   <Icon name={service.icon} className="size-7 text-violet" />
                   <h3 className="mt-3 font-bold text-ink">{p.title}</h3>
@@ -201,6 +316,27 @@ export async function ServiceTemplate({ locale, service, local }: { locale: Loca
               ))}
             </ul>
           </div>
+        </section>
+      )}
+
+      {localSolutions.length > 0 && (
+        <section className="container-x py-14">
+          <SectionHeading titleA={t.page.solutionsTitle} />
+          <ol className="mt-8 grid gap-4 md:grid-cols-2">
+            {localSolutions.map((x, i) => (
+              <li key={x.id ?? x.title} className="card flex gap-4 p-6">
+                <span className="grid size-9 shrink-0 place-items-center rounded-full bg-lavande text-sm font-bold text-hooked">
+                  {i + 1}
+                </span>
+                <span>
+                  <span className="block font-bold text-ink">{x.title}</span>
+                  {x.text && (
+                    <span className="mt-1 block text-sm leading-relaxed text-muted">{x.text}</span>
+                  )}
+                </span>
+              </li>
+            ))}
+          </ol>
         </section>
       )}
 
@@ -215,7 +351,9 @@ export async function ServiceTemplate({ locale, service, local }: { locale: Loca
             <ol className="mt-5 space-y-4">
               {service.methodology.map((m, i) => (
                 <li key={m.id ?? m.title} className="flex gap-4">
-                  <span className="grid size-9 shrink-0 place-items-center rounded-full bg-violet text-sm font-bold text-white">{i + 1}</span>
+                  <span className="grid size-9 shrink-0 place-items-center rounded-full bg-violet text-sm font-bold text-white">
+                    {i + 1}
+                  </span>
                   <span>
                     <span className="block font-semibold text-ink">{m.title}</span>
                     {m.text && <span className="text-sm text-muted">{m.text}</span>}
@@ -249,7 +387,10 @@ export async function ServiceTemplate({ locale, service, local }: { locale: Loca
       )}
 
       {/* Bloc 14 — Secteurs */}
-      <SectorChips title={t.extra.sectorsTitle} sectors={serviceSectors.length ? serviceSectors : sectors.slice(0, 6)} />
+      <SectorChips
+        title={t.extra.sectorsTitle}
+        sectors={serviceSectors.length ? serviceSectors : sectors.slice(0, 6)}
+      />
 
       {/* Bloc 15 — Équipe (masqué si aucun expert publié) */}
       {experts.length > 0 && (
@@ -261,7 +402,10 @@ export async function ServiceTemplate({ locale, service, local }: { locale: Loca
                 {typeof e.photo === 'object' && e.photo?.url ? (
                   <MediaTile image={e.photo} alt={e.name} tone="night" className="aspect-square" />
                 ) : (
-                  <div className="bg-panel grid aspect-square place-items-center" aria-hidden="true">
+                  <div
+                    className="bg-panel grid aspect-square place-items-center"
+                    aria-hidden="true"
+                  >
                     <span className="text-gradient text-6xl font-bold">{e.name.slice(0, 1)}</span>
                   </div>
                 )}
@@ -269,7 +413,12 @@ export async function ServiceTemplate({ locale, service, local }: { locale: Loca
                   <p className="font-bold text-ink">{e.name}</p>
                   <p className="text-sm text-muted">{e.jobTitle}</p>
                   {e.linkedin && (
-                    <a href={e.linkedin} rel="noopener" target="_blank" className="mt-2 inline-flex items-center gap-1 text-sm text-violet">
+                    <a
+                      href={e.linkedin}
+                      rel="noopener"
+                      target="_blank"
+                      className="mt-2 inline-flex items-center gap-1 text-sm text-violet"
+                    >
                       <ExternalLink className="size-4" aria-hidden="true" /> LinkedIn
                     </a>
                   )}
@@ -286,7 +435,9 @@ export async function ServiceTemplate({ locale, service, local }: { locale: Loca
           <div className="bg-panel grid gap-8 rounded-[var(--radius-panel)] p-7 text-white sm:p-10 lg:grid-cols-3">
             <div>
               <h2 className="text-2xl font-bold">{t.page.pricingTitle}</h2>
-              <p className="mt-3 text-sm text-white/80">{service.pricingNote || t.page.pricingOnQuote}</p>
+              <p className="mt-3 text-sm text-white/80">
+                {service.pricingNote || t.page.pricingOnQuote}
+              </p>
               <Button href="#devis" variant="light" className="mt-6">
                 {t.page.pricingCta}
               </Button>
@@ -297,7 +448,10 @@ export async function ServiceTemplate({ locale, service, local }: { locale: Loca
                 <ul className="mt-3 space-y-2 text-sm text-white/85">
                   {pricing.factors.map((f) => (
                     <li key={f} className="flex gap-2">
-                      <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-violet-light" aria-hidden="true" />
+                      <CheckCircle2
+                        className="mt-0.5 size-4 shrink-0 text-violet-light"
+                        aria-hidden="true"
+                      />
                       {f}
                     </li>
                   ))}
@@ -323,7 +477,10 @@ export async function ServiceTemplate({ locale, service, local }: { locale: Loca
                     <ul className="mt-3 space-y-2 text-sm text-white/85">
                       {pricing.included.map((f) => (
                         <li key={f} className="flex gap-2">
-                          <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-violet-light" aria-hidden="true" />
+                          <CheckCircle2
+                            className="mt-0.5 size-4 shrink-0 text-violet-light"
+                            aria-hidden="true"
+                          />
                           {f}
                         </li>
                       ))}
@@ -332,6 +489,20 @@ export async function ServiceTemplate({ locale, service, local }: { locale: Loca
                 )
               )}
             </div>
+          </div>
+        </section>
+      )}
+
+      {!showPricing && local && (
+        <section className="container-x pb-14">
+          <div className="bg-panel flex flex-col items-start gap-5 rounded-[var(--radius-panel)] p-7 text-white sm:flex-row sm:items-center sm:justify-between sm:p-10">
+            <div>
+              <h2 className="text-2xl font-bold">{t.page.quoteOnlyTitle}</h2>
+              <p className="mt-2 max-w-2xl text-sm text-white/80">{t.page.quoteOnlyText}</p>
+            </div>
+            <Button href="#devis" variant="light">
+              {t.page.pricingCta}
+            </Button>
           </div>
         </section>
       )}
@@ -363,13 +534,19 @@ export async function ServiceTemplate({ locale, service, local }: { locale: Loca
           <ul className="mt-5 flex flex-wrap gap-2">
             {sameCity.map((p) => (
               <li key={p.id}>
-                <Link href={pagePath(locale, p.slug)} className="inline-block rounded-full border border-violet/40 px-4 py-2 text-sm font-medium text-violet hover:bg-violet hover:text-white">
+                <Link
+                  href={pagePath(locale, p.slug)}
+                  className="inline-block rounded-full border border-violet/40 px-4 py-2 text-sm font-medium text-violet hover:bg-violet hover:text-white"
+                >
                   {p.h1}
                 </Link>
               </li>
             ))}
             <li>
-              <Link href={pagePath(locale, local.city.slug)} className="inline-block rounded-full bg-violet px-4 py-2 text-sm font-medium text-white hover:bg-hooked">
+              <Link
+                href={pagePath(locale, local.city.slug)}
+                className="inline-block rounded-full bg-violet px-4 py-2 text-sm font-medium text-white hover:bg-hooked"
+              >
                 {t.page.cityPage(local.city.name)}
               </Link>
             </li>
@@ -381,11 +558,16 @@ export async function ServiceTemplate({ locale, service, local }: { locale: Loca
       {show('cities') && cities.length > 0 && (
         <section className="container-x pb-12">
           <div className="bg-panel rounded-[var(--radius-panel)] p-7 sm:p-9">
-            <h2 className="text-2xl font-bold text-white">{local ? t.page.otherCitiesTitle(serviceName) : t.service.citiesTitle}</h2>
+            <h2 className="text-2xl font-bold text-white">
+              {local ? t.page.otherCitiesTitle(serviceName) : t.service.citiesTitle}
+            </h2>
             <ul className="mt-5 flex flex-wrap gap-2">
               {local && (
                 <li>
-                  <Link href={pagePath(locale, service.slug)} className="inline-block rounded-full bg-white px-4 py-2 text-sm font-semibold text-ink hover:bg-lavande">
+                  <Link
+                    href={pagePath(locale, service.slug)}
+                    className="inline-block rounded-full bg-white px-4 py-2 text-sm font-semibold text-ink hover:bg-lavande"
+                  >
                     {t.page.nationalLink(serviceName)}
                   </Link>
                 </li>
@@ -406,7 +588,9 @@ export async function ServiceTemplate({ locale, service, local }: { locale: Loca
                   )
                 })}
             </ul>
-            {local && otherCitiesLocal.length === 0 && <p className="mt-3 text-xs text-white/60">{t.city.servesFrom(local.city.name)}</p>}
+            {local && otherCitiesLocal.length === 0 && (
+              <p className="mt-3 text-xs text-white/60">{t.city.servesFrom(local.city.name)}</p>
+            )}
           </div>
         </section>
       )}
@@ -423,12 +607,34 @@ export async function ServiceTemplate({ locale, service, local }: { locale: Loca
         </section>
       )}
 
+      {/* Articles associés (publiés uniquement) */}
+      {articles.length > 0 && (
+        <section className="container-x py-12">
+          <h2 className="text-2xl font-bold text-ink">{t.page.articlesTitle}</h2>
+          <ul className="mt-5 grid gap-4 md:grid-cols-3">
+            {articles.map((a) => (
+              <li key={a.id} className="card p-5">
+                <Link
+                  href={pagePath(locale, `blog/${a.slug}`)}
+                  className="font-semibold text-ink hover:text-violet"
+                >
+                  {a.title}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
       {/* Bloc 22 — FAQ */}
       {show('faq') && <FAQ locale={locale} faqs={faqs} />}
 
       {/* Bloc 23 — Formulaire */}
       {show('form') && (
-        <section id="devis" className="scroll-mt-24 bg-[linear-gradient(180deg,#ffffff_0%,#ede9ff_100%)] py-16">
+        <section
+          id="devis"
+          className="scroll-mt-24 bg-[linear-gradient(180deg,#ffffff_0%,#ede9ff_100%)] py-16"
+        >
           <div className="container-x max-w-3xl">
             <QuoteForm
               locale={locale}
@@ -437,7 +643,12 @@ export async function ServiceTemplate({ locale, service, local }: { locale: Loca
               sectors={sectors.map((s) => s.name)}
               cities={cities.map((c) => c.name)}
               services={allServices.map((s) => s.title)}
-              context={{ sourcePage: path, pageType: local ? 'local-service' : 'service', service: serviceName, city: city?.name }}
+              context={{
+                sourcePage: path,
+                pageType: local ? 'local-service' : 'service',
+                service: serviceName,
+                city: city?.name,
+              }}
             />
           </div>
         </section>

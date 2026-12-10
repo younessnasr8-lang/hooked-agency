@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { draftMode } from 'next/headers'
 import { notFound, permanentRedirect, redirect } from 'next/navigation'
 import { isLocale, systemPages, type Locale, type SystemPageKey } from '@/i18n/config'
 import { getDictionary } from '@/i18n/dictionaries'
@@ -9,7 +10,11 @@ import { alternatesForSystem, alternatesFromSlugs, pagePath } from '@/lib/urls'
 import { PageShell } from '@/components/layout/PageShell'
 import { CityTemplate } from '@/components/templates/CityTemplate'
 import { ServiceTemplate } from '@/components/templates/ServiceTemplate'
-import { CitiesIndexTemplate, QuoteTemplate, ServicesIndexTemplate } from '@/components/templates/SystemTemplates'
+import {
+  CitiesIndexTemplate,
+  QuoteTemplate,
+  ServicesIndexTemplate,
+} from '@/components/templates/SystemTemplates'
 
 export const revalidate = 300
 export const dynamicParams = true
@@ -34,19 +39,54 @@ function systemKey(locale: Locale, slug: string): SystemPageKey | undefined {
 
 const SYSTEM_META: Record<SystemPageKey, Record<Locale, { title: string; description: string }>> = {
   quote: {
-    fr: { title: 'Demander un devis | Hooked Agency', description: 'Décrivez votre projet de marketing digital : réponse sous 24h ouvrées avec une première recommandation.' },
-    en: { title: 'Get a quote | Hooked Agency', description: 'Describe your digital marketing project: reply within one business day with a first recommendation.' },
-    ar: { title: 'اطلب عرض سعر | Hooked Agency', description: 'صف مشروعك في التسويق الرقمي: رد خلال يوم عمل مع توصية أولى.' },
+    fr: {
+      title: 'Demander un devis | Hooked Agency',
+      description:
+        'Décrivez votre projet de marketing digital : réponse sous 24h ouvrées avec une première recommandation.',
+    },
+    en: {
+      title: 'Get a quote | Hooked Agency',
+      description:
+        'Describe your digital marketing project: reply within one business day with a first recommendation.',
+    },
+    ar: {
+      title: 'اطلب عرض سعر | Hooked Agency',
+      description: 'صف مشروعك في التسويق الرقمي: رد خلال يوم عمل مع توصية أولى.',
+    },
   },
   services: {
-    fr: { title: 'Services de marketing digital au Maroc | Hooked Agency', description: 'SEO & GEO, Google Ads, Meta Ads, réseaux sociaux, sites web, branding et IA : toutes nos expertises.' },
-    en: { title: 'Digital marketing services in Morocco | Hooked Agency', description: 'SEO & GEO, Google Ads, Meta Ads, social media, websites, branding and AI: all our expertise.' },
-    ar: { title: 'خدمات التسويق الرقمي في المغرب | Hooked Agency', description: 'تحسين محركات البحث، إعلانات Google وMeta، وسائل التواصل، المواقع، الهوية والذكاء الاصطناعي.' },
+    fr: {
+      title: 'Services de marketing digital au Maroc | Hooked Agency',
+      description:
+        'SEO & GEO, Google Ads, Meta Ads, réseaux sociaux, sites web, branding et IA : toutes nos expertises.',
+    },
+    en: {
+      title: 'Digital marketing services in Morocco | Hooked Agency',
+      description:
+        'SEO & GEO, Google Ads, Meta Ads, social media, websites, branding and AI: all our expertise.',
+    },
+    ar: {
+      title: 'خدمات التسويق الرقمي في المغرب | Hooked Agency',
+      description:
+        'تحسين محركات البحث، إعلانات Google وMeta، وسائل التواصل، المواقع، الهوية والذكاء الاصطناعي.',
+    },
   },
   cities: {
-    fr: { title: 'Agence marketing digital dans les villes du Maroc | Hooked Agency', description: 'Basée à Casablanca, Hooked Agency accompagne les entreprises à Rabat, Marrakech, Tanger, Agadir et dans tout le Maroc.' },
-    en: { title: 'Digital marketing agency across Morocco | Hooked Agency', description: 'Based in Casablanca, Hooked Agency works with businesses in Rabat, Marrakech, Tangier, Agadir and across Morocco.' },
-    ar: { title: 'وكالة تسويق رقمي في مدن المغرب | Hooked Agency', description: 'من الدار البيضاء، نرافق الشركات في الرباط ومراكش وطنجة وأكادير وجميع أنحاء المغرب.' },
+    fr: {
+      title: 'Agence marketing digital dans les villes du Maroc | Hooked Agency',
+      description:
+        'Basée à Casablanca, Hooked Agency accompagne les entreprises à Rabat, Marrakech, Tanger, Agadir et dans tout le Maroc.',
+    },
+    en: {
+      title: 'Digital marketing agency across Morocco | Hooked Agency',
+      description:
+        'Based in Casablanca, Hooked Agency works with businesses in Rabat, Marrakech, Tangier, Agadir and across Morocco.',
+    },
+    ar: {
+      title: 'وكالة تسويق رقمي في مدن المغرب | Hooked Agency',
+      description:
+        'من الدار البيضاء، نرافق الشركات في الرباط ومراكش وطنجة وأكادير وجميع أنحاء المغرب.',
+    },
   },
 }
 
@@ -55,9 +95,16 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   if (!isLocale(locale)) return {}
   const slug = decode(raw)
   const sys = systemKey(locale, slug)
-  if (sys) return buildMetadata({ locale, ...SYSTEM_META[sys][locale], path: pagePath(locale, slug), alternates: alternatesForSystem(sys) })
+  if (sys)
+    return buildMetadata({
+      locale,
+      ...SYSTEM_META[sys][locale],
+      path: pagePath(locale, slug),
+      alternates: alternatesForSystem(sys),
+    })
 
-  const r = await resolveSlug(locale, slug)
+  const preview = (await draftMode()).isEnabled
+  const r = await resolveSlug(locale, slug, preview)
   if (!r) return {}
   const t = getDictionary(locale)
   if (r.type === 'city') {
@@ -90,8 +137,8 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
     title: l.seo?.title || `${l.h1} | Hooked Agency`,
     description: l.seo?.description || l.intro,
     path: pagePath(locale, slug),
-    alternates: alternatesFromSlugs(await getAllSlugs('local-services', l.id)),
-    noindex: l.seo?.noindex,
+    alternates: alternatesFromSlugs(await getAllSlugs('local-services', l.id, preview)),
+    noindex: preview || l.seo?.noindex,
   })
 }
 
@@ -103,7 +150,11 @@ export default async function SlugPage({ params }: { params: Params }) {
   const sys = systemKey(locale, slug)
   if (sys) {
     return (
-      <PageShell locale={locale} alternates={alternatesForSystem(sys)} active={sys === 'cities' ? 'cities' : sys === 'services' ? 'services' : undefined}>
+      <PageShell
+        locale={locale}
+        alternates={alternatesForSystem(sys)}
+        active={sys === 'cities' ? 'cities' : sys === 'services' ? 'services' : undefined}
+      >
         {sys === 'quote' && <QuoteTemplate locale={locale} />}
         {sys === 'services' && <ServicesIndexTemplate locale={locale} />}
         {sys === 'cities' && <CitiesIndexTemplate locale={locale} />}
@@ -111,7 +162,8 @@ export default async function SlugPage({ params }: { params: Params }) {
     )
   }
 
-  const r = await resolveSlug(locale, slug)
+  const preview = (await draftMode()).isEnabled
+  const r = await resolveSlug(locale, slug, preview)
   if (!r) {
     // Redirections gérées dans le CMS (anciens slugs)
     const rd = await findRedirect(`/${locale}/${slug}`)
@@ -121,14 +173,22 @@ export default async function SlugPage({ params }: { params: Params }) {
 
   if (r.type === 'city') {
     return (
-      <PageShell locale={locale} alternates={alternatesFromSlugs(await getAllSlugs('cities', r.doc.id))} active="cities">
+      <PageShell
+        locale={locale}
+        alternates={alternatesFromSlugs(await getAllSlugs('cities', r.doc.id))}
+        active="cities"
+      >
         <CityTemplate locale={locale} city={r.doc} />
       </PageShell>
     )
   }
   if (r.type === 'service') {
     return (
-      <PageShell locale={locale} alternates={alternatesFromSlugs(await getAllSlugs('services', r.doc.id))} active="services">
+      <PageShell
+        locale={locale}
+        alternates={alternatesFromSlugs(await getAllSlugs('services', r.doc.id))}
+        active="services"
+      >
         <ServiceTemplate locale={locale} service={r.doc} />
       </PageShell>
     )
@@ -138,7 +198,23 @@ export default async function SlugPage({ params }: { params: Params }) {
   const city = l.city as City
   if (typeof service !== 'object' || typeof city !== 'object') notFound()
   return (
-    <PageShell locale={locale} alternates={alternatesFromSlugs(await getAllSlugs('local-services', l.id))} active="services">
+    <PageShell
+      locale={locale}
+      alternates={alternatesFromSlugs(await getAllSlugs('local-services', l.id, preview))}
+      active="services"
+    >
+      {preview && (
+        <div
+          role="status"
+          className="sticky top-0 z-50 bg-violet px-4 py-2 text-center text-sm font-medium text-white"
+        >
+          Aperçu {(l as { _status?: string })._status === 'published' ? '' : 'du brouillon '}— non
+          publié, non indexé ·{' '}
+          <a className="underline" href="/preview/exit">
+            Quitter l’aperçu
+          </a>
+        </div>
+      )}
       <ServiceTemplate locale={locale} service={service} local={{ doc: l, city }} />
     </PageShell>
   )

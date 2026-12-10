@@ -14,6 +14,8 @@ création via l'API publique, lecture réservée à admin / commercial / analyst
 | POST | `/api/seo-opportunities/generate` | recalcule les opportunités (statuts et modifications humaines conservés) |
 | POST | `/api/seo-opportunities/:id/create-draft` | brouillon de page service × ville pré-rempli (opportunité validée uniquement) |
 | GET | `/api/seo-opportunities/export` | plan de publication CSV |
+| GET | `/preview?url=/fr/<slug>` | aperçu des brouillons (utilisateur connecté, noindex) · `/preview/exit` pour quitter |
+| REST | `/api/competitors`, `/api/competitor-observations` | Competitor Intelligence (lecture : admin, seo, analyst, sales) |
 
 ## Server Action `submitQuote`
 `src/app/(frontend)/[locale]/actions.ts` — reçoit le formulaire de devis.

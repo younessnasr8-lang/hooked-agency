@@ -45,9 +45,15 @@ const fr = {
     allPosts: 'Voir tous les articles',
     aiBadge: 'Nouveau',
     aiTitle: 'Boostez votre business avec l’IA',
-    aiText: 'Automatisez la relation client, qualifiez vos leads et augmentez vos ventes grâce à nos solutions IA sur mesure.',
+    aiText:
+      'Automatisez la relation client, qualifiez vos leads et augmentez vos ventes grâce à nos solutions IA sur mesure.',
     aiCta: 'Découvrir nos solutions IA',
-    aiPoints: ['Chatbot intelligent', 'Génération de leads', 'Intégration WhatsApp', 'Gain de temps'],
+    aiPoints: [
+      'Chatbot intelligent',
+      'Génération de leads',
+      'Intégration WhatsApp',
+      'Gain de temps',
+    ],
   },
   common: {
     trustedBy: 'Ils nous font confiance',
@@ -56,14 +62,16 @@ const fr = {
     caseStudy: 'Étude de cas',
     breadcrumbHome: 'Accueil',
     faqTitle: 'Questions fréquentes',
-    previewBanner: 'Version de staging : les chiffres, logos clients et études de cas marqués « exemple » doivent être validés avant la mise en ligne.',
+    previewBanner:
+      'Version de staging : les chiffres, logos clients et études de cas marqués « exemple » doivent être validés avant la mise en ligne.',
     example: 'Exemple à remplacer',
     allRightsReserved: 'Tous droits réservés.',
     capital: 'Capital',
     legal: 'Mentions légales',
     privacy: 'Politique de confidentialité',
     cookies: 'Cookies',
-    footerAbout: 'Agence de marketing digital 360° basée à Casablanca. Nous accompagnons les entreprises dans tout le Maroc grâce au digital, à la créativité et à la technologie.',
+    footerAbout:
+      'Agence de marketing digital 360° basée à Casablanca. Nous accompagnons les entreprises dans tout le Maroc grâce au digital, à la créativité et à la technologie.',
     otherCities: 'Autres villes',
     relatedServices: 'Services complémentaires',
     citiesServed: 'Villes desservies',
@@ -82,19 +90,24 @@ const fr = {
     servicesTitleA: 'Une expertise 360° en marketing digital au service des entreprises de',
     sectorsEyebrow: (c: string) => `Secteurs accompagnés à ${c}`,
     sectorsTitle: 'Nous accompagnons les leaders de tous les secteurs',
-    sectorsText: 'Une expertise multi-sectorielle pour des stratégies performantes et adaptées à votre marché.',
+    sectorsText:
+      'Une expertise multi-sectorielle pour des stratégies performantes et adaptées à votre marché.',
     exploreTitle: 'Explorez nos expertises et nos autres villes',
-    exploreText: 'Découvrez nos services dédiés, les autres villes que nous accompagnons et nos ressources utiles.',
+    exploreText:
+      'Découvrez nos services dédiés, les autres villes que nous accompagnons et nos ressources utiles.',
     otherCitiesCard: 'Nos autres villes',
     allServicesCard: 'Tous nos services',
     guidesCard: 'Guides & conseils',
     guidesCardText: 'Articles, comparatifs et ressources pour votre croissance',
     formTitleA: 'Parlons de votre projet',
     formTitleB: (c: string) => `à ${c}`,
-    formText: 'Un échange avec nos experts pour définir la meilleure stratégie et un plan d’action adapté à vos objectifs.',
+    formText:
+      'Un échange avec nos experts pour définir la meilleure stratégie et un plan d’action adapté à vos objectifs.',
     perks: ['RDV rapide', 'Conseils personnalisés', 'Devis sous 24h'],
-    basedIn: 'Basée à Casablanca, Hooked Agency accompagne les entreprises de toute la ville et du reste du Maroc.',
-    servesFrom: (c: string) => `Hooked Agency est basée à Casablanca et accompagne les entreprises de ${c} à distance et lors de rendez-vous sur place.`,
+    basedIn:
+      'Basée à Casablanca, Hooked Agency accompagne les entreprises de toute la ville et du reste du Maroc.',
+    servesFrom: (c: string) =>
+      `Hooked Agency est basée à Casablanca et accompagne les entreprises de ${c} à distance et lors de rendez-vous sur place.`,
   },
   service: {
     eyebrow: 'Expertise',
@@ -128,33 +141,66 @@ const fr = {
     servicePlaceholder: 'Choisir un service',
     budget: 'Budget indicatif',
     budgetPlaceholder: 'Budget mensuel indicatif',
-    budgets: ['Moins de 5 000 MAD', '5 000 – 15 000 MAD', '15 000 – 50 000 MAD', 'Plus de 50 000 MAD', 'À définir'],
+    budgets: [
+      'Moins de 5 000 MAD',
+      '5 000 – 15 000 MAD',
+      '15 000 – 50 000 MAD',
+      'Plus de 50 000 MAD',
+      'À définir',
+    ],
   },
   quote: {
     title: 'Demander un devis',
     lead: 'Décrivez votre projet en quelques lignes : nous revenons vers vous sous 24h ouvrées avec une première recommandation.',
   },
-  servicesIndex: { title: 'Nos services de marketing digital', lead: 'Toutes nos expertises, de la stratégie à la technologie.' },
-  citiesIndex: { title: 'Nos villes au Maroc', lead: 'Basés à Casablanca, nous accompagnons les entreprises dans tout le Maroc.' },
+  servicesIndex: {
+    title: 'Nos services de marketing digital',
+    lead: 'Toutes nos expertises, de la stratégie à la technologie.',
+  },
+  citiesIndex: {
+    title: 'Nos villes au Maroc',
+    lead: 'Basés à Casablanca, nous accompagnons les entreprises dans tout le Maroc.',
+  },
   why: {
     eyebrow: 'Pourquoi Hooked Agency',
     title: 'Une équipe 360° orientée résultats',
     cityTitleA: 'Une agence marketing locale,',
     cityTitleB: 'la puissance d’un partenaire national',
     points: [
-      { title: 'Une expertise multisectorielle', text: 'Stratégie, acquisition, contenu et technologie réunis dans une même équipe.' },
-      { title: 'Une équipe réactive et proche de vous', text: 'Un interlocuteur dédié, des points réguliers et des réponses rapides.' },
-      { title: 'Une approche 360° orientée résultats', text: 'Des objectifs chiffrés, un suivi des leads et un reporting transparent.' },
-      { title: 'SEO, GEO et IA intégrés', text: 'Votre visibilité travaillée sur Google, Google Maps et les moteurs IA.' },
-      { title: 'Connaissance du marché marocain', text: 'Campagnes et contenus en français, arabe, darija et anglais, adaptés à chaque ville.' },
-      { title: 'Transparence et optimisation continue', text: 'Accès à vos comptes et à vos données, décisions guidées par les chiffres.' },
+      {
+        title: 'Une expertise multisectorielle',
+        text: 'Stratégie, acquisition, contenu et technologie réunis dans une même équipe.',
+      },
+      {
+        title: 'Une équipe réactive et proche de vous',
+        text: 'Un interlocuteur dédié, des points réguliers et des réponses rapides.',
+      },
+      {
+        title: 'Une approche 360° orientée résultats',
+        text: 'Des objectifs chiffrés, un suivi des leads et un reporting transparent.',
+      },
+      {
+        title: 'SEO, GEO et IA intégrés',
+        text: 'Votre visibilité travaillée sur Google, Google Maps et les moteurs IA.',
+      },
+      {
+        title: 'Connaissance du marché marocain',
+        text: 'Campagnes et contenus en français, arabe, darija et anglais, adaptés à chaque ville.',
+      },
+      {
+        title: 'Transparence et optimisation continue',
+        text: 'Accès à vos comptes et à vos données, décisions guidées par les chiffres.',
+      },
     ],
   },
   method: {
     eyebrow: 'Notre méthode',
     title: 'Cinq étapes pour passer du diagnostic aux résultats',
     steps: [
-      { title: 'Audit', text: 'Analyse de votre présence digitale, de vos concurrents et de vos données.' },
+      {
+        title: 'Audit',
+        text: 'Analyse de votre présence digitale, de vos concurrents et de vos données.',
+      },
       { title: 'Stratégie', text: 'Objectifs chiffrés, priorités et plan d’action sur 90 jours.' },
       { title: 'Création', text: 'Production des contenus, campagnes, pages ou outils.' },
       { title: 'Optimisation', text: 'Tests, ajustements et amélioration continue.' },
@@ -171,17 +217,33 @@ const fr = {
     pricingTitle: 'Combien coûte cette prestation ?',
     pricingFactors: 'Ce qui fait varier le prix',
     pricingIncluded: 'Ce qui est inclus',
-    pricingOnQuote: 'Chaque projet fait l’objet d’un devis personnalisé, établi après un premier échange gratuit.',
+    pricingOnQuote:
+      'Chaque projet fait l’objet d’un devis personnalisé, établi après un premier échange gratuit.',
     pricingCta: 'Demander un devis',
-    pricingExcl: 'Tarifs indicatifs hors taxes. Budgets publicitaires et frais externes non inclus.',
+    pricingExcl:
+      'Tarifs indicatifs hors taxes. Budgets publicitaires et frais externes non inclus.',
     expertsTitle: 'L’équipe en charge',
     testimonialsTitle: 'Ils en parlent',
     sameCityTitle: (c: string) => `Nos autres services à ${c}`,
+    aboutTitle: 'Hooked Agency, en bref',
+    sectorsLocalTitle: (c: string) => `Expertise sectorielle : le tissu économique de ${c}`,
+    sectorsLocalNote:
+      'Secteurs du marché local que nous accompagnons. Les références clients publiées sont uniquement des collaborations vérifiées.',
+    problemsLocalTitle: (c: string) => `Les défis des entreprises à ${c}`,
+    solutionsTitle: 'Nos solutions',
+    articlesTitle: 'Articles associés',
+    quoteOnlyTitle: 'Tarifs sur devis',
+    quoteOnlyText:
+      'Chaque projet est chiffré selon vos objectifs, votre marché et le périmètre retenu. Recevez une proposition détaillée sous 24 h ouvrées.',
     otherCitiesTitle: (svc: string) => `${svc} dans les autres villes`,
     nationalLink: (svc: string) => `${svc} au Maroc`,
     cityPage: (c: string) => `Agence marketing à ${c}`,
   },
-  notFound: { title: 'Page introuvable', text: 'Cette page n’existe pas ou a été déplacée.', back: 'Retour à l’accueil' },
+  notFound: {
+    title: 'Page introuvable',
+    text: 'Cette page n’existe pas ou a été déplacée.',
+    back: 'Retour à l’accueil',
+  },
 }
 
 type Dict = typeof fr
@@ -231,7 +293,8 @@ const en: Dict = {
     allPosts: 'See all articles',
     aiBadge: 'New',
     aiTitle: 'Grow your business with AI',
-    aiText: 'Automate customer conversations, qualify leads and increase sales with custom AI solutions.',
+    aiText:
+      'Automate customer conversations, qualify leads and increase sales with custom AI solutions.',
     aiCta: 'Explore our AI solutions',
     aiPoints: ['Smart chatbot', 'Lead generation', 'WhatsApp integration', 'Time savings'],
   },
@@ -242,14 +305,16 @@ const en: Dict = {
     caseStudy: 'Case study',
     breadcrumbHome: 'Home',
     faqTitle: 'Frequently asked questions',
-    previewBanner: 'Staging version: figures, client logos and case studies marked “example” must be approved before launch.',
+    previewBanner:
+      'Staging version: figures, client logos and case studies marked “example” must be approved before launch.',
     example: 'Example to replace',
     allRightsReserved: 'All rights reserved.',
     capital: 'Share capital',
     legal: 'Legal notice',
     privacy: 'Privacy policy',
     cookies: 'Cookies',
-    footerAbout: '360° digital marketing agency based in Casablanca, helping businesses across Morocco grow through digital, creativity and technology.',
+    footerAbout:
+      '360° digital marketing agency based in Casablanca, helping businesses across Morocco grow through digital, creativity and technology.',
     otherCities: 'Other cities',
     relatedServices: 'Related services',
     citiesServed: 'Cities served',
@@ -277,10 +342,13 @@ const en: Dict = {
     guidesCardText: 'Articles, comparisons and resources for your growth',
     formTitleA: 'Let’s talk about your project',
     formTitleB: (c: string) => `in ${c}`,
-    formText: 'Talk to our experts to define the right strategy and an action plan tailored to your goals.',
+    formText:
+      'Talk to our experts to define the right strategy and an action plan tailored to your goals.',
     perks: ['Fast meeting', 'Tailored advice', 'Quote within 24h'],
-    basedIn: 'Based in Casablanca, Hooked Agency works with businesses across the city and the rest of Morocco.',
-    servesFrom: (c: string) => `Hooked Agency is based in Casablanca and works with businesses in ${c} remotely and through on-site meetings.`,
+    basedIn:
+      'Based in Casablanca, Hooked Agency works with businesses across the city and the rest of Morocco.',
+    servesFrom: (c: string) =>
+      `Hooked Agency is based in Casablanca and works with businesses in ${c} remotely and through on-site meetings.`,
   },
   service: {
     eyebrow: 'Expertise',
@@ -302,7 +370,8 @@ const en: Dict = {
     consent: 'I agree that Hooked Agency may use this information to respond to my request.',
     submit: 'Send my request',
     sending: 'Sending…',
-    success: 'Thank you! Your request has been sent. We will get back to you within one business day.',
+    success:
+      'Thank you! Your request has been sent. We will get back to you within one business day.',
     error: 'Sending failed. Please check the fields or call us.',
     rateLimited: 'Too many requests. Please try again in a few minutes.',
     required: 'Required field',
@@ -314,26 +383,56 @@ const en: Dict = {
     servicePlaceholder: 'Choose a service',
     budget: 'Indicative budget',
     budgetPlaceholder: 'Indicative monthly budget',
-    budgets: ['Under 5,000 MAD', '5,000 – 15,000 MAD', '15,000 – 50,000 MAD', 'Over 50,000 MAD', 'To be defined'],
+    budgets: [
+      'Under 5,000 MAD',
+      '5,000 – 15,000 MAD',
+      '15,000 – 50,000 MAD',
+      'Over 50,000 MAD',
+      'To be defined',
+    ],
   },
   quote: {
     title: 'Get a quote',
     lead: 'Describe your project in a few lines: we will reply within one business day with a first recommendation.',
   },
-  servicesIndex: { title: 'Our digital marketing services', lead: 'All our expertise, from strategy to technology.' },
-  citiesIndex: { title: 'Our cities in Morocco', lead: 'Based in Casablanca, we work with businesses across Morocco.' },
+  servicesIndex: {
+    title: 'Our digital marketing services',
+    lead: 'All our expertise, from strategy to technology.',
+  },
+  citiesIndex: {
+    title: 'Our cities in Morocco',
+    lead: 'Based in Casablanca, we work with businesses across Morocco.',
+  },
   why: {
     eyebrow: 'Why Hooked Agency',
     title: 'A results-driven 360° team',
     cityTitleA: 'A local marketing agency,',
     cityTitleB: 'with the strength of a national partner',
     points: [
-      { title: 'Multi-industry expertise', text: 'Strategy, acquisition, content and technology in one team.' },
-      { title: 'A responsive team close to you', text: 'A dedicated contact, regular check-ins and fast answers.' },
-      { title: 'A results-driven 360° approach', text: 'Measurable goals, lead tracking and transparent reporting.' },
-      { title: 'SEO, GEO and AI built in', text: 'Your visibility worked on Google, Google Maps and AI engines.' },
-      { title: 'Deep knowledge of Morocco', text: 'Campaigns and content in French, Arabic, Darija and English, tailored to each city.' },
-      { title: 'Transparency and continuous optimisation', text: 'Access to your accounts and data, decisions driven by numbers.' },
+      {
+        title: 'Multi-industry expertise',
+        text: 'Strategy, acquisition, content and technology in one team.',
+      },
+      {
+        title: 'A responsive team close to you',
+        text: 'A dedicated contact, regular check-ins and fast answers.',
+      },
+      {
+        title: 'A results-driven 360° approach',
+        text: 'Measurable goals, lead tracking and transparent reporting.',
+      },
+      {
+        title: 'SEO, GEO and AI built in',
+        text: 'Your visibility worked on Google, Google Maps and AI engines.',
+      },
+      {
+        title: 'Deep knowledge of Morocco',
+        text: 'Campaigns and content in French, Arabic, Darija and English, tailored to each city.',
+      },
+      {
+        title: 'Transparency and continuous optimisation',
+        text: 'Access to your accounts and data, decisions driven by numbers.',
+      },
     ],
   },
   method: {
@@ -363,11 +462,25 @@ const en: Dict = {
     expertsTitle: 'The team in charge',
     testimonialsTitle: 'What clients say',
     sameCityTitle: (c: string) => `Our other services in ${c}`,
+    aboutTitle: 'Hooked Agency at a glance',
+    sectorsLocalTitle: (c: string) => `Sector expertise: the ${c} economy`,
+    sectorsLocalNote:
+      'Local market sectors we support. Published client references are verified collaborations only.',
+    problemsLocalTitle: (c: string) => `Challenges for businesses in ${c}`,
+    solutionsTitle: 'Our solutions',
+    articlesTitle: 'Related articles',
+    quoteOnlyTitle: 'Pricing on quote',
+    quoteOnlyText:
+      'Each project is priced according to your goals, your market and the agreed scope. Get a detailed proposal within one business day.',
     otherCitiesTitle: (svc: string) => `${svc} in other cities`,
     nationalLink: (svc: string) => `${svc} in Morocco`,
     cityPage: (c: string) => `Marketing agency in ${c}`,
   },
-  notFound: { title: 'Page not found', text: 'This page does not exist or has moved.', back: 'Back to home' },
+  notFound: {
+    title: 'Page not found',
+    text: 'This page does not exist or has moved.',
+    back: 'Back to home',
+  },
 }
 
 const ar: Dict = {
@@ -415,7 +528,8 @@ const ar: Dict = {
     allPosts: 'جميع المقالات',
     aiBadge: 'جديد',
     aiTitle: 'طوّر أعمالك بالذكاء الاصطناعي',
-    aiText: 'أتمت التواصل مع العملاء، وأهّل العملاء المحتملين، وارفع مبيعاتك بحلول ذكاء اصطناعي مصممة لك.',
+    aiText:
+      'أتمت التواصل مع العملاء، وأهّل العملاء المحتملين، وارفع مبيعاتك بحلول ذكاء اصطناعي مصممة لك.',
     aiCta: 'اكتشف حلول الذكاء الاصطناعي',
     aiPoints: ['روبوت محادثة ذكي', 'توليد العملاء المحتملين', 'تكامل مع واتساب', 'توفير الوقت'],
   },
@@ -426,14 +540,16 @@ const ar: Dict = {
     caseStudy: 'دراسة حالة',
     breadcrumbHome: 'الرئيسية',
     faqTitle: 'الأسئلة الشائعة',
-    previewBanner: 'نسخة تجريبية: يجب التحقق من الأرقام وشعارات العملاء ودراسات الحالة المعلّمة «مثال» قبل الإطلاق.',
+    previewBanner:
+      'نسخة تجريبية: يجب التحقق من الأرقام وشعارات العملاء ودراسات الحالة المعلّمة «مثال» قبل الإطلاق.',
     example: 'مثال يجب استبداله',
     allRightsReserved: 'جميع الحقوق محفوظة.',
     capital: 'رأس المال',
     legal: 'إشعار قانوني',
     privacy: 'سياسة الخصوصية',
     cookies: 'ملفات تعريف الارتباط',
-    footerAbout: 'وكالة تسويق رقمي 360° مقرها الدار البيضاء، نرافق الشركات في جميع أنحاء المغرب عبر الرقمي والإبداع والتكنولوجيا.',
+    footerAbout:
+      'وكالة تسويق رقمي 360° مقرها الدار البيضاء، نرافق الشركات في جميع أنحاء المغرب عبر الرقمي والإبداع والتكنولوجيا.',
     otherCities: 'مدن أخرى',
     relatedServices: 'خدمات مكملة',
     citiesServed: 'المدن التي نخدمها',
@@ -464,7 +580,8 @@ const ar: Dict = {
     formText: 'حوار مع خبرائنا لتحديد أفضل استراتيجية وخطة عمل تناسب أهدافك.',
     perks: ['موعد سريع', 'نصائح مخصصة', 'عرض سعر خلال 24 ساعة'],
     basedIn: 'من مقرها في الدار البيضاء، ترافق Hooked Agency الشركات في كامل المدينة وباقي المغرب.',
-    servesFrom: (c: string) => `مقر Hooked Agency في الدار البيضاء، ونرافق الشركات في ${c} عن بُعد ومن خلال لقاءات ميدانية.`,
+    servesFrom: (c: string) =>
+      `مقر Hooked Agency في الدار البيضاء، ونرافق الشركات في ${c} عن بُعد ومن خلال لقاءات ميدانية.`,
   },
   service: {
     eyebrow: 'خبرة',
@@ -498,26 +615,53 @@ const ar: Dict = {
     servicePlaceholder: 'اختر خدمة',
     budget: 'الميزانية التقديرية',
     budgetPlaceholder: 'الميزانية الشهرية التقديرية',
-    budgets: ['أقل من 5 000 درهم', '5 000 – 15 000 درهم', '15 000 – 50 000 درهم', 'أكثر من 50 000 درهم', 'لم تحدد بعد'],
+    budgets: [
+      'أقل من 5 000 درهم',
+      '5 000 – 15 000 درهم',
+      '15 000 – 50 000 درهم',
+      'أكثر من 50 000 درهم',
+      'لم تحدد بعد',
+    ],
   },
   quote: {
     title: 'اطلب عرض سعر',
     lead: 'صف مشروعك في بضعة أسطر: سنعود إليك خلال يوم عمل بتوصية أولى.',
   },
-  servicesIndex: { title: 'خدماتنا في التسويق الرقمي', lead: 'جميع خبراتنا، من الاستراتيجية إلى التكنولوجيا.' },
-  citiesIndex: { title: 'مدننا في المغرب', lead: 'من مقرنا في الدار البيضاء، نرافق الشركات في جميع أنحاء المغرب.' },
+  servicesIndex: {
+    title: 'خدماتنا في التسويق الرقمي',
+    lead: 'جميع خبراتنا، من الاستراتيجية إلى التكنولوجيا.',
+  },
+  citiesIndex: {
+    title: 'مدننا في المغرب',
+    lead: 'من مقرنا في الدار البيضاء، نرافق الشركات في جميع أنحاء المغرب.',
+  },
   why: {
     eyebrow: 'لماذا Hooked Agency',
     title: 'فريق 360° موجه نحو النتائج',
     cityTitleA: 'وكالة تسويق محلية،',
     cityTitleB: 'بقوة شريك وطني',
     points: [
-      { title: 'خبرة متعددة القطاعات', text: 'الاستراتيجية والاستقطاب والمحتوى والتكنولوجيا في فريق واحد.' },
+      {
+        title: 'خبرة متعددة القطاعات',
+        text: 'الاستراتيجية والاستقطاب والمحتوى والتكنولوجيا في فريق واحد.',
+      },
       { title: 'فريق متجاوب وقريب منك', text: 'محاور مخصص ولقاءات منتظمة وأجوبة سريعة.' },
-      { title: 'مقاربة 360° موجهة نحو النتائج', text: 'أهداف قابلة للقياس وتتبع للعملاء وتقارير شفافة.' },
-      { title: 'السيو والظهور في الذكاء الاصطناعي', text: 'ظهورك على Google وخرائط Google ومحركات الذكاء الاصطناعي.' },
-      { title: 'معرفة السوق المغربية', text: 'حملات ومحتوى بالفرنسية والعربية والدارجة والإنجليزية، ملائمة لكل مدينة.' },
-      { title: 'الشفافية والتحسين المستمر', text: 'ولوج إلى حساباتك وبياناتك، وقرارات مبنية على الأرقام.' },
+      {
+        title: 'مقاربة 360° موجهة نحو النتائج',
+        text: 'أهداف قابلة للقياس وتتبع للعملاء وتقارير شفافة.',
+      },
+      {
+        title: 'السيو والظهور في الذكاء الاصطناعي',
+        text: 'ظهورك على Google وخرائط Google ومحركات الذكاء الاصطناعي.',
+      },
+      {
+        title: 'معرفة السوق المغربية',
+        text: 'حملات ومحتوى بالفرنسية والعربية والدارجة والإنجليزية، ملائمة لكل مدينة.',
+      },
+      {
+        title: 'الشفافية والتحسين المستمر',
+        text: 'ولوج إلى حساباتك وبياناتك، وقرارات مبنية على الأرقام.',
+      },
     ],
   },
   method: {
@@ -543,15 +687,30 @@ const ar: Dict = {
     pricingIncluded: 'ما الذي يشمله العرض',
     pricingOnQuote: 'يحظى كل مشروع بعرض سعر مخصص يُعد بعد لقاء أول مجاني.',
     pricingCta: 'اطلب عرض سعر',
-    pricingExcl: 'أسعار تقديرية دون احتساب الضريبة، لا تشمل الميزانيات الإعلانية والمصاريف الخارجية.',
+    pricingExcl:
+      'أسعار تقديرية دون احتساب الضريبة، لا تشمل الميزانيات الإعلانية والمصاريف الخارجية.',
     expertsTitle: 'الفريق المسؤول',
     testimonialsTitle: 'آراء عملائنا',
     sameCityTitle: (c: string) => `خدماتنا الأخرى في ${c}`,
+    aboutTitle: 'Hooked Agency باختصار',
+    sectorsLocalTitle: (c: string) => `الخبرة القطاعية: النسيج الاقتصادي في ${c}`,
+    sectorsLocalNote:
+      'قطاعات السوق المحلي التي نرافقها. المراجع المنشورة هي فقط تعاونات تم التحقق منها.',
+    problemsLocalTitle: (c: string) => `تحديات الشركات في ${c}`,
+    solutionsTitle: 'حلولنا',
+    articlesTitle: 'مقالات ذات صلة',
+    quoteOnlyTitle: 'الأسعار حسب عرض السعر',
+    quoteOnlyText:
+      'يتم تسعير كل مشروع حسب أهدافك وسوقك ونطاق العمل. احصل على عرض مفصل خلال يوم عمل.',
     otherCitiesTitle: (svc: string) => `${svc} في مدن أخرى`,
     nationalLink: (svc: string) => `${svc} في المغرب`,
     cityPage: (c: string) => `وكالة تسويق في ${c}`,
   },
-  notFound: { title: 'الصفحة غير موجودة', text: 'هذه الصفحة غير موجودة أو تم نقلها.', back: 'العودة إلى الرئيسية' },
+  notFound: {
+    title: 'الصفحة غير موجودة',
+    text: 'هذه الصفحة غير موجودة أو تم نقلها.',
+    back: 'العودة إلى الرئيسية',
+  },
 }
 
 const dictionaries: Record<Locale, Dict> = { fr, en, ar }

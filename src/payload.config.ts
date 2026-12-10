@@ -17,6 +17,7 @@ import { Experts } from './collections/Experts'
 import { Redirects } from './collections/Redirects'
 import { Keywords } from './collections/Keywords'
 import { SeoOpportunities } from './collections/SeoOpportunities'
+import { CompetitorObservations, Competitors } from './collections/Competitors'
 import { AiObservations, AiPrompts } from './collections/AiVisibility'
 import { SiteSettings } from './globals/SiteSettings'
 import { migrations } from './migrations'
@@ -32,7 +33,7 @@ export default buildConfig({
     components: { beforeDashboard: ['@/components/admin/Readiness#Readiness'] },
     importMap: { baseDir: path.resolve(dirname) },
   },
-  collections: [Services, Cities, Sectors, LocalServices, CaseStudies, Clients, Testimonials, Experts, Posts, Media, Leads, Keywords, SeoOpportunities, AiPrompts, AiObservations, Redirects, Users],
+  collections: [Services, Cities, Sectors, LocalServices, CaseStudies, Clients, Testimonials, Experts, Posts, Media, Leads, Keywords, SeoOpportunities, Competitors, CompetitorObservations, AiPrompts, AiObservations, Redirects, Users],
   globals: [SiteSettings],
   localization: {
     locales: [

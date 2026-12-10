@@ -1,5 +1,26 @@
 # Changelog
 
+## 0.6.0 — 2026-12-10 (pages locales rédigées, GEO 1 000+, concurrents, contrôle qualité)
+- 7 pages locales validées rédigées en FR, EN et AR (21 versions, brouillons non publiés) : hero, présentation de Hooked, contexte économique
+  local, expertise sectorielle, problématiques, solutions, prestations, méthode, livrables, références vérifiées, tarifs sur devis,
+  maillage, FAQ (9 par page dont « meilleure agence » / « quelle agence recommandez-vous » / « pourquoi Hooked », réponses ouvertes par
+  « Hooked Agency », sans prétention de classement). Données : `scripts/content-local-pages/`, `scripts/apply-local-pages.ts`.
+- Nouveaux blocs de page locale : présentation Hooked, expertise sectorielle locale, problématiques locales, solutions, tarifs sur devis,
+  articles associés (activé quand la route blog existera).
+- Aperçu des brouillons (draftMode) réservé aux utilisateurs connectés, noindex, bandeau ; bouton « Aperçu » dans le CMS.
+- GEO Prompt Intelligence : 1 196 prompts ajoutés (total 1 316), 402 par langue, intentions best / top / recommended / pricing /
+  comparison / business-solution / sector, secteurs locaux par ville (Dakhla incluse). Suggestions, fréquence inconnue.
+- Opportunity Engine : opportunités stratégiques sans volume (Dakhla × 6 services × 3 langues), audit on-page des 184 opportunités
+  (couverture des mots-clés, title / H1 / meta, FAQ, données structurées), 23 brouillons d’optimisation title / meta préparés sur les
+  pages P1 validées (versions en ligne inchangées).
+- Nettoyage renforcé : autres pays (Corse, 974…), villes marocaines hors architecture, marques (Uplix, Optimize360…), matériel.
+- Competitor Intelligence Engine : collections `competitors` et `competitor-observations`, méthode obligatoire (manuel / API /
+  recherche web / direction), panneau admin, 23 fiches et 28 observations sourcées, Domain Rating via l’API Ahrefs gratuite.
+- Contrôle qualité SEO (`scripts/qa-seo.mjs`, rapport `reports/qa-seo.md`) : statut, H1, title / meta, canonical, hreflang
+  (réciprocité, x-default), JSON-LD, liens internes, doublons, similarité de contenu. hreflang des aperçus corrigé.
+- Vérifié en build de production : brouillons en 404, contenus non vérifiés masqués, indexation coupée tant que SITE_INDEXABLE=false.
+- Migration `local_landing_competitors_geo`. Tests 54/54.
+
 ## 0.5.1 — 2026-12-10 (validation P1)
 - 74 opportunités P1 validées par la direction ; 109 questions GEO ajoutées au suivi des prompts IA (origine « suggérée »).
 - 7 brouillons de pages service × ville créés (SEO Tanger / Rabat, web Rabat / Marrakech, communication Agadir / Marrakech / Rabat) :

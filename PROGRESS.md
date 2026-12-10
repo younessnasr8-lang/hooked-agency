@@ -1,4 +1,4 @@
-# Progression — 10 décembre 2026 (v0.5.0)
+# Progression — 10 décembre 2026 (v0.6.0)
 
 ## Terminé
 - Projet Next.js 16.5 + Payload 3.95 + PostgreSQL 16, TypeScript strict, Tailwind v4.
@@ -32,7 +32,11 @@
 ## En attente de la direction
 - Téléphone officiel (identique à Google Business Profile) · droits de publication des 17 références
 - Validation de la grille tarifaire · photos (équipe, bureau, villes, secteurs) · relecture FR/EN/AR
-- Rédiger le contenu local réel des 7 brouillons validés (Local services, statut brouillon), puis relecture et mise en ligne
+- Relire les 7 pages locales (FR/EN/AR) en aperçu, cocher « Contrôle qualité » et publier celles qui sont validées
+- Publier (ou rejeter) les 23 brouillons d’optimisation title / meta des pages existantes
+- Trancher : « communication événementielle » et « radio » figurent dans les livrables du service communication, alors que les mots-clés événementiels sont classés hors offre
+- Autoriser une mesure de performance mobile (Lighthouse en local ou PageSpeed Insights sur le staging)
+- Relevés manuels Google / Maps / IA des requêtes P1 ; profils annuaires (voir COMPETITOR-INTELLIGENCE.md)
 - Validation des opportunités P2 (98 opportunités encore « Proposée »)
 - Confirmer la zone utilisée dans Keyword Planner (Maroc) ; exports par ville si possible (volumes locaux plus fins)
 
