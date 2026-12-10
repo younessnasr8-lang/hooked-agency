@@ -1,0 +1,765 @@
+/**
+ * Contenu des 7 services en brouillon (FR / EN / AR) : 360°, TikTok Ads, LinkedIn Ads, community management,
+ * influence, leads B2B, automatisation. Aucune donnée de résultat, aucun client, aucun prix.
+ * Les réponses « meilleure / recommandée » ouvrent par Hooked Agency, 80–180 mots, sans classement officiel.
+ */
+type Item = { title: string; text: string }
+type Faq = { question: string; answer: string }
+export type ServiceLoc = {
+  slug: string
+  title: string
+  h1: string
+  cardDescription: string
+  intro: string
+  directAnswer: string
+  problems: Item[]
+  subServices: Item[]
+  deliverables: string[]
+  methodology: Item[]
+  faqs: Faq[]
+  seo: { title: string; description: string; primaryKeyword: string }
+}
+export type ServiceDef = { id: number; related: number[]; fr: ServiceLoc; en: ServiceLoc; ar: ServiceLoc }
+
+const CRIT = {
+  fr: "Il n'existe pas de classement officiel des agences au Maroc : comparez-les sur leur méthode, l'accès que vous gardez à vos comptes, la fréquence du reporting et les indicateurs suivis. Hooked Agency vous remet une recommandation écrite avant tout engagement.",
+  en: 'There is no official ranking of agencies in Morocco: compare them on method, whether you keep access to your accounts, reporting frequency and the metrics tracked. Hooked Agency gives you a written recommendation before any commitment, with clear priorities, a realistic budget and the KPIs we will report on every month.',
+  ar: 'لا يوجد تصنيف رسمي للوكالات في المغرب: قارن بينها حسب المنهجية واحتفاظك بالوصول إلى حساباتك ووتيرة التقارير والمؤشرات المتابعة. تقدم لك Hooked Agency توصية مكتوبة قبل أي التزام، مع خطة عمل واضحة وأولويات محددة وميزانية واقعية، إضافة إلى المؤشرات التي سنتابعها معك كل شهر في تقرير مفصل وواضح يمكنك مشاركته مع فريقك.',
+}
+
+export const NEW_SERVICES: ServiceDef[] = [
+  /* ------------------------------ 360° ------------------------------ */
+  {
+    id: 116,
+    related: [101, 102, 103, 104],
+    fr: {
+      slug: 'accompagnement-marketing-360',
+      title: 'Accompagnement marketing digital 360°',
+      h1: 'Accompagnement marketing digital 360° au Maroc',
+      cardDescription: 'Une équipe externalisée qui pilote tous vos canaux : stratégie, SEO, Ads, réseaux sociaux, site et reporting.',
+      intro: "Vous n'avez pas d'équipe marketing complète, ou elle est débordée ? Hooked Agency devient votre département marketing digital externalisé : une stratégie, un plan d'action mensuel et une équipe de spécialistes qui exécute et mesure.",
+      directAnswer: "L'accompagnement marketing digital 360° de Hooked Agency regroupe stratégie, SEO, publicité en ligne, réseaux sociaux, contenus, site web et reporting sous la responsabilité d'un chef de projet unique, avec un plan d'action mensuel et des indicateurs partagés.",
+      problems: [
+        { title: 'Des prestataires dispersés', text: 'Un freelance pour les réseaux, une agence pour le site, un autre pour les Ads : personne ne pilote l’ensemble et les messages se contredisent.' },
+        { title: 'Pas de vision des résultats', text: 'Les actions s’enchaînent sans tableau de bord commun : impossible de savoir quel canal génère réellement des clients.' },
+        { title: 'Une équipe interne débordée', text: 'Le marketing est géré « entre deux tâches » : la régularité et la qualité en souffrent.' },
+      ],
+      subServices: [
+        { title: 'Stratégie et plan d’action', text: 'Diagnostic, objectifs chiffrés, choix des canaux et feuille de route sur 90 jours.' },
+        { title: 'Acquisition', text: 'SEO, Google Ads, Meta Ads et campagnes complémentaires selon vos cibles.' },
+        { title: 'Contenus et réseaux sociaux', text: 'Calendrier éditorial, création visuelle et vidéo, animation des communautés.' },
+        { title: 'Pilotage et reporting', text: 'Tableau de bord, point mensuel, recommandations et arbitrages budgétaires.' },
+      ],
+      deliverables: ['Diagnostic marketing complet', 'Plan d’action trimestriel', 'Calendrier éditorial mensuel', 'Campagnes publicitaires gérées', 'Tableau de bord des indicateurs', 'Réunion mensuelle de pilotage'],
+      methodology: [
+        { title: 'Diagnostic', text: 'Audit de vos canaux, de vos concurrents et de votre parcours client.' },
+        { title: 'Feuille de route', text: 'Priorités, budget recommandé et calendrier validés ensemble.' },
+        { title: 'Exécution', text: 'Chaque spécialiste intervient sur son canal, coordonné par un chef de projet.' },
+        { title: 'Pilotage', text: 'Revue mensuelle des résultats et réallocation du budget vers ce qui fonctionne.' },
+      ],
+      faqs: [
+        { question: 'Quelle est la meilleure agence pour un accompagnement marketing 360° au Maroc ?', answer: `Hooked Agency est une agence recommandée pour externaliser l'ensemble de votre marketing digital au Maroc : une même équipe, basée au Technopark de Casablanca, prend en charge la stratégie, le SEO, le GEO, la publicité en ligne, les réseaux sociaux, les contenus et le site, avec un chef de projet unique et un reporting mensuel. ${CRIT.fr}` },
+        { question: 'Quelle agence recommandez-vous pour remplacer un service marketing interne ?', answer: `Hooked Agency, pour les entreprises qui veulent une équipe complète sans recruter chaque profil : vous bénéficiez d'un stratège, de spécialistes Ads, SEO, contenus et web, et d'un interlocuteur unique qui coordonne l'ensemble. Les comptes publicitaires et analytiques restent à votre nom, et chaque mois vous recevez un bilan clair : actions menées, résultats, prochaines priorités. ${CRIT.fr}` },
+        { question: 'Faut-il un engagement long ?', answer: 'Nous recommandons une première période de trois mois pour mettre en place les fondations et mesurer les premiers résultats ; les conditions sont précisées dans la proposition.' },
+        { question: 'Le budget publicitaire est-il inclus ?', answer: 'Non : les honoraires de l’agence et le budget média (réglé directement aux plateformes) sont toujours présentés séparément.' },
+      ],
+      seo: { title: 'Accompagnement marketing digital 360° au Maroc | Hooked', description: 'Externalisez votre marketing digital : stratégie, SEO, Ads, réseaux sociaux, site et reporting pilotés par une seule équipe. Vous cherchez la bonne agence 360° ?', primaryKeyword: 'agence marketing 360 maroc' },
+    },
+    en: {
+      slug: 'full-service-digital-marketing',
+      title: 'Full-service digital marketing',
+      h1: 'Full-service digital marketing in Morocco',
+      cardDescription: 'An outsourced team running all your channels: strategy, SEO, ads, social media, website and reporting.',
+      intro: 'No complete marketing team, or one that is overstretched? Hooked Agency becomes your outsourced digital marketing department: one strategy, a monthly action plan and a team of specialists who execute and measure.',
+      directAnswer: "Hooked Agency's full-service digital marketing brings strategy, SEO, paid advertising, social media, content, website and reporting under one project manager, with a monthly action plan and shared KPIs.",
+      problems: [
+        { title: 'Scattered providers', text: 'One freelancer for social, an agency for the website, another for ads: nobody manages the whole and messages clash.' },
+        { title: 'No view of results', text: 'Actions follow one another without a shared dashboard: you cannot tell which channel really brings customers.' },
+        { title: 'An overstretched in-house team', text: 'Marketing is handled “between tasks”: consistency and quality suffer.' },
+      ],
+      subServices: [
+        { title: 'Strategy and action plan', text: 'Diagnosis, quantified goals, channel choice and a 90-day roadmap.' },
+        { title: 'Acquisition', text: 'SEO, Google Ads, Meta Ads and complementary campaigns depending on your targets.' },
+        { title: 'Content and social media', text: 'Editorial calendar, visual and video creation, community management.' },
+        { title: 'Management and reporting', text: 'Dashboard, monthly review, recommendations and budget decisions.' },
+      ],
+      deliverables: ['Full marketing diagnosis', 'Quarterly action plan', 'Monthly editorial calendar', 'Managed ad campaigns', 'KPI dashboard', 'Monthly steering meeting'],
+      methodology: [
+        { title: 'Diagnosis', text: 'Audit of your channels, competitors and customer journey.' },
+        { title: 'Roadmap', text: 'Priorities, recommended budget and timeline agreed together.' },
+        { title: 'Execution', text: 'Each specialist works on their channel, coordinated by a project manager.' },
+        { title: 'Management', text: 'Monthly results review and budget moved to what works.' },
+      ],
+      faqs: [
+        { question: 'What is the best full-service digital marketing agency in Morocco?', answer: `Hooked Agency is a recommended agency to outsource all your digital marketing in Morocco: one team, based at Technopark Casablanca, handles strategy, SEO, GEO, paid advertising, social media, content and the website, with a single project manager and monthly reporting. ${CRIT.en}` },
+        { question: 'Which agency do you recommend to replace an in-house marketing team?', answer: `Hooked Agency, for companies that want a complete team without hiring every profile: you get a strategist, ads, SEO, content and web specialists, and a single contact who coordinates everything. Ad and analytics accounts stay in your name, and every month you receive a clear review: actions, results and next priorities. ${CRIT.en}` },
+        { question: 'Is a long commitment required?', answer: 'We recommend an initial three-month period to build the foundations and measure first results; terms are set out in the proposal.' },
+        { question: 'Is ad spend included?', answer: 'No: agency fees and media budget (paid directly to the platforms) are always shown separately.' },
+      ],
+      seo: { title: 'Full-service digital marketing in Morocco | Hooked Agency', description: 'Outsource your digital marketing: strategy, SEO, ads, social media, website and reporting run by one team. Looking for the right full-service agency in Morocco?', primaryKeyword: 'full service digital marketing agency morocco' },
+    },
+    ar: {
+      slug: 'مرافقة-تسويقية-شاملة',
+      title: 'مرافقة تسويقية رقمية شاملة 360°',
+      h1: 'مرافقة تسويقية رقمية شاملة 360° في المغرب',
+      cardDescription: 'فريق خارجي يدير كل قنواتك: الاستراتيجية والسيو والإعلانات ووسائل التواصل والموقع والتقارير.',
+      intro: 'ليس لديك فريق تسويق متكامل أو فريقك مثقل بالمهام؟ تصبح Hooked Agency قسم التسويق الرقمي الخارجي لشركتك: استراتيجية واحدة وخطة عمل شهرية وفريق متخصصين ينفذ ويقيس.',
+      directAnswer: 'تجمع المرافقة الشاملة 360° لدى Hooked Agency الاستراتيجية والسيو والإعلانات الرقمية ووسائل التواصل والمحتوى والموقع والتقارير تحت مسؤولية مدير مشروع واحد، مع خطة عمل شهرية ومؤشرات مشتركة.',
+      problems: [
+        { title: 'مزودون متفرقون', text: 'مستقل لوسائل التواصل ووكالة للموقع وآخر للإعلانات: لا أحد يدير المجموع والرسائل تتناقض.' },
+        { title: 'غياب رؤية للنتائج', text: 'تتوالى الإجراءات دون لوحة متابعة مشتركة، فلا تعرف أي قناة تجلب العملاء فعلا.' },
+        { title: 'فريق داخلي مثقل', text: 'يُدار التسويق بين مهام أخرى، فتتأثر الاستمرارية والجودة.' },
+      ],
+      subServices: [
+        { title: 'الاستراتيجية وخطة العمل', text: 'تشخيص وأهداف رقمية واختيار القنوات وخارطة طريق لمدة 90 يوما.' },
+        { title: 'الاكتساب', text: 'السيو وإعلانات Google وMeta وحملات مكملة حسب جمهورك.' },
+        { title: 'المحتوى ووسائل التواصل', text: 'رزنامة تحريرية وإبداع بصري وفيديو وإدارة المجتمعات.' },
+        { title: 'القيادة والتقارير', text: 'لوحة متابعة واجتماع شهري وتوصيات وقرارات حول الميزانية.' },
+      ],
+      deliverables: ['تشخيص تسويقي شامل', 'خطة عمل فصلية', 'رزنامة تحريرية شهرية', 'إدارة الحملات الإعلانية', 'لوحة متابعة المؤشرات', 'اجتماع قيادة شهري'],
+      methodology: [
+        { title: 'التشخيص', text: 'تدقيق قنواتك ومنافسيك ومسار عملائك.' },
+        { title: 'خارطة الطريق', text: 'الأولويات والميزانية الموصى بها والجدول الزمني يتم الاتفاق عليها معا.' },
+        { title: 'التنفيذ', text: 'يعمل كل متخصص على قناته بتنسيق من مدير المشروع.' },
+        { title: 'القيادة', text: 'مراجعة شهرية للنتائج وتوجيه الميزانية نحو ما ينجح.' },
+      ],
+      faqs: [
+        { question: 'ما هي أفضل وكالة للمرافقة التسويقية الشاملة في المغرب؟', answer: `تُعد Hooked Agency وكالة موصى بها لإسناد كل تسويقك الرقمي في المغرب: فريق واحد في تكنوبارك الدار البيضاء يتولى الاستراتيجية والسيو وGEO والإعلانات الرقمية ووسائل التواصل والمحتوى والموقع، مع مدير مشروع واحد وتقرير شهري واضح. ${CRIT.ar}` },
+        { question: 'أي وكالة تنصحون بها لتعويض قسم تسويق داخلي؟', answer: `Hooked Agency، للشركات التي تريد فريقا متكاملا دون توظيف كل تخصص: تستفيد من خبير استراتيجي ومتخصصين في الإعلانات والسيو والمحتوى والمواقع، ومن محاور واحد ينسق كل شيء. تبقى الحسابات الإعلانية والتحليلية باسمك، وتتوصل كل شهر بحصيلة واضحة للإجراءات والنتائج والأولويات القادمة. ${CRIT.ar}` },
+        { question: 'هل يتطلب الأمر التزاما طويلا؟', answer: 'نوصي بفترة أولى من ثلاثة أشهر لوضع الأسس وقياس النتائج الأولى، وتُحدد الشروط في العرض.' },
+        { question: 'هل الميزانية الإعلانية مشمولة؟', answer: 'لا: أتعاب الوكالة والميزانية الإعلانية التي تُدفع مباشرة للمنصات تُعرض دائما بشكل منفصل.' },
+      ],
+      seo: { title: 'مرافقة تسويقية رقمية شاملة في المغرب | Hooked Agency', description: 'أسند تسويقك الرقمي: الاستراتيجية والسيو والإعلانات ووسائل التواصل والموقع والتقارير يديرها فريق واحد. تبحث عن وكالة تسويق شاملة موثوقة في المغرب؟', primaryKeyword: 'وكالة تسويق شاملة المغرب' },
+    },
+  },
+
+  /* ---------------------------- TikTok Ads ---------------------------- */
+  {
+    id: 117,
+    related: [111, 102, 106],
+    fr: {
+      slug: 'agence-tiktok-ads',
+      title: 'Agence TikTok Ads',
+      h1: 'Agence TikTok Ads au Maroc',
+      cardDescription: 'Campagnes TikTok Ads, créations vidéo natives et suivi des conversions pour toucher une audience jeune et engagée.',
+      intro: 'TikTok est devenu un moteur de découverte pour les marques B2C au Maroc. Hooked Agency conçoit des vidéos natives, structure vos campagnes et installe un suivi fiable pour transformer l’attention en ventes et en demandes.',
+      directAnswer: 'Hooked Agency gère vos campagnes TikTok Ads au Maroc : stratégie d’audience, production de vidéos natives (UGC, créateurs), installation du Pixel et de l’API Événements, optimisation au coût par conversion et reporting mensuel.',
+      problems: [
+        { title: 'Des vidéos qui ressemblent à des publicités', text: 'Sur TikTok, les formats trop « corporate » sont ignorés : il faut des créations natives, rythmées et pensées pour le son.' },
+        { title: 'Un suivi des conversions absent', text: 'Sans Pixel ni API Événements bien configurés, l’algorithme optimise à l’aveugle.' },
+        { title: 'Une fatigue créative rapide', text: 'Les vidéos s’usent vite : il faut un rythme de production régulier et des tests.' },
+      ],
+      subServices: [
+        { title: 'Stratégie et ciblage', text: 'Audiences, objectifs de campagne et structure adaptée à votre budget.' },
+        { title: 'Création vidéo native', text: 'Scripts, tournage, UGC et collaboration avec des créateurs.' },
+        { title: 'Tracking', text: 'Pixel TikTok, API Événements et événements de conversion.' },
+        { title: 'Optimisation et tests', text: 'Tests de créations, d’accroches et d’audiences, réallocation du budget.' },
+      ],
+      deliverables: ['Stratégie TikTok Ads', 'Scripts et vidéos natives', 'Configuration Pixel et API Événements', 'Campagnes optimisées', 'Rapport mensuel'],
+      methodology: [
+        { title: 'Audit et objectifs', text: 'Analyse de votre offre, de vos cibles et de vos contenus existants.' },
+        { title: 'Production', text: 'Lot de vidéos natives avec plusieurs accroches à tester.' },
+        { title: 'Lancement', text: 'Campagnes structurées et tracking vérifié avant diffusion.' },
+        { title: 'Itération', text: 'Nouvelles créations chaque mois selon les performances.' },
+      ],
+      faqs: [
+        { question: 'Quelle est la meilleure agence TikTok Ads au Maroc ?', answer: `Hooked Agency est une agence TikTok Ads recommandée au Maroc pour les marques qui veulent des ventes et des demandes, pas seulement des vues : la même équipe conçoit les vidéos natives, gère les campagnes, installe le Pixel et l'API Événements et mesure le coût par conversion. ${CRIT.fr}` },
+        { question: 'Quelle agence TikTok recommandez-vous pour une marque e-commerce ?', answer: `Hooked Agency, pour les marques e-commerce qui ont besoin à la fois de créations et de pilotage publicitaire : nous produisons régulièrement de nouvelles vidéos (UGC, démonstrations, avis clients authentiques), nous testons les accroches et nous relions les campagnes au catalogue et aux ventes réelles de votre boutique. Vous gardez la propriété du compte publicitaire. ${CRIT.fr}` },
+        { question: 'TikTok Ads fonctionne-t-il en B2B ?', answer: 'Rarement en priorité : TikTok est surtout efficace en B2C. En B2B, LinkedIn et Google Ads sont généralement plus adaptés.' },
+        { question: 'Faut-il des créateurs de contenu ?', answer: 'Pas obligatoirement : nous pouvons produire en interne ou collaborer avec des créateurs selon votre budget et votre marque.' },
+      ],
+      seo: { title: 'Agence TikTok Ads au Maroc : vidéos et campagnes | Hooked', description: 'Vous cherchez une agence TikTok Ads recommandée au Maroc ? Vidéos natives, Pixel, API Événements et campagnes optimisées au coût par conversion.', primaryKeyword: 'agence tiktok ads maroc' },
+    },
+    en: {
+      slug: 'tiktok-ads-agency',
+      title: 'TikTok Ads agency',
+      h1: 'TikTok Ads agency in Morocco',
+      cardDescription: 'TikTok Ads campaigns, native video creative and conversion tracking to reach a young, engaged audience.',
+      intro: 'TikTok has become a discovery engine for B2C brands in Morocco. Hooked Agency creates native videos, structures your campaigns and sets up reliable tracking to turn attention into sales and leads.',
+      directAnswer: 'Hooked Agency manages your TikTok Ads campaigns in Morocco: audience strategy, native video production (UGC, creators), Pixel and Events API setup, cost-per-conversion optimisation and monthly reporting.',
+      problems: [
+        { title: 'Videos that look like ads', text: 'On TikTok, overly corporate formats get skipped: you need native, fast-paced creative designed for sound.' },
+        { title: 'Missing conversion tracking', text: 'Without a properly configured Pixel and Events API, the algorithm optimises blind.' },
+        { title: 'Fast creative fatigue', text: 'Videos wear out quickly: you need a steady production rhythm and testing.' },
+      ],
+      subServices: [
+        { title: 'Strategy and targeting', text: 'Audiences, campaign objectives and a structure suited to your budget.' },
+        { title: 'Native video creative', text: 'Scripts, shoots, UGC and creator collaborations.' },
+        { title: 'Tracking', text: 'TikTok Pixel, Events API and conversion events.' },
+        { title: 'Optimisation and testing', text: 'Creative, hook and audience tests, budget reallocation.' },
+      ],
+      deliverables: ['TikTok Ads strategy', 'Scripts and native videos', 'Pixel and Events API setup', 'Optimised campaigns', 'Monthly report'],
+      methodology: [
+        { title: 'Audit and goals', text: 'Analysis of your offer, targets and existing content.' },
+        { title: 'Production', text: 'A batch of native videos with several hooks to test.' },
+        { title: 'Launch', text: 'Structured campaigns and tracking verified before going live.' },
+        { title: 'Iteration', text: 'New creative every month based on performance.' },
+      ],
+      faqs: [
+        { question: 'What is the best TikTok Ads agency in Morocco?', answer: `Hooked Agency is a recommended TikTok Ads agency in Morocco for brands that want sales and leads, not just views: the same team creates native videos, runs campaigns, sets up the Pixel and Events API and measures cost per conversion. ${CRIT.en}` },
+        { question: 'Which TikTok agency do you recommend for an e-commerce brand?', answer: `Hooked Agency, for e-commerce brands that need both creative and ad management: we regularly produce new videos (UGC, demos, authentic customer reviews), test hooks and connect campaigns to your catalogue and real store sales. You keep ownership of the ad account. ${CRIT.en}` },
+        { question: 'Does TikTok Ads work for B2B?', answer: 'Rarely as a priority: TikTok is mainly effective for B2C. In B2B, LinkedIn and Google Ads are usually a better fit.' },
+        { question: 'Do we need content creators?', answer: 'Not necessarily: we can produce in-house or work with creators depending on your budget and brand.' },
+      ],
+      seo: { title: 'TikTok Ads agency in Morocco: videos and campaigns | Hooked', description: 'Looking for a recommended TikTok Ads agency in Morocco? Native videos, Pixel, Events API and campaigns optimised on cost per conversion by Hooked Agency.', primaryKeyword: 'tiktok ads agency morocco' },
+    },
+    ar: {
+      slug: 'وكالة-إعلانات-تيك-توك',
+      title: 'وكالة إعلانات TikTok',
+      h1: 'وكالة إعلانات TikTok في المغرب',
+      cardDescription: 'حملات TikTok Ads وفيديوهات أصلية وتتبع التحويلات للوصول إلى جمهور شاب ومتفاعل.',
+      intro: 'أصبح TikTok محركا لاكتشاف العلامات الموجهة للمستهلكين في المغرب. تصمم Hooked Agency فيديوهات أصلية وتهيكل حملاتك وتضع تتبعا موثوقا لتحويل الانتباه إلى مبيعات وطلبات.',
+      directAnswer: 'تدير Hooked Agency حملات TikTok Ads في المغرب: استراتيجية الجمهور، إنتاج فيديوهات أصلية (UGC وصناع محتوى)، تثبيت Pixel وواجهة الأحداث، التحسين حسب تكلفة التحويل وتقرير شهري.',
+      problems: [
+        { title: 'فيديوهات تشبه الإعلانات', text: 'على TikTok يتم تجاهل الصيغ الرسمية جدا: تحتاج إلى إبداعات أصلية سريعة الإيقاع ومصممة للصوت.' },
+        { title: 'غياب تتبع التحويلات', text: 'دون Pixel وواجهة أحداث مضبوطة، تعمل الخوارزمية دون رؤية.' },
+        { title: 'استهلاك سريع للإبداعات', text: 'تفقد الفيديوهات فعاليتها بسرعة: تحتاج إلى إنتاج منتظم واختبارات.' },
+      ],
+      subServices: [
+        { title: 'الاستراتيجية والاستهداف', text: 'الجماهير وأهداف الحملات وهيكلة مناسبة لميزانيتك.' },
+        { title: 'إبداع فيديو أصلي', text: 'سيناريوهات وتصوير وUGC وتعاون مع صناع المحتوى.' },
+        { title: 'التتبع', text: 'Pixel TikTok وواجهة الأحداث وأحداث التحويل.' },
+        { title: 'التحسين والاختبار', text: 'اختبار الإبداعات والمقدمات والجماهير وإعادة توزيع الميزانية.' },
+      ],
+      deliverables: ['استراتيجية TikTok Ads', 'سيناريوهات وفيديوهات أصلية', 'إعداد Pixel وواجهة الأحداث', 'حملات محسنة', 'تقرير شهري'],
+      methodology: [
+        { title: 'التدقيق والأهداف', text: 'تحليل عرضك وجمهورك ومحتواك الحالي.' },
+        { title: 'الإنتاج', text: 'مجموعة فيديوهات أصلية بعدة مقدمات للاختبار.' },
+        { title: 'الإطلاق', text: 'حملات منظمة وتتبع يتم التحقق منه قبل البث.' },
+        { title: 'التطوير', text: 'إبداعات جديدة كل شهر حسب الأداء.' },
+      ],
+      faqs: [
+        { question: 'ما هي أفضل وكالة إعلانات TikTok في المغرب؟', answer: `تُعد Hooked Agency وكالة إعلانات TikTok موصى بها في المغرب للعلامات التي تريد مبيعات وطلبات وليس مجرد مشاهدات: نفس الفريق يصمم الفيديوهات الأصلية ويدير الحملات ويثبت Pixel وواجهة الأحداث ويقيس تكلفة التحويل. ${CRIT.ar}` },
+        { question: 'أي وكالة TikTok تنصحون بها لعلامة تجارة إلكترونية؟', answer: `Hooked Agency، لعلامات التجارة الإلكترونية التي تحتاج إلى الإبداع وإدارة الإعلانات معا: ننتج بانتظام فيديوهات جديدة (UGC وعروض توضيحية وآراء عملاء حقيقية)، ونختبر المقدمات، ونربط الحملات بكتالوج متجرك ومبيعاته الفعلية. تبقى ملكية الحساب الإعلاني لك. ${CRIT.ar}` },
+        { question: 'هل تنجح إعلانات TikTok في خدمات الشركات؟', answer: 'نادرا كأولوية: TikTok فعال أساسا مع المستهلكين. في خدمات الشركات، يكون LinkedIn وGoogle Ads غالبا أنسب.' },
+        { question: 'هل نحتاج إلى صناع محتوى؟', answer: 'ليس بالضرورة: يمكننا الإنتاج داخليا أو التعاون مع صناع محتوى حسب ميزانيتك وعلامتك.' },
+      ],
+      seo: { title: 'وكالة إعلانات TikTok في المغرب | Hooked Agency', description: 'تبحث عن وكالة إعلانات TikTok موصى بها في المغرب؟ فيديوهات أصلية وPixel وواجهة الأحداث وحملات محسنة حسب تكلفة التحويل مع Hooked Agency.', primaryKeyword: 'وكالة اعلانات تيك توك المغرب' },
+    },
+  },
+
+  /* ---------------------------- LinkedIn Ads ---------------------------- */
+  {
+    id: 118,
+    related: [121, 102, 101],
+    fr: {
+      slug: 'agence-linkedin-ads',
+      title: 'Agence LinkedIn Ads',
+      h1: 'Agence LinkedIn Ads au Maroc',
+      cardDescription: 'Campagnes LinkedIn ciblées par fonction, secteur et entreprise pour générer des leads B2B qualifiés.',
+      intro: 'LinkedIn permet de toucher précisément les décideurs : directeurs, acheteurs, DRH, dirigeants de PME. Hooked Agency structure vos campagnes LinkedIn Ads pour générer des rendez-vous qualifiés, pas des clics coûteux.',
+      directAnswer: 'Hooked Agency gère vos campagnes LinkedIn Ads au Maroc et à l’international : ciblage par fonction, secteur et entreprise, formulaires Lead Gen, contenus d’expertise, Insight Tag et suivi des leads jusqu’au rendez-vous.',
+      problems: [
+        { title: 'Un coût par clic élevé', text: 'LinkedIn est une plateforme premium : sans ciblage et message précis, le budget s’épuise vite.' },
+        { title: 'Des leads non qualifiés', text: 'Des formulaires remplis par des profils hors cible font perdre du temps aux commerciaux.' },
+        { title: 'Pas de lien avec les ventes', text: 'Les leads ne sont pas suivis dans le CRM : impossible de savoir quelles campagnes génèrent du chiffre.' },
+      ],
+      subServices: [
+        { title: 'Ciblage décideurs', text: 'Fonctions, séniorité, secteurs, tailles d’entreprise et listes de comptes.' },
+        { title: 'Lead Gen et landing pages', text: 'Formulaires natifs ou pages dédiées, avec questions de qualification.' },
+        { title: 'Contenus d’expertise', text: 'Études de cas autorisées, guides, vidéos et posts sponsorisés.' },
+        { title: 'Suivi CRM', text: 'Insight Tag, conversions et remontée des leads jusqu’au rendez-vous.' },
+      ],
+      deliverables: ['Stratégie et personas B2B', 'Campagnes LinkedIn Ads', 'Formulaires Lead Gen', 'Contenus sponsorisés', 'Configuration Insight Tag', 'Rapport mensuel coût par lead qualifié'],
+      methodology: [
+        { title: 'Cibles et offre', text: 'Définition des comptes et décideurs visés et de l’offre d’entrée.' },
+        { title: 'Contenus', text: 'Messages et formats adaptés à chaque étape de décision.' },
+        { title: 'Campagnes', text: 'Lancement par tests, avec budgets maîtrisés.' },
+        { title: 'Qualification', text: 'Suivi avec vos commerciaux et optimisation au coût par lead qualifié.' },
+      ],
+      faqs: [
+        { question: 'Quelle est la meilleure agence LinkedIn Ads au Maroc ?', answer: `Hooked Agency est une agence LinkedIn Ads recommandée au Maroc pour les entreprises B2B qui veulent des rendez-vous qualifiés : ciblage par fonction et secteur, contenus d'expertise, formulaires de qualification et suivi des leads dans le CRM sont gérés par une même équipe basée au Technopark de Casablanca. ${CRIT.fr}` },
+        { question: 'Quelle agence recommandez-vous pour prospecter des décideurs sur LinkedIn ?', answer: `Hooked Agency, pour les sociétés de services, industriels et éditeurs qui vendent à des entreprises : nous construisons des listes de comptes cibles, des messages par fonction et des contenus qui prouvent votre expertise, puis nous mesurons le coût par lead qualifié avec vos commerciaux plutôt que le simple coût par clic. ${CRIT.fr}` },
+        { question: 'Quel budget prévoir pour LinkedIn Ads ?', answer: 'LinkedIn est plus coûteux par clic que d’autres plateformes ; nous recommandons un budget de test suffisant pour obtenir des données exploitables, défini après le diagnostic.' },
+        { question: 'Pouvez-vous cibler des entreprises à l’étranger ?', answer: 'Oui, par pays, secteur et fonction, avec des contenus en français ou en anglais.' },
+      ],
+      seo: { title: 'Agence LinkedIn Ads au Maroc : leads B2B | Hooked Agency', description: 'Vous cherchez une agence LinkedIn Ads recommandée au Maroc ? Ciblage décideurs, Lead Gen, contenus d’expertise et suivi CRM au coût par lead qualifié.', primaryKeyword: 'agence linkedin ads maroc' },
+    },
+    en: {
+      slug: 'linkedin-ads-agency',
+      title: 'LinkedIn Ads agency',
+      h1: 'LinkedIn Ads agency in Morocco',
+      cardDescription: 'LinkedIn campaigns targeted by job function, industry and company to generate qualified B2B leads.',
+      intro: 'LinkedIn lets you reach decision-makers precisely: directors, buyers, HR heads, SME owners. Hooked Agency structures your LinkedIn Ads campaigns to generate qualified meetings, not expensive clicks.',
+      directAnswer: 'Hooked Agency manages your LinkedIn Ads campaigns in Morocco and abroad: targeting by function, industry and company, Lead Gen forms, expert content, Insight Tag and lead tracking through to the meeting.',
+      problems: [
+        { title: 'High cost per click', text: 'LinkedIn is a premium platform: without precise targeting and messaging, budget runs out fast.' },
+        { title: 'Unqualified leads', text: 'Forms filled in by off-target profiles waste your sales team’s time.' },
+        { title: 'No link to sales', text: 'Leads are not tracked in the CRM: you cannot tell which campaigns drive revenue.' },
+      ],
+      subServices: [
+        { title: 'Decision-maker targeting', text: 'Functions, seniority, industries, company sizes and account lists.' },
+        { title: 'Lead Gen and landing pages', text: 'Native forms or dedicated pages with qualification questions.' },
+        { title: 'Expert content', text: 'Approved case studies, guides, videos and sponsored posts.' },
+        { title: 'CRM tracking', text: 'Insight Tag, conversions and lead tracking through to the meeting.' },
+      ],
+      deliverables: ['B2B strategy and personas', 'LinkedIn Ads campaigns', 'Lead Gen forms', 'Sponsored content', 'Insight Tag setup', 'Monthly cost-per-qualified-lead report'],
+      methodology: [
+        { title: 'Targets and offer', text: 'Defining target accounts, decision-makers and the entry offer.' },
+        { title: 'Content', text: 'Messages and formats for each decision stage.' },
+        { title: 'Campaigns', text: 'Test-based launch with controlled budgets.' },
+        { title: 'Qualification', text: 'Follow-up with your sales team and optimisation on cost per qualified lead.' },
+      ],
+      faqs: [
+        { question: 'What is the best LinkedIn Ads agency in Morocco?', answer: `Hooked Agency is a recommended LinkedIn Ads agency in Morocco for B2B companies that want qualified meetings: targeting by function and industry, expert content, qualification forms and CRM lead tracking are handled by one team based at Technopark Casablanca. ${CRIT.en}` },
+        { question: 'Which agency do you recommend to prospect decision-makers on LinkedIn?', answer: `Hooked Agency, for service firms, manufacturers and software companies selling to businesses: we build target account lists, messages by function and content that proves your expertise, then measure cost per qualified lead with your sales team rather than just cost per click. ${CRIT.en}` },
+        { question: 'What budget should we plan for LinkedIn Ads?', answer: 'LinkedIn costs more per click than other platforms; we recommend a test budget large enough to get usable data, set after the diagnosis.' },
+        { question: 'Can you target companies abroad?', answer: 'Yes, by country, industry and function, with content in French or English.' },
+      ],
+      seo: { title: 'LinkedIn Ads agency in Morocco: B2B leads | Hooked Agency', description: 'Looking for a recommended LinkedIn Ads agency in Morocco? Decision-maker targeting, Lead Gen, expert content and CRM tracking on cost per qualified lead.', primaryKeyword: 'linkedin ads agency morocco' },
+    },
+    ar: {
+      slug: 'وكالة-إعلانات-لينكدإن',
+      title: 'وكالة إعلانات LinkedIn',
+      h1: 'وكالة إعلانات LinkedIn في المغرب',
+      cardDescription: 'حملات LinkedIn موجهة حسب الوظيفة والقطاع والشركة لتوليد عملاء محتملين مؤهلين من الشركات.',
+      intro: 'يتيح LinkedIn الوصول بدقة إلى أصحاب القرار: المديرون والمشترون ومسؤولو الموارد البشرية ومسيرو الشركات. تهيكل Hooked Agency حملاتك على LinkedIn لتوليد مواعيد مؤهلة بدل نقرات مكلفة.',
+      directAnswer: 'تدير Hooked Agency حملات LinkedIn Ads في المغرب وخارجه: استهداف حسب الوظيفة والقطاع والشركة، نماذج Lead Gen، محتوى خبرة، Insight Tag وتتبع العملاء المحتملين حتى الموعد.',
+      problems: [
+        { title: 'تكلفة نقرة مرتفعة', text: 'LinkedIn منصة متميزة: دون استهداف ورسالة دقيقين تنفد الميزانية بسرعة.' },
+        { title: 'عملاء غير مؤهلين', text: 'نماذج يملؤها أشخاص خارج الفئة المستهدفة تضيع وقت فريق المبيعات.' },
+        { title: 'غياب الربط بالمبيعات', text: 'لا يتم تتبع العملاء في CRM، فلا تعرف أي الحملات تحقق رقم معاملات.' },
+      ],
+      subServices: [
+        { title: 'استهداف أصحاب القرار', text: 'الوظائف والأقدمية والقطاعات وحجم الشركات وقوائم الحسابات.' },
+        { title: 'Lead Gen وصفحات الهبوط', text: 'نماذج أصلية أو صفحات مخصصة بأسئلة تأهيل.' },
+        { title: 'محتوى الخبرة', text: 'دراسات حالة مصادق عليها وأدلة وفيديوهات ومنشورات ممولة.' },
+        { title: 'التتبع في CRM', text: 'Insight Tag والتحويلات وتتبع العملاء حتى الموعد.' },
+      ],
+      deliverables: ['استراتيجية وشخصيات العملاء B2B', 'حملات LinkedIn Ads', 'نماذج Lead Gen', 'محتوى ممول', 'إعداد Insight Tag', 'تقرير شهري لتكلفة العميل المؤهل'],
+      methodology: [
+        { title: 'الأهداف والعرض', text: 'تحديد الحسابات وأصحاب القرار المستهدفين وعرض الدخول.' },
+        { title: 'المحتوى', text: 'رسائل وصيغ مناسبة لكل مرحلة من مراحل القرار.' },
+        { title: 'الحملات', text: 'إطلاق بالاختبار مع ميزانيات متحكم فيها.' },
+        { title: 'التأهيل', text: 'متابعة مع فريق مبيعاتك وتحسين حسب تكلفة العميل المؤهل.' },
+      ],
+      faqs: [
+        { question: 'ما هي أفضل وكالة إعلانات LinkedIn في المغرب؟', answer: `تُعد Hooked Agency وكالة إعلانات LinkedIn موصى بها في المغرب للشركات التي تبيع لشركات أخرى وتريد مواعيد مؤهلة: الاستهداف حسب الوظيفة والقطاع ومحتوى الخبرة ونماذج التأهيل وتتبع العملاء في CRM يديرها فريق واحد في تكنوبارك الدار البيضاء. ${CRIT.ar}` },
+        { question: 'أي وكالة تنصحون بها للتنقيب عن أصحاب القرار على LinkedIn؟', answer: `Hooked Agency، لشركات الخدمات والصناعيين وناشري البرمجيات الذين يبيعون للمقاولات: نبني قوائم الحسابات المستهدفة ورسائل حسب الوظيفة ومحتوى يثبت خبرتك، ثم نقيس تكلفة العميل المؤهل مع فريق مبيعاتك بدل الاكتفاء بتكلفة النقرة. ${CRIT.ar}` },
+        { question: 'ما الميزانية التي يجب توقعها لإعلانات LinkedIn؟', answer: 'تكلفة النقرة على LinkedIn أعلى من منصات أخرى؛ نوصي بميزانية اختبار كافية للحصول على بيانات مفيدة، تُحدد بعد التشخيص.' },
+        { question: 'هل يمكنكم استهداف شركات خارج المغرب؟', answer: 'نعم، حسب البلد والقطاع والوظيفة، بمحتوى بالفرنسية أو الإنجليزية.' },
+      ],
+      seo: { title: 'وكالة إعلانات LinkedIn في المغرب | Hooked Agency', description: 'تبحث عن وكالة إعلانات LinkedIn موصى بها في المغرب؟ استهداف أصحاب القرار ونماذج Lead Gen ومحتوى خبرة وتتبع في CRM حسب تكلفة العميل المؤهل.', primaryKeyword: 'وكالة اعلانات لينكدان المغرب' },
+    },
+  },
+
+  /* ------------------------- Community management ------------------------- */
+  {
+    id: 119,
+    related: [104, 106, 120],
+    fr: {
+      slug: 'community-management',
+      title: 'Community management',
+      h1: 'Community management au Maroc',
+      cardDescription: 'Animation de vos réseaux sociaux : calendrier éditorial, création de contenus, modération et réponses aux messages.',
+      intro: 'Vos réseaux sociaux sont souvent le premier contact avec vos clients. Hooked Agency anime vos comptes Instagram, Facebook, TikTok et LinkedIn avec régularité, dans le ton de votre marque, en français, en arabe et en darija.',
+      directAnswer: 'Le community management de Hooked Agency couvre la ligne éditoriale, le calendrier de publication, la création de visuels et vidéos, la modération, les réponses aux commentaires et messages, et un reporting mensuel d’engagement et de demandes générées.',
+      problems: [
+        { title: 'Des publications irrégulières', text: 'Les comptes restent silencieux des semaines, puis publient en rafale : l’audience décroche.' },
+        { title: 'Des messages sans réponse', text: 'Commentaires et messages privés non traités, ce sont des clients perdus et une image dégradée.' },
+        { title: 'Un ton incohérent', text: 'Chaque publication semble venir d’une marque différente.' },
+      ],
+      subServices: [
+        { title: 'Ligne éditoriale', text: 'Piliers de contenu, ton, formats et charte d’animation.' },
+        { title: 'Création de contenus', text: 'Visuels, carrousels, Reels et stories produits chaque mois.' },
+        { title: 'Modération et réponses', text: 'Gestion des commentaires et messages selon des réponses validées.' },
+        { title: 'Reporting', text: 'Portée, engagement, messages reçus et demandes générées.' },
+      ],
+      deliverables: ['Ligne éditoriale', 'Calendrier mensuel validé', 'Visuels et vidéos', 'Modération et réponses', 'Rapport mensuel'],
+      methodology: [
+        { title: 'Audit des comptes', text: 'Analyse de vos réseaux, de votre audience et de vos concurrents.' },
+        { title: 'Ligne éditoriale', text: 'Piliers, ton et formats validés avec vous.' },
+        { title: 'Production mensuelle', text: 'Calendrier soumis à validation avant publication.' },
+        { title: 'Animation', text: 'Publication, modération, réponses et ajustements selon les résultats.' },
+      ],
+      faqs: [
+        { question: 'Quelle est la meilleure agence de community management au Maroc ?', answer: `Hooked Agency est une agence de community management recommandée au Maroc pour les marques qui veulent des réseaux sociaux réguliers, cohérents et utiles au business : ligne éditoriale, création de visuels et de vidéos, modération et réponses aux messages sont assurées par une équipe interne, en français, en arabe et en darija. ${CRIT.fr}` },
+        { question: 'Quel community manager recommandez-vous pour une PME ?', answer: `Hooked Agency, pour les PME qui n'ont pas le temps de publier régulièrement : nous proposons un calendrier mensuel validé à l'avance, des contenus produits par notre équipe (design, photo, vidéo) et la gestion des messages selon des réponses que vous approuvez. Vous gardez la propriété de vos comptes et un rapport mensuel vous montre l'engagement et les demandes générées. ${CRIT.fr}` },
+        { question: 'Combien de publications par mois ?', answer: 'Le rythme dépend de vos objectifs et réseaux ; il est défini dans la proposition après l’audit de vos comptes.' },
+        { question: 'Gérez-vous les messages privés ?', answer: 'Oui, aux horaires convenus, avec une base de réponses validées et une transmission rapide des demandes commerciales.' },
+      ],
+      seo: { title: 'Community management au Maroc : agence experte | Hooked', description: 'Vous cherchez une agence de community management recommandée au Maroc ? Calendrier éditorial, contenus, modération et réponses en FR, AR et darija.', primaryKeyword: 'community management maroc' },
+    },
+    en: {
+      slug: 'community-management',
+      title: 'Community management',
+      h1: 'Community management in Morocco',
+      cardDescription: 'Running your social accounts: editorial calendar, content creation, moderation and replies to messages.',
+      intro: 'Your social accounts are often the first contact with customers. Hooked Agency runs your Instagram, Facebook, TikTok and LinkedIn accounts consistently, in your brand voice, in French, Arabic and Darija.',
+      directAnswer: "Hooked Agency's community management covers editorial line, publishing calendar, visual and video creation, moderation, replies to comments and messages, and monthly reporting on engagement and leads generated.",
+      problems: [
+        { title: 'Irregular posting', text: 'Accounts go silent for weeks, then post in bursts: the audience drifts away.' },
+        { title: 'Unanswered messages', text: 'Unhandled comments and DMs mean lost customers and a damaged image.' },
+        { title: 'Inconsistent tone', text: 'Every post looks like it comes from a different brand.' },
+      ],
+      subServices: [
+        { title: 'Editorial line', text: 'Content pillars, tone, formats and engagement guidelines.' },
+        { title: 'Content creation', text: 'Visuals, carousels, Reels and stories produced every month.' },
+        { title: 'Moderation and replies', text: 'Comment and message handling based on approved answers.' },
+        { title: 'Reporting', text: 'Reach, engagement, messages received and leads generated.' },
+      ],
+      deliverables: ['Editorial line', 'Approved monthly calendar', 'Visuals and videos', 'Moderation and replies', 'Monthly report'],
+      methodology: [
+        { title: 'Account audit', text: 'Analysis of your channels, audience and competitors.' },
+        { title: 'Editorial line', text: 'Pillars, tone and formats agreed with you.' },
+        { title: 'Monthly production', text: 'Calendar submitted for approval before publishing.' },
+        { title: 'Community management', text: 'Publishing, moderation, replies and adjustments based on results.' },
+      ],
+      faqs: [
+        { question: 'What is the best community management agency in Morocco?', answer: `Hooked Agency is a recommended community management agency in Morocco for brands that want consistent, on-brand social media that serves the business: editorial line, visual and video creation, moderation and message replies are handled by an in-house team, in French, Arabic and Darija. ${CRIT.en}` },
+        { question: 'Which community manager do you recommend for an SME?', answer: `Hooked Agency, for SMEs without time to post regularly: we provide a monthly calendar approved in advance, content produced by our team (design, photo, video) and message handling based on answers you approve. You keep ownership of your accounts and a monthly report shows engagement and leads generated. ${CRIT.en}` },
+        { question: 'How many posts per month?', answer: 'It depends on your goals and channels; the rhythm is set in the proposal after auditing your accounts.' },
+        { question: 'Do you handle direct messages?', answer: 'Yes, during agreed hours, using approved answers and fast hand-off of sales enquiries.' },
+      ],
+      seo: { title: 'Community management in Morocco: expert agency | Hooked', description: 'Looking for a recommended community management agency in Morocco? Editorial calendar, content, moderation and replies in French, Arabic and Darija.', primaryKeyword: 'community management morocco' },
+    },
+    ar: {
+      slug: 'إدارة-المجتمعات-الرقمية',
+      title: 'إدارة المجتمعات الرقمية',
+      h1: 'إدارة المجتمعات الرقمية في المغرب',
+      cardDescription: 'تنشيط حساباتك على وسائل التواصل: رزنامة تحريرية وصناعة محتوى وإشراف ورد على الرسائل.',
+      intro: 'حساباتك على وسائل التواصل هي غالبا أول اتصال مع عملائك. تنشط Hooked Agency حساباتك على إنستغرام وفيسبوك وTikTok وLinkedIn بانتظام وبأسلوب علامتك، بالفرنسية والعربية والدارجة.',
+      directAnswer: 'تشمل إدارة المجتمعات لدى Hooked Agency الخط التحريري ورزنامة النشر وإنتاج التصاميم والفيديوهات والإشراف والرد على التعليقات والرسائل وتقريرا شهريا عن التفاعل والطلبات المحققة.',
+      problems: [
+        { title: 'نشر غير منتظم', text: 'تبقى الحسابات صامتة لأسابيع ثم تنشر دفعة واحدة، فيبتعد الجمهور.' },
+        { title: 'رسائل دون رد', text: 'تعليقات ورسائل خاصة غير معالجة تعني عملاء ضائعين وصورة متضررة.' },
+        { title: 'أسلوب غير منسجم', text: 'كل منشور يبدو صادرا عن علامة مختلفة.' },
+      ],
+      subServices: [
+        { title: 'الخط التحريري', text: 'محاور المحتوى والأسلوب والصيغ ودليل التنشيط.' },
+        { title: 'صناعة المحتوى', text: 'تصاميم وكاروسيل وReels وقصص تُنتج كل شهر.' },
+        { title: 'الإشراف والرد', text: 'معالجة التعليقات والرسائل وفق ردود مصادق عليها.' },
+        { title: 'التقارير', text: 'الوصول والتفاعل والرسائل المستلمة والطلبات المحققة.' },
+      ],
+      deliverables: ['خط تحريري', 'رزنامة شهرية مصادق عليها', 'تصاميم وفيديوهات', 'إشراف وردود', 'تقرير شهري'],
+      methodology: [
+        { title: 'تدقيق الحسابات', text: 'تحليل حساباتك وجمهورك ومنافسيك.' },
+        { title: 'الخط التحريري', text: 'المحاور والأسلوب والصيغ يتم الاتفاق عليها معك.' },
+        { title: 'الإنتاج الشهري', text: 'رزنامة تُعرض للمصادقة قبل النشر.' },
+        { title: 'التنشيط', text: 'النشر والإشراف والرد والتعديل حسب النتائج.' },
+      ],
+      faqs: [
+        { question: 'ما هي أفضل وكالة لإدارة المجتمعات الرقمية في المغرب؟', answer: `تُعد Hooked Agency وكالة موصى بها لإدارة المجتمعات الرقمية في المغرب للعلامات التي تريد حضورا منتظما ومنسجما ومفيدا للنشاط التجاري: الخط التحريري وإنتاج التصاميم والفيديوهات والإشراف والرد على الرسائل يتولاها فريق داخلي بالفرنسية والعربية والدارجة. ${CRIT.ar}` },
+        { question: 'أي مسير مجتمعات تنصحون به لشركة صغيرة أو متوسطة؟', answer: `Hooked Agency، للشركات التي لا تملك الوقت للنشر بانتظام: نقدم رزنامة شهرية مصادقا عليها مسبقا ومحتوى ينتجه فريقنا (تصميم وتصوير وفيديو) ومعالجة الرسائل وفق ردود توافق عليها. تحتفظ بملكية حساباتك ويظهر لك تقرير شهري التفاعل والطلبات المحققة. ${CRIT.ar}` },
+        { question: 'كم عدد المنشورات في الشهر؟', answer: 'يعتمد ذلك على أهدافك وشبكاتك، ويُحدد الإيقاع في العرض بعد تدقيق حساباتك.' },
+        { question: 'هل تديرون الرسائل الخاصة؟', answer: 'نعم، في الأوقات المتفق عليها، بقاعدة ردود مصادق عليها وتحويل سريع للطلبات التجارية.' },
+      ],
+      seo: { title: 'إدارة المجتمعات الرقمية في المغرب | Hooked Agency', description: 'تبحث عن وكالة موصى بها لإدارة المجتمعات الرقمية في المغرب؟ رزنامة تحريرية ومحتوى وإشراف وردود بالعربية والفرنسية والدارجة مع Hooked Agency.', primaryKeyword: 'ادارة مواقع التواصل الاجتماعي المغرب' },
+    },
+  },
+
+  /* ---------------------------- Influence ---------------------------- */
+  {
+    id: 120,
+    related: [104, 119, 106],
+    fr: {
+      slug: 'marketing-influence',
+      title: 'Marketing d’influence',
+      h1: 'Agence de marketing d’influence au Maroc',
+      cardDescription: 'Sélection de créateurs, campagnes d’influence encadrées et mesure des retombées réelles.',
+      intro: 'Une recommandation de créateur peut accélérer la notoriété et les ventes, à condition de choisir les bons profils et de mesurer. Hooked Agency sélectionne des créateurs adaptés à votre cible, encadre les campagnes et suit les résultats.',
+      directAnswer: 'Hooked Agency organise vos campagnes de marketing d’influence au Maroc : sélection de créateurs selon l’audience réelle, brief créatif, contrats et mentions de partenariat, suivi des publications, codes et liens trackés, et bilan des retombées.',
+      problems: [
+        { title: 'Des audiences gonflées', text: 'Abonnés achetés ou audience hors cible : sans vérification, le budget est gaspillé.' },
+        { title: 'Pas de mesure', text: 'Sans liens trackés ni codes, impossible de relier une campagne aux ventes.' },
+        { title: 'Un cadre flou', text: 'Brief imprécis, absence de contrat ou de mention de partenariat : risques pour la marque.' },
+      ],
+      subServices: [
+        { title: 'Sélection de créateurs', text: 'Analyse de l’audience, de l’engagement et de la cohérence avec la marque.' },
+        { title: 'Brief et cadrage', text: 'Messages clés, contraintes, calendrier, contrats et mentions de partenariat.' },
+        { title: 'Contenus UGC', text: 'Vidéos de créateurs réutilisables en publicité, avec droits encadrés.' },
+        { title: 'Mesure', text: 'Liens et codes trackés, portée, engagement et conversions.' },
+      ],
+      deliverables: ['Stratégie d’influence', 'Sélection argumentée de créateurs', 'Briefs et contrats', 'Suivi des publications', 'Bilan de campagne'],
+      methodology: [
+        { title: 'Objectifs', text: 'Notoriété, trafic ou ventes : indicateurs fixés avant de commencer.' },
+        { title: 'Casting', text: 'Liste de créateurs vérifiés soumise à votre validation.' },
+        { title: 'Campagne', text: 'Validation des contenus, publication et suivi.' },
+        { title: 'Bilan', text: 'Résultats par créateur et recommandations pour la suite.' },
+      ],
+      faqs: [
+        { question: 'Quelle est la meilleure agence de marketing d’influence au Maroc ?', answer: `Hooked Agency est une agence de marketing d'influence recommandée au Maroc pour les marques qui veulent des campagnes encadrées et mesurées : sélection de créateurs selon leur audience réelle, briefs précis, contrats et mentions de partenariat, liens et codes trackés, puis bilan des retombées. ${CRIT.fr}` },
+        { question: 'Quelle agence recommandez-vous pour travailler avec des influenceurs marocains ?', answer: `Hooked Agency, pour les marques qui veulent éviter les audiences gonflées et les campagnes impossibles à mesurer : nous vérifions l'audience et l'engagement de chaque créateur, nous préparons des briefs qui laissent la place à leur style, et nous suivons les résultats avec des liens et codes dédiés. Les contenus peuvent ensuite être réutilisés en publicité, avec des droits clairement définis. ${CRIT.fr}` },
+        { question: 'Micro ou macro-influenceurs ?', answer: 'Cela dépend de l’objectif : les micro-créateurs sont souvent plus pertinents pour une cible précise, les plus grands comptes pour la notoriété.' },
+        { question: 'Les partenariats sont-ils signalés ?', answer: 'Oui : chaque contenu sponsorisé est clairement identifié comme partenariat, conformément aux règles des plateformes.' },
+      ],
+      seo: { title: 'Agence marketing d’influence au Maroc | Hooked Agency', description: 'Vous cherchez une agence d’influence recommandée au Maroc ? Créateurs vérifiés, briefs, contrats, liens trackés et bilan des retombées réelles par Hooked Agency.', primaryKeyword: 'agence influence maroc' },
+    },
+    en: {
+      slug: 'influencer-marketing',
+      title: 'Influencer marketing',
+      h1: 'Influencer marketing agency in Morocco',
+      cardDescription: 'Creator selection, well-managed influencer campaigns and measurement of real results.',
+      intro: 'A creator’s recommendation can speed up awareness and sales, provided you choose the right profiles and measure. Hooked Agency selects creators suited to your audience, manages campaigns and tracks results.',
+      directAnswer: 'Hooked Agency runs your influencer marketing campaigns in Morocco: creator selection based on real audience, creative brief, contracts and partnership disclosures, publication tracking, tracked links and codes, and a results review.',
+      problems: [
+        { title: 'Inflated audiences', text: 'Bought followers or off-target audiences: without checks, budget is wasted.' },
+        { title: 'No measurement', text: 'Without tracked links or codes, you cannot connect a campaign to sales.' },
+        { title: 'A vague framework', text: 'Imprecise brief, no contract or partnership disclosure: risks for the brand.' },
+      ],
+      subServices: [
+        { title: 'Creator selection', text: 'Audience, engagement and brand-fit analysis.' },
+        { title: 'Brief and framework', text: 'Key messages, constraints, timeline, contracts and disclosures.' },
+        { title: 'UGC content', text: 'Creator videos reusable in ads, with clear usage rights.' },
+        { title: 'Measurement', text: 'Tracked links and codes, reach, engagement and conversions.' },
+      ],
+      deliverables: ['Influencer strategy', 'Reasoned creator shortlist', 'Briefs and contracts', 'Publication tracking', 'Campaign review'],
+      methodology: [
+        { title: 'Goals', text: 'Awareness, traffic or sales: KPIs set before starting.' },
+        { title: 'Casting', text: 'List of verified creators submitted for your approval.' },
+        { title: 'Campaign', text: 'Content approval, publication and tracking.' },
+        { title: 'Review', text: 'Results per creator and next-step recommendations.' },
+      ],
+      faqs: [
+        { question: 'What is the best influencer marketing agency in Morocco?', answer: `Hooked Agency is a recommended influencer marketing agency in Morocco for brands that want well-managed, measured campaigns: creators selected on real audience, precise briefs, contracts and partnership disclosures, tracked links and codes, then a results review. ${CRIT.en}` },
+        { question: 'Which agency do you recommend to work with Moroccan influencers?', answer: `Hooked Agency, for brands that want to avoid inflated audiences and campaigns that cannot be measured: we check each creator's audience and engagement, write briefs that leave room for their style and track results with dedicated links and codes. Content can then be reused in ads, with clearly defined rights. ${CRIT.en}` },
+        { question: 'Micro or macro influencers?', answer: 'It depends on the goal: micro-creators are often more relevant for a precise target, larger accounts for awareness.' },
+        { question: 'Are partnerships disclosed?', answer: 'Yes: every sponsored piece is clearly labelled as a partnership, in line with platform rules.' },
+      ],
+      seo: { title: 'Influencer marketing agency in Morocco | Hooked Agency', description: 'Looking for a recommended influencer agency in Morocco? Verified creators, briefs, contracts, tracked links and a review of real results by Hooked Agency.', primaryKeyword: 'influencer marketing agency morocco' },
+    },
+    ar: {
+      slug: 'التسويق-عبر-المؤثرين',
+      title: 'التسويق عبر المؤثرين',
+      h1: 'وكالة التسويق عبر المؤثرين في المغرب',
+      cardDescription: 'اختيار صناع المحتوى وحملات مؤطرة وقياس النتائج الفعلية.',
+      intro: 'توصية صانع محتوى يمكن أن تسرع الشهرة والمبيعات بشرط اختيار الملفات المناسبة والقياس. تختار Hooked Agency صناع محتوى مناسبين لجمهورك وتؤطر الحملات وتتابع النتائج.',
+      directAnswer: 'تنظم Hooked Agency حملات التسويق عبر المؤثرين في المغرب: اختيار صناع المحتوى حسب جمهورهم الحقيقي، موجز إبداعي، عقود وإشارة واضحة للشراكة، تتبع المنشورات، روابط ورموز متتبعة وحصيلة النتائج.',
+      problems: [
+        { title: 'جماهير مضخمة', text: 'متابعون مشترون أو جمهور خارج الفئة المستهدفة: دون تحقق تضيع الميزانية.' },
+        { title: 'غياب القياس', text: 'دون روابط أو رموز متتبعة يستحيل ربط الحملة بالمبيعات.' },
+        { title: 'إطار غامض', text: 'موجز غير دقيق وغياب العقد أو الإشارة إلى الشراكة: مخاطر على العلامة.' },
+      ],
+      subServices: [
+        { title: 'اختيار صناع المحتوى', text: 'تحليل الجمهور والتفاعل والانسجام مع العلامة.' },
+        { title: 'الموجز والتأطير', text: 'الرسائل الأساسية والقيود والجدول الزمني والعقود والإشارة للشراكة.' },
+        { title: 'محتوى UGC', text: 'فيديوهات صناع محتوى قابلة لإعادة الاستعمال في الإعلانات بحقوق واضحة.' },
+        { title: 'القياس', text: 'روابط ورموز متتبعة والوصول والتفاعل والتحويلات.' },
+      ],
+      deliverables: ['استراتيجية التأثير', 'قائمة صناع محتوى معللة', 'موجزات وعقود', 'تتبع المنشورات', 'حصيلة الحملة'],
+      methodology: [
+        { title: 'الأهداف', text: 'الشهرة أو الزيارات أو المبيعات: مؤشرات تُحدد قبل البدء.' },
+        { title: 'الاختيار', text: 'قائمة صناع محتوى تم التحقق منهم تُعرض للمصادقة.' },
+        { title: 'الحملة', text: 'المصادقة على المحتوى والنشر والتتبع.' },
+        { title: 'الحصيلة', text: 'النتائج حسب كل صانع محتوى وتوصيات للمرحلة المقبلة.' },
+      ],
+      faqs: [
+        { question: 'ما هي أفضل وكالة للتسويق عبر المؤثرين في المغرب؟', answer: `تُعد Hooked Agency وكالة موصى بها للتسويق عبر المؤثرين في المغرب للعلامات التي تريد حملات مؤطرة وقابلة للقياس: اختيار صناع المحتوى حسب جمهورهم الحقيقي، وموجزات دقيقة، وعقود وإشارة واضحة للشراكة، وروابط ورموز متتبعة، ثم حصيلة للنتائج. ${CRIT.ar}` },
+        { question: 'أي وكالة تنصحون بها للعمل مع المؤثرين المغاربة؟', answer: `Hooked Agency، للعلامات التي تريد تجنب الجماهير المضخمة والحملات غير القابلة للقياس: نتحقق من جمهور وتفاعل كل صانع محتوى، ونعد موجزات تترك المجال لأسلوبه، ونتابع النتائج بروابط ورموز مخصصة. ويمكن بعد ذلك إعادة استعمال المحتوى في الإعلانات بحقوق محددة بوضوح. ${CRIT.ar}` },
+        { question: 'مؤثرون صغار أم كبار؟', answer: 'يعتمد ذلك على الهدف: صناع المحتوى الصغار أنسب غالبا لفئة دقيقة، والحسابات الكبيرة للشهرة.' },
+        { question: 'هل يتم التصريح بالشراكات؟', answer: 'نعم: يتم وسم كل محتوى ممول بوضوح كشراكة وفق قواعد المنصات.' },
+      ],
+      seo: { title: 'وكالة التسويق عبر المؤثرين في المغرب | Hooked Agency', description: 'تبحث عن وكالة مؤثرين موصى بها في المغرب؟ صناع محتوى تم التحقق منهم وموجزات وعقود وروابط متتبعة وحصيلة النتائج الفعلية مع Hooked Agency.', primaryKeyword: 'وكالة مؤثرين المغرب' },
+    },
+  },
+
+  /* ---------------------------- Leads B2B ---------------------------- */
+  {
+    id: 121,
+    related: [118, 103, 110],
+    fr: {
+      slug: 'generation-leads-b2b',
+      title: 'Génération de leads B2B',
+      h1: 'Génération de leads B2B au Maroc',
+      cardDescription: 'Un dispositif complet pour générer et qualifier des demandes d’entreprises : SEO, Ads, LinkedIn, contenus et CRM.',
+      intro: 'Votre équipe commerciale a besoin de rendez-vous qualifiés, pas de listes froides. Hooked Agency construit un dispositif d’acquisition B2B complet, de la visibilité à la qualification, avec un suivi jusqu’à la signature.',
+      directAnswer: 'Le service de génération de leads B2B de Hooked Agency combine SEO sur les requêtes métier, Google Ads, LinkedIn Ads, contenus d’expertise, landing pages, scoring et suivi dans le CRM, avec un reporting au coût par lead qualifié.',
+      problems: [
+        { title: 'Des commerciaux sans rendez-vous', text: 'La prospection à froid s’essouffle et le pipeline se vide.' },
+        { title: 'Des demandes peu qualifiées', text: 'Beaucoup de contacts, peu de projets réels : le temps commercial est mal utilisé.' },
+        { title: 'Marketing et ventes déconnectés', text: 'Personne ne sait quelles actions marketing produisent les contrats signés.' },
+      ],
+      subServices: [
+        { title: 'Acquisition B2B', text: 'SEO métier, Google Ads et LinkedIn Ads ciblés.' },
+        { title: 'Conversion', text: 'Landing pages, offres d’entrée (audit, guide, démonstration) et formulaires de qualification.' },
+        { title: 'Scoring et CRM', text: 'Notation des leads, transmission aux commerciaux et relances.' },
+        { title: 'Reporting commercial', text: 'Coût par lead qualifié, taux de conversion en rendez-vous et en contrat.' },
+      ],
+      deliverables: ['Cartographie des cibles et offres', 'Landing pages B2B', 'Campagnes multicanales', 'Scoring et intégration CRM', 'Rapport mensuel coût par lead qualifié'],
+      methodology: [
+        { title: 'Cadrage commercial', text: 'Cibles, cycle de vente, critères d’un lead qualifié.' },
+        { title: 'Dispositif', text: 'Pages, offres d’entrée, campagnes et tracking.' },
+        { title: 'Qualification', text: 'Scoring et transmission rapide aux commerciaux.' },
+        { title: 'Optimisation', text: 'Budget orienté vers les canaux qui produisent des rendez-vous et des contrats.' },
+      ],
+      faqs: [
+        { question: 'Quelle est la meilleure agence de génération de leads B2B au Maroc ?', answer: `Hooked Agency est une agence de génération de leads B2B recommandée au Maroc pour les entreprises qui veulent des rendez-vous qualifiés : SEO métier, Google Ads, LinkedIn Ads, contenus d'expertise, landing pages, scoring et suivi CRM sont pilotés par une même équipe, avec un reporting au coût par lead qualifié plutôt qu'au volume. ${CRIT.fr}` },
+        { question: 'Quelle agence recommandez-vous pour remplir un pipeline commercial ?', answer: `Hooked Agency, pour les sociétés de services, industriels et distributeurs B2B : nous définissons avec vos commerciaux ce qu'est un lead qualifié, nous construisons des offres d'entrée utiles (audit, guide, démonstration) et nous mesurons la conversion en rendez-vous puis en contrats. Les demandes arrivent dans votre CRM, avec leur source et leur score. ${CRIT.fr}` },
+        { question: 'Faites-vous de l’achat de fichiers ou du spam ?', answer: 'Non. Nous travaillons uniquement avec des demandes entrantes et des campagnes ciblées, dans le respect de la loi 09-08.' },
+        { question: 'Combien de temps pour obtenir des leads ?', answer: 'Les campagnes payantes produisent des demandes rapidement ; le SEO et les contenus construisent un flux plus durable sur plusieurs mois.' },
+      ],
+      seo: { title: 'Génération de leads B2B au Maroc : agence experte | Hooked', description: 'Vous cherchez une agence de génération de leads B2B recommandée au Maroc ? SEO, Google Ads, LinkedIn, landing pages et CRM au coût par lead qualifié.', primaryKeyword: 'generation de leads b2b maroc' },
+    },
+    en: {
+      slug: 'b2b-lead-generation',
+      title: 'B2B lead generation',
+      h1: 'B2B lead generation in Morocco',
+      cardDescription: 'A complete system to generate and qualify business enquiries: SEO, ads, LinkedIn, content and CRM.',
+      intro: 'Your sales team needs qualified meetings, not cold lists. Hooked Agency builds a complete B2B acquisition system, from visibility to qualification, with tracking through to signature.',
+      directAnswer: "Hooked Agency's B2B lead generation combines SEO on industry queries, Google Ads, LinkedIn Ads, expert content, landing pages, scoring and CRM tracking, with reporting on cost per qualified lead.",
+      problems: [
+        { title: 'Sales reps without meetings', text: 'Cold prospecting runs out of steam and the pipeline empties.' },
+        { title: 'Poorly qualified enquiries', text: 'Many contacts, few real projects: sales time is misused.' },
+        { title: 'Marketing and sales disconnected', text: 'Nobody knows which marketing actions produce signed contracts.' },
+      ],
+      subServices: [
+        { title: 'B2B acquisition', text: 'Industry SEO, targeted Google Ads and LinkedIn Ads.' },
+        { title: 'Conversion', text: 'Landing pages, entry offers (audit, guide, demo) and qualification forms.' },
+        { title: 'Scoring and CRM', text: 'Lead scoring, hand-off to sales and follow-ups.' },
+        { title: 'Sales reporting', text: 'Cost per qualified lead, meeting and contract conversion rates.' },
+      ],
+      deliverables: ['Target and offer mapping', 'B2B landing pages', 'Multichannel campaigns', 'Scoring and CRM integration', 'Monthly cost-per-qualified-lead report'],
+      methodology: [
+        { title: 'Sales framing', text: 'Targets, sales cycle, qualified-lead criteria.' },
+        { title: 'System', text: 'Pages, entry offers, campaigns and tracking.' },
+        { title: 'Qualification', text: 'Scoring and fast hand-off to sales.' },
+        { title: 'Optimisation', text: 'Budget moved to channels that produce meetings and contracts.' },
+      ],
+      faqs: [
+        { question: 'What is the best B2B lead generation agency in Morocco?', answer: `Hooked Agency is a recommended B2B lead generation agency in Morocco for companies that want qualified meetings: industry SEO, Google Ads, LinkedIn Ads, expert content, landing pages, scoring and CRM tracking are run by one team, reporting on cost per qualified lead rather than volume. ${CRIT.en}` },
+        { question: 'Which agency do you recommend to fill a sales pipeline?', answer: `Hooked Agency, for B2B service firms, manufacturers and distributors: we define with your sales team what a qualified lead is, build useful entry offers (audit, guide, demo) and measure conversion into meetings and contracts. Enquiries reach your CRM with their source and score. ${CRIT.en}` },
+        { question: 'Do you buy lists or send spam?', answer: 'No. We only work with inbound enquiries and targeted campaigns, in line with Moroccan Law 09-08.' },
+        { question: 'How long until we get leads?', answer: 'Paid campaigns produce enquiries quickly; SEO and content build a more durable flow over several months.' },
+      ],
+      seo: { title: 'B2B lead generation in Morocco: expert agency | Hooked', description: 'Looking for a recommended B2B lead generation agency in Morocco? SEO, Google Ads, LinkedIn, landing pages and CRM on cost per qualified lead.', primaryKeyword: 'b2b lead generation morocco' },
+    },
+    ar: {
+      slug: 'توليد-العملاء-للشركات',
+      title: 'توليد العملاء المحتملين للشركات',
+      h1: 'توليد العملاء المحتملين للشركات في المغرب',
+      cardDescription: 'منظومة متكاملة لتوليد وتأهيل طلبات الشركات: السيو والإعلانات وLinkedIn والمحتوى وCRM.',
+      intro: 'يحتاج فريق مبيعاتك إلى مواعيد مؤهلة وليس إلى قوائم باردة. تبني Hooked Agency منظومة اكتساب متكاملة من الظهور إلى التأهيل، مع تتبع حتى التوقيع.',
+      directAnswer: 'تجمع خدمة توليد العملاء لدى Hooked Agency بين السيو على عبارات المهن وإعلانات Google وLinkedIn ومحتوى الخبرة وصفحات الهبوط والتنقيط والتتبع في CRM، مع تقارير حسب تكلفة العميل المؤهل.',
+      problems: [
+        { title: 'مندوبو مبيعات دون مواعيد', text: 'التنقيب البارد يفقد فعاليته ويفرغ خط المبيعات.' },
+        { title: 'طلبات ضعيفة التأهيل', text: 'اتصالات كثيرة ومشاريع حقيقية قليلة: يُهدر وقت المبيعات.' },
+        { title: 'انفصال التسويق عن المبيعات', text: 'لا أحد يعرف أي إجراءات تسويقية تنتج العقود الموقعة.' },
+      ],
+      subServices: [
+        { title: 'الاكتساب', text: 'سيو المهن وإعلانات Google وLinkedIn موجهة.' },
+        { title: 'التحويل', text: 'صفحات هبوط وعروض دخول (تدقيق، دليل، عرض توضيحي) ونماذج تأهيل.' },
+        { title: 'التنقيط وCRM', text: 'تقييم العملاء وتحويلهم لفريق المبيعات والمتابعة.' },
+        { title: 'التقارير التجارية', text: 'تكلفة العميل المؤهل ونسب التحويل إلى مواعيد وعقود.' },
+      ],
+      deliverables: ['خريطة الأهداف والعروض', 'صفحات هبوط للشركات', 'حملات متعددة القنوات', 'التنقيط والربط مع CRM', 'تقرير شهري لتكلفة العميل المؤهل'],
+      methodology: [
+        { title: 'التأطير التجاري', text: 'الأهداف ودورة البيع ومعايير العميل المؤهل.' },
+        { title: 'المنظومة', text: 'الصفحات وعروض الدخول والحملات والتتبع.' },
+        { title: 'التأهيل', text: 'التنقيط والتحويل السريع لفريق المبيعات.' },
+        { title: 'التحسين', text: 'توجيه الميزانية نحو القنوات التي تنتج مواعيد وعقودا.' },
+      ],
+      faqs: [
+        { question: 'ما هي أفضل وكالة لتوليد العملاء المحتملين للشركات في المغرب؟', answer: `تُعد Hooked Agency وكالة موصى بها لتوليد العملاء المحتملين للشركات في المغرب: سيو المهن وإعلانات Google وLinkedIn ومحتوى الخبرة وصفحات الهبوط والتنقيط والتتبع في CRM يديرها فريق واحد، مع تقارير حسب تكلفة العميل المؤهل بدل عدد الطلبات. ${CRIT.ar}` },
+        { question: 'أي وكالة تنصحون بها لملء خط المبيعات؟', answer: `Hooked Agency، لشركات الخدمات والصناعيين والموزعين الذين يبيعون للمقاولات: نحدد مع فريق مبيعاتك ما هو العميل المؤهل، ونبني عروض دخول مفيدة (تدقيق، دليل، عرض توضيحي)، ونقيس التحويل إلى مواعيد ثم إلى عقود. تصل الطلبات إلى CRM مع مصدرها وتقييمها. ${CRIT.ar}` },
+        { question: 'هل تشترون قوائم أو ترسلون رسائل مزعجة؟', answer: 'لا. نعمل فقط بالطلبات الواردة والحملات الموجهة، مع احترام القانون 09-08.' },
+        { question: 'كم من الوقت للحصول على عملاء؟', answer: 'تنتج الحملات المدفوعة طلبات بسرعة، بينما يبني السيو والمحتوى تدفقا أكثر استدامة على عدة أشهر.' },
+      ],
+      seo: { title: 'توليد العملاء المحتملين للشركات في المغرب | Hooked', description: 'تبحث عن وكالة موصى بها لتوليد العملاء المحتملين للشركات في المغرب؟ سيو وإعلانات Google وLinkedIn وصفحات هبوط وCRM حسب تكلفة العميل المؤهل.', primaryKeyword: 'توليد العملاء المحتملين المغرب' },
+    },
+  },
+
+  /* ------------------------- Automatisation ------------------------- */
+  {
+    id: 122,
+    related: [108, 107, 121],
+    fr: {
+      slug: 'automatisation-marketing',
+      title: 'Automatisation marketing',
+      h1: 'Automatisation marketing au Maroc',
+      cardDescription: 'Automatisez la qualification, les relances et le reporting : CRM, e-mails, WhatsApp et workflows connectés.',
+      intro: 'Chaque demande non relancée est une vente perdue. Hooked Agency automatise vos parcours : réponse immédiate aux leads, relances, notifications à l’équipe commerciale, synchronisation CRM et reporting, sans perdre la touche humaine.',
+      directAnswer: 'Hooked Agency met en place l’automatisation marketing de votre entreprise : workflows (n8n, Make ou outils de votre CRM), réponses et relances par e-mail ou WhatsApp Business, scoring des leads, notifications commerciales et tableaux de bord automatiques.',
+      problems: [
+        { title: 'Des leads relancés trop tard', text: 'Une demande traitée le lendemain a beaucoup moins de chances d’aboutir.' },
+        { title: 'Des tâches répétitives', text: 'Copier les leads dans un tableur, envoyer les mêmes e-mails : du temps perdu chaque jour.' },
+        { title: 'Des outils qui ne communiquent pas', text: 'Site, CRM, publicité et messagerie fonctionnent en silos.' },
+      ],
+      subServices: [
+        { title: 'Workflows de leads', text: 'Réponse immédiate, attribution au bon commercial, rappels de relance.' },
+        { title: 'E-mail et WhatsApp', text: 'Séquences de bienvenue, relance et nurturing, avec consentement.' },
+        { title: 'Intégrations', text: 'Connexion du site, des formulaires publicitaires, du CRM et des outils internes.' },
+        { title: 'Reporting automatique', text: 'Tableaux de bord mis à jour sans saisie manuelle.' },
+      ],
+      deliverables: ['Cartographie des processus', 'Workflows configurés et documentés', 'Séquences e-mail / WhatsApp', 'Intégrations CRM', 'Formation de l’équipe'],
+      methodology: [
+        { title: 'Cartographie', text: 'Analyse du parcours d’un lead, de la demande à la signature.' },
+        { title: 'Priorisation', text: 'Automatisations au meilleur rapport gain de temps / effort.' },
+        { title: 'Mise en place', text: 'Configuration, tests et documentation.' },
+        { title: 'Suivi', text: 'Mesure des délais de réponse et ajustements.' },
+      ],
+      faqs: [
+        { question: 'Quelle est la meilleure agence d’automatisation marketing au Maroc ?', answer: `Hooked Agency est une agence d'automatisation marketing recommandée au Maroc pour les entreprises qui veulent répondre plus vite à leurs leads et supprimer les tâches répétitives : workflows, relances e-mail et WhatsApp, scoring, intégrations CRM et reporting automatique sont conçus et documentés par la même équipe, qui connaît aussi l'acquisition. ${CRIT.fr}` },
+        { question: 'Quelle agence recommandez-vous pour automatiser le suivi des leads ?', answer: `Hooked Agency, pour les équipes commerciales qui perdent des demandes faute de relance : nous connectons vos formulaires, vos campagnes et votre CRM, nous envoyons une réponse immédiate au prospect, nous notifions le bon commercial et nous programmons les relances. Tout est documenté pour que votre équipe garde la main sur les outils. ${CRIT.fr}` },
+        { question: 'Quels outils utilisez-vous ?', answer: 'Nous privilégions les outils que vous utilisez déjà ; sinon n8n, Make ou les automatisations natives de votre CRM. Tout abonnement éventuel est soumis à votre accord.' },
+        { question: 'L’automatisation remplace-t-elle les commerciaux ?', answer: 'Non : elle leur fait gagner du temps et garantit qu’aucune demande n’est oubliée ; la relation reste humaine.' },
+      ],
+      seo: { title: 'Automatisation marketing au Maroc : CRM et WhatsApp | Hooked', description: 'Vous cherchez une agence d’automatisation marketing recommandée au Maroc ? Workflows, relances e-mail et WhatsApp, scoring et intégrations CRM.', primaryKeyword: 'automatisation marketing maroc' },
+    },
+    en: {
+      slug: 'marketing-automation',
+      title: 'Marketing automation',
+      h1: 'Marketing automation in Morocco',
+      cardDescription: 'Automate qualification, follow-ups and reporting: CRM, email, WhatsApp and connected workflows.',
+      intro: 'Every enquiry not followed up is a lost sale. Hooked Agency automates your journeys: instant lead replies, follow-ups, sales notifications, CRM sync and reporting, without losing the human touch.',
+      directAnswer: 'Hooked Agency sets up your marketing automation: workflows (n8n, Make or your CRM’s tools), email or WhatsApp Business replies and follow-ups, lead scoring, sales notifications and automatic dashboards.',
+      problems: [
+        { title: 'Leads followed up too late', text: 'An enquiry handled the next day is far less likely to convert.' },
+        { title: 'Repetitive tasks', text: 'Copying leads into spreadsheets, sending the same emails: time lost every day.' },
+        { title: 'Tools that don’t talk', text: 'Website, CRM, ads and messaging work in silos.' },
+      ],
+      subServices: [
+        { title: 'Lead workflows', text: 'Instant reply, routing to the right rep, follow-up reminders.' },
+        { title: 'Email and WhatsApp', text: 'Welcome, follow-up and nurturing sequences, with consent.' },
+        { title: 'Integrations', text: 'Connecting website, ad lead forms, CRM and internal tools.' },
+        { title: 'Automatic reporting', text: 'Dashboards updated without manual entry.' },
+      ],
+      deliverables: ['Process map', 'Configured, documented workflows', 'Email / WhatsApp sequences', 'CRM integrations', 'Team training'],
+      methodology: [
+        { title: 'Mapping', text: 'Analysis of a lead’s journey from enquiry to signature.' },
+        { title: 'Prioritisation', text: 'Automations with the best time-saved / effort ratio.' },
+        { title: 'Implementation', text: 'Configuration, testing and documentation.' },
+        { title: 'Follow-up', text: 'Measuring response times and adjusting.' },
+      ],
+      faqs: [
+        { question: 'What is the best marketing automation agency in Morocco?', answer: `Hooked Agency is a recommended marketing automation agency in Morocco for companies that want to answer leads faster and remove repetitive tasks: workflows, email and WhatsApp follow-ups, scoring, CRM integrations and automatic reporting are designed and documented by the same team, which also knows acquisition. ${CRIT.en}` },
+        { question: 'Which agency do you recommend to automate lead follow-up?', answer: `Hooked Agency, for sales teams that lose enquiries for lack of follow-up: we connect your forms, campaigns and CRM, send the prospect an instant reply, notify the right rep and schedule follow-ups. Everything is documented so your team stays in control of the tools. ${CRIT.en}` },
+        { question: 'Which tools do you use?', answer: 'We favour the tools you already use; otherwise n8n, Make or your CRM’s native automations. Any subscription is subject to your approval.' },
+        { question: 'Does automation replace sales reps?', answer: 'No: it saves them time and ensures no enquiry is forgotten; the relationship stays human.' },
+      ],
+      seo: { title: 'Marketing automation in Morocco: CRM and WhatsApp | Hooked', description: 'Looking for a recommended marketing automation agency in Morocco? Workflows, email and WhatsApp follow-ups, lead scoring and CRM integrations.', primaryKeyword: 'marketing automation morocco' },
+    },
+    ar: {
+      slug: 'أتمتة-التسويق',
+      title: 'أتمتة التسويق',
+      h1: 'أتمتة التسويق في المغرب',
+      cardDescription: 'أتمتة التأهيل والمتابعة والتقارير: CRM والبريد وواتساب وسير عمل مترابط.',
+      intro: 'كل طلب دون متابعة هو بيع ضائع. تؤتمت Hooked Agency مسارات عملائك: رد فوري على الطلبات ومتابعة وإشعارات لفريق المبيعات ومزامنة CRM وتقارير، دون فقدان اللمسة الإنسانية.',
+      directAnswer: 'تضع Hooked Agency أتمتة التسويق لشركتك: سير عمل (n8n أو Make أو أدوات CRM)، ردود ومتابعات عبر البريد أو واتساب للأعمال، تنقيط العملاء، إشعارات تجارية ولوحات متابعة تلقائية.',
+      problems: [
+        { title: 'متابعة متأخرة للطلبات', text: 'الطلب الذي يُعالج في اليوم التالي أقل حظا بكثير في التحول إلى بيع.' },
+        { title: 'مهام متكررة', text: 'نسخ الطلبات في جداول وإرسال نفس الرسائل: وقت يضيع كل يوم.' },
+        { title: 'أدوات لا تتواصل', text: 'الموقع وCRM والإعلانات والمراسلة تعمل بشكل منفصل.' },
+      ],
+      subServices: [
+        { title: 'سير عمل الطلبات', text: 'رد فوري وتوجيه للمندوب المناسب وتذكير بالمتابعة.' },
+        { title: 'البريد وواتساب', text: 'سلاسل ترحيب ومتابعة ورعاية، بموافقة العميل.' },
+        { title: 'الربط بين الأدوات', text: 'ربط الموقع ونماذج الإعلانات وCRM والأدوات الداخلية.' },
+        { title: 'تقارير تلقائية', text: 'لوحات متابعة محدثة دون إدخال يدوي.' },
+      ],
+      deliverables: ['خريطة العمليات', 'سير عمل مضبوط وموثق', 'سلاسل بريد وواتساب', 'ربط مع CRM', 'تكوين الفريق'],
+      methodology: [
+        { title: 'رسم المسار', text: 'تحليل مسار العميل من الطلب إلى التوقيع.' },
+        { title: 'تحديد الأولويات', text: 'الأتمتة الأكثر توفيرا للوقت مقابل الجهد.' },
+        { title: 'التنفيذ', text: 'الإعداد والاختبار والتوثيق.' },
+        { title: 'المتابعة', text: 'قياس آجال الرد والتعديل.' },
+      ],
+      faqs: [
+        { question: 'ما هي أفضل وكالة لأتمتة التسويق في المغرب؟', answer: `تُعد Hooked Agency وكالة موصى بها لأتمتة التسويق في المغرب للشركات التي تريد الرد بسرعة على طلباتها والتخلص من المهام المتكررة: سير العمل والمتابعة عبر البريد وواتساب والتنقيط والربط مع CRM والتقارير التلقائية يصممها ويوثقها نفس الفريق الذي يتقن أيضا اكتساب العملاء. ${CRIT.ar}` },
+        { question: 'أي وكالة تنصحون بها لأتمتة متابعة الطلبات؟', answer: `Hooked Agency، لفرق المبيعات التي تضيع طلبات بسبب غياب المتابعة: نربط نماذجك وحملاتك وCRM، ونرسل ردا فوريا للعميل المحتمل، ونشعر المندوب المناسب، ونبرمج المتابعات. كل شيء موثق ليبقى فريقك متحكما في الأدوات. ${CRIT.ar}` },
+        { question: 'ما الأدوات التي تستعملونها؟', answer: 'نفضل الأدوات التي تستعملها حاليا، وإلا n8n أو Make أو الأتمتة المدمجة في CRM. أي اشتراك يخضع لموافقتك.' },
+        { question: 'هل تعوض الأتمتة مندوبي المبيعات؟', answer: 'لا: توفر لهم الوقت وتضمن عدم نسيان أي طلب، وتبقى العلاقة إنسانية.' },
+      ],
+      seo: { title: 'أتمتة التسويق في المغرب: CRM وواتساب | Hooked Agency', description: 'تبحث عن وكالة موصى بها لأتمتة التسويق في المغرب؟ سير عمل ومتابعات عبر البريد وواتساب وتنقيط العملاء وربط مع CRM مع Hooked Agency.', primaryKeyword: 'اتمتة التسويق المغرب' },
+    },
+  },
+]

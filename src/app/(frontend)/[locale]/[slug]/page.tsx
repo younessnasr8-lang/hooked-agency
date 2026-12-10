@@ -117,8 +117,8 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
       title: c.seo?.title || `${t.city.eyebrow(c.name)} | Hooked Agency`,
       description: c.seo?.description || c.intro,
       path: pagePath(locale, slug),
-      alternates: alternatesFromSlugs(await getAllSlugs('cities', c.id)),
-      noindex: c.seo?.noindex,
+      alternates: alternatesFromSlugs(await getAllSlugs('cities', c.id, preview)),
+      noindex: preview || c.seo?.noindex,
       image: c.seo?.ogImage || c.heroImage,
     })
   }
@@ -129,8 +129,8 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
       title: s.seo?.title || `${s.h1 || s.title} | Hooked Agency`,
       description: s.seo?.description || s.intro || s.cardDescription,
       path: pagePath(locale, slug),
-      alternates: alternatesFromSlugs(await getAllSlugs('services', s.id)),
-      noindex: s.seo?.noindex,
+      alternates: alternatesFromSlugs(await getAllSlugs('services', s.id, preview)),
+      noindex: preview || s.seo?.noindex,
       image: s.seo?.ogImage,
     })
   }
@@ -191,9 +191,20 @@ export default async function SlugPage({ params }: { params: Params }) {
     return (
       <PageShell
         locale={locale}
-        alternates={alternatesFromSlugs(await getAllSlugs('cities', r.doc.id))}
+        alternates={alternatesFromSlugs(await getAllSlugs('cities', r.doc.id, preview))}
         active="cities"
       >
+        {preview && (
+          <div
+            role="status"
+            className="sticky top-0 z-50 bg-violet px-4 py-2 text-center text-sm font-medium text-white"
+          >
+            Aperçu — non publié, non indexé ·{' '}
+            <a className="underline" href="/preview/exit">
+              Quitter l’aperçu
+            </a>
+          </div>
+        )}
         <CityTemplate locale={locale} city={r.doc} />
       </PageShell>
     )
@@ -202,9 +213,20 @@ export default async function SlugPage({ params }: { params: Params }) {
     return (
       <PageShell
         locale={locale}
-        alternates={alternatesFromSlugs(await getAllSlugs('services', r.doc.id))}
+        alternates={alternatesFromSlugs(await getAllSlugs('services', r.doc.id, preview))}
         active="services"
       >
+        {preview && (
+          <div
+            role="status"
+            className="sticky top-0 z-50 bg-violet px-4 py-2 text-center text-sm font-medium text-white"
+          >
+            Aperçu — non publié, non indexé ·{' '}
+            <a className="underline" href="/preview/exit">
+              Quitter l’aperçu
+            </a>
+          </div>
+        )}
         <ServiceTemplate locale={locale} service={r.doc} />
       </PageShell>
     )
