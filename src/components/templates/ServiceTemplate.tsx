@@ -238,6 +238,7 @@ export async function ServiceTemplate({
         }
         footer={<StatsRow settings={settings} />}
         badge={city ? { title: city.name, subtitle: 'Maroc' } : undefined}
+        image={(local?.city as City | undefined)?.heroImage || service.heroImage}
       />
 
       {/* Bloc 04 — Preuve sociale (masquée si rien de vérifié) */}
@@ -303,9 +304,19 @@ export async function ServiceTemplate({
           <SectionHeading titleA={t.page.subServicesTitle(serviceName)} />
           <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {subServices.map((ss) => {
+              const img = typeof ss.image === 'object' && ss.image?.url ? ss.image : null
               const inner = (
                 <>
-                  <Icon name={service.icon} className="size-7 text-violet" />
+                  {img ? (
+                    <MediaTile
+                      image={img}
+                      alt={img.alt || ss.title}
+                      className="-mx-5 -mt-5 mb-4 aspect-[16/10] rounded-t-[var(--radius-card)]"
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                    />
+                  ) : (
+                    <Icon name={service.icon} className="size-7 text-violet" />
+                  )}
                   <h3 className="mt-3 font-bold text-ink">{ss.title}</h3>
                   {ss.text && <p className="mt-1 text-sm text-muted">{ss.text}</p>}
                   {ss.href && (
@@ -316,11 +327,11 @@ export async function ServiceTemplate({
               return (
                 <li key={ss.id ?? ss.title}>
                   {ss.href ? (
-                    <Link href={ss.href} className="card card-hover block h-full p-5">
+                    <Link href={ss.href} className="card card-hover block h-full overflow-hidden p-5">
                       {inner}
                     </Link>
                   ) : (
-                    <div className="card h-full p-5">{inner}</div>
+                    <div className="card h-full overflow-hidden p-5">{inner}</div>
                   )}
                 </li>
               )
@@ -494,7 +505,8 @@ export async function ServiceTemplate({
               <Button href="#devis" variant="light" className="mt-6">
                 {t.page.pricingCta}
               </Button>
-              {pricingFor(service.id) && (
+              {/* Lien vers la page tarif seulement si le service est publié : sinon la page tarif renvoie 404 */}
+              {pricingFor(service.id) && service._status === 'published' && (
                 <p className="mt-4 text-sm">
                   <Link
                     href={pricingPath(locale, service.slug)}

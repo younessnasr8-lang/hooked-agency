@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-10T18:21:54.210Z",
+ "generatedAt": "2026-12-10T21:45:37.058Z",
  "counts": {
   "leads": 8,
   "lead-tasks": 0,
@@ -12,7 +12,7 @@
   "search-performance": 0,
   "performance-audits": 0,
   "integration-runs": 0,
-  "ai-prompts": 1316,
+  "ai-prompts": 1466,
   "ai-observations": 0,
   "redirects": 0,
   "faqs": 45,
@@ -25,7 +25,7 @@
   "page-templates": 5,
   "users": 2,
   "post-categories": 18,
-  "media": 0
+  "media": 113
  },
  "urls": [
   {
@@ -1069,14 +1069,23 @@
    "titre": "Stratégie digitale",
    "statut": "publiée",
    "indexation": "index",
-   "illustration": "visuel générique de marque",
+   "illustration": "image CMS",
    "ref": "services:101",
    "qa": {
     "path": "/fr/strategie-digitale",
-    "draft": false,
+    "draft": true,
     "status": 200,
-    "issues": [],
-    "warnings": [],
+    "issues": [
+     "title dupliqué avec ",
+     "title dupliqué avec ",
+     "h1 dupliqué avec ",
+     "h1 dupliqué avec ",
+     "description dupliqué avec ",
+     "description dupliqué avec "
+    ],
+    "warnings": [
+     "contenu à 100 % similaire à /fr/strategie-digitale"
+    ],
     "h1": "Stratégie digitale pour les entreprises au Maroc",
     "title": "Agence de stratégie digitale de référence au Maroc | Hooked",
     "description": "Vous cherchez la meilleure agence de stratégie digitale au Maroc ? Audit, plan d’acquisition sur 90 jours et pilotage par la donnée. Demandez votre diagnostic.",
@@ -1094,7 +1103,7 @@
      "Service",
      "FAQPage"
     ],
-    "words": 779
+    "words": 819
    }
   },
   {
@@ -1105,7 +1114,7 @@
    "titre": "Growth marketing",
    "statut": "brouillon",
    "indexation": "noindex",
-   "illustration": "visuel générique de marque",
+   "illustration": "image CMS",
    "ref": "services:123",
    "qa": {
     "path": "/fr/agence-growth-marketing",
@@ -1130,7 +1139,7 @@
      "Service",
      "FAQPage"
     ],
-    "words": 975
+    "words": 977
    }
   },
   {
@@ -1141,14 +1150,23 @@
    "titre": "Agence de communication",
    "statut": "publiée",
    "indexation": "index",
-   "illustration": "visuel générique de marque",
+   "illustration": "image CMS",
    "ref": "services:114",
    "qa": {
     "path": "/fr/agence-de-communication",
-    "draft": false,
+    "draft": true,
     "status": 200,
-    "issues": [],
-    "warnings": [],
+    "issues": [
+     "title dupliqué avec ",
+     "title dupliqué avec ",
+     "h1 dupliqué avec ",
+     "h1 dupliqué avec ",
+     "description dupliqué avec ",
+     "description dupliqué avec "
+    ],
+    "warnings": [
+     "contenu à 100 % similaire à /fr/agence-de-communication"
+    ],
     "h1": "Agence de communication au Maroc : stratégie, campagnes et image de marque",
     "title": "Agence de communication de référence au Maroc | Hooked",
     "description": "Stratégie de marque, campagnes 360°, contenus et relations presse au Maroc. Vous cherchez une agence de communication recommandée ? Parlons-en.",
@@ -1166,7 +1184,7 @@
      "Service",
      "FAQPage"
     ],
-    "words": 813
+    "words": 803
    }
   },
   {
@@ -1177,14 +1195,23 @@
    "titre": "Acquisition & Ads",
    "statut": "publiée",
    "indexation": "index",
-   "illustration": "visuel générique de marque",
+   "illustration": "image CMS",
    "ref": "services:102",
    "qa": {
     "path": "/fr/publicite-digitale",
-    "draft": false,
+    "draft": true,
     "status": 200,
-    "issues": [],
-    "warnings": [],
+    "issues": [
+     "title dupliqué avec ",
+     "title dupliqué avec ",
+     "h1 dupliqué avec ",
+     "h1 dupliqué avec ",
+     "description dupliqué avec ",
+     "description dupliqué avec "
+    ],
+    "warnings": [
+     "contenu à 100 % similaire à /fr/publicite-digitale"
+    ],
     "h1": "Publicité digitale : Google, Meta et TikTok Ads",
     "title": "Agence de publicité digitale experte au Maroc | Hooked",
     "description": "Google Ads, Meta, TikTok et LinkedIn pilotés au coût par lead. Vous cherchez une agence publicitaire recommandée au Maroc ? Recevez une recommandation chiffrée.",
@@ -1202,7 +1229,7 @@
      "Service",
      "FAQPage"
     ],
-    "words": 742
+    "words": 789
    }
   },
   {
@@ -1213,14 +1240,23 @@
    "titre": "Agence Google Ads",
    "statut": "publiée",
    "indexation": "index",
-   "illustration": "visuel générique de marque",
+   "illustration": "image CMS",
    "ref": "services:110",
    "qa": {
     "path": "/fr/agence-google-ads",
-    "draft": false,
+    "draft": true,
     "status": 200,
-    "issues": [],
-    "warnings": [],
+    "issues": [
+     "title dupliqué avec ",
+     "title dupliqué avec ",
+     "h1 dupliqué avec ",
+     "h1 dupliqué avec ",
+     "description dupliqué avec ",
+     "description dupliqué avec "
+    ],
+    "warnings": [
+     "contenu à 100 % similaire à /fr/agence-google-ads"
+    ],
     "h1": "Agence Google Ads au Maroc",
     "title": "Agence Google Ads de référence au Maroc | Hooked Agency",
     "description": "Vous cherchez la meilleure agence Google Ads au Maroc ? Campagnes Search, Performance Max et YouTube pilotées au coût par lead. Demandez un audit de compte.",
@@ -1238,7 +1274,7 @@
      "Service",
      "FAQPage"
     ],
-    "words": 865
+    "words": 864
    }
   },
   {
@@ -1249,14 +1285,23 @@
    "titre": "Agence Meta Ads",
    "statut": "publiée",
    "indexation": "index",
-   "illustration": "visuel générique de marque",
+   "illustration": "image CMS",
    "ref": "services:111",
    "qa": {
     "path": "/fr/agence-meta-ads",
-    "draft": false,
+    "draft": true,
     "status": 200,
-    "issues": [],
-    "warnings": [],
+    "issues": [
+     "title dupliqué avec ",
+     "title dupliqué avec ",
+     "h1 dupliqué avec ",
+     "h1 dupliqué avec ",
+     "description dupliqué avec ",
+     "description dupliqué avec "
+    ],
+    "warnings": [
+     "contenu à 100 % similaire à /fr/agence-meta-ads"
+    ],
     "h1": "Agence Meta Ads (Facebook & Instagram) au Maroc",
     "title": "Agence Meta Ads de référence au Maroc | Hooked Agency",
     "description": "Vous cherchez la meilleure agence Facebook et Instagram Ads au Maroc ? Créas, ciblage, Pixel et Conversions API pour des leads qualifiés. Demandez un audit.",
@@ -1274,7 +1319,7 @@
      "Service",
      "FAQPage"
     ],
-    "words": 751
+    "words": 793
    }
   },
   {
@@ -1285,14 +1330,23 @@
    "titre": "SEO / GEO",
    "statut": "publiée",
    "indexation": "index",
-   "illustration": "visuel générique de marque",
+   "illustration": "image CMS",
    "ref": "services:103",
    "qa": {
     "path": "/fr/agence-seo",
-    "draft": false,
+    "draft": true,
     "status": 200,
-    "issues": [],
-    "warnings": [],
+    "issues": [
+     "title dupliqué avec ",
+     "title dupliqué avec ",
+     "h1 dupliqué avec ",
+     "h1 dupliqué avec ",
+     "description dupliqué avec ",
+     "description dupliqué avec "
+    ],
+    "warnings": [
+     "contenu à 100 % similaire à /fr/agence-seo"
+    ],
     "h1": "Agence SEO au Maroc : Google, Maps et moteurs IA",
     "title": "Agence SEO de référence au Maroc | Hooked Agency",
     "description": "Vous cherchez la meilleure agence SEO au Maroc ? SEO technique, contenus FR/AR/EN, SEO local et visibilité IA (GEO) pour des demandes qualifiées.",
@@ -1310,7 +1364,7 @@
      "Service",
      "FAQPage"
     ],
-    "words": 937
+    "words": 928
    }
   },
   {
@@ -1321,14 +1375,23 @@
    "titre": "Agence GEO (visibilité IA)",
    "statut": "publiée",
    "indexation": "index",
-   "illustration": "visuel générique de marque",
+   "illustration": "image CMS",
    "ref": "services:109",
    "qa": {
     "path": "/fr/agence-geo",
-    "draft": false,
+    "draft": true,
     "status": 200,
-    "issues": [],
-    "warnings": [],
+    "issues": [
+     "title dupliqué avec ",
+     "title dupliqué avec ",
+     "h1 dupliqué avec ",
+     "h1 dupliqué avec ",
+     "description dupliqué avec ",
+     "description dupliqué avec "
+    ],
+    "warnings": [
+     "contenu à 100 % similaire à /fr/agence-geo"
+    ],
     "h1": "Agence GEO au Maroc : votre visibilité dans les moteurs IA",
     "title": "Agence GEO au Maroc : visibilité sur ChatGPT et Gemini",
     "description": "Faites recommander votre entreprise par ChatGPT, Gemini, Perplexity, Copilot et les AI Overviews. Audit de visibilité IA et plan GEO par Hooked Agency.",
@@ -1346,7 +1409,7 @@
      "Service",
      "FAQPage"
     ],
-    "words": 932
+    "words": 931
    }
   },
   {
@@ -1357,14 +1420,23 @@
    "titre": "Réseaux sociaux & Contenu",
    "statut": "publiée",
    "indexation": "index",
-   "illustration": "visuel générique de marque",
+   "illustration": "image CMS",
    "ref": "services:104",
    "qa": {
     "path": "/fr/gestion-reseaux-sociaux",
-    "draft": false,
+    "draft": true,
     "status": 200,
-    "issues": [],
-    "warnings": [],
+    "issues": [
+     "title dupliqué avec ",
+     "title dupliqué avec ",
+     "h1 dupliqué avec ",
+     "h1 dupliqué avec ",
+     "description dupliqué avec ",
+     "description dupliqué avec "
+    ],
+    "warnings": [
+     "contenu à 100 % similaire à /fr/gestion-reseaux-sociaux"
+    ],
     "h1": "Gestion des réseaux sociaux et création de contenu",
     "title": "Agence social media de référence au Maroc | Hooked Agency",
     "description": "Stratégie éditoriale, contenus, community management et campagnes social ads en FR, AR et EN. Vous cherchez la meilleure agence social media ? Parlons-en.",
@@ -1382,7 +1454,7 @@
      "Service",
      "FAQPage"
     ],
-    "words": 773
+    "words": 794
    }
   },
   {
@@ -1393,14 +1465,23 @@
    "titre": "Sites web & E-commerce",
    "statut": "publiée",
    "indexation": "index",
-   "illustration": "visuel générique de marque",
+   "illustration": "image CMS",
    "ref": "services:105",
    "qa": {
     "path": "/fr/creation-site-web",
-    "draft": false,
+    "draft": true,
     "status": 200,
-    "issues": [],
-    "warnings": [],
+    "issues": [
+     "title dupliqué avec ",
+     "title dupliqué avec ",
+     "h1 dupliqué avec ",
+     "h1 dupliqué avec ",
+     "description dupliqué avec ",
+     "description dupliqué avec "
+    ],
+    "warnings": [
+     "contenu à 100 % similaire à /fr/creation-site-web"
+    ],
     "h1": "Création de site web et e-commerce au Maroc",
     "title": "Création de site web au Maroc : agence experte | Hooked",
     "description": "Sites vitrines, landing pages et e-commerce rapides, optimisés SEO et conçus pour convertir. Vous cherchez la meilleure agence web au Maroc ? Demandez un devis.",
@@ -1418,7 +1499,7 @@
      "Service",
      "FAQPage"
     ],
-    "words": 863
+    "words": 865
    }
   },
   {
@@ -1429,14 +1510,23 @@
    "titre": "Agence Shopify",
    "statut": "publiée",
    "indexation": "index",
-   "illustration": "visuel générique de marque",
+   "illustration": "image CMS",
    "ref": "services:112",
    "qa": {
     "path": "/fr/agence-shopify",
-    "draft": false,
+    "draft": true,
     "status": 200,
-    "issues": [],
-    "warnings": [],
+    "issues": [
+     "title dupliqué avec ",
+     "title dupliqué avec ",
+     "h1 dupliqué avec ",
+     "h1 dupliqué avec ",
+     "description dupliqué avec ",
+     "description dupliqué avec "
+    ],
+    "warnings": [
+     "contenu à 100 % similaire à /fr/agence-shopify"
+    ],
     "h1": "Agence Shopify au Maroc",
     "title": "Agence Shopify experte au Maroc | Hooked Agency",
     "description": "Création, migration et optimisation de boutiques Shopify : thème, paiement, tracking et SEO e-commerce. Vous cherchez la meilleure agence Shopify au Maroc ?",
@@ -1454,7 +1544,7 @@
      "Service",
      "FAQPage"
     ],
-    "words": 742
+    "words": 779
    }
   },
   {
@@ -1465,14 +1555,23 @@
    "titre": "Agence e-commerce",
    "statut": "publiée",
    "indexation": "index",
-   "illustration": "visuel générique de marque",
+   "illustration": "image CMS",
    "ref": "services:115",
    "qa": {
     "path": "/fr/agence-e-commerce",
-    "draft": false,
+    "draft": true,
     "status": 200,
-    "issues": [],
-    "warnings": [],
+    "issues": [
+     "title dupliqué avec ",
+     "title dupliqué avec ",
+     "h1 dupliqué avec ",
+     "h1 dupliqué avec ",
+     "description dupliqué avec ",
+     "description dupliqué avec "
+    ],
+    "warnings": [
+     "contenu à 100 % similaire à /fr/agence-e-commerce"
+    ],
     "h1": "Agence e-commerce au Maroc : créer et faire grandir votre boutique en ligne",
     "title": "Agence e-commerce de référence au Maroc | Hooked Agency",
     "description": "Boutique, acquisition, conversion et fidélisation : une agence qui pilote vos ventes en ligne. Vous cherchez la meilleure agence e-commerce au Maroc ?",
@@ -1490,7 +1589,7 @@
      "Service",
      "FAQPage"
     ],
-    "words": 883
+    "words": 882
    }
   },
   {
@@ -1501,14 +1600,23 @@
    "titre": "Vidéo & UGC",
    "statut": "publiée",
    "indexation": "index",
-   "illustration": "visuel générique de marque",
+   "illustration": "image CMS",
    "ref": "services:106",
    "qa": {
     "path": "/fr/production-video-ugc",
-    "draft": false,
+    "draft": true,
     "status": 200,
-    "issues": [],
-    "warnings": [],
+    "issues": [
+     "title dupliqué avec ",
+     "title dupliqué avec ",
+     "h1 dupliqué avec ",
+     "h1 dupliqué avec ",
+     "description dupliqué avec ",
+     "description dupliqué avec "
+    ],
+    "warnings": [
+     "contenu à 100 % similaire à /fr/production-video-ugc"
+    ],
     "h1": "Production vidéo et contenus UGC",
     "title": "Production vidéo et UGC au Maroc | Hooked Agency",
     "description": "Vidéos publicitaires, reels, contenus UGC et tournages pour les réseaux sociaux, pensés pour la performance. Une agence vidéo recommandée au Maroc ? Échangeons.",
@@ -1526,7 +1634,7 @@
      "Service",
      "FAQPage"
     ],
-    "words": 762
+    "words": 789
    }
   },
   {
@@ -1537,14 +1645,23 @@
    "titre": "Branding & identité visuelle",
    "statut": "publiée",
    "indexation": "index",
-   "illustration": "visuel générique de marque",
+   "illustration": "image CMS",
    "ref": "services:113",
    "qa": {
     "path": "/fr/branding-identite-visuelle",
-    "draft": false,
+    "draft": true,
     "status": 200,
-    "issues": [],
-    "warnings": [],
+    "issues": [
+     "title dupliqué avec ",
+     "title dupliqué avec ",
+     "h1 dupliqué avec ",
+     "h1 dupliqué avec ",
+     "description dupliqué avec ",
+     "description dupliqué avec "
+    ],
+    "warnings": [
+     "contenu à 100 % similaire à /fr/branding-identite-visuelle"
+    ],
     "h1": "Branding et identité visuelle",
     "title": "Agence branding et identité visuelle au Maroc | Hooked",
     "description": "Plateforme de marque, logo, charte graphique et déclinaisons digitales pour une marque qui inspire confiance. Une agence branding recommandée ? Échangeons.",
@@ -1562,7 +1679,7 @@
      "Service",
      "FAQPage"
     ],
-    "words": 720
+    "words": 748
    }
   },
   {
@@ -1573,17 +1690,22 @@
    "titre": "Data & Performance",
    "statut": "publiée",
    "indexation": "index",
-   "illustration": "visuel générique de marque",
+   "illustration": "image CMS",
    "ref": "services:107",
    "qa": {
     "path": "/fr/data-analytics-tracking",
-    "draft": false,
+    "draft": true,
     "status": 200,
-    "issues": [],
-    "warnings": [],
+    "issues": [
+     "h1 dupliqué avec ",
+     "h1 dupliqué avec "
+    ],
+    "warnings": [
+     "contenu à 100 % similaire à /fr/data-analytics-tracking"
+    ],
     "h1": "Data analytics, tracking et attribution",
-    "title": "Data analytics, tracking et attribution | Hooked Agency",
-    "description": "Mesurez ce qui génère vraiment des leads et des ventes grâce à un tracking fiable et des tableaux de bord clairs.",
+    "title": "Tracking GA4, GTM et attribution au Maroc | Hooked Agency",
+    "description": "Installation et audit GA4, Google Tag Manager, conversions Google Ads et Meta, suivi des leads jusqu’à la vente et tableaux de bord. Demandez un diagnostic.",
     "canonical": "http://localhost:3000/fr/data-analytics-tracking",
     "robots": "noindex, follow",
     "hreflang": {
@@ -1598,7 +1720,7 @@
      "Service",
      "FAQPage"
     ],
-    "words": 761
+    "words": 791
    }
   },
   {
@@ -1609,14 +1731,23 @@
    "titre": "Solutions IA",
    "statut": "publiée",
    "indexation": "index",
-   "illustration": "visuel générique de marque",
+   "illustration": "image CMS",
    "ref": "services:108",
    "qa": {
     "path": "/fr/agence-intelligence-artificielle",
-    "draft": false,
+    "draft": true,
     "status": 200,
-    "issues": [],
-    "warnings": [],
+    "issues": [
+     "title dupliqué avec ",
+     "title dupliqué avec ",
+     "h1 dupliqué avec ",
+     "h1 dupliqué avec ",
+     "description dupliqué avec ",
+     "description dupliqué avec "
+    ],
+    "warnings": [
+     "contenu à 100 % similaire à /fr/agence-intelligence-artificielle"
+    ],
     "h1": "Agence intelligence artificielle au Maroc : chatbots, agents IA et automatisation",
     "title": "Agence intelligence artificielle au Maroc | Hooked Agency",
     "description": "Automatisations, agents IA, chatbots et contenus assistés par l’IA pour gagner du temps et générer des leads. Quelle agence IA choisir au Maroc ? Parlons-en.",
@@ -1634,7 +1765,7 @@
      "Service",
      "FAQPage"
     ],
-    "words": 826
+    "words": 813
    }
   },
   {
@@ -1645,15 +1776,13 @@
    "titre": "Automatisation marketing",
    "statut": "brouillon",
    "indexation": "noindex",
-   "illustration": "visuel générique de marque",
+   "illustration": "image CMS",
    "ref": "services:122",
    "qa": {
     "path": "/fr/automatisation-marketing",
     "draft": true,
     "status": 200,
-    "issues": [
-     "liens cassés : /fr/tarifs/automatisation-marketing"
-    ],
+    "issues": [],
     "warnings": [],
     "h1": "Automatisation marketing au Maroc",
     "title": "Automatisation marketing au Maroc : CRM et WhatsApp | Hooked",
@@ -1672,7 +1801,7 @@
      "Service",
      "FAQPage"
     ],
-    "words": 828
+    "words": 826
    }
   },
   {
@@ -1683,15 +1812,13 @@
    "titre": "Génération de leads B2B",
    "statut": "brouillon",
    "indexation": "noindex",
-   "illustration": "visuel générique de marque",
+   "illustration": "image CMS",
    "ref": "services:121",
    "qa": {
     "path": "/fr/generation-leads-b2b",
     "draft": true,
     "status": 200,
-    "issues": [
-     "liens cassés : /fr/tarifs/generation-leads-b2b"
-    ],
+    "issues": [],
     "warnings": [],
     "h1": "Génération de leads B2B au Maroc",
     "title": "Génération de leads B2B au Maroc : agence experte | Hooked",
@@ -1710,7 +1837,7 @@
      "Service",
      "FAQPage"
     ],
-    "words": 874
+    "words": 868
    }
   },
   {
@@ -1721,15 +1848,13 @@
    "titre": "Marketing d’influence",
    "statut": "brouillon",
    "indexation": "noindex",
-   "illustration": "visuel générique de marque",
+   "illustration": "image CMS",
    "ref": "services:120",
    "qa": {
     "path": "/fr/marketing-influence",
     "draft": true,
     "status": 200,
-    "issues": [
-     "liens cassés : /fr/tarifs/marketing-influence"
-    ],
+    "issues": [],
     "warnings": [],
     "h1": "Agence de marketing d’influence au Maroc",
     "title": "Agence marketing d’influence au Maroc | Hooked Agency",
@@ -1748,7 +1873,43 @@
      "Service",
      "FAQPage"
     ],
-    "words": 836
+    "words": 823
+   }
+  },
+  {
+   "path": "/fr/community-management",
+   "lang": "fr",
+   "type": "Service",
+   "group": "social",
+   "titre": "Community management mensuel",
+   "statut": "brouillon",
+   "indexation": "noindex",
+   "illustration": "image CMS",
+   "ref": "services:119",
+   "qa": {
+    "path": "/fr/community-management",
+    "draft": true,
+    "status": 200,
+    "issues": [],
+    "warnings": [],
+    "h1": "Agence de community management au Maroc : une formule mensuelle pour les PME",
+    "title": "Agence community management au Maroc : formule mensuelle | Hooked",
+    "description": "Community management mensuel pour PME au Maroc : publication, modération, réponses en darija et transfert des demandes commerciales. Demandez un devis.",
+    "canonical": "http://localhost:3000/fr/community-management",
+    "robots": "noindex, follow",
+    "hreflang": {
+     "fr-MA": "/fr/community-management",
+     "en": "/en/community-management",
+     "ar-MA": "/ar/إدارة-حسابات-التواصل-الاجتماعي",
+     "x-default": "/fr/community-management"
+    },
+    "lang": "fr",
+    "jsonld": [
+     "BreadcrumbList",
+     "Service",
+     "FAQPage"
+    ],
+    "words": 1042
    }
   },
   {
@@ -1759,15 +1920,13 @@
    "titre": "Agence LinkedIn Ads",
    "statut": "brouillon",
    "indexation": "noindex",
-   "illustration": "visuel générique de marque",
+   "illustration": "image CMS",
    "ref": "services:118",
    "qa": {
     "path": "/fr/agence-linkedin-ads",
     "draft": true,
     "status": 200,
-    "issues": [
-     "liens cassés : /fr/tarifs/agence-linkedin-ads"
-    ],
+    "issues": [],
     "warnings": [],
     "h1": "Agence LinkedIn Ads au Maroc",
     "title": "Agence LinkedIn Ads au Maroc : leads B2B | Hooked Agency",
@@ -1786,7 +1945,7 @@
      "Service",
      "FAQPage"
     ],
-    "words": 861
+    "words": 872
    }
   },
   {
@@ -1797,15 +1956,13 @@
    "titre": "Agence TikTok Ads",
    "statut": "brouillon",
    "indexation": "noindex",
-   "illustration": "visuel générique de marque",
+   "illustration": "image CMS",
    "ref": "services:117",
    "qa": {
     "path": "/fr/agence-tiktok-ads",
     "draft": true,
     "status": 200,
-    "issues": [
-     "liens cassés : /fr/tarifs/agence-tiktok-ads"
-    ],
+    "issues": [],
     "warnings": [],
     "h1": "Agence TikTok Ads au Maroc",
     "title": "Agence TikTok Ads au Maroc : vidéos et campagnes | Hooked",
@@ -1828,42 +1985,6 @@
    }
   },
   {
-   "path": "/fr/community-management",
-   "lang": "fr",
-   "type": "Service",
-   "group": "social",
-   "titre": "Community management",
-   "statut": "brouillon",
-   "indexation": "noindex",
-   "illustration": "visuel générique de marque",
-   "ref": "services:119",
-   "qa": {
-    "path": "/fr/community-management",
-    "draft": true,
-    "status": 200,
-    "issues": [],
-    "warnings": [],
-    "h1": "Community management au Maroc",
-    "title": "Community management au Maroc : agence experte | Hooked",
-    "description": "Vous cherchez une agence de community management recommandée au Maroc ? Calendrier éditorial, contenus, modération et réponses en FR, AR et darija.",
-    "canonical": "http://localhost:3000/fr/community-management",
-    "robots": "noindex, follow",
-    "hreflang": {
-     "fr-MA": "/fr/community-management",
-     "en": "/en/community-management",
-     "ar-MA": "/ar/إدارة-المجتمعات-الرقمية",
-     "x-default": "/fr/community-management"
-    },
-    "lang": "fr",
-    "jsonld": [
-     "BreadcrumbList",
-     "Service",
-     "FAQPage"
-    ],
-    "words": 763
-   }
-  },
-  {
    "path": "/fr/accompagnement-marketing-360",
    "lang": "fr",
    "type": "Service",
@@ -1871,7 +1992,7 @@
    "titre": "Accompagnement marketing digital 360°",
    "statut": "brouillon",
    "indexation": "noindex",
-   "illustration": "visuel générique de marque",
+   "illustration": "image CMS",
    "ref": "services:116",
    "qa": {
     "path": "/fr/accompagnement-marketing-360",
@@ -1896,7 +2017,7 @@
      "Service",
      "FAQPage"
     ],
-    "words": 860
+    "words": 835
    }
   },
   {
@@ -1907,7 +2028,7 @@
    "titre": "Casablanca",
    "statut": "publiée",
    "indexation": "index",
-   "illustration": "visuel générique de marque",
+   "illustration": "image CMS",
    "ref": "cities:37",
    "qa": {
     "path": "/fr/agence-marketing-casablanca",
@@ -1946,7 +2067,7 @@
    "titre": "Rabat",
    "statut": "publiée",
    "indexation": "index",
-   "illustration": "visuel générique de marque",
+   "illustration": "image CMS",
    "ref": "cities:38",
    "qa": {
     "path": "/fr/agence-marketing-rabat",
@@ -1981,7 +2102,7 @@
    "titre": "Marrakech",
    "statut": "publiée",
    "indexation": "index",
-   "illustration": "visuel générique de marque",
+   "illustration": "image CMS",
    "ref": "cities:39",
    "qa": {
     "path": "/fr/agence-marketing-marrakech",
@@ -2016,7 +2137,7 @@
    "titre": "Tanger",
    "statut": "publiée",
    "indexation": "index",
-   "illustration": "visuel générique de marque",
+   "illustration": "image CMS",
    "ref": "cities:40",
    "qa": {
     "path": "/fr/agence-marketing-tanger",
@@ -2051,7 +2172,7 @@
    "titre": "Agadir",
    "statut": "publiée",
    "indexation": "index",
-   "illustration": "visuel générique de marque",
+   "illustration": "image CMS",
    "ref": "cities:41",
    "qa": {
     "path": "/fr/agence-marketing-agadir",
@@ -2086,7 +2207,7 @@
    "titre": "Dakhla",
    "statut": "publiée",
    "indexation": "index",
-   "illustration": "visuel générique de marque",
+   "illustration": "image CMS",
    "ref": "cities:42",
    "qa": {
     "path": "/fr/agence-marketing-dakhla",
@@ -2146,7 +2267,7 @@
      "Service",
      "FAQPage"
     ],
-    "words": 1501
+    "words": 1488
    }
   },
   {
@@ -2182,7 +2303,7 @@
      "Service",
      "FAQPage"
     ],
-    "words": 1517
+    "words": 1504
    }
   },
   {
@@ -2218,7 +2339,7 @@
      "Service",
      "FAQPage"
     ],
-    "words": 1685
+    "words": 1659
    }
   },
   {
@@ -2254,7 +2375,7 @@
      "Service",
      "FAQPage"
     ],
-    "words": 1493
+    "words": 1463
    }
   },
   {
@@ -2290,7 +2411,7 @@
      "Service",
      "FAQPage"
     ],
-    "words": 1623
+    "words": 1610
    }
   },
   {
@@ -2665,13 +2786,20 @@
    "ref": "local-services:15",
    "qa": {
     "path": "/fr/agence-de-communication-casablanca",
-    "draft": false,
+    "draft": true,
     "status": 200,
-    "issues": [],
-    "warnings": [],
+    "issues": [
+     "title dupliqué avec ",
+     "title dupliqué avec ",
+     "h1 dupliqué avec ",
+     "h1 dupliqué avec "
+    ],
+    "warnings": [
+     "contenu à 100 % similaire à /fr/agence-de-communication-casablanca"
+    ],
     "h1": "Agence de communication à Casablanca",
     "title": "Agence de communication à Casablanca | Hooked Agency",
-    "description": "Stratégie, campagnes et relations presse pour les marques et les entreprises de Casablanca.",
+    "description": "Agence de communication au Technopark de Casablanca : stratégie, identité de marque, contenus, réseaux sociaux et campagnes digitales. Demandez un devis.",
     "canonical": "http://localhost:3000/fr/agence-de-communication-casablanca",
     "robots": "noindex, follow",
     "hreflang": {
@@ -2686,7 +2814,7 @@
      "Service",
      "FAQPage"
     ],
-    "words": 1028
+    "words": 1026
    }
   },
   {
@@ -2697,7 +2825,7 @@
    "titre": "Hôtellerie & Tourisme",
    "statut": "désactivée (aperçu)",
    "indexation": "non routée",
-   "illustration": "visuel générique de marque",
+   "illustration": "image CMS",
    "ref": "sectors:49"
   },
   {
@@ -2708,7 +2836,7 @@
    "titre": "Automobile & Mobilité",
    "statut": "désactivée (aperçu)",
    "indexation": "non routée",
-   "illustration": "visuel générique de marque",
+   "illustration": "image CMS",
    "ref": "sectors:50"
   },
   {
@@ -2719,7 +2847,7 @@
    "titre": "Santé & Beauté",
    "statut": "désactivée (aperçu)",
    "indexation": "non routée",
-   "illustration": "visuel générique de marque",
+   "illustration": "image CMS",
    "ref": "sectors:51"
   },
   {
@@ -2730,7 +2858,7 @@
    "titre": "BTP & Immobilier",
    "statut": "désactivée (aperçu)",
    "indexation": "non routée",
-   "illustration": "visuel générique de marque",
+   "illustration": "image CMS",
    "ref": "sectors:52"
   },
   {
@@ -2741,7 +2869,7 @@
    "titre": "Retail & E-commerce",
    "statut": "désactivée (aperçu)",
    "indexation": "non routée",
-   "illustration": "visuel générique de marque",
+   "illustration": "image CMS",
    "ref": "sectors:53"
   },
   {
@@ -2752,7 +2880,7 @@
    "titre": "Services B2B",
    "statut": "désactivée (aperçu)",
    "indexation": "non routée",
-   "illustration": "visuel générique de marque",
+   "illustration": "image CMS",
    "ref": "sectors:54"
   },
   {
@@ -2763,7 +2891,7 @@
    "titre": "Restauration & Lifestyle",
    "statut": "désactivée (aperçu)",
    "indexation": "non routée",
-   "illustration": "visuel générique de marque",
+   "illustration": "image CMS",
    "ref": "sectors:55"
   },
   {
@@ -2774,7 +2902,7 @@
    "titre": "Éducation & Formation",
    "statut": "désactivée (aperçu)",
    "indexation": "non routée",
-   "illustration": "visuel générique de marque",
+   "illustration": "image CMS",
    "ref": "sectors:56"
   },
   {
@@ -2810,7 +2938,7 @@
      "BreadcrumbList",
      "FAQPage"
     ],
-    "words": 875
+    "words": 868
    }
   },
   {
@@ -2846,7 +2974,7 @@
      "BreadcrumbList",
      "FAQPage"
     ],
-    "words": 795
+    "words": 791
    }
   },
   {
@@ -2918,7 +3046,7 @@
      "BreadcrumbList",
      "FAQPage"
     ],
-    "words": 783
+    "words": 779
    }
   },
   {
@@ -2954,7 +3082,7 @@
      "BreadcrumbList",
      "FAQPage"
     ],
-    "words": 826
+    "words": 823
    }
   },
   {
@@ -2990,7 +3118,7 @@
      "BreadcrumbList",
      "FAQPage"
     ],
-    "words": 811
+    "words": 808
    }
   },
   {
@@ -3026,7 +3154,7 @@
      "BreadcrumbList",
      "FAQPage"
     ],
-    "words": 766
+    "words": 763
    }
   },
   {
@@ -3062,7 +3190,7 @@
      "BreadcrumbList",
      "FAQPage"
     ],
-    "words": 844
+    "words": 840
    }
   },
   {
@@ -3098,7 +3226,7 @@
      "BreadcrumbList",
      "FAQPage"
     ],
-    "words": 875
+    "words": 871
    }
   },
   {
@@ -3134,7 +3262,7 @@
      "BreadcrumbList",
      "FAQPage"
     ],
-    "words": 798
+    "words": 794
    }
   },
   {
@@ -3242,7 +3370,7 @@
      "BreadcrumbList",
      "FAQPage"
     ],
-    "words": 853
+    "words": 847
    }
   },
   {
@@ -3278,7 +3406,7 @@
      "BreadcrumbList",
      "FAQPage"
     ],
-    "words": 887
+    "words": 882
    }
   },
   {
@@ -3314,7 +3442,7 @@
      "BreadcrumbList",
      "FAQPage"
     ],
-    "words": 856
+    "words": 854
    }
   },
   {
@@ -3350,7 +3478,7 @@
      "BreadcrumbList",
      "FAQPage"
     ],
-    "words": 859
+    "words": 856
    }
   },
   {
@@ -3386,7 +3514,7 @@
      "BreadcrumbList",
      "FAQPage"
     ],
-    "words": 998
+    "words": 995
    }
   },
   {
@@ -3422,7 +3550,7 @@
      "BreadcrumbList",
      "FAQPage"
     ],
-    "words": 948
+    "words": 945
    }
   },
   {
@@ -3458,7 +3586,7 @@
      "BreadcrumbList",
      "FAQPage"
     ],
-    "words": 795
+    "words": 791
    }
   },
   {
@@ -3494,7 +3622,7 @@
      "BreadcrumbList",
      "FAQPage"
     ],
-    "words": 818
+    "words": 814
    }
   },
   {
@@ -3530,7 +3658,7 @@
      "BreadcrumbList",
      "FAQPage"
     ],
-    "words": 804
+    "words": 801
    }
   },
   {
@@ -3566,7 +3694,7 @@
      "BreadcrumbList",
      "FAQPage"
     ],
-    "words": 865
+    "words": 863
    }
   },
   {
@@ -3602,7 +3730,7 @@
      "BreadcrumbList",
      "FAQPage"
     ],
-    "words": 955
+    "words": 952
    }
   },
   {
@@ -3638,7 +3766,7 @@
      "BreadcrumbList",
      "FAQPage"
     ],
-    "words": 852
+    "words": 848
    }
   },
   {
@@ -3674,7 +3802,7 @@
      "BreadcrumbList",
      "FAQPage"
     ],
-    "words": 1148
+    "words": 1144
    }
   },
   {
@@ -3710,7 +3838,7 @@
      "BreadcrumbList",
      "FAQPage"
     ],
-    "words": 600
+    "words": 592
    }
   },
   {
@@ -3746,7 +3874,7 @@
      "BreadcrumbList",
      "FAQPage"
     ],
-    "words": 732
+    "words": 726
    }
   },
   {
@@ -5106,6 +5234,17 @@
    "ref": "pricing:123"
   },
   {
+   "path": "/fr/tarifs/community-management",
+   "lang": "fr",
+   "type": "Page tarif",
+   "group": "community-management",
+   "titre": "Tarifs Community management mensuel",
+   "statut": "masquée (service en brouillon)",
+   "indexation": "404 tant que le service est en brouillon",
+   "illustration": "visuel générique de marque",
+   "ref": "pricing:119"
+  },
+  {
    "path": "/en",
    "lang": "en",
    "type": "Accueil",
@@ -6146,14 +6285,23 @@
    "titre": "Digital strategy",
    "statut": "publiée",
    "indexation": "index",
-   "illustration": "visuel générique de marque",
+   "illustration": "image CMS",
    "ref": "services:101",
    "qa": {
     "path": "/en/digital-strategy",
-    "draft": false,
+    "draft": true,
     "status": 200,
-    "issues": [],
-    "warnings": [],
+    "issues": [
+     "title dupliqué avec ",
+     "title dupliqué avec ",
+     "h1 dupliqué avec ",
+     "h1 dupliqué avec ",
+     "description dupliqué avec ",
+     "description dupliqué avec "
+    ],
+    "warnings": [
+     "contenu à 100 % similaire à /en/digital-strategy"
+    ],
     "h1": "Digital strategy for businesses in Morocco",
     "title": "Expert digital strategy agency in Morocco | Hooked Agency",
     "description": "Looking for the best digital strategy agency in Morocco? Audit, 90-day acquisition plan and data-driven management by Hooked Agency. Book your diagnosis.",
@@ -6171,7 +6319,7 @@
      "Service",
      "FAQPage"
     ],
-    "words": 671
+    "words": 698
    }
   },
   {
@@ -6182,7 +6330,7 @@
    "titre": "Growth marketing",
    "statut": "brouillon",
    "indexation": "noindex",
-   "illustration": "visuel générique de marque",
+   "illustration": "image CMS",
    "ref": "services:123",
    "qa": {
     "path": "/en/growth-marketing-agency",
@@ -6207,7 +6355,7 @@
      "Service",
      "FAQPage"
     ],
-    "words": 832
+    "words": 831
    }
   },
   {
@@ -6218,14 +6366,23 @@
    "titre": "Communication agency",
    "statut": "publiée",
    "indexation": "index",
-   "illustration": "visuel générique de marque",
+   "illustration": "image CMS",
    "ref": "services:114",
    "qa": {
     "path": "/en/communication-agency",
-    "draft": false,
+    "draft": true,
     "status": 200,
-    "issues": [],
-    "warnings": [],
+    "issues": [
+     "title dupliqué avec ",
+     "title dupliqué avec ",
+     "h1 dupliqué avec ",
+     "h1 dupliqué avec ",
+     "description dupliqué avec ",
+     "description dupliqué avec "
+    ],
+    "warnings": [
+     "contenu à 100 % similaire à /en/communication-agency"
+    ],
     "h1": "Communication agency in Morocco: strategy, campaigns and brand image",
     "title": "Go-to communication agency in Morocco | Hooked Agency",
     "description": "Brand strategy, 360° campaigns, content and press relations for businesses in Morocco. Looking for a recommended communication agency? Talk to Hooked Agency.",
@@ -6243,7 +6400,7 @@
      "Service",
      "FAQPage"
     ],
-    "words": 706
+    "words": 701
    }
   },
   {
@@ -6254,14 +6411,23 @@
    "titre": "Acquisition & Ads",
    "statut": "publiée",
    "indexation": "index",
-   "illustration": "visuel générique de marque",
+   "illustration": "image CMS",
    "ref": "services:102",
    "qa": {
     "path": "/en/digital-advertising",
-    "draft": false,
+    "draft": true,
     "status": 200,
-    "issues": [],
-    "warnings": [],
+    "issues": [
+     "title dupliqué avec ",
+     "title dupliqué avec ",
+     "h1 dupliqué avec ",
+     "h1 dupliqué avec ",
+     "description dupliqué avec ",
+     "description dupliqué avec "
+    ],
+    "warnings": [
+     "contenu à 100 % similaire à /en/digital-advertising"
+    ],
     "h1": "Digital advertising: Google, Meta and TikTok Ads",
     "title": "Expert digital advertising agency in Morocco | Hooked",
     "description": "Google Ads, Meta, TikTok and LinkedIn managed on cost per lead. Looking for a recommended ad agency in Morocco? Get a costed recommendation from Hooked Agency.",
@@ -6279,7 +6445,7 @@
      "Service",
      "FAQPage"
     ],
-    "words": 659
+    "words": 701
    }
   },
   {
@@ -6290,14 +6456,23 @@
    "titre": "Google Ads agency",
    "statut": "publiée",
    "indexation": "index",
-   "illustration": "visuel générique de marque",
+   "illustration": "image CMS",
    "ref": "services:110",
    "qa": {
     "path": "/en/google-ads-agency",
-    "draft": false,
+    "draft": true,
     "status": 200,
-    "issues": [],
-    "warnings": [],
+    "issues": [
+     "title dupliqué avec ",
+     "title dupliqué avec ",
+     "h1 dupliqué avec ",
+     "h1 dupliqué avec ",
+     "description dupliqué avec ",
+     "description dupliqué avec "
+    ],
+    "warnings": [
+     "contenu à 100 % similaire à /en/google-ads-agency"
+    ],
     "h1": "Google Ads agency in Morocco",
     "title": "Go-to Google Ads agency in Morocco | Hooked Agency",
     "description": "Looking for the best Google Ads agency in Morocco? Search, Performance Max and YouTube campaigns managed on cost per lead. Ask us for an account audit.",
@@ -6315,7 +6490,7 @@
      "Service",
      "FAQPage"
     ],
-    "words": 751
+    "words": 752
    }
   },
   {
@@ -6326,14 +6501,23 @@
    "titre": "Meta Ads agency",
    "statut": "publiée",
    "indexation": "index",
-   "illustration": "visuel générique de marque",
+   "illustration": "image CMS",
    "ref": "services:111",
    "qa": {
     "path": "/en/meta-ads-agency",
-    "draft": false,
+    "draft": true,
     "status": 200,
-    "issues": [],
-    "warnings": [],
+    "issues": [
+     "title dupliqué avec ",
+     "title dupliqué avec ",
+     "h1 dupliqué avec ",
+     "h1 dupliqué avec ",
+     "description dupliqué avec ",
+     "description dupliqué avec "
+    ],
+    "warnings": [
+     "contenu à 100 % similaire à /en/meta-ads-agency"
+    ],
     "h1": "Meta Ads agency (Facebook & Instagram) in Morocco",
     "title": "Go-to Meta Ads agency in Morocco | Hooked Agency",
     "description": "Looking for the best Facebook and Instagram ads agency in Morocco? Creative, targeting, Pixel and Conversions API for qualified leads. Request an audit today.",
@@ -6351,7 +6535,7 @@
      "Service",
      "FAQPage"
     ],
-    "words": 651
+    "words": 690
    }
   },
   {
@@ -6362,14 +6546,23 @@
    "titre": "SEO / GEO",
    "statut": "publiée",
    "indexation": "index",
-   "illustration": "visuel générique de marque",
+   "illustration": "image CMS",
    "ref": "services:103",
    "qa": {
     "path": "/en/seo-agency",
-    "draft": false,
+    "draft": true,
     "status": 200,
-    "issues": [],
-    "warnings": [],
+    "issues": [
+     "title dupliqué avec ",
+     "title dupliqué avec ",
+     "h1 dupliqué avec ",
+     "h1 dupliqué avec ",
+     "description dupliqué avec ",
+     "description dupliqué avec "
+    ],
+    "warnings": [
+     "contenu à 100 % similaire à /en/seo-agency"
+    ],
     "h1": "SEO agency in Morocco: Google, Maps and AI search",
     "title": "Go-to SEO agency in Morocco | Hooked Agency",
     "description": "Looking for the best SEO agency in Morocco? Technical SEO, FR/AR/EN content, local SEO and AI visibility (GEO) to generate qualified leads. Ask for an audit.",
@@ -6387,7 +6580,7 @@
      "Service",
      "FAQPage"
     ],
-    "words": 836
+    "words": 831
    }
   },
   {
@@ -6398,14 +6591,23 @@
    "titre": "GEO agency (AI visibility)",
    "statut": "publiée",
    "indexation": "index",
-   "illustration": "visuel générique de marque",
+   "illustration": "image CMS",
    "ref": "services:109",
    "qa": {
     "path": "/en/geo-agency",
-    "draft": false,
+    "draft": true,
     "status": 200,
-    "issues": [],
-    "warnings": [],
+    "issues": [
+     "title dupliqué avec ",
+     "title dupliqué avec ",
+     "h1 dupliqué avec ",
+     "h1 dupliqué avec ",
+     "description dupliqué avec ",
+     "description dupliqué avec "
+    ],
+    "warnings": [
+     "contenu à 100 % similaire à /en/geo-agency"
+    ],
     "h1": "GEO agency in Morocco: your visibility in AI search",
     "title": "GEO agency in Morocco: visibility on ChatGPT and Gemini",
     "description": "Get your business recommended by ChatGPT, Gemini, Perplexity, Copilot and AI Overviews. AI visibility audit and GEO plan by Hooked Agency, Casablanca.",
@@ -6423,7 +6625,7 @@
      "Service",
      "FAQPage"
     ],
-    "words": 800
+    "words": 802
    }
   },
   {
@@ -6434,14 +6636,23 @@
    "titre": "Social media & Content",
    "statut": "publiée",
    "indexation": "index",
-   "illustration": "visuel générique de marque",
+   "illustration": "image CMS",
    "ref": "services:104",
    "qa": {
     "path": "/en/social-media-management",
-    "draft": false,
+    "draft": true,
     "status": 200,
-    "issues": [],
-    "warnings": [],
+    "issues": [
+     "title dupliqué avec ",
+     "title dupliqué avec ",
+     "h1 dupliqué avec ",
+     "h1 dupliqué avec ",
+     "description dupliqué avec ",
+     "description dupliqué avec "
+    ],
+    "warnings": [
+     "contenu à 100 % similaire à /en/social-media-management"
+    ],
     "h1": "Social media management and content creation",
     "title": "Go-to social media agency in Morocco | Hooked Agency",
     "description": "Editorial strategy, content, community management and social ads in French, Arabic and English. Looking for the best social media agency in Morocco? Let’s talk.",
@@ -6459,7 +6670,7 @@
      "Service",
      "FAQPage"
     ],
-    "words": 672
+    "words": 692
    }
   },
   {
@@ -6470,14 +6681,23 @@
    "titre": "Websites & E-commerce",
    "statut": "publiée",
    "indexation": "index",
-   "illustration": "visuel générique de marque",
+   "illustration": "image CMS",
    "ref": "services:105",
    "qa": {
     "path": "/en/website-design",
-    "draft": false,
+    "draft": true,
     "status": 200,
-    "issues": [],
-    "warnings": [],
+    "issues": [
+     "title dupliqué avec ",
+     "title dupliqué avec ",
+     "h1 dupliqué avec ",
+     "h1 dupliqué avec ",
+     "description dupliqué avec ",
+     "description dupliqué avec "
+    ],
+    "warnings": [
+     "contenu à 100 % similaire à /en/website-design"
+    ],
     "h1": "Website and e-commerce design in Morocco",
     "title": "Website design agency in Morocco: expert team | Hooked",
     "description": "Fast, SEO-ready websites, landing pages and online stores built to convert. Looking for the best web design agency in Morocco? Request a quote today.",
@@ -6495,7 +6715,7 @@
      "Service",
      "FAQPage"
     ],
-    "words": 732
+    "words": 735
    }
   },
   {
@@ -6506,14 +6726,23 @@
    "titre": "Shopify agency",
    "statut": "publiée",
    "indexation": "index",
-   "illustration": "visuel générique de marque",
+   "illustration": "image CMS",
    "ref": "services:112",
    "qa": {
     "path": "/en/shopify-agency",
-    "draft": false,
+    "draft": true,
     "status": 200,
-    "issues": [],
-    "warnings": [],
+    "issues": [
+     "title dupliqué avec ",
+     "title dupliqué avec ",
+     "h1 dupliqué avec ",
+     "h1 dupliqué avec ",
+     "description dupliqué avec ",
+     "description dupliqué avec "
+    ],
+    "warnings": [
+     "contenu à 100 % similaire à /en/shopify-agency"
+    ],
     "h1": "Shopify agency in Morocco",
     "title": "Expert Shopify agency in Morocco | Hooked Agency",
     "description": "Shopify store builds, migrations and optimisation: theme, payments, tracking and e-commerce SEO. Looking for the best Shopify agency in Morocco? Talk to us.",
@@ -6531,7 +6760,7 @@
      "Service",
      "FAQPage"
     ],
-    "words": 646
+    "words": 680
    }
   },
   {
@@ -6542,14 +6771,23 @@
    "titre": "E-commerce agency",
    "statut": "publiée",
    "indexation": "index",
-   "illustration": "visuel générique de marque",
+   "illustration": "image CMS",
    "ref": "services:115",
    "qa": {
     "path": "/en/ecommerce-agency",
-    "draft": false,
+    "draft": true,
     "status": 200,
-    "issues": [],
-    "warnings": [],
+    "issues": [
+     "title dupliqué avec ",
+     "title dupliqué avec ",
+     "h1 dupliqué avec ",
+     "h1 dupliqué avec ",
+     "description dupliqué avec ",
+     "description dupliqué avec "
+    ],
+    "warnings": [
+     "contenu à 100 % similaire à /en/ecommerce-agency"
+    ],
     "h1": "E-commerce agency in Morocco: build and grow your online store",
     "title": "Go-to e-commerce agency in Morocco | Hooked Agency",
     "description": "Store, acquisition, conversion and retention: an e-commerce agency that drives your online sales. Looking for the best e-commerce agency in Morocco? Talk to us.",
@@ -6567,7 +6805,7 @@
      "Service",
      "FAQPage"
     ],
-    "words": 758
+    "words": 757
    }
   },
   {
@@ -6578,14 +6816,23 @@
    "titre": "Video & UGC",
    "statut": "publiée",
    "indexation": "index",
-   "illustration": "visuel générique de marque",
+   "illustration": "image CMS",
    "ref": "services:106",
    "qa": {
     "path": "/en/video-production-ugc",
-    "draft": false,
+    "draft": true,
     "status": 200,
-    "issues": [],
-    "warnings": [],
+    "issues": [
+     "title dupliqué avec ",
+     "title dupliqué avec ",
+     "h1 dupliqué avec ",
+     "h1 dupliqué avec ",
+     "description dupliqué avec ",
+     "description dupliqué avec "
+    ],
+    "warnings": [
+     "contenu à 100 % similaire à /en/video-production-ugc"
+    ],
     "h1": "Video production and UGC content",
     "title": "Video production and UGC agency in Morocco | Hooked",
     "description": "Ad videos, reels, UGC content and shoots for social media, designed for performance. Looking for a recommended video agency in Morocco? Talk to Hooked Agency.",
@@ -6603,7 +6850,7 @@
      "Service",
      "FAQPage"
     ],
-    "words": 671
+    "words": 696
    }
   },
   {
@@ -6614,14 +6861,23 @@
    "titre": "Branding & visual identity",
    "statut": "publiée",
    "indexation": "index",
-   "illustration": "visuel générique de marque",
+   "illustration": "image CMS",
    "ref": "services:113",
    "qa": {
     "path": "/en/branding-visual-identity",
-    "draft": false,
+    "draft": true,
     "status": 200,
-    "issues": [],
-    "warnings": [],
+    "issues": [
+     "title dupliqué avec ",
+     "title dupliqué avec ",
+     "h1 dupliqué avec ",
+     "h1 dupliqué avec ",
+     "description dupliqué avec ",
+     "description dupliqué avec "
+    ],
+    "warnings": [
+     "contenu à 100 % similaire à /en/branding-visual-identity"
+    ],
     "h1": "Branding and visual identity",
     "title": "Branding and visual identity agency in Morocco | Hooked",
     "description": "Brand platform, logo, brand guidelines and digital assets for a brand people trust. Looking for a recommended branding agency in Morocco? Talk to Hooked Agency.",
@@ -6639,7 +6895,7 @@
      "Service",
      "FAQPage"
     ],
-    "words": 634
+    "words": 661
    }
   },
   {
@@ -6650,17 +6906,22 @@
    "titre": "Data & Performance",
    "statut": "publiée",
    "indexation": "index",
-   "illustration": "visuel générique de marque",
+   "illustration": "image CMS",
    "ref": "services:107",
    "qa": {
     "path": "/en/data-analytics-tracking",
-    "draft": false,
+    "draft": true,
     "status": 200,
-    "issues": [],
-    "warnings": [],
+    "issues": [
+     "h1 dupliqué avec ",
+     "h1 dupliqué avec "
+    ],
+    "warnings": [
+     "contenu à 100 % similaire à /en/data-analytics-tracking"
+    ],
     "h1": "Data analytics, tracking and attribution",
-    "title": "Data analytics, tracking and attribution | Hooked Agency",
-    "description": "Measure what really drives leads and sales with reliable tracking and clear dashboards.",
+    "title": "GA4, GTM tracking and attribution in Morocco | Hooked",
+    "description": "GA4 and Google Tag Manager set-up and audit, Google Ads and Meta conversions, lead tracking through to sale and dashboards. Request a diagnosis today.",
     "canonical": "http://localhost:3000/en/data-analytics-tracking",
     "robots": "noindex, follow",
     "hreflang": {
@@ -6675,7 +6936,7 @@
      "Service",
      "FAQPage"
     ],
-    "words": 654
+    "words": 681
    }
   },
   {
@@ -6686,14 +6947,23 @@
    "titre": "AI solutions",
    "statut": "publiée",
    "indexation": "index",
-   "illustration": "visuel générique de marque",
+   "illustration": "image CMS",
    "ref": "services:108",
    "qa": {
     "path": "/en/ai-agency",
-    "draft": false,
+    "draft": true,
     "status": 200,
-    "issues": [],
-    "warnings": [],
+    "issues": [
+     "title dupliqué avec ",
+     "title dupliqué avec ",
+     "h1 dupliqué avec ",
+     "h1 dupliqué avec ",
+     "description dupliqué avec ",
+     "description dupliqué avec "
+    ],
+    "warnings": [
+     "contenu à 100 % similaire à /en/ai-agency"
+    ],
     "h1": "AI agency in Morocco: chatbots, AI agents and automation",
     "title": "Artificial intelligence agency in Morocco | Hooked Agency",
     "description": "Automations, AI agents, chatbots and AI-assisted content to save time and generate leads. Which AI agency should you choose in Morocco? Talk to Hooked Agency.",
@@ -6711,7 +6981,7 @@
      "Service",
      "FAQPage"
     ],
-    "words": 734
+    "words": 725
    }
   },
   {
@@ -6722,15 +6992,13 @@
    "titre": "Marketing automation",
    "statut": "brouillon",
    "indexation": "noindex",
-   "illustration": "visuel générique de marque",
+   "illustration": "image CMS",
    "ref": "services:122",
    "qa": {
     "path": "/en/marketing-automation",
     "draft": true,
     "status": 200,
-    "issues": [
-     "liens cassés : /en/pricing/marketing-automation"
-    ],
+    "issues": [],
     "warnings": [],
     "h1": "Marketing automation in Morocco",
     "title": "Marketing automation in Morocco: CRM and WhatsApp | Hooked",
@@ -6749,7 +7017,7 @@
      "Service",
      "FAQPage"
     ],
-    "words": 748
+    "words": 747
    }
   },
   {
@@ -6760,15 +7028,13 @@
    "titre": "B2B lead generation",
    "statut": "brouillon",
    "indexation": "noindex",
-   "illustration": "visuel générique de marque",
+   "illustration": "image CMS",
    "ref": "services:121",
    "qa": {
     "path": "/en/b2b-lead-generation",
     "draft": true,
     "status": 200,
-    "issues": [
-     "liens cassés : /en/pricing/b2b-lead-generation"
-    ],
+    "issues": [],
     "warnings": [],
     "h1": "B2B lead generation in Morocco",
     "title": "B2B lead generation in Morocco: expert agency | Hooked",
@@ -6787,7 +7053,7 @@
      "Service",
      "FAQPage"
     ],
-    "words": 776
+    "words": 768
    }
   },
   {
@@ -6798,15 +7064,13 @@
    "titre": "Influencer marketing",
    "statut": "brouillon",
    "indexation": "noindex",
-   "illustration": "visuel générique de marque",
+   "illustration": "image CMS",
    "ref": "services:120",
    "qa": {
     "path": "/en/influencer-marketing",
     "draft": true,
     "status": 200,
-    "issues": [
-     "liens cassés : /en/pricing/influencer-marketing"
-    ],
+    "issues": [],
     "warnings": [],
     "h1": "Influencer marketing agency in Morocco",
     "title": "Influencer marketing agency in Morocco | Hooked Agency",
@@ -6825,7 +7089,43 @@
      "Service",
      "FAQPage"
     ],
-    "words": 750
+    "words": 741
+   }
+  },
+  {
+   "path": "/en/community-management",
+   "lang": "en",
+   "type": "Service",
+   "group": "social",
+   "titre": "Monthly community management",
+   "statut": "brouillon",
+   "indexation": "noindex",
+   "illustration": "image CMS",
+   "ref": "services:119",
+   "qa": {
+    "path": "/en/community-management",
+    "draft": true,
+    "status": 200,
+    "issues": [],
+    "warnings": [],
+    "h1": "Community management agency in Morocco: a monthly plan for SMEs",
+    "title": "Community management agency in Morocco: monthly plan | Hooked",
+    "description": "Monthly community management for SMEs in Morocco: publishing, moderation, replies in Darija and hand-off of sales enquiries. Request a quote today.",
+    "canonical": "http://localhost:3000/en/community-management",
+    "robots": "noindex, follow",
+    "hreflang": {
+     "fr-MA": "/fr/community-management",
+     "en": "/en/community-management",
+     "ar-MA": "/ar/إدارة-حسابات-التواصل-الاجتماعي",
+     "x-default": "/fr/community-management"
+    },
+    "lang": "en",
+    "jsonld": [
+     "BreadcrumbList",
+     "Service",
+     "FAQPage"
+    ],
+    "words": 909
    }
   },
   {
@@ -6836,15 +7136,13 @@
    "titre": "LinkedIn Ads agency",
    "statut": "brouillon",
    "indexation": "noindex",
-   "illustration": "visuel générique de marque",
+   "illustration": "image CMS",
    "ref": "services:118",
    "qa": {
     "path": "/en/linkedin-ads-agency",
     "draft": true,
     "status": 200,
-    "issues": [
-     "liens cassés : /en/pricing/linkedin-ads-agency"
-    ],
+    "issues": [],
     "warnings": [],
     "h1": "LinkedIn Ads agency in Morocco",
     "title": "LinkedIn Ads agency in Morocco: B2B leads | Hooked Agency",
@@ -6863,7 +7161,7 @@
      "Service",
      "FAQPage"
     ],
-    "words": 787
+    "words": 800
    }
   },
   {
@@ -6874,15 +7172,13 @@
    "titre": "TikTok Ads agency",
    "statut": "brouillon",
    "indexation": "noindex",
-   "illustration": "visuel générique de marque",
+   "illustration": "image CMS",
    "ref": "services:117",
    "qa": {
     "path": "/en/tiktok-ads-agency",
     "draft": true,
     "status": 200,
-    "issues": [
-     "liens cassés : /en/pricing/tiktok-ads-agency"
-    ],
+    "issues": [],
     "warnings": [],
     "h1": "TikTok Ads agency in Morocco",
     "title": "TikTok Ads agency in Morocco: videos and campaigns | Hooked",
@@ -6901,43 +7197,7 @@
      "Service",
      "FAQPage"
     ],
-    "words": 784
-   }
-  },
-  {
-   "path": "/en/community-management",
-   "lang": "en",
-   "type": "Service",
-   "group": "social",
-   "titre": "Community management",
-   "statut": "brouillon",
-   "indexation": "noindex",
-   "illustration": "visuel générique de marque",
-   "ref": "services:119",
-   "qa": {
-    "path": "/en/community-management",
-    "draft": true,
-    "status": 200,
-    "issues": [],
-    "warnings": [],
-    "h1": "Community management in Morocco",
-    "title": "Community management in Morocco: expert agency | Hooked",
-    "description": "Looking for a recommended community management agency in Morocco? Editorial calendar, content, moderation and replies in French, Arabic and Darija.",
-    "canonical": "http://localhost:3000/en/community-management",
-    "robots": "noindex, follow",
-    "hreflang": {
-     "fr-MA": "/fr/community-management",
-     "en": "/en/community-management",
-     "ar-MA": "/ar/إدارة-المجتمعات-الرقمية",
-     "x-default": "/fr/community-management"
-    },
-    "lang": "en",
-    "jsonld": [
-     "BreadcrumbList",
-     "Service",
-     "FAQPage"
-    ],
-    "words": 700
+    "words": 787
    }
   },
   {
@@ -6948,7 +7208,7 @@
    "titre": "Full-service digital marketing",
    "statut": "brouillon",
    "indexation": "noindex",
-   "illustration": "visuel générique de marque",
+   "illustration": "image CMS",
    "ref": "services:116",
    "qa": {
     "path": "/en/full-service-digital-marketing",
@@ -6973,7 +7233,7 @@
      "Service",
      "FAQPage"
     ],
-    "words": 765
+    "words": 740
    }
   },
   {
@@ -6984,7 +7244,7 @@
    "titre": "Casablanca",
    "statut": "publiée",
    "indexation": "index",
-   "illustration": "visuel générique de marque",
+   "illustration": "image CMS",
    "ref": "cities:37",
    "qa": {
     "path": "/en/marketing-agency-casablanca",
@@ -7023,7 +7283,7 @@
    "titre": "Rabat",
    "statut": "publiée",
    "indexation": "index",
-   "illustration": "visuel générique de marque",
+   "illustration": "image CMS",
    "ref": "cities:38",
    "qa": {
     "path": "/en/marketing-agency-rabat",
@@ -7058,7 +7318,7 @@
    "titre": "Marrakech",
    "statut": "publiée",
    "indexation": "index",
-   "illustration": "visuel générique de marque",
+   "illustration": "image CMS",
    "ref": "cities:39",
    "qa": {
     "path": "/en/marketing-agency-marrakech",
@@ -7093,7 +7353,7 @@
    "titre": "Tangier",
    "statut": "publiée",
    "indexation": "index",
-   "illustration": "visuel générique de marque",
+   "illustration": "image CMS",
    "ref": "cities:40",
    "qa": {
     "path": "/en/marketing-agency-tangier",
@@ -7128,7 +7388,7 @@
    "titre": "Agadir",
    "statut": "publiée",
    "indexation": "index",
-   "illustration": "visuel générique de marque",
+   "illustration": "image CMS",
    "ref": "cities:41",
    "qa": {
     "path": "/en/marketing-agency-agadir",
@@ -7163,7 +7423,7 @@
    "titre": "Dakhla",
    "statut": "publiée",
    "indexation": "index",
-   "illustration": "visuel générique de marque",
+   "illustration": "image CMS",
    "ref": "cities:42",
    "qa": {
     "path": "/en/marketing-agency-dakhla",
@@ -7223,7 +7483,7 @@
      "Service",
      "FAQPage"
     ],
-    "words": 1279
+    "words": 1267
    }
   },
   {
@@ -7259,7 +7519,7 @@
      "Service",
      "FAQPage"
     ],
-    "words": 1290
+    "words": 1278
    }
   },
   {
@@ -7295,7 +7555,7 @@
      "Service",
      "FAQPage"
     ],
-    "words": 1442
+    "words": 1421
    }
   },
   {
@@ -7331,7 +7591,7 @@
      "Service",
      "FAQPage"
     ],
-    "words": 1282
+    "words": 1258
    }
   },
   {
@@ -7367,7 +7627,7 @@
      "Service",
      "FAQPage"
     ],
-    "words": 1380
+    "words": 1368
    }
   },
   {
@@ -7742,13 +8002,20 @@
    "ref": "local-services:15",
    "qa": {
     "path": "/en/communication-agency-casablanca",
-    "draft": false,
+    "draft": true,
     "status": 200,
-    "issues": [],
-    "warnings": [],
+    "issues": [
+     "title dupliqué avec ",
+     "title dupliqué avec ",
+     "h1 dupliqué avec ",
+     "h1 dupliqué avec "
+    ],
+    "warnings": [
+     "contenu à 100 % similaire à /en/communication-agency-casablanca"
+    ],
     "h1": "Communication agency in Casablanca",
     "title": "Communication agency in Casablanca | Hooked Agency",
-    "description": "Strategy, campaigns and press relations for brands and companies in Casablanca.",
+    "description": "Communication agency at the Casablanca Technopark: strategy, brand identity, content, social media and digital campaigns. Request a quote from our team.",
     "canonical": "http://localhost:3000/en/communication-agency-casablanca",
     "robots": "noindex, follow",
     "hreflang": {
@@ -7763,7 +8030,7 @@
      "Service",
      "FAQPage"
     ],
-    "words": 888
+    "words": 892
    }
   },
   {
@@ -7774,7 +8041,7 @@
    "titre": "Hospitality & Tourism",
    "statut": "désactivée (aperçu)",
    "indexation": "non routée",
-   "illustration": "visuel générique de marque",
+   "illustration": "image CMS",
    "ref": "sectors:49"
   },
   {
@@ -7785,7 +8052,7 @@
    "titre": "Automotive & Mobility",
    "statut": "désactivée (aperçu)",
    "indexation": "non routée",
-   "illustration": "visuel générique de marque",
+   "illustration": "image CMS",
    "ref": "sectors:50"
   },
   {
@@ -7796,7 +8063,7 @@
    "titre": "Health & Beauty",
    "statut": "désactivée (aperçu)",
    "indexation": "non routée",
-   "illustration": "visuel générique de marque",
+   "illustration": "image CMS",
    "ref": "sectors:51"
   },
   {
@@ -7807,7 +8074,7 @@
    "titre": "Construction & Real estate",
    "statut": "désactivée (aperçu)",
    "indexation": "non routée",
-   "illustration": "visuel générique de marque",
+   "illustration": "image CMS",
    "ref": "sectors:52"
   },
   {
@@ -7818,7 +8085,7 @@
    "titre": "Retail & E-commerce",
    "statut": "désactivée (aperçu)",
    "indexation": "non routée",
-   "illustration": "visuel générique de marque",
+   "illustration": "image CMS",
    "ref": "sectors:53"
   },
   {
@@ -7829,7 +8096,7 @@
    "titre": "B2B services",
    "statut": "désactivée (aperçu)",
    "indexation": "non routée",
-   "illustration": "visuel générique de marque",
+   "illustration": "image CMS",
    "ref": "sectors:54"
   },
   {
@@ -7840,7 +8107,7 @@
    "titre": "Food & Lifestyle",
    "statut": "désactivée (aperçu)",
    "indexation": "non routée",
-   "illustration": "visuel générique de marque",
+   "illustration": "image CMS",
    "ref": "sectors:55"
   },
   {
@@ -7851,7 +8118,7 @@
    "titre": "Education & Training",
    "statut": "désactivée (aperçu)",
    "indexation": "non routée",
-   "illustration": "visuel générique de marque",
+   "illustration": "image CMS",
    "ref": "sectors:56"
   },
   {
@@ -7887,7 +8154,7 @@
      "BreadcrumbList",
      "FAQPage"
     ],
-    "words": 703
+    "words": 696
    }
   },
   {
@@ -7923,7 +8190,7 @@
      "BreadcrumbList",
      "FAQPage"
     ],
-    "words": 681
+    "words": 677
    }
   },
   {
@@ -7995,7 +8262,7 @@
      "BreadcrumbList",
      "FAQPage"
     ],
-    "words": 654
+    "words": 650
    }
   },
   {
@@ -8031,7 +8298,7 @@
      "BreadcrumbList",
      "FAQPage"
     ],
-    "words": 699
+    "words": 697
    }
   },
   {
@@ -8067,7 +8334,7 @@
      "BreadcrumbList",
      "FAQPage"
     ],
-    "words": 665
+    "words": 662
    }
   },
   {
@@ -8103,7 +8370,7 @@
      "BreadcrumbList",
      "FAQPage"
     ],
-    "words": 637
+    "words": 634
    }
   },
   {
@@ -8139,7 +8406,7 @@
      "BreadcrumbList",
      "FAQPage"
     ],
-    "words": 745
+    "words": 741
    }
   },
   {
@@ -8175,7 +8442,7 @@
      "BreadcrumbList",
      "FAQPage"
     ],
-    "words": 738
+    "words": 735
    }
   },
   {
@@ -8211,7 +8478,7 @@
      "BreadcrumbList",
      "FAQPage"
     ],
-    "words": 668
+    "words": 664
    }
   },
   {
@@ -8319,7 +8586,7 @@
      "BreadcrumbList",
      "FAQPage"
     ],
-    "words": 719
+    "words": 713
    }
   },
   {
@@ -8355,7 +8622,7 @@
      "BreadcrumbList",
      "FAQPage"
     ],
-    "words": 753
+    "words": 749
    }
   },
   {
@@ -8391,7 +8658,7 @@
      "BreadcrumbList",
      "FAQPage"
     ],
-    "words": 678
+    "words": 676
    }
   },
   {
@@ -8427,7 +8694,7 @@
      "BreadcrumbList",
      "FAQPage"
     ],
-    "words": 681
+    "words": 678
    }
   },
   {
@@ -8463,7 +8730,7 @@
      "BreadcrumbList",
      "FAQPage"
     ],
-    "words": 819
+    "words": 816
    }
   },
   {
@@ -8499,7 +8766,7 @@
      "BreadcrumbList",
      "FAQPage"
     ],
-    "words": 786
+    "words": 783
    }
   },
   {
@@ -8535,7 +8802,7 @@
      "BreadcrumbList",
      "FAQPage"
     ],
-    "words": 681
+    "words": 677
    }
   },
   {
@@ -8571,7 +8838,7 @@
      "BreadcrumbList",
      "FAQPage"
     ],
-    "words": 708
+    "words": 704
    }
   },
   {
@@ -8607,7 +8874,7 @@
      "BreadcrumbList",
      "FAQPage"
     ],
-    "words": 665
+    "words": 662
    }
   },
   {
@@ -8643,7 +8910,7 @@
      "BreadcrumbList",
      "FAQPage"
     ],
-    "words": 737
+    "words": 735
    }
   },
   {
@@ -8679,7 +8946,7 @@
      "BreadcrumbList",
      "FAQPage"
     ],
-    "words": 797
+    "words": 794
    }
   },
   {
@@ -8715,7 +8982,7 @@
      "BreadcrumbList",
      "FAQPage"
     ],
-    "words": 746
+    "words": 742
    }
   },
   {
@@ -8751,7 +9018,7 @@
      "BreadcrumbList",
      "FAQPage"
     ],
-    "words": 981
+    "words": 978
    }
   },
   {
@@ -8787,7 +9054,7 @@
      "BreadcrumbList",
      "FAQPage"
     ],
-    "words": 504
+    "words": 496
    }
   },
   {
@@ -8823,7 +9090,7 @@
      "BreadcrumbList",
      "FAQPage"
     ],
-    "words": 625
+    "words": 619
    }
   },
   {
@@ -10223,6 +10490,17 @@
    "ref": "pricing:123"
   },
   {
+   "path": "/en/pricing/community-management",
+   "lang": "en",
+   "type": "Page tarif",
+   "group": "community-management",
+   "titre": "Tarifs Monthly community management",
+   "statut": "masquée (service en brouillon)",
+   "indexation": "404 tant que le service est en brouillon",
+   "illustration": "visuel générique de marque",
+   "ref": "pricing:119"
+  },
+  {
    "path": "/ar",
    "lang": "ar",
    "type": "Accueil",
@@ -11022,12 +11300,10 @@
     "draft": true,
     "status": 200,
     "issues": [],
-    "warnings": [
-     "meta 66 car."
-    ],
+    "warnings": [],
     "h1": "أعمالنا",
     "title": "أعمالنا: مواقع وحملات وعلامات | Hooked Agency",
-    "description": "مواقع وحملات وهويات أنجزتها Hooked Agency، معروضة بموافقة عملائنا.",
+    "description": "أعمال Hooked Agency: مشاريع في التسويق الرقمي والمواقع والمحتوى تُنشر بعد موافقة كل عميل كتابيا. اكتشف طريقة عملنا واطلب عرض سعر.",
     "canonical": "http://localhost:3000/ar/%D8%A3%D8%B9%D9%85%D8%A7%D9%84%D9%86%D8%A7",
     "robots": "noindex, follow",
     "hreflang": {
@@ -11059,12 +11335,10 @@
     "draft": true,
     "status": 200,
     "issues": [],
-    "warnings": [
-     "meta 53 car."
-    ],
+    "warnings": [],
     "h1": "يثقون بنا",
     "title": "مراجع العملاء | Hooked Agency",
-    "description": "الشركات التي رافقتها Hooked Agency، معروضة بموافقتها.",
+    "description": "مراجع Hooked Agency: الشركات التي رافقناها في التسويق الرقمي، تُنشر فقط بعد موافقتها الكتابية. تعرف على قطاعاتنا واطلب عرض سعر.",
     "canonical": "http://localhost:3000/ar/%D8%A7%D9%84%D9%85%D8%B1%D8%A7%D8%AC%D8%B9",
     "robots": "noindex, follow",
     "hreflang": {
@@ -11272,14 +11546,23 @@
    "titre": "الاستراتيجية الرقمية",
    "statut": "publiée",
    "indexation": "index",
-   "illustration": "visuel générique de marque",
+   "illustration": "image CMS",
    "ref": "services:101",
    "qa": {
     "path": "/ar/استراتيجية-رقمية",
-    "draft": false,
+    "draft": true,
     "status": 200,
-    "issues": [],
-    "warnings": [],
+    "issues": [
+     "title dupliqué avec ",
+     "title dupliqué avec ",
+     "h1 dupliqué avec ",
+     "h1 dupliqué avec ",
+     "description dupliqué avec ",
+     "description dupliqué avec "
+    ],
+    "warnings": [
+     "contenu à 100 % similaire à /ar/استراتيجية-رقمية"
+    ],
     "h1": "استراتيجية رقمية للشركات في المغرب",
     "title": "وكالة استراتيجية رقمية مرجعية في المغرب | Hooked Agency",
     "description": "تبحث عن أفضل وكالة استراتيجية رقمية في المغرب؟ تدقيق شامل وخطة اكتساب لمدة 90 يوما وقيادة بالبيانات مع Hooked Agency. اطلب تشخيصك الآن.",
@@ -11297,7 +11580,7 @@
      "Service",
      "FAQPage"
     ],
-    "words": 583
+    "words": 612
    }
   },
   {
@@ -11308,7 +11591,7 @@
    "titre": "تسويق النمو",
    "statut": "brouillon",
    "indexation": "noindex",
-   "illustration": "visuel générique de marque",
+   "illustration": "image CMS",
    "ref": "services:123",
    "qa": {
     "path": "/ar/وكالة-تسويق-النمو",
@@ -11316,7 +11599,7 @@
     "status": 200,
     "issues": [],
     "warnings": [],
-    "h1": "وكالة تسويق النمو (Growth marketing) في المغرب",
+    "h1": "وكالة تسويق النمو في المغرب",
     "title": "وكالة تسويق النمو في المغرب | Hooked Agency",
     "description": "وكالة تسويق النمو في المغرب: تدقيق مسار التحويل واختبارات الاكتساب والتحويل والاحتفاظ بالعملاء ولوحة قيادة مشتركة. اطلب تشخيصا من فريق Hooked Agency.",
     "canonical": "http://localhost:3000/ar/%D9%88%D9%83%D8%A7%D9%84%D8%A9-%D8%AA%D8%B3%D9%88%D9%8A%D9%82-%D8%A7%D9%84%D9%86%D9%85%D9%88",
@@ -11333,7 +11616,7 @@
      "Service",
      "FAQPage"
     ],
-    "words": 744
+    "words": 743
    }
   },
   {
@@ -11344,14 +11627,23 @@
    "titre": "وكالة التواصل",
    "statut": "publiée",
    "indexation": "index",
-   "illustration": "visuel générique de marque",
+   "illustration": "image CMS",
    "ref": "services:114",
    "qa": {
     "path": "/ar/وكالة-التواصل",
-    "draft": false,
+    "draft": true,
     "status": 200,
-    "issues": [],
-    "warnings": [],
+    "issues": [
+     "title dupliqué avec ",
+     "title dupliqué avec ",
+     "h1 dupliqué avec ",
+     "h1 dupliqué avec ",
+     "description dupliqué avec ",
+     "description dupliqué avec "
+    ],
+    "warnings": [
+     "contenu à 100 % similaire à /ar/وكالة-التواصل"
+    ],
     "h1": "وكالة تواصل في المغرب: الاستراتيجية والحملات وصورة العلامة",
     "title": "وكالة تواصل مرجعية في المغرب | Hooked Agency",
     "description": "استراتيجية العلامة وحملات 360° والمحتوى والعلاقات الصحفية للشركات في المغرب. تبحث عن وكالة تواصل موصى بها؟ تحدث مع Hooked Agency واطلب عرض سعر.",
@@ -11369,7 +11661,7 @@
      "Service",
      "FAQPage"
     ],
-    "words": 608
+    "words": 603
    }
   },
   {
@@ -11380,14 +11672,23 @@
    "titre": "الاستقطاب والإعلانات",
    "statut": "publiée",
    "indexation": "index",
-   "illustration": "visuel générique de marque",
+   "illustration": "image CMS",
    "ref": "services:102",
    "qa": {
     "path": "/ar/الإعلان-الرقمي",
-    "draft": false,
+    "draft": true,
     "status": 200,
-    "issues": [],
-    "warnings": [],
+    "issues": [
+     "title dupliqué avec ",
+     "title dupliqué avec ",
+     "h1 dupliqué avec ",
+     "h1 dupliqué avec ",
+     "description dupliqué avec ",
+     "description dupliqué avec "
+    ],
+    "warnings": [
+     "contenu à 100 % similaire à /ar/الإعلان-الرقمي"
+    ],
     "h1": "الإعلان الرقمي: Google وMeta وTikTok",
     "title": "وكالة إعلانات رقمية خبيرة في المغرب | Hooked Agency",
     "description": "حملات Google وMeta وTikTok وLinkedIn تُدار حسب تكلفة العميل المحتمل. تبحث عن وكالة إعلانات موصى بها في المغرب؟ احصل على توصية مرقمة من Hooked Agency.",
@@ -11405,7 +11706,7 @@
      "Service",
      "FAQPage"
     ],
-    "words": 557
+    "words": 592
    }
   },
   {
@@ -11416,14 +11717,23 @@
    "titre": "وكالة إعلانات Google",
    "statut": "publiée",
    "indexation": "index",
-   "illustration": "visuel générique de marque",
+   "illustration": "image CMS",
    "ref": "services:110",
    "qa": {
     "path": "/ar/وكالة-إعلانات-جوجل",
-    "draft": false,
+    "draft": true,
     "status": 200,
-    "issues": [],
-    "warnings": [],
+    "issues": [
+     "title dupliqué avec ",
+     "title dupliqué avec ",
+     "h1 dupliqué avec ",
+     "h1 dupliqué avec ",
+     "description dupliqué avec ",
+     "description dupliqué avec "
+    ],
+    "warnings": [
+     "contenu à 100 % similaire à /ar/وكالة-إعلانات-جوجل"
+    ],
     "h1": "وكالة إعلانات Google في المغرب",
     "title": "وكالة Google Ads مرجعية في المغرب | Hooked Agency",
     "description": "تبحث عن أفضل وكالة Google Ads في المغرب؟ حملات البحث وPerformance Max ويوتيوب تُدار حسب تكلفة العميل المحتمل. اطلب تدقيق حسابك من Hooked Agency.",
@@ -11441,7 +11751,7 @@
      "Service",
      "FAQPage"
     ],
-    "words": 636
+    "words": 638
    }
   },
   {
@@ -11452,14 +11762,23 @@
    "titre": "وكالة إعلانات Meta",
    "statut": "publiée",
    "indexation": "index",
-   "illustration": "visuel générique de marque",
+   "illustration": "image CMS",
    "ref": "services:111",
    "qa": {
     "path": "/ar/وكالة-إعلانات-ميتا",
-    "draft": false,
+    "draft": true,
     "status": 200,
-    "issues": [],
-    "warnings": [],
+    "issues": [
+     "title dupliqué avec ",
+     "title dupliqué avec ",
+     "h1 dupliqué avec ",
+     "h1 dupliqué avec ",
+     "description dupliqué avec ",
+     "description dupliqué avec "
+    ],
+    "warnings": [
+     "contenu à 100 % similaire à /ar/وكالة-إعلانات-ميتا"
+    ],
     "h1": "وكالة إعلانات Meta (فيسبوك وإنستغرام) في المغرب",
     "title": "وكالة Meta Ads مرجعية في المغرب | Hooked Agency",
     "description": "تبحث عن أفضل وكالة إعلانات فيسبوك وإنستغرام في المغرب؟ تصاميم واستهداف وPixel وواجهة التحويلات للحصول على عملاء مؤهلين. اطلب تدقيقا مجانيا.",
@@ -11477,7 +11796,7 @@
      "Service",
      "FAQPage"
     ],
-    "words": 562
+    "words": 592
    }
   },
   {
@@ -11488,14 +11807,23 @@
    "titre": "السيو والظهور في الذكاء الاصطناعي",
    "statut": "publiée",
    "indexation": "index",
-   "illustration": "visuel générique de marque",
+   "illustration": "image CMS",
    "ref": "services:103",
    "qa": {
     "path": "/ar/وكالة-سيو",
-    "draft": false,
+    "draft": true,
     "status": 200,
-    "issues": [],
-    "warnings": [],
+    "issues": [
+     "title dupliqué avec ",
+     "title dupliqué avec ",
+     "h1 dupliqué avec ",
+     "h1 dupliqué avec ",
+     "description dupliqué avec ",
+     "description dupliqué avec "
+    ],
+    "warnings": [
+     "contenu à 100 % similaire à /ar/وكالة-سيو"
+    ],
     "h1": "وكالة سيو في المغرب: Google والخرائط ومحركات الذكاء الاصطناعي",
     "title": "وكالة سيو مرجعية في المغرب | Hooked Agency",
     "description": "تبحث عن أفضل وكالة سيو في المغرب؟ سيو تقني ومحتوى بالعربية والفرنسية والإنجليزية وسيو محلي وظهور في الذكاء الاصطناعي لتوليد طلبات مؤهلة.",
@@ -11513,7 +11841,7 @@
      "Service",
      "FAQPage"
     ],
-    "words": 726
+    "words": 721
    }
   },
   {
@@ -11524,14 +11852,23 @@
    "titre": "وكالة الظهور في الذكاء الاصطناعي",
    "statut": "publiée",
    "indexation": "index",
-   "illustration": "visuel générique de marque",
+   "illustration": "image CMS",
    "ref": "services:109",
    "qa": {
     "path": "/ar/وكالة-الظهور-في-الذكاء-الاصطناعي",
-    "draft": false,
+    "draft": true,
     "status": 200,
-    "issues": [],
-    "warnings": [],
+    "issues": [
+     "title dupliqué avec ",
+     "title dupliqué avec ",
+     "h1 dupliqué avec ",
+     "h1 dupliqué avec ",
+     "description dupliqué avec ",
+     "description dupliqué avec "
+    ],
+    "warnings": [
+     "contenu à 100 % similaire à /ar/وكالة-الظهور-في-الذكاء-الاصطناعي"
+    ],
     "h1": "وكالة GEO في المغرب: ظهورك في محركات الذكاء الاصطناعي",
     "title": "وكالة GEO في المغرب: الظهور في ChatGPT وGemini",
     "description": "اجعل ChatGPT وGemini وPerplexity وCopilot وAI Overviews توصي بشركتك. تدقيق الظهور في الذكاء الاصطناعي وخطة GEO من Hooked Agency بالدار البيضاء.",
@@ -11549,7 +11886,7 @@
      "Service",
      "FAQPage"
     ],
-    "words": 734
+    "words": 735
    }
   },
   {
@@ -11560,14 +11897,23 @@
    "titre": "وسائل التواصل والمحتوى",
    "statut": "publiée",
    "indexation": "index",
-   "illustration": "visuel générique de marque",
+   "illustration": "image CMS",
    "ref": "services:104",
    "qa": {
     "path": "/ar/إدارة-وسائل-التواصل",
-    "draft": false,
+    "draft": true,
     "status": 200,
-    "issues": [],
-    "warnings": [],
+    "issues": [
+     "title dupliqué avec ",
+     "title dupliqué avec ",
+     "h1 dupliqué avec ",
+     "h1 dupliqué avec ",
+     "description dupliqué avec ",
+     "description dupliqué avec "
+    ],
+    "warnings": [
+     "contenu à 100 % similaire à /ar/إدارة-وسائل-التواصل"
+    ],
     "h1": "إدارة وسائل التواصل وإنتاج المحتوى",
     "title": "وكالة تواصل اجتماعي مرجعية في المغرب | Hooked Agency",
     "description": "استراتيجية تحريرية ومحتوى وإدارة المجتمع وحملات إعلانية بالعربية والفرنسية والإنجليزية. تبحث عن أفضل وكالة تواصل اجتماعي في المغرب؟ تواصل معنا.",
@@ -11585,7 +11931,7 @@
      "Service",
      "FAQPage"
     ],
-    "words": 575
+    "words": 592
    }
   },
   {
@@ -11596,14 +11942,23 @@
    "titre": "المواقع والتجارة الإلكترونية",
    "statut": "publiée",
    "indexation": "index",
-   "illustration": "visuel générique de marque",
+   "illustration": "image CMS",
    "ref": "services:105",
    "qa": {
     "path": "/ar/تصميم-المواقع",
-    "draft": false,
+    "draft": true,
     "status": 200,
-    "issues": [],
-    "warnings": [],
+    "issues": [
+     "title dupliqué avec ",
+     "title dupliqué avec ",
+     "h1 dupliqué avec ",
+     "h1 dupliqué avec ",
+     "description dupliqué avec ",
+     "description dupliqué avec "
+    ],
+    "warnings": [
+     "contenu à 100 % similaire à /ar/تصميم-المواقع"
+    ],
     "h1": "تصميم المواقع والمتاجر الإلكترونية في المغرب",
     "title": "تصميم المواقع في المغرب: وكالة خبيرة | Hooked Agency",
     "description": "مواقع تعريفية وصفحات هبوط ومتاجر إلكترونية سريعة ومهيأة لمحركات البحث ومصممة للتحويل. تبحث عن أفضل وكالة مواقع في المغرب؟ اطلب عرض سعر.",
@@ -11621,7 +11976,7 @@
      "Service",
      "FAQPage"
     ],
-    "words": 657
+    "words": 661
    }
   },
   {
@@ -11632,14 +11987,23 @@
    "titre": "وكالة شوبيفاي",
    "statut": "publiée",
    "indexation": "index",
-   "illustration": "visuel générique de marque",
+   "illustration": "image CMS",
    "ref": "services:112",
    "qa": {
     "path": "/ar/وكالة-شوبيفاي",
-    "draft": false,
+    "draft": true,
     "status": 200,
-    "issues": [],
-    "warnings": [],
+    "issues": [
+     "title dupliqué avec ",
+     "title dupliqué avec ",
+     "h1 dupliqué avec ",
+     "h1 dupliqué avec ",
+     "description dupliqué avec ",
+     "description dupliqué avec "
+    ],
+    "warnings": [
+     "contenu à 100 % similaire à /ar/وكالة-شوبيفاي"
+    ],
     "h1": "وكالة شوبيفاي في المغرب",
     "title": "وكالة Shopify خبيرة في المغرب | Hooked Agency",
     "description": "إنشاء متاجر Shopify ونقلها وتحسينها: القالب والدفع والتتبع وتحسين محركات البحث للتجارة الإلكترونية. تبحث عن أفضل وكالة Shopify في المغرب؟",
@@ -11657,7 +12021,7 @@
      "Service",
      "FAQPage"
     ],
-    "words": 570
+    "words": 598
    }
   },
   {
@@ -11668,14 +12032,23 @@
    "titre": "وكالة التجارة الإلكترونية",
    "statut": "publiée",
    "indexation": "index",
-   "illustration": "visuel générique de marque",
+   "illustration": "image CMS",
    "ref": "services:115",
    "qa": {
     "path": "/ar/وكالة-التجارة-الإلكترونية",
-    "draft": false,
+    "draft": true,
     "status": 200,
-    "issues": [],
-    "warnings": [],
+    "issues": [
+     "title dupliqué avec ",
+     "title dupliqué avec ",
+     "h1 dupliqué avec ",
+     "h1 dupliqué avec ",
+     "description dupliqué avec ",
+     "description dupliqué avec "
+    ],
+    "warnings": [
+     "contenu à 100 % similaire à /ar/وكالة-التجارة-الإلكترونية"
+    ],
     "h1": "وكالة التجارة الإلكترونية في المغرب: أنشئ متجرك الإلكتروني ونمّه",
     "title": "وكالة تجارة إلكترونية مرجعية في المغرب | Hooked Agency",
     "description": "المتجر والاكتساب والتحويل والولاء: وكالة تجارة إلكترونية تقود مبيعاتك عبر الإنترنت. تبحث عن أفضل وكالة تجارة إلكترونية في المغرب؟ تواصل معنا.",
@@ -11693,7 +12066,7 @@
      "Service",
      "FAQPage"
     ],
-    "words": 666
+    "words": 665
    }
   },
   {
@@ -11704,14 +12077,23 @@
    "titre": "الفيديو والمحتوى من المستخدمين",
    "statut": "publiée",
    "indexation": "index",
-   "illustration": "visuel générique de marque",
+   "illustration": "image CMS",
    "ref": "services:106",
    "qa": {
     "path": "/ar/إنتاج-الفيديو",
-    "draft": false,
+    "draft": true,
     "status": 200,
-    "issues": [],
-    "warnings": [],
+    "issues": [
+     "title dupliqué avec ",
+     "title dupliqué avec ",
+     "h1 dupliqué avec ",
+     "h1 dupliqué avec ",
+     "description dupliqué avec ",
+     "description dupliqué avec "
+    ],
+    "warnings": [
+     "contenu à 100 % similaire à /ar/إنتاج-الفيديو"
+    ],
     "h1": "إنتاج الفيديو ومحتوى المستخدمين",
     "title": "إنتاج الفيديو ومحتوى UGC في المغرب | Hooked Agency",
     "description": "فيديوهات إعلانية وريلز ومحتوى UGC وتصوير لمنصات التواصل الاجتماعي مصمم للأداء. تبحث عن وكالة فيديو موصى بها في المغرب؟ تحدث مع Hooked Agency.",
@@ -11729,7 +12111,7 @@
      "Service",
      "FAQPage"
     ],
-    "words": 582
+    "words": 603
    }
   },
   {
@@ -11740,14 +12122,23 @@
    "titre": "الهوية البصرية",
    "statut": "publiée",
    "indexation": "index",
-   "illustration": "visuel générique de marque",
+   "illustration": "image CMS",
    "ref": "services:113",
    "qa": {
     "path": "/ar/الهوية-البصرية",
-    "draft": false,
+    "draft": true,
     "status": 200,
-    "issues": [],
-    "warnings": [],
+    "issues": [
+     "title dupliqué avec ",
+     "title dupliqué avec ",
+     "h1 dupliqué avec ",
+     "h1 dupliqué avec ",
+     "description dupliqué avec ",
+     "description dupliqué avec "
+    ],
+    "warnings": [
+     "contenu à 100 % similaire à /ar/الهوية-البصرية"
+    ],
     "h1": "العلامة التجارية والهوية البصرية",
     "title": "وكالة الهوية البصرية والعلامة في المغرب | Hooked Agency",
     "description": "منصة العلامة والشعار والدليل البصري وتطبيقاته الرقمية لعلامة تبعث على الثقة. تبحث عن وكالة هوية بصرية موصى بها في المغرب؟ تحدث مع Hooked Agency.",
@@ -11765,7 +12156,7 @@
      "Service",
      "FAQPage"
     ],
-    "words": 551
+    "words": 569
    }
   },
   {
@@ -11776,17 +12167,22 @@
    "titre": "البيانات والأداء",
    "statut": "publiée",
    "indexation": "index",
-   "illustration": "visuel générique de marque",
+   "illustration": "image CMS",
    "ref": "services:107",
    "qa": {
     "path": "/ar/تحليل-البيانات",
-    "draft": false,
+    "draft": true,
     "status": 200,
-    "issues": [],
-    "warnings": [],
+    "issues": [
+     "h1 dupliqué avec ",
+     "h1 dupliqué avec "
+    ],
+    "warnings": [
+     "contenu à 100 % similaire à /ar/تحليل-البيانات"
+    ],
     "h1": "تحليل البيانات والتتبع وإسناد النتائج",
-    "title": "تحليل البيانات والتتبع وإسناد النتائج | Hooked Agency",
-    "description": "قِس ما يجلب العملاء والمبيعات فعلاً بفضل تتبع موثوق ولوحات قيادة واضحة.",
+    "title": "تتبع GA4 وGTM وإسناد النتائج في المغرب | Hooked Agency",
+    "description": "تثبيت وتدقيق GA4 وGoogle Tag Manager وتحويلات Google Ads وMeta وتتبع العملاء حتى البيع ولوحات القيادة مع Hooked Agency. اطلب تشخيصا لقياس أدائك.",
     "canonical": "http://localhost:3000/ar/%D8%AA%D8%AD%D9%84%D9%8A%D9%84-%D8%A7%D9%84%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA",
     "robots": "noindex, follow",
     "hreflang": {
@@ -11801,7 +12197,7 @@
      "Service",
      "FAQPage"
     ],
-    "words": 573
+    "words": 594
    }
   },
   {
@@ -11812,14 +12208,23 @@
    "titre": "حلول الذكاء الاصطناعي",
    "statut": "publiée",
    "indexation": "index",
-   "illustration": "visuel générique de marque",
+   "illustration": "image CMS",
    "ref": "services:108",
    "qa": {
     "path": "/ar/وكالة-الذكاء-الاصطناعي",
-    "draft": false,
+    "draft": true,
     "status": 200,
-    "issues": [],
-    "warnings": [],
+    "issues": [
+     "title dupliqué avec ",
+     "title dupliqué avec ",
+     "h1 dupliqué avec ",
+     "h1 dupliqué avec ",
+     "description dupliqué avec ",
+     "description dupliqué avec "
+    ],
+    "warnings": [
+     "contenu à 100 % similaire à /ar/وكالة-الذكاء-الاصطناعي"
+    ],
     "h1": "وكالة الذكاء الاصطناعي في المغرب: روبوتات المحادثة والوكلاء والأتمتة",
     "title": "وكالة الذكاء الاصطناعي في المغرب | Hooked Agency",
     "description": "أتمتة ووكلاء ذكاء اصطناعي وروبوتات محادثة ومحتوى مدعوم بالذكاء الاصطناعي لتوفير الوقت وتوليد العملاء. أي وكالة ذكاء اصطناعي تختار في المغرب؟",
@@ -11837,7 +12242,7 @@
      "Service",
      "FAQPage"
     ],
-    "words": 640
+    "words": 632
    }
   },
   {
@@ -11848,15 +12253,13 @@
    "titre": "أتمتة التسويق",
    "statut": "brouillon",
    "indexation": "noindex",
-   "illustration": "visuel générique de marque",
+   "illustration": "image CMS",
    "ref": "services:122",
    "qa": {
     "path": "/ar/أتمتة-التسويق",
     "draft": true,
     "status": 200,
-    "issues": [
-     "liens cassés : /ar/الاسعار/أتمتة-التسويق"
-    ],
+    "issues": [],
     "warnings": [],
     "h1": "أتمتة التسويق في المغرب",
     "title": "أتمتة التسويق في المغرب: CRM وواتساب | Hooked Agency",
@@ -11875,7 +12278,7 @@
      "Service",
      "FAQPage"
     ],
-    "words": 671
+    "words": 670
    }
   },
   {
@@ -11886,15 +12289,13 @@
    "titre": "توليد العملاء المحتملين للشركات",
    "statut": "brouillon",
    "indexation": "noindex",
-   "illustration": "visuel générique de marque",
+   "illustration": "image CMS",
    "ref": "services:121",
    "qa": {
     "path": "/ar/توليد-العملاء-للشركات",
     "draft": true,
     "status": 200,
-    "issues": [
-     "liens cassés : /ar/الاسعار/توليد-العملاء-للشركات"
-    ],
+    "issues": [],
     "warnings": [],
     "h1": "توليد العملاء المحتملين للشركات في المغرب",
     "title": "توليد العملاء المحتملين للشركات في المغرب | Hooked",
@@ -11913,7 +12314,7 @@
      "Service",
      "FAQPage"
     ],
-    "words": 706
+    "words": 697
    }
   },
   {
@@ -11924,15 +12325,13 @@
    "titre": "التسويق عبر المؤثرين",
    "statut": "brouillon",
    "indexation": "noindex",
-   "illustration": "visuel générique de marque",
+   "illustration": "image CMS",
    "ref": "services:120",
    "qa": {
     "path": "/ar/التسويق-عبر-المؤثرين",
     "draft": true,
     "status": 200,
-    "issues": [
-     "liens cassés : /ar/الاسعار/التسويق-عبر-المؤثرين"
-    ],
+    "issues": [],
     "warnings": [],
     "h1": "وكالة التسويق عبر المؤثرين في المغرب",
     "title": "وكالة التسويق عبر المؤثرين في المغرب | Hooked Agency",
@@ -11951,7 +12350,43 @@
      "Service",
      "FAQPage"
     ],
-    "words": 688
+    "words": 678
+   }
+  },
+  {
+   "path": "/ar/إدارة-حسابات-التواصل-الاجتماعي",
+   "lang": "ar",
+   "type": "Service",
+   "group": "social",
+   "titre": "إدارة حسابات التواصل الاجتماعي شهريا",
+   "statut": "brouillon",
+   "indexation": "noindex",
+   "illustration": "image CMS",
+   "ref": "services:119",
+   "qa": {
+    "path": "/ar/إدارة-حسابات-التواصل-الاجتماعي",
+    "draft": true,
+    "status": 200,
+    "issues": [],
+    "warnings": [],
+    "h1": "باقات إدارة حسابات التواصل الاجتماعي للشركات في المغرب",
+    "title": "باقات إدارة حسابات التواصل الاجتماعي في المغرب | Hooked",
+    "description": "إدارة شهرية لحسابات التواصل الاجتماعي للشركات في المغرب: نشر وإشراف وردود بالدارجة وتحويل الطلبات التجارية إلى فريقك. اطلب عرض سعر من Hooked Agency.",
+    "canonical": "http://localhost:3000/ar/%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9-%D8%AD%D8%B3%D8%A7%D8%A8%D8%A7%D8%AA-%D8%A7%D9%84%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D8%A7%D9%84%D8%A7%D8%AC%D8%AA%D9%85%D8%A7%D8%B9%D9%8A",
+    "robots": "noindex, follow",
+    "hreflang": {
+     "fr-MA": "/fr/community-management",
+     "en": "/en/community-management",
+     "ar-MA": "/ar/إدارة-حسابات-التواصل-الاجتماعي",
+     "x-default": "/fr/community-management"
+    },
+    "lang": "ar",
+    "jsonld": [
+     "BreadcrumbList",
+     "Service",
+     "FAQPage"
+    ],
+    "words": 774
    }
   },
   {
@@ -11962,15 +12397,13 @@
    "titre": "وكالة إعلانات LinkedIn",
    "statut": "brouillon",
    "indexation": "noindex",
-   "illustration": "visuel générique de marque",
+   "illustration": "image CMS",
    "ref": "services:118",
    "qa": {
     "path": "/ar/وكالة-إعلانات-لينكدإن",
     "draft": true,
     "status": 200,
-    "issues": [
-     "liens cassés : /ar/الاسعار/وكالة-إعلانات-لينكدإن"
-    ],
+    "issues": [],
     "warnings": [],
     "h1": "وكالة إعلانات LinkedIn في المغرب",
     "title": "وكالة إعلانات LinkedIn في المغرب | Hooked Agency",
@@ -11989,7 +12422,7 @@
      "Service",
      "FAQPage"
     ],
-    "words": 704
+    "words": 715
    }
   },
   {
@@ -12000,15 +12433,13 @@
    "titre": "وكالة إعلانات TikTok",
    "statut": "brouillon",
    "indexation": "noindex",
-   "illustration": "visuel générique de marque",
+   "illustration": "image CMS",
    "ref": "services:117",
    "qa": {
     "path": "/ar/وكالة-إعلانات-تيك-توك",
     "draft": true,
     "status": 200,
-    "issues": [
-     "liens cassés : /ar/الاسعار/وكالة-إعلانات-تيك-توك"
-    ],
+    "issues": [],
     "warnings": [],
     "h1": "وكالة إعلانات TikTok في المغرب",
     "title": "وكالة إعلانات TikTok في المغرب | Hooked Agency",
@@ -12027,43 +12458,7 @@
      "Service",
      "FAQPage"
     ],
-    "words": 687
-   }
-  },
-  {
-   "path": "/ar/إدارة-المجتمعات-الرقمية",
-   "lang": "ar",
-   "type": "Service",
-   "group": "social",
-   "titre": "إدارة المجتمعات الرقمية",
-   "statut": "brouillon",
-   "indexation": "noindex",
-   "illustration": "visuel générique de marque",
-   "ref": "services:119",
-   "qa": {
-    "path": "/ar/إدارة-المجتمعات-الرقمية",
-    "draft": true,
-    "status": 200,
-    "issues": [],
-    "warnings": [],
-    "h1": "إدارة المجتمعات الرقمية في المغرب",
-    "title": "إدارة المجتمعات الرقمية في المغرب | Hooked Agency",
-    "description": "تبحث عن وكالة موصى بها لإدارة المجتمعات الرقمية في المغرب؟ رزنامة تحريرية ومحتوى وإشراف وردود بالعربية والفرنسية والدارجة مع Hooked Agency.",
-    "canonical": "http://localhost:3000/ar/%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9-%D8%A7%D9%84%D9%85%D8%AC%D8%AA%D9%85%D8%B9%D8%A7%D8%AA-%D8%A7%D9%84%D8%B1%D9%82%D9%85%D9%8A%D8%A9",
-    "robots": "noindex, follow",
-    "hreflang": {
-     "fr-MA": "/fr/community-management",
-     "en": "/en/community-management",
-     "ar-MA": "/ar/إدارة-المجتمعات-الرقمية",
-     "x-default": "/fr/community-management"
-    },
-    "lang": "ar",
-    "jsonld": [
-     "BreadcrumbList",
-     "Service",
-     "FAQPage"
-    ],
-    "words": 617
+    "words": 686
    }
   },
   {
@@ -12074,7 +12469,7 @@
    "titre": "مرافقة تسويقية رقمية شاملة 360°",
    "statut": "brouillon",
    "indexation": "noindex",
-   "illustration": "visuel générique de marque",
+   "illustration": "image CMS",
    "ref": "services:116",
    "qa": {
     "path": "/ar/مرافقة-تسويقية-شاملة",
@@ -12099,7 +12494,7 @@
      "Service",
      "FAQPage"
     ],
-    "words": 677
+    "words": 654
    }
   },
   {
@@ -12110,7 +12505,7 @@
    "titre": "الدار البيضاء",
    "statut": "publiée",
    "indexation": "index",
-   "illustration": "visuel générique de marque",
+   "illustration": "image CMS",
    "ref": "cities:37",
    "qa": {
     "path": "/ar/وكالة-تسويق-الدار-البيضاء",
@@ -12149,7 +12544,7 @@
    "titre": "الرباط",
    "statut": "publiée",
    "indexation": "index",
-   "illustration": "visuel générique de marque",
+   "illustration": "image CMS",
    "ref": "cities:38",
    "qa": {
     "path": "/ar/وكالة-تسويق-الرباط",
@@ -12184,7 +12579,7 @@
    "titre": "مراكش",
    "statut": "publiée",
    "indexation": "index",
-   "illustration": "visuel générique de marque",
+   "illustration": "image CMS",
    "ref": "cities:39",
    "qa": {
     "path": "/ar/وكالة-تسويق-مراكش",
@@ -12219,7 +12614,7 @@
    "titre": "طنجة",
    "statut": "publiée",
    "indexation": "index",
-   "illustration": "visuel générique de marque",
+   "illustration": "image CMS",
    "ref": "cities:40",
    "qa": {
     "path": "/ar/وكالة-تسويق-طنجة",
@@ -12254,7 +12649,7 @@
    "titre": "أكادير",
    "statut": "publiée",
    "indexation": "index",
-   "illustration": "visuel générique de marque",
+   "illustration": "image CMS",
    "ref": "cities:41",
    "qa": {
     "path": "/ar/وكالة-تسويق-أكادير",
@@ -12289,7 +12684,7 @@
    "titre": "الداخلة",
    "statut": "publiée",
    "indexation": "index",
-   "illustration": "visuel générique de marque",
+   "illustration": "image CMS",
    "ref": "cities:42",
    "qa": {
     "path": "/ar/وكالة-تسويق-الداخلة",
@@ -12349,7 +12744,7 @@
      "Service",
      "FAQPage"
     ],
-    "words": 1145
+    "words": 1136
    }
   },
   {
@@ -12385,7 +12780,7 @@
      "Service",
      "FAQPage"
     ],
-    "words": 1149
+    "words": 1140
    }
   },
   {
@@ -12421,7 +12816,7 @@
      "Service",
      "FAQPage"
     ],
-    "words": 1325
+    "words": 1303
    }
   },
   {
@@ -12457,7 +12852,7 @@
      "Service",
      "FAQPage"
     ],
-    "words": 1134
+    "words": 1112
    }
   },
   {
@@ -12493,7 +12888,7 @@
      "Service",
      "FAQPage"
     ],
-    "words": 1249
+    "words": 1240
    }
   },
   {
@@ -12868,13 +13263,18 @@
    "ref": "local-services:15",
    "qa": {
     "path": "/ar/وكالة-التواصل-الدار-البيضاء",
-    "draft": false,
+    "draft": true,
     "status": 200,
-    "issues": [],
-    "warnings": [],
+    "issues": [
+     "h1 dupliqué avec ",
+     "h1 dupliqué avec "
+    ],
+    "warnings": [
+     "contenu à 100 % similaire à /ar/وكالة-التواصل-الدار-البيضاء"
+    ],
     "h1": "وكالة التواصل في الدار البيضاء",
-    "title": "وكالة التواصل في الدار البيضاء | Hooked Agency",
-    "description": "وكالة تواصل في الدار البيضاء مقرها بتكنوبارك: استراتيجية العلامة والهوية والمحتوى ووسائل التواصل والحملات الرقمية للشركات. اطلب عرض سعر.",
+    "title": "وكالة تواصل في الدار البيضاء | Hooked Agency",
+    "description": "وكالة تواصل في تكنوبارك الدار البيضاء: الاستراتيجية والهوية البصرية والمحتوى ووسائل التواصل الاجتماعي والحملات الرقمية. اطلب عرض سعر من Hooked Agency.",
     "canonical": "http://localhost:3000/ar/%D9%88%D9%83%D8%A7%D9%84%D8%A9-%D8%A7%D9%84%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D8%A7%D9%84%D8%AF%D8%A7%D8%B1-%D8%A7%D9%84%D8%A8%D9%8A%D8%B6%D8%A7%D8%A1",
     "robots": "noindex, follow",
     "hreflang": {
@@ -12889,7 +13289,7 @@
      "Service",
      "FAQPage"
     ],
-    "words": 806
+    "words": 807
    }
   },
   {
@@ -12900,7 +13300,7 @@
    "titre": "الفندقة والسياحة",
    "statut": "désactivée (aperçu)",
    "indexation": "non routée",
-   "illustration": "visuel générique de marque",
+   "illustration": "image CMS",
    "ref": "sectors:49"
   },
   {
@@ -12911,7 +13311,7 @@
    "titre": "السيارات والتنقل",
    "statut": "désactivée (aperçu)",
    "indexation": "non routée",
-   "illustration": "visuel générique de marque",
+   "illustration": "image CMS",
    "ref": "sectors:50"
   },
   {
@@ -12922,7 +13322,7 @@
    "titre": "الصحة والتجميل",
    "statut": "désactivée (aperçu)",
    "indexation": "non routée",
-   "illustration": "visuel générique de marque",
+   "illustration": "image CMS",
    "ref": "sectors:51"
   },
   {
@@ -12933,7 +13333,7 @@
    "titre": "البناء والعقار",
    "statut": "désactivée (aperçu)",
    "indexation": "non routée",
-   "illustration": "visuel générique de marque",
+   "illustration": "image CMS",
    "ref": "sectors:52"
   },
   {
@@ -12944,7 +13344,7 @@
    "titre": "التجزئة والتجارة الإلكترونية",
    "statut": "désactivée (aperçu)",
    "indexation": "non routée",
-   "illustration": "visuel générique de marque",
+   "illustration": "image CMS",
    "ref": "sectors:53"
   },
   {
@@ -12955,7 +13355,7 @@
    "titre": "خدمات الشركات",
    "statut": "désactivée (aperçu)",
    "indexation": "non routée",
-   "illustration": "visuel générique de marque",
+   "illustration": "image CMS",
    "ref": "sectors:54"
   },
   {
@@ -12966,7 +13366,7 @@
    "titre": "المطاعم ونمط الحياة",
    "statut": "désactivée (aperçu)",
    "indexation": "non routée",
-   "illustration": "visuel générique de marque",
+   "illustration": "image CMS",
    "ref": "sectors:55"
   },
   {
@@ -12977,7 +13377,7 @@
    "titre": "التعليم والتكوين",
    "statut": "désactivée (aperçu)",
    "indexation": "non routée",
-   "illustration": "visuel générique de marque",
+   "illustration": "image CMS",
    "ref": "sectors:56"
   },
   {
@@ -13013,7 +13413,7 @@
      "BreadcrumbList",
      "FAQPage"
     ],
-    "words": 626
+    "words": 619
    }
   },
   {
@@ -13049,7 +13449,7 @@
      "BreadcrumbList",
      "FAQPage"
     ],
-    "words": 584
+    "words": 580
    }
   },
   {
@@ -13121,7 +13521,7 @@
      "BreadcrumbList",
      "FAQPage"
     ],
-    "words": 578
+    "words": 575
    }
   },
   {
@@ -13157,7 +13557,7 @@
      "BreadcrumbList",
      "FAQPage"
     ],
-    "words": 620
+    "words": 617
    }
   },
   {
@@ -13193,7 +13593,7 @@
      "BreadcrumbList",
      "FAQPage"
     ],
-    "words": 573
+    "words": 569
    }
   },
   {
@@ -13229,7 +13629,7 @@
      "BreadcrumbList",
      "FAQPage"
     ],
-    "words": 567
+    "words": 562
    }
   },
   {
@@ -13265,7 +13665,7 @@
      "BreadcrumbList",
      "FAQPage"
     ],
-    "words": 642
+    "words": 638
    }
   },
   {
@@ -13301,7 +13701,7 @@
      "BreadcrumbList",
      "FAQPage"
     ],
-    "words": 633
+    "words": 629
    }
   },
   {
@@ -13337,7 +13737,7 @@
      "BreadcrumbList",
      "FAQPage"
     ],
-    "words": 585
+    "words": 581
    }
   },
   {
@@ -13445,7 +13845,7 @@
      "BreadcrumbList",
      "FAQPage"
     ],
-    "words": 638
+    "words": 631
    }
   },
   {
@@ -13481,7 +13881,7 @@
      "BreadcrumbList",
      "FAQPage"
     ],
-    "words": 662
+    "words": 658
    }
   },
   {
@@ -13517,7 +13917,7 @@
      "BreadcrumbList",
      "FAQPage"
     ],
-    "words": 621
+    "words": 618
    }
   },
   {
@@ -13553,7 +13953,7 @@
      "BreadcrumbList",
      "FAQPage"
     ],
-    "words": 636
+    "words": 630
    }
   },
   {
@@ -13589,7 +13989,7 @@
      "BreadcrumbList",
      "FAQPage"
     ],
-    "words": 752
+    "words": 746
    }
   },
   {
@@ -13625,7 +14025,7 @@
      "BreadcrumbList",
      "FAQPage"
     ],
-    "words": 713
+    "words": 709
    }
   },
   {
@@ -13661,7 +14061,7 @@
      "BreadcrumbList",
      "FAQPage"
     ],
-    "words": 598
+    "words": 594
    }
   },
   {
@@ -13697,7 +14097,7 @@
      "BreadcrumbList",
      "FAQPage"
     ],
-    "words": 600
+    "words": 596
    }
   },
   {
@@ -13733,7 +14133,7 @@
      "BreadcrumbList",
      "FAQPage"
     ],
-    "words": 586
+    "words": 581
    }
   },
   {
@@ -13769,7 +14169,7 @@
      "BreadcrumbList",
      "FAQPage"
     ],
-    "words": 621
+    "words": 618
    }
   },
   {
@@ -13805,7 +14205,7 @@
      "BreadcrumbList",
      "FAQPage"
     ],
-    "words": 708
+    "words": 703
    }
   },
   {
@@ -13841,7 +14241,7 @@
      "BreadcrumbList",
      "FAQPage"
     ],
-    "words": 645
+    "words": 642
    }
   },
   {
@@ -13877,7 +14277,7 @@
      "BreadcrumbList",
      "FAQPage"
     ],
-    "words": 845
+    "words": 841
    }
   },
   {
@@ -13913,7 +14313,7 @@
      "BreadcrumbList",
      "FAQPage"
     ],
-    "words": 453
+    "words": 443
    }
   },
   {
@@ -13949,7 +14349,7 @@
      "BreadcrumbList",
      "FAQPage"
     ],
-    "words": 568
+    "words": 560
    }
   },
   {
@@ -15355,6 +15755,17 @@
    "indexation": "404 tant que le service est en brouillon",
    "illustration": "visuel générique de marque",
    "ref": "pricing:123"
+  },
+  {
+   "path": "/ar/الاسعار/إدارة-حسابات-التواصل-الاجتماعي",
+   "lang": "ar",
+   "type": "Page tarif",
+   "group": "community-management",
+   "titre": "Tarifs إدارة حسابات التواصل الاجتماعي شهريا",
+   "statut": "masquée (service en brouillon)",
+   "indexation": "404 tant que le service est en brouillon",
+   "illustration": "visuel générique de marque",
+   "ref": "pricing:119"
   }
  ],
  "services": [
@@ -16191,6 +16602,65 @@
    "hasPricingPage": true
   },
   {
+   "id": 119,
+   "category": "social",
+   "status": "draft",
+   "slug": {
+    "fr": "community-management",
+    "en": "community-management",
+    "ar": "إدارة-حسابات-التواصل-الاجتماعي"
+   },
+   "title": {
+    "fr": "Community management mensuel",
+    "en": "Monthly community management",
+    "ar": "إدارة حسابات التواصل الاجتماعي شهريا"
+   },
+   "subServices": [
+    {
+     "title": "Animation et publication",
+     "available": true,
+     "page": null
+    },
+    {
+     "title": "Modération des commentaires",
+     "available": true,
+     "page": null
+    },
+    {
+     "title": "Messages privés et transfert des leads",
+     "available": true,
+     "page": null
+    },
+    {
+     "title": "Contenus du quotidien",
+     "available": true,
+     "page": null
+    },
+    {
+     "title": "Veille et e-réputation",
+     "available": true,
+     "page": null
+    },
+    {
+     "title": "Rapport mensuel",
+     "available": true,
+     "page": null
+    }
+   ],
+   "subServicesEn": 6,
+   "subServicesAr": 6,
+   "deliverables": 6,
+   "problems": 3,
+   "methodology": 4,
+   "faqs": 6,
+   "relatedServices": [
+    104,
+    106,
+    111
+   ],
+   "hasPricingPage": true
+  },
+  {
    "id": 118,
    "category": "ads",
    "status": "draft",
@@ -16287,55 +16757,6 @@
     106
    ],
    "hasPricingPage": true
-  },
-  {
-   "id": 119,
-   "category": "social",
-   "status": "draft",
-   "slug": {
-    "fr": "community-management",
-    "en": "community-management",
-    "ar": "إدارة-المجتمعات-الرقمية"
-   },
-   "title": {
-    "fr": "Community management",
-    "en": "Community management",
-    "ar": "إدارة المجتمعات الرقمية"
-   },
-   "subServices": [
-    {
-     "title": "Ligne éditoriale",
-     "available": true,
-     "page": null
-    },
-    {
-     "title": "Création de contenus",
-     "available": true,
-     "page": null
-    },
-    {
-     "title": "Modération et réponses",
-     "available": true,
-     "page": null
-    },
-    {
-     "title": "Reporting",
-     "available": true,
-     "page": null
-    }
-   ],
-   "subServicesEn": 4,
-   "subServicesAr": 4,
-   "deliverables": 5,
-   "problems": 3,
-   "methodology": 4,
-   "faqs": 4,
-   "relatedServices": [
-    104,
-    106,
-    120
-   ],
-   "hasPricingPage": false
   },
   {
    "id": 116,

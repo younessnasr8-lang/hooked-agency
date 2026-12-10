@@ -117,7 +117,7 @@ export const GROWTH_SERVICE: Omit<ServiceDef, 'id'> & { category: 'strategy'; ic
   ar: {
     slug: 'وكالة-تسويق-النمو',
     title: 'تسويق النمو',
-    h1: 'وكالة تسويق النمو (Growth marketing) في المغرب',
+    h1: 'وكالة تسويق النمو في المغرب',
     cardDescription:
       'منهجية نمو قائمة على الاختبار: الاكتساب والتحويل والاحتفاظ والتوصية، بقيادة البيانات.',
     intro:

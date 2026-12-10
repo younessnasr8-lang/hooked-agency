@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { defaultLocale, localeMeta, type Locale } from '@/i18n/config'
 import type { Media, SiteSetting } from '@/payload-types'
 import { SITE_INDEXABLE, SITE_URL } from './payload'
-import { absolute, homePath } from './urls'
+import { absolute, homePath, mediaPath } from './urls'
 
 type BuildMetaArgs = {
   locale: Locale
@@ -33,7 +33,7 @@ export function buildMetadata({
   if (xDefault) languages['x-default'] = absolute(xDefault)
   const ogImage =
     typeof image === 'object' && image?.url
-      ? absolute(image.sizes?.og?.url || image.url)
+      ? absolute(mediaPath(image.sizes?.og?.url || image.url))
       : undefined
   const index = SITE_INDEXABLE && !noindex
 

@@ -1,4 +1,15 @@
-# Progression — 10 décembre 2026 (v0.11.0)
+# Progression — 10 décembre 2026 (v0.12.0)
+
+## v0.12.0
+| Fonctionnalité | Statut |
+| --- | --- |
+| Growth marketing prêt (prompts GEO, mapping, script de publication) | En attente de validation |
+| Community management mensuel + page tarif | En attente de validation (brouillon) |
+| Médiathèque administrable (WebP, AVIF, OG JPEG, ALT FR/EN/AR) + 113 illustrations | Terminée — publication des visuels en attente de validation |
+| Analyse 49 sous-services / 6 villes / 18 secteurs | Terminée |
+| Couverture FR/EN/AR (compléments en brouillon) | Terminée — reste : sous-services de 9 services |
+| Liens tarifs conditionnés au statut de publication | Terminée et testée |
+| Sauvegarde et nettoyage ciblé du CRM | Terminée (procédure) — exécution en attente de validation |
 
 ## v0.11.0
 | Fonctionnalité | Statut |

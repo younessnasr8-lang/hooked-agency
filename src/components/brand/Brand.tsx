@@ -1,6 +1,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import type { Media } from '@/payload-types'
+import { mediaPath } from '@/lib/urls'
 
 /** Logo officiel (fichier fourni par le client, détouré). Remplacer par le SVG officiel dès réception. */
 export function Logo({
@@ -95,7 +96,7 @@ export function HeroVisual({ image, label }: { image?: Media | number | null; la
       >
         {img ? (
           <Image
-            src={img.sizes?.hero?.url || img.url!}
+            src={mediaPath(img.sizes?.hero?.url || img.url!)}
             alt={img.alt || label || ''}
             fill
             priority
@@ -109,10 +110,13 @@ export function HeroVisual({ image, label }: { image?: Media | number | null; la
         )}
         <div className="absolute inset-0 bg-gradient-to-r from-midnight/70 via-transparent to-transparent rtl:bg-gradient-to-l" />
       </div>
-      <InfinityRibbon
-        id="hero"
-        className="absolute bottom-6 start-[18%] w-[70%] drop-shadow-[0_20px_60px_rgba(98,54,245,0.6)]"
-      />
+      {/* Le ruban de marque n'est superposé qu'au visuel par défaut : les illustrations l'intègrent déjà */}
+      {!img && (
+        <InfinityRibbon
+          id="hero"
+          className="absolute bottom-6 start-[18%] w-[70%] drop-shadow-[0_20px_60px_rgba(98,54,245,0.6)]"
+        />
+      )}
     </div>
   )
 }
@@ -143,7 +147,7 @@ export function MediaTile({
     <div className={`relative overflow-hidden ${className}`}>
       {img ? (
         <Image
-          src={img.sizes?.card?.url || img.url!}
+          src={mediaPath(img.sizes?.card?.url || img.url!)}
           alt={img.alt || alt}
           fill
           sizes={sizes}

@@ -1,23 +1,8 @@
-# Contrôle qualité SEO — 2026-12-10T18:21
+# Contrôle qualité SEO — 2026-12-10T21:46
 
-390 pages (162 brouillons en aperçu) · 15 avec erreurs · 96 avec avertissements · 0 indexables
+390 pages (162 brouillons en aperçu) · 0 avec erreurs · 94 avec avertissements · 0 indexables
 
 ## Erreurs
-- /fr/automatisation-marketing (brouillon) : liens cassés : /fr/tarifs/automatisation-marketing
-- /fr/generation-leads-b2b (brouillon) : liens cassés : /fr/tarifs/generation-leads-b2b
-- /fr/marketing-influence (brouillon) : liens cassés : /fr/tarifs/marketing-influence
-- /fr/agence-linkedin-ads (brouillon) : liens cassés : /fr/tarifs/agence-linkedin-ads
-- /fr/agence-tiktok-ads (brouillon) : liens cassés : /fr/tarifs/agence-tiktok-ads
-- /en/marketing-automation (brouillon) : liens cassés : /en/pricing/marketing-automation
-- /en/b2b-lead-generation (brouillon) : liens cassés : /en/pricing/b2b-lead-generation
-- /en/influencer-marketing (brouillon) : liens cassés : /en/pricing/influencer-marketing
-- /en/linkedin-ads-agency (brouillon) : liens cassés : /en/pricing/linkedin-ads-agency
-- /en/tiktok-ads-agency (brouillon) : liens cassés : /en/pricing/tiktok-ads-agency
-- /ar/أتمتة-التسويق (brouillon) : liens cassés : /ar/الاسعار/أتمتة-التسويق
-- /ar/توليد-العملاء-للشركات (brouillon) : liens cassés : /ar/الاسعار/توليد-العملاء-للشركات
-- /ar/التسويق-عبر-المؤثرين (brouillon) : liens cassés : /ar/الاسعار/التسويق-عبر-المؤثرين
-- /ar/وكالة-إعلانات-لينكدإن (brouillon) : liens cassés : /ar/الاسعار/وكالة-إعلانات-لينكدإن
-- /ar/وكالة-إعلانات-تيك-توك (brouillon) : liens cassés : /ar/الاسعار/وكالة-إعلانات-تيك-توك
 
 ## Avertissements
 - /fr/devis : contenu court (121 mots)
@@ -114,8 +99,6 @@
 - /ar/الاسعار/وكالة-التواصل : contenu court (207 mots)
 - /en/pricing/ecommerce-agency : contenu court (258 mots)
 - /ar/الاسعار/وكالة-التجارة-الإلكترونية : contenu court (221 mots)
-- /ar/أعمالنا (brouillon) : meta 66 car.
-- /ar/المراجع (brouillon) : meta 53 car.
 
 ## Paires de pages les plus proches (même langue)
 - 45 % : /fr/gestion-reseaux-sociaux ↔ /fr/production-video-ugc
@@ -136,10 +119,10 @@
 - 42 % : /ar/وكالة-إعلانات-ميتا ↔ /ar/الهوية-البصرية
 - 42 % : /fr/agence-shopify ↔ /fr/branding-identite-visuelle
 - 42 % : /fr/production-video-ugc ↔ /fr/branding-identite-visuelle
-- 42 % : /fr/agence-publicite-tanger ↔ /fr/agence-publicite-marrakech
 - 42 % : /en/advertising-agency-tangier ↔ /en/advertising-agency-marrakesh
 - 42 % : /ar/وكالة-اشهار-طنجة ↔ /ar/وكالة-اشهار-مراكش
 - 41 % : /fr/strategie-digitale ↔ /fr/agence-meta-ads
 - 41 % : /fr/strategie-digitale ↔ /fr/data-analytics-tracking
 - 41 % : /en/digital-strategy ↔ /en/meta-ads-agency
 - 41 % : /ar/استراتيجية-رقمية ↔ /ar/وكالة-إعلانات-ميتا
+- 41 % : /fr/agence-meta-ads ↔ /fr/agence-shopify

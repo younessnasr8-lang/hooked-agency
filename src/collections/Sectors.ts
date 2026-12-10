@@ -21,7 +21,12 @@ export const Sectors: CollectionConfig = {
     slugField(),
     iconField,
     { name: 'order', type: 'number', defaultValue: 100, admin: { position: 'sidebar' } },
-    { name: 'image', type: 'upload', relationTo: 'media' },
+    {
+      name: 'image',
+      type: 'upload',
+      relationTo: 'media',
+      label: 'Illustration du secteur (hero, cartes, Open Graph par défaut)',
+    },
     { name: 'description', type: 'textarea', localized: true },
     {
       name: 'pageEnabled',

@@ -33,3 +33,6 @@ export function alternatesForHome(): Record<Locale, string> {
 export function alternatesForSystem(key: SystemPageKey): Record<Locale, string> {
   return Object.fromEntries(locales.map((l) => [l, systemPath(l, key)])) as Record<Locale, string>
 }
+
+/** Les URL de médias Payload peuvent être absolues (serverURL) : next/image et l'Open Graph n'utilisent que le chemin. */
+export const mediaPath = (u: string) => (/^https?:\/\//.test(u) ? new URL(u).pathname : u)

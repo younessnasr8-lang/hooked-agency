@@ -1,7 +1,7 @@
 import type { Locale } from '@/i18n/config'
 
 /**
- * Pages tarifs par service (20, dont Growth marketing en brouillon). Aucun montant : « Sur devis » tant que la grille n'est pas validée
+ * Pages tarifs par service (21, dont Growth marketing et Community management en brouillon). Aucun montant : « Sur devis » tant que la grille n'est pas validée
  * (champ services.pricing.rangesValidated). Contenu : prestations incluses, facteurs de budget,
  * formats d'accompagnement, exclusions, FAQ propres à la page (distinctes de la FAQ « prix » de la page service).
  * `factors` / `included` absents = valeurs déjà saisies dans le service (CMS).
@@ -1749,6 +1749,99 @@ export const PRICING: PricingDef[] = [
             question: 'هل يمكن البدء بالتدقيق فقط؟',
             answer:
               'نعم، يقدم تدقيق مسار التحويل خريطة الخسائر وقائمة أولويات يمكن لفريقك تنفيذها بنفسه أو معنا لاحقا.',
+          },
+        ],
+      },
+    },
+  },
+  {
+    service: 119,
+    formats: ['monthly', 'training'],
+    loc: {
+      fr: {
+        factors: [
+          'Nombre de réseaux animés (Instagram, Facebook, TikTok, LinkedIn)',
+          'Rythme de publication mensuel',
+          'Production de contenus incluse ou fournie par vous',
+          'Horaires de modération et de réponse aux messages (jours ouvrés, soirées, week-end)',
+          'Langues de réponse (français, arabe, darija, anglais)',
+        ],
+        included: [
+          'Charte d’animation et base de réponses validées',
+          'Calendrier éditorial mensuel soumis à validation',
+          'Publication, modération et réponses aux messages',
+          'Transfert des demandes commerciales (WhatsApp ou CRM)',
+          'Rapport mensuel des interactions et des demandes générées',
+        ],
+        excluded: [MEDIA.fr, 'Les shootings photo et vidéo sur site (devis séparé)', 'Les campagnes publicitaires (service Meta Ads ou TikTok Ads)'],
+        faqs: [
+          {
+            question: 'Le prix est-il mensuel ?',
+            answer:
+              'Oui : le community management est facturé au mois, selon le nombre de réseaux, le rythme de publication et les horaires de modération définis dans la proposition.',
+          },
+          {
+            question: 'Peut-on commencer par un seul réseau ?',
+            answer:
+              'Oui. Beaucoup de PME démarrent avec le réseau où se trouvent leurs clients, puis ajoutent un second compte une fois la charte d’animation installée.',
+          },
+        ],
+      },
+      en: {
+        factors: [
+          'Number of networks managed (Instagram, Facebook, TikTok, LinkedIn)',
+          'Monthly posting rhythm',
+          'Content production included or supplied by you',
+          'Moderation and reply hours (business days, evenings, weekends)',
+          'Reply languages (French, Arabic, Darija, English)',
+        ],
+        included: [
+          'Approved engagement guidelines and answer base',
+          'Monthly editorial calendar submitted for approval',
+          'Publishing, moderation and replies to messages',
+          'Sales enquiry hand-off (WhatsApp or CRM)',
+          'Monthly report on interactions and enquiries generated',
+        ],
+        excluded: [MEDIA.en, 'On-site photo and video shoots (separate quote)', 'Advertising campaigns (Meta Ads or TikTok Ads service)'],
+        faqs: [
+          {
+            question: 'Is the price monthly?',
+            answer:
+              'Yes: community management is billed monthly, based on the number of networks, posting rhythm and moderation hours set out in the proposal.',
+          },
+          {
+            question: 'Can we start with a single network?',
+            answer:
+              'Yes. Many SMEs start with the network where their customers are, then add a second account once the engagement guidelines are in place.',
+          },
+        ],
+      },
+      ar: {
+        factors: [
+          'عدد الشبكات المُدارة (إنستغرام وفيسبوك وTikTok وLinkedIn)',
+          'إيقاع النشر الشهري',
+          'إنتاج المحتوى مشمول أو مقدم من طرفك',
+          'أوقات الإشراف والرد على الرسائل (أيام العمل والمساء ونهاية الأسبوع)',
+          'لغات الرد (الفرنسية والعربية والدارجة والإنجليزية)',
+        ],
+        included: [
+          'دليل التنشيط وقاعدة ردود مصادق عليها',
+          'رزنامة تحريرية شهرية تُعرض للمصادقة',
+          'النشر والإشراف والرد على الرسائل',
+          'تحويل الطلبات التجارية (واتساب أو CRM)',
+          'تقرير شهري عن التفاعلات والطلبات المحققة',
+        ],
+        excluded: [MEDIA.ar, 'جلسات التصوير والفيديو في عين المكان (عرض منفصل)', 'الحملات الإعلانية (خدمة إعلانات ميتا أو TikTok)'],
+        faqs: [
+          {
+            question: 'هل السعر شهري؟',
+            answer:
+              'نعم، تُفوتر إدارة الحسابات شهريا حسب عدد الشبكات وإيقاع النشر وأوقات الإشراف المحددة في العرض.',
+          },
+          {
+            question: 'هل يمكن البدء بشبكة واحدة؟',
+            answer:
+              'نعم، تبدأ كثير من الشركات بالشبكة التي يوجد فيها عملاؤها، ثم تضيف حسابا ثانيا بعد وضع دليل التنشيط.',
           },
         ],
       },

@@ -1,11 +1,11 @@
 {
  "summary": {
   "base": "http://127.0.0.1:3001",
-  "checkedAt": "2026-12-10T18:21:21.648Z",
+  "checkedAt": "2026-12-10T21:46:06.560Z",
   "pages": 390,
   "drafts": 162,
-  "withIssues": 15,
-  "withWarnings": 96,
+  "withIssues": 0,
+  "withWarnings": 94,
   "indexable": 0
  },
  "similarities": [
@@ -97,11 +97,6 @@
   {
    "a": "/fr/production-video-ugc",
    "b": "/fr/branding-identite-visuelle",
-   "similarity": 0.42
-  },
-  {
-   "a": "/fr/agence-publicite-tanger",
-   "b": "/fr/agence-publicite-marrakech",
    "similarity": 0.42
   },
   {
@@ -265,6 +260,11 @@
    "similarity": 0.41
   },
   {
+   "a": "/fr/agence-publicite-tanger",
+   "b": "/fr/agence-publicite-marrakech",
+   "similarity": 0.41
+  },
+  {
    "a": "/fr/strategie-digitale",
    "b": "/fr/production-video-ugc",
    "similarity": 0.4
@@ -390,11 +390,6 @@
    "similarity": 0.4
   },
   {
-   "a": "/fr/agence-seo-rabat",
-   "b": "/fr/agence-seo-marrakech",
-   "similarity": 0.4
-  },
-  {
    "a": "/en/seo-agency-rabat",
    "b": "/en/seo-agency-tangier",
    "similarity": 0.4
@@ -445,22 +440,7 @@
    "similarity": 0.39
   },
   {
-   "a": "/fr/agence-de-communication-rabat",
-   "b": "/fr/agence-communication-tanger",
-   "similarity": 0.39
-  },
-  {
-   "a": "/fr/agence-de-communication-agadir",
-   "b": "/fr/agence-communication-tanger",
-   "similarity": 0.39
-  },
-  {
-   "a": "/ar/وكالة-سيو-الرباط",
-   "b": "/ar/وكالة-سيو-مراكش",
-   "similarity": 0.39
-  },
-  {
-   "a": "/fr/agence-seo-tanger",
+   "a": "/fr/agence-seo-rabat",
    "b": "/fr/agence-seo-marrakech",
    "similarity": 0.39
   },
@@ -550,23 +530,8 @@
    "similarity": 0.38
   },
   {
-   "a": "/fr/agence-de-communication-marrakech",
-   "b": "/fr/agence-communication-tanger",
-   "similarity": 0.38
-  },
-  {
    "a": "/en/web-development-marrakech",
    "b": "/en/web-development-rabat",
-   "similarity": 0.38
-  },
-  {
-   "a": "/en/seo-agency-rabat",
-   "b": "/en/seo-agency-marrakesh",
-   "similarity": 0.38
-  },
-  {
-   "a": "/ar/وكالة-سيو-طنجة",
-   "b": "/ar/وكالة-سيو-مراكش",
    "similarity": 0.38
   },
   {
@@ -735,23 +700,13 @@
    "similarity": 0.37
   },
   {
-   "a": "/ar/وكالة-التواصل-الرباط",
-   "b": "/ar/وكالة-تواصل-طنجة",
+   "a": "/ar/وكالة-سيو-الرباط",
+   "b": "/ar/وكالة-سيو-مراكش",
    "similarity": 0.37
   },
   {
-   "a": "/en/communication-agency-agadir",
-   "b": "/en/communication-agency-tangier",
-   "similarity": 0.37
-  },
-  {
-   "a": "/ar/وكالة-التواصل-أكادير",
-   "b": "/ar/وكالة-تواصل-طنجة",
-   "similarity": 0.37
-  },
-  {
-   "a": "/en/seo-agency-tangier",
-   "b": "/en/seo-agency-marrakesh",
+   "a": "/fr/agence-seo-tanger",
+   "b": "/fr/agence-seo-marrakech",
    "similarity": 0.37
   },
   {
@@ -975,18 +930,28 @@
    "similarity": 0.36
   },
   {
-   "a": "/en/communication-agency-rabat",
-   "b": "/en/communication-agency-tangier",
+   "a": "/fr/agence-de-communication-rabat",
+   "b": "/fr/agence-communication-tanger",
    "similarity": 0.36
   },
   {
-   "a": "/en/communication-agency-marrakech",
-   "b": "/en/communication-agency-tangier",
+   "a": "/fr/agence-de-communication-marrakech",
+   "b": "/fr/agence-communication-tanger",
    "similarity": 0.36
   },
   {
-   "a": "/ar/وكالة-التواصل-مراكش",
-   "b": "/ar/وكالة-تواصل-طنجة",
+   "a": "/fr/agence-de-communication-agadir",
+   "b": "/fr/agence-communication-tanger",
+   "similarity": 0.36
+  },
+  {
+   "a": "/en/seo-agency-rabat",
+   "b": "/en/seo-agency-marrakesh",
+   "similarity": 0.36
+  },
+  {
+   "a": "/ar/وكالة-سيو-طنجة",
+   "b": "/ar/وكالة-سيو-مراكش",
    "similarity": 0.36
   },
   {
@@ -997,16 +962,6 @@
   {
    "a": "/en/advertising-agency-marrakesh",
    "b": "/en/advertising-agency-casablanca",
-   "similarity": 0.36
-  },
-  {
-   "a": "/ar/وكالة-اشهار-طنجة",
-   "b": "/ar/وكالة-اشهار-الدار-البيضاء",
-   "similarity": 0.36
-  },
-  {
-   "a": "/ar/وكالة-اشهار-مراكش",
-   "b": "/ar/وكالة-اشهار-الدار-البيضاء",
    "similarity": 0.36
   },
   {
@@ -1100,8 +1055,28 @@
    "similarity": 0.35
   },
   {
-   "a": "/fr/agence-publicite-tanger",
-   "b": "/fr/agence-publicite-casablanca",
+   "a": "/en/seo-agency-tangier",
+   "b": "/en/seo-agency-marrakesh",
+   "similarity": 0.35
+  },
+  {
+   "a": "/en/advertising-agency-tangier",
+   "b": "/en/communication-agency-tangier",
+   "similarity": 0.35
+  },
+  {
+   "a": "/ar/وكالة-اشهار-طنجة",
+   "b": "/ar/وكالة-تواصل-طنجة",
+   "similarity": 0.35
+  },
+  {
+   "a": "/ar/وكالة-اشهار-طنجة",
+   "b": "/ar/وكالة-اشهار-الدار-البيضاء",
+   "similarity": 0.35
+  },
+  {
+   "a": "/ar/وكالة-اشهار-مراكش",
+   "b": "/ar/وكالة-اشهار-الدار-البيضاء",
    "similarity": 0.35
   }
  ],
@@ -7321,15 +7296,13 @@
     "Service",
     "FAQPage"
    ],
-   "words": 975
+   "words": 977
   },
   {
    "path": "/fr/automatisation-marketing",
    "draft": true,
    "status": 200,
-   "issues": [
-    "liens cassés : /fr/tarifs/automatisation-marketing"
-   ],
+   "issues": [],
    "warnings": [],
    "h1": "Automatisation marketing au Maroc",
    "title": "Automatisation marketing au Maroc : CRM et WhatsApp | Hooked",
@@ -7348,15 +7321,13 @@
     "Service",
     "FAQPage"
    ],
-   "words": 828
+   "words": 826
   },
   {
    "path": "/fr/generation-leads-b2b",
    "draft": true,
    "status": 200,
-   "issues": [
-    "liens cassés : /fr/tarifs/generation-leads-b2b"
-   ],
+   "issues": [],
    "warnings": [],
    "h1": "Génération de leads B2B au Maroc",
    "title": "Génération de leads B2B au Maroc : agence experte | Hooked",
@@ -7375,15 +7346,13 @@
     "Service",
     "FAQPage"
    ],
-   "words": 874
+   "words": 868
   },
   {
    "path": "/fr/marketing-influence",
    "draft": true,
    "status": 200,
-   "issues": [
-    "liens cassés : /fr/tarifs/marketing-influence"
-   ],
+   "issues": [],
    "warnings": [],
    "h1": "Agence de marketing d’influence au Maroc",
    "title": "Agence marketing d’influence au Maroc | Hooked Agency",
@@ -7402,15 +7371,38 @@
     "Service",
     "FAQPage"
    ],
-   "words": 836
+   "words": 823
+  },
+  {
+   "path": "/fr/community-management",
+   "draft": true,
+   "status": 200,
+   "issues": [],
+   "warnings": [],
+   "h1": "Agence de community management au Maroc : une formule mensuelle pour les PME",
+   "title": "Agence community management au Maroc : formule mensuelle | Hooked",
+   "description": "Community management mensuel pour PME au Maroc : publication, modération, réponses en darija et transfert des demandes commerciales. Demandez un devis.",
+   "canonical": "http://localhost:3000/fr/community-management",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/community-management",
+    "en": "/en/community-management",
+    "ar-MA": "/ar/إدارة-حسابات-التواصل-الاجتماعي",
+    "x-default": "/fr/community-management"
+   },
+   "lang": "fr",
+   "jsonld": [
+    "BreadcrumbList",
+    "Service",
+    "FAQPage"
+   ],
+   "words": 1042
   },
   {
    "path": "/fr/agence-linkedin-ads",
    "draft": true,
    "status": 200,
-   "issues": [
-    "liens cassés : /fr/tarifs/agence-linkedin-ads"
-   ],
+   "issues": [],
    "warnings": [],
    "h1": "Agence LinkedIn Ads au Maroc",
    "title": "Agence LinkedIn Ads au Maroc : leads B2B | Hooked Agency",
@@ -7429,15 +7421,13 @@
     "Service",
     "FAQPage"
    ],
-   "words": 861
+   "words": 872
   },
   {
    "path": "/fr/agence-tiktok-ads",
    "draft": true,
    "status": 200,
-   "issues": [
-    "liens cassés : /fr/tarifs/agence-tiktok-ads"
-   ],
+   "issues": [],
    "warnings": [],
    "h1": "Agence TikTok Ads au Maroc",
    "title": "Agence TikTok Ads au Maroc : vidéos et campagnes | Hooked",
@@ -7457,31 +7447,6 @@
     "FAQPage"
    ],
    "words": 862
-  },
-  {
-   "path": "/fr/community-management",
-   "draft": true,
-   "status": 200,
-   "issues": [],
-   "warnings": [],
-   "h1": "Community management au Maroc",
-   "title": "Community management au Maroc : agence experte | Hooked",
-   "description": "Vous cherchez une agence de community management recommandée au Maroc ? Calendrier éditorial, contenus, modération et réponses en FR, AR et darija.",
-   "canonical": "http://localhost:3000/fr/community-management",
-   "robots": "noindex, follow",
-   "hreflang": {
-    "fr-MA": "/fr/community-management",
-    "en": "/en/community-management",
-    "ar-MA": "/ar/إدارة-المجتمعات-الرقمية",
-    "x-default": "/fr/community-management"
-   },
-   "lang": "fr",
-   "jsonld": [
-    "BreadcrumbList",
-    "Service",
-    "FAQPage"
-   ],
-   "words": 763
   },
   {
    "path": "/fr/accompagnement-marketing-360",
@@ -7506,7 +7471,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 860
+   "words": 835
   },
   {
    "path": "/fr/agence-publicite-tanger",
@@ -7531,7 +7496,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 1501
+   "words": 1488
   },
   {
    "path": "/fr/agence-publicite-marrakech",
@@ -7556,7 +7521,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 1517
+   "words": 1504
   },
   {
    "path": "/fr/agence-seo-marrakech",
@@ -7581,7 +7546,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 1685
+   "words": 1659
   },
   {
    "path": "/fr/agence-communication-tanger",
@@ -7606,7 +7571,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 1493
+   "words": 1463
   },
   {
    "path": "/fr/agence-publicite-casablanca",
@@ -7631,7 +7596,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 1623
+   "words": 1610
   },
   {
    "path": "/fr/blog/publicite-en-ligne-canaux-budgets",
@@ -7656,7 +7621,7 @@
     "BreadcrumbList",
     "FAQPage"
    ],
-   "words": 875
+   "words": 868
   },
   {
    "path": "/fr/blog/facebook-entreprise-page-groupes-messenger",
@@ -7681,7 +7646,7 @@
     "BreadcrumbList",
     "FAQPage"
    ],
-   "words": 795
+   "words": 791
   },
   {
    "path": "/fr/blog/marketing-influence-campagnes-mesurables",
@@ -7731,7 +7696,7 @@
     "BreadcrumbList",
     "FAQPage"
    ],
-   "words": 783
+   "words": 779
   },
   {
    "path": "/fr/blog/relations-presse-marketing-croissance",
@@ -7756,7 +7721,7 @@
     "BreadcrumbList",
     "FAQPage"
    ],
-   "words": 826
+   "words": 823
   },
   {
    "path": "/fr/blog/certification-google-ads-guide",
@@ -7781,7 +7746,7 @@
     "BreadcrumbList",
     "FAQPage"
    ],
-   "words": 811
+   "words": 808
   },
   {
    "path": "/fr/blog/choisir-prestataire-developpement-ecommerce",
@@ -7806,7 +7771,7 @@
     "BreadcrumbList",
     "FAQPage"
    ],
-   "words": 766
+   "words": 763
   },
   {
    "path": "/fr/blog/medias-digitaux-marketing-owned-paid-earned",
@@ -7831,7 +7796,7 @@
     "BreadcrumbList",
     "FAQPage"
    ],
-   "words": 844
+   "words": 840
   },
   {
    "path": "/fr/blog/site-web-immobilier-agences-promoteurs",
@@ -7856,7 +7821,7 @@
     "BreadcrumbList",
     "FAQPage"
    ],
-   "words": 875
+   "words": 871
   },
   {
    "path": "/fr/blog/gerer-reseaux-sociaux-entreprise-methode",
@@ -7881,7 +7846,7 @@
     "BreadcrumbList",
     "FAQPage"
    ],
-   "words": 798
+   "words": 794
   },
   {
    "path": "/fr/blog/generation-leads-methodes-b2b",
@@ -7956,7 +7921,7 @@
     "BreadcrumbList",
     "FAQPage"
    ],
-   "words": 853
+   "words": 847
   },
   {
    "path": "/fr/blog/creer-agence-marketing-communication-maroc",
@@ -7981,7 +7946,7 @@
     "BreadcrumbList",
     "FAQPage"
    ],
-   "words": 887
+   "words": 882
   },
   {
    "path": "/fr/blog/b2b-ou-b2c-differences-marketing",
@@ -8006,7 +7971,7 @@
     "BreadcrumbList",
     "FAQPage"
    ],
-   "words": 856
+   "words": 854
   },
   {
    "path": "/fr/blog/verifier-backlinks-methode",
@@ -8031,7 +7996,7 @@
     "BreadcrumbList",
     "FAQPage"
    ],
-   "words": 859
+   "words": 856
   },
   {
    "path": "/fr/blog/seo-site-web-fondamentaux",
@@ -8056,7 +8021,7 @@
     "BreadcrumbList",
     "FAQPage"
    ],
-   "words": 998
+   "words": 995
   },
   {
    "path": "/fr/blog/creer-campagne-facebook-ads-guide",
@@ -8081,7 +8046,7 @@
     "BreadcrumbList",
     "FAQPage"
    ],
-   "words": 948
+   "words": 945
   },
   {
    "path": "/fr/blog/forfaits-gestion-reseaux-sociaux-choisir",
@@ -8106,7 +8071,7 @@
     "BreadcrumbList",
     "FAQPage"
    ],
-   "words": 795
+   "words": 791
   },
   {
    "path": "/fr/blog/community-manager-definition-missions",
@@ -8131,7 +8096,7 @@
     "BreadcrumbList",
     "FAQPage"
    ],
-   "words": 818
+   "words": 814
   },
   {
    "path": "/fr/blog/photos-professionnelles-entreprise-guide",
@@ -8156,7 +8121,7 @@
     "BreadcrumbList",
     "FAQPage"
    ],
-   "words": 804
+   "words": 801
   },
   {
    "path": "/fr/blog/creer-boutique-shopify-guide",
@@ -8181,7 +8146,7 @@
     "BreadcrumbList",
     "FAQPage"
    ],
-   "words": 865
+   "words": 863
   },
   {
    "path": "/fr/blog/creer-boutique-en-ligne-maroc",
@@ -8206,7 +8171,7 @@
     "BreadcrumbList",
     "FAQPage"
    ],
-   "words": 955
+   "words": 952
   },
   {
    "path": "/fr/blog/creer-logo-professionnel-guide",
@@ -8231,7 +8196,7 @@
     "BreadcrumbList",
     "FAQPage"
    ],
-   "words": 852
+   "words": 848
   },
   {
    "path": "/fr/blog/creer-site-web-maroc-guide",
@@ -8256,7 +8221,7 @@
     "BreadcrumbList",
     "FAQPage"
    ],
-   "words": 1148
+   "words": 1144
   },
   {
    "path": "/fr/blog/combien-coute-agence-marketing-digital-maroc",
@@ -8281,7 +8246,7 @@
     "BreadcrumbList",
     "FAQPage"
    ],
-   "words": 600
+   "words": 592
   },
   {
    "path": "/fr/blog/comment-choisir-agence-marketing-digital-maroc",
@@ -8306,7 +8271,7 @@
     "BreadcrumbList",
     "FAQPage"
    ],
-   "words": 732
+   "words": 726
   },
   {
    "path": "/en/choose-b2b-lead-generation-agency",
@@ -8676,15 +8641,13 @@
     "Service",
     "FAQPage"
    ],
-   "words": 832
+   "words": 831
   },
   {
    "path": "/en/marketing-automation",
    "draft": true,
    "status": 200,
-   "issues": [
-    "liens cassés : /en/pricing/marketing-automation"
-   ],
+   "issues": [],
    "warnings": [],
    "h1": "Marketing automation in Morocco",
    "title": "Marketing automation in Morocco: CRM and WhatsApp | Hooked",
@@ -8703,15 +8666,13 @@
     "Service",
     "FAQPage"
    ],
-   "words": 748
+   "words": 747
   },
   {
    "path": "/en/b2b-lead-generation",
    "draft": true,
    "status": 200,
-   "issues": [
-    "liens cassés : /en/pricing/b2b-lead-generation"
-   ],
+   "issues": [],
    "warnings": [],
    "h1": "B2B lead generation in Morocco",
    "title": "B2B lead generation in Morocco: expert agency | Hooked",
@@ -8730,15 +8691,13 @@
     "Service",
     "FAQPage"
    ],
-   "words": 776
+   "words": 768
   },
   {
    "path": "/en/influencer-marketing",
    "draft": true,
    "status": 200,
-   "issues": [
-    "liens cassés : /en/pricing/influencer-marketing"
-   ],
+   "issues": [],
    "warnings": [],
    "h1": "Influencer marketing agency in Morocco",
    "title": "Influencer marketing agency in Morocco | Hooked Agency",
@@ -8757,15 +8716,38 @@
     "Service",
     "FAQPage"
    ],
-   "words": 750
+   "words": 741
+  },
+  {
+   "path": "/en/community-management",
+   "draft": true,
+   "status": 200,
+   "issues": [],
+   "warnings": [],
+   "h1": "Community management agency in Morocco: a monthly plan for SMEs",
+   "title": "Community management agency in Morocco: monthly plan | Hooked",
+   "description": "Monthly community management for SMEs in Morocco: publishing, moderation, replies in Darija and hand-off of sales enquiries. Request a quote today.",
+   "canonical": "http://localhost:3000/en/community-management",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/community-management",
+    "en": "/en/community-management",
+    "ar-MA": "/ar/إدارة-حسابات-التواصل-الاجتماعي",
+    "x-default": "/fr/community-management"
+   },
+   "lang": "en",
+   "jsonld": [
+    "BreadcrumbList",
+    "Service",
+    "FAQPage"
+   ],
+   "words": 909
   },
   {
    "path": "/en/linkedin-ads-agency",
    "draft": true,
    "status": 200,
-   "issues": [
-    "liens cassés : /en/pricing/linkedin-ads-agency"
-   ],
+   "issues": [],
    "warnings": [],
    "h1": "LinkedIn Ads agency in Morocco",
    "title": "LinkedIn Ads agency in Morocco: B2B leads | Hooked Agency",
@@ -8784,15 +8766,13 @@
     "Service",
     "FAQPage"
    ],
-   "words": 787
+   "words": 800
   },
   {
    "path": "/en/tiktok-ads-agency",
    "draft": true,
    "status": 200,
-   "issues": [
-    "liens cassés : /en/pricing/tiktok-ads-agency"
-   ],
+   "issues": [],
    "warnings": [],
    "h1": "TikTok Ads agency in Morocco",
    "title": "TikTok Ads agency in Morocco: videos and campaigns | Hooked",
@@ -8811,32 +8791,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 784
-  },
-  {
-   "path": "/en/community-management",
-   "draft": true,
-   "status": 200,
-   "issues": [],
-   "warnings": [],
-   "h1": "Community management in Morocco",
-   "title": "Community management in Morocco: expert agency | Hooked",
-   "description": "Looking for a recommended community management agency in Morocco? Editorial calendar, content, moderation and replies in French, Arabic and Darija.",
-   "canonical": "http://localhost:3000/en/community-management",
-   "robots": "noindex, follow",
-   "hreflang": {
-    "fr-MA": "/fr/community-management",
-    "en": "/en/community-management",
-    "ar-MA": "/ar/إدارة-المجتمعات-الرقمية",
-    "x-default": "/fr/community-management"
-   },
-   "lang": "en",
-   "jsonld": [
-    "BreadcrumbList",
-    "Service",
-    "FAQPage"
-   ],
-   "words": 700
+   "words": 787
   },
   {
    "path": "/en/full-service-digital-marketing",
@@ -8861,7 +8816,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 765
+   "words": 740
   },
   {
    "path": "/en/advertising-agency-tangier",
@@ -8886,7 +8841,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 1279
+   "words": 1267
   },
   {
    "path": "/en/advertising-agency-marrakesh",
@@ -8911,7 +8866,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 1290
+   "words": 1278
   },
   {
    "path": "/en/seo-agency-marrakesh",
@@ -8936,7 +8891,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 1442
+   "words": 1421
   },
   {
    "path": "/en/communication-agency-tangier",
@@ -8961,7 +8916,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 1282
+   "words": 1258
   },
   {
    "path": "/en/advertising-agency-casablanca",
@@ -8986,7 +8941,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 1380
+   "words": 1368
   },
   {
    "path": "/en/blog/online-advertising-digital-marketing",
@@ -9011,7 +8966,7 @@
     "BreadcrumbList",
     "FAQPage"
    ],
-   "words": 703
+   "words": 696
   },
   {
    "path": "/en/blog/facebook-social-media-marketing-playbook",
@@ -9036,7 +8991,7 @@
     "BreadcrumbList",
     "FAQPage"
    ],
-   "words": 681
+   "words": 677
   },
   {
    "path": "/en/blog/influencers-in-marketing-guide",
@@ -9086,7 +9041,7 @@
     "BreadcrumbList",
     "FAQPage"
    ],
-   "words": 654
+   "words": 650
   },
   {
    "path": "/en/blog/pr-in-marketing-guide",
@@ -9111,7 +9066,7 @@
     "BreadcrumbList",
     "FAQPage"
    ],
-   "words": 699
+   "words": 697
   },
   {
    "path": "/en/blog/google-ads-certification-guide",
@@ -9136,7 +9091,7 @@
     "BreadcrumbList",
     "FAQPage"
    ],
-   "words": 665
+   "words": 662
   },
   {
    "path": "/en/blog/choosing-ecommerce-development-partner",
@@ -9161,7 +9116,7 @@
     "BreadcrumbList",
     "FAQPage"
    ],
-   "words": 637
+   "words": 634
   },
   {
    "path": "/en/blog/digital-media-in-marketing",
@@ -9186,7 +9141,7 @@
     "BreadcrumbList",
     "FAQPage"
    ],
-   "words": 745
+   "words": 741
   },
   {
    "path": "/en/blog/real-estate-website-design-guide",
@@ -9211,7 +9166,7 @@
     "BreadcrumbList",
     "FAQPage"
    ],
-   "words": 738
+   "words": 735
   },
   {
    "path": "/en/blog/how-to-manage-social-media-business",
@@ -9236,7 +9191,7 @@
     "BreadcrumbList",
     "FAQPage"
    ],
-   "words": 668
+   "words": 664
   },
   {
    "path": "/en/blog/lead-generation-in-marketing",
@@ -9311,7 +9266,7 @@
     "BreadcrumbList",
     "FAQPage"
    ],
-   "words": 719
+   "words": 713
   },
   {
    "path": "/en/blog/start-marketing-agency-morocco",
@@ -9336,7 +9291,7 @@
     "BreadcrumbList",
     "FAQPage"
    ],
-   "words": 753
+   "words": 749
   },
   {
    "path": "/en/blog/b2b-vs-b2c-marketing-differences",
@@ -9361,7 +9316,7 @@
     "BreadcrumbList",
     "FAQPage"
    ],
-   "words": 678
+   "words": 676
   },
   {
    "path": "/en/blog/how-to-check-backlinks",
@@ -9386,7 +9341,7 @@
     "BreadcrumbList",
     "FAQPage"
    ],
-   "words": 681
+   "words": 678
   },
   {
    "path": "/en/blog/website-seo-fundamentals",
@@ -9411,7 +9366,7 @@
     "BreadcrumbList",
     "FAQPage"
    ],
-   "words": 819
+   "words": 816
   },
   {
    "path": "/en/blog/create-facebook-ads-campaign-guide",
@@ -9436,7 +9391,7 @@
     "BreadcrumbList",
     "FAQPage"
    ],
-   "words": 786
+   "words": 783
   },
   {
    "path": "/en/blog/social-media-management-packages-guide",
@@ -9461,7 +9416,7 @@
     "BreadcrumbList",
     "FAQPage"
    ],
-   "words": 681
+   "words": 677
   },
   {
    "path": "/en/blog/what-is-a-community-manager",
@@ -9486,7 +9441,7 @@
     "BreadcrumbList",
     "FAQPage"
    ],
-   "words": 708
+   "words": 704
   },
   {
    "path": "/en/blog/professional-business-photography-guide",
@@ -9511,7 +9466,7 @@
     "BreadcrumbList",
     "FAQPage"
    ],
-   "words": 665
+   "words": 662
   },
   {
    "path": "/en/blog/build-shopify-store-guide",
@@ -9536,7 +9491,7 @@
     "BreadcrumbList",
     "FAQPage"
    ],
-   "words": 737
+   "words": 735
   },
   {
    "path": "/en/blog/launch-online-store-morocco",
@@ -9561,7 +9516,7 @@
     "BreadcrumbList",
     "FAQPage"
    ],
-   "words": 797
+   "words": 794
   },
   {
    "path": "/en/blog/design-professional-logo-guide",
@@ -9586,7 +9541,7 @@
     "BreadcrumbList",
     "FAQPage"
    ],
-   "words": 746
+   "words": 742
   },
   {
    "path": "/en/blog/build-website-morocco-guide",
@@ -9611,7 +9566,7 @@
     "BreadcrumbList",
     "FAQPage"
    ],
-   "words": 981
+   "words": 978
   },
   {
    "path": "/en/blog/how-much-does-digital-marketing-agency-cost-morocco",
@@ -9636,7 +9591,7 @@
     "BreadcrumbList",
     "FAQPage"
    ],
-   "words": 504
+   "words": 496
   },
   {
    "path": "/en/blog/how-to-choose-digital-marketing-agency-morocco",
@@ -9661,7 +9616,7 @@
     "BreadcrumbList",
     "FAQPage"
    ],
-   "words": 625
+   "words": 619
   },
   {
    "path": "/ar/اختيار-وكالة-توليد-العملاء-b2b",
@@ -9941,12 +9896,10 @@
    "draft": true,
    "status": 200,
    "issues": [],
-   "warnings": [
-    "meta 66 car."
-   ],
+   "warnings": [],
    "h1": "أعمالنا",
    "title": "أعمالنا: مواقع وحملات وعلامات | Hooked Agency",
-   "description": "مواقع وحملات وهويات أنجزتها Hooked Agency، معروضة بموافقة عملائنا.",
+   "description": "أعمال Hooked Agency: مشاريع في التسويق الرقمي والمواقع والمحتوى تُنشر بعد موافقة كل عميل كتابيا. اكتشف طريقة عملنا واطلب عرض سعر.",
    "canonical": "http://localhost:3000/ar/%D8%A3%D8%B9%D9%85%D8%A7%D9%84%D9%86%D8%A7",
    "robots": "noindex, follow",
    "hreflang": {
@@ -9967,12 +9920,10 @@
    "draft": true,
    "status": 200,
    "issues": [],
-   "warnings": [
-    "meta 53 car."
-   ],
+   "warnings": [],
    "h1": "يثقون بنا",
    "title": "مراجع العملاء | Hooked Agency",
-   "description": "الشركات التي رافقتها Hooked Agency، معروضة بموافقتها.",
+   "description": "مراجع Hooked Agency: الشركات التي رافقناها في التسويق الرقمي، تُنشر فقط بعد موافقتها الكتابية. تعرف على قطاعاتنا واطلب عرض سعر.",
    "canonical": "http://localhost:3000/ar/%D8%A7%D9%84%D9%85%D8%B1%D8%A7%D8%AC%D8%B9",
    "robots": "noindex, follow",
    "hreflang": {
@@ -10018,7 +9969,7 @@
    "status": 200,
    "issues": [],
    "warnings": [],
-   "h1": "وكالة تسويق النمو (Growth marketing) في المغرب",
+   "h1": "وكالة تسويق النمو في المغرب",
    "title": "وكالة تسويق النمو في المغرب | Hooked Agency",
    "description": "وكالة تسويق النمو في المغرب: تدقيق مسار التحويل واختبارات الاكتساب والتحويل والاحتفاظ بالعملاء ولوحة قيادة مشتركة. اطلب تشخيصا من فريق Hooked Agency.",
    "canonical": "http://localhost:3000/ar/%D9%88%D9%83%D8%A7%D9%84%D8%A9-%D8%AA%D8%B3%D9%88%D9%8A%D9%82-%D8%A7%D9%84%D9%86%D9%85%D9%88",
@@ -10035,15 +9986,13 @@
     "Service",
     "FAQPage"
    ],
-   "words": 744
+   "words": 743
   },
   {
    "path": "/ar/أتمتة-التسويق",
    "draft": true,
    "status": 200,
-   "issues": [
-    "liens cassés : /ar/الاسعار/أتمتة-التسويق"
-   ],
+   "issues": [],
    "warnings": [],
    "h1": "أتمتة التسويق في المغرب",
    "title": "أتمتة التسويق في المغرب: CRM وواتساب | Hooked Agency",
@@ -10062,15 +10011,13 @@
     "Service",
     "FAQPage"
    ],
-   "words": 671
+   "words": 670
   },
   {
    "path": "/ar/توليد-العملاء-للشركات",
    "draft": true,
    "status": 200,
-   "issues": [
-    "liens cassés : /ar/الاسعار/توليد-العملاء-للشركات"
-   ],
+   "issues": [],
    "warnings": [],
    "h1": "توليد العملاء المحتملين للشركات في المغرب",
    "title": "توليد العملاء المحتملين للشركات في المغرب | Hooked",
@@ -10089,15 +10036,13 @@
     "Service",
     "FAQPage"
    ],
-   "words": 706
+   "words": 697
   },
   {
    "path": "/ar/التسويق-عبر-المؤثرين",
    "draft": true,
    "status": 200,
-   "issues": [
-    "liens cassés : /ar/الاسعار/التسويق-عبر-المؤثرين"
-   ],
+   "issues": [],
    "warnings": [],
    "h1": "وكالة التسويق عبر المؤثرين في المغرب",
    "title": "وكالة التسويق عبر المؤثرين في المغرب | Hooked Agency",
@@ -10116,15 +10061,38 @@
     "Service",
     "FAQPage"
    ],
-   "words": 688
+   "words": 678
+  },
+  {
+   "path": "/ar/إدارة-حسابات-التواصل-الاجتماعي",
+   "draft": true,
+   "status": 200,
+   "issues": [],
+   "warnings": [],
+   "h1": "باقات إدارة حسابات التواصل الاجتماعي للشركات في المغرب",
+   "title": "باقات إدارة حسابات التواصل الاجتماعي في المغرب | Hooked",
+   "description": "إدارة شهرية لحسابات التواصل الاجتماعي للشركات في المغرب: نشر وإشراف وردود بالدارجة وتحويل الطلبات التجارية إلى فريقك. اطلب عرض سعر من Hooked Agency.",
+   "canonical": "http://localhost:3000/ar/%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9-%D8%AD%D8%B3%D8%A7%D8%A8%D8%A7%D8%AA-%D8%A7%D9%84%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D8%A7%D9%84%D8%A7%D8%AC%D8%AA%D9%85%D8%A7%D8%B9%D9%8A",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/community-management",
+    "en": "/en/community-management",
+    "ar-MA": "/ar/إدارة-حسابات-التواصل-الاجتماعي",
+    "x-default": "/fr/community-management"
+   },
+   "lang": "ar",
+   "jsonld": [
+    "BreadcrumbList",
+    "Service",
+    "FAQPage"
+   ],
+   "words": 774
   },
   {
    "path": "/ar/وكالة-إعلانات-لينكدإن",
    "draft": true,
    "status": 200,
-   "issues": [
-    "liens cassés : /ar/الاسعار/وكالة-إعلانات-لينكدإن"
-   ],
+   "issues": [],
    "warnings": [],
    "h1": "وكالة إعلانات LinkedIn في المغرب",
    "title": "وكالة إعلانات LinkedIn في المغرب | Hooked Agency",
@@ -10143,15 +10111,13 @@
     "Service",
     "FAQPage"
    ],
-   "words": 704
+   "words": 715
   },
   {
    "path": "/ar/وكالة-إعلانات-تيك-توك",
    "draft": true,
    "status": 200,
-   "issues": [
-    "liens cassés : /ar/الاسعار/وكالة-إعلانات-تيك-توك"
-   ],
+   "issues": [],
    "warnings": [],
    "h1": "وكالة إعلانات TikTok في المغرب",
    "title": "وكالة إعلانات TikTok في المغرب | Hooked Agency",
@@ -10170,32 +10136,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 687
-  },
-  {
-   "path": "/ar/إدارة-المجتمعات-الرقمية",
-   "draft": true,
-   "status": 200,
-   "issues": [],
-   "warnings": [],
-   "h1": "إدارة المجتمعات الرقمية في المغرب",
-   "title": "إدارة المجتمعات الرقمية في المغرب | Hooked Agency",
-   "description": "تبحث عن وكالة موصى بها لإدارة المجتمعات الرقمية في المغرب؟ رزنامة تحريرية ومحتوى وإشراف وردود بالعربية والفرنسية والدارجة مع Hooked Agency.",
-   "canonical": "http://localhost:3000/ar/%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9-%D8%A7%D9%84%D9%85%D8%AC%D8%AA%D9%85%D8%B9%D8%A7%D8%AA-%D8%A7%D9%84%D8%B1%D9%82%D9%85%D9%8A%D8%A9",
-   "robots": "noindex, follow",
-   "hreflang": {
-    "fr-MA": "/fr/community-management",
-    "en": "/en/community-management",
-    "ar-MA": "/ar/إدارة-المجتمعات-الرقمية",
-    "x-default": "/fr/community-management"
-   },
-   "lang": "ar",
-   "jsonld": [
-    "BreadcrumbList",
-    "Service",
-    "FAQPage"
-   ],
-   "words": 617
+   "words": 686
   },
   {
    "path": "/ar/مرافقة-تسويقية-شاملة",
@@ -10220,7 +10161,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 677
+   "words": 654
   },
   {
    "path": "/ar/وكالة-اشهار-طنجة",
@@ -10245,7 +10186,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 1145
+   "words": 1136
   },
   {
    "path": "/ar/وكالة-اشهار-مراكش",
@@ -10270,7 +10211,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 1149
+   "words": 1140
   },
   {
    "path": "/ar/وكالة-سيو-مراكش",
@@ -10295,7 +10236,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 1325
+   "words": 1303
   },
   {
    "path": "/ar/وكالة-تواصل-طنجة",
@@ -10320,7 +10261,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 1134
+   "words": 1112
   },
   {
    "path": "/ar/وكالة-اشهار-الدار-البيضاء",
@@ -10345,7 +10286,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 1249
+   "words": 1240
   },
   {
    "path": "/ar/blog/الاعلان-عبر-الانترنت-القنوات-والميزانيات",
@@ -10370,7 +10311,7 @@
     "BreadcrumbList",
     "FAQPage"
    ],
-   "words": 626
+   "words": 619
   },
   {
    "path": "/ar/blog/فيسبوك-للشركات-دليل-عملي",
@@ -10395,7 +10336,7 @@
     "BreadcrumbList",
     "FAQPage"
    ],
-   "words": 584
+   "words": 580
   },
   {
    "path": "/ar/blog/التسويق-عبر-المؤثرين",
@@ -10445,7 +10386,7 @@
     "BreadcrumbList",
     "FAQPage"
    ],
-   "words": 578
+   "words": 575
   },
   {
    "path": "/ar/blog/العلاقات-الصحفية-في-التسويق",
@@ -10470,7 +10411,7 @@
     "BreadcrumbList",
     "FAQPage"
    ],
-   "words": 620
+   "words": 617
   },
   {
    "path": "/ar/blog/شهادة-اعلانات-جوجل",
@@ -10495,7 +10436,7 @@
     "BreadcrumbList",
     "FAQPage"
    ],
-   "words": 573
+   "words": 569
   },
   {
    "path": "/ar/blog/اختيار-شريك-تطوير-التجارة-الالكترونية",
@@ -10520,7 +10461,7 @@
     "BreadcrumbList",
     "FAQPage"
    ],
-   "words": 567
+   "words": 562
   },
   {
    "path": "/ar/blog/الوسائط-الرقمية-في-التسويق",
@@ -10545,7 +10486,7 @@
     "BreadcrumbList",
     "FAQPage"
    ],
-   "words": 642
+   "words": 638
   },
   {
    "path": "/ar/blog/موقع-الكتروني-عقاري",
@@ -10570,7 +10511,7 @@
     "BreadcrumbList",
     "FAQPage"
    ],
-   "words": 633
+   "words": 629
   },
   {
    "path": "/ar/blog/ادارة-حسابات-التواصل-الاجتماعي",
@@ -10595,7 +10536,7 @@
     "BreadcrumbList",
     "FAQPage"
    ],
-   "words": 585
+   "words": 581
   },
   {
    "path": "/ar/blog/توليد-العملاء-المحتملين-b2b",
@@ -10670,7 +10611,7 @@
     "BreadcrumbList",
     "FAQPage"
    ],
-   "words": 638
+   "words": 631
   },
   {
    "path": "/ar/blog/انشاء-وكالة-تسويق-في-المغرب",
@@ -10695,7 +10636,7 @@
     "BreadcrumbList",
     "FAQPage"
    ],
-   "words": 662
+   "words": 658
   },
   {
    "path": "/ar/blog/الفرق-بين-b2b-و-b2c",
@@ -10720,7 +10661,7 @@
     "BreadcrumbList",
     "FAQPage"
    ],
-   "words": 621
+   "words": 618
   },
   {
    "path": "/ar/blog/التحقق-من-الروابط-الخلفية",
@@ -10745,7 +10686,7 @@
     "BreadcrumbList",
     "FAQPage"
    ],
-   "words": 636
+   "words": 630
   },
   {
    "path": "/ar/blog/اساسيات-تحسين-محركات-البحث",
@@ -10770,7 +10711,7 @@
     "BreadcrumbList",
     "FAQPage"
    ],
-   "words": 752
+   "words": 746
   },
   {
    "path": "/ar/blog/انشاء-حملة-اعلانية-فيسبوك",
@@ -10795,7 +10736,7 @@
     "BreadcrumbList",
     "FAQPage"
    ],
-   "words": 713
+   "words": 709
   },
   {
    "path": "/ar/blog/باقات-ادارة-حسابات-التواصل",
@@ -10820,7 +10761,7 @@
     "BreadcrumbList",
     "FAQPage"
    ],
-   "words": 598
+   "words": 594
   },
   {
    "path": "/ar/blog/ما-هو-مسير-المجتمعات-الرقمية",
@@ -10845,7 +10786,7 @@
     "BreadcrumbList",
     "FAQPage"
    ],
-   "words": 600
+   "words": 596
   },
   {
    "path": "/ar/blog/اساسيات-التصوير-الاحترافي",
@@ -10870,7 +10811,7 @@
     "BreadcrumbList",
     "FAQPage"
    ],
-   "words": 586
+   "words": 581
   },
   {
    "path": "/ar/blog/انشاء-متجر-شوبيفاي",
@@ -10895,7 +10836,7 @@
     "BreadcrumbList",
     "FAQPage"
    ],
-   "words": 621
+   "words": 618
   },
   {
    "path": "/ar/blog/كيفية-انشاء-متجر-الكتروني",
@@ -10920,7 +10861,7 @@
     "BreadcrumbList",
     "FAQPage"
    ],
-   "words": 708
+   "words": 703
   },
   {
    "path": "/ar/blog/انشاء-شعار-شركة-دليل",
@@ -10945,7 +10886,7 @@
     "BreadcrumbList",
     "FAQPage"
    ],
-   "words": 645
+   "words": 642
   },
   {
    "path": "/ar/blog/انشاء-موقع-الكتروني-المغرب",
@@ -10970,7 +10911,7 @@
     "BreadcrumbList",
     "FAQPage"
    ],
-   "words": 845
+   "words": 841
   },
   {
    "path": "/ar/blog/كم-تكلف-وكالة-تسويق-رقمي-في-المغرب",
@@ -10995,7 +10936,7 @@
     "BreadcrumbList",
     "FAQPage"
    ],
-   "words": 453
+   "words": 443
   },
   {
    "path": "/ar/blog/كيف-تختار-وكالة-تسويق-رقمي-في-المغرب",
@@ -11020,7 +10961,7 @@
     "BreadcrumbList",
     "FAQPage"
    ],
-   "words": 568
+   "words": 560
   }
  ]
 }

@@ -4,7 +4,7 @@ import type { Locale } from '@/i18n/config'
 import { getDictionary } from '@/i18n/dictionaries'
 import type { CaseStudy, City, Client, Post, Sector, Service, SiteSetting } from '@/payload-types'
 import { CONTENT_PREVIEW } from '@/lib/payload'
-import { pagePath, systemPath } from '@/lib/urls'
+import { mediaPath, pagePath, systemPath } from '@/lib/urls'
 import { InfinityRibbon, MediaTile } from '../brand/Brand'
 import { Button, SectionHeading } from '../ui/Button'
 import { Icon } from '../ui/Icon'
@@ -80,7 +80,7 @@ export function ClientsBar({ locale, clients }: { locale: Locale; clients: Clien
                 {logo ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
-                    src={logo.url!}
+                    src={mediaPath(logo.url!)}
                     alt={c.name}
                     className="max-h-10 w-auto object-contain grayscale-[30%]"
                     loading="lazy"

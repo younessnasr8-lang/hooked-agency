@@ -73,6 +73,16 @@ export const Services: CollectionConfig = {
             },
             { name: 'h1', type: 'text', localized: true, label: 'H1 de la page' },
             {
+              name: 'heroImage',
+              type: 'upload',
+              relationTo: 'media',
+              label: 'Illustration du service (hero, cartes, Open Graph par défaut)',
+              admin: {
+                description:
+                  'Image 1600 × 900 minimum. Remplaçable à tout moment par une photo. Le texte ALT (FR/EN/AR) se règle dans le média.',
+              },
+            },
+            {
               name: 'intro',
               type: 'textarea',
               localized: true,
@@ -103,6 +113,12 @@ export const Services: CollectionConfig = {
                 },
                 { name: 'title', type: 'text', required: true },
                 { name: 'text', type: 'textarea' },
+                {
+                  name: 'image',
+                  type: 'upload',
+                  relationTo: 'media',
+                  label: 'Illustration du sous-service',
+                },
                 {
                   name: 'page',
                   type: 'relationship',

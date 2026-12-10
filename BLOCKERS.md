@@ -1,4 +1,4 @@
-# Blocages et éléments en attente — 10 décembre 2026 (v0.11.0)
+# Blocages et éléments en attente — 10 décembre 2026 (v0.12.0)
 
 Liste détaillée des accès : **ACCESS-CHECKLIST.md**.
 
@@ -28,8 +28,8 @@ Statuts : **En attente d'informations** · **En attente de validation** · **Blo
 | 20 | 5 pages locales P2 (publicité Casablanca, communication Tanger, SEO Marrakech, publicité Marrakech, publicité Tanger) | En attente de validation | Relecture puis case « Contenu local vérifié » | Brouillons |
 | 21 | Hooked Observatory | En attente de validation | Valider la publication des agrégats Keyword Planner (`OBSERVATORY_PUBLIC=true`) | Visible seulement en staging ; blocs « Ce que le Maroc recherche » masqués en production |
 | 22 | Formulations à confirmer | En attente de validation | Technologies listées sur l'accueil (plateformes utilisées, sans badge partenaire) ; « recommandation écrite avant engagement » | Accueil, comparatifs |
-| 23 | Growth marketing (nouvelle expertise) | En attente de validation | Relecture FR/EN/AR puis publication ; ajout au menu et liens depuis Stratégie digitale, 360°, Leads B2B | Brouillon `/fr/agence-growth-marketing` ; page tarif masquée |
-| 24 | Positionnement Community management | En attente de validation | Choix : pilier Réseaux sociaux + offre CM PME ; page tarif CM ; correction du mapping « gestion réseaux sociaux » ; title « de référence » | Risque de cannibalisation avec la page Réseaux sociaux |
-| 25 | Illustrations et photos | En attente d'informations | Photos équipe / bureau / villes ou validation d'illustrations à produire | 0 image : visuel de marque générique sur toutes les pages |
-| 26 | Leads de test (8, e2e@example.com) | En attente de validation | Accord pour les supprimer avant la production (action irréversible) | CRM et rapports faussés en production sinon |
-| 27 | Sous-services manquants (9 services, 49 propositions) | En attente de validation | Choisir les sous-services à intégrer | Pages services moins détaillées |
+| 23 | Growth marketing (validé sur le principe le 10/12) | En attente de validation éditoriale | Relecture FR/EN/AR puis `publish-services.ts --ids=123 --confirm` | Brouillon prêt ; maillage et page tarif automatiques à la publication |
+| 24 | Community management mensuel (repositionnement validé le 10/12) | En attente de validation éditoriale | Relecture FR/EN/AR puis `publish-services.ts --ids=119 --confirm` ; title « de référence » de la page Réseaux sociaux à confirmer | Brouillon, page tarif prête |
+| 25 | Illustrations (113 générées) et photos | En attente de validation | Valider la planche `reports/illustrations-planche.jpg` puis `publish-visuals.ts --confirm` ; fournir les photos réelles (équipe, Technopark) | Visuels reliés en brouillon |
+| 26 | Leads de test (8, e2e@example.com) | En attente de validation | Avant production : `backup-leads.sh` puis `clean-test-leads.ts --confirm --backup=…` (procédure prête, rien supprimé) | CRM et rapports faussés en production sinon |
+| 27 | Sous-services manquants (9 services, 49 propositions analysées) | En attente de validation | Choisir dans l'Excel Expansion ; rédaction FR/EN/AR et illustrations ensuite | Pages services moins détaillées |

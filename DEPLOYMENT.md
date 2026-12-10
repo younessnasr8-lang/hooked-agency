@@ -108,3 +108,13 @@ Si une migration de base a été appliquée par la version fautive : restaurer l
 ## Monitoring
 - `/healthz` à surveiller par un service externe gratuit (ex. UptimeRobot, plan gratuit) — création du compte par la direction.
 - `docker compose -p hooked-staging ps` (état « healthy »), `journalctl -u nginx`, `/var/log/hooked-backup.log`, `fail2ban-client status sshd`.
+
+## Médiathèque et illustrations (v0.12.0)
+- Les fichiers de médias ne sont pas versionnés (`/media` est ignoré par Git) ; en production ils vivent dans le volume `media`
+  (`/app/media`), sauvegardé par `deploy/backup.sh`.
+- Après la première migration du staging, générer les illustrations de marque :
+  `npx tsx scripts/illustrations/run.ts` (crée les médias WebP/AVIF/OG JPEG avec ALT FR/EN/AR et les relie EN BROUILLON).
+  Les sources SVG de référence sont versionnées dans `design/illustrations/`.
+- Publication des visuels, après validation : `npx tsx scripts/publish-visuals.ts --confirm`.
+- Les URL de médias Payload sont absolues (serverURL) : `mediaPath()` (src/lib/urls.ts) les ramène à un chemin pour
+  next/image et l'Open Graph.

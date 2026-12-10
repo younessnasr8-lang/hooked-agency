@@ -13,31 +13,7 @@ import pg from 'pg'
 type K = { keyword: string; language: string; volume_range: string; intent: string | null; cpc: number | null }
 const RANK: Record<string, number> = { '0 – 10': 0, '10 – 100': 1, '100 – 1 000': 2, '1 000 – 10 000': 3, '10 000 – 100 000': 4 }
 
-/** Services Hooked (id CMS) et termes de recherche FR / EN / AR. */
-const SERVICES: { id: number; label: string; re: RegExp; lead: 1 | 2 | 3; why: string }[] = [
-  { id: 103, label: 'SEO / GEO', re: /\b(seo|référencement|referencement)\b|سيو|محركات البحث|google maps|local seo/i, lead: 3, why: 'Abonnement récurrent, cycle long, forte valeur vie client' },
-  { id: 109, label: 'Agence GEO (visibilité IA)', re: /\bgeo\b|chatgpt|visibilit[ée] ia|ai visibility|llm/i, lead: 2, why: 'Offre émergente, peu de concurrence, ticket moyen' },
-  { id: 110, label: 'Google Ads', re: /google ads|adwords|\bsea\b|إعلانات جوجل|اعلانات جوجل/i, lead: 3, why: 'Gestion mensuelle + budget média : intention d’achat forte' },
-  { id: 111, label: 'Meta Ads', re: /(facebook|meta|instagram) ?(ads|pub|publicit)|اعلانات فيسبوك|إعلانات فيسبوك/i, lead: 3, why: 'Gestion mensuelle, forte demande e-commerce et services' },
-  { id: 102, label: 'Publicité digitale', re: /publicit|\bpub\b|advertising|إشهار|اشهار/i, lead: 2, why: 'Requêtes mêlant pub offline et digitale' },
-  { id: 104, label: 'Réseaux sociaux & contenu', re: /réseaux sociaux|reseaux sociaux|social media|التواصل الاجتماعي/i, lead: 2, why: 'Récurrent mais ticket souvent modeste, concurrence freelance' },
-  { id: 119, label: 'Community management', re: /community manag/i, lead: 1, why: 'Beaucoup de requêtes emploi / formation / freelance' },
-  { id: 105, label: 'Création de site web', re: /site (web|internet)|website|web design|agence web|webdesign|موقع/i, lead: 2, why: 'Projet ponctuel, porte d’entrée vers SEO / Ads' },
-  { id: 115, label: 'E-commerce', re: /e-?commerce|boutique en ligne|online store|متجر/i, lead: 3, why: 'Projet + récurrent (Ads, CRO), valeur élevée' },
-  { id: 112, label: 'Shopify', re: /shopify|شوبيفاي/i, lead: 2, why: 'Projet technique ciblé' },
-  { id: 113, label: 'Branding / logo', re: /branding|identité visuelle|charte graphique|هوية بصرية/i, lead: 1, why: 'Ponctuel ; « logo » très orienté particuliers / gratuit' },
-  { id: 114, label: 'Agence de communication', re: /communication|تواصل/i, lead: 2, why: 'Requêtes génériques à forte intention « agence »' },
-  { id: 106, label: 'Vidéo & UGC', re: /vid[ée]o|audiovisuel|ugc|فيديو/i, lead: 2, why: 'Production ponctuelle ou récurrente' },
-  { id: 101, label: 'Stratégie / marketing digital', re: /marketing (digital|numérique)|digital marketing|webmarketing|التسويق الرقمي|تسويق رقمي/i, lead: 3, why: 'Requêtes « agence marketing » : porte d’entrée 360°' },
-  { id: 117, label: 'TikTok Ads', re: /tiktok|تيك توك/i, lead: 2, why: 'Demande en hausse, peu d’offres locales structurées' },
-  { id: 118, label: 'LinkedIn Ads', re: /linkedin|لينكد/i, lead: 3, why: 'B2B, ticket élevé, décideurs' },
-  { id: 120, label: 'Influence', re: /influen|مؤثر/i, lead: 2, why: 'Campagnes ponctuelles, budgets variables' },
-  { id: 121, label: 'Génération de leads B2B', re: /lead|prospect|\bb2b\b|btob/i, lead: 3, why: 'Lié directement au chiffre d’affaires du client' },
-  { id: 122, label: 'Automatisation marketing', re: /automati|أتمتة|اتمتة|e-?mailing|newsletter/i, lead: 2, why: 'Projet + maintenance, souvent vendu avec CRM' },
-  { id: 123, label: 'Growth marketing', re: /growth|تسويق النمو/i, lead: 3, why: 'Startups, e-commerce, SaaS/B2B : budget et récurrence' },
-  { id: 108, label: 'Solutions IA', re: /intelligence artificielle|chatbot|agent ia|ai agent|ذكاء اصطناعي/i, lead: 2, why: 'Projets sur mesure, demande encore exploratoire' },
-  { id: 107, label: 'Data & tracking', re: /analytics|tracking|ga4|tag manager|data/i, lead: 2, why: 'Souvent vendu en complément' },
-]
+import { SERVICE_TERMS as SERVICES } from './data/expansion-defs'
 const CITIES: { key: string; id: number | null; re: RegExp; weight: 1 | 2 | 3; why: string }[] = [
   { key: 'casablanca', id: 37, re: /casablanca|casa\b|الدار البيضاء/i, weight: 3, why: 'Capitale économique, siège de Hooked, densité d’entreprises la plus forte' },
   { key: 'rabat', id: 38, re: /rabat|الرباط/i, weight: 3, why: 'Capitale administrative, institutions, services et B2B' },

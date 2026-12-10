@@ -629,6 +629,10 @@ export interface Service {
   featured?: boolean | null;
   cardDescription: string;
   h1?: string | null;
+  /**
+   * Image 1600 × 900 minimum. Remplaçable à tout moment par une photo. Le texte ALT (FR/EN/AR) se règle dans le média.
+   */
+  heroImage?: (number | null) | Media;
   intro?: string | null;
   /**
    * Qui est Hooked, quelle prestation, où, pour qui, quelle valeur. Factuel et citable par les moteurs IA (2 à 4 phrases).
@@ -642,6 +646,7 @@ export interface Service {
         available?: boolean | null;
         title: string;
         text?: string | null;
+        image?: (number | null) | Media;
         page?: (number | null) | Service;
         id?: string | null;
       }[]
@@ -725,94 +730,29 @@ export interface Service {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "sectors".
- */
-export interface Sector {
-  id: number;
-  name: string;
-  /**
-   * Partie finale de l’URL, propre à chaque langue. Ne pas modifier après indexation sans créer de redirection 301.
-   */
-  slug: string;
-  icon?:
-    | (
-        | 'chart'
-        | 'megaphone'
-        | 'search'
-        | 'layers'
-        | 'laptop'
-        | 'video'
-        | 'bar-chart'
-        | 'cpu'
-        | 'target'
-        | 'sparkles'
-        | 'palette'
-        | 'globe'
-        | 'bed'
-        | 'utensils'
-        | 'building'
-        | 'shopping-bag'
-        | 'flower'
-        | 'briefcase'
-        | 'car'
-        | 'heart-pulse'
-        | 'hard-hat'
-        | 'graduation-cap'
-      )
-    | null;
-  order?: number | null;
-  image?: (number | null) | Media;
-  description?: string | null;
-  /**
-   * La page publique /<langue>/<slug> n’existe que si cette case est cochée et le secteur publié. Aperçu possible avant.
-   */
-  pageEnabled?: boolean | null;
-  h1?: string | null;
-  intro?: string | null;
-  challenges?:
-    | {
-        title: string;
-        text: string;
-        id?: string | null;
-      }[]
-    | null;
-  approach?: string | null;
-  recommendedServices?: (number | Service)[] | null;
-  faqs?:
-    | {
-        question: string;
-        answer: string;
-        id?: string | null;
-      }[]
-    | null;
-  /**
-   * Laisser vide pour utiliser les valeurs générées automatiquement.
-   */
-  seo?: {
-    title?: string | null;
-    description?: string | null;
-    primaryKeyword?: string | null;
-    secondaryKeywords?: string[] | null;
-    intent?: ('local-commercial' | 'commercial' | 'transactional' | 'informational') | null;
-    /**
-     * Exclut aussi la page du sitemap.
-     */
-    noindex?: boolean | null;
-    ogImage?: (number | null) | Media;
-  };
-  updatedAt: string;
-  createdAt: string;
-  _status?: ('draft' | 'published') | null;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "media".
  */
 export interface Media {
   id: number;
   alt: string;
   category?:
-    ('office' | 'team' | 'work' | 'shooting' | 'clients' | 'sectors' | 'city' | 'logos' | 'video' | 'other') | null;
+    | (
+        | 'office'
+        | 'team'
+        | 'work'
+        | 'shooting'
+        | 'clients'
+        | 'sectors'
+        | 'city'
+        | 'logos'
+        | 'video'
+        | 'service-illustration'
+        | 'subservice-illustration'
+        | 'city-illustration'
+        | 'sector-illustration'
+        | 'other'
+      )
+    | null;
   cities?: (number | City)[] | null;
   services?: (number | Service)[] | null;
   sectors?: (number | Sector)[] | null;
@@ -831,6 +771,14 @@ export interface Media {
   focalX?: number | null;
   focalY?: number | null;
   sizes?: {
+    thumb?: {
+      url?: string | null;
+      width?: number | null;
+      height?: number | null;
+      mimeType?: string | null;
+      filesize?: number | null;
+      filename?: string | null;
+    };
     card?: {
       url?: string | null;
       width?: number | null;
@@ -839,7 +787,23 @@ export interface Media {
       filesize?: number | null;
       filename?: string | null;
     };
+    cardAvif?: {
+      url?: string | null;
+      width?: number | null;
+      height?: number | null;
+      mimeType?: string | null;
+      filesize?: number | null;
+      filename?: string | null;
+    };
     hero?: {
+      url?: string | null;
+      width?: number | null;
+      height?: number | null;
+      mimeType?: string | null;
+      filesize?: number | null;
+      filename?: string | null;
+    };
+    heroAvif?: {
       url?: string | null;
       width?: number | null;
       height?: number | null;
@@ -912,6 +876,87 @@ export interface City {
    */
   howWeWork?: string | null;
   sectors?: (number | Sector)[] | null;
+  faqs?:
+    | {
+        question: string;
+        answer: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Laisser vide pour utiliser les valeurs générées automatiquement.
+   */
+  seo?: {
+    title?: string | null;
+    description?: string | null;
+    primaryKeyword?: string | null;
+    secondaryKeywords?: string[] | null;
+    intent?: ('local-commercial' | 'commercial' | 'transactional' | 'informational') | null;
+    /**
+     * Exclut aussi la page du sitemap.
+     */
+    noindex?: boolean | null;
+    ogImage?: (number | null) | Media;
+  };
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "sectors".
+ */
+export interface Sector {
+  id: number;
+  name: string;
+  /**
+   * Partie finale de l’URL, propre à chaque langue. Ne pas modifier après indexation sans créer de redirection 301.
+   */
+  slug: string;
+  icon?:
+    | (
+        | 'chart'
+        | 'megaphone'
+        | 'search'
+        | 'layers'
+        | 'laptop'
+        | 'video'
+        | 'bar-chart'
+        | 'cpu'
+        | 'target'
+        | 'sparkles'
+        | 'palette'
+        | 'globe'
+        | 'bed'
+        | 'utensils'
+        | 'building'
+        | 'shopping-bag'
+        | 'flower'
+        | 'briefcase'
+        | 'car'
+        | 'heart-pulse'
+        | 'hard-hat'
+        | 'graduation-cap'
+      )
+    | null;
+  order?: number | null;
+  image?: (number | null) | Media;
+  description?: string | null;
+  /**
+   * La page publique /<langue>/<slug> n’existe que si cette case est cochée et le secteur publié. Aperçu possible avant.
+   */
+  pageEnabled?: boolean | null;
+  h1?: string | null;
+  intro?: string | null;
+  challenges?:
+    | {
+        title: string;
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  approach?: string | null;
+  recommendedServices?: (number | Service)[] | null;
   faqs?:
     | {
         question: string;
@@ -3062,6 +3107,7 @@ export interface ServicesSelect<T extends boolean = true> {
   featured?: T;
   cardDescription?: T;
   h1?: T;
+  heroImage?: T;
   intro?: T;
   directAnswer?: T;
   subServices?:
@@ -3070,6 +3116,7 @@ export interface ServicesSelect<T extends boolean = true> {
         available?: T;
         title?: T;
         text?: T;
+        image?: T;
         page?: T;
         id?: T;
       };
@@ -3497,6 +3544,16 @@ export interface MediaSelect<T extends boolean = true> {
   sizes?:
     | T
     | {
+        thumb?:
+          | T
+          | {
+              url?: T;
+              width?: T;
+              height?: T;
+              mimeType?: T;
+              filesize?: T;
+              filename?: T;
+            };
         card?:
           | T
           | {
@@ -3507,7 +3564,27 @@ export interface MediaSelect<T extends boolean = true> {
               filesize?: T;
               filename?: T;
             };
+        cardAvif?:
+          | T
+          | {
+              url?: T;
+              width?: T;
+              height?: T;
+              mimeType?: T;
+              filesize?: T;
+              filename?: T;
+            };
         hero?:
+          | T
+          | {
+              url?: T;
+              width?: T;
+              height?: T;
+              mimeType?: T;
+              filesize?: T;
+              filename?: T;
+            };
+        heroAvif?:
           | T
           | {
               url?: T;

@@ -216,7 +216,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
       path: pagePath(locale, slug),
       alternates: alternatesFromSlugs(await getAllSlugs('services', s.id, preview)),
       noindex: preview || s.seo?.noindex,
-      image: s.seo?.ogImage,
+      image: s.seo?.ogImage || s.heroImage,
     })
   }
   if (r.type === 'sector') {
@@ -228,6 +228,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
       path: pagePath(locale, slug),
       alternates: alternatesFromSlugs(await getAllSlugs('sectors', se.id, preview)),
       noindex: preview || se.seo?.noindex,
+      image: se.seo?.ogImage || se.image,
     })
   }
   if (r.type === 'page') {
@@ -251,6 +252,10 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
     path: pagePath(locale, slug),
     alternates: alternatesFromSlugs(await getAllSlugs('local-services', l.id, preview)),
     noindex: preview || l.seo?.noindex,
+    image:
+      l.seo?.ogImage ||
+      (typeof l.city === 'object' ? l.city?.heroImage : null) ||
+      (typeof l.service === 'object' ? l.service?.heroImage : null),
   })
 }
 

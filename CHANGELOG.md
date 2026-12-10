@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.12.0 — 2026-12-10 (Growth & CM prêts, médiathèque, expansion, multilingue)
+- **Growth marketing** : prompts GEO (75), mapping mots-clés, script de publication contrôlé `scripts/publish-services.ts`
+  (simulation par défaut, maillage depuis Stratégie, 360°, Leads B2B). Toujours en brouillon.
+- **Community management** repositionné en prestation mensuelle indépendante (FR/EN/AR, 6 sous-services, 6 livrables,
+  6 FAQ, nouvelle URL AR, page tarif « Sur devis ») ; mapping « gestion réseaux sociaux » → page Réseaux sociaux ;
+  requêtes emploi / formation démappées. Brouillon.
+- **Médiathèque** : champs `heroImage` (services) et `image` (sous-services) ; tailles WebP thumb/card/hero, variantes
+  AVIF, Open Graph JPEG ; ALT FR/EN/AR ; 113 illustrations de marque (SVG versionnés dans design/illustrations) reliées
+  EN BROUILLON ; `scripts/publish-visuals.ts` publie uniquement les visuels après validation. Migration
+  `20261210_185134_media_illustrations`. Templates : hero service/local, cartes sous-services, OG services/secteurs/locales.
+- **Expansion** (`scripts/analyse-expansion.ts`) : 49 sous-services, 6 villes (concurrence observée, valeur lead, GEO),
+  matrice 22 × 18 secteurs ; classeur `Hooked-Agency-Expansion-2026-12-10.xlsx`, rapport `RAPPORT-EXPANSION-2026-12-10.md`.
+- **Multilingue** (`scripts/check-multilingual.ts`) : réponses directes, mots-clés principaux, SEO Data / Agadir / Dakhla /
+  communication Casablanca, metas AR complétés en brouillon (`scripts/apply-content-fixes.ts`).
+- **SEO** : lien vers la page tarifs affiché seulement si le service est publié (15 liens cassés sur brouillons supprimés).
+- **CRM** : `scripts/crm/backup-leads.sh` et `scripts/crm/clean-test-leads.ts` (simulation par défaut, sauvegarde < 24 h exigée).
+  Aucun lead supprimé.
+- Plan d'exécution : `reports/PLAN-EXECUTION-2026-12-10.md`. Aucune publication, aucun déploiement.
+
 ## 0.11.0 — 2026-12-10 (inventaire exhaustif, Growth marketing, opportunités par valeur)
 - **Inventaire** `reports/inventory/Hooked-Agency-Inventaire-2026-12-10.xlsx` (14 onglets) généré depuis le CMS et le code :
   492 URL FR/EN/AR, 23 services, sous-services existants / proposés, matrices services × villes et × secteurs, guides,

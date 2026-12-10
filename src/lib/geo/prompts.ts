@@ -74,6 +74,16 @@ const SERVICES: Record<string, Record<Loc, [string, string]>> = {
     en: ['GEO agency (AI search visibility)', 'GEO agencies'],
     ar: ['وكالة للظهور في محركات الذكاء الاصطناعي', 'وكالات الظهور في محركات الذكاء الاصطناعي'],
   },
+  'agence-growth-marketing': {
+    fr: ['agence growth marketing', 'agences growth marketing'],
+    en: ['growth marketing agency', 'growth marketing agencies'],
+    ar: ['وكالة تسويق النمو', 'وكالات تسويق النمو'],
+  },
+  'community-management': {
+    fr: ['agence de community management', 'agences de community management'],
+    en: ['community management agency', 'community management agencies'],
+    ar: ['وكالة لإدارة حسابات التواصل الاجتماعي', 'وكالات إدارة حسابات التواصل الاجتماعي'],
+  },
   'agence-intelligence-artificielle': {
     fr: ['agence d’intelligence artificielle', 'agences d’intelligence artificielle'],
     en: ['AI agency', 'AI agencies'],

@@ -1,6 +1,8 @@
 import type { CollectionConfig } from 'payload'
 import { canEditContent, canManageContent } from '../access/roles'
 
+const WEBP = { format: 'webp' as const, options: { quality: 82 } }
+
 export const Media: CollectionConfig = {
   slug: 'media',
   labels: { singular: 'Média', plural: 'Médias' },
@@ -34,6 +36,10 @@ export const Media: CollectionConfig = {
         { label: 'Ville', value: 'city' },
         { label: 'Logos', value: 'logos' },
         { label: 'Vidéo', value: 'video' },
+        { label: 'Illustration de service', value: 'service-illustration' },
+        { label: 'Illustration de sous-service', value: 'subservice-illustration' },
+        { label: 'Illustration de ville', value: 'city-illustration' },
+        { label: 'Illustration de secteur', value: 'sector-illustration' },
         { label: 'Autre', value: 'other' },
       ],
     },
@@ -75,10 +81,15 @@ export const Media: CollectionConfig = {
   ],
   upload: {
     mimeTypes: ['image/*', 'video/mp4', 'video/webm'],
+    // Original et tailles en WebP ; variantes AVIF pré-générées ; Open Graph en JPEG (compatibilité réseaux sociaux).
+    // Les pages servent les images via next/image : srcset responsive + négociation AVIF/WebP (next.config.ts).
     imageSizes: [
-      { name: 'card', width: 640, height: 400, position: 'centre' },
-      { name: 'hero', width: 1600, height: 900, position: 'centre' },
-      { name: 'og', width: 1200, height: 630, position: 'centre' },
+      { name: 'thumb', width: 400, height: 250, position: 'centre', formatOptions: WEBP },
+      { name: 'card', width: 640, height: 400, position: 'centre', formatOptions: WEBP },
+      { name: 'cardAvif', width: 640, height: 400, position: 'centre', formatOptions: { format: 'avif', options: { quality: 55 } } },
+      { name: 'hero', width: 1600, height: 900, position: 'centre', formatOptions: WEBP },
+      { name: 'heroAvif', width: 1600, height: 900, position: 'centre', formatOptions: { format: 'avif', options: { quality: 55 } } },
+      { name: 'og', width: 1200, height: 630, position: 'centre', formatOptions: { format: 'jpeg', options: { quality: 85, mozjpeg: true } } },
     ],
     formatOptions: { format: 'webp', options: { quality: 82 } },
   },

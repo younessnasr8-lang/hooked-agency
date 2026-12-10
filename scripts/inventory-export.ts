@@ -51,6 +51,13 @@ for (const c of [
 ] as const)
   counts[c] = (await payload.count({ collection: c as any, overrideAccess: true })).totalDocs
 
+// Statut réel = table principale (une version brouillon plus récente ne dépublie pas la page)
+const published = new Set<string>()
+for (const c of ['services', 'cities', 'local-services', 'sectors', 'pages', 'posts'] as const)
+  for (const d of (await payload.find({ collection: c, where: { _status: { equals: 'published' } }, depth: 0, limit: 5000, pagination: false, overrideAccess: true })).docs)
+    published.add(`${c}:${d.id}`)
+for (const [c, list] of [['services', services], ['cities', cities], ['local-services', locals], ['sectors', sectors], ['pages', pages], ['posts', posts]] as const)
+  for (const d of list) d._status = published.has(`${c}:${d.id}`) ? 'published' : 'draft'
 const v = (x: any, l: Loc) => (x && typeof x === 'object' && !Array.isArray(x) ? x[l] : x)
 const st = (d: Any) => (d._status === 'published' ? 'publiée' : 'brouillon')
 const svcById = new Map(services.map((s) => [s.id, s]))

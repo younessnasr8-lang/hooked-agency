@@ -301,8 +301,8 @@ export const DRAFT_SERVICES: {
     key: 'community-management',
     category: 'social',
     icon: 'layers',
-    title: T('Community management', 'Community management', 'تنشيط المجتمع الرقمي'),
-    slug: T('community-management', 'community-management', 'تنشيط-المجتمع-الرقمي'),
+    title: T('Community management mensuel', 'Monthly community management', 'إدارة حسابات التواصل الاجتماعي شهريا'),
+    slug: T('community-management', 'community-management', 'إدارة-حسابات-التواصل-الاجتماعي'),
     card: T(
       'Animation quotidienne, modération et réponses aux messages.',
       'Daily engagement, moderation and message replies.',

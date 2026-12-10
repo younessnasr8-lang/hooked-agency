@@ -6,7 +6,10 @@
 import 'dotenv/config'
 import { getPayload } from 'payload'
 import config from '../src/payload.config'
-import { NEW_SERVICES } from './content-services-new'
+import { NEW_SERVICES as ALL } from './content-services-new'
+
+// 119 (Community management) est repositionné : contenu dans content-service-cm.ts (apply-service-content.ts --service=cm)
+const NEW_SERVICES = ALL.filter((s) => s.id !== 119)
 
 const CLAIM = /num[ée]ro\s?1|n°\s?1|#1|number one|\bleader\b/i
 const words = (s: string) => s.trim().split(/\s+/).length
@@ -32,7 +35,7 @@ async function main() {
     console.error('✘ ' + issues.join('\n✘ '))
     process.exit(1)
   }
-  console.log('✔ contrôle qualité OK (7 services × 3 langues)')
+  console.log('✔ contrôle qualité OK (6 services × 3 langues)')
   if (process.argv.includes('--check')) process.exit(0)
   const publish = process.argv.includes('--publish')
   const payload = await getPayload({ config })
