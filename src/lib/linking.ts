@@ -71,7 +71,7 @@ async function loadGraph(payload: Payload) {
   const opts = {
     locale: 'all' as const,
     depth: 0,
-    limit: 2000,
+    limit: 0,
     pagination: false,
     overrideAccess: true,
     draft: false,

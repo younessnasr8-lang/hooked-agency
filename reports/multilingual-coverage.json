@@ -1,7 +1,7 @@
 {
- "generatedAt": "2026-12-10T21:48:58.408Z",
- "total": 102,
- "ok": 92,
+ "generatedAt": "2026-12-10T22:28:44.683Z",
+ "total": 112,
+ "ok": 110,
  "rows": [
   {
    "type": "Service",
@@ -15,10 +15,8 @@
    "faqFr": 2,
    "faqEn": 2,
    "faqAr": 2,
-   "sousServices": 0,
-   "issues": [
-    "aucun sous-service"
-   ]
+   "sousServices": 5,
+   "issues": []
   },
   {
    "type": "Service",
@@ -47,10 +45,8 @@
    "faqFr": 2,
    "faqEn": 2,
    "faqAr": 2,
-   "sousServices": 0,
-   "issues": [
-    "aucun sous-service"
-   ]
+   "sousServices": 5,
+   "issues": []
   },
   {
    "type": "Service",
@@ -64,9 +60,8 @@
    "faqFr": 2,
    "faqEn": 2,
    "faqAr": 2,
-   "sousServices": 0,
+   "sousServices": 6,
    "issues": [
-    "aucun sous-service",
     "ar : cardDescription peu arabe (25 %)"
    ]
   },
@@ -97,10 +92,8 @@
    "faqFr": 2,
    "faqEn": 2,
    "faqAr": 2,
-   "sousServices": 0,
-   "issues": [
-    "aucun sous-service"
-   ]
+   "sousServices": 6,
+   "issues": []
   },
   {
    "type": "Service",
@@ -146,10 +139,8 @@
    "faqFr": 2,
    "faqEn": 2,
    "faqAr": 2,
-   "sousServices": 0,
-   "issues": [
-    "aucun sous-service"
-   ]
+   "sousServices": 6,
+   "issues": []
   },
   {
    "type": "Service",
@@ -178,10 +169,8 @@
    "faqFr": 2,
    "faqEn": 2,
    "faqAr": 2,
-   "sousServices": 0,
-   "issues": [
-    "aucun sous-service"
-   ]
+   "sousServices": 6,
+   "issues": []
   },
   {
    "type": "Service",
@@ -210,10 +199,8 @@
    "faqFr": 2,
    "faqEn": 2,
    "faqAr": 2,
-   "sousServices": 0,
-   "issues": [
-    "aucun sous-service"
-   ]
+   "sousServices": 5,
+   "issues": []
   },
   {
    "type": "Service",
@@ -227,10 +214,8 @@
    "faqFr": 2,
    "faqEn": 2,
    "faqAr": 2,
-   "sousServices": 0,
-   "issues": [
-    "aucun sous-service"
-   ]
+   "sousServices": 5,
+   "issues": []
   },
   {
    "type": "Service",
@@ -244,10 +229,8 @@
    "faqFr": 2,
    "faqEn": 2,
    "faqAr": 2,
-   "sousServices": 0,
-   "issues": [
-    "aucun sous-service"
-   ]
+   "sousServices": 5,
+   "issues": []
   },
   {
    "type": "Service",
@@ -716,6 +699,21 @@
   },
   {
    "type": "Secteur",
+   "id": 57,
+   "slugFr": "marketing-digital-tourisme-agences-voyages",
+   "titre": "Tourisme et agences de voyages",
+   "statut": "brouillon",
+   "motsIntroFr": 34,
+   "motsIntroEn": 26,
+   "motsIntroAr": 21,
+   "faqFr": 0,
+   "faqEn": 0,
+   "faqAr": 0,
+   "sousServices": 0,
+   "issues": []
+  },
+  {
+   "type": "Secteur",
    "id": 50,
    "slugFr": "marketing-digital-automobile",
    "titre": "Automobile & Mobilité",
@@ -746,6 +744,36 @@
   },
   {
    "type": "Secteur",
+   "id": 58,
+   "slugFr": "marketing-digital-cosmetique",
+   "titre": "Cosmétique",
+   "statut": "brouillon",
+   "motsIntroFr": 30,
+   "motsIntroEn": 22,
+   "motsIntroAr": 20,
+   "faqFr": 0,
+   "faqEn": 0,
+   "faqAr": 0,
+   "sousServices": 0,
+   "issues": []
+  },
+  {
+   "type": "Secteur",
+   "id": 59,
+   "slugFr": "marketing-digital-parapharmacie",
+   "titre": "Parapharmacie",
+   "statut": "brouillon",
+   "motsIntroFr": 40,
+   "motsIntroEn": 28,
+   "motsIntroAr": 25,
+   "faqFr": 0,
+   "faqEn": 0,
+   "faqAr": 0,
+   "sousServices": 0,
+   "issues": []
+  },
+  {
+   "type": "Secteur",
    "id": 52,
    "slugFr": "marketing-digital-immobilier-btp",
    "titre": "BTP & Immobilier",
@@ -756,6 +784,21 @@
    "faqFr": 3,
    "faqEn": 3,
    "faqAr": 3,
+   "sousServices": 0,
+   "issues": []
+  },
+  {
+   "type": "Secteur",
+   "id": 60,
+   "slugFr": "marketing-digital-btp",
+   "titre": "BTP",
+   "statut": "brouillon",
+   "motsIntroFr": 35,
+   "motsIntroEn": 25,
+   "motsIntroAr": 21,
+   "faqFr": 0,
+   "faqEn": 0,
+   "faqAr": 0,
    "sousServices": 0,
    "issues": []
   },
@@ -776,6 +819,21 @@
   },
   {
    "type": "Secteur",
+   "id": 61,
+   "slugFr": "marketing-digital-e-commerce",
+   "titre": "E-commerce",
+   "statut": "brouillon",
+   "motsIntroFr": 32,
+   "motsIntroEn": 24,
+   "motsIntroAr": 22,
+   "faqFr": 0,
+   "faqEn": 0,
+   "faqAr": 0,
+   "sousServices": 0,
+   "issues": []
+  },
+  {
+   "type": "Secteur",
    "id": 54,
    "slugFr": "marketing-digital-services-b2b",
    "titre": "Services B2B",
@@ -786,6 +844,81 @@
    "faqFr": 3,
    "faqEn": 3,
    "faqAr": 3,
+   "sousServices": 0,
+   "issues": []
+  },
+  {
+   "type": "Secteur",
+   "id": 62,
+   "slugFr": "marketing-digital-industrie",
+   "titre": "Industrie",
+   "statut": "brouillon",
+   "motsIntroFr": 31,
+   "motsIntroEn": 25,
+   "motsIntroAr": 23,
+   "faqFr": 0,
+   "faqEn": 0,
+   "faqAr": 0,
+   "sousServices": 0,
+   "issues": []
+  },
+  {
+   "type": "Secteur",
+   "id": 63,
+   "slugFr": "marketing-digital-banque-assurance",
+   "titre": "Banque et assurance",
+   "statut": "brouillon",
+   "motsIntroFr": 25,
+   "motsIntroEn": 24,
+   "motsIntroAr": 21,
+   "faqFr": 0,
+   "faqEn": 0,
+   "faqAr": 0,
+   "sousServices": 0,
+   "issues": []
+  },
+  {
+   "type": "Secteur",
+   "id": 64,
+   "slugFr": "marketing-digital-finance-fintech",
+   "titre": "Finance et Fintech",
+   "statut": "brouillon",
+   "motsIntroFr": 28,
+   "motsIntroEn": 24,
+   "motsIntroAr": 26,
+   "faqFr": 0,
+   "faqEn": 0,
+   "faqAr": 0,
+   "sousServices": 0,
+   "issues": []
+  },
+  {
+   "type": "Secteur",
+   "id": 65,
+   "slugFr": "marketing-digital-logistique",
+   "titre": "Logistique",
+   "statut": "brouillon",
+   "motsIntroFr": 28,
+   "motsIntroEn": 24,
+   "motsIntroAr": 25,
+   "faqFr": 0,
+   "faqEn": 0,
+   "faqAr": 0,
+   "sousServices": 0,
+   "issues": []
+  },
+  {
+   "type": "Secteur",
+   "id": 66,
+   "slugFr": "marketing-digital-agroalimentaire",
+   "titre": "Agroalimentaire",
+   "statut": "brouillon",
+   "motsIntroFr": 30,
+   "motsIntroEn": 29,
+   "motsIntroAr": 22,
+   "faqFr": 0,
+   "faqEn": 0,
+   "faqAr": 0,
    "sousServices": 0,
    "issues": []
   },

@@ -118,3 +118,11 @@ Si une migration de base a été appliquée par la version fautive : restaurer l
 - Publication des visuels, après validation : `npx tsx scripts/publish-visuals.ts --confirm`.
 - Les URL de médias Payload sont absolues (serverURL) : `mediaPath()` (src/lib/urls.ts) les ramène à un chemin pour
   next/image et l'Open Graph.
+
+## Finalisation (v0.13.0)
+- **Purger le cache ISR** à chaque déploiement : une image Docker neuve suffit ; sinon `rm -rf .next/server/route-cache`.
+- `SEO_AUDIT_BLOCKING` (défaut : actif) — `off` désactive le blocage de publication par l'audit SEO.
+- Traduction automatique (optionnelle) : LibreTranslate auto-hébergé (`docker run -d -p 5000:5000 libretranslate/libretranslate
+  --load-only fr,en,ar`), puis `LIBRETRANSLATE_URL=http://127.0.0.1:5000`. Prévoir 2–4 Go de RAM.
+- Régénérer les illustrations : `npx tsx scripts/illustrations/run.ts --force` (≈ 7 min, reliées en brouillon).
+- Migration à appliquer : `20261210_215752_subservice_keyword_intent`.

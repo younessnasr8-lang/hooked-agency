@@ -11,3 +11,11 @@ export function IntelligenceNavLink() {
     </Link>
   )
 }
+
+export function SeoToolsNavLink() {
+  return (
+    <Link href="/admin/seo-tools" style={{ display: 'block', padding: '8px 0', fontWeight: 600 }}>
+      ⚙️ Automatisations SEO / GEO
+    </Link>
+  )
+}

@@ -87,6 +87,7 @@ export function PricingTemplate({
     <>
       <JsonLd data={[offer, breadcrumbJsonLd(crumbs), faqJsonLd(L.faqs)]} />
       <Hero
+        image={service.heroImage}
         compact
         breadcrumbs={
           <Breadcrumbs

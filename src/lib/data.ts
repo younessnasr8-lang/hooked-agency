@@ -248,7 +248,8 @@ export async function getAllRoutableDocs() {
         collection,
         locale: 'all',
         depth: 0,
-        limit: 2000,
+        limit: 0,
+        pagination: false, // sitemap : toutes les URL, sans plafond (plusieurs milliers d'URL)
         where:
           collection === 'sectors' ? and(published, { pageEnabled: { equals: true } }) : published,
         select: { slug: true, updatedAt: true, seo: true },

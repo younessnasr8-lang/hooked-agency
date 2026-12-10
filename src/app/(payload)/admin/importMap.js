@@ -22,6 +22,7 @@ import { StrikethroughFeatureClient as StrikethroughFeatureClient_e70f5e05f09f93
 import { UnderlineFeatureClient as UnderlineFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
 import { BoldFeatureClient as BoldFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
 import { ItalicFeatureClient as ItalicFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
+import { SeoAssistant as SeoAssistant_72bc89e528fb4d306c214aa88b683c2b } from '@/components/admin/SeoAssistant'
 import { PageTemplatesPanel as PageTemplatesPanel_b1c3b6f497bf570957fd31241d45ecec } from '@/components/admin/PageTemplatesPanel'
 import { CrmPanel as CrmPanel_29c0a8ea1bb98a26929a93894a697d4f } from '@/components/admin/CrmPanel'
 import { KeywordInsights as KeywordInsights_2feed87729bc2f2bb266f55a12b5b8b7 } from '@/components/admin/KeywordInsights'
@@ -32,7 +33,9 @@ import { LinkingPanel as LinkingPanel_1ac85384a55ef0b5e665593f3502b50f } from '@
 import { GeoInsights as GeoInsights_57cae4705c26b59ac5af1529620b58fa } from '@/components/admin/GeoInsights'
 import { Readiness as Readiness_20f2a1150c1bef3739f043ac9a328357 } from '@/components/admin/Readiness'
 import { IntelligenceNavLink as IntelligenceNavLink_af8f1e1e764358f9062ccd5c5ef461f7 } from '@/components/admin/IntelligenceNavLink'
+import { SeoToolsNavLink as SeoToolsNavLink_af8f1e1e764358f9062ccd5c5ef461f7 } from '@/components/admin/IntelligenceNavLink'
 import { IntelligenceView as IntelligenceView_966c5cbc986e6c594e97c73d3eabdbf4 } from '@/components/admin/IntelligenceView'
+import { SeoToolsView as SeoToolsView_40e84dc3270132cf033bc60ffacdc759 } from '@/components/admin/SeoToolsView'
 import { CollectionCards as CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1 } from '@payloadcms/next/rsc'
 
 /** @type import('payload').ImportMap */
@@ -61,6 +64,7 @@ export const importMap = {
   "@payloadcms/richtext-lexical/client#UnderlineFeatureClient": UnderlineFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
   "@payloadcms/richtext-lexical/client#BoldFeatureClient": BoldFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
   "@payloadcms/richtext-lexical/client#ItalicFeatureClient": ItalicFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
+  "@/components/admin/SeoAssistant#SeoAssistant": SeoAssistant_72bc89e528fb4d306c214aa88b683c2b,
   "@/components/admin/PageTemplatesPanel#PageTemplatesPanel": PageTemplatesPanel_b1c3b6f497bf570957fd31241d45ecec,
   "@/components/admin/CrmPanel#CrmPanel": CrmPanel_29c0a8ea1bb98a26929a93894a697d4f,
   "@/components/admin/KeywordInsights#KeywordInsights": KeywordInsights_2feed87729bc2f2bb266f55a12b5b8b7,
@@ -71,6 +75,8 @@ export const importMap = {
   "@/components/admin/GeoInsights#GeoInsights": GeoInsights_57cae4705c26b59ac5af1529620b58fa,
   "@/components/admin/Readiness#Readiness": Readiness_20f2a1150c1bef3739f043ac9a328357,
   "@/components/admin/IntelligenceNavLink#IntelligenceNavLink": IntelligenceNavLink_af8f1e1e764358f9062ccd5c5ef461f7,
+  "@/components/admin/IntelligenceNavLink#SeoToolsNavLink": SeoToolsNavLink_af8f1e1e764358f9062ccd5c5ef461f7,
   "@/components/admin/IntelligenceView#IntelligenceView": IntelligenceView_966c5cbc986e6c594e97c73d3eabdbf4,
+  "@/components/admin/SeoToolsView#SeoToolsView": SeoToolsView_40e84dc3270132cf033bc60ffacdc759,
   "@payloadcms/next/rsc#CollectionCards": CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1
 }

@@ -1,4 +1,14 @@
-# Progression — 10 décembre 2026 (v0.12.0)
+# Progression — 10 décembre 2026 (v0.13.0)
+
+## v0.13.0
+| Fonctionnalité | Statut |
+| --- | --- |
+| 49 sous-services FR/EN/AR (9 services) + mot-clé / intention sur 125 | En attente de validation éditoriale (brouillon) |
+| 10 nouveaux secteurs (18 au total) | En attente de validation (brouillon, pages désactivées) |
+| Illustrations v2 (172) | Terminée — publication en attente de validation |
+| 12 automatisations SEO / GEO dans Hooked OS | Terminée et testée (traduction : moteur à installer) |
+| Audit d'architecture + dimensionnement VPS | Terminée — test de charge en attente d'autorisation |
+| Contrôle final (525 URL, QA 0 erreur) | Terminée — GO staging / NO-GO production |
 
 ## v0.12.0
 | Fonctionnalité | Statut |

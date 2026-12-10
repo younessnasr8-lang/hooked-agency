@@ -7,7 +7,7 @@ export const Sectors: CollectionConfig = {
   slug: 'sectors',
   labels: { singular: 'Secteur', plural: 'Secteurs' },
   admin: { useAsTitle: 'name', group: 'Pages commerciales', defaultColumns: ['name', '_status'] },
-  versions: { drafts: true },
+  versions: { drafts: true, maxPerDoc: 30 },
   access: {
     read: publicRead,
     create: canManageContent,

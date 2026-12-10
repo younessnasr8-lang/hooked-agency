@@ -1,6 +1,6 @@
-# Contrôle qualité SEO — 2026-12-10T21:46
+# Contrôle qualité SEO — 2026-12-10T22:36
 
-390 pages (162 brouillons en aperçu) · 0 avec erreurs · 94 avec avertissements · 0 indexables
+444 pages (216 brouillons en aperçu) · 0 avec erreurs · 94 avec avertissements · 0 indexables
 
 ## Erreurs
 
@@ -104,25 +104,25 @@
 - 45 % : /fr/gestion-reseaux-sociaux ↔ /fr/production-video-ugc
 - 45 % : /en/social-media-management ↔ /en/video-production-ugc
 - 45 % : /en/shopify-agency ↔ /en/data-analytics-tracking
+- 45 % : /fr/marketing-digital-e-commerce ↔ /fr/marketing-digital-banque-assurance
+- 45 % : /fr/marketing-digital-e-commerce ↔ /fr/marketing-digital-agroalimentaire
+- 45 % : /fr/marketing-digital-banque-assurance ↔ /fr/marketing-digital-finance-fintech
+- 45 % : /fr/marketing-digital-banque-assurance ↔ /fr/marketing-digital-logistique
+- 45 % : /fr/marketing-digital-banque-assurance ↔ /fr/marketing-digital-agroalimentaire
 - 44 % : /ar/وكالة-شوبيفاي ↔ /ar/تحليل-البيانات
-- 43 % : /en/digital-strategy ↔ /en/data-analytics-tracking
-- 43 % : /ar/إدارة-وسائل-التواصل ↔ /ar/إنتاج-الفيديو
-- 43 % : /fr/agence-shopify ↔ /fr/data-analytics-tracking
-- 42 % : /fr/strategie-digitale ↔ /fr/agence-shopify
-- 42 % : /en/digital-strategy ↔ /en/shopify-agency
-- 42 % : /ar/استراتيجية-رقمية ↔ /ar/وكالة-شوبيفاي
-- 42 % : /ar/استراتيجية-رقمية ↔ /ar/تحليل-البيانات
-- 42 % : /fr/agence-meta-ads ↔ /fr/branding-identite-visuelle
-- 42 % : /en/meta-ads-agency ↔ /en/shopify-agency
-- 42 % : /en/meta-ads-agency ↔ /en/branding-visual-identity
-- 42 % : /en/meta-ads-agency ↔ /en/data-analytics-tracking
-- 42 % : /ar/وكالة-إعلانات-ميتا ↔ /ar/الهوية-البصرية
-- 42 % : /fr/agence-shopify ↔ /fr/branding-identite-visuelle
-- 42 % : /fr/production-video-ugc ↔ /fr/branding-identite-visuelle
-- 42 % : /en/advertising-agency-tangier ↔ /en/advertising-agency-marrakesh
-- 42 % : /ar/وكالة-اشهار-طنجة ↔ /ar/وكالة-اشهار-مراكش
-- 41 % : /fr/strategie-digitale ↔ /fr/agence-meta-ads
-- 41 % : /fr/strategie-digitale ↔ /fr/data-analytics-tracking
-- 41 % : /en/digital-strategy ↔ /en/meta-ads-agency
-- 41 % : /ar/استراتيجية-رقمية ↔ /ar/وكالة-إعلانات-ميتا
-- 41 % : /fr/agence-meta-ads ↔ /fr/agence-shopify
+- 44 % : /fr/agence-publicite-tanger ↔ /fr/agence-publicite-marrakech
+- 44 % : /fr/marketing-digital-cosmetique ↔ /fr/marketing-digital-e-commerce
+- 44 % : /fr/marketing-digital-cosmetique ↔ /fr/marketing-digital-banque-assurance
+- 44 % : /fr/marketing-digital-cosmetique ↔ /fr/marketing-digital-agroalimentaire
+- 44 % : /fr/marketing-digital-btp ↔ /fr/marketing-digital-banque-assurance
+- 44 % : /fr/marketing-digital-e-commerce ↔ /fr/marketing-digital-industrie
+- 44 % : /fr/marketing-digital-e-commerce ↔ /fr/marketing-digital-finance-fintech
+- 44 % : /fr/marketing-digital-e-commerce ↔ /fr/marketing-digital-logistique
+- 44 % : /fr/marketing-digital-industrie ↔ /fr/marketing-digital-banque-assurance
+- 44 % : /fr/marketing-digital-industrie ↔ /fr/marketing-digital-agroalimentaire
+- 44 % : /fr/marketing-digital-finance-fintech ↔ /fr/marketing-digital-logistique
+- 44 % : /fr/marketing-digital-finance-fintech ↔ /fr/marketing-digital-agroalimentaire
+- 44 % : /fr/marketing-digital-logistique ↔ /fr/marketing-digital-agroalimentaire
+- 44 % : /en/advertising-agency-tangier ↔ /en/advertising-agency-marrakesh
+- 44 % : /en/digital-marketing-cosmetics ↔ /en/digital-marketing-construction
+- 44 % : /en/digital-marketing-cosmetics ↔ /en/digital-marketing-ecommerce

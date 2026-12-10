@@ -14,7 +14,8 @@ import path from 'node:path'
 import sharp from 'sharp'
 import { getPayload } from 'payload'
 import config from '../../src/payload.config'
-import { citySVG, sectorSVG, serviceSVG, subServiceSVG } from './svg'
+import { citySVG } from './svg'
+import { SECTOR_SCENES, sectorSVG2, serviceSVG2, subServiceSVG2 } from './svg2'
 
 type Loc = 'fr' | 'en' | 'ar'
 const LOCS: Loc[] = ['fr', 'en', 'ar']
@@ -86,11 +87,13 @@ async function upsertMedia(name: string, svg: string, alt: Record<Loc, string>, 
   const file = { data: png, mimetype: 'image/png', name: `${name}.png`, size: png.length }
   // --force : suppression puis recréation (une ré-upload sur place renomme le fichier avec un suffixe -1, -2…).
   // Les liens sont ensuite recréés par l'étape de liaison (ne pas combiner --force et --no-link).
+  const old = id
   if (id && force) {
     await payload.delete({ collection: 'media', id, overrideAccess: true })
     id = undefined
   }
   if (!id) id = (await payload.create({ collection: 'media', locale: 'fr', data: data as never, file, overrideAccess: true })).id as number
+  if (old && old !== id) replaced.set(old, id)
   for (const l of ['en', 'ar'] as const) await payload.update({ collection: 'media', id, locale: l, data: { alt: alt[l] } as never, overrideAccess: true })
   return id
 }
@@ -100,7 +103,12 @@ const byLoc = async (collection: 'services' | 'cities' | 'sectors', id: number) 
   for (const l of LOCS) o[l] = (await payload.findByID({ collection, id, locale: l, draft: true, depth: 0, overrideAccess: true })) as Doc
   return o
 }
-const idOf = (x: any) => (x && typeof x === 'object' ? x.id : x)
+const replaced = new Map<number, number>()
+/** Identifiant d'un média, remplacé par le nouveau si l'illustration a été régénérée (--force). */
+const idOf = (x: any) => {
+  const v = x && typeof x === 'object' ? x.id : x
+  return v == null ? v : replaced.get(v) ?? v
+}
 
 /* ------------------------------ Services + sous-services ------------------------------ */
 const services = (await payload.find({ collection: 'services', limit: 100, depth: 0, draft: true, overrideAccess: true, pagination: false })).docs as Doc[]
@@ -120,7 +128,7 @@ for (const s of services.sort((a, b) => a.id - b.id)) {
       en: `${d.en.title} illustration — Hooked Agency${subT('en').length ? `: ${list(subT('en'), 'en').toLowerCase()}` : ''}`,
       ar: `رسم توضيحي لخدمة ${d.ar.title} من Hooked Agency${subT('ar').length ? `: ${list(subT('ar'), 'ar')}` : ''}`,
     }
-    heroId = await upsertMedia(`illus-service-${d.fr.slug}`, serviceSVG({ seed: d.fr.slug, icon: main, chips, category: s.category }), alt, 'service-illustration', { services: [s.id] })
+    heroId = await upsertMedia(`illus-service-${d.fr.slug}`, serviceSVG2(s.id, d.fr.slug), alt, 'service-illustration', { services: [s.id] })
     nSvc++
   }
   const subIds: number[] = []
@@ -133,7 +141,7 @@ for (const s of services.sort((a, b) => a.id - b.id)) {
         ar: `رسم توضيحي لـ «${t('ar')}» — ${d.ar.title}، Hooked Agency`,
       }
       const slug = `${d.fr.slug}-${i + 1}`
-      subIds[i] = await upsertMedia(`illus-sous-service-${slug}`, subServiceSVG({ seed: slug + x.title, icon: subIcon(x.title, main), parentIcon: main, category: s.category }), alt, 'subservice-illustration', { services: [s.id] })
+      subIds[i] = await upsertMedia(`illus-sous-service-${slug}`, subServiceSVG2(s.id, x.title, slug + x.title), alt, 'subservice-illustration', { services: [s.id] })
       nSub++
     }
   if (!link) continue
@@ -144,7 +152,7 @@ for (const s of services.sort((a, b) => a.id - b.id)) {
       data.heroImage = heroId
       data.seo = { ...(doc.seo ?? {}), ogImage: idOf(doc.seo?.ogImage) ?? heroId }
     }
-    if (subIds.length) data.subServices = (doc.subServices ?? []).map((row: Doc, i: number) => ({ ...row, page: idOf(row.page), image: subIds[i] ?? idOf(row.image) }))
+    if (subIds.length) data.subServices = (doc.subServices ?? []).map((row: Doc, i: number) => ({ ...row, page: row.page && typeof row.page === 'object' ? row.page.id : row.page ?? null, image: subIds[i] ?? idOf(row.image) }))
     if (Object.keys(data).length > 1) await payload.update({ collection: 'services', id: s.id, locale: l, draft: true, overrideAccess: true, data: data as never })
   }
 }
@@ -174,15 +182,15 @@ const sectors = (await payload.find({ collection: 'sectors', limit: 50, depth: 0
 let nSec = 0
 if (!only || only === 'sectors')
   for (const x of sectors) {
-    const icons = SECTOR_ICONS[x.slug]
-    if (!icons) continue
+    const key = x.slug.replace('marketing-digital-', '')
+    if (!SECTOR_SCENES[key]) continue
     const d = await byLoc('sectors', x.id)
     const alt = {
       fr: `Illustration du secteur ${d.fr.name} — marketing digital, Hooked Agency`,
       en: `${d.en.name} sector illustration — digital marketing, Hooked Agency`,
       ar: `رسم توضيحي لقطاع ${d.ar.name} — التسويق الرقمي، Hooked Agency`,
     }
-    const id = await upsertMedia(`illus-secteur-${x.slug.replace('marketing-digital-', '')}`, sectorSVG({ seed: x.slug, icons }), alt, 'sector-illustration', { sectors: [x.id] })
+    const id = await upsertMedia(`illus-secteur-${x.slug.replace('marketing-digital-', '')}`, sectorSVG2(key, x.slug), alt, 'sector-illustration', { sectors: [x.id] })
     nSec++
     if (link)
       await payload.update({ collection: 'sectors', id: x.id, locale: 'fr', draft: true, overrideAccess: true, data: { _status: 'draft', image: idOf(d.fr.image) ?? id, seo: { ...(d.fr.seo ?? {}), ogImage: idOf(d.fr.seo?.ogImage) ?? id } } as never })

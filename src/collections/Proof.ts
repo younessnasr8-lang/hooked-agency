@@ -19,7 +19,7 @@ export const CaseStudies: CollectionConfig = {
     group: 'Preuves',
     defaultColumns: ['title', 'client', 'verified', '_status'],
   },
-  versions: { drafts: true },
+  versions: { drafts: true, maxPerDoc: 30 },
   access,
   hooks,
   fields: [

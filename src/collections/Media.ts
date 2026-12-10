@@ -86,9 +86,9 @@ export const Media: CollectionConfig = {
     imageSizes: [
       { name: 'thumb', width: 400, height: 250, position: 'centre', formatOptions: WEBP },
       { name: 'card', width: 640, height: 400, position: 'centre', formatOptions: WEBP },
-      { name: 'cardAvif', width: 640, height: 400, position: 'centre', formatOptions: { format: 'avif', options: { quality: 55 } } },
+      { name: 'cardAvif', width: 640, height: 400, position: 'centre', formatOptions: { format: 'avif', options: { quality: 55, effort: 2 } } },
       { name: 'hero', width: 1600, height: 900, position: 'centre', formatOptions: WEBP },
-      { name: 'heroAvif', width: 1600, height: 900, position: 'centre', formatOptions: { format: 'avif', options: { quality: 55 } } },
+      { name: 'heroAvif', width: 1600, height: 900, position: 'centre', formatOptions: { format: 'avif', options: { quality: 55, effort: 2 } } },
       { name: 'og', width: 1200, height: 630, position: 'centre', formatOptions: { format: 'jpeg', options: { quality: 85, mozjpeg: true } } },
     ],
     formatOptions: { format: 'webp', options: { quality: 82 } },

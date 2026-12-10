@@ -29,6 +29,7 @@ import { CompetitorObservations, Competitors } from './collections/Competitors'
 import { AiObservations, AiPrompts } from './collections/AiVisibility'
 import { SiteSettings } from './globals/SiteSettings'
 import { migrations } from './migrations'
+import { seoEndpoints, withSeoAutomation } from './lib/seoAutomation'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -40,14 +41,16 @@ export default buildConfig({
     meta: { titleSuffix: ' — Hooked OS' },
     components: {
       beforeDashboard: ['@/components/admin/Readiness#Readiness'],
-      beforeNavLinks: ['@/components/admin/IntelligenceNavLink#IntelligenceNavLink'],
+      beforeNavLinks: ['@/components/admin/IntelligenceNavLink#IntelligenceNavLink', '@/components/admin/IntelligenceNavLink#SeoToolsNavLink'],
       views: {
         intelligence: { Component: '@/components/admin/IntelligenceView#IntelligenceView', path: '/intelligence' },
+        seoTools: { Component: '@/components/admin/SeoToolsView#SeoToolsView', path: '/seo-tools' },
       },
     },
     importMap: { baseDir: path.resolve(dirname) },
   },
-  collections: withPublishGuard([Pages, PageTemplates, Faqs, PricingOffers, Reviews, Services, Cities, Sectors, LocalServices, CaseStudies, Clients, Testimonials, Experts, Posts, PostCategories, Media, Leads, LeadTasks, AdSpend, Keywords, SeoOpportunities, Competitors, CompetitorObservations, InternalLinks, SearchPerformance, PerformanceAudits, IntegrationRuns, AiPrompts, AiObservations, Redirects, Users]),
+  collections: withSeoAutomation(withPublishGuard([Pages, PageTemplates, Faqs, PricingOffers, Reviews, Services, Cities, Sectors, LocalServices, CaseStudies, Clients, Testimonials, Experts, Posts, PostCategories, Media, Leads, LeadTasks, AdSpend, Keywords, SeoOpportunities, Competitors, CompetitorObservations, InternalLinks, SearchPerformance, PerformanceAudits, IntegrationRuns, AiPrompts, AiObservations, Redirects, Users])),
+  endpoints: seoEndpoints,
   globals: [SiteSettings],
   localization: {
     locales: [

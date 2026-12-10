@@ -1,6 +1,6 @@
 import { Check, MapPin } from 'lucide-react'
 import type { Media } from '@/payload-types'
-import { HeroVisual } from '../brand/Brand'
+import { HeroVisual, MediaTile } from '../brand/Brand'
 
 /** Hero sombre commun (homepage, villes, services). Un seul H1 par page. */
 export function Hero({
@@ -44,6 +44,15 @@ export function Hero({
             <p className="mt-5 max-w-[520px] text-[17px] leading-relaxed text-white/85">{lead}</p>
           )}
           {actions && <div className="mt-8 flex flex-wrap gap-3">{actions}</div>}
+          {/* Mobile et tablette : l'illustration passe sous le texte (le visuel latéral n'est affiché qu'à partir de lg) */}
+          {typeof image === 'object' && image?.url && (
+            <MediaTile
+              image={image}
+              alt={image.alt || ''}
+              className="mt-8 aspect-[16/9] rounded-2xl ring-1 ring-white/15 lg:hidden"
+              sizes="(max-width: 1024px) 100vw, 1px"
+            />
+          )}
           {footer && <div className="mt-9">{footer}</div>}
         </div>
       </div>

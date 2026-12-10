@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.13.0 — 2026-12-10 (finalisation avant hébergement)
+- **Sous-services** : 49 nouveaux blocs FR/EN/AR pour les 9 services qui n'en avaient pas (brouillon) ; champs CMS
+  `keyword` (FR/EN/AR) et `intent` sur les 125 sous-services, sans doublon par langue. Migration
+  `20261210_215752_subservice_keyword_intent`.
+- **Secteurs** : 10 nouveaux secteurs FR/EN/AR en brouillon (pages désactivées) → 18 dans le CMS.
+- **Illustrations v2** : 172 scènes dessinées (23 services, 125 sous-services, 6 villes, 18 secteurs), accent par famille,
+  WebP/AVIF/OG, reliées en brouillon. AVIF `effort: 2`. Illustration du hero visible sur mobile.
+- **Automatisations SEO / GEO** (`src/lib/seoAssistant.ts`, `seoAutomation.ts`) : alias, meta, mots-clés, FAQ, traduction
+  (LibreTranslate, optionnel), audit bloquant avant publication, 301 automatiques, cannibalisation, état hreflang/images ;
+  tableau de bord `/admin/seo-tools` et assistant dans la barre latérale.
+- **Scalabilité** : plafonds du sitemap, des articles et du maillage supprimés.
+- Rapports : `RAPPORT-FINALISATION-2026-12-10.md`, `AUDIT-ARCHITECTURE-2026-12-10.md`, classeur Finalisation, captures.
+- QA : 444 pages, 0 erreur. Aucune publication, aucun déploiement.
+
 ## 0.12.0 — 2026-12-10 (Growth & CM prêts, médiathèque, expansion, multilingue)
 - **Growth marketing** : prompts GEO (75), mapping mots-clés, script de publication contrôlé `scripts/publish-services.ts`
   (simulation par défaut, maillage depuis Stratégie, 360°, Leads B2B). Toujours en brouillon.

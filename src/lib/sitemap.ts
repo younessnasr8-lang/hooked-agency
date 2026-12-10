@@ -62,7 +62,8 @@ async function blogEntries(): Promise<Entry[]> {
     collection: 'posts',
     locale: 'all',
     depth: 0,
-    limit: 5000,
+    limit: 0,
+    pagination: false,
     where: { _status: { equals: 'published' } },
     select: { slug: true, title: true, updatedAt: true, seo: true },
   })

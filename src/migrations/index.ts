@@ -11,6 +11,7 @@ import * as migration_20261210_120826_blog_insights from './20261210_120826_blog
 import * as migration_20261210_121547_intelligence_dashboard from './20261210_121547_intelligence_dashboard';
 import * as migration_20261210_124237_crm_pipeline from './20261210_124237_crm_pipeline';
 import * as migration_20261210_185134_media_illustrations from './20261210_185134_media_illustrations';
+import * as migration_20261210_215752_subservice_keyword_intent from './20261210_215752_subservice_keyword_intent';
 
 export const migrations = [
   {
@@ -76,6 +77,11 @@ export const migrations = [
   {
     up: migration_20261210_185134_media_illustrations.up,
     down: migration_20261210_185134_media_illustrations.down,
-    name: '20261210_185134_media_illustrations'
+    name: '20261210_185134_media_illustrations',
+  },
+  {
+    up: migration_20261210_215752_subservice_keyword_intent.up,
+    down: migration_20261210_215752_subservice_keyword_intent.down,
+    name: '20261210_215752_subservice_keyword_intent'
   },
 ];

@@ -120,6 +120,28 @@ export const Services: CollectionConfig = {
                   label: 'Illustration du sous-service',
                 },
                 {
+                  type: 'row',
+                  fields: [
+                    {
+                      name: 'keyword',
+                      type: 'text',
+                      label: 'Mot-clé ciblé',
+                      admin: { width: '60%', description: 'Intention distincte du service parent et des autres blocs.' },
+                    },
+                    {
+                      name: 'intent',
+                      type: 'select',
+                      label: 'Intention',
+                      admin: { width: '40%' },
+                      options: [
+                        { label: 'Commerciale', value: 'commercial' },
+                        { label: 'Transactionnelle', value: 'transactional' },
+                        { label: 'Informationnelle', value: 'informational' },
+                      ],
+                    },
+                  ],
+                },
+                {
                   name: 'page',
                   type: 'relationship',
                   relationTo: 'services',

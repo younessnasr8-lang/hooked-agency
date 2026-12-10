@@ -647,6 +647,11 @@ export interface Service {
         title: string;
         text?: string | null;
         image?: (number | null) | Media;
+        /**
+         * Intention distincte du service parent et des autres blocs.
+         */
+        keyword?: string | null;
+        intent?: ('commercial' | 'transactional' | 'informational') | null;
         page?: (number | null) | Service;
         id?: string | null;
       }[]
@@ -3117,6 +3122,8 @@ export interface ServicesSelect<T extends boolean = true> {
         title?: T;
         text?: T;
         image?: T;
+        keyword?: T;
+        intent?: T;
         page?: T;
         id?: T;
       };
