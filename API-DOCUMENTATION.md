@@ -5,6 +5,16 @@ Générée par Payload pour chaque collection (`/api/services`, `/api/cities`, �
 `src/access/roles.ts`. Lecture publique des contenus ; écriture réservée aux rôles autorisés. `leads` : aucune
 création via l'API publique, lecture réservée à admin / commercial / analyste. GraphQL désactivé.
 
+## Keyword Intelligence & Opportunity Engine
+| Méthode | Route | Rôle |
+|---|---|---|
+| POST | `/api/keywords/import` | multipart `file`, `source`, `language`, `dataLocation`, `collectedAt` → `{created, updated, skipped, bucketed, relevance}` |
+| GET | `/api/keywords/analysis` | demande par service / ville, pertinence, pages manquantes, cannibalisation, opportunités |
+| GET | `/api/keywords/export` · `/api/keywords/brief?language=&cluster=` | export CSV · brief Markdown |
+| POST | `/api/seo-opportunities/generate` | recalcule les opportunités (statuts et modifications humaines conservés) |
+| POST | `/api/seo-opportunities/:id/create-draft` | brouillon de page service × ville pré-rempli (opportunité validée uniquement) |
+| GET | `/api/seo-opportunities/export` | plan de publication CSV |
+
 ## Server Action `submitQuote`
 `src/app/(frontend)/[locale]/actions.ts` — reçoit le formulaire de devis.
 - Validation zod (nom, email, téléphone, message, consentement), honeypot `website`, délai minimum 3 s,

@@ -62,5 +62,11 @@ export const LocalServices: CollectionConfig = {
     },
     faqField,
     seoGroup,
+    {
+      name: 'editorialBrief',
+      type: 'textarea',
+      label: 'Brief éditorial (Opportunity Engine)',
+      admin: { position: 'sidebar', rows: 12, description: 'Non affiché sur le site : plan, mots-clés et liens à intégrer.' },
+    },
   ],
 }

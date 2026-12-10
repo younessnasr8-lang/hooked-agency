@@ -12,12 +12,22 @@ export function KeywordImport() {
     setBusy(true)
     setStatus('Import en cours…')
     try {
-      const res = await fetch('/api/keywords/import', { method: 'POST', body: new FormData(e.currentTarget), credentials: 'include' })
+      const res = await fetch('/api/keywords/import', {
+        method: 'POST',
+        body: new FormData(e.currentTarget),
+        credentials: 'include',
+      })
       const json = await res.json()
       if (!res.ok) throw new Error(json.error || 'Erreur')
       setStatus(
-        `${json.total} lignes lues : ${json.created} créées, ${json.updated} mises à jour.` +
-          (json.maskedMetrics ? ' ⚠️ Volumes masqués dans ce fichier (valeurs identiques) : métriques ignorées, seuls les mots-clés sont importés.' : '') +
+        `${json.total} lignes lues : ${json.created} créées, ${json.updated} mises à jour, ${json.skipped} doublons ignorés. ` +
+          `Pertinence : ${json.relevance?.target ?? 0} cibles, ${json.relevance?.secondary ?? 0} secondaires, ${json.relevance?.['off-target'] ?? 0} hors cible.` +
+          (json.bucketed
+            ? ' Volumes en tranches (compte Keyword Planner sans dépense active) : affichés comme fourchettes.'
+            : '') +
+          (json.maskedMetrics
+            ? ' ⚠️ Volumes masqués dans ce fichier (valeurs identiques) : métriques ignorées, seuls les mots-clés sont importés.'
+            : '') +
           ' Rechargez la page pour voir la liste.',
       )
     } catch (err) {
@@ -27,14 +37,20 @@ export function KeywordImport() {
     }
   }
 
-  const box: React.CSSProperties = { border: '1px solid var(--theme-elevation-150)', borderRadius: 8, padding: 16, marginBottom: 20 }
+  const box: React.CSSProperties = {
+    border: '1px solid var(--theme-elevation-150)',
+    borderRadius: 8,
+    padding: 16,
+    marginBottom: 20,
+  }
   const row: React.CSSProperties = { display: 'flex', flexWrap: 'wrap', gap: 12, alignItems: 'end' }
   return (
     <form onSubmit={onSubmit} style={box}>
       <strong>Importer un export de mots-clés (CSV ou XLSX)</strong>
       <p style={{ margin: '6px 0 12px', opacity: 0.75 }}>
-        Google Keyword Planner, Ahrefs, Semrush, Keyword Tool ou Search Console. Les colonnes sont reconnues automatiquement ; la ville est
-        détectée dans le mot-clé ; l’arabe est détecté automatiquement. Aucun volume n’est inventé.
+        Google Keyword Planner, Ahrefs, Semrush, Keyword Tool ou Search Console. Les colonnes sont
+        reconnues automatiquement ; la ville est détectée dans le mot-clé ; l’arabe est détecté
+        automatiquement. Aucun volume n’est inventé.
       </p>
       <div style={row}>
         <input type="file" name="file" accept=".csv,.xlsx,.tsv,.txt" required />
@@ -58,9 +74,28 @@ export function KeywordImport() {
           </select>
         </label>
         <label>
-          Date de collecte <input type="date" name="collectedAt" defaultValue={new Date().toISOString().slice(0, 10)} />
+          Zone ciblée{' '}
+          <input
+            name="dataLocation"
+            defaultValue="Maroc"
+            style={{ width: 140 }}
+            title="Zone choisie dans Keyword Planner (elle n’apparaît pas dans le fichier)"
+          />
         </label>
-        <button type="submit" disabled={busy} className="btn btn--style-primary btn--size-small" style={{ margin: 0 }}>
+        <label>
+          Date de collecte{' '}
+          <input
+            type="date"
+            name="collectedAt"
+            defaultValue={new Date().toISOString().slice(0, 10)}
+          />
+        </label>
+        <button
+          type="submit"
+          disabled={busy}
+          className="btn btn--style-primary btn--size-small"
+          style={{ margin: 0 }}
+        >
           {busy ? 'Import…' : 'Importer'}
         </button>
       </div>

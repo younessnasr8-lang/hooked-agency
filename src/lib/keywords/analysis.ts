@@ -15,6 +15,9 @@ type K = {
   dataStatus?: string | null
   priority?: string | null
   competitorUrls?: string[] | null
+  relevance?: string | null
+  volumeRange?: string | null
+  cpc?: number | null
 }
 
 export async function loadKeywords(payload: Payload, where?: object): Promise<K[]> {
@@ -25,7 +28,24 @@ export async function loadKeywords(payload: Payload, where?: object): Promise<K[
     overrideAccess: true,
     pagination: false,
     where: where as never,
-    select: { keyword: true, language: true, service: true, city: true, cluster: true, intent: true, volume: true, position: true, targetUrl: true, mapping: true, dataStatus: true, priority: true, competitorUrls: true },
+    select: {
+      keyword: true,
+      language: true,
+      service: true,
+      city: true,
+      cluster: true,
+      intent: true,
+      volume: true,
+      position: true,
+      targetUrl: true,
+      mapping: true,
+      dataStatus: true,
+      priority: true,
+      competitorUrls: true,
+      relevance: true,
+      volumeRange: true,
+      cpc: true,
+    },
   })
   return res.docs as unknown as K[]
 }
@@ -34,21 +54,56 @@ export async function loadKeywords(payload: Payload, where?: object): Promise<K[
 export async function analyseKeywords(payload: Payload) {
   const kws = await loadKeywords(payload)
   const [services, cities] = await Promise.all([
-    payload.find({ collection: 'services', depth: 0, limit: 500, overrideAccess: true, draft: true, select: { title: true } }),
-    payload.find({ collection: 'cities', depth: 0, limit: 200, overrideAccess: true, select: { name: true } }),
+    payload.find({
+      collection: 'services',
+      depth: 0,
+      limit: 500,
+      overrideAccess: true,
+      draft: true,
+      select: { title: true },
+    }),
+    payload.find({
+      collection: 'cities',
+      depth: 0,
+      limit: 200,
+      overrideAccess: true,
+      select: { name: true },
+    }),
   ])
-  const sName = new Map(services.docs.map((d) => [d.id, (d as { title?: string }).title ?? `#${d.id}`]))
+  const sName = new Map(
+    services.docs.map((d) => [d.id, (d as { title?: string }).title ?? `#${d.id}`]),
+  )
   const cName = new Map(cities.docs.map((d) => [d.id, (d as { name?: string }).name ?? `#${d.id}`]))
 
   const byLang: Record<string, number> = {}
   for (const k of kws) byLang[k.language] = (byLang[k.language] ?? 0) + 1
 
   // Pages locales manquantes : mots-clés service × ville sans page dédiée publiée
-  const missing = new Map<string, { serviceId: number; cityId: number; service: string; city: string; keywords: number; volume: number; measured: number }>()
+  const missing = new Map<
+    string,
+    {
+      serviceId: number
+      cityId: number
+      service: string
+      city: string
+      keywords: number
+      volume: number
+      measured: number
+    }
+  >()
   for (const k of kws) {
-    if (k.mapping !== 'missing-page' || !k.service || !k.city) continue
+    if (k.mapping !== 'missing-page' || !k.service || !k.city || k.relevance === 'off-target')
+      continue
     const key = `${k.service}:${k.city}`
-    const m = missing.get(key) ?? { serviceId: k.service, cityId: k.city, service: sName.get(k.service) ?? '', city: cName.get(k.city) ?? '', keywords: 0, volume: 0, measured: 0 }
+    const m = missing.get(key) ?? {
+      serviceId: k.service,
+      cityId: k.city,
+      service: sName.get(k.service) ?? '',
+      city: cName.get(k.city) ?? '',
+      keywords: 0,
+      volume: 0,
+      measured: 0,
+    }
     m.keywords++
     if (typeof k.volume === 'number') {
       m.volume += k.volume
@@ -67,14 +122,64 @@ export async function analyseKeywords(payload: Payload) {
   }
   const cannibalisation = [...clusters]
     .filter(([, urls]) => urls.size > 1)
-    .map(([key, urls]) => ({ language: key.split('|')[0], cluster: key.split('|')[1], urls: [...urls] }))
+    .map(([key, urls]) => ({
+      language: key.split('|')[0],
+      cluster: key.split('|')[1],
+      urls: [...urls],
+    }))
 
-  // Opportunités : volume réel, page absente du top 10 (ou position inconnue)
+  // Opportunités : demande de service (pertinence « cible »), volume réel, page absente du top 10 (ou position inconnue).
+  // À tranche égale, l'enchère la plus haute signale la valeur commerciale la plus forte.
   const opportunities = kws
-    .filter((k) => typeof k.volume === 'number' && k.volume > 0 && (k.position == null || k.position > 10))
-    .sort((a, b) => (b.volume ?? 0) - (a.volume ?? 0))
-    .slice(0, 25)
-    .map((k) => ({ id: k.id, keyword: k.keyword, language: k.language, volume: k.volume, position: k.position, targetUrl: k.targetUrl }))
+    .filter(
+      (k) =>
+        k.relevance !== 'off-target' &&
+        k.relevance !== 'secondary' &&
+        typeof k.volume === 'number' &&
+        k.volume > 0 &&
+        (k.position == null || k.position > 10),
+    )
+    .sort((a, b) => (b.volume ?? 0) - (a.volume ?? 0) || (b.cpc ?? 0) - (a.cpc ?? 0))
+    .slice(0, 40)
+    .map((k) => ({
+      id: k.id,
+      keyword: k.keyword,
+      language: k.language,
+      volume: k.volume,
+      volumeRange: k.volumeRange,
+      cpc: k.cpc,
+      position: k.position,
+      targetUrl: k.targetUrl,
+      mapping: k.mapping,
+    }))
+
+  // Demande par service et par ville : « indice » = somme des volumes (ou des tranches) — un ordre de grandeur, pas un trafic.
+  const demand = (keyOf: (k: K) => string | null) => {
+    const m = new Map<
+      string,
+      { key: string; keywords: number; target: number; index: number; top: string; topVol: number }
+    >()
+    for (const k of kws) {
+      if (k.relevance === 'off-target') continue
+      const key = keyOf(k)
+      if (!key) continue
+      const d = m.get(key) ?? { key, keywords: 0, target: 0, index: 0, top: '', topVol: -1 }
+      d.keywords++
+      if (k.relevance === 'target') d.target++
+      if (typeof k.volume === 'number') {
+        d.index += k.volume
+        if (k.volume > d.topVol) Object.assign(d, { top: k.keyword, topVol: k.volume })
+      }
+      m.set(key, d)
+    }
+    return [...m.values()].filter((d) => d.index > 0).sort((a, b) => b.index - a.index)
+  }
+  const demandByService = demand((k) =>
+    k.service ? (sName.get(k.service) ?? null) : 'Marketing digital (général)',
+  )
+  const demandByCity = demand((k) => (k.city ? (cName.get(k.city) ?? null) : null))
+  const relevance: Record<string, number> = { target: 0, secondary: 0, 'off-target': 0, unset: 0 }
+  for (const k of kws) relevance[k.relevance ?? 'unset']++
 
   // Concurrents : domaines les plus présents sur nos mots-clés (saisis ou importés)
   const dom = new Map<string, number>()
@@ -86,43 +191,66 @@ export async function analyseKeywords(payload: Payload) {
       } catch {}
       dom.set(h, (dom.get(h) ?? 0) + 1)
     }
-  const competitors = [...dom].sort((a, b) => b[1] - a[1]).slice(0, 15).map(([domain, keywords]) => ({ domain, keywords }))
+  const competitors = [...dom]
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 15)
+    .map(([domain, keywords]) => ({ domain, keywords }))
 
   return {
     total: kws.length,
     competitors,
-    measured: kws.filter((k) => k.dataStatus === 'measured').length,
-    toAnalyze: kws.filter((k) => k.dataStatus !== 'measured').length,
+    measured: kws.filter((k) => k.dataStatus === 'measured' || k.dataStatus === 'range').length,
+    ranged: kws.filter((k) => k.dataStatus === 'range').length,
+    toAnalyze: kws.filter((k) => k.dataStatus === 'to-analyze' || !k.dataStatus).length,
+    relevance,
+    demandByService,
+    demandByCity,
     unmapped: kws.filter((k) => k.mapping === 'unmapped' || !k.mapping).length,
     byLang,
-    missingPages: [...missing.values()].sort((a, b) => b.volume - a.volume || b.keywords - a.keywords),
+    missingPages: [...missing.values()].sort(
+      (a, b) => b.volume - a.volume || b.keywords - a.keywords,
+    ),
     cannibalisation,
     opportunities,
   }
 }
 
 /** Brief SEO d'un cluster (Markdown). Ne contient que les données présentes dans la base. */
-export async function buildBrief(payload: Payload, language: string, cluster: string): Promise<string> {
-  const kws = (await loadKeywords(payload, { and: [{ language: { equals: language } }, { cluster: { equals: cluster } }] })).sort(
-    (a, b) => (b.volume ?? -1) - (a.volume ?? -1),
-  )
-  if (!kws.length) return `# Brief SEO\n\nAucun mot-clé pour le cluster « ${cluster} » (${language}).\n`
+export async function buildBrief(
+  payload: Payload,
+  language: string,
+  cluster: string,
+): Promise<string> {
+  const kws = (
+    await loadKeywords(payload, {
+      and: [{ language: { equals: language } }, { cluster: { equals: cluster } }],
+    })
+  ).sort((a, b) => (b.volume ?? -1) - (a.volume ?? -1))
+  if (!kws.length)
+    return `# Brief SEO\n\nAucun mot-clé pour le cluster « ${cluster} » (${language}).\n`
   const primary = kws[0]
-  const fmtV = (v?: number | null) => (typeof v === 'number' ? `${v}/mois` : 'à analyser')
-  const questions = kws.filter((k) => /\?|^(comment|quel|quelle|combien|pourquoi|how|what|which|why|ما|كيف|كم|لماذا)/i.test(k.keyword))
+  const fmtV = (v?: number | null, range?: string | null) =>
+    range ? `${range} rech./mois` : typeof v === 'number' ? `${v}/mois` : 'à analyser'
+  const questions = kws.filter((k) =>
+    /\?|^(comment|quel|quelle|combien|pourquoi|how|what|which|why|ما|كيف|كم|لماذا)/i.test(
+      k.keyword,
+    ),
+  )
   const urls = [...new Set(kws.map((k) => k.targetUrl).filter(Boolean))]
   return [
     `# Brief SEO — ${cluster} (${language.toUpperCase()})`,
     '',
     `**URL cible :** ${urls[0] ?? 'à définir'}${urls.length > 1 ? `  \n⚠️ Cannibalisation possible : ${urls.join(', ')}` : ''}`,
-    `**Mot-clé principal :** ${primary.keyword} (${fmtV(primary.volume)})`,
+    `**Mot-clé principal :** ${primary.keyword} (${fmtV(primary.volume, primary.volumeRange)})`,
     `**Intention :** ${primary.intent ?? 'à qualifier'}`,
     '',
     '## Mots-clés secondaires',
-    ...kws.slice(1, 15).map((k) => `- ${k.keyword} (${fmtV(k.volume)})`),
+    ...kws.slice(1, 15).map((k) => `- ${k.keyword} (${fmtV(k.volume, k.volumeRange)})`),
     '',
     '## Questions à traiter (FAQ)',
-    ...(questions.length ? questions.map((q) => `- ${q.keyword}`) : ['- À compléter (aucune question dans le cluster)']),
+    ...(questions.length
+      ? questions.map((q) => `- ${q.keyword}`)
+      : ['- À compléter (aucune question dans le cluster)']),
     '',
     '## Structure recommandée (voir PAGE-STRUCTURE.md)',
     `- H1 : intégrer « ${primary.keyword} » naturellement`,

@@ -8,16 +8,33 @@ export async function geoStats(payload: Payload) {
     limit: 20000,
     pagination: false,
     overrideAccess: true,
-    select: { engine: true, method: true, hookedMentioned: true, hookedCited: true, competitors: true, sources: true },
+    select: {
+      engine: true,
+      method: true,
+      hookedMentioned: true,
+      hookedCited: true,
+      competitors: true,
+      sources: true,
+    },
   })
-  const docs = obs.docs as unknown as { engine: string; method: string; hookedMentioned?: boolean; hookedCited?: boolean; competitors?: string[]; sources?: string[] }[]
+  const docs = obs.docs as unknown as {
+    engine: string
+    method: string
+    hookedMentioned?: boolean
+    hookedCited?: boolean
+    competitors?: string[]
+    sources?: string[]
+  }[]
   const total = docs.length
   const mentions = docs.filter((d) => d.hookedMentioned).length
   const citations = docs.filter((d) => d.hookedCited).length
   const count = (arr: string[]) => {
     const m = new Map<string, number>()
     for (const v of arr) m.set(v, (m.get(v) ?? 0) + 1)
-    return [...m].sort((a, b) => b[1] - a[1]).slice(0, 15).map(([name, n]) => ({ name, n }))
+    return [...m]
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 15)
+      .map(([name, n]) => ({ name, n }))
   }
   const competitors = count(docs.flatMap((d) => d.competitors ?? []))
   const domains = count(

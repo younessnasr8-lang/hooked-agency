@@ -79,6 +79,7 @@ export interface Config {
     media: Media;
     leads: Lead;
     keywords: Keyword;
+    'seo-opportunities': SeoOpportunity;
     'ai-prompts': AiPrompt;
     'ai-observations': AiObservation;
     redirects: Redirect;
@@ -103,6 +104,7 @@ export interface Config {
     media: MediaSelect<false> | MediaSelect<true>;
     leads: LeadsSelect<false> | LeadsSelect<true>;
     keywords: KeywordsSelect<false> | KeywordsSelect<true>;
+    'seo-opportunities': SeoOpportunitiesSelect<false> | SeoOpportunitiesSelect<true>;
     'ai-prompts': AiPromptsSelect<false> | AiPromptsSelect<true>;
     'ai-observations': AiObservationsSelect<false> | AiObservationsSelect<true>;
     redirects: RedirectsSelect<false> | RedirectsSelect<true>;
@@ -513,6 +515,10 @@ export interface LocalService {
     noindex?: boolean | null;
     ogImage?: (number | null) | Media;
   };
+  /**
+   * Non affiché sur le site : plan, mots-clés et liens à intégrer.
+   */
+  editorialBrief?: string | null;
   updatedAt: string;
   createdAt: string;
   _status?: ('draft' | 'published') | null;
@@ -787,9 +793,9 @@ export interface Keyword {
   keyword: string;
   keywordType?: ('primary' | 'secondary' | 'long-tail' | 'question' | 'price' | 'comparison' | 'sector') | null;
   /**
-   * Calculé : « Mesuré » dès qu’un volume réel est importé.
+   * Calculé : « Mesuré » pour un volume exact, « Tranche » quand Google n’affiche qu’une fourchette.
    */
-  dataStatus?: ('to-analyze' | 'measured') | null;
+  dataStatus?: ('to-analyze' | 'measured' | 'range') | null;
   language: 'fr' | 'en' | 'ar';
   country?: string | null;
   service?: (number | null) | Service;
@@ -800,7 +806,12 @@ export interface Keyword {
   cluster?: string | null;
   intent?: ('local-commercial' | 'commercial' | 'transactional' | 'informational' | 'navigational') | null;
   volume?: number | null;
+  /**
+   * Ex. 100 – 1 000 : fourchette affichée par Keyword Planner.
+   */
+  volumeRange?: string | null;
   difficulty?: number | null;
+  cpcLow?: number | null;
   cpc?: number | null;
   adCompetition?: string | null;
   position?: number | null;
@@ -820,7 +831,83 @@ export interface Keyword {
     | 'manual'
     | 'other';
   collectedAt?: string | null;
+  /**
+   * Proposée automatiquement à l’import, modifiable.
+   */
+  relevance?: ('target' | 'secondary' | 'off-target') | null;
+  relevanceReason?: string | null;
+  trend3m?: string | null;
+  trendYoY?: string | null;
+  importBatch?: string | null;
   competitorUrls?: string[] | null;
+  notes?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Indice de demande = somme des volumes Keyword Planner du groupe (tranches Google). Les titles, metas et plans sont des propositions à relire avant toute création de page.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "seo-opportunities".
+ */
+export interface SeoOpportunity {
+  id: number;
+  /**
+   * langue|type|service|ville|secteur
+   */
+  key?: string | null;
+  status?: ('proposed' | 'validated' | 'draft-created' | 'published' | 'rejected') | null;
+  priority?: ('1' | '2' | '3') | null;
+  /**
+   * Indice × poids d’intention (×1,2 si la page n’existe pas).
+   */
+  score?: number | null;
+  localServiceDraft?: (number | null) | LocalService;
+  computedAt?: string | null;
+  kind?: ('optimize-existing' | 'new-local-page' | 'complete-service-page' | 'sector-section' | 'content-guide') | null;
+  language?: ('fr' | 'en' | 'ar') | null;
+  intent?: ('local-commercial' | 'commercial' | 'transactional' | 'informational' | 'navigational') | null;
+  pageExists?: boolean | null;
+  service?: (number | null) | Service;
+  city?: (number | null) | City;
+  sector?: (number | null) | Sector;
+  primaryKeywordText?: string | null;
+  primaryVolumeRange?: string | null;
+  cpcMax?: number | null;
+  primaryKeyword?: (number | null) | Keyword;
+  demandIndex?: number | null;
+  keywordCount?: number | null;
+  measuredCount?: number | null;
+  secondaryText?: string | null;
+  secondaryKeywords?: (number | Keyword)[] | null;
+  cannibalisation?: string | null;
+  recommendedUrl?: string | null;
+  seoTitle?: string | null;
+  metaDescription?: string | null;
+  h1?: string | null;
+  outline?:
+    | {
+        h2: string;
+        h3?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Calculé par l’Internal Linking Engine : parent, ville, même ville, même service, services liés, conversion.
+   */
+  internalLinks?:
+    | {
+        url?: string | null;
+        anchor?: string | null;
+        reason?: string | null;
+        exists?: boolean | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Suggestions (fréquence réelle inconnue). Ajoutées aux « Prompts IA » quand l’opportunité est validée.
+   */
+  geoPrompts?: string | null;
   notes?: string | null;
   updatedAt: string;
   createdAt: string;
@@ -1038,6 +1125,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'keywords';
         value: number | Keyword;
+      } | null)
+    | ({
+        relationTo: 'seo-opportunities';
+        value: number | SeoOpportunity;
       } | null)
     | ({
         relationTo: 'ai-prompts';
@@ -1291,6 +1382,7 @@ export interface LocalServicesSelect<T extends boolean = true> {
         noindex?: T;
         ogImage?: T;
       };
+  editorialBrief?: T;
   updatedAt?: T;
   createdAt?: T;
   _status?: T;
@@ -1539,7 +1631,9 @@ export interface KeywordsSelect<T extends boolean = true> {
   cluster?: T;
   intent?: T;
   volume?: T;
+  volumeRange?: T;
   difficulty?: T;
+  cpcLow?: T;
   cpc?: T;
   adCompetition?: T;
   position?: T;
@@ -1548,7 +1642,65 @@ export interface KeywordsSelect<T extends boolean = true> {
   mapping?: T;
   source?: T;
   collectedAt?: T;
+  relevance?: T;
+  relevanceReason?: T;
+  trend3m?: T;
+  trendYoY?: T;
+  importBatch?: T;
   competitorUrls?: T;
+  notes?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "seo-opportunities_select".
+ */
+export interface SeoOpportunitiesSelect<T extends boolean = true> {
+  key?: T;
+  status?: T;
+  priority?: T;
+  score?: T;
+  localServiceDraft?: T;
+  computedAt?: T;
+  kind?: T;
+  language?: T;
+  intent?: T;
+  pageExists?: T;
+  service?: T;
+  city?: T;
+  sector?: T;
+  primaryKeywordText?: T;
+  primaryVolumeRange?: T;
+  cpcMax?: T;
+  primaryKeyword?: T;
+  demandIndex?: T;
+  keywordCount?: T;
+  measuredCount?: T;
+  secondaryText?: T;
+  secondaryKeywords?: T;
+  cannibalisation?: T;
+  recommendedUrl?: T;
+  seoTitle?: T;
+  metaDescription?: T;
+  h1?: T;
+  outline?:
+    | T
+    | {
+        h2?: T;
+        h3?: T;
+        id?: T;
+      };
+  internalLinks?:
+    | T
+    | {
+        url?: T;
+        anchor?: T;
+        reason?: T;
+        exists?: T;
+        id?: T;
+      };
+  geoPrompts?: T;
   notes?: T;
   updatedAt?: T;
   createdAt?: T;

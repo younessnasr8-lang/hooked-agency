@@ -1,4 +1,4 @@
-# Progression — 10 décembre 2026 (v0.4.0)
+# Progression — 10 décembre 2026 (v0.5.0)
 
 ## Terminé
 - Projet Next.js 16.5 + Payload 3.95 + PostgreSQL 16, TypeScript strict, Tailwind v4.
@@ -23,10 +23,17 @@
 - v0.4.0 : informations entreprise, références, équipe, tarifs en brouillon, médiathèque, relecture par langue,
   Keyword Intelligence + GEO Intelligence, dashboard d’avancement. Voir CHANGELOG.
 
+- v0.5.0 : base Keyword Planner consolidée importée (22 255 mots-clés : FR 8 647, EN 11 548, AR 2 060), nettoyage et
+  classification trilingues, Opportunity Engine (172 groupes d'intention avec briefs, maillage, questions GEO, priorités),
+  brouillons de pages pré-remplis après validation. Aucune page créée ni publiée automatiquement.
+  Réimport : `npm run import:keywords -- --authoritative --reclassify --opportunities hooked-keywords-FR-AR-EN.csv`
+  (le fichier n'est pas versionné : à rejouer sur le staging après déploiement).
+
 ## En attente de la direction
 - Téléphone officiel (identique à Google Business Profile) · droits de publication des 17 références
 - Validation de la grille tarifaire · photos (équipe, bureau, villes, secteurs) · relecture FR/EN/AR
-- Export Keyword Planner (Maroc puis chaque ville, FR/AR/EN, 12 mois) à importer dans « Mots-clés & prompts »
+- Validation des opportunités P1 dans « Opportunités SEO / GEO » (statut Proposée → Validée)
+- Confirmer la zone utilisée dans Keyword Planner (Maroc) ; exports par ville si possible (volumes locaux plus fins)
 
 ## En cours / restant
 Voir TASKS.md et ROADMAP.md (semaines 2 à 8).

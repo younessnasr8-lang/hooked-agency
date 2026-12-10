@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.5.0 — 2026-12-10 (base Keyword Planner + Opportunity Engine)
+- Import de la base Keyword Planner consolidée : 22 255 mots-clés (FR 8 647, EN 11 548, AR 2 060), sans doublon ;
+  volumes en tranches (statut « Tranche »), enchères basse / haute, variations 3 mois / 1 an, fichier d'origine.
+- Nettoyage automatique trilingue (pertinence cible / secondaire / hors cible + motif) ; classification service, ville, secteur, intention.
+- Collection `seo-opportunities` : 174 groupes d'intention avec brief complet (title, meta, H1, H2/H3), pages à relier,
+  questions GEO, score et priorité ; workflow Proposée → Validée → Brouillon → Publiée ; export CSV du plan.
+- Brouillon de page service × ville pré-rempli depuis une opportunité validée (champ `editorialBrief`), jamais publié.
+- Dashboard : demande par service et par ville, opportunités avec tranches et enchères, panneau Opportunity Engine.
+- Parser : détection du séparateur (tabulations Keyword Planner), colonne de langue ; script `npm run import:keywords`.
+- Test admin : import de mots-clés fictifs « zz-test » supprimés en fin de test (les 2 lignes de test restées en base ont été retirées).
+- Migrations `keyword_planner_import`, `seo_opportunities`.
+
 ## 0.4.0 — 2026-12-10 (informations entreprise + Keyword Intelligence)
 - Paramètres : NAP officiel (Technopark, 4ᵉ étage, bureau 462 ; contact@hookeddigital.net), capital, RC, ICE affichés
   dans le footer et le JSON-LD (taxID, identifier). Téléphone vide = masqué partout tant qu’il n’est pas confirmé.

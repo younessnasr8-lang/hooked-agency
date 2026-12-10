@@ -12,6 +12,14 @@
 
 Tous les liens sont des `<a href>` rendus côté serveur. Aucune redirection ne remplace un lien.
 
-## Prochaine étape : Internal Linking Engine
+## Internal Linking Engine — recommandations (v0.5.0)
+`linkRecommendations()` (`src/lib/keywords/opportunities.ts`) calcule pour chaque opportunité les pages à relier,
+uniquement parmi les URL publiées (les pages à créer sont signalées) :
+1. page parente (service national, ou accueil) · 2. page ville (hub local) · 3. même ville, services complémentaires
+(pages locales publiées) · 4. même service, autres villes · 5. services liés (`relatedServices` du CMS) · 6. conversion (devis).
+Ancres descriptives par langue (« Agence SEO à Rabat », pas « cliquez ici »). Stockées dans l'onglet « Maillage interne »
+de chaque opportunité et copiées dans le brief du brouillon de page.
+
+## Prochaine étape : Internal Linking Engine (automatisation)
 Graphe des liens, pages orphelines, liens cassés, chaînes de redirection, profondeur, ancres, suggestions
 sémantiques avec validation manuelle et historique.

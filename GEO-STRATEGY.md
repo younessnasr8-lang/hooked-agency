@@ -11,6 +11,11 @@
 Mentions externes (presse marocaine, classements « meilleures agences »), avis Google réguliers, profils
 Clutch / Sortlist / GoodFirms complets, études originales (Hooked Observatory), pages tarifs transparentes.
 
+## Lien avec l'Opportunity Engine (v0.5.0)
+Chaque opportunité commerciale porte 2 questions conversationnelles (FR / EN / AR) à suivre dans ChatGPT, Gemini, Perplexity…
+Elles sont des **suggestions** (fréquence réelle inconnue) et n'entrent dans « Prompts IA » qu'à la validation de l'opportunité.
+Les observations (relevé manuel ou API) mesurent ensuite mention, citation et part de voix.
+
 ## Prochaine étape : GEO Intelligence Engine
 Suivi de prompts commerciaux (FR/EN/AR, par ville et service), via API officielles uniquement ; résultats API
 distingués des observations manuelles ; indicateur interne documenté, jamais présenté comme un classement officiel.
