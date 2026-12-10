@@ -20,6 +20,17 @@ uniquement parmi les URL publiées (les pages à créer sont signalées) :
 Ancres descriptives par langue (« Agence SEO à Rabat », pas « cliquez ici »). Stockées dans l'onglet « Maillage interne »
 de chaque opportunité et copiées dans le brief du brouillon de page.
 
-## Prochaine étape : Internal Linking Engine (automatisation)
-Graphe des liens, pages orphelines, liens cassés, chaînes de redirection, profondeur, ancres, suggestions
-sémantiques avec validation manuelle et historique.
+## Internal Linking Engine (v0.7.0)
+Code : `src/lib/linking.ts`, collection `internal-links` (Hooked OS → Intelligence SEO / GEO → Maillage interne).
+
+- **Graphe** : services, villes, pages service × ville, pages du Page Builder ; uniquement les pages publiées, par langue.
+- **Règles** (toutes approuvées par défaut, modifiables dans `DEFAULT_APPROVED`) : parent, déclinaisons locales, même ville,
+  même service, service complémentaire, hub ville, autre ville, conversion (contact), confiance (À propos, agence).
+- **Statuts** : `auto` (inséré sur le site), `suggéré` (en attente), `manuel` (ancre modifiée à la main — jamais écrasé),
+  `désactivé` (jamais affiché ni recréé). Historique : versions Payload.
+- **Reconstruction** : bouton « Reconstruire le maillage » (admin) ou `npx tsx scripts/rebuild-links.ts`.
+- **Analyse** : liens par langue, orphelines (aucun lien contextuel entrant hors menus), liens vers pages non publiées,
+  pages > 25 liens sortants. État au 10/12 : 903 liens, 0 orpheline, 0 cassé.
+- **Insertion** : bloc « Liens (maillage) » en mode automatique dans le Page Builder (`autoLinksFor`).
+- **À faire** : brancher les sections « autres villes / services complémentaires » des templates service et ville sur le
+  moteur (pour que les liens désactivés y disparaissent aussi), analyse sémantique des ancres, chaînes de redirection.

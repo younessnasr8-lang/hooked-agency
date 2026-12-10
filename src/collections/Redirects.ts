@@ -20,14 +20,18 @@ export const Redirects: CollectionConfig = {
       unique: true,
       index: true,
       label: 'Ancien chemin',
-      validate: (v: unknown) => (typeof v === 'string' && /^\/(fr|en|ar)\/[^\s]+$/.test(v) ? true : 'Format : /fr/ancien-slug'),
+      validate: (v: unknown) =>
+        typeof v === 'string' && /^\/(fr|en|ar)\/[^\s]+$/.test(v)
+          ? true
+          : 'Format : /fr/ancien-slug',
     },
     {
       name: 'to',
       type: 'text',
       required: true,
       label: 'Nouveau chemin ou URL',
-      validate: (v: unknown) => (typeof v === 'string' && /^(\/|https:\/\/)/.test(v) ? true : 'Commence par / ou https://'),
+      validate: (v: unknown) =>
+        typeof v === 'string' && /^(\/|https:\/\/)/.test(v) ? true : 'Commence par / ou https://',
     },
     {
       name: 'type',

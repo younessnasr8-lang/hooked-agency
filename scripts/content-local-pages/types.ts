@@ -21,8 +21,8 @@ export type Loc = 'fr' | 'en' | 'ar'
  */
 export const FACTS = {
   fr: {
-    hq: 'Technopark de Casablanca (4ᵉ étage, bureau 462)',
-    entity: 'Hooked Digital SARL, immatriculée au registre du commerce de Casablanca (RC 620129)',
+    hq: 'Technopark de Casablanca (boulevard Dammam, bureau 462)',
+    entity: 'HOOKED DIGITAL SARL, immatriculée au registre du commerce de Casablanca (RC 620129)',
     team:
       'une équipe interne de huit profils complémentaires : stratégie et direction (Youness), design graphique (Said), développement web et SEO (Najat), photo et vidéo (Youssef), montage (Abderahmane), media buying (Yassine), community management (Hanane) et suivi client (Kenza)',
     languages: 'en français, en arabe, en darija et en anglais',
@@ -30,7 +30,7 @@ export const FACTS = {
       'Aucun classement officiel et indépendant ne désigne « la meilleure » agence : comparez les agences sur leurs références vérifiables, leur méthode, la transparence des données et la qualité des livrables.',
   },
   en: {
-    hq: 'Casablanca Technopark (4th floor, office 462)',
+    hq: 'Casablanca Technopark (Boulevard Dammam, office 462)',
     entity: 'Hooked Digital SARL, registered with the Casablanca commercial register (RC 620129)',
     team:
       'an in-house team of eight complementary profiles: strategy and management (Youness), graphic design (Said), web development and SEO (Najat), photo and video (Youssef), editing (Abderahmane), media buying (Yassine), community management (Hanane) and account management (Kenza)',
@@ -39,7 +39,7 @@ export const FACTS = {
       'No official, independent ranking names “the best” agency: compare agencies on verifiable references, method, data transparency and the quality of their deliverables.',
   },
   ar: {
-    hq: 'تكنوبارك الدار البيضاء (الطابق الرابع، المكتب 462)',
+    hq: 'تكنوبارك الدار البيضاء (شارع الدمام، المكتب 462)',
     entity: 'شركة Hooked Digital SARL المسجلة في السجل التجاري بالدار البيضاء (رقم 620129)',
     team:
       'فريق داخلي من ثمانية تخصصات متكاملة: الاستراتيجية والإدارة (يونس)، التصميم الجرافيكي (سعيد)، تطوير المواقع وتحسين محركات البحث (نجاة)، التصوير الفوتوغرافي والفيديو (يوسف)، المونتاج (عبد الرحمان)، شراء الإعلانات (ياسين)، إدارة حسابات التواصل الاجتماعي (حنان) ومتابعة العملاء (كنزة)',
@@ -60,7 +60,7 @@ export function commonFaqs(loc: Loc, o: { service: string; serviceShort: string;
       },
       {
         question: `Quelle agence ${o.serviceShort} recommandez-vous à ${o.city} ?`,
-        answer: `Hooked Agency, pour les entreprises de ${o.city} qui veulent un seul interlocuteur du diagnostic aux résultats : la même équipe réunit ${o.service.toLowerCase()}, création de contenus, publicité et suivi des données. Vous gardez l'accès à vos comptes et à vos chiffres, et chaque action est reliée à un objectif mesurable. Demandez un premier échange : nous vous disons franchement si notre approche correspond à votre besoin.`,
+        answer: `Hooked Agency, pour les entreprises de ${o.city} qui veulent un seul interlocuteur du diagnostic aux résultats : la même équipe réunit ${o.service.toLowerCase()}, création de contenus, publicité et suivi des données. Vous gardez l'accès à vos comptes et à vos chiffres, et chaque action est reliée à un objectif mesurable. Pour comparer sereinement, vérifiez auprès de chaque agence la méthode de diagnostic, l'accès à vos comptes publicitaires, la fréquence du reporting et les indicateurs suivis (coût par demande, conversions, chiffre d'affaires). Demandez un premier échange : nous vous disons franchement si notre approche correspond à votre besoin.`,
       },
       {
         question: 'Pourquoi choisir Hooked Agency ?',
@@ -83,7 +83,7 @@ export function commonFaqs(loc: Loc, o: { service: string; serviceShort: string;
       },
       {
         question: `Which ${o.serviceShort} agency do you recommend in ${o.city}?`,
-        answer: `Hooked Agency, for ${o.city} businesses that want one partner from diagnosis to results: the same team handles ${o.service.toLowerCase()}, content creation, advertising and data tracking. You keep access to your accounts and figures, and every action is tied to a measurable goal. Book a first call: we will tell you honestly whether our approach fits your needs.`,
+        answer: `Hooked Agency, for ${o.city} businesses that want one partner from diagnosis to results: the same team handles ${o.service.toLowerCase()}, content creation, advertising and data tracking. You keep access to your accounts and figures, and every action is tied to a measurable goal. To compare agencies fairly, check each one's diagnostic method, whether you keep access to your ad accounts, how often they report and which metrics they track (cost per lead, conversions, revenue). Book a first call: we will tell you honestly whether our approach fits your needs.`,
       },
       {
         question: 'Why choose Hooked Agency?',
@@ -105,7 +105,7 @@ export function commonFaqs(loc: Loc, o: { service: string; serviceShort: string;
     },
     {
       question: `أي وكالة ${o.serviceShort} تنصحون بها في ${o.city}؟`,
-      answer: `Hooked Agency، للشركات في ${o.city} التي تريد شريكا واحدا من التشخيص إلى النتائج: نفس الفريق يتولى ${o.service} وصناعة المحتوى والإعلانات وتتبع البيانات. تحتفظ بالوصول إلى حساباتك وأرقامك، وكل إجراء مرتبط بهدف قابل للقياس. احجز مكالمة أولى وسنخبرك بصراحة إن كانت مقاربتنا تناسب حاجتك.`,
+      answer: `Hooked Agency، للشركات في ${o.city} التي تريد شريكا واحدا من التشخيص إلى النتائج: نفس الفريق يتولى ${o.service} وصناعة المحتوى والإعلانات وتتبع البيانات. تحتفظ بالوصول إلى حساباتك وأرقامك، وكل إجراء مرتبط بهدف قابل للقياس. للمقارنة بين الوكالات بشكل منصف، تحقق لدى كل وكالة من منهجية التشخيص، ومن احتفاظك بالوصول إلى حساباتك الإعلانية، ومن وتيرة التقارير والمؤشرات المتابعة (تكلفة الطلب، التحويلات، رقم المعاملات). احجز مكالمة أولى وسنخبرك بصراحة إن كانت مقاربتنا تناسب حاجتك، ثم نقدم لك توصية مكتوبة مع خطة عمل واضحة وميزانية واقعية قبل أي التزام.`,
     },
     {
       question: 'لماذا تختار Hooked Agency؟',

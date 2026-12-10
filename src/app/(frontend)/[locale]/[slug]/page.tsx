@@ -10,6 +10,9 @@ import { alternatesForSystem, alternatesFromSlugs, pagePath } from '@/lib/urls'
 import { PageShell } from '@/components/layout/PageShell'
 import { CityTemplate } from '@/components/templates/CityTemplate'
 import { ServiceTemplate } from '@/components/templates/ServiceTemplate'
+import { PageTemplate } from '@/components/templates/PageTemplate'
+import { LivePreviewRefresh } from '@/components/preview/LivePreviewRefresh'
+import { SITE_URL } from '@/lib/payload'
 import {
   CitiesIndexTemplate,
   QuoteTemplate,
@@ -131,6 +134,19 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
       image: s.seo?.ogImage,
     })
   }
+  if (r.type === 'page') {
+    const p = r.doc
+    return buildMetadata({
+      locale,
+      title: p.seo?.title || `${p.title} | Hooked Agency`,
+      description: p.seo?.description || '',
+      path: pagePath(locale, slug),
+      alternates: alternatesFromSlugs(await getAllSlugs('pages', p.id, preview)),
+      noindex: preview || p.seo?.noindex,
+      image: p.seo?.ogImage,
+      canonical: p.canonical,
+    })
+  }
   const l = r.doc
   return buildMetadata({
     locale,
@@ -190,6 +206,31 @@ export default async function SlugPage({ params }: { params: Params }) {
         active="services"
       >
         <ServiceTemplate locale={locale} service={r.doc} />
+      </PageShell>
+    )
+  }
+  if (r.type === 'page') {
+    const p = r.doc
+    return (
+      <PageShell
+        locale={locale}
+        alternates={alternatesFromSlugs(await getAllSlugs('pages', p.id, preview))}
+      >
+        {preview && (
+          <>
+            <LivePreviewRefresh serverURL={SITE_URL} />
+            <div
+              role="status"
+              className="sticky top-0 z-50 bg-violet px-4 py-2 text-center text-sm font-medium text-white"
+            >
+              Aperçu — non publié, non indexé ·{' '}
+              <a className="underline" href="/preview/exit">
+                Quitter l’aperçu
+              </a>
+            </div>
+          </>
+        )}
+        <PageTemplate locale={locale} page={p} />
       </PageShell>
     )
   }

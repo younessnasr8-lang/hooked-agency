@@ -8,7 +8,12 @@ export const Sectors: CollectionConfig = {
   labels: { singular: 'Secteur', plural: 'Secteurs' },
   admin: { useAsTitle: 'name', group: 'Pages commerciales', defaultColumns: ['name', '_status'] },
   versions: { drafts: true },
-  access: { read: publicRead, create: canManageContent, update: canEditContent, delete: canManageContent },
+  access: {
+    read: publicRead,
+    create: canManageContent,
+    update: canEditContent,
+    delete: canManageContent,
+  },
   hooks: { afterChange: [revalidateAfterChange], afterDelete: [revalidateAfterDelete] },
   defaultSort: 'order',
   fields: [

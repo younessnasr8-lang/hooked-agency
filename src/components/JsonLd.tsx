@@ -4,7 +4,11 @@ export function JsonLd({ data }: { data: (object | null | undefined)[] | object 
   return (
     <>
       {items.map((d, i) => (
-        <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(d).replace(/</g, '\\u003c') }} />
+        <script
+          key={i}
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(d).replace(/</g, '\\u003c') }}
+        />
       ))}
     </>
   )

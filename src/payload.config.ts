@@ -17,6 +17,9 @@ import { Experts } from './collections/Experts'
 import { Redirects } from './collections/Redirects'
 import { Keywords } from './collections/Keywords'
 import { SeoOpportunities } from './collections/SeoOpportunities'
+import { Pages } from './collections/Pages'
+import { InternalLinks } from './collections/InternalLinks'
+import { Faqs, PricingOffers, Reviews } from './collections/Business'
 import { CompetitorObservations, Competitors } from './collections/Competitors'
 import { AiObservations, AiPrompts } from './collections/AiVisibility'
 import { SiteSettings } from './globals/SiteSettings'
@@ -33,7 +36,7 @@ export default buildConfig({
     components: { beforeDashboard: ['@/components/admin/Readiness#Readiness'] },
     importMap: { baseDir: path.resolve(dirname) },
   },
-  collections: [Services, Cities, Sectors, LocalServices, CaseStudies, Clients, Testimonials, Experts, Posts, Media, Leads, Keywords, SeoOpportunities, Competitors, CompetitorObservations, AiPrompts, AiObservations, Redirects, Users],
+  collections: [Pages, Faqs, PricingOffers, Reviews, Services, Cities, Sectors, LocalServices, CaseStudies, Clients, Testimonials, Experts, Posts, Media, Leads, Keywords, SeoOpportunities, Competitors, CompetitorObservations, InternalLinks, AiPrompts, AiObservations, Redirects, Users],
   globals: [SiteSettings],
   localization: {
     locales: [
@@ -55,5 +58,11 @@ export default buildConfig({
   }),
   sharp,
   graphQL: { disable: true },
+  // File de tâches (publication programmée des pages, futures synchronisations API).
+  // Exécutée par le serveur Node toutes les minutes ; désactivée pendant le build.
+  jobs: {
+    autoRun: [{ cron: '* * * * *', limit: 20, queue: 'default' }],
+    shouldAutoRun: () => process.env.NEXT_PHASE !== 'phase-production-build' && process.env.JOBS_AUTORUN !== 'false',
+  },
   plugins: [],
 })

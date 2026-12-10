@@ -6,12 +6,33 @@ import { revalidateAfterChange, revalidateAfterDelete } from '../lib/revalidate'
 export const Experts: CollectionConfig = {
   slug: 'experts',
   labels: { singular: 'Expert', plural: 'Experts' },
-  admin: { useAsTitle: 'name', group: 'Preuves', defaultColumns: ['name', 'jobTitle', 'published', 'order'] },
-  access: { read: publicRead, create: canManageContent, update: canEditContent, delete: canManageContent },
+  admin: {
+    useAsTitle: 'name',
+    group: 'Preuves',
+    defaultColumns: ['name', 'jobTitle', 'published', 'order'],
+  },
+  access: {
+    read: publicRead,
+    create: canManageContent,
+    update: canEditContent,
+    delete: canManageContent,
+  },
   hooks: { afterChange: [revalidateAfterChange], afterDelete: [revalidateAfterDelete] },
   fields: [
-    { name: 'name', type: 'text', required: true, label: 'Prénom', admin: { description: 'Prénom uniquement (consigne de la direction).' } },
-    { name: 'published', type: 'checkbox', defaultValue: false, label: 'Afficher sur le site (accord de la personne)', admin: { position: 'sidebar' } },
+    {
+      name: 'name',
+      type: 'text',
+      required: true,
+      label: 'Prénom',
+      admin: { description: 'Prénom uniquement (consigne de la direction).' },
+    },
+    {
+      name: 'published',
+      type: 'checkbox',
+      defaultValue: false,
+      label: 'Afficher sur le site (accord de la personne)',
+      admin: { position: 'sidebar' },
+    },
     { name: 'jobTitle', type: 'text', localized: true, required: true, label: 'Fonction' },
     { name: 'photo', type: 'upload', relationTo: 'media' },
     { name: 'bio', type: 'textarea', localized: true, label: 'Expérience' },
@@ -27,6 +48,12 @@ export const Experts: CollectionConfig = {
     },
     { name: 'linkedin', type: 'text' },
     { name: 'order', type: 'number', defaultValue: 100, admin: { position: 'sidebar' } },
-    { name: 'services', type: 'relationship', relationTo: 'services', hasMany: true, label: 'Services dont il/elle est responsable' },
+    {
+      name: 'services',
+      type: 'relationship',
+      relationTo: 'services',
+      hasMany: true,
+      label: 'Services dont il/elle est responsable',
+    },
   ],
 }

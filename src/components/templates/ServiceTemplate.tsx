@@ -90,6 +90,8 @@ export async function ServiceTemplate({
   const path = pagePath(locale, local?.doc.slug ?? service.slug)
   const servicesById = new Map(allServices.map((s) => [s.id, s]))
 
+  // Page nationale du service : liée seulement si elle est publiée (jamais de lien vers un brouillon).
+  const parentLive = (service as { _status?: string })._status !== 'draft'
   // Bloc 02 — fil d'Ariane : Accueil > Service > Ville
   const crumbs = local
     ? [
@@ -104,13 +106,16 @@ export async function ServiceTemplate({
       ]
 
   // Bloc 07 — sous-services : lien uniquement vers une page publiée
-  const subServices = (service.subServices ?? []).map((ss) => {
-    const target = typeof ss.page === 'object' && ss.page ? servicesById.get(ss.page.id) : undefined
-    return {
-      ...ss,
-      href: target && isPublished(target) ? pagePath(locale, target.slug) : undefined,
-    }
-  })
+  const subServices = (service.subServices ?? [])
+    .filter((ss) => ss.available !== false)
+    .map((ss) => {
+      const target =
+        typeof ss.page === 'object' && ss.page ? servicesById.get(ss.page.id) : undefined
+      return {
+        ...ss,
+        href: target && isPublished(target) ? pagePath(locale, target.slug) : undefined,
+      }
+    })
 
   // Blocs 19 & 20 — maillage local (pages publiées uniquement)
   const sameCity = pagesOfCity.filter((p) => p.id !== local?.doc.id)
@@ -127,6 +132,8 @@ export async function ServiceTemplate({
   const serviceSectors =
     (service.sectors?.filter((x) => typeof x === 'object') as Sector[] | undefined) ?? []
   const faqs = local?.doc.faqs?.length ? local.doc.faqs : service.faqs
+  // Prestations masquées depuis le dashboard (ex. radio, événementiel) : jamais affichées
+  const deliverables = (service.deliverables ?? []).filter((d) => d.available !== false)
   const localSectors = local?.doc.localSectors ?? []
   const localProblems = local?.doc.localProblems ?? []
   const localSolutions = local?.doc.localSolutions ?? []
@@ -149,7 +156,7 @@ export async function ServiceTemplate({
     <>
       <JsonLd
         data={[
-          breadcrumbJsonLd(crumbs),
+          breadcrumbJsonLd(local && !parentLive ? crumbs.filter((_, i) => i !== 1) : crumbs),
           serviceJsonLd({
             name: h1,
             description: directAnswer || intro,
@@ -168,7 +175,7 @@ export async function ServiceTemplate({
           <Breadcrumbs
             items={crumbs.map((c, i) => ({
               name: c.name,
-              href: i < crumbs.length - 1 ? c.path : undefined,
+              href: i < crumbs.length - 1 && !(local && i === 1 && !parentLive) ? c.path : undefined,
             }))}
           />
         }
@@ -363,11 +370,11 @@ export async function ServiceTemplate({
             </ol>
           </div>
         )}
-        {show('deliverables') && service.deliverables && service.deliverables.length > 0 && (
+        {show('deliverables') && deliverables.length > 0 && (
           <div>
             <h2 className="text-2xl font-bold text-ink">{t.service.deliverablesTitle}</h2>
             <ul className="mt-5 space-y-3">
-              {service.deliverables.map((d) => (
+              {deliverables.map((d) => (
                 <li key={d.id ?? d.item} className="flex gap-3 text-ink/85">
                   <CheckCircle2 className="mt-0.5 size-5 shrink-0 text-violet" aria-hidden="true" />
                   {d.item}
@@ -562,7 +569,7 @@ export async function ServiceTemplate({
               {local ? t.page.otherCitiesTitle(serviceName) : t.service.citiesTitle}
             </h2>
             <ul className="mt-5 flex flex-wrap gap-2">
-              {local && (
+              {local && parentLive && (
                 <li>
                   <Link
                     href={pagePath(locale, service.slug)}

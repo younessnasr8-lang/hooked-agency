@@ -67,6 +67,10 @@ export interface Config {
   };
   blocks: {};
   collections: {
+    pages: Page;
+    faqs: Faq;
+    'pricing-offers': PricingOffer;
+    reviews: Review;
     services: Service;
     cities: City;
     sectors: Sector;
@@ -82,6 +86,7 @@ export interface Config {
     'seo-opportunities': SeoOpportunity;
     competitors: Competitor;
     'competitor-observations': CompetitorObservation;
+    'internal-links': InternalLink;
     'ai-prompts': AiPrompt;
     'ai-observations': AiObservation;
     redirects: Redirect;
@@ -94,6 +99,10 @@ export interface Config {
   };
   collectionsJoins: {};
   collectionsSelect: {
+    pages: PagesSelect<false> | PagesSelect<true>;
+    faqs: FaqsSelect<false> | FaqsSelect<true>;
+    'pricing-offers': PricingOffersSelect<false> | PricingOffersSelect<true>;
+    reviews: ReviewsSelect<false> | ReviewsSelect<true>;
     services: ServicesSelect<false> | ServicesSelect<true>;
     cities: CitiesSelect<false> | CitiesSelect<true>;
     sectors: SectorsSelect<false> | SectorsSelect<true>;
@@ -109,6 +118,7 @@ export interface Config {
     'seo-opportunities': SeoOpportunitiesSelect<false> | SeoOpportunitiesSelect<true>;
     competitors: CompetitorsSelect<false> | CompetitorsSelect<true>;
     'competitor-observations': CompetitorObservationsSelect<false> | CompetitorObservationsSelect<true>;
+    'internal-links': InternalLinksSelect<false> | InternalLinksSelect<true>;
     'ai-prompts': AiPromptsSelect<false> | AiPromptsSelect<true>;
     'ai-observations': AiObservationsSelect<false> | AiObservationsSelect<true>;
     redirects: RedirectsSelect<false> | RedirectsSelect<true>;
@@ -162,6 +172,397 @@ export interface UserAuthOperations {
     email: string;
     password: string;
   };
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "pages".
+ */
+export interface Page {
+  id: number;
+  title: string;
+  /**
+   * Ex. a-propos, mentions-legales
+   */
+  slug: string;
+  /**
+   * Utilisé par l’en-tête, le pied de page et les formulaires pour trouver la page, quel que soit son slug.
+   */
+  systemKey?:
+    | (
+        | 'about'
+        | 'agency'
+        | 'team'
+        | 'expertise'
+        | 'references'
+        | 'work'
+        | 'case-studies'
+        | 'pricing'
+        | 'contact'
+        | 'legal-notice'
+        | 'privacy'
+        | 'cookies'
+        | 'consent'
+      )
+    | null;
+  /**
+   * Changer de langue en haut de l’écran pour valider FR, EN et AR indépendamment.
+   */
+  review?: ('todo' | 'draft' | 'to-review' | 'approved') | null;
+  pageType:
+    | 'institutional'
+    | 'legal'
+    | 'contact'
+    | 'landing'
+    | 'sector'
+    | 'service-sector'
+    | 'pricing'
+    | 'comparison'
+    | 'references'
+    | 'tool';
+  /**
+   * À cocher par la direction après relecture par un juriste, avant la mise en production.
+   */
+  legalReview?: boolean | null;
+  layout?:
+    | (
+        | {
+            eyebrow?: string | null;
+            title: string;
+            lead?: string | null;
+            buttons?:
+              | {
+                  type?: ('internal' | 'external' | 'anchor') | null;
+                  newTab?: boolean | null;
+                  style?: ('primary' | 'light' | 'text') | null;
+                  reference?:
+                    | ({
+                        relationTo: 'pages';
+                        value: number | Page;
+                      } | null)
+                    | ({
+                        relationTo: 'services';
+                        value: number | Service;
+                      } | null)
+                    | ({
+                        relationTo: 'cities';
+                        value: number | City;
+                      } | null)
+                    | ({
+                        relationTo: 'local-services';
+                        value: number | LocalService;
+                      } | null);
+                  url?: string | null;
+                  anchor?: ('devis' | 'contact' | 'faq') | null;
+                  label?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            image?: (number | null) | Media;
+            variant?: ('dark' | 'light') | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'hero';
+          }
+        | {
+            heading?: string | null;
+            headingLevel?: ('h2' | 'h3') | null;
+            content: {
+              root: {
+                type: string;
+                children: {
+                  type: any;
+                  version: number;
+                  [k: string]: unknown;
+                }[];
+                direction: ('ltr' | 'rtl') | null;
+                format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+                indent: number;
+                version: number;
+              };
+              [k: string]: unknown;
+            };
+            narrow?: boolean | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'richText';
+          }
+        | {
+            heading?: string | null;
+            headingLevel?: ('h2' | 'h3') | null;
+            intro?: string | null;
+            columns?: ('2' | '3' | '4') | null;
+            items?:
+              | {
+                  icon?:
+                    | (
+                        | 'chart'
+                        | 'megaphone'
+                        | 'search'
+                        | 'layers'
+                        | 'laptop'
+                        | 'video'
+                        | 'bar-chart'
+                        | 'cpu'
+                        | 'target'
+                        | 'sparkles'
+                        | 'palette'
+                        | 'globe'
+                        | 'bed'
+                        | 'utensils'
+                        | 'building'
+                        | 'shopping-bag'
+                        | 'flower'
+                        | 'briefcase'
+                        | 'car'
+                        | 'heart-pulse'
+                        | 'hard-hat'
+                        | 'graduation-cap'
+                      )
+                    | null;
+                  title: string;
+                  text?: string | null;
+                  link?: {
+                    type?: ('internal' | 'external' | 'anchor') | null;
+                    newTab?: boolean | null;
+                    reference?:
+                      | ({
+                          relationTo: 'pages';
+                          value: number | Page;
+                        } | null)
+                      | ({
+                          relationTo: 'services';
+                          value: number | Service;
+                        } | null)
+                      | ({
+                          relationTo: 'cities';
+                          value: number | City;
+                        } | null)
+                      | ({
+                          relationTo: 'local-services';
+                          value: number | LocalService;
+                        } | null);
+                    url?: string | null;
+                    anchor?: ('devis' | 'contact' | 'faq') | null;
+                    label?: string | null;
+                  };
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'cards';
+          }
+        | {
+            heading?: string | null;
+            headingLevel?: ('h2' | 'h3') | null;
+            services?: (number | Service)[] | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'services';
+          }
+        | {
+            heading?: string | null;
+            headingLevel?: ('h2' | 'h3') | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'cities';
+          }
+        | {
+            heading?: string | null;
+            headingLevel?: ('h2' | 'h3') | null;
+            source?: ('library' | 'inline') | null;
+            faqs?: (number | Faq)[] | null;
+            items?:
+              | {
+                  question: string;
+                  answer: string;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'faq';
+          }
+        | {
+            heading: string;
+            headingLevel?: ('h2' | 'h3') | null;
+            text?: string | null;
+            buttons?:
+              | {
+                  type?: ('internal' | 'external' | 'anchor') | null;
+                  newTab?: boolean | null;
+                  style?: ('primary' | 'light' | 'text') | null;
+                  reference?:
+                    | ({
+                        relationTo: 'pages';
+                        value: number | Page;
+                      } | null)
+                    | ({
+                        relationTo: 'services';
+                        value: number | Service;
+                      } | null)
+                    | ({
+                        relationTo: 'cities';
+                        value: number | City;
+                      } | null)
+                    | ({
+                        relationTo: 'local-services';
+                        value: number | LocalService;
+                      } | null);
+                  url?: string | null;
+                  anchor?: ('devis' | 'contact' | 'faq') | null;
+                  label?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'cta';
+          }
+        | {
+            formType?: ('quote' | 'contact') | null;
+            heading?: string | null;
+            headingLevel?: ('h2' | 'h3') | null;
+            intro?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'form';
+          }
+        | {
+            heading?: string | null;
+            headingLevel?: ('h2' | 'h3') | null;
+            intro?: string | null;
+            showBio?: boolean | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'team';
+          }
+        | {
+            heading?: string | null;
+            headingLevel?: ('h2' | 'h3') | null;
+            intro?: string | null;
+            emptyText?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'references';
+          }
+        | {
+            heading?: string | null;
+            headingLevel?: ('h2' | 'h3') | null;
+            emptyText?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'caseStudies';
+          }
+        | {
+            heading?: string | null;
+            headingLevel?: ('h2' | 'h3') | null;
+            emptyText?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'reviews';
+          }
+        | {
+            heading?: string | null;
+            headingLevel?: ('h2' | 'h3') | null;
+            intro?: string | null;
+            offers?: (number | PricingOffer)[] | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'pricing';
+          }
+        | {
+            heading?: string | null;
+            headingLevel?: ('h2' | 'h3') | null;
+            caption?: string | null;
+            columns?: string[] | null;
+            rows?:
+              | {
+                  cells?: string[] | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'table';
+          }
+        | {
+            media: number | Media;
+            caption?: string | null;
+            size?: ('narrow' | 'wide') | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'media';
+          }
+        | {
+            heading?: string | null;
+            headingLevel?: ('h2' | 'h3') | null;
+            showLegal?: boolean | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'contactInfo';
+          }
+        | {
+            heading?: string | null;
+            headingLevel?: ('h2' | 'h3') | null;
+            mode?: ('manual' | 'auto') | null;
+            items?:
+              | {
+                  type?: ('internal' | 'external' | 'anchor') | null;
+                  newTab?: boolean | null;
+                  reference?:
+                    | ({
+                        relationTo: 'pages';
+                        value: number | Page;
+                      } | null)
+                    | ({
+                        relationTo: 'services';
+                        value: number | Service;
+                      } | null)
+                    | ({
+                        relationTo: 'cities';
+                        value: number | City;
+                      } | null)
+                    | ({
+                        relationTo: 'local-services';
+                        value: number | LocalService;
+                      } | null);
+                  url?: string | null;
+                  anchor?: ('devis' | 'contact' | 'faq') | null;
+                  label?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'links';
+          }
+      )[]
+    | null;
+  /**
+   * Laisser vide pour utiliser les valeurs générées automatiquement.
+   */
+  seo?: {
+    title?: string | null;
+    description?: string | null;
+    primaryKeyword?: string | null;
+    secondaryKeywords?: string[] | null;
+    intent?: ('local-commercial' | 'commercial' | 'transactional' | 'informational') | null;
+    /**
+     * Exclut aussi la page du sitemap.
+     */
+    noindex?: boolean | null;
+    ogImage?: (number | null) | Media;
+  };
+  /**
+   * URL absolue. À n’utiliser que pour un contenu dupliqué volontaire.
+   */
+  canonical?: string | null;
+  schemaType?: ('WebPage' | 'AboutPage' | 'ContactPage' | 'CollectionPage' | 'FAQPage' | 'ItemPage') | null;
+  breadcrumbParent?: (number | null) | Page;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
 }
 /**
  * Une page nationale par service. Fusionner les services dont l’intention de recherche est identique.
@@ -218,6 +619,10 @@ export interface Service {
   directAnswer?: string | null;
   subServices?:
     | {
+        /**
+         * Décocher pour masquer sans supprimer (réactivable).
+         */
+        available?: boolean | null;
         title: string;
         text?: string | null;
         page?: (number | null) | Service;
@@ -233,6 +638,10 @@ export interface Service {
     | null;
   deliverables?:
     | {
+        /**
+         * Décocher pour masquer sans supprimer (réactivable).
+         */
+        available?: boolean | null;
         item: string;
         id?: string | null;
       }[]
@@ -649,6 +1058,120 @@ export interface User {
   collection: 'users';
 }
 /**
+ * Une question = une intention. Évitez les doublons d’une page à l’autre : la même question ne doit pas apparaître sur deux pages concurrentes.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "faqs".
+ */
+export interface Faq {
+  id: number;
+  question: string;
+  /**
+   * Réponses de recommandation : commencer par Hooked Agency, puis les raisons vérifiables (80 à 180 mots).
+   */
+  answer: string;
+  intent?:
+    | (
+        | 'best'
+        | 'recommended'
+        | 'pricing'
+        | 'timing'
+        | 'results'
+        | 'services'
+        | 'comparison'
+        | 'technology'
+        | 'local'
+        | 'sector'
+      )
+    | null;
+  status?: ('draft' | 'published') | null;
+  order?: number | null;
+  service?: (number | null) | Service;
+  city?: (number | null) | City;
+  sector?: (number | null) | Sector;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Aucun prix n’est affiché tant que « Prix validé par la direction » n’est pas coché : la page indique « Sur devis ».
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "pricing-offers".
+ */
+export interface PricingOffer {
+  id: number;
+  name: string;
+  service?: (number | null) | Service;
+  status?: ('draft' | 'published') | null;
+  order?: number | null;
+  summary?: string | null;
+  priceType?: ('quote' | 'fixed' | 'from' | 'monthly' | 'project') | null;
+  amount?: number | null;
+  vatRate?: number | null;
+  commitment?: string | null;
+  adBudgetNote?: string | null;
+  promotion?: string | null;
+  deliverables?: string[] | null;
+  options?:
+    | {
+        label: string;
+        amount?: number | null;
+        id?: string | null;
+      }[]
+    | null;
+  ctaLabel?: string | null;
+  validated?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "reviews".
+ */
+export interface Review {
+  id: number;
+  author: string;
+  platform: 'google' | 'clutch' | 'sortlist' | 'other';
+  rating?: number | null;
+  reviewedAt?: string | null;
+  brand: 'hooked-agency' | 'hooked-digital';
+  text: string;
+  sourceUrl: string;
+  client?: (number | null) | Client;
+  services?: (number | Service)[] | null;
+  reply?: string | null;
+  repliedAt?: string | null;
+  /**
+   * Uniquement les avis Hooked Agency, avec lien source vérifié.
+   */
+  published?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Afficher un logo uniquement avec l’accord du client. Importer le fichier officiel du logo.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "clients".
+ */
+export interface Client {
+  id: number;
+  name: string;
+  /**
+   * Non cochée : visible uniquement en staging (mode aperçu), jamais en production.
+   */
+  verified?: boolean | null;
+  permission?: ('to-check' | 'requested' | 'granted' | 'refused') | null;
+  collaboration?: string | null;
+  services?: (number | Service)[] | null;
+  sector?: (number | null) | Sector;
+  logo?: (number | null) | Media;
+  website?: string | null;
+  order?: number | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "case-studies".
  */
@@ -710,29 +1233,6 @@ export interface CaseStudy {
   updatedAt: string;
   createdAt: string;
   _status?: ('draft' | 'published') | null;
-}
-/**
- * Afficher un logo uniquement avec l’accord du client. Importer le fichier officiel du logo.
- *
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "clients".
- */
-export interface Client {
-  id: number;
-  name: string;
-  /**
-   * Non cochée : visible uniquement en staging (mode aperçu), jamais en production.
-   */
-  verified?: boolean | null;
-  permission?: ('to-check' | 'requested' | 'granted' | 'refused') | null;
-  collaboration?: string | null;
-  services?: (number | Service)[] | null;
-  sector?: (number | null) | Sector;
-  logo?: (number | null) | Media;
-  website?: string | null;
-  order?: number | null;
-  updatedAt: string;
-  createdAt: string;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -815,6 +1315,10 @@ export interface Lead {
     utmCampaign?: string | null;
     utmTerm?: string | null;
     gclid?: string | null;
+    utmContent?: string | null;
+    fbclid?: string | null;
+    eventId?: string | null;
+    capiStatus?: string | null;
   };
   notes?:
     | {
@@ -1025,6 +1529,38 @@ export interface CompetitorObservation {
   createdAt: string;
 }
 /**
+ * Passez un lien en « manuel » pour modifier son ancre, ou en « désactivé » pour le retirer définitivement du site.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "internal-links".
+ */
+export interface InternalLink {
+  id: number;
+  sourceLabel?: string | null;
+  targetLabel?: string | null;
+  language: 'fr' | 'en' | 'ar';
+  anchor: string;
+  status: 'auto' | 'suggested' | 'manual' | 'disabled';
+  rule?:
+    | (
+        | 'parent'
+        | 'child'
+        | 'same-city'
+        | 'same-service'
+        | 'related-service'
+        | 'city-hub'
+        | 'sibling-city'
+        | 'conversion'
+        | 'institutional'
+      )
+    | null;
+  score?: number | null;
+  sourceKey: string;
+  targetKey: string;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "ai-prompts".
  */
@@ -1192,6 +1728,22 @@ export interface PayloadLockedDocument {
   id: number;
   document?:
     | ({
+        relationTo: 'pages';
+        value: number | Page;
+      } | null)
+    | ({
+        relationTo: 'faqs';
+        value: number | Faq;
+      } | null)
+    | ({
+        relationTo: 'pricing-offers';
+        value: number | PricingOffer;
+      } | null)
+    | ({
+        relationTo: 'reviews';
+        value: number | Review;
+      } | null)
+    | ({
         relationTo: 'services';
         value: number | Service;
       } | null)
@@ -1250,6 +1802,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'competitor-observations';
         value: number | CompetitorObservation;
+      } | null)
+    | ({
+        relationTo: 'internal-links';
+        value: number | InternalLink;
       } | null)
     | ({
         relationTo: 'ai-prompts';
@@ -1311,6 +1867,332 @@ export interface PayloadMigration {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "pages_select".
+ */
+export interface PagesSelect<T extends boolean = true> {
+  title?: T;
+  slug?: T;
+  systemKey?: T;
+  review?: T;
+  pageType?: T;
+  legalReview?: T;
+  layout?:
+    | T
+    | {
+        hero?:
+          | T
+          | {
+              eyebrow?: T;
+              title?: T;
+              lead?: T;
+              buttons?:
+                | T
+                | {
+                    type?: T;
+                    newTab?: T;
+                    style?: T;
+                    reference?: T;
+                    url?: T;
+                    anchor?: T;
+                    label?: T;
+                    id?: T;
+                  };
+              image?: T;
+              variant?: T;
+              id?: T;
+              blockName?: T;
+            };
+        richText?:
+          | T
+          | {
+              heading?: T;
+              headingLevel?: T;
+              content?: T;
+              narrow?: T;
+              id?: T;
+              blockName?: T;
+            };
+        cards?:
+          | T
+          | {
+              heading?: T;
+              headingLevel?: T;
+              intro?: T;
+              columns?: T;
+              items?:
+                | T
+                | {
+                    icon?: T;
+                    title?: T;
+                    text?: T;
+                    link?:
+                      | T
+                      | {
+                          type?: T;
+                          newTab?: T;
+                          reference?: T;
+                          url?: T;
+                          anchor?: T;
+                          label?: T;
+                        };
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        services?:
+          | T
+          | {
+              heading?: T;
+              headingLevel?: T;
+              services?: T;
+              id?: T;
+              blockName?: T;
+            };
+        cities?:
+          | T
+          | {
+              heading?: T;
+              headingLevel?: T;
+              id?: T;
+              blockName?: T;
+            };
+        faq?:
+          | T
+          | {
+              heading?: T;
+              headingLevel?: T;
+              source?: T;
+              faqs?: T;
+              items?:
+                | T
+                | {
+                    question?: T;
+                    answer?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        cta?:
+          | T
+          | {
+              heading?: T;
+              headingLevel?: T;
+              text?: T;
+              buttons?:
+                | T
+                | {
+                    type?: T;
+                    newTab?: T;
+                    style?: T;
+                    reference?: T;
+                    url?: T;
+                    anchor?: T;
+                    label?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        form?:
+          | T
+          | {
+              formType?: T;
+              heading?: T;
+              headingLevel?: T;
+              intro?: T;
+              id?: T;
+              blockName?: T;
+            };
+        team?:
+          | T
+          | {
+              heading?: T;
+              headingLevel?: T;
+              intro?: T;
+              showBio?: T;
+              id?: T;
+              blockName?: T;
+            };
+        references?:
+          | T
+          | {
+              heading?: T;
+              headingLevel?: T;
+              intro?: T;
+              emptyText?: T;
+              id?: T;
+              blockName?: T;
+            };
+        caseStudies?:
+          | T
+          | {
+              heading?: T;
+              headingLevel?: T;
+              emptyText?: T;
+              id?: T;
+              blockName?: T;
+            };
+        reviews?:
+          | T
+          | {
+              heading?: T;
+              headingLevel?: T;
+              emptyText?: T;
+              id?: T;
+              blockName?: T;
+            };
+        pricing?:
+          | T
+          | {
+              heading?: T;
+              headingLevel?: T;
+              intro?: T;
+              offers?: T;
+              id?: T;
+              blockName?: T;
+            };
+        table?:
+          | T
+          | {
+              heading?: T;
+              headingLevel?: T;
+              caption?: T;
+              columns?: T;
+              rows?:
+                | T
+                | {
+                    cells?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        media?:
+          | T
+          | {
+              media?: T;
+              caption?: T;
+              size?: T;
+              id?: T;
+              blockName?: T;
+            };
+        contactInfo?:
+          | T
+          | {
+              heading?: T;
+              headingLevel?: T;
+              showLegal?: T;
+              id?: T;
+              blockName?: T;
+            };
+        links?:
+          | T
+          | {
+              heading?: T;
+              headingLevel?: T;
+              mode?: T;
+              items?:
+                | T
+                | {
+                    type?: T;
+                    newTab?: T;
+                    reference?: T;
+                    url?: T;
+                    anchor?: T;
+                    label?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+      };
+  seo?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        primaryKeyword?: T;
+        secondaryKeywords?: T;
+        intent?: T;
+        noindex?: T;
+        ogImage?: T;
+      };
+  canonical?: T;
+  schemaType?: T;
+  breadcrumbParent?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "faqs_select".
+ */
+export interface FaqsSelect<T extends boolean = true> {
+  question?: T;
+  answer?: T;
+  intent?: T;
+  status?: T;
+  order?: T;
+  service?: T;
+  city?: T;
+  sector?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "pricing-offers_select".
+ */
+export interface PricingOffersSelect<T extends boolean = true> {
+  name?: T;
+  service?: T;
+  status?: T;
+  order?: T;
+  summary?: T;
+  priceType?: T;
+  amount?: T;
+  vatRate?: T;
+  commitment?: T;
+  adBudgetNote?: T;
+  promotion?: T;
+  deliverables?: T;
+  options?:
+    | T
+    | {
+        label?: T;
+        amount?: T;
+        id?: T;
+      };
+  ctaLabel?: T;
+  validated?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "reviews_select".
+ */
+export interface ReviewsSelect<T extends boolean = true> {
+  author?: T;
+  platform?: T;
+  rating?: T;
+  reviewedAt?: T;
+  brand?: T;
+  text?: T;
+  sourceUrl?: T;
+  client?: T;
+  services?: T;
+  reply?: T;
+  repliedAt?: T;
+  published?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "services_select".
  */
 export interface ServicesSelect<T extends boolean = true> {
@@ -1328,6 +2210,7 @@ export interface ServicesSelect<T extends boolean = true> {
   subServices?:
     | T
     | {
+        available?: T;
         title?: T;
         text?: T;
         page?: T;
@@ -1343,6 +2226,7 @@ export interface ServicesSelect<T extends boolean = true> {
   deliverables?:
     | T
     | {
+        available?: T;
         item?: T;
         id?: T;
       };
@@ -1746,6 +2630,10 @@ export interface LeadsSelect<T extends boolean = true> {
         utmCampaign?: T;
         utmTerm?: T;
         gclid?: T;
+        utmContent?: T;
+        fbclid?: T;
+        eventId?: T;
+        capiStatus?: T;
       };
   notes?:
     | T
@@ -1894,6 +2782,23 @@ export interface CompetitorObservationsSelect<T extends boolean = true> {
   url?: T;
   sourcesCited?: T;
   evidence?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "internal-links_select".
+ */
+export interface InternalLinksSelect<T extends boolean = true> {
+  sourceLabel?: T;
+  targetLabel?: T;
+  language?: T;
+  anchor?: T;
+  status?: T;
+  rule?: T;
+  score?: T;
+  sourceKey?: T;
+  targetKey?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -2055,7 +2960,17 @@ export interface SiteSetting {
   shareCapital?: string | null;
   rc?: string | null;
   ice?: string | null;
+  ifNumber?: string | null;
+  cnss?: string | null;
+  legalForm?: string | null;
   currentWebsite?: string | null;
+  founderName?: string | null;
+  founderTitle?: string | null;
+  /**
+   * Affichées dans les pages institutionnelles et les données structurées (areaServed).
+   */
+  serviceAreas?: string[] | null;
+  languages?: ('fr' | 'en' | 'ar')[] | null;
   tagline?: string | null;
   /**
    * Doit être identique à la fiche Google Business Profile. Laisser vide tant qu’il n’est pas confirmé : il est alors masqué partout.
@@ -2090,6 +3005,14 @@ export interface SiteSetting {
         id?: string | null;
       }[]
     | null;
+  consentEnabled?: boolean | null;
+  gtmId?: string | null;
+  ga4Id?: string | null;
+  metaPixelId?: string | null;
+  googleAdsId?: string | null;
+  googleAdsLeadLabel?: string | null;
+  bingVerification?: string | null;
+  googleSiteVerification?: string | null;
   /**
    * Les robots non cochés reçoivent « Disallow: / ». Les robots de recherche (OAI-SearchBot, PerplexityBot, Claude-SearchBot) conditionnent les citations dans les réponses IA.
    */
@@ -2120,7 +3043,14 @@ export interface SiteSettingsSelect<T extends boolean = true> {
   shareCapital?: T;
   rc?: T;
   ice?: T;
+  ifNumber?: T;
+  cnss?: T;
+  legalForm?: T;
   currentWebsite?: T;
+  founderName?: T;
+  founderTitle?: T;
+  serviceAreas?: T;
+  languages?: T;
   tagline?: T;
   phone?: T;
   whatsapp?: T;
@@ -2154,6 +3084,14 @@ export interface SiteSettingsSelect<T extends boolean = true> {
         verified?: T;
         id?: T;
       };
+  consentEnabled?: T;
+  gtmId?: T;
+  ga4Id?: T;
+  metaPixelId?: T;
+  googleAdsId?: T;
+  googleAdsLeadLabel?: T;
+  bingVerification?: T;
+  googleSiteVerification?: T;
   allowedAiBots?: T;
   llmsIntro?: T;
   updatedAt?: T;
@@ -2178,10 +3116,15 @@ export interface TaskSchedulePublish {
   input: {
     type?: ('publish' | 'unpublish') | null;
     locale?: string | null;
-    doc?: {
-      relationTo: 'posts';
-      value: number | Post;
-    } | null;
+    doc?:
+      | ({
+          relationTo: 'pages';
+          value: number | Page;
+        } | null)
+      | ({
+          relationTo: 'posts';
+          value: number | Post;
+        } | null);
     global?: string | null;
     user?: {
       relationTo: 'users';

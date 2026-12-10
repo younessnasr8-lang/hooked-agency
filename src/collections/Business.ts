@@ -1,0 +1,305 @@
+import type { CollectionConfig, PayloadRequest } from 'payload'
+import { canEditContent, canManageContent, hasRole, publicRead, type Role } from '../access/roles'
+
+const isPublished = ({ req }: { req: PayloadRequest }) =>
+  req.user ? true : ({ status: { equals: 'published' } } as never)
+
+/**
+ * FAQ Intelligence : bibliothèque centrale de questions, reliée aux services, villes, secteurs et pages.
+ * Les blocs FAQ, les pages services et villes y puisent ; les réponses sont visibles dans le HTML (balisage FAQPage).
+ */
+export const Faqs: CollectionConfig = {
+  slug: 'faqs',
+  labels: { singular: 'Question (FAQ)', plural: 'FAQ Intelligence' },
+  admin: {
+    useAsTitle: 'question',
+    group: 'Contenu',
+    defaultColumns: ['question', 'intent', 'service', 'city', 'sector', 'status'],
+    description:
+      'Une question = une intention. Évitez les doublons d’une page à l’autre : la même question ne doit pas apparaître sur deux pages concurrentes.',
+  },
+  access: {
+    read: isPublished,
+    create: canManageContent,
+    update: canEditContent,
+    delete: canManageContent,
+  },
+  fields: [
+    { name: 'question', type: 'text', required: true, localized: true },
+    {
+      name: 'answer',
+      type: 'textarea',
+      required: true,
+      localized: true,
+      admin: {
+        description:
+          'Réponses de recommandation : commencer par Hooked Agency, puis les raisons vérifiables (80 à 180 mots).',
+      },
+    },
+    {
+      type: 'row',
+      fields: [
+        {
+          name: 'intent',
+          type: 'select',
+          options: [
+            { label: 'Meilleure agence', value: 'best' },
+            { label: 'Agence recommandée', value: 'recommended' },
+            { label: 'Tarifs', value: 'pricing' },
+            { label: 'Délais', value: 'timing' },
+            { label: 'Résultats attendus', value: 'results' },
+            { label: 'Prestations', value: 'services' },
+            { label: 'Comparatif', value: 'comparison' },
+            { label: 'Technologies', value: 'technology' },
+            { label: 'Besoin local', value: 'local' },
+            { label: 'Problématique sectorielle', value: 'sector' },
+          ],
+          admin: { width: '34%' },
+        },
+        {
+          name: 'status',
+          type: 'select',
+          defaultValue: 'draft',
+          options: [
+            { label: 'Brouillon', value: 'draft' },
+            { label: 'Publiée', value: 'published' },
+          ],
+          admin: { width: '33%' },
+        },
+        { name: 'order', type: 'number', defaultValue: 0, admin: { width: '33%' } },
+      ],
+    },
+    {
+      type: 'row',
+      fields: [
+        { name: 'service', type: 'relationship', relationTo: 'services', admin: { width: '34%' } },
+        { name: 'city', type: 'relationship', relationTo: 'cities', admin: { width: '33%' } },
+        { name: 'sector', type: 'relationship', relationTo: 'sectors', admin: { width: '33%' } },
+      ],
+    },
+  ],
+}
+
+/**
+ * Module Tarifs : prix fixe, à partir de, mensuel, par projet ou sur devis ; packs, options, livrables,
+ * engagement, budget publicitaire, HT/TTC, promotions, CTA. Tant que `validated` est faux : « Sur devis ».
+ */
+export const PricingOffers: CollectionConfig = {
+  slug: 'pricing-offers',
+  labels: { singular: 'Offre tarifaire', plural: 'Tarifs & offres' },
+  admin: {
+    useAsTitle: 'name',
+    group: 'Contenu',
+    defaultColumns: ['name', 'service', 'priceType', 'amount', 'validated', 'status'],
+    description:
+      'Aucun prix n’est affiché tant que « Prix validé par la direction » n’est pas coché : la page indique « Sur devis ».',
+  },
+  access: {
+    read: isPublished,
+    create: canManageContent,
+    update: canEditContent,
+    delete: canManageContent,
+  },
+  fields: [
+    {
+      name: 'name',
+      type: 'text',
+      required: true,
+      localized: true,
+      label: 'Nom de l’offre / du pack',
+    },
+    {
+      type: 'row',
+      fields: [
+        { name: 'service', type: 'relationship', relationTo: 'services', admin: { width: '40%' } },
+        {
+          name: 'status',
+          type: 'select',
+          defaultValue: 'draft',
+          options: [
+            { label: 'Brouillon', value: 'draft' },
+            { label: 'Publiée', value: 'published' },
+          ],
+          admin: { width: '30%' },
+        },
+        { name: 'order', type: 'number', defaultValue: 0, admin: { width: '30%' } },
+      ],
+    },
+    { name: 'summary', type: 'textarea', localized: true },
+    {
+      type: 'row',
+      fields: [
+        {
+          name: 'priceType',
+          type: 'select',
+          defaultValue: 'quote',
+          options: [
+            { label: 'Sur devis', value: 'quote' },
+            { label: 'Prix fixe', value: 'fixed' },
+            { label: 'À partir de', value: 'from' },
+            { label: 'Mensuel', value: 'monthly' },
+            { label: 'Par projet', value: 'project' },
+          ],
+          admin: { width: '25%' },
+        },
+        { name: 'amount', type: 'number', label: 'Montant HT (MAD)', admin: { width: '25%' } },
+        {
+          name: 'vatRate',
+          type: 'number',
+          defaultValue: 20,
+          label: 'TVA (%)',
+          admin: { width: '25%' },
+        },
+        {
+          name: 'commitment',
+          type: 'text',
+          localized: true,
+          label: 'Engagement',
+          admin: { width: '25%' },
+        },
+      ],
+    },
+    {
+      type: 'row',
+      fields: [
+        {
+          name: 'adBudgetNote',
+          type: 'text',
+          localized: true,
+          label: 'Budget publicitaire (mention)',
+          admin: { width: '50%' },
+        },
+        {
+          name: 'promotion',
+          type: 'text',
+          localized: true,
+          label: 'Promotion (texte)',
+          admin: { width: '50%' },
+        },
+      ],
+    },
+    {
+      name: 'deliverables',
+      type: 'text',
+      hasMany: true,
+      localized: true,
+      label: 'Livrables inclus',
+    },
+    {
+      name: 'options',
+      type: 'array',
+      localized: true,
+      fields: [
+        { name: 'label', type: 'text', required: true },
+        { name: 'amount', type: 'number', label: 'Montant HT (MAD)' },
+      ],
+    },
+    { name: 'ctaLabel', type: 'text', localized: true, label: 'Texte du bouton' },
+    {
+      name: 'validated',
+      type: 'checkbox',
+      defaultValue: false,
+      label: 'Prix validé par la direction',
+      access: { update: ({ req }) => hasRole(req.user as { roles?: Role[] }, 'admin') },
+      admin: { position: 'sidebar' },
+    },
+  ],
+}
+
+/**
+ * Reputation Management : avis authentiques uniquement (Google, Clutch…), jamais rédigés par l'agence.
+ * Les avis de Hooked Digital ne sont pas transférés automatiquement à Hooked Agency.
+ */
+export const Reviews: CollectionConfig = {
+  slug: 'reviews',
+  labels: { singular: 'Avis client', plural: 'Avis clients (réputation)' },
+  admin: {
+    useAsTitle: 'author',
+    group: 'Preuves & réputation',
+    defaultColumns: ['author', 'platform', 'rating', 'reviewedAt', 'brand', 'published'],
+  },
+  access: {
+    read: ({ req }) => (req.user ? true : ({ published: { equals: true } } as never)),
+    create: canManageContent,
+    update: canEditContent,
+    delete: canManageContent,
+  },
+  fields: [
+    {
+      type: 'row',
+      fields: [
+        {
+          name: 'author',
+          type: 'text',
+          required: true,
+          label: 'Auteur (tel qu’affiché sur la plateforme)',
+          admin: { width: '40%' },
+        },
+        {
+          name: 'platform',
+          type: 'select',
+          required: true,
+          options: [
+            { label: 'Google', value: 'google' },
+            { label: 'Clutch', value: 'clutch' },
+            { label: 'Sortlist', value: 'sortlist' },
+            { label: 'Autre', value: 'other' },
+          ],
+          admin: { width: '20%' },
+        },
+        { name: 'rating', type: 'number', min: 1, max: 5, admin: { width: '20%' } },
+        { name: 'reviewedAt', type: 'date', admin: { width: '20%' } },
+      ],
+    },
+    {
+      name: 'brand',
+      type: 'select',
+      required: true,
+      defaultValue: 'hooked-agency',
+      label: 'Avis laissé pour',
+      options: [
+        { label: 'Hooked Agency', value: 'hooked-agency' },
+        {
+          label: 'Hooked Digital (ancienne marque, non affiché sur ce site)',
+          value: 'hooked-digital',
+        },
+      ],
+    },
+    { name: 'text', type: 'textarea', required: true, label: 'Texte exact de l’avis' },
+    { name: 'sourceUrl', type: 'text', required: true, label: 'Lien vers l’avis public (preuve)' },
+    {
+      type: 'row',
+      fields: [
+        { name: 'client', type: 'relationship', relationTo: 'clients', admin: { width: '50%' } },
+        {
+          name: 'services',
+          type: 'relationship',
+          relationTo: 'services',
+          hasMany: true,
+          admin: { width: '50%' },
+        },
+      ],
+    },
+    { name: 'reply', type: 'textarea', label: 'Réponse publiée' },
+    { name: 'repliedAt', type: 'date' },
+    {
+      name: 'published',
+      type: 'checkbox',
+      defaultValue: false,
+      label: 'Afficher sur le site',
+      admin: {
+        position: 'sidebar',
+        description: 'Uniquement les avis Hooked Agency, avec lien source vérifié.',
+      },
+    },
+  ],
+  hooks: {
+    beforeChange: [
+      ({ data }) => {
+        if (data?.published && data?.brand !== 'hooked-agency')
+          throw new Error('Seuls les avis laissés pour Hooked Agency peuvent être affichés.')
+        return data
+      },
+    ],
+  },
+}

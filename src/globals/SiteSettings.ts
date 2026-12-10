@@ -29,25 +29,98 @@ export const SiteSettings: GlobalConfig = {
       tabs: [
         {
           label: 'Entreprise (NAP)',
-          description: 'Ces informations alimentent le footer, le JSON-LD et llms.txt. Elles doivent être identiques à la fiche Google Business Profile.',
+          description:
+            'Ces informations alimentent le footer, le JSON-LD et llms.txt. Elles doivent être identiques à la fiche Google Business Profile.',
           fields: [
             { name: 'brandName', type: 'text', required: true, defaultValue: 'Hooked Agency' },
-            { name: 'legalName', type: 'text', required: true, defaultValue: 'Hooked Digital SARL' },
+            {
+              name: 'legalName',
+              type: 'text',
+              required: true,
+              defaultValue: 'Hooked Digital SARL',
+            },
             {
               type: 'row',
               fields: [
-                { name: 'shareCapital', type: 'text', label: 'Capital social', admin: { width: '33%' } },
+                {
+                  name: 'shareCapital',
+                  type: 'text',
+                  label: 'Capital social',
+                  admin: { width: '33%' },
+                },
                 { name: 'rc', type: 'text', label: 'RC', admin: { width: '33%' } },
                 { name: 'ice', type: 'text', label: 'ICE', admin: { width: '33%' } },
+                {
+                  name: 'ifNumber',
+                  type: 'text',
+                  label: 'Identifiant fiscal (IF)',
+                  admin: { width: '33%' },
+                },
+                { name: 'cnss', type: 'text', label: 'CNSS', admin: { width: '33%' } },
+                {
+                  name: 'legalForm',
+                  type: 'text',
+                  label: 'Forme juridique',
+                  defaultValue: 'SARL',
+                  admin: { width: '33%' },
+                },
               ],
             },
-            { name: 'currentWebsite', type: 'text', label: 'Site actuel (non modifié)', defaultValue: 'https://hookeddigital.net' },
+            {
+              name: 'currentWebsite',
+              type: 'text',
+              label: 'Site actuel (non modifié)',
+              defaultValue: 'https://hookeddigital.net',
+            },
+            {
+              type: 'row',
+              fields: [
+                {
+                  name: 'founderName',
+                  type: 'text',
+                  label: 'Fondateur & CEO (nom complet, pages légales et données structurées)',
+                  admin: { width: '50%' },
+                },
+                {
+                  name: 'founderTitle',
+                  type: 'text',
+                  localized: true,
+                  label: 'Fonction affichée',
+                  admin: { width: '50%' },
+                },
+              ],
+            },
+            {
+              name: 'serviceAreas',
+              type: 'text',
+              hasMany: true,
+              localized: true,
+              label: 'Zones d’intervention',
+              admin: {
+                description:
+                  'Affichées dans les pages institutionnelles et les données structurées (areaServed).',
+              },
+            },
+            {
+              name: 'languages',
+              type: 'select',
+              hasMany: true,
+              defaultValue: ['fr', 'en', 'ar'],
+              options: [
+                { label: 'Français', value: 'fr' },
+                { label: 'Anglais', value: 'en' },
+                { label: 'Arabe', value: 'ar' },
+              ],
+            },
             { name: 'tagline', type: 'text', localized: true },
             {
               name: 'phone',
               type: 'text',
               label: 'Téléphone (format international)',
-              admin: { description: 'Doit être identique à la fiche Google Business Profile. Laisser vide tant qu’il n’est pas confirmé : il est alors masqué partout.' },
+              admin: {
+                description:
+                  'Doit être identique à la fiche Google Business Profile. Laisser vide tant qu’il n’est pas confirmé : il est alors masqué partout.',
+              },
             },
             { name: 'whatsapp', type: 'text', label: 'WhatsApp (format international, sans +)' },
             { name: 'email', type: 'email' },
@@ -81,7 +154,17 @@ export const SiteSettings: GlobalConfig = {
                   name: 'network',
                   type: 'select',
                   required: true,
-                  options: ['linkedin', 'instagram', 'facebook', 'tiktok', 'youtube', 'x', 'clutch', 'sortlist', 'google'].map((v) => ({
+                  options: [
+                    'linkedin',
+                    'instagram',
+                    'facebook',
+                    'tiktok',
+                    'youtube',
+                    'x',
+                    'clutch',
+                    'sortlist',
+                    'google',
+                  ].map((v) => ({
                     label: v,
                     value: v,
                   })),
@@ -112,6 +195,70 @@ export const SiteSettings: GlobalConfig = {
           ],
         },
         {
+          label: 'Tracking & consentement',
+          description:
+            'Identifiants publics uniquement (ils apparaissent dans le code de la page). Les secrets (jeton Meta Conversion API, clés API) restent dans les variables d’environnement du serveur.',
+          fields: [
+            {
+              name: 'consentEnabled',
+              type: 'checkbox',
+              defaultValue: true,
+              label: 'Bandeau de consentement actif (Consent Mode v2, refus par défaut)',
+            },
+            {
+              type: 'row',
+              fields: [
+                {
+                  name: 'gtmId',
+                  type: 'text',
+                  label: 'Google Tag Manager (GTM-XXXX)',
+                  admin: { width: '33%' },
+                },
+                {
+                  name: 'ga4Id',
+                  type: 'text',
+                  label: 'Google Analytics 4 (G-XXXX)',
+                  admin: { width: '33%' },
+                },
+                {
+                  name: 'metaPixelId',
+                  type: 'text',
+                  label: 'Meta Pixel ID',
+                  admin: { width: '34%' },
+                },
+              ],
+            },
+            {
+              type: 'row',
+              fields: [
+                {
+                  name: 'googleAdsId',
+                  type: 'text',
+                  label: 'Google Ads (AW-XXXX)',
+                  admin: { width: '33%' },
+                },
+                {
+                  name: 'googleAdsLeadLabel',
+                  type: 'text',
+                  label: 'Libellé de conversion « lead »',
+                  admin: { width: '33%' },
+                },
+                {
+                  name: 'bingVerification',
+                  type: 'text',
+                  label: 'Code de vérification Bing',
+                  admin: { width: '34%' },
+                },
+              ],
+            },
+            {
+              name: 'googleSiteVerification',
+              type: 'text',
+              label: 'Code de vérification Google Search Console (balise meta)',
+            },
+          ],
+        },
+        {
           label: 'Robots & IA',
           fields: [
             {
@@ -119,7 +266,14 @@ export const SiteSettings: GlobalConfig = {
               type: 'select',
               hasMany: true,
               label: 'Robots IA autorisés',
-              defaultValue: ['OAI-SearchBot', 'ChatGPT-User', 'PerplexityBot', 'Google-Extended', 'ClaudeBot', 'Claude-SearchBot'],
+              defaultValue: [
+                'OAI-SearchBot',
+                'ChatGPT-User',
+                'PerplexityBot',
+                'Google-Extended',
+                'ClaudeBot',
+                'Claude-SearchBot',
+              ],
               options: [...AI_BOTS],
               admin: {
                 description:

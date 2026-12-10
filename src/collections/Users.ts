@@ -4,7 +4,11 @@ import { ROLES, hasRole, type Role } from '../access/roles'
 export const Users: CollectionConfig = {
   slug: 'users',
   labels: { singular: 'Utilisateur', plural: 'Utilisateurs' },
-  admin: { useAsTitle: 'email', group: 'Administration', defaultColumns: ['name', 'email', 'roles'] },
+  admin: {
+    useAsTitle: 'email',
+    group: 'Administration',
+    defaultColumns: ['name', 'email', 'roles'],
+  },
   auth: {
     maxLoginAttempts: 5,
     lockTime: 15 * 60 * 1000,
@@ -29,7 +33,10 @@ export const Users: CollectionConfig = {
       async ({ data, req, operation }) => {
         // Le tout premier compte devient super administrateur.
         if (operation === 'create') {
-          const { totalDocs } = await req.payload.count({ collection: 'users', overrideAccess: true })
+          const { totalDocs } = await req.payload.count({
+            collection: 'users',
+            overrideAccess: true,
+          })
           if (totalDocs === 0) data.roles = ['super-admin']
         }
         return data

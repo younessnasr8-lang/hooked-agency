@@ -58,6 +58,20 @@
 }
 
 @layer components {
+  /* Texte riche du Page Builder (Lexical) : typographie lisible, RTL via propriétés logiques */
+  .prose-hooked { color: var(--color-midnight); line-height: 1.7; font-size: 1.0625rem; max-width: 72ch; }
+  .prose-hooked > * + * { margin-top: 1em; }
+  .prose-hooked h2 { font-size: 1.75rem; font-weight: 700; line-height: 1.25; margin-top: 1.6em; }
+  .prose-hooked h3 { font-size: 1.3rem; font-weight: 700; line-height: 1.3; margin-top: 1.4em; }
+  .prose-hooked h4 { font-size: 1.1rem; font-weight: 700; margin-top: 1.2em; }
+  .prose-hooked a { color: var(--color-violet, #6236f5); text-decoration: underline; text-underline-offset: 2px; }
+  .prose-hooked ul { list-style: disc; padding-inline-start: 1.4em; }
+  .prose-hooked ol { list-style: decimal; padding-inline-start: 1.4em; }
+  .prose-hooked li + li { margin-top: 0.35em; }
+  .prose-hooked blockquote { border-inline-start: 3px solid var(--color-violet, #6236f5); padding-inline-start: 1em; font-style: italic; }
+  .prose-hooked table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+  .prose-hooked th, .prose-hooked td { border: 1px solid #e3e1f5; padding: 0.5em 0.75em; text-align: start; }
+  .prose-hooked strong { font-weight: 700; }
   .container-x {
     @apply mx-auto w-full max-w-[1200px] px-5 sm:px-8;
   }

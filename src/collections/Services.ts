@@ -20,17 +20,35 @@ export const Services: CollectionConfig = {
     useAsTitle: 'title',
     group: 'Pages commerciales',
     defaultColumns: ['title', 'category', 'review', 'featured', '_status'],
-    description: 'Une page nationale par service. Fusionner les services dont l’intention de recherche est identique.',
+    description:
+      'Une page nationale par service. Fusionner les services dont l’intention de recherche est identique.',
   },
   versions: { drafts: true, maxPerDoc: 30 },
-  access: { read: publicRead, create: canManageContent, update: canEditContent, delete: canManageContent },
+  access: {
+    read: publicRead,
+    create: canManageContent,
+    update: canEditContent,
+    delete: canManageContent,
+  },
   hooks: { afterChange: [revalidateAfterChange], afterDelete: [revalidateAfterDelete] },
   defaultSort: 'order',
   fields: [
-    { name: 'title', type: 'text', required: true, localized: true, label: 'Nom du service (menu, cartes)' },
+    {
+      name: 'title',
+      type: 'text',
+      required: true,
+      localized: true,
+      label: 'Nom du service (menu, cartes)',
+    },
     slugField(),
     reviewField,
-    { name: 'category', type: 'select', required: true, options: [...SERVICE_CATEGORIES], admin: { position: 'sidebar' } },
+    {
+      name: 'category',
+      type: 'select',
+      required: true,
+      options: [...SERVICE_CATEGORIES],
+      admin: { position: 'sidebar' },
+    },
     iconField,
     { name: 'order', type: 'number', defaultValue: 100, admin: { position: 'sidebar' } },
     {
@@ -46,15 +64,29 @@ export const Services: CollectionConfig = {
         {
           label: 'Contenu',
           fields: [
-            { name: 'cardDescription', type: 'textarea', required: true, localized: true, label: 'Description courte (cartes)' },
+            {
+              name: 'cardDescription',
+              type: 'textarea',
+              required: true,
+              localized: true,
+              label: 'Description courte (cartes)',
+            },
             { name: 'h1', type: 'text', localized: true, label: 'H1 de la page' },
-            { name: 'intro', type: 'textarea', localized: true, label: 'Proposition de valeur (sous le H1)' },
+            {
+              name: 'intro',
+              type: 'textarea',
+              localized: true,
+              label: 'Proposition de valeur (sous le H1)',
+            },
             {
               name: 'directAnswer',
               type: 'textarea',
               localized: true,
               label: 'Réponse directe (bloc « En bref »)',
-              admin: { description: 'Qui est Hooked, quelle prestation, où, pour qui, quelle valeur. Factuel et citable par les moteurs IA (2 à 4 phrases).' },
+              admin: {
+                description:
+                  'Qui est Hooked, quelle prestation, où, pour qui, quelle valeur. Factuel et citable par les moteurs IA (2 à 4 phrases).',
+              },
             },
             {
               name: 'subServices',
@@ -62,9 +94,21 @@ export const Services: CollectionConfig = {
               localized: true,
               label: 'Sous-services (cartes)',
               fields: [
+                {
+                  name: 'available',
+                  type: 'checkbox',
+                  defaultValue: true,
+                  label: 'Proposé actuellement',
+                  admin: { description: 'Décocher pour masquer sans supprimer (réactivable).' },
+                },
                 { name: 'title', type: 'text', required: true },
                 { name: 'text', type: 'textarea' },
-                { name: 'page', type: 'relationship', relationTo: 'services', label: 'Page dédiée (lien affiché seulement si publiée)' },
+                {
+                  name: 'page',
+                  type: 'relationship',
+                  relationTo: 'services',
+                  label: 'Page dédiée (lien affiché seulement si publiée)',
+                },
               ],
             },
             {
@@ -82,7 +126,16 @@ export const Services: CollectionConfig = {
               type: 'array',
               localized: true,
               label: 'Livrables',
-              fields: [{ name: 'item', type: 'text', required: true }],
+              fields: [
+                {
+                  name: 'available',
+                  type: 'checkbox',
+                  defaultValue: true,
+                  label: 'Proposé actuellement',
+                  admin: { description: 'Décocher pour masquer sans supprimer (réactivable).' },
+                },
+                { name: 'item', type: 'text', required: true },
+              ],
             },
             {
               name: 'methodology',
@@ -99,8 +152,20 @@ export const Services: CollectionConfig = {
               type: 'group',
               label: 'Tarifs et budgets',
               fields: [
-                { name: 'factors', type: 'text', hasMany: true, localized: true, label: 'Facteurs qui influencent le prix' },
-                { name: 'included', type: 'text', hasMany: true, localized: true, label: 'Prestations incluses / modalités' },
+                {
+                  name: 'factors',
+                  type: 'text',
+                  hasMany: true,
+                  localized: true,
+                  label: 'Facteurs qui influencent le prix',
+                },
+                {
+                  name: 'included',
+                  type: 'text',
+                  hasMany: true,
+                  localized: true,
+                  label: 'Prestations incluses / modalités',
+                },
                 {
                   name: 'ranges',
                   type: 'array',
@@ -108,7 +173,12 @@ export const Services: CollectionConfig = {
                   label: 'Fourchettes tarifaires',
                   fields: [
                     { name: 'label', type: 'text', required: true, label: 'Formule' },
-                    { name: 'price', type: 'text', required: true, label: 'Prix (ex. à partir de 5 000 MAD/mois)' },
+                    {
+                      name: 'price',
+                      type: 'text',
+                      required: true,
+                      label: 'Prix (ex. à partir de 5 000 MAD/mois)',
+                    },
                   ],
                 },
                 {
@@ -132,8 +202,20 @@ export const Services: CollectionConfig = {
         {
           label: 'Maillage',
           fields: [
-            { name: 'relatedServices', type: 'relationship', relationTo: 'services', hasMany: true, label: 'Services complémentaires' },
-            { name: 'sectors', type: 'relationship', relationTo: 'sectors', hasMany: true, label: 'Secteurs concernés' },
+            {
+              name: 'relatedServices',
+              type: 'relationship',
+              relationTo: 'services',
+              hasMany: true,
+              label: 'Services complémentaires',
+            },
+            {
+              name: 'sectors',
+              type: 'relationship',
+              relationTo: 'sectors',
+              hasMany: true,
+              label: 'Secteurs concernés',
+            },
           ],
         },
         {
@@ -147,11 +229,31 @@ export const Services: CollectionConfig = {
               fields: [
                 { name: 'problems', type: 'checkbox', defaultValue: true, label: 'Problématiques' },
                 { name: 'deliverables', type: 'checkbox', defaultValue: true, label: 'Livrables' },
-                { name: 'methodology', type: 'checkbox', defaultValue: true, label: 'Méthodologie' },
-                { name: 'cities', type: 'checkbox', defaultValue: true, label: 'Villes desservies' },
-                { name: 'related', type: 'checkbox', defaultValue: true, label: 'Services complémentaires' },
+                {
+                  name: 'methodology',
+                  type: 'checkbox',
+                  defaultValue: true,
+                  label: 'Méthodologie',
+                },
+                {
+                  name: 'cities',
+                  type: 'checkbox',
+                  defaultValue: true,
+                  label: 'Villes desservies',
+                },
+                {
+                  name: 'related',
+                  type: 'checkbox',
+                  defaultValue: true,
+                  label: 'Services complémentaires',
+                },
                 { name: 'faq', type: 'checkbox', defaultValue: true, label: 'FAQ' },
-                { name: 'form', type: 'checkbox', defaultValue: true, label: 'Formulaire de devis' },
+                {
+                  name: 'form',
+                  type: 'checkbox',
+                  defaultValue: true,
+                  label: 'Formulaire de devis',
+                },
               ],
             },
           ],

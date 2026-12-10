@@ -48,32 +48,43 @@ function NavTrigger({ label, active }: { label: string; active?: boolean }) {
     >
       {label}
       <ChevronDown className="size-3.5 transition group-hover:rotate-180" aria-hidden="true" />
-      {active && <span className="absolute inset-x-0 -bottom-1 h-0.5 rounded-full bg-violet-light" />}
+      {active && (
+        <span className="absolute inset-x-0 -bottom-1 h-0.5 rounded-full bg-violet-light" />
+      )}
     </span>
   )
 }
 
 export function Header({ locale, alternates, services, cities, sectors, active }: Props) {
   const t = getDictionary(locale)
-  const byCat = SERVICE_CATEGORIES.map((c) => ({ ...c, items: services.filter((s) => s.category === c.value) })).filter(
-    (c) => c.items.length,
-  )
+  const byCat = SERVICE_CATEGORIES.map((c) => ({
+    ...c,
+    items: services.filter((s) => s.category === c.value),
+  })).filter((c) => c.items.length)
 
   return (
     <header className="absolute inset-x-0 top-0 z-50">
-      <a href="#contenu" className="sr-only focus:not-sr-only focus:absolute focus:start-4 focus:top-4 focus:rounded-full focus:bg-white focus:px-4 focus:py-2 focus:text-ink">
+      <a
+        href="#contenu"
+        className="sr-only focus:not-sr-only focus:absolute focus:start-4 focus:top-4 focus:rounded-full focus:bg-white focus:px-4 focus:py-2 focus:text-ink"
+      >
         {t.nav.skip}
       </a>
       <div className="container-x flex h-[76px] items-center gap-6">
         <Logo href={homePath(locale)} />
 
-        <nav aria-label="Navigation principale" className="ms-auto hidden items-center gap-7 lg:flex">
+        <nav
+          aria-label="Navigation principale"
+          className="ms-auto hidden items-center gap-7 lg:flex"
+        >
           <Link
             href={homePath(locale)}
             className={`relative py-2 text-[14px] font-medium ${active === 'home' ? 'text-white' : 'text-white/80 hover:text-white'}`}
           >
             {t.nav.home}
-            {active === 'home' && <span className="absolute inset-x-0 -bottom-1 h-0.5 rounded-full bg-violet-light" />}
+            {active === 'home' && (
+              <span className="absolute inset-x-0 -bottom-1 h-0.5 rounded-full bg-violet-light" />
+            )}
           </Link>
 
           {/* Méga-menu Services : vrais liens HTML, ouverts au survol et au clavier (focus-within) */}
@@ -104,7 +115,10 @@ export function Header({ locale, alternates, services, cities, sectors, active }
                   </div>
                 ))}
                 <div className="col-span-3 flex items-center justify-between rounded-2xl bg-ice px-4 py-3">
-                  <Link href={systemPath(locale, 'services')} className="text-sm font-semibold text-hooked hover:underline">
+                  <Link
+                    href={systemPath(locale, 'services')}
+                    className="text-sm font-semibold text-hooked hover:underline"
+                  >
                     {t.nav.allServices} →
                   </Link>
                   <Button href={systemPath(locale, 'quote')} size="sm">
@@ -123,13 +137,19 @@ export function Header({ locale, alternates, services, cities, sectors, active }
               <ul className="rounded-2xl border border-line bg-white p-3 shadow-2xl">
                 {cities.map((c) => (
                   <li key={c.id}>
-                    <Link href={pagePath(locale, c.slug)} className="block rounded-lg px-3 py-2 text-sm text-ink hover:bg-lavande">
+                    <Link
+                      href={pagePath(locale, c.slug)}
+                      className="block rounded-lg px-3 py-2 text-sm text-ink hover:bg-lavande"
+                    >
                       {t.city.eyebrow(c.name)}
                     </Link>
                   </li>
                 ))}
                 <li className="mt-1 border-t border-line pt-1">
-                  <Link href={systemPath(locale, 'cities')} className="block rounded-lg px-3 py-2 text-sm font-semibold text-hooked hover:bg-lavande">
+                  <Link
+                    href={systemPath(locale, 'cities')}
+                    className="block rounded-lg px-3 py-2 text-sm font-semibold text-hooked hover:bg-lavande"
+                  >
                     {t.nav.allCities} →
                   </Link>
                 </li>
@@ -145,7 +165,10 @@ export function Header({ locale, alternates, services, cities, sectors, active }
               <div className="invisible absolute start-0 top-full z-50 w-60 pt-4 opacity-0 transition duration-200 group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
                 <ul className="rounded-2xl border border-line bg-white p-3 shadow-2xl">
                   {sectors.map((s) => (
-                    <li key={s.id} className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-ink">
+                    <li
+                      key={s.id}
+                      className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-ink"
+                    >
                       <Icon name={s.icon} className="size-4 text-violet" />
                       {s.name}
                     </li>
@@ -165,7 +188,12 @@ export function Header({ locale, alternates, services, cities, sectors, active }
 
           {/* Sélecteur de langue : lien vers la version traduite de la page courante (pas de redirection auto). */}
           <div className="group relative">
-            <button type="button" className="flex items-center gap-1 rounded-full px-2 py-2 text-sm font-semibold text-white" aria-haspopup="true" aria-label={t.nav.language}>
+            <button
+              type="button"
+              className="flex items-center gap-1 rounded-full px-2 py-2 text-sm font-semibold text-white"
+              aria-haspopup="true"
+              aria-label={t.nav.language}
+            >
               <Globe className="size-4 opacity-70" aria-hidden="true" />
               {localeMeta[locale].short}
               <ChevronDown className="size-3.5" aria-hidden="true" />

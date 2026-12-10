@@ -5,9 +5,20 @@ export const Media: CollectionConfig = {
   slug: 'media',
   labels: { singular: 'Média', plural: 'Médias' },
   admin: { group: 'Contenus', defaultColumns: ['filename', 'category', 'rights', 'updatedAt'] },
-  access: { read: () => true, create: canEditContent, update: canEditContent, delete: canManageContent },
+  access: {
+    read: () => true,
+    create: canEditContent,
+    update: canEditContent,
+    delete: canManageContent,
+  },
   fields: [
-    { name: 'alt', type: 'text', required: true, localized: true, label: 'Texte alternatif (FR / EN / AR)' },
+    {
+      name: 'alt',
+      type: 'text',
+      required: true,
+      localized: true,
+      label: 'Texte alternatif (FR / EN / AR)',
+    },
     {
       name: 'category',
       type: 'select',
@@ -26,9 +37,27 @@ export const Media: CollectionConfig = {
         { label: 'Autre', value: 'other' },
       ],
     },
-    { name: 'cities', type: 'relationship', relationTo: 'cities', hasMany: true, label: 'Villes associées' },
-    { name: 'services', type: 'relationship', relationTo: 'services', hasMany: true, label: 'Services associés' },
-    { name: 'sectors', type: 'relationship', relationTo: 'sectors', hasMany: true, label: 'Secteurs associés' },
+    {
+      name: 'cities',
+      type: 'relationship',
+      relationTo: 'cities',
+      hasMany: true,
+      label: 'Villes associées',
+    },
+    {
+      name: 'services',
+      type: 'relationship',
+      relationTo: 'services',
+      hasMany: true,
+      label: 'Services associés',
+    },
+    {
+      name: 'sectors',
+      type: 'relationship',
+      relationTo: 'sectors',
+      hasMany: true,
+      label: 'Secteurs associés',
+    },
     { name: 'credit', type: 'text', label: 'Crédit (photographe, source)' },
     {
       name: 'rights',

@@ -14,7 +14,12 @@ export const Cities: CollectionConfig = {
       'Pages « agence marketing [ville] ». Chaque page doit apporter un contexte local réel : ne jamais dupliquer un texte en changeant seulement le nom de la ville. Aucune fausse adresse.',
   },
   versions: { drafts: true, maxPerDoc: 30 },
-  access: { read: publicRead, create: canManageContent, update: canEditContent, delete: canManageContent },
+  access: {
+    read: publicRead,
+    create: canManageContent,
+    update: canEditContent,
+    delete: canManageContent,
+  },
   hooks: { afterChange: [revalidateAfterChange], afterDelete: [revalidateAfterDelete] },
   defaultSort: 'order',
   fields: [
@@ -40,27 +45,63 @@ export const Cities: CollectionConfig = {
       defaultValue: false,
       admin: { position: 'sidebar', description: 'Une seule ville : Casablanca.' },
     },
-    { name: 'latitude', type: 'number', label: 'Latitude (centre-ville)', admin: { position: 'sidebar' } },
-    { name: 'longitude', type: 'number', label: 'Longitude (centre-ville)', admin: { position: 'sidebar' } },
+    {
+      name: 'latitude',
+      type: 'number',
+      label: 'Latitude (centre-ville)',
+      admin: { position: 'sidebar' },
+    },
+    {
+      name: 'longitude',
+      type: 'number',
+      label: 'Longitude (centre-ville)',
+      admin: { position: 'sidebar' },
+    },
     {
       type: 'tabs',
       tabs: [
         {
           label: 'Contenu',
           fields: [
-            { name: 'heroImage', type: 'upload', relationTo: 'media', label: 'Photo de la ville (hero)' },
+            {
+              name: 'heroImage',
+              type: 'upload',
+              relationTo: 'media',
+              label: 'Photo de la ville (hero)',
+            },
             { name: 'cardImage', type: 'upload', relationTo: 'media', label: 'Image de carte' },
-            { name: 'intro', type: 'textarea', required: true, localized: true, label: 'Accroche sous le H1' },
+            {
+              name: 'intro',
+              type: 'textarea',
+              required: true,
+              localized: true,
+              label: 'Accroche sous le H1',
+            },
             {
               name: 'localContext',
               type: 'textarea',
               required: true,
               localized: true,
               label: 'Contexte économique local',
-              admin: { description: 'Texte propre à la ville : tissu économique, secteurs, enjeux digitaux.' },
+              admin: {
+                description:
+                  'Texte propre à la ville : tissu économique, secteurs, enjeux digitaux.',
+              },
             },
-            { name: 'areas', type: 'text', hasMany: true, localized: true, label: 'Quartiers et zones économiques' },
-            { name: 'sectors', type: 'relationship', relationTo: 'sectors', hasMany: true, label: 'Secteurs prioritaires' },
+            {
+              name: 'areas',
+              type: 'text',
+              hasMany: true,
+              localized: true,
+              label: 'Quartiers et zones économiques',
+            },
+            {
+              name: 'sectors',
+              type: 'relationship',
+              relationTo: 'sectors',
+              hasMany: true,
+              label: 'Secteurs prioritaires',
+            },
             faqField,
           ],
         },

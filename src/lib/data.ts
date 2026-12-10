@@ -2,6 +2,7 @@ import { cache } from 'react'
 import type { Where } from 'payload'
 import type { Locale } from '@/i18n/config'
 import type {
+  Page,
   CaseStudy,
   City,
   Client,
@@ -182,6 +183,7 @@ type Resolved =
   | { type: 'service'; doc: Service }
   | { type: 'city'; doc: City }
   | { type: 'local-service'; doc: LocalService }
+  | { type: 'page'; doc: Page }
   | null
 
 /** Résout un slug d’URL vers le document publié correspondant (service, ville, service × ville). */
@@ -191,14 +193,16 @@ export const resolveSlug = cache(
     const payload = await getPayloadClient()
     const where = preview ? { slug: { equals: slug } } : and(published, { slug: { equals: slug } })
     const opts = preview ? { draft: true, overrideAccess: true } : {}
-    const [svc, city, local] = await Promise.all([
+    const [svc, city, local, page] = await Promise.all([
       payload.find({ collection: 'services', locale, where, depth: 1, limit: 1, ...opts }),
       payload.find({ collection: 'cities', locale, where, depth: 2, limit: 1, ...opts }),
       payload.find({ collection: 'local-services', locale, where, depth: 2, limit: 1, ...opts }),
+      payload.find({ collection: 'pages', locale, where, depth: 2, limit: 1, ...opts }),
     ])
     if (svc.docs[0]) return { type: 'service', doc: svc.docs[0] }
     if (city.docs[0]) return { type: 'city', doc: city.docs[0] }
     if (local.docs[0]) return { type: 'local-service', doc: local.docs[0] }
+    if (page.docs[0]) return { type: 'page', doc: page.docs[0] }
     return null
   },
 )
@@ -206,7 +210,7 @@ export const resolveSlug = cache(
 /** Slugs de toutes les langues pour un document (sert au hreflang et au sélecteur de langue). */
 export const getAllSlugs = cache(
   async (
-    collection: 'services' | 'cities' | 'local-services' | 'sectors',
+    collection: 'services' | 'cities' | 'local-services' | 'sectors' | 'pages',
     id: number,
     preview = false,
   ): Promise<LocalizedSlug> => {
@@ -226,7 +230,7 @@ export const getAllSlugs = cache(
 /** Tous les documents publiés avec leurs slugs par langue, pour le sitemap et la génération statique. */
 export async function getAllRoutableDocs() {
   const payload = await getPayloadClient()
-  const collections = ['services', 'cities', 'local-services'] as const
+  const collections = ['services', 'cities', 'local-services', 'pages'] as const
   const results = await Promise.all(
     collections.map((collection) =>
       payload.find({
@@ -264,3 +268,21 @@ export const findRedirect = cache(
     return res.docs[0] ?? null
   },
 )
+
+export type SystemPageLinks = Partial<Record<string, { path: string; title: string }>>
+/** Pages du Page Builder ayant un rôle (mentions légales, contact…) — publiées uniquement. */
+export const getSystemPageLinks = cache(async (locale: Locale): Promise<SystemPageLinks> => {
+  const payload = await getPayloadClient()
+  const res = await payload.find({
+    collection: 'pages',
+    locale,
+    depth: 0,
+    limit: 50,
+    where: and(published, { systemKey: { exists: true } }),
+    select: { slug: true, title: true, systemKey: true },
+  })
+  const out: SystemPageLinks = {}
+  for (const d of res.docs as unknown as { slug: string; title: string; systemKey?: string }[])
+    if (d.systemKey && d.slug) out[d.systemKey] = { path: `/${locale}/${d.slug}`, title: d.title }
+  return out
+})

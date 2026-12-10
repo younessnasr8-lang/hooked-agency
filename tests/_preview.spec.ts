@@ -21,11 +21,16 @@ test('aperçu des brouillons locaux', async ({ page, browser }) => {
     await page.setViewportSize({ width: 390, height: 844 })
     await page.screenshot({ path: `screenshots/preview-${u.split('/')[1]}-mobile.png`, fullPage: true })
   }
-  // Sans connexion : toujours 404 et aperçu refusé
+  // Les 7 pages locales sont publiées en staging (validation direction du 10/12) : visibles sans connexion.
+  // Un brouillon (page Tarifs du Page Builder) reste invisible sans connexion et l'aperçu est refusé.
   const anon = await browser.newContext()
   const p2 = await anon.newPage()
-  const r = await p2.goto('/fr/agence-de-communication-rabat')
-  expect(r?.status()).toBe(404)
-  const r2 = await p2.goto('/preview?url=/fr/agence-de-communication-rabat')
+  expect((await p2.goto('/fr/agence-de-communication-rabat'))?.status()).toBe(200)
+  expect((await p2.goto('/fr/tarifs'))?.status()).toBe(404)
+  const r2 = await p2.goto('/preview?url=/fr/tarifs')
   expect(r2?.status()).toBe(401)
+  // Connecté : le brouillon Tarifs s'affiche en aperçu (Page Builder), avec « Sur devis »
+  await page.goto(`/preview?url=${encodeURIComponent('/fr/tarifs')}`)
+  await expect(page.getByRole('status').filter({ hasText: 'non indexé' })).toBeVisible({ timeout: 90_000 })
+  await expect(page.locator('h1')).toHaveCount(1)
 })

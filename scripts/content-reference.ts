@@ -40,9 +40,9 @@ export const DIRECT_ANSWERS: Record<string, L3> = {
     ar: 'تصمم Hooked Agency حلول ذكاء اصطناعي للشركات في المغرب: روبوتات محادثة على واتساب والموقع، ووكلاء ذكاء اصطناعي مرتبطون بنظام CRM، وتأهيل تلقائي للعملاء، وأتمتة المهام التسويقية. يُصادق على كل حل مع فرقك ويبقى الإنسان حاضراً في القرار.',
   },
   communication: {
-    fr: 'Hooked Agency est une agence de communication basée à Casablanca : stratégie de marque, campagnes 360°, relations presse, communication événementielle et supports imprimés, coordonnés avec le marketing digital pour les entreprises de tout le Maroc.',
-    en: 'Hooked Agency is a communication agency based in Casablanca: brand strategy, 360° campaigns, press relations, event communication and print, coordinated with digital marketing for businesses across Morocco.',
-    ar: 'Hooked Agency وكالة تواصل مقرها الدار البيضاء: استراتيجية العلامة وحملات 360° والعلاقات الإعلامية والتواصل في الفعاليات والمطبوعات، بتنسيق مع التسويق الرقمي لفائدة الشركات في جميع أنحاء المغرب.',
+    fr: 'Hooked Agency est une agence de communication basée à Casablanca : stratégie de marque, campagnes 360°, relations presse, contenus et supports imprimés, coordonnés avec le marketing digital pour les entreprises de tout le Maroc.',
+    en: 'Hooked Agency is a communication agency based in Casablanca: brand strategy, 360° campaigns, press relations, content and print, coordinated with digital marketing for businesses across Morocco.',
+    ar: 'Hooked Agency وكالة تواصل مقرها الدار البيضاء: استراتيجية العلامة وحملات 360° والعلاقات الإعلامية والمحتوى والمطبوعات، بتنسيق مع التسويق الرقمي لفائدة الشركات في جميع أنحاء المغرب.',
   },
 }
 

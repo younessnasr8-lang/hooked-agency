@@ -1,4 +1,29 @@
-# Progression — 10 décembre 2026 (v0.6.0)
+# Progression — 10 décembre 2026 (v0.7.0)
+
+## v0.7.0 — Phase 1 (infrastructure et conformité) + début des phases 2 et 3
+| Fonctionnalité | Statut |
+| --- | --- |
+| Informations officielles centralisées (Paramètres du site → en-tête, pied de page, contact, mentions légales, JSON-LD, CTA) | Terminée et testée |
+| Radio et organisation d'événements retirées de l'offre (masquées, réactivables : case « Proposé actuellement ») | Terminée et testée |
+| Page Builder : collection Pages, 18 blocs, liens internes réels, SEO / canonical / schema / fil d'Ariane, aperçu live mobile-tablette-desktop, versions + restauration, autosave, publication programmée | Terminée et testée (socle) |
+| Page Builder : duplication en un clic, modèles de pages, glisser-déposer entre pages | À développer |
+| Pages institutionnelles FR/EN/AR : À propos, Notre agence, Expertises, Contact (publiées staging) | Terminée et testée |
+| Équipe, Références, Réalisations, Études de cas, Tarifs (brouillons, blocs dynamiques prêts) | En attente d'informations |
+| Pages légales FR/EN/AR : mentions légales, confidentialité (loi 09-08), cookies, gestion du consentement | En attente de validation (juridique) — publication production bloquée par le CMS |
+| Bandeau cookies + Consent Mode v2 (refus par défaut, mode basique), GTM / GA4 / Google Ads / Meta Pixel chargés après accord | Terminée et testée |
+| Événements : formulaire (generate_lead), téléphone, WhatsApp, e-mail, téléchargement, consentement ; attribution UTM + gclid + fbclid | Terminée et testée |
+| Meta Conversions API (serveur, haché, dédupliqué avec le Pixel, seulement avec consentement) | Terminée — en attente du jeton |
+| Bouton WhatsApp flottant, liens légaux réels dans le pied de page, colonne Agence | Terminée et testée |
+| FAQ centrales, Offres tarifaires (« Sur devis » tant que non validé), Avis (Google / Clutch, aucun transfert Hooked Digital) | Terminée (collections) — à alimenter |
+| Internal Linking Engine : règles approuvées, insertion auto, statuts auto / suggéré / manuel / désactivé, analyse orphelines / cassés / excessifs par langue, historique | Terminée et testée — intégration aux templates service/ville : En cours |
+| 7 pages locales : QA automatique (FAQ de recommandation 80–180 mots, siège, allégations) puis publication staging | Terminée et testée |
+| 17 pages × 3 langues : titles / metas optimisés et publiés (historique conservé) | Terminée et testée |
+| Déploiement VPS : setup durci (UFW, fail2ban, SSH, basic auth + noindex staging), /healthz, sauvegardes quotidiennes, restauration, rollback automatique, workflow production manuel | Terminée — en attente d'accès VPS |
+| E-mails automatiques | Bloquée techniquement (SMTP) |
+
+Détails : CHANGELOG.md · blocages : BLOCKERS.md · audit : SEO-AUDIT.md · déploiement : DEPLOYMENT.md.
+
+## Historique
 
 ## Terminé
 - Projet Next.js 16.5 + Payload 3.95 + PostgreSQL 16, TypeScript strict, Tailwind v4.
@@ -32,9 +57,6 @@
 ## En attente de la direction
 - Téléphone officiel (identique à Google Business Profile) · droits de publication des 17 références
 - Validation de la grille tarifaire · photos (équipe, bureau, villes, secteurs) · relecture FR/EN/AR
-- Relire les 7 pages locales (FR/EN/AR) en aperçu, cocher « Contrôle qualité » et publier celles qui sont validées
-- Publier (ou rejeter) les 23 brouillons d’optimisation title / meta des pages existantes
-- Trancher : « communication événementielle » et « radio » figurent dans les livrables du service communication, alors que les mots-clés événementiels sont classés hors offre
 - Autoriser une mesure de performance mobile (Lighthouse en local ou PageSpeed Insights sur le staging)
 - Relevés manuels Google / Maps / IA des requêtes P1 ; profils annuaires (voir COMPETITOR-INTELLIGENCE.md)
 - Validation des opportunités P2 (98 opportunités encore « Proposée »)

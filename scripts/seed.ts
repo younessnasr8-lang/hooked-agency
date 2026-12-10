@@ -15,8 +15,21 @@ import { randomBytes } from 'crypto'
 import { getPayload } from 'payload'
 import config from '../src/payload.config'
 import { CITY_FAQS, SERVICE_EXTRA } from './content'
-import { DIRECT_ANSWERS, ECOMMERCE_SERVICE, PRICING, REFERENCE_LOCAL_PAGES, SUB_SERVICES } from './content-reference'
-import { CLIENT_REFERENCES, COMPANY, DRAFT_SERVICES, PRICE_GRID, TEAM, priceText } from './content-company'
+import {
+  DIRECT_ANSWERS,
+  ECOMMERCE_SERVICE,
+  PRICING,
+  REFERENCE_LOCAL_PAGES,
+  SUB_SERVICES,
+} from './content-reference'
+import {
+  CLIENT_REFERENCES,
+  COMPANY,
+  DRAFT_SERVICES,
+  PRICE_GRID,
+  TEAM,
+  priceText,
+} from './content-company'
 import { GEO_PROMPTS, KEYWORD_PATTERNS, KEYWORD_ZONES, TRANSACTIONAL } from './content-keywords'
 
 type L3 = { fr: string; en: string; ar: string }
@@ -25,10 +38,16 @@ const LOCS: Loc[] = ['fr', 'en', 'ar']
 
 const METHOD: Record<Loc, { title: string; text: string }[]> = {
   fr: [
-    { title: 'Audit', text: 'Analyse de votre présence digitale, de vos concurrents et de vos données.' },
+    {
+      title: 'Audit',
+      text: 'Analyse de votre présence digitale, de vos concurrents et de vos données.',
+    },
     { title: 'Stratégie', text: 'Objectifs chiffrés, priorités et plan d’action sur 90 jours.' },
     { title: 'Création', text: 'Production des contenus, campagnes, pages ou outils.' },
-    { title: 'Optimisation', text: 'Tests, ajustements et amélioration continue des performances.' },
+    {
+      title: 'Optimisation',
+      text: 'Tests, ajustements et amélioration continue des performances.',
+    },
     { title: 'Suivi', text: 'Reporting clair et points réguliers avec votre équipe.' },
   ],
   en: [
@@ -78,7 +97,11 @@ const SERVICES: SeedService[] = [
       en: 'Audit, positioning and a tailored growth plan',
       ar: 'تشخيص وتموضع وخطة نمو مصممة لك',
     },
-    h1: { fr: 'Stratégie digitale pour les entreprises au Maroc', en: 'Digital strategy for businesses in Morocco', ar: 'استراتيجية رقمية للشركات في المغرب' },
+    h1: {
+      fr: 'Stratégie digitale pour les entreprises au Maroc',
+      en: 'Digital strategy for businesses in Morocco',
+      ar: 'استراتيجية رقمية للشركات في المغرب',
+    },
     intro: {
       fr: 'Nous définissons vos priorités digitales à partir de vos objectifs commerciaux : canaux, budget, messages et indicateurs de réussite.',
       en: 'We set your digital priorities from your business goals: channels, budget, messaging and success metrics.',
@@ -99,7 +122,11 @@ const SERVICES: SeedService[] = [
       en: 'Google Ads, Meta Ads, TikTok Ads and Performance Max',
       ar: 'إعلانات Google وMeta وTikTok وPerformance Max',
     },
-    h1: { fr: 'Publicité digitale : Google, Meta et TikTok Ads', en: 'Digital advertising: Google, Meta and TikTok Ads', ar: 'الإعلان الرقمي: Google وMeta وTikTok' },
+    h1: {
+      fr: 'Publicité digitale : Google, Meta et TikTok Ads',
+      en: 'Digital advertising: Google, Meta and TikTok Ads',
+      ar: 'الإعلان الرقمي: Google وMeta وTikTok',
+    },
     intro: {
       fr: 'Des campagnes pilotées au coût par lead et au retour sur investissement, avec un suivi des conversions fiable.',
       en: 'Campaigns managed on cost per lead and return on ad spend, with reliable conversion tracking.',
@@ -120,7 +147,11 @@ const SERVICES: SeedService[] = [
       en: 'Organic search, local visibility and AI search engines',
       ar: 'تحسين محركات البحث والظهور المحلي وفي محركات الذكاء الاصطناعي',
     },
-    h1: { fr: 'Agence SEO au Maroc : Google, Maps et moteurs IA', en: 'SEO agency in Morocco: Google, Maps and AI search', ar: 'وكالة سيو في المغرب: Google والخرائط ومحركات الذكاء الاصطناعي' },
+    h1: {
+      fr: 'Agence SEO au Maroc : Google, Maps et moteurs IA',
+      en: 'SEO agency in Morocco: Google, Maps and AI search',
+      ar: 'وكالة سيو في المغرب: Google والخرائط ومحركات الذكاء الاصطناعي',
+    },
     intro: {
       fr: 'Nous positionnons votre entreprise sur les recherches qui génèrent des clients, sur Google, Google Maps et dans les réponses de ChatGPT, Gemini et Perplexity.',
       en: 'We rank your business for the searches that bring customers, on Google, Google Maps and in ChatGPT, Gemini and Perplexity answers.',
@@ -128,38 +159,107 @@ const SERVICES: SeedService[] = [
     },
     problems: {
       fr: [
-        { title: 'Invisible sur Google', text: 'Vos concurrents captent les recherches « près de moi » et les requêtes à forte intention.' },
-        { title: 'Absent des réponses IA', text: 'Les assistants IA recommandent d’autres entreprises quand on leur demande un prestataire.' },
-        { title: 'Trafic sans leads', text: 'Des visites, mais peu de demandes de devis : les pages ne convertissent pas.' },
+        {
+          title: 'Invisible sur Google',
+          text: 'Vos concurrents captent les recherches « près de moi » et les requêtes à forte intention.',
+        },
+        {
+          title: 'Absent des réponses IA',
+          text: 'Les assistants IA recommandent d’autres entreprises quand on leur demande un prestataire.',
+        },
+        {
+          title: 'Trafic sans leads',
+          text: 'Des visites, mais peu de demandes de devis : les pages ne convertissent pas.',
+        },
       ],
       en: [
-        { title: 'Invisible on Google', text: 'Competitors capture “near me” and high-intent searches.' },
-        { title: 'Missing from AI answers', text: 'AI assistants recommend other companies when asked for a provider.' },
-        { title: 'Traffic without leads', text: 'Visits, but few quote requests: pages do not convert.' },
+        {
+          title: 'Invisible on Google',
+          text: 'Competitors capture “near me” and high-intent searches.',
+        },
+        {
+          title: 'Missing from AI answers',
+          text: 'AI assistants recommend other companies when asked for a provider.',
+        },
+        {
+          title: 'Traffic without leads',
+          text: 'Visits, but few quote requests: pages do not convert.',
+        },
       ],
       ar: [
-        { title: 'غائب عن Google', text: 'منافسوك يستحوذون على عمليات البحث المحلية وذات النية الشرائية.' },
-        { title: 'غائب عن إجابات الذكاء الاصطناعي', text: 'المساعدات الذكية توصي بشركات أخرى عند السؤال عن مزود خدمة.' },
+        {
+          title: 'غائب عن Google',
+          text: 'منافسوك يستحوذون على عمليات البحث المحلية وذات النية الشرائية.',
+        },
+        {
+          title: 'غائب عن إجابات الذكاء الاصطناعي',
+          text: 'المساعدات الذكية توصي بشركات أخرى عند السؤال عن مزود خدمة.',
+        },
         { title: 'زيارات بلا عملاء', text: 'زيارات كثيرة وطلبات قليلة: الصفحات لا تحقق التحويل.' },
       ],
     },
     deliverables: {
-      fr: ['Audit technique et sémantique', 'Plan de mots-clés par ville et par langue', 'Optimisation de la fiche Google Business Profile', 'Rédaction et optimisation des pages', 'Données structurées et suivi GEO', 'Reporting mensuel (positions, clics, leads)'],
-      en: ['Technical and content audit', 'Keyword plan by city and language', 'Google Business Profile optimisation', 'Page writing and optimisation', 'Structured data and GEO monitoring', 'Monthly reporting (rankings, clicks, leads)'],
-      ar: ['تشخيص تقني ودلالي', 'خطة كلمات مفتاحية حسب المدينة واللغة', 'تحسين ملف Google Business Profile', 'كتابة الصفحات وتحسينها', 'البيانات المنظمة ومتابعة الظهور في الذكاء الاصطناعي', 'تقرير شهري (المراتب، النقرات، العملاء المحتملون)'],
+      fr: [
+        'Audit technique et sémantique',
+        'Plan de mots-clés par ville et par langue',
+        'Optimisation de la fiche Google Business Profile',
+        'Rédaction et optimisation des pages',
+        'Données structurées et suivi GEO',
+        'Reporting mensuel (positions, clics, leads)',
+      ],
+      en: [
+        'Technical and content audit',
+        'Keyword plan by city and language',
+        'Google Business Profile optimisation',
+        'Page writing and optimisation',
+        'Structured data and GEO monitoring',
+        'Monthly reporting (rankings, clicks, leads)',
+      ],
+      ar: [
+        'تشخيص تقني ودلالي',
+        'خطة كلمات مفتاحية حسب المدينة واللغة',
+        'تحسين ملف Google Business Profile',
+        'كتابة الصفحات وتحسينها',
+        'البيانات المنظمة ومتابعة الظهور في الذكاء الاصطناعي',
+        'تقرير شهري (المراتب، النقرات، العملاء المحتملون)',
+      ],
     },
     faqs: {
       fr: [
-        { question: 'En combien de temps voit-on des résultats en SEO ?', answer: 'Les premiers effets apparaissent généralement entre 3 et 6 mois selon la concurrence et l’état initial du site. La fiche Google Maps peut progresser plus vite.' },
-        { question: 'Qu’est-ce que le GEO ?', answer: 'Le GEO (Generative Engine Optimization) vise à rendre votre entreprise compréhensible et citée par les moteurs de réponse IA comme ChatGPT, Gemini ou Perplexity.' },
+        {
+          question: 'En combien de temps voit-on des résultats en SEO ?',
+          answer:
+            'Les premiers effets apparaissent généralement entre 3 et 6 mois selon la concurrence et l’état initial du site. La fiche Google Maps peut progresser plus vite.',
+        },
+        {
+          question: 'Qu’est-ce que le GEO ?',
+          answer:
+            'Le GEO (Generative Engine Optimization) vise à rendre votre entreprise compréhensible et citée par les moteurs de réponse IA comme ChatGPT, Gemini ou Perplexity.',
+        },
       ],
       en: [
-        { question: 'How long does SEO take?', answer: 'First results usually appear within 3 to 6 months depending on competition and the site’s starting point. Google Maps listings can move faster.' },
-        { question: 'What is GEO?', answer: 'GEO (Generative Engine Optimization) makes your business understandable and cited by AI answer engines such as ChatGPT, Gemini or Perplexity.' },
+        {
+          question: 'How long does SEO take?',
+          answer:
+            'First results usually appear within 3 to 6 months depending on competition and the site’s starting point. Google Maps listings can move faster.',
+        },
+        {
+          question: 'What is GEO?',
+          answer:
+            'GEO (Generative Engine Optimization) makes your business understandable and cited by AI answer engines such as ChatGPT, Gemini or Perplexity.',
+        },
       ],
       ar: [
-        { question: 'متى تظهر نتائج السيو؟', answer: 'تظهر النتائج الأولى عادة خلال 3 إلى 6 أشهر حسب المنافسة وحالة الموقع. يمكن أن يتقدم ملف خرائط Google بشكل أسرع.' },
-        { question: 'ما هو GEO؟', answer: 'GEO هو تحسين الظهور في محركات الإجابة التوليدية، ليصبح نشاطك مفهوماً ومذكوراً في ChatGPT وGemini وPerplexity.' },
+        {
+          question: 'متى تظهر نتائج السيو؟',
+          answer:
+            'تظهر النتائج الأولى عادة خلال 3 إلى 6 أشهر حسب المنافسة وحالة الموقع. يمكن أن يتقدم ملف خرائط Google بشكل أسرع.',
+        },
+        {
+          question: 'ما هو GEO؟',
+          answer:
+            'GEO هو تحسين الظهور في محركات الإجابة التوليدية، ليصبح نشاطك مفهوماً ومذكوراً في ChatGPT وGemini وPerplexity.',
+        },
       ],
     },
     related: ['geo', 'web', 'data'],
@@ -170,14 +270,26 @@ const SERVICES: SeedService[] = [
     icon: 'layers',
     featured: true,
     order: 40,
-    title: { fr: 'Réseaux sociaux & Contenu', en: 'Social media & Content', ar: 'وسائل التواصل والمحتوى' },
-    slug: { fr: 'gestion-reseaux-sociaux', en: 'social-media-management', ar: 'إدارة-وسائل-التواصل' },
+    title: {
+      fr: 'Réseaux sociaux & Contenu',
+      en: 'Social media & Content',
+      ar: 'وسائل التواصل والمحتوى',
+    },
+    slug: {
+      fr: 'gestion-reseaux-sociaux',
+      en: 'social-media-management',
+      ar: 'إدارة-وسائل-التواصل',
+    },
     card: {
       fr: 'Stratégie, création et gestion (FB, IG, TikTok, LinkedIn)',
       en: 'Strategy, creation and management (FB, IG, TikTok, LinkedIn)',
       ar: 'استراتيجية وإنتاج وإدارة (فيسبوك، إنستغرام، تيك توك، لينكدإن)',
     },
-    h1: { fr: 'Gestion des réseaux sociaux et création de contenu', en: 'Social media management and content creation', ar: 'إدارة وسائل التواصل وإنتاج المحتوى' },
+    h1: {
+      fr: 'Gestion des réseaux sociaux et création de contenu',
+      en: 'Social media management and content creation',
+      ar: 'إدارة وسائل التواصل وإنتاج المحتوى',
+    },
     intro: {
       fr: 'Une ligne éditoriale, des contenus réguliers et une communauté animée pour faire connaître votre marque.',
       en: 'An editorial line, regular content and an engaged community to grow your brand.',
@@ -191,14 +303,22 @@ const SERVICES: SeedService[] = [
     icon: 'laptop',
     featured: true,
     order: 50,
-    title: { fr: 'Sites web & E-commerce', en: 'Websites & E-commerce', ar: 'المواقع والتجارة الإلكترونية' },
+    title: {
+      fr: 'Sites web & E-commerce',
+      en: 'Websites & E-commerce',
+      ar: 'المواقع والتجارة الإلكترونية',
+    },
     slug: { fr: 'creation-site-web', en: 'website-design', ar: 'تصميم-المواقع' },
     card: {
       fr: 'Création et refonte (WordPress, Shopify) orientées conversion',
       en: 'Conversion-focused builds and redesigns (WordPress, Shopify)',
       ar: 'إنشاء وتجديد المواقع (ووردبريس، شوبيفاي) بهدف التحويل',
     },
-    h1: { fr: 'Création de site web et e-commerce au Maroc', en: 'Website and e-commerce design in Morocco', ar: 'تصميم المواقع والمتاجر الإلكترونية في المغرب' },
+    h1: {
+      fr: 'Création de site web et e-commerce au Maroc',
+      en: 'Website and e-commerce design in Morocco',
+      ar: 'تصميم المواقع والمتاجر الإلكترونية في المغرب',
+    },
     intro: {
       fr: 'Des sites rapides, bien référencés et pensés pour transformer les visiteurs en clients.',
       en: 'Fast, search-friendly websites built to turn visitors into customers.',
@@ -219,7 +339,11 @@ const SERVICES: SeedService[] = [
       en: 'Production, shooting and high-impact short-form content',
       ar: 'إنتاج وتصوير ومحتوى قصير عالي التأثير',
     },
-    h1: { fr: 'Production vidéo et contenus UGC', en: 'Video production and UGC content', ar: 'إنتاج الفيديو ومحتوى المستخدمين' },
+    h1: {
+      fr: 'Production vidéo et contenus UGC',
+      en: 'Video production and UGC content',
+      ar: 'إنتاج الفيديو ومحتوى المستخدمين',
+    },
     intro: {
       fr: 'Films, reels et contenus UGC conçus pour les réseaux sociaux et la publicité.',
       en: 'Films, reels and UGC built for social media and advertising.',
@@ -240,7 +364,11 @@ const SERVICES: SeedService[] = [
       en: 'GA4, GTM, reporting and continuous optimisation',
       ar: 'GA4 وGTM وتقارير وتحسين مستمر',
     },
-    h1: { fr: 'Data analytics, tracking et attribution', en: 'Data analytics, tracking and attribution', ar: 'تحليل البيانات والتتبع وإسناد النتائج' },
+    h1: {
+      fr: 'Data analytics, tracking et attribution',
+      en: 'Data analytics, tracking and attribution',
+      ar: 'تحليل البيانات والتتبع وإسناد النتائج',
+    },
     intro: {
       fr: 'Mesurez ce qui génère vraiment des leads et des ventes grâce à un tracking fiable et des tableaux de bord clairs.',
       en: 'Measure what really drives leads and sales with reliable tracking and clear dashboards.',
@@ -279,14 +407,22 @@ const SERVICES: SeedService[] = [
     icon: 'sparkles',
     featured: false,
     order: 35,
-    title: { fr: 'Agence GEO (visibilité IA)', en: 'GEO agency (AI visibility)', ar: 'وكالة الظهور في الذكاء الاصطناعي' },
+    title: {
+      fr: 'Agence GEO (visibilité IA)',
+      en: 'GEO agency (AI visibility)',
+      ar: 'وكالة الظهور في الذكاء الاصطناعي',
+    },
     slug: { fr: 'agence-geo', en: 'geo-agency', ar: 'وكالة-الظهور-في-الذكاء-الاصطناعي' },
     card: {
       fr: 'Être cité par ChatGPT, Gemini, Perplexity et Google AI Overviews',
       en: 'Get cited by ChatGPT, Gemini, Perplexity and Google AI Overviews',
       ar: 'كن مذكوراً في ChatGPT وGemini وPerplexity وملخصات Google',
     },
-    h1: { fr: 'Agence GEO au Maroc : votre visibilité dans les moteurs IA', en: 'GEO agency in Morocco: your visibility in AI search', ar: 'وكالة GEO في المغرب: ظهورك في محركات الذكاء الاصطناعي' },
+    h1: {
+      fr: 'Agence GEO au Maroc : votre visibilité dans les moteurs IA',
+      en: 'GEO agency in Morocco: your visibility in AI search',
+      ar: 'وكالة GEO في المغرب: ظهورك في محركات الذكاء الاصطناعي',
+    },
     intro: {
       fr: 'Entité de marque claire, contenus citables, mentions externes et suivi des réponses IA.',
       en: 'A clear brand entity, citable content, external mentions and AI answer monitoring.',
@@ -307,7 +443,11 @@ const SERVICES: SeedService[] = [
       en: 'Search, Performance Max and YouTube managed on cost per lead',
       ar: 'البحث وPerformance Max ويوتيوب وفق تكلفة العميل',
     },
-    h1: { fr: 'Agence Google Ads au Maroc', en: 'Google Ads agency in Morocco', ar: 'وكالة إعلانات Google في المغرب' },
+    h1: {
+      fr: 'Agence Google Ads au Maroc',
+      en: 'Google Ads agency in Morocco',
+      ar: 'وكالة إعلانات Google في المغرب',
+    },
     intro: {
       fr: 'Des campagnes Google Ads structurées par intention, avec suivi des conversions hors ligne.',
       en: 'Google Ads campaigns structured by intent, with offline conversion tracking.',
@@ -328,7 +468,11 @@ const SERVICES: SeedService[] = [
       en: 'Facebook and Instagram Ads, lead forms and click-to-WhatsApp',
       ar: 'إعلانات فيسبوك وإنستغرام ونماذج العملاء والنقر إلى واتساب',
     },
-    h1: { fr: 'Agence Meta Ads (Facebook & Instagram) au Maroc', en: 'Meta Ads agency (Facebook & Instagram) in Morocco', ar: 'وكالة إعلانات Meta (فيسبوك وإنستغرام) في المغرب' },
+    h1: {
+      fr: 'Agence Meta Ads (Facebook & Instagram) au Maroc',
+      en: 'Meta Ads agency (Facebook & Instagram) in Morocco',
+      ar: 'وكالة إعلانات Meta (فيسبوك وإنستغرام) في المغرب',
+    },
     intro: {
       fr: 'Campagnes Facebook et Instagram orientées leads et ventes, avec l’API de conversions.',
       en: 'Facebook and Instagram campaigns focused on leads and sales, with the Conversions API.',
@@ -349,7 +493,11 @@ const SERVICES: SeedService[] = [
       en: 'Fast Shopify stores optimised for SEO and conversion',
       ar: 'متاجر شوبيفاي سريعة ومحسنة للسيو والتحويل',
     },
-    h1: { fr: 'Agence Shopify au Maroc', en: 'Shopify agency in Morocco', ar: 'وكالة شوبيفاي في المغرب' },
+    h1: {
+      fr: 'Agence Shopify au Maroc',
+      en: 'Shopify agency in Morocco',
+      ar: 'وكالة شوبيفاي في المغرب',
+    },
     intro: {
       fr: 'Création, migration et optimisation de boutiques Shopify pour le marché marocain et l’international.',
       en: 'Shopify store builds, migrations and optimisation for Morocco and international markets.',
@@ -363,14 +511,26 @@ const SERVICES: SeedService[] = [
     icon: 'palette',
     featured: false,
     order: 61,
-    title: { fr: 'Branding & identité visuelle', en: 'Branding & visual identity', ar: 'الهوية البصرية' },
-    slug: { fr: 'branding-identite-visuelle', en: 'branding-visual-identity', ar: 'الهوية-البصرية' },
+    title: {
+      fr: 'Branding & identité visuelle',
+      en: 'Branding & visual identity',
+      ar: 'الهوية البصرية',
+    },
+    slug: {
+      fr: 'branding-identite-visuelle',
+      en: 'branding-visual-identity',
+      ar: 'الهوية-البصرية',
+    },
     card: {
       fr: 'Plateforme de marque, logo et charte graphique',
       en: 'Brand platform, logo and brand guidelines',
       ar: 'منصة العلامة والشعار والدليل البصري',
     },
-    h1: { fr: 'Branding et identité visuelle', en: 'Branding and visual identity', ar: 'العلامة التجارية والهوية البصرية' },
+    h1: {
+      fr: 'Branding et identité visuelle',
+      en: 'Branding and visual identity',
+      ar: 'العلامة التجارية والهوية البصرية',
+    },
     intro: {
       fr: 'Une identité claire et cohérente sur tous vos supports, du logo au site web.',
       en: 'A clear, consistent identity across every touchpoint, from logo to website.',
@@ -403,18 +563,39 @@ const SERVICES: SeedService[] = [
     },
     problems: {
       fr: [
-        { title: 'Une image floue', text: 'Votre marque ne dit pas clairement qui vous êtes ni pourquoi vous choisir.' },
-        { title: 'Des actions dispersées', text: 'Réseaux sociaux, presse, salons et publicité avancent sans fil conducteur.' },
-        { title: 'Peu de notoriété', text: 'Vos prospects ne vous connaissent pas, ou connaissent mieux vos concurrents.' },
+        {
+          title: 'Une image floue',
+          text: 'Votre marque ne dit pas clairement qui vous êtes ni pourquoi vous choisir.',
+        },
+        {
+          title: 'Des actions dispersées',
+          text: 'Réseaux sociaux, presse, salons et publicité avancent sans fil conducteur.',
+        },
+        {
+          title: 'Peu de notoriété',
+          text: 'Vos prospects ne vous connaissent pas, ou connaissent mieux vos concurrents.',
+        },
       ],
       en: [
-        { title: 'A blurry image', text: 'Your brand does not clearly say who you are or why to choose you.' },
-        { title: 'Scattered efforts', text: 'Social media, press, trade shows and ads move forward with no common thread.' },
-        { title: 'Low awareness', text: 'Prospects do not know you, or know your competitors better.' },
+        {
+          title: 'A blurry image',
+          text: 'Your brand does not clearly say who you are or why to choose you.',
+        },
+        {
+          title: 'Scattered efforts',
+          text: 'Social media, press, trade shows and ads move forward with no common thread.',
+        },
+        {
+          title: 'Low awareness',
+          text: 'Prospects do not know you, or know your competitors better.',
+        },
       ],
       ar: [
         { title: 'صورة غير واضحة', text: 'علامتك لا تقول بوضوح من أنت ولماذا يختارك العملاء.' },
-        { title: 'جهود متفرقة', text: 'وسائل التواصل والصحافة والمعارض والإعلانات تسير دون خيط ناظم.' },
+        {
+          title: 'جهود متفرقة',
+          text: 'وسائل التواصل والصحافة والمعارض والإعلانات تسير دون خيط ناظم.',
+        },
         { title: 'شهرة ضعيفة', text: 'العملاء المحتملون لا يعرفونك، أو يعرفون منافسيك أكثر.' },
       ],
     },
@@ -447,24 +628,28 @@ const SERVICES: SeedService[] = [
     faqs: {
       fr: [
         {
-          question: 'Quelle différence entre une agence de communication et une agence marketing digital ?',
+          question:
+            'Quelle différence entre une agence de communication et une agence marketing digital ?',
           answer:
             'L’agence de communication travaille l’image et le message de la marque sur tous les canaux, y compris hors ligne (presse, événements, print). L’agence marketing digital se concentre sur l’acquisition en ligne : SEO, publicité, réseaux sociaux. Hooked Agency réunit les deux.',
         },
         {
           question: 'Accompagnez-vous les lancements de marque ou de produit ?',
-          answer: 'Oui : stratégie, identité, plan de lancement, relations presse, événement et campagne digitale, coordonnés par une même équipe.',
+          answer:
+            'Oui : stratégie, identité, plan de lancement, relations presse, événement et campagne digitale, coordonnés par une même équipe.',
         },
       ],
       en: [
         {
-          question: 'What is the difference between a communication agency and a digital marketing agency?',
+          question:
+            'What is the difference between a communication agency and a digital marketing agency?',
           answer:
             'A communication agency shapes the brand’s image and message on every channel, including offline (press, events, print). A digital marketing agency focuses on online acquisition: SEO, ads, social media. Hooked Agency does both.',
         },
         {
           question: 'Do you support brand or product launches?',
-          answer: 'Yes: strategy, identity, launch plan, press relations, event and digital campaign, coordinated by one team.',
+          answer:
+            'Yes: strategy, identity, launch plan, press relations, event and digital campaign, coordinated by one team.',
         },
       ],
       ar: [
@@ -475,7 +660,8 @@ const SERVICES: SeedService[] = [
         },
         {
           question: 'هل ترافقون إطلاق العلامات أو المنتجات؟',
-          answer: 'نعم: الاستراتيجية والهوية وخطة الإطلاق والعلاقات الإعلامية والفعالية والحملة الرقمية، بتنسيق من فريق واحد.',
+          answer:
+            'نعم: الاستراتيجية والهوية وخطة الإطلاق والعلاقات الإعلامية والفعالية والحملة الرقمية، بتنسيق من فريق واحد.',
         },
       ],
     },
@@ -513,8 +699,16 @@ const LOCAL_SERVICES: {
     service: 'communication',
     city: 'casablanca',
     internalName: 'Communication × Casablanca',
-    slug: { fr: 'agence-de-communication-casablanca', en: 'communication-agency-casablanca', ar: 'وكالة-التواصل-الدار-البيضاء' },
-    h1: { fr: 'Agence de communication à Casablanca', en: 'Communication agency in Casablanca', ar: 'وكالة التواصل في الدار البيضاء' },
+    slug: {
+      fr: 'agence-de-communication-casablanca',
+      en: 'communication-agency-casablanca',
+      ar: 'وكالة-التواصل-الدار-البيضاء',
+    },
+    h1: {
+      fr: 'Agence de communication à Casablanca',
+      en: 'Communication agency in Casablanca',
+      ar: 'وكالة التواصل في الدار البيضاء',
+    },
     intro: {
       fr: 'Stratégie, campagnes, relations presse et événementiel pour les marques et les entreprises de Casablanca.',
       en: 'Strategy, campaigns, press relations and events for brands and companies in Casablanca.',
@@ -529,14 +723,58 @@ const LOCAL_SERVICES: {
 ]
 
 const SECTORS: { key: string; icon: string; name: L3; slug: L3 }[] = [
-  { key: 'hotel', icon: 'bed', name: { fr: 'Hôtellerie & Tourisme', en: 'Hospitality & Tourism', ar: 'الفندقة والسياحة' }, slug: { fr: 'hotellerie-tourisme', en: 'hospitality-tourism', ar: 'الفندقة-والسياحة' } },
-  { key: 'auto', icon: 'car', name: { fr: 'Automobile & Mobilité', en: 'Automotive & Mobility', ar: 'السيارات والتنقل' }, slug: { fr: 'automobile-mobilite', en: 'automotive-mobility', ar: 'السيارات-والتنقل' } },
-  { key: 'health', icon: 'heart-pulse', name: { fr: 'Santé & Beauté', en: 'Health & Beauty', ar: 'الصحة والتجميل' }, slug: { fr: 'sante-beaute', en: 'health-beauty', ar: 'الصحة-والتجميل' } },
-  { key: 'realestate', icon: 'hard-hat', name: { fr: 'BTP & Immobilier', en: 'Construction & Real estate', ar: 'البناء والعقار' }, slug: { fr: 'btp-immobilier', en: 'construction-real-estate', ar: 'البناء-والعقار' } },
-  { key: 'retail', icon: 'shopping-bag', name: { fr: 'Retail & E-commerce', en: 'Retail & E-commerce', ar: 'التجزئة والتجارة الإلكترونية' }, slug: { fr: 'retail-ecommerce', en: 'retail-ecommerce', ar: 'التجزئة-والتجارة-الإلكترونية' } },
-  { key: 'b2b', icon: 'briefcase', name: { fr: 'Services B2B', en: 'B2B services', ar: 'خدمات الشركات' }, slug: { fr: 'services-b2b', en: 'b2b-services', ar: 'خدمات-الشركات' } },
-  { key: 'food', icon: 'utensils', name: { fr: 'Restauration & Lifestyle', en: 'Food & Lifestyle', ar: 'المطاعم ونمط الحياة' }, slug: { fr: 'restauration-lifestyle', en: 'food-lifestyle', ar: 'المطاعم-ونمط-الحياة' } },
-  { key: 'edu', icon: 'graduation-cap', name: { fr: 'Éducation & Formation', en: 'Education & Training', ar: 'التعليم والتكوين' }, slug: { fr: 'education-formation', en: 'education-training', ar: 'التعليم-والتكوين' } },
+  {
+    key: 'hotel',
+    icon: 'bed',
+    name: { fr: 'Hôtellerie & Tourisme', en: 'Hospitality & Tourism', ar: 'الفندقة والسياحة' },
+    slug: { fr: 'hotellerie-tourisme', en: 'hospitality-tourism', ar: 'الفندقة-والسياحة' },
+  },
+  {
+    key: 'auto',
+    icon: 'car',
+    name: { fr: 'Automobile & Mobilité', en: 'Automotive & Mobility', ar: 'السيارات والتنقل' },
+    slug: { fr: 'automobile-mobilite', en: 'automotive-mobility', ar: 'السيارات-والتنقل' },
+  },
+  {
+    key: 'health',
+    icon: 'heart-pulse',
+    name: { fr: 'Santé & Beauté', en: 'Health & Beauty', ar: 'الصحة والتجميل' },
+    slug: { fr: 'sante-beaute', en: 'health-beauty', ar: 'الصحة-والتجميل' },
+  },
+  {
+    key: 'realestate',
+    icon: 'hard-hat',
+    name: { fr: 'BTP & Immobilier', en: 'Construction & Real estate', ar: 'البناء والعقار' },
+    slug: { fr: 'btp-immobilier', en: 'construction-real-estate', ar: 'البناء-والعقار' },
+  },
+  {
+    key: 'retail',
+    icon: 'shopping-bag',
+    name: {
+      fr: 'Retail & E-commerce',
+      en: 'Retail & E-commerce',
+      ar: 'التجزئة والتجارة الإلكترونية',
+    },
+    slug: { fr: 'retail-ecommerce', en: 'retail-ecommerce', ar: 'التجزئة-والتجارة-الإلكترونية' },
+  },
+  {
+    key: 'b2b',
+    icon: 'briefcase',
+    name: { fr: 'Services B2B', en: 'B2B services', ar: 'خدمات الشركات' },
+    slug: { fr: 'services-b2b', en: 'b2b-services', ar: 'خدمات-الشركات' },
+  },
+  {
+    key: 'food',
+    icon: 'utensils',
+    name: { fr: 'Restauration & Lifestyle', en: 'Food & Lifestyle', ar: 'المطاعم ونمط الحياة' },
+    slug: { fr: 'restauration-lifestyle', en: 'food-lifestyle', ar: 'المطاعم-ونمط-الحياة' },
+  },
+  {
+    key: 'edu',
+    icon: 'graduation-cap',
+    name: { fr: 'Éducation & Formation', en: 'Education & Training', ar: 'التعليم والتكوين' },
+    slug: { fr: 'education-formation', en: 'education-training', ar: 'التعليم-والتكوين' },
+  },
 ]
 
 type SeedCity = {
@@ -562,7 +800,11 @@ const CITIES: SeedCity[] = [
     order: 10,
     geo: [-7.5898, 33.5731],
     name: { fr: 'Casablanca', en: 'Casablanca', ar: 'الدار البيضاء' },
-    slug: { fr: 'agence-marketing-casablanca', en: 'marketing-agency-casablanca', ar: 'وكالة-تسويق-الدار-البيضاء' },
+    slug: {
+      fr: 'agence-marketing-casablanca',
+      en: 'marketing-agency-casablanca',
+      ar: 'وكالة-تسويق-الدار-البيضاء',
+    },
     intro: {
       fr: 'Stratégie, acquisition, contenu et technologie pour développer la notoriété, générer des leads et accélérer la croissance de votre entreprise à Casablanca.',
       en: 'Strategy, acquisition, content and technology to build awareness, generate leads and accelerate your business growth in Casablanca.',
@@ -574,23 +816,70 @@ const CITIES: SeedCity[] = [
       ar: 'الدار البيضاء هي العاصمة الاقتصادية للمغرب، وتضم مقرات كبرى المجموعات والقطب المالي الدار البيضاء فاينانس سيتي وأقطاباً تكنولوجية مثل كازانيرشور والتكنوبارك. المنافسة الرقمية فيها هي الأقوى في البلاد، لذا على الشركات التميز على Google وخرائط Google وفي إجابات المساعدات الذكية.',
     },
     areas: {
-      fr: ['Maârif', 'Sidi Maârouf', 'Casablanca Finance City', 'Casanearshore', 'Technopark', 'Aïn Diab', 'Bouskoura'],
-      en: ['Maarif', 'Sidi Maarouf', 'Casablanca Finance City', 'Casanearshore', 'Technopark', 'Ain Diab', 'Bouskoura'],
-      ar: ['المعاريف', 'سيدي معروف', 'الدار البيضاء فاينانس سيتي', 'كازانيرشور', 'التكنوبارك', 'عين الذئاب', 'بوسكورة'],
+      fr: [
+        'Maârif',
+        'Sidi Maârouf',
+        'Casablanca Finance City',
+        'Casanearshore',
+        'Technopark',
+        'Aïn Diab',
+        'Bouskoura',
+      ],
+      en: [
+        'Maarif',
+        'Sidi Maarouf',
+        'Casablanca Finance City',
+        'Casanearshore',
+        'Technopark',
+        'Ain Diab',
+        'Bouskoura',
+      ],
+      ar: [
+        'المعاريف',
+        'سيدي معروف',
+        'الدار البيضاء فاينانس سيتي',
+        'كازانيرشور',
+        'التكنوبارك',
+        'عين الذئاب',
+        'بوسكورة',
+      ],
     },
     sectors: ['hotel', 'auto', 'health', 'realestate', 'retail', 'b2b'],
     faqs: {
       fr: [
-        { question: 'Où se trouve Hooked Agency à Casablanca ?', answer: 'Notre équipe est basée au Technopark de Casablanca. Nous recevons sur rendez-vous et nous déplaçons chez nos clients dans toute la ville.' },
-        { question: 'Travaillez-vous avec des PME ?', answer: 'Oui. Nous accompagnons aussi bien des PME que des grands comptes, avec des plans adaptés au budget et aux objectifs de chacun.' },
+        {
+          question: 'Où se trouve Hooked Agency à Casablanca ?',
+          answer:
+            'Notre équipe est basée au Technopark de Casablanca. Nous recevons sur rendez-vous et nous déplaçons chez nos clients dans toute la ville.',
+        },
+        {
+          question: 'Travaillez-vous avec des PME ?',
+          answer:
+            'Oui. Nous accompagnons aussi bien des PME que des grands comptes, avec des plans adaptés au budget et aux objectifs de chacun.',
+        },
       ],
       en: [
-        { question: 'Where is Hooked Agency located in Casablanca?', answer: 'Our team is based at Technopark Casablanca. We meet by appointment and visit clients across the city.' },
-        { question: 'Do you work with SMEs?', answer: 'Yes. We work with SMEs and large companies alike, with plans tailored to each budget and goal.' },
+        {
+          question: 'Where is Hooked Agency located in Casablanca?',
+          answer:
+            'Our team is based at Technopark Casablanca. We meet by appointment and visit clients across the city.',
+        },
+        {
+          question: 'Do you work with SMEs?',
+          answer:
+            'Yes. We work with SMEs and large companies alike, with plans tailored to each budget and goal.',
+        },
       ],
       ar: [
-        { question: 'أين يقع مقر Hooked Agency في الدار البيضاء؟', answer: 'فريقنا في التكنوبارك بالدار البيضاء. نستقبل العملاء بموعد مسبق ونتنقل إليهم في جميع أنحاء المدينة.' },
-        { question: 'هل تعملون مع الشركات الصغرى والمتوسطة؟', answer: 'نعم، نرافق الشركات الصغرى والمتوسطة والكبرى بخطط تناسب ميزانية وأهداف كل منها.' },
+        {
+          question: 'أين يقع مقر Hooked Agency في الدار البيضاء؟',
+          answer:
+            'فريقنا في التكنوبارك بالدار البيضاء. نستقبل العملاء بموعد مسبق ونتنقل إليهم في جميع أنحاء المدينة.',
+        },
+        {
+          question: 'هل تعملون مع الشركات الصغرى والمتوسطة؟',
+          answer: 'نعم، نرافق الشركات الصغرى والمتوسطة والكبرى بخطط تناسب ميزانية وأهداف كل منها.',
+        },
       ],
     },
   },
@@ -611,7 +900,11 @@ const CITIES: SeedCity[] = [
       en: 'As the administrative capital, Rabat gathers ministries, public bodies, embassies, universities and private schools, plus the Technopolis hub in Salé. Digital priorities centre on credibility, institutional communication and B2B lead generation.',
       ar: 'الرباط عاصمة إدارية تضم الوزارات والمؤسسات العمومية والسفارات والجامعات والمدارس الخاصة، إضافة إلى قطب تكنوبوليس في سلا. تتمحور الرهانات الرقمية حول المصداقية والتواصل المؤسساتي وتوليد العملاء بين الشركات.',
     },
-    areas: { fr: ['Agdal', 'Hay Riad', 'Technopolis', 'Salé', 'Témara'], en: ['Agdal', 'Hay Riad', 'Technopolis', 'Salé', 'Temara'], ar: ['أكدال', 'حي الرياض', 'تكنوبوليس', 'سلا', 'تمارة'] },
+    areas: {
+      fr: ['Agdal', 'Hay Riad', 'Technopolis', 'Salé', 'Témara'],
+      en: ['Agdal', 'Hay Riad', 'Technopolis', 'Salé', 'Temara'],
+      ar: ['أكدال', 'حي الرياض', 'تكنوبوليس', 'سلا', 'تمارة'],
+    },
     sectors: ['edu', 'b2b', 'health', 'realestate', 'retail', 'food'],
   },
   {
@@ -620,7 +913,11 @@ const CITIES: SeedCity[] = [
     order: 30,
     geo: [-7.9811, 31.6295],
     name: { fr: 'Marrakech', en: 'Marrakech', ar: 'مراكش' },
-    slug: { fr: 'agence-marketing-marrakech', en: 'marketing-agency-marrakech', ar: 'وكالة-تسويق-مراكش' },
+    slug: {
+      fr: 'agence-marketing-marrakech',
+      en: 'marketing-agency-marrakech',
+      ar: 'وكالة-تسويق-مراكش',
+    },
     intro: {
       fr: 'Stratégie, acquisition, contenu et technologie pour accélérer la croissance de votre entreprise à Marrakech et dans toute la région.',
       en: 'Strategy, acquisition, content and technology to accelerate your business growth in Marrakech and the wider region.',
@@ -631,7 +928,11 @@ const CITIES: SeedCity[] = [
       en: 'Morocco’s leading tourist destination, Marrakech runs on hotels, riads, restaurants and events, with an international clientele that books online. Priorities: direct bookings, multilingual local visibility and strong visual content.',
       ar: 'مراكش الوجهة السياحية الأولى في المغرب، وتعتمد على الفنادق والرياضات والمطاعم والفعاليات، مع زبائن دوليين يحجزون عبر الإنترنت. الأولويات: الحجز المباشر والظهور المحلي متعدد اللغات ومحتوى بصري قوي.',
     },
-    areas: { fr: ['Guéliz', 'Hivernage', 'Médina', 'Palmeraie', 'Route de l’Ourika'], en: ['Gueliz', 'Hivernage', 'Medina', 'Palmeraie', 'Ourika road'], ar: ['جليز', 'الحي الشتوي', 'المدينة القديمة', 'النخيل', 'طريق أوريكا'] },
+    areas: {
+      fr: ['Guéliz', 'Hivernage', 'Médina', 'Palmeraie', 'Route de l’Ourika'],
+      en: ['Gueliz', 'Hivernage', 'Medina', 'Palmeraie', 'Ourika road'],
+      ar: ['جليز', 'الحي الشتوي', 'المدينة القديمة', 'النخيل', 'طريق أوريكا'],
+    },
     sectors: ['hotel', 'food', 'realestate', 'retail', 'health', 'b2b'],
   },
   {
@@ -651,7 +952,11 @@ const CITIES: SeedCity[] = [
       en: 'Driven by the Tanger Med port complex and its industrial zones (automotive, logistics, textiles), Tangier attracts international investors. Companies need multilingual B2B communication, including Spanish and English.',
       ar: 'بفضل مركب ميناء طنجة المتوسط ومناطقه الصناعية (السيارات، اللوجستيك، النسيج)، تجذب طنجة مستثمرين دوليين. تحتاج الشركات إلى تواصل بين الشركات بعدة لغات منها الإسبانية والإنجليزية.',
     },
-    areas: { fr: ['Tanger Med', 'Tanger Free Zone', 'Malabata', 'Centre-ville'], en: ['Tanger Med', 'Tangier Free Zone', 'Malabata', 'City centre'], ar: ['طنجة المتوسط', 'المنطقة الحرة', 'مالاباطا', 'وسط المدينة'] },
+    areas: {
+      fr: ['Tanger Med', 'Tanger Free Zone', 'Malabata', 'Centre-ville'],
+      en: ['Tanger Med', 'Tangier Free Zone', 'Malabata', 'City centre'],
+      ar: ['طنجة المتوسط', 'المنطقة الحرة', 'مالاباطا', 'وسط المدينة'],
+    },
     sectors: ['auto', 'b2b', 'retail', 'realestate', 'hotel', 'food'],
   },
   {
@@ -660,7 +965,11 @@ const CITIES: SeedCity[] = [
     order: 50,
     geo: [-9.5981, 30.4278],
     name: { fr: 'Agadir', en: 'Agadir', ar: 'أكادير' },
-    slug: { fr: 'agence-marketing-agadir', en: 'marketing-agency-agadir', ar: 'وكالة-تسويق-أكادير' },
+    slug: {
+      fr: 'agence-marketing-agadir',
+      en: 'marketing-agency-agadir',
+      ar: 'وكالة-تسويق-أكادير',
+    },
     intro: {
       fr: 'Visibilité, réservations et leads pour les entreprises du tourisme, de l’agro-industrie et des services à Agadir.',
       en: 'Visibility, bookings and leads for tourism, agribusiness and service companies in Agadir.',
@@ -671,7 +980,11 @@ const CITIES: SeedCity[] = [
       en: 'A major seaside resort and capital of the Souss, Agadir combines tourism, export agriculture and fishing. Priorities: filling venues off-season, reaching European visitors and promoting local products online.',
       ar: 'أكادير محطة شاطئية كبرى وعاصمة سوس، تجمع بين السياحة والفلاحة التصديرية والصيد. الرهانات: ملء المؤسسات خارج الموسم والوصول إلى الزبائن الأوروبيين وتثمين المنتجات المحلية عبر الإنترنت.',
     },
-    areas: { fr: ['Founty', 'Talborjt', 'Taghazout Bay', 'Anza'], en: ['Founty', 'Talborjt', 'Taghazout Bay', 'Anza'], ar: ['فونتي', 'تالبرجت', 'خليج تغازوت', 'أنزا'] },
+    areas: {
+      fr: ['Founty', 'Talborjt', 'Taghazout Bay', 'Anza'],
+      en: ['Founty', 'Talborjt', 'Taghazout Bay', 'Anza'],
+      ar: ['فونتي', 'تالبرجت', 'خليج تغازوت', 'أنزا'],
+    },
     sectors: ['hotel', 'food', 'retail', 'realestate', 'b2b', 'health'],
   },
   {
@@ -680,7 +993,11 @@ const CITIES: SeedCity[] = [
     order: 60,
     geo: [-15.9582, 23.6848],
     name: { fr: 'Dakhla', en: 'Dakhla', ar: 'الداخلة' },
-    slug: { fr: 'agence-marketing-dakhla', en: 'marketing-agency-dakhla', ar: 'وكالة-تسويق-الداخلة' },
+    slug: {
+      fr: 'agence-marketing-dakhla',
+      en: 'marketing-agency-dakhla',
+      ar: 'وكالة-تسويق-الداخلة',
+    },
     intro: {
       fr: 'Un accompagnement digital pour les acteurs du tourisme, de la pêche et des nouveaux projets économiques de Dakhla.',
       en: 'Digital support for tourism, fishing and emerging business projects in Dakhla.',
@@ -691,7 +1008,11 @@ const CITIES: SeedCity[] = [
       en: 'World-famous for kitesurfing and its lagoon, Dakhla is also growing fishing, aquaculture and major infrastructure projects. Local businesses target international customers, so visibility in English and French is decisive.',
       ar: 'تشتهر الداخلة عالمياً برياضة الكايت سيرف وبحيرتها، وتطور أيضاً الصيد وتربية الأحياء المائية ومشاريع بنية تحتية كبرى. تستهدف الشركات المحلية زبائن دوليين، لذا يعد الظهور بالإنجليزية والفرنسية حاسماً.',
     },
-    areas: { fr: ['Lagune de Dakhla', 'Centre-ville', 'Port de Dakhla'], en: ['Dakhla lagoon', 'City centre', 'Dakhla port'], ar: ['بحيرة الداخلة', 'وسط المدينة', 'ميناء الداخلة'] },
+    areas: {
+      fr: ['Lagune de Dakhla', 'Centre-ville', 'Port de Dakhla'],
+      en: ['Dakhla lagoon', 'City centre', 'Dakhla port'],
+      ar: ['بحيرة الداخلة', 'وسط المدينة', 'ميناء الداخلة'],
+    },
     sectors: ['hotel', 'food', 'b2b', 'retail', 'realestate', 'health'],
   },
 ]
@@ -706,9 +1027,27 @@ async function main() {
   }
   if (reset) {
     // Ne supprime que les données générées (les imports Keyword Planner et les prompts observés sont conservés)
-    await payload.delete({ collection: 'keywords', where: { source: { equals: 'generator' } }, overrideAccess: true })
-    await payload.delete({ collection: 'ai-prompts', where: { origin: { equals: 'suggested' } }, overrideAccess: true })
-    for (const c of ['local-services', 'case-studies', 'experts', 'services', 'cities', 'sectors', 'clients', 'testimonials', 'posts'] as const) {
+    await payload.delete({
+      collection: 'keywords',
+      where: { source: { equals: 'generator' } },
+      overrideAccess: true,
+    })
+    await payload.delete({
+      collection: 'ai-prompts',
+      where: { origin: { equals: 'suggested' } },
+      overrideAccess: true,
+    })
+    for (const c of [
+      'local-services',
+      'case-studies',
+      'experts',
+      'services',
+      'cities',
+      'sectors',
+      'clients',
+      'testimonials',
+      'posts',
+    ] as const) {
       await payload.delete({ collection: c, where: { id: { exists: true } }, overrideAccess: true })
     }
   }
@@ -718,9 +1057,20 @@ async function main() {
     collection: 'services' | 'cities' | 'sectors' | 'case-studies',
     byLocale: Record<Loc, T>,
   ): Promise<number> {
-    const doc = await payload.create({ collection, locale: 'fr', data: { ...byLocale.fr, _status: 'published' } as never, overrideAccess: true })
+    const doc = await payload.create({
+      collection,
+      locale: 'fr',
+      data: { ...byLocale.fr, _status: 'published' } as never,
+      overrideAccess: true,
+    })
     for (const l of ['en', 'ar'] as const) {
-      await payload.update({ collection, id: doc.id, locale: l, data: { ...byLocale[l], _status: 'published' } as never, overrideAccess: true })
+      await payload.update({
+        collection,
+        id: doc.id,
+        locale: l,
+        data: { ...byLocale[l], _status: 'published' } as never,
+        overrideAccess: true,
+      })
     }
     return doc.id as number
   }
@@ -729,7 +1079,12 @@ async function main() {
   for (const [i, s] of SECTORS.entries()) {
     sectorIds[s.key] = await createLocalized(
       'sectors',
-      Object.fromEntries(LOCS.map((l) => [l, { name: s.name[l], slug: s.slug[l], icon: s.icon, order: (i + 1) * 10 }])) as unknown as Record<Loc, Record<string, unknown>>,
+      Object.fromEntries(
+        LOCS.map((l) => [
+          l,
+          { name: s.name[l], slug: s.slug[l], icon: s.icon, order: (i + 1) * 10 },
+        ]),
+      ) as unknown as Record<Loc, Record<string, unknown>>,
     )
   }
 
@@ -752,11 +1107,17 @@ async function main() {
             intro: s.intro[l],
             methodology: METHOD[l],
             problems: (s.problems ?? SERVICE_EXTRA[s.key]?.problems)?.[l] ?? [],
-            deliverables: ((s.deliverables ?? SERVICE_EXTRA[s.key]?.deliverables)?.[l] ?? []).map((item) => ({ item })),
+            deliverables: ((s.deliverables ?? SERVICE_EXTRA[s.key]?.deliverables)?.[l] ?? []).map(
+              (item) => ({ item }),
+            ),
             faqs: (s.faqs ?? SERVICE_EXTRA[s.key]?.faqs)?.[l] ?? [],
             directAnswer: DIRECT_ANSWERS[s.key]?.[l] ?? '',
             pricing: PRICING[s.key]
-              ? { factors: PRICING[s.key].factors[l], included: PRICING[s.key].included[l], rangesValidated: false }
+              ? {
+                  factors: PRICING[s.key].factors[l],
+                  included: PRICING[s.key].included[l],
+                  rangesValidated: false,
+                }
               : undefined,
           },
         ]),
@@ -780,7 +1141,15 @@ async function main() {
       locale: 'fr',
       draft: true,
       overrideAccess: true,
-      data: { title: d.title.fr, slug: d.slug.fr, category: d.category as never, icon: d.icon as never, cardDescription: d.card.fr, review: 'todo', _status: 'draft' } as never,
+      data: {
+        title: d.title.fr,
+        slug: d.slug.fr,
+        category: d.category as never,
+        icon: d.icon as never,
+        cardDescription: d.card.fr,
+        review: 'todo',
+        _status: 'draft',
+      } as never,
     })
     for (const l of ['en', 'ar'] as const) {
       await payload.update({
@@ -789,7 +1158,13 @@ async function main() {
         locale: l,
         draft: true,
         overrideAccess: true,
-        data: { title: d.title[l], slug: d.slug[l], cardDescription: d.card[l], review: 'todo', _status: 'draft' } as never,
+        data: {
+          title: d.title[l],
+          slug: d.slug[l],
+          cardDescription: d.card[l],
+          review: 'todo',
+          _status: 'draft',
+        } as never,
       })
     }
     serviceIds[d.key] = doc.id as number
@@ -826,7 +1201,13 @@ async function main() {
         id: serviceIds[key],
         locale: l,
         overrideAccess: true,
-        data: { subServices: byLoc[l].map((ss) => ({ title: ss.title, text: ss.text, page: ss.link ? serviceIds[ss.link] : null })) },
+        data: {
+          subServices: byLoc[l].map((ss) => ({
+            title: ss.title,
+            text: ss.text,
+            page: ss.link ? serviceIds[ss.link] : null,
+          })),
+        },
       })
     }
   }
@@ -907,11 +1288,24 @@ async function main() {
     const draftKeys = new Set(DRAFT_SERVICES.map((d) => d.key))
     const svcSlug = (key: string, l: Loc) => SERVICES.find((x) => x.key === key)?.slug[l]
     const citySlug = (key: string, l: Loc) => CITIES.find((x) => x.key === key)?.slug[l]
-    const localSlug = (svc: string, city: string, l: Loc) => allLocal.find((x) => x.service === svc && x.city === city)?.slug[l]
+    const localSlug = (svc: string, city: string, l: Loc) =>
+      allLocal.find((x) => x.service === svc && x.city === city)?.slug[l]
     const today = new Date().toISOString().slice(0, 10)
     // Les mots-clés déjà importés (Keyword Planner, Ahrefs…) sont conservés : pas de doublon généré
-    const kept = await payload.find({ collection: 'keywords', depth: 0, limit: 50000, pagination: false, overrideAccess: true, select: { keyword: true, language: true } })
-    const keptSet = new Set(kept.docs.map((d) => `${(d as { language?: string }).language}|${String((d as { keyword?: string }).keyword).toLowerCase()}`))
+    const kept = await payload.find({
+      collection: 'keywords',
+      depth: 0,
+      limit: 50000,
+      pagination: false,
+      overrideAccess: true,
+      select: { keyword: true, language: true },
+    })
+    const keptSet = new Set(
+      kept.docs.map(
+        (d) =>
+          `${(d as { language?: string }).language}|${String((d as { keyword?: string }).keyword).toLowerCase()}`,
+      ),
+    )
     let n = 0
     for (const l of LOCS) {
       for (const z of KEYWORD_ZONES) {
@@ -948,12 +1342,20 @@ async function main() {
               dataLocation: z.city ? undefined : 'Maroc',
               cluster: `${pt.cluster}-${z.key}`,
               intent: z.city ? 'local-commercial' : 'commercial',
-              priority: pt.service && draftKeys.has(pt.service) ? '3' : z.key === 'maroc' || z.key === 'casablanca' ? '1' : '2',
+              priority:
+                pt.service && draftKeys.has(pt.service)
+                  ? '3'
+                  : z.key === 'maroc' || z.key === 'casablanca'
+                    ? '1'
+                    : '2',
               targetUrl,
               mapping,
               source: 'generator',
               collectedAt: today,
-              notes: i === 0 && z.key === 'maroc' ? 'Base générée : volumes à importer depuis Keyword Planner.' : undefined,
+              notes:
+                i === 0 && z.key === 'maroc'
+                  ? 'Base générée : volumes à importer depuis Keyword Planner.'
+                  : undefined,
             } as never,
           })
           n++
@@ -962,7 +1364,13 @@ async function main() {
     }
     for (const t of TRANSACTIONAL) {
       const target =
-        t.target === 'home' ? '/fr' : t.target === 'local' && t.service && t.city ? `/fr/${localSlug(t.service, t.city, 'fr')}` : t.target ? `/fr/${svcSlug(t.target, 'fr')}` : undefined
+        t.target === 'home'
+          ? '/fr'
+          : t.target === 'local' && t.service && t.city
+            ? `/fr/${localSlug(t.service, t.city, 'fr')}`
+            : t.target
+              ? `/fr/${svcSlug(t.target, 'fr')}`
+              : undefined
       await payload.create({
         collection: 'keywords',
         overrideAccess: true,
@@ -974,10 +1382,13 @@ async function main() {
           intent: t.intent,
           service: t.service ? serviceIds[t.service] : undefined,
           city: t.city ? cityIds[t.city] : undefined,
-          cluster: t.type === 'question' || t.type === 'comparison' ? `contenu-${t.type}` : undefined,
+          cluster:
+            t.type === 'question' || t.type === 'comparison' ? `contenu-${t.type}` : undefined,
           targetUrl: target,
           mapping: target ? 'mapped' : 'unmapped',
-          notes: target ? undefined : 'Page à créer (tarifs, secteur ou guide) — ne pas créer automatiquement.',
+          notes: target
+            ? undefined
+            : 'Page à créer (tarifs, secteur ou guide) — ne pas créer automatiquement.',
           priority: '2',
           source: 'generator',
           collectedAt: today,
@@ -999,12 +1410,18 @@ async function main() {
         } as never,
       })
     }
-    payload.logger.info(`Keyword Map : ${n} mots-clés (à analyser), ${GEO_PROMPTS.length} prompts GEO suggérés.`)
+    payload.logger.info(
+      `Keyword Map : ${n} mots-clés (à analyser), ${GEO_PROMPTS.length} prompts GEO suggérés.`,
+    )
   }
 
   // --- Preuves issues des maquettes : NON vérifiées (staging uniquement) ---
   for (const [i, name] of CLIENT_REFERENCES.entries()) {
-    await payload.create({ collection: 'clients', data: { name, verified: false, permission: 'to-check', order: (i + 1) * 10 }, overrideAccess: true })
+    await payload.create({
+      collection: 'clients',
+      data: { name, verified: false, permission: 'to-check', order: (i + 1) * 10 },
+      overrideAccess: true,
+    })
   }
 
   // --- Équipe (prénoms uniquement), liée aux services ---
@@ -1013,44 +1430,108 @@ async function main() {
       collection: 'experts',
       locale: 'fr',
       overrideAccess: true,
-      data: { name: m.name, jobTitle: m.role.fr, published: true, order: (i + 1) * 10, services: m.services.map((k) => serviceIds[k]).filter(Boolean) },
+      data: {
+        name: m.name,
+        jobTitle: m.role.fr,
+        published: true,
+        order: (i + 1) * 10,
+        services: m.services.map((k) => serviceIds[k]).filter(Boolean),
+      },
     })
     for (const l of ['en', 'ar'] as const) {
-      await payload.update({ collection: 'experts', id: doc.id, locale: l, overrideAccess: true, data: { jobTitle: m.role[l] } })
+      await payload.update({
+        collection: 'experts',
+        id: doc.id,
+        locale: l,
+        overrideAccess: true,
+        data: { jobTitle: m.role[l] },
+      })
     }
   }
 
-  const cases: { title: L3; summary: L3; sector: string; cities: string[]; services: string[]; metrics: Record<Loc, { value: string; label: string }[]>; slug: L3 }[] = [
+  const cases: {
+    title: L3
+    summary: L3
+    sector: string
+    cities: string[]
+    services: string[]
+    metrics: Record<Loc, { value: string; label: string }[]>
+    slug: L3
+  }[] = [
     {
-      title: { fr: 'Comment nous avons boosté la génération de leads à Casablanca', en: 'How we boosted lead generation in Casablanca', ar: 'كيف عززنا توليد العملاء المحتملين في الدار البيضاء' },
-      summary: { fr: 'Stratégie SEO, Google Ads et contenus ciblés sur 3 mois.', en: 'SEO, Google Ads and targeted content over 3 months.', ar: 'سيو وإعلانات Google ومحتوى موجه خلال 3 أشهر.' },
+      title: {
+        fr: 'Comment nous avons boosté la génération de leads à Casablanca',
+        en: 'How we boosted lead generation in Casablanca',
+        ar: 'كيف عززنا توليد العملاء المحتملين في الدار البيضاء',
+      },
+      summary: {
+        fr: 'Stratégie SEO, Google Ads et contenus ciblés sur 3 mois.',
+        en: 'SEO, Google Ads and targeted content over 3 months.',
+        ar: 'سيو وإعلانات Google ومحتوى موجه خلال 3 أشهر.',
+      },
       slug: { fr: 'leads-casablanca', en: 'leads-casablanca', ar: 'عملاء-الدار-البيضاء' },
       sector: 'b2b',
       cities: ['casablanca'],
       services: ['seo', 'google-ads'],
       metrics: {
-        fr: [{ value: '+156 %', label: 'Leads qualifiés' }, { value: '+92 %', label: 'Trafic organique' }, { value: '-38 %', label: 'Coût par lead' }],
-        en: [{ value: '+156%', label: 'Qualified leads' }, { value: '+92%', label: 'Organic traffic' }, { value: '-38%', label: 'Cost per lead' }],
-        ar: [{ value: '+156%', label: 'عملاء مؤهلون' }, { value: '+92%', label: 'زيارات طبيعية' }, { value: '-38%', label: 'تكلفة العميل' }],
+        fr: [
+          { value: '+156 %', label: 'Leads qualifiés' },
+          { value: '+92 %', label: 'Trafic organique' },
+          { value: '-38 %', label: 'Coût par lead' },
+        ],
+        en: [
+          { value: '+156%', label: 'Qualified leads' },
+          { value: '+92%', label: 'Organic traffic' },
+          { value: '-38%', label: 'Cost per lead' },
+        ],
+        ar: [
+          { value: '+156%', label: 'عملاء مؤهلون' },
+          { value: '+92%', label: 'زيارات طبيعية' },
+          { value: '-38%', label: 'تكلفة العميل' },
+        ],
       },
     },
     {
-      title: { fr: 'Réservations directes pour un hôtel à Marrakech', en: 'Direct bookings for a hotel in Marrakech', ar: 'حجوزات مباشرة لفندق في مراكش' },
-      summary: { fr: 'Stratégie digitale, SEO local et campagnes Ads pour un hôtel à Marrakech.', en: 'Digital strategy, local SEO and ad campaigns for a hotel in Marrakech.', ar: 'استراتيجية رقمية وسيو محلي وحملات إعلانية لفندق في مراكش.' },
+      title: {
+        fr: 'Réservations directes pour un hôtel à Marrakech',
+        en: 'Direct bookings for a hotel in Marrakech',
+        ar: 'حجوزات مباشرة لفندق في مراكش',
+      },
+      summary: {
+        fr: 'Stratégie digitale, SEO local et campagnes Ads pour un hôtel à Marrakech.',
+        en: 'Digital strategy, local SEO and ad campaigns for a hotel in Marrakech.',
+        ar: 'استراتيجية رقمية وسيو محلي وحملات إعلانية لفندق في مراكش.',
+      },
       slug: { fr: 'hotel-marrakech', en: 'hotel-marrakech', ar: 'فندق-مراكش' },
       sector: 'hotel',
       cities: ['marrakech'],
       services: ['seo', 'ads'],
-      metrics: { fr: [{ value: '+180 %', label: 'de réservations directes' }], en: [{ value: '+180%', label: 'direct bookings' }], ar: [{ value: '+180%', label: 'حجوزات مباشرة' }] },
+      metrics: {
+        fr: [{ value: '+180 %', label: 'de réservations directes' }],
+        en: [{ value: '+180%', label: 'direct bookings' }],
+        ar: [{ value: '+180%', label: 'حجوزات مباشرة' }],
+      },
     },
     {
-      title: { fr: 'Visibilité locale pour un restaurant premium', en: 'Local visibility for a premium restaurant', ar: 'ظهور محلي لمطعم راقٍ' },
-      summary: { fr: 'Social media, contenus vidéo et acquisition pour un restaurant premium.', en: 'Social media, video content and acquisition for a premium restaurant.', ar: 'وسائل التواصل ومحتوى الفيديو والاستقطاب لمطعم راقٍ.' },
+      title: {
+        fr: 'Visibilité locale pour un restaurant premium',
+        en: 'Local visibility for a premium restaurant',
+        ar: 'ظهور محلي لمطعم راقٍ',
+      },
+      summary: {
+        fr: 'Social media, contenus vidéo et acquisition pour un restaurant premium.',
+        en: 'Social media, video content and acquisition for a premium restaurant.',
+        ar: 'وسائل التواصل ومحتوى الفيديو والاستقطاب لمطعم راقٍ.',
+      },
       slug: { fr: 'restaurant-premium', en: 'premium-restaurant', ar: 'مطعم-راق' },
       sector: 'food',
       cities: ['marrakech'],
       services: ['social', 'video'],
-      metrics: { fr: [{ value: '+240 %', label: 'de visibilité locale' }], en: [{ value: '+240%', label: 'local visibility' }], ar: [{ value: '+240%', label: 'ظهور محلي' }] },
+      metrics: {
+        fr: [{ value: '+240 %', label: 'de visibilité locale' }],
+        en: [{ value: '+240%', label: 'local visibility' }],
+        ar: [{ value: '+240%', label: 'ظهور محلي' }],
+      },
     },
   ]
   for (const c of cases) {
@@ -1081,15 +1562,29 @@ async function main() {
     overrideAccess: true,
     data: {
       brandName: 'Hooked Agency',
-      legalName: 'Hooked Digital SARL',
+      legalName: COMPANY.legalName,
+      legalForm: COMPANY.legalForm,
       tagline: 'Agence de marketing digital 360°',
       phone: COMPANY.phone,
+      whatsapp: COMPANY.whatsapp,
       email: COMPANY.email,
       shareCapital: COMPANY.shareCapital,
       rc: COMPANY.rc,
       ice: COMPANY.ice,
+      ifNumber: COMPANY.ifNumber,
+      cnss: COMPANY.cnss,
+      founderName: COMPANY.founderName,
+      founderTitle: COMPANY.founderTitle.fr,
+      serviceAreas: COMPANY.serviceAreas.fr,
+      languages: ['fr', 'en', 'ar'],
       currentWebsite: 'https://hookeddigital.net',
-      address: { street: COMPANY.street, office: COMPANY.office.fr, postalCode: '', city: 'Casablanca', country: 'MA' },
+      address: {
+        street: COMPANY.street,
+        office: COMPANY.office.fr,
+        postalCode: '',
+        city: 'Casablanca',
+        country: 'MA',
+      },
       openingHours: 'Mo-Fr 09:00-18:00',
       stats: [
         { value: '+400', label: 'Projets réalisés', verified: false },
@@ -1100,7 +1595,11 @@ async function main() {
         'Hooked Agency (Hooked Digital SARL) est une agence de marketing digital 360° basée à Casablanca, au Maroc. Elle accompagne les entreprises dans tout le Maroc en SEO et GEO, publicité digitale (Google Ads, Meta Ads, TikTok Ads), réseaux sociaux, création de sites web et e-commerce, production vidéo, data et solutions d’intelligence artificielle.',
     },
   })
-  const settings = await payload.findGlobal({ slug: 'site-settings', locale: 'fr', overrideAccess: true })
+  const settings = await payload.findGlobal({
+    slug: 'site-settings',
+    locale: 'fr',
+    overrideAccess: true,
+  })
   const statIds = (settings.stats || []).map((s) => s.id)
   const statLabels: Record<'en' | 'ar', string[]> = {
     en: ['Projects delivered', 'Clients supported', 'Client satisfaction'],
@@ -1113,7 +1612,14 @@ async function main() {
       overrideAccess: true,
       data: {
         tagline: l === 'en' ? '360° digital marketing agency' : 'وكالة تسويق رقمي 360°',
-        stats: (settings.stats || []).map((s, i) => ({ id: statIds[i], value: s.value, verified: s.verified, label: statLabels[l][i] })),
+        founderTitle: COMPANY.founderTitle[l],
+        serviceAreas: COMPANY.serviceAreas[l],
+        stats: (settings.stats || []).map((s, i) => ({
+          id: statIds[i],
+          value: s.value,
+          verified: s.verified,
+          label: statLabels[l][i],
+        })),
       },
     })
   }
@@ -1126,7 +1632,12 @@ async function main() {
       await payload.create({
         collection: 'users',
         overrideAccess: true,
-        data: { email: 'admin@hooked.local', password, name: 'Admin local', roles: ['super-admin'] },
+        data: {
+          email: 'admin@hooked.local',
+          password,
+          name: 'Admin local',
+          roles: ['super-admin'],
+        },
       })
       payload.logger.info(`Compte admin local : admin@hooked.local / ${password}`)
     }

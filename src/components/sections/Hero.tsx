@@ -27,12 +27,22 @@ export function Hero({
   return (
     <section className="bg-hero relative isolate overflow-hidden text-white">
       <HeroVisual image={image} />
-      <div className={`container-x relative ${compact ? 'pt-28 pb-14' : 'pt-32 pb-16 lg:pt-36 lg:pb-20'}`}>
+      <div
+        className={`container-x relative ${compact ? 'pt-28 pb-14' : 'pt-32 pb-16 lg:pt-36 lg:pb-20'}`}
+      >
         <div className="max-w-[620px]">
           {breadcrumbs && <div className="mb-5">{breadcrumbs}</div>}
-          {eyebrow && <p className="mb-3 text-[13px] font-semibold tracking-[0.2em] text-white/85 uppercase rtl:tracking-normal">{eyebrow}</p>}
-          <h1 className="text-[40px] leading-[1.04] font-bold tracking-tight text-balance sm:text-[56px] lg:text-[60px]">{title}</h1>
-          {lead && <p className="mt-5 max-w-[520px] text-[17px] leading-relaxed text-white/85">{lead}</p>}
+          {eyebrow && (
+            <p className="mb-3 text-[13px] font-semibold tracking-[0.2em] text-white/85 uppercase rtl:tracking-normal">
+              {eyebrow}
+            </p>
+          )}
+          <h1 className="text-[40px] leading-[1.04] font-bold tracking-tight text-balance sm:text-[56px] lg:text-[60px]">
+            {title}
+          </h1>
+          {lead && (
+            <p className="mt-5 max-w-[520px] text-[17px] leading-relaxed text-white/85">{lead}</p>
+          )}
           {actions && <div className="mt-8 flex flex-wrap gap-3">{actions}</div>}
           {footer && <div className="mt-9">{footer}</div>}
         </div>

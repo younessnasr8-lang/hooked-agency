@@ -1,12 +1,13 @@
 # Roadmap
 
+Statuts : Terminée et testée · En cours · À développer · En attente d'informations · Bloquée techniquement · En attente de validation
+
 | Phase | Contenu | État |
 | --- | --- | --- |
-| Semaine 1 — MVP | Architecture, BDD, design system, homepage, templates ville/service/devis, CMS, FR/EN/AR + RTL, formulaire + CRM de base, SEO technique, Docker, tests | **Livré (v0.1.0)** |
-| v0.3.0 — Pages de référence | Template 24 blocs, 10 pages de référence, experts, redirections, registre des URL | **Livré** |
-| Semaine 2 — Architecture nationale | Pages secteurs, services × villes publiés, page builder par blocs, méga-menu Agence/Ressources, études de cas détaillées, pages équipe/à propos, photos réelles | À faire |
-| Semaine 3 — Intelligence SEO | SEO Engine, keyword mapping, clusters, Internal Linking Engine, blog/guides, tarifs, intégrations Search Console + GA4 | À faire |
-| Semaine 4 — GEO & acquisition | GEO Intelligence, CRM avancé (pipeline, scoring), premiers outils gratuits, reporting, tracking | À faire |
-| Semaines 5–8 | Agents IA, automatisations (n8n, BullMQ), Observatory, Academy, Templates, performance, sécurité, déploiement progressif | À faire |
-
-Délais indicatifs ; ajustés à chaque fin de phase.
+| Semaine 1 — MVP | Architecture, BDD, design system, templates, CMS, FR/EN/AR + RTL, formulaire + CRM de base, SEO technique, Docker | Terminée et testée (v0.1) |
+| v0.3–v0.6 | Pages de référence, Keyword Intelligence (22 255 mots-clés), Opportunity Engine, GEO 1 316 prompts, concurrents, 7 pages locales | Terminée et testée |
+| **Phase 1 — Infrastructure et conformité** | Informations officielles · pages institutionnelles · pages légales · contact · formulaires · tracking + Consent Mode v2 · scripts VPS durcis | **Terminée et testée (v0.7)** — staging : en attente d'accès VPS ; légal : en attente de validation juridique |
+| Phase 2 — Contenus | 7 pages locales (publiées staging) · 23 titles (publiés) · 6 services brouillons · 5 P2 · nouveaux mots-clés · différenciation villes · catalogue · moteur FAQ | En cours |
+| Phase 3 — Page Builder & maillage | Page Builder (blocs, aperçu live desktop/tablette/mobile, versions, publication programmée) · Internal Linking Engine (règles, graphe, orphelines, overrides) | En cours — socle livré ; à faire : duplication en un clic, modèles de pages, intégration du moteur dans les templates service/ville |
+| Phase 4 — Ressources | Blog Hooked Insights, 34 guides, pages secteurs, comparatifs, tarifs, études de cas, Academy, Observatory, outils | À développer |
+| Phase 5 — Croissance | CRM pipeline complet, GSC, Bing, intégrations API, Competitor / GEO tracking, reporting, agents, automatisations | À développer |

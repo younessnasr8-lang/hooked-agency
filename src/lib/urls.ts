@@ -3,7 +3,8 @@ import { SITE_URL } from './payload'
 
 export const homePath = (locale: Locale) => `/${locale}`
 export const pagePath = (locale: Locale, slug: string) => `/${locale}/${slug}`
-export const systemPath = (locale: Locale, key: SystemPageKey) => pagePath(locale, systemPages[key][locale])
+export const systemPath = (locale: Locale, key: SystemPageKey) =>
+  pagePath(locale, systemPages[key][locale])
 export const absolute = (path: string) => `${SITE_URL}${encodeURI(decodeURI(path))}`
 
 /** Slugs localisés renvoyés par Payload avec locale: 'all'. */

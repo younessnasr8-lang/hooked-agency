@@ -1,0 +1,60 @@
+name: Deploy production
+
+# Déploiement sur le VPS Hostinger (production). Secrets GitHub (Settings → Secrets and variables → Actions,
+# environnement « production ») :
+#   VPS_HOST     adresse IP ou nom du VPS
+#   VPS_USER     utilisateur de déploiement (deploy)
+#   VPS_SSH_KEY  clé privée /home/deploy/.ssh/gha_deploy générée par deploy/setup-vps.sh (jamais dans le code)
+#   VPS_PORT     port SSH (optionnel, 22 par défaut)
+# Activation : variable de dépôt PROD_DEPLOY_ENABLED = true.
+# Étapes : sauvegarde → build de l'image étiquetée par commit → démarrage (migrations) → contrôle /healthz →
+# rollback automatique vers la version précédente si le contrôle échoue.
+
+on:
+  # Manuel uniquement : la mise en production exige la validation écrite de la direction.
+  # Protéger l'environnement « production » (Settings → Environments → Required reviewers).
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: vars.PROD_DEPLOY_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - name: Préparer la clé SSH
+        run: |
+          mkdir -p ~/.ssh
+          echo "${{ secrets.VPS_SSH_KEY }}" > ~/.ssh/id_deploy
+          chmod 600 ~/.ssh/id_deploy
+          ssh-keyscan -p "${{ secrets.VPS_PORT || 22 }}" "${{ secrets.VPS_HOST }}" >> ~/.ssh/known_hosts
+
+      - name: Sauvegarder, construire et relancer
+        run: |
+          ssh -i ~/.ssh/id_deploy -p "${{ secrets.VPS_PORT || 22 }}" "${{ secrets.VPS_USER }}@${{ secrets.VPS_HOST }}" '
+            set -e
+            cd /srv/hooked-prod
+            sudo -n /usr/local/bin/hooked-backup production || echo "Sauvegarde pré-déploiement indisponible (sudo) : voir DEPLOYMENT.md"
+            git fetch --quiet origin main
+            git checkout -q --detach origin/main
+            SHA=$(git rev-parse --short HEAD)
+            APP_VERSION=$SHA docker compose --env-file .env.production up -d --build
+            (echo "$SHA"; cat .deploy-history 2>/dev/null || true) | awk "!seen[\$0]++" | head -10 > .deploy-history.tmp
+            mv .deploy-history.tmp .deploy-history
+          '
+
+      - name: Contrôle de santé (rollback automatique si échec)
+        run: |
+          ssh -i ~/.ssh/id_deploy -p "${{ secrets.VPS_PORT || 22 }}" "${{ secrets.VPS_USER }}@${{ secrets.VPS_HOST }}" '
+            for i in $(seq 1 36); do
+              curl -fs http://127.0.0.1:3020/healthz && echo && exit 0
+              sleep 5
+            done
+            echo "Échec du contrôle de santé : rollback"
+            docker compose -f /srv/hooked-prod/docker-compose.yml --env-file /srv/hooked-prod/.env.production logs --tail=80 app
+            bash /srv/hooked-prod/deploy/rollback.sh production
+            exit 1
+          '

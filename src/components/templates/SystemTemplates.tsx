@@ -26,7 +26,12 @@ function crumbsFor(locale: Locale, name: string, path: string) {
 
 export async function QuoteTemplate({ locale }: { locale: Locale }) {
   const t = getDictionary(locale)
-  const [settings, sectors, cities, services] = await Promise.all([getSettings(locale), getSectors(locale), getCities(locale), getServices(locale)])
+  const [settings, sectors, cities, services] = await Promise.all([
+    getSettings(locale),
+    getSectors(locale),
+    getCities(locale),
+    getServices(locale),
+  ])
   const path = systemPath(locale, 'quote')
   const c = crumbsFor(locale, t.quote.title, path)
   const a = settings.address
@@ -85,7 +90,9 @@ export async function ServicesIndexTemplate({ locale }: { locale: Locale }) {
           if (!items.length) return null
           return (
             <section key={cat.value}>
-              <h2 className="mb-5 text-xl font-bold text-ink">{categoryLabel(locale, cat.value)}</h2>
+              <h2 className="mb-5 text-xl font-bold text-ink">
+                {categoryLabel(locale, cat.value)}
+              </h2>
               <ServiceCards locale={locale} services={items} />
             </section>
           )

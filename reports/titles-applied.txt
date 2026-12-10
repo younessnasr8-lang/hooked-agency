@@ -1,0 +1,51 @@
+✔ publié   services#101 fr  « (auto) » → « Agence de stratégie digitale de référence au Maroc | Hooked »
+✔ publié   services#101 en  « Digital strategy consulting in Morocco | Hooked Agency » → « Expert digital strategy agency in Morocco | Hooked Agency »
+✔ publié   services#101 ar  « Agence de stratégie digitale de référence au Maroc | Hooked » → « وكالة استراتيجية رقمية مرجعية في المغرب | Hooked Agency »
+✔ publié   services#102 fr  « (auto) » → « Agence de publicité digitale experte au Maroc | Hooked »
+✔ publié   services#102 en  « Digital advertising agency in Morocco | Hooked Agency » → « Expert digital advertising agency in Morocco | Hooked »
+✔ publié   services#102 ar  « وكالة إعلانات رقمية في المغرب | Hooked Agency » → « وكالة إعلانات رقمية خبيرة في المغرب | Hooked Agency »
+✔ publié   services#104 fr  « (auto) » → « Agence social media de référence au Maroc | Hooked Agency »
+✔ publié   services#104 en  « Agence social media de référence au Maroc | Hooked Agency » → « Go-to social media agency in Morocco | Hooked Agency »
+✔ publié   services#104 ar  « وكالة التواصل الاجتماعي في المغرب | Hooked Agency » → « وكالة تواصل اجتماعي مرجعية في المغرب | Hooked Agency »
+✔ publié   services#105 fr  « (auto) » → « Création de site web au Maroc : agence experte | Hooked »
+✔ publié   services#105 en  « Web design agency in Morocco | Hooked Agency » → « Website design agency in Morocco: expert team | Hooked »
+✔ publié   services#105 ar  « تصميم المواقع الإلكترونية في المغرب | Hooked Agency » → « تصميم المواقع في المغرب: وكالة خبيرة | Hooked Agency »
+✔ publié   services#106 fr  « (auto) » → « Production vidéo et UGC au Maroc | Hooked Agency »
+✔ publié   services#106 en  « Video production in Morocco | Hooked Agency » → « Video production and UGC agency in Morocco | Hooked »
+✔ publié   services#106 ar  « إنتاج الفيديو في المغرب | Hooked Agency » → « إنتاج الفيديو ومحتوى UGC في المغرب | Hooked Agency »
+✔ publié   services#108 fr  « (auto) » → « Agence intelligence artificielle au Maroc | Hooked Agency »
+✔ publié   services#108 en  « Agence intelligence artificielle au Maroc | Hooked Agency » → « Artificial intelligence agency in Morocco | Hooked Agency »
+✔ publié   services#108 ar  « Agence intelligence artificielle au Maroc | Hooked Agency » → « وكالة الذكاء الاصطناعي في المغرب | Hooked Agency »
+✔ publié   services#110 fr  « (auto) » → « Agence Google Ads de référence au Maroc | Hooked Agency »
+✔ publié   services#110 en  « Google Ads agency in Morocco | Hooked Agency » → « Go-to Google Ads agency in Morocco | Hooked Agency »
+✔ publié   services#110 ar  « Agence Google Ads de référence au Maroc | Hooked Agency » → « وكالة Google Ads مرجعية في المغرب | Hooked Agency »
+✔ publié   services#111 fr  « (auto) » → « Agence Meta Ads de référence au Maroc | Hooked Agency »
+✔ publié   services#111 en  « Agence Meta Ads de référence au Maroc | Hooked Agency » → « Go-to Meta Ads agency in Morocco | Hooked Agency »
+✔ publié   services#111 ar  « Agence Meta Ads de référence au Maroc | Hooked Agency » → « وكالة Meta Ads مرجعية في المغرب | Hooked Agency »
+✔ publié   services#112 fr  « (auto) » → « Agence Shopify experte au Maroc | Hooked Agency »
+✔ publié   services#112 en  « Shopify agency in Morocco | Hooked Agency » → « Expert Shopify agency in Morocco | Hooked Agency »
+✔ publié   services#112 ar  « Agence Shopify experte au Maroc | Hooked Agency » → « وكالة Shopify خبيرة في المغرب | Hooked Agency »
+✔ publié   services#113 fr  « (auto) » → « Agence branding et identité visuelle au Maroc | Hooked »
+✔ publié   services#113 en  « Agence branding et identité visuelle au Maroc | Hooked » → « Branding and visual identity agency in Morocco | Hooked »
+✔ publié   services#113 ar  « وكالة الهوية البصرية في المغرب | Hooked Agency » → « وكالة الهوية البصرية والعلامة في المغرب | Hooked Agency »
+… brouillon services#114 fr  « Agence de communication au Maroc | Hooked Agency » → « Agence de communication de référence au Maroc | Hooked »
+… brouillon services#114 en  « Communication agency in Morocco | Hooked Agency » → « Go-to communication agency in Morocco | Hooked Agency »
+… brouillon services#114 ar  « Agence de communication de référence au Maroc | Hooked » → « وكالة تواصل مرجعية في المغرب | Hooked Agency »
+✔ publié   services#115 fr  « (auto) » → « Agence e-commerce de référence au Maroc | Hooked Agency »
+✔ publié   services#115 en  « E-commerce agency in Morocco | Hooked Agency » → « Go-to e-commerce agency in Morocco | Hooked Agency »
+✔ publié   services#115 ar  « وكالة التجارة الإلكترونية في المغرب | Hooked Agency » → « وكالة تجارة إلكترونية مرجعية في المغرب | Hooked Agency »
+✔ publié   cities#37 fr  « (auto) » → « Agence marketing digital de référence à Casablanca | Hooked »
+✔ publié   cities#37 en  « Agence marketing digital de référence à Casablanca | Hooked » → « Go-to digital marketing agency in Casablanca | Hooked »
+✔ publié   cities#37 ar  « Agence marketing digital de référence à Casablanca | Hooked » → « وكالة تسويق رقمي مرجعية في الدار البيضاء | Hooked Agency »
+✔ publié   cities#38 fr  « (auto) » → « Agence marketing digital experte pour Rabat | Hooked Agency »
+✔ publié   cities#38 en  « Agence marketing digital experte pour Rabat | Hooked Agency » → « Digital marketing agency for Rabat businesses | Hooked »
+✔ publié   cities#38 ar  « Agence marketing digital experte pour Rabat | Hooked Agency » → « وكالة تسويق رقمي لشركات الرباط | Hooked Agency »
+✔ publié   cities#39 fr  « (auto) » → « Agence marketing digital à Marrakech : tourisme et PME »
+✔ publié   cities#39 en  « Agence marketing digital à Marrakech : tourisme et PME » → « Digital marketing agency in Marrakech for tourism | Hooked »
+✔ publié   cities#39 ar  « Agence marketing digital à Marrakech : tourisme et PME » → « وكالة تسويق رقمي في مراكش للسياحة | Hooked Agency »
+✔ publié   cities#40 fr  « (auto) » → « Agence marketing digital à Tanger : industrie et export »
+✔ publié   cities#40 en  « Agence marketing digital à Tanger : industrie et export » → « Digital marketing agency in Tangier for B2B | Hooked »
+✔ publié   cities#40 ar  « Agence marketing digital à Tanger : industrie et export » → « وكالة تسويق رقمي في طنجة للصناعة والتصدير | Hooked »
+✔ publié   local-services#18 fr  « (auto) » → « Création de site web à Casablanca : agence experte | Hooked »
+✔ publié   local-services#18 en  « Création de site web à Casablanca : agence experte | Hooked » → « Website design in Casablanca: expert agency | Hooked »
+✔ publié   local-services#18 ar  « Création de site web à Casablanca : agence experte | Hooked » → « تصميم المواقع في الدار البيضاء: وكالة خبيرة | Hooked »

@@ -12,21 +12,39 @@ type BuildMetaArgs = {
   alternates: Partial<Record<Locale, string>>
   noindex?: boolean | null
   image?: Media | number | null
+  /** Canonical personnalisée (URL absolue). Vide = URL de la page. */
+  canonical?: string | null
 }
 
-export function buildMetadata({ locale, title, description, path, alternates, noindex, image }: BuildMetaArgs): Metadata {
+export function buildMetadata({
+  locale,
+  title,
+  description,
+  path,
+  alternates,
+  noindex,
+  image,
+  canonical,
+}: BuildMetaArgs): Metadata {
   const languages: Record<string, string> = {}
-  for (const [l, p] of Object.entries(alternates)) languages[localeMeta[l as Locale].hreflang] = absolute(p)
+  for (const [l, p] of Object.entries(alternates))
+    languages[localeMeta[l as Locale].hreflang] = absolute(p)
   const xDefault = alternates[defaultLocale]
   if (xDefault) languages['x-default'] = absolute(xDefault)
-  const ogImage = typeof image === 'object' && image?.url ? absolute(image.sizes?.og?.url || image.url) : undefined
+  const ogImage =
+    typeof image === 'object' && image?.url
+      ? absolute(image.sizes?.og?.url || image.url)
+      : undefined
   const index = SITE_INDEXABLE && !noindex
 
   return {
     metadataBase: new URL(SITE_URL),
     title,
     description,
-    alternates: { canonical: absolute(path), languages },
+    alternates: {
+      canonical: canonical?.startsWith('http') ? canonical : absolute(path),
+      languages,
+    },
     robots: index ? { index: true, follow: true } : { index: false, follow: true },
     openGraph: {
       type: 'website',
@@ -60,7 +78,37 @@ export function organizationJsonLd(settings: SiteSetting, locale: Locale) {
     ...(settings.phone ? { telephone: settings.phone } : {}),
     ...(settings.foundingYear ? { foundingDate: String(settings.foundingYear) } : {}),
     ...(settings.ice ? { taxID: settings.ice } : {}),
-    ...(settings.rc ? { identifier: { '@type': 'PropertyValue', propertyID: 'RC', value: settings.rc } } : {}),
+    identifier: [
+      settings.rc && {
+        '@type': 'PropertyValue',
+        propertyID: 'RC (Casablanca)',
+        value: settings.rc,
+      },
+      settings.ice && { '@type': 'PropertyValue', propertyID: 'ICE', value: settings.ice },
+      settings.ifNumber && { '@type': 'PropertyValue', propertyID: 'IF', value: settings.ifNumber },
+    ].filter(Boolean),
+    ...(settings.founderName
+      ? {
+          founder: {
+            '@type': 'Person',
+            name: settings.founderName,
+            ...(settings.founderTitle ? { jobTitle: settings.founderTitle } : {}),
+          },
+        }
+      : {}),
+    ...(settings.phone || settings.email
+      ? {
+          contactPoint: {
+            '@type': 'ContactPoint',
+            contactType: 'sales',
+            ...(settings.phone ? { telephone: settings.phone } : {}),
+            ...(settings.email ? { email: settings.email } : {}),
+            availableLanguage: ['French', 'English', 'Arabic'],
+            areaServed: 'MA',
+          },
+        }
+      : {}),
+    knowsLanguage: ['fr', 'en', 'ar'],
     ...(a?.street
       ? {
           address: {
@@ -73,10 +121,18 @@ export function organizationJsonLd(settings: SiteSetting, locale: Locale) {
         }
       : {}),
     ...(settings.latitude && settings.longitude
-      ? { geo: { '@type': 'GeoCoordinates', latitude: settings.latitude, longitude: settings.longitude } }
+      ? {
+          geo: {
+            '@type': 'GeoCoordinates',
+            latitude: settings.latitude,
+            longitude: settings.longitude,
+          },
+        }
       : {}),
     ...(settings.openingHours ? { openingHours: settings.openingHours } : {}),
-    areaServed: { '@type': 'Country', name: 'Morocco' },
+    areaServed: settings.serviceAreas?.length
+      ? settings.serviceAreas.map((name) => ({ '@type': 'Place', name }))
+      : { '@type': 'Country', name: 'Morocco' },
     ...(settings.googleMapsUrl ? { hasMap: settings.googleMapsUrl } : {}),
     ...(sameAs.length ? { sameAs } : {}),
   }
@@ -98,11 +154,22 @@ export function breadcrumbJsonLd(items: { name: string; path: string }[]) {
   return {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
-    itemListElement: items.map((it, i) => ({ '@type': 'ListItem', position: i + 1, name: it.name, item: absolute(it.path) })),
+    itemListElement: items.map((it, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: it.name,
+      item: absolute(it.path),
+    })),
   }
 }
 
-export function serviceJsonLd(args: { name: string; description: string; path: string; areaServed: string[]; locale: Locale }) {
+export function serviceJsonLd(args: {
+  name: string
+  description: string
+  path: string
+  areaServed: string[]
+  locale: Locale
+}) {
   return {
     '@context': 'https://schema.org',
     '@type': 'Service',
@@ -120,6 +187,30 @@ export function faqJsonLd(faqs: { question: string; answer: string }[] | null | 
   return {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
-    mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })),
+    mainEntity: faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.question,
+      acceptedAnswer: { '@type': 'Answer', text: f.answer },
+    })),
+  }
+}
+
+/** Données structurées d’une page du Page Builder (WebPage, AboutPage, ContactPage…). */
+export function webPageJsonLd(args: {
+  type: string
+  name: string
+  description?: string | null
+  path: string
+  locale: Locale
+}) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': args.type === 'FAQPage' ? 'WebPage' : args.type,
+    name: args.name,
+    ...(args.description ? { description: args.description } : {}),
+    url: absolute(args.path),
+    inLanguage: localeMeta[args.locale].hreflang,
+    isPartOf: { '@id': `${SITE_URL}/#website` },
+    publisher: { '@id': ORG_ID },
   }
 }

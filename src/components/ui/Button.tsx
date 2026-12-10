@@ -61,11 +61,16 @@ export function SectionHeading({
 }) {
   return (
     <div className={align === 'center' ? 'mx-auto max-w-3xl text-center' : 'max-w-2xl'}>
-      {eyebrow && <p className={`eyebrow ${align === 'center' ? 'eyebrow-line justify-center' : ''}`}>{eyebrow}</p>}
+      {eyebrow && (
+        <p className={`eyebrow ${align === 'center' ? 'eyebrow-line justify-center' : ''}`}>
+          {eyebrow}
+        </p>
+      )}
       <Tag
         className={`mt-3 text-[28px] leading-[1.15] font-bold tracking-tight text-balance sm:text-[36px] ${dark ? 'text-white' : 'text-ink'}`}
       >
-        {titleA} {titleB && <span className={dark ? 'text-gradient' : 'text-gradient-dark'}>{titleB}</span>}
+        {titleA}{' '}
+        {titleB && <span className={dark ? 'text-gradient' : 'text-gradient-dark'}>{titleB}</span>}
       </Tag>
     </div>
   )

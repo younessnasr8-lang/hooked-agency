@@ -1,11 +1,16 @@
 'use server'
 
-import { headers } from 'next/headers'
+import { cookies, headers } from 'next/headers'
+import { readConsent } from '@/lib/tracking/consent'
+import { sendMetaLead } from '@/lib/tracking/meta-capi'
 import { z } from 'zod'
 import { getPayloadClient } from '@/lib/payload'
 import { rateLimit } from '@/lib/rateLimit'
 
-export type QuoteState = { status: 'idle' | 'success' | 'error' | 'rate-limited'; fieldErrors?: Record<string, string> }
+export type QuoteState = {
+  status: 'idle' | 'success' | 'error' | 'rate-limited'
+  fieldErrors?: Record<string, string>
+}
 
 const optional = z.string().trim().max(300).optional().default('')
 
@@ -36,6 +41,9 @@ const schema = z.object({
   utmCampaign: optional,
   utmTerm: optional,
   gclid: optional,
+  utmContent: optional,
+  fbclid: optional,
+  eventId: z.string().trim().max(64).optional().default(''),
   // Anti-spam
   website: z.string().max(0).optional().default(''), // honeypot : doit rester vide
   renderedAt: z.coerce.number(),
@@ -60,7 +68,9 @@ export async function submitQuote(_prev: QuoteState, formData: FormData): Promis
 
   try {
     const payload = await getPayloadClient()
-    await payload.create({
+    const jar = await cookies()
+    const consent = readConsent(jar.get('hooked_consent')?.value)
+    const lead = await payload.create({
       collection: 'leads',
       overrideAccess: true,
       data: {
@@ -87,16 +97,47 @@ export async function submitQuote(_prev: QuoteState, formData: FormData): Promis
           utmCampaign: d.utmCampaign,
           utmTerm: d.utmTerm,
           gclid: d.gclid,
+          utmContent: d.utmContent,
+          fbclid: d.fbclid,
+          eventId: d.eventId,
         },
       },
     })
+    // Meta Conversions API : uniquement avec le consentement publicitaire et si le jeton est configuré.
+    if (consent.marketing) {
+      const capi = await sendMetaLead({
+        eventId: d.eventId || String(lead.id),
+        email: d.email,
+        phone: d.phone,
+        sourceUrl: h.get('referer') || '',
+        ip,
+        userAgent: h.get('user-agent') || '',
+        fbp: jar.get('_fbp')?.value,
+        fbc: jar.get('_fbc')?.value || (d.fbclid ? `fb.1.${Date.now()}.${d.fbclid}` : undefined),
+      })
+      await payload.update({
+        collection: 'leads',
+        id: lead.id,
+        overrideAccess: true,
+        data: { attribution: { ...lead.attribution, capiStatus: capi } },
+      })
+    }
     const hook = process.env.LEADS_WEBHOOK_URL
     if (hook) {
       // Notification (ex. n8n → WhatsApp / email). Échec silencieux : le lead est déjà enregistré.
       fetch(hook, {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ name: d.name, company: d.company, email: d.email, phone: d.phone, city: d.cityWanted || d.city, service: d.serviceWanted || d.service, budget: d.budget, page: d.sourcePage }),
+        body: JSON.stringify({
+          name: d.name,
+          company: d.company,
+          email: d.email,
+          phone: d.phone,
+          city: d.cityWanted || d.city,
+          service: d.serviceWanted || d.service,
+          budget: d.budget,
+          page: d.sourcePage,
+        }),
         signal: AbortSignal.timeout(4000),
       }).catch(() => undefined)
     }

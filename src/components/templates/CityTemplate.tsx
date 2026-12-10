@@ -3,11 +3,29 @@ import { CalendarCheck, MessageCircle, Receipt } from 'lucide-react'
 import type { Locale } from '@/i18n/config'
 import { getDictionary } from '@/i18n/dictionaries'
 import type { City, Sector } from '@/payload-types'
-import { getCaseStudies, getCities, getClients, getLocalServicesForCity, getSectors, getServices, getSettings } from '@/lib/data'
+import {
+  getCaseStudies,
+  getCities,
+  getClients,
+  getLocalServicesForCity,
+  getSectors,
+  getServices,
+  getSettings,
+} from '@/lib/data'
 import { breadcrumbJsonLd, faqJsonLd, organizationJsonLd } from '@/lib/seo'
 import { homePath, pagePath, systemPath } from '@/lib/urls'
 import { Hero } from '../sections/Hero'
-import { Breadcrumbs, CaseStudyBanner, ClientsBar, ExploreLinks, FAQ, MethodSteps, SectorsBand, StatsRow, WhyHooked } from '../sections/Sections'
+import {
+  Breadcrumbs,
+  CaseStudyBanner,
+  ClientsBar,
+  ExploreLinks,
+  FAQ,
+  MethodSteps,
+  SectorsBand,
+  StatsRow,
+  WhyHooked,
+} from '../sections/Sections'
 import { ServiceCards } from '../sections/Sections'
 import { Button, SectionHeading } from '../ui/Button'
 import { QuoteForm } from '../forms/QuoteForm'
@@ -16,22 +34,26 @@ import { JsonLd } from '../JsonLd'
 
 export async function CityTemplate({ locale, city }: { locale: Locale; city: City }) {
   const t = getDictionary(locale)
-  const [settings, featured, cities, clients, cases, allSectors, localServices, allServices] = await Promise.all([
-    getSettings(locale),
-    getServices(locale, true),
-    getCities(locale),
-    getClients(),
-    getCaseStudies(locale, city.id, 1),
-    getSectors(locale),
-    getLocalServicesForCity(locale, city.id),
-    getServices(locale),
-  ])
-  const sectors = (city.sectors?.filter((s) => typeof s === 'object') as Sector[] | undefined)?.length
+  const [settings, featured, cities, clients, cases, allSectors, localServices, allServices] =
+    await Promise.all([
+      getSettings(locale),
+      getServices(locale, true),
+      getCities(locale),
+      getClients(),
+      getCaseStudies(locale, city.id, 1),
+      getSectors(locale),
+      getLocalServicesForCity(locale, city.id),
+      getServices(locale),
+    ])
+  const sectors = (city.sectors?.filter((s) => typeof s === 'object') as Sector[] | undefined)
+    ?.length
     ? (city.sectors as Sector[])
     : allSectors
   // Une carte service pointe vers la page « service × ville » si elle est publiée, sinon vers la page nationale.
   const servicesForCity = featured.map((s) => {
-    const local = localServices.find((ls) => (typeof ls.service === 'object' ? ls.service.id : ls.service) === s.id)
+    const local = localServices.find(
+      (ls) => (typeof ls.service === 'object' ? ls.service.id : ls.service) === s.id,
+    )
     return local ? { ...s, slug: local.slug } : s
   })
   const path = pagePath(locale, city.slug)
@@ -43,10 +65,23 @@ export async function CityTemplate({ locale, city }: { locale: Locale; city: Cit
 
   return (
     <>
-      <JsonLd data={[breadcrumbJsonLd(crumbs), faqJsonLd(city.faqs), city.isHeadquarters ? organizationJsonLd(settings, locale) : null]} />
+      <JsonLd
+        data={[
+          breadcrumbJsonLd(crumbs),
+          faqJsonLd(city.faqs),
+          city.isHeadquarters ? organizationJsonLd(settings, locale) : null,
+        ]}
+      />
       <Hero
         image={city.heroImage}
-        breadcrumbs={<Breadcrumbs items={crumbs.map((c, i) => ({ name: c.name, href: i < crumbs.length - 1 ? c.path : undefined }))} />}
+        breadcrumbs={
+          <Breadcrumbs
+            items={crumbs.map((c, i) => ({
+              name: c.name,
+              href: i < crumbs.length - 1 ? c.path : undefined,
+            }))}
+          />
+        }
         eyebrow={t.city.eyebrow(city.name)}
         title={
           <>
@@ -70,7 +105,11 @@ export async function CityTemplate({ locale, city }: { locale: Locale; city: Cit
 
       <section className="bg-soft py-16">
         <div className="container-x">
-          <SectionHeading eyebrow={t.city.servicesEyebrow(city.name)} titleA={t.city.servicesTitleA} titleB={city.name} />
+          <SectionHeading
+            eyebrow={t.city.servicesEyebrow(city.name)}
+            titleA={t.city.servicesTitleA}
+            titleB={city.name}
+          />
           <div className="mt-10">
             <ServiceCards locale={locale} services={servicesForCity} layout="stack" />
           </div>
@@ -82,13 +121,20 @@ export async function CityTemplate({ locale, city }: { locale: Locale; city: Cit
         <div className="grid gap-8 rounded-[var(--radius-panel)] border border-line bg-white p-7 sm:p-10 lg:grid-cols-[1fr_320px]">
           <div>
             <p className="eyebrow">{t.city.eyebrow(city.name)}</p>
-            <p className="mt-4 text-[17px] leading-relaxed whitespace-pre-line text-ink/85">{city.localContext}</p>
-            <p className="mt-4 text-sm text-muted">{city.isHeadquarters ? t.city.basedIn : t.city.servesFrom(city.name)}</p>
+            <p className="mt-4 text-[17px] leading-relaxed whitespace-pre-line text-ink/85">
+              {city.localContext}
+            </p>
+            <p className="mt-4 text-sm text-muted">
+              {city.isHeadquarters ? t.city.basedIn : t.city.servesFrom(city.name)}
+            </p>
             {localServices.length > 0 && (
               <ul className="mt-5 flex flex-wrap gap-2">
                 {localServices.map((ls) => (
                   <li key={ls.id}>
-                    <Link href={pagePath(locale, ls.slug)} className="inline-block rounded-full border border-violet/40 px-4 py-1.5 text-sm font-medium text-violet hover:bg-violet hover:text-white">
+                    <Link
+                      href={pagePath(locale, ls.slug)}
+                      className="inline-block rounded-full border border-violet/40 px-4 py-1.5 text-sm font-medium text-violet hover:bg-violet hover:text-white"
+                    >
                       {ls.h1}
                     </Link>
                   </li>
@@ -99,7 +145,10 @@ export async function CityTemplate({ locale, city }: { locale: Locale; city: Cit
           {city.areas && city.areas.length > 0 && (
             <ul className="flex flex-wrap content-start gap-2">
               {city.areas.map((a) => (
-                <li key={a} className="rounded-full bg-lavande px-3 py-1 text-sm font-medium text-hooked">
+                <li
+                  key={a}
+                  className="rounded-full bg-lavande px-3 py-1 text-sm font-medium text-hooked"
+                >
                   {a}
                 </li>
               ))}
@@ -115,12 +164,19 @@ export async function CityTemplate({ locale, city }: { locale: Locale; city: Cit
       <ExploreLinks locale={locale} cities={cities} currentCityId={city.id} />
       <FAQ locale={locale} faqs={city.faqs} />
 
-      <section id="devis" className="relative scroll-mt-24 overflow-hidden bg-[linear-gradient(180deg,#f7f8fc_0%,#ede9ff_100%)] py-16">
-        <InfinityRibbon id="cityform" className="absolute -start-24 -bottom-16 w-[420px] opacity-25" />
+      <section
+        id="devis"
+        className="relative scroll-mt-24 overflow-hidden bg-[linear-gradient(180deg,#f7f8fc_0%,#ede9ff_100%)] py-16"
+      >
+        <InfinityRibbon
+          id="cityform"
+          className="absolute -start-24 -bottom-16 w-[420px] opacity-25"
+        />
         <div className="container-x relative grid gap-10 lg:grid-cols-[1fr_520px] lg:items-center">
           <div>
             <h2 className="text-[32px] leading-tight font-bold text-ink sm:text-[38px]">
-              {t.city.formTitleA} <span className="text-gradient-dark">{t.city.formTitleB(city.name)}</span>
+              {t.city.formTitleA}{' '}
+              <span className="text-gradient-dark">{t.city.formTitleB(city.name)}</span>
             </h2>
             <p className="mt-3 max-w-md text-muted">{t.city.formText}</p>
             <ul className="mt-6 flex flex-wrap gap-5 text-sm font-medium text-ink">

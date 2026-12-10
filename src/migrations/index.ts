@@ -4,6 +4,7 @@ import * as migration_20261210_002857_company_keywords_geo from './20261210_0028
 import * as migration_20261210_010600_keyword_planner_import from './20261210_010600_keyword_planner_import';
 import * as migration_20261210_012930_seo_opportunities from './20261210_012930_seo_opportunities';
 import * as migration_20261210_071615_local_landing_competitors_geo from './20261210_071615_local_landing_competitors_geo';
+import * as migration_20261210_084015_page_builder_tracking_business from './20261210_084015_page_builder_tracking_business';
 
 export const migrations = [
   {
@@ -34,6 +35,11 @@ export const migrations = [
   {
     up: migration_20261210_071615_local_landing_competitors_geo.up,
     down: migration_20261210_071615_local_landing_competitors_geo.down,
-    name: '20261210_071615_local_landing_competitors_geo'
+    name: '20261210_071615_local_landing_competitors_geo',
+  },
+  {
+    up: migration_20261210_084015_page_builder_tracking_business.up,
+    down: migration_20261210_084015_page_builder_tracking_business.down,
+    name: '20261210_084015_page_builder_tracking_business'
   },
 ];

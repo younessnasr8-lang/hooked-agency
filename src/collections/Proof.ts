@@ -4,12 +4,21 @@ import { seoGroup, slugField, verifiedField } from '../fields/common'
 import { revalidateAfterChange, revalidateAfterDelete } from '../lib/revalidate'
 
 const hooks = { afterChange: [revalidateAfterChange], afterDelete: [revalidateAfterDelete] }
-const access = { read: publicRead, create: canManageContent, update: canEditContent, delete: canManageContent }
+const access = {
+  read: publicRead,
+  create: canManageContent,
+  update: canEditContent,
+  delete: canManageContent,
+}
 
 export const CaseStudies: CollectionConfig = {
   slug: 'case-studies',
   labels: { singular: 'Étude de cas', plural: 'Études de cas' },
-  admin: { useAsTitle: 'title', group: 'Preuves', defaultColumns: ['title', 'client', 'verified', '_status'] },
+  admin: {
+    useAsTitle: 'title',
+    group: 'Preuves',
+    defaultColumns: ['title', 'client', 'verified', '_status'],
+  },
   versions: { drafts: true },
   access,
   hooks,
@@ -47,7 +56,8 @@ export const Clients: CollectionConfig = {
     useAsTitle: 'name',
     group: 'Preuves',
     defaultColumns: ['name', 'permission', 'verified', 'order'],
-    description: 'Afficher un logo uniquement avec l’accord du client. Importer le fichier officiel du logo.',
+    description:
+      'Afficher un logo uniquement avec l’accord du client. Importer le fichier officiel du logo.',
   },
   access,
   hooks,
@@ -68,8 +78,19 @@ export const Clients: CollectionConfig = {
       ],
       admin: { position: 'sidebar' },
     },
-    { name: 'collaboration', type: 'textarea', localized: true, label: 'Nature de la collaboration' },
-    { name: 'services', type: 'relationship', relationTo: 'services', hasMany: true, label: 'Services réalisés' },
+    {
+      name: 'collaboration',
+      type: 'textarea',
+      localized: true,
+      label: 'Nature de la collaboration',
+    },
+    {
+      name: 'services',
+      type: 'relationship',
+      relationTo: 'services',
+      hasMany: true,
+      label: 'Services réalisés',
+    },
     { name: 'sector', type: 'relationship', relationTo: 'sectors' },
     { name: 'logo', type: 'upload', relationTo: 'media' },
     { name: 'website', type: 'text' },
@@ -80,7 +101,11 @@ export const Clients: CollectionConfig = {
 export const Testimonials: CollectionConfig = {
   slug: 'testimonials',
   labels: { singular: 'Témoignage', plural: 'Témoignages' },
-  admin: { useAsTitle: 'author', group: 'Preuves', defaultColumns: ['author', 'company', 'source', 'verified'] },
+  admin: {
+    useAsTitle: 'author',
+    group: 'Preuves',
+    defaultColumns: ['author', 'company', 'source', 'verified'],
+  },
   access,
   hooks,
   fields: [
@@ -107,7 +132,11 @@ export const Testimonials: CollectionConfig = {
 export const Posts: CollectionConfig = {
   slug: 'posts',
   labels: { singular: 'Article', plural: 'Articles' },
-  admin: { useAsTitle: 'title', group: 'Contenus', defaultColumns: ['title', 'category', 'publishedAt', '_status'] },
+  admin: {
+    useAsTitle: 'title',
+    group: 'Contenus',
+    defaultColumns: ['title', 'category', 'publishedAt', '_status'],
+  },
   versions: { drafts: { schedulePublish: true }, maxPerDoc: 30 },
   access,
   hooks,
@@ -127,7 +156,12 @@ export const Posts: CollectionConfig = {
       admin: { position: 'sidebar' },
     },
     { name: 'publishedAt', type: 'date', admin: { position: 'sidebar' } },
-    { name: 'updatedOn', type: 'date', label: 'Dernière mise à jour du contenu', admin: { position: 'sidebar' } },
+    {
+      name: 'updatedOn',
+      type: 'date',
+      label: 'Dernière mise à jour du contenu',
+      admin: { position: 'sidebar' },
+    },
     { name: 'author', type: 'relationship', relationTo: 'users', admin: { position: 'sidebar' } },
     { name: 'image', type: 'upload', relationTo: 'media' },
     { name: 'excerpt', type: 'textarea', localized: true },

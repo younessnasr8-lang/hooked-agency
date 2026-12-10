@@ -3,9 +3,21 @@ import Link from 'next/link'
 import type { Media } from '@/payload-types'
 
 /** Logo officiel (fichier fourni par le client, détouré). Remplacer par le SVG officiel dès réception. */
-export function Logo({ href, variant = 'light', className = '' }: { href: string; variant?: 'light' | 'dark'; className?: string }) {
+export function Logo({
+  href,
+  variant = 'light',
+  className = '',
+}: {
+  href: string
+  variant?: 'light' | 'dark'
+  className?: string
+}) {
   return (
-    <Link href={href} className={`inline-flex shrink-0 items-center ${className}`} aria-label="Hooked Agency — accueil">
+    <Link
+      href={href}
+      className={`inline-flex shrink-0 items-center ${className}`}
+      aria-label="Hooked Agency — accueil"
+    >
       <Image
         src={`/brand/hooked-logo-${variant}.png`}
         alt="Hooked Agency"
@@ -19,7 +31,13 @@ export function Logo({ href, variant = 'light', className = '' }: { href: string
 }
 
 /** Ruban « infini » décoratif (symbole des OO du logo), rendu en SVG : léger et sans requête réseau. */
-export function InfinityRibbon({ className = '', id = 'inf' }: { className?: string; id?: string }) {
+export function InfinityRibbon({
+  className = '',
+  id = 'inf',
+}: {
+  className?: string
+  id?: string
+}) {
   return (
     <svg viewBox="0 0 400 200" className={className} aria-hidden="true" focusable="false">
       <defs>
@@ -67,13 +85,23 @@ export function InfinityRibbon({ className = '', id = 'inf' }: { className?: str
 export function HeroVisual({ image, label }: { image?: Media | number | null; label?: string }) {
   const img = typeof image === 'object' && image?.url ? image : null
   return (
-    <div className="pointer-events-none absolute inset-y-0 end-0 hidden w-[55%] lg:block" aria-hidden={!img}>
+    <div
+      className="pointer-events-none absolute inset-y-0 end-0 hidden w-[55%] lg:block"
+      aria-hidden={!img}
+    >
       <div
         className="absolute inset-0 overflow-hidden"
         style={{ clipPath: 'polygon(28% 0, 100% 0, 100% 100%, 0 100%)' }}
       >
         {img ? (
-          <Image src={img.sizes?.hero?.url || img.url!} alt={img.alt || label || ''} fill priority sizes="55vw" className="object-cover" />
+          <Image
+            src={img.sizes?.hero?.url || img.url!}
+            alt={img.alt || label || ''}
+            fill
+            priority
+            sizes="55vw"
+            className="object-cover"
+          />
         ) : (
           <div className="absolute inset-0 bg-[radial-gradient(70%_70%_at_60%_40%,#3b2aa8_0%,#1a1462_45%,#0b0b2b_100%)]">
             <div className="absolute inset-0 opacity-[0.15] [background-image:linear-gradient(rgb(255_255_255/0.4)_1px,transparent_1px),linear-gradient(90deg,rgb(255_255_255/0.4)_1px,transparent_1px)] [background-size:48px_48px]" />
@@ -81,7 +109,10 @@ export function HeroVisual({ image, label }: { image?: Media | number | null; la
         )}
         <div className="absolute inset-0 bg-gradient-to-r from-midnight/70 via-transparent to-transparent rtl:bg-gradient-to-l" />
       </div>
-      <InfinityRibbon id="hero" className="absolute bottom-6 start-[18%] w-[70%] drop-shadow-[0_20px_60px_rgba(98,54,245,0.6)]" />
+      <InfinityRibbon
+        id="hero"
+        className="absolute bottom-6 start-[18%] w-[70%] drop-shadow-[0_20px_60px_rgba(98,54,245,0.6)]"
+      />
     </div>
   )
 }
@@ -111,10 +142,19 @@ export function MediaTile({
   return (
     <div className={`relative overflow-hidden ${className}`}>
       {img ? (
-        <Image src={img.sizes?.card?.url || img.url!} alt={img.alt || alt} fill sizes={sizes} className="object-cover" />
+        <Image
+          src={img.sizes?.card?.url || img.url!}
+          alt={img.alt || alt}
+          fill
+          sizes={sizes}
+          className="object-cover"
+        />
       ) : (
         <div className={`absolute inset-0 ${fallback}`} role="img" aria-label={alt}>
-          <InfinityRibbon id={`t-${alt.replace(/\W/g, '')}`} className="absolute -end-6 -bottom-4 w-2/3 opacity-40" />
+          <InfinityRibbon
+            id={`t-${alt.replace(/\W/g, '')}`}
+            className="absolute -end-6 -bottom-4 w-2/3 opacity-40"
+          />
         </div>
       )}
       {children}

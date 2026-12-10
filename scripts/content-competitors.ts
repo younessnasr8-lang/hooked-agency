@@ -35,7 +35,7 @@ export type ObservationSeed = {
 }
 
 const DIRECTORY_ACTION =
-  'Créer ou compléter le profil Hooked Agency : NAP identique au site (Technopark Casablanca, 4ᵉ étage, bureau 462), services, villes couvertes, ' +
+  'Créer ou compléter le profil Hooked Agency : NAP identique au site (Technopark Casablanca, boulevard Dammam, bureau 462), services, villes couvertes, ' +
   'site hookeddigitalagency.com, visuels réels. Ajouter des avis clients uniquement s’ils sont authentiques et vérifiables.'
 
 export const COMPETITORS: CompetitorSeed[] = [

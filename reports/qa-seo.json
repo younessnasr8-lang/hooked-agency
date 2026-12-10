@@ -1,28 +1,28 @@
 {
  "summary": {
   "base": "http://localhost:3000",
-  "checkedAt": "2026-12-10T07:13:35.329Z",
-  "pages": 108,
-  "drafts": 21,
-  "withIssues": 14,
-  "withWarnings": 53,
+  "checkedAt": "2026-12-10T09:25:30.863Z",
+  "pages": 132,
+  "drafts": 0,
+  "withIssues": 0,
+  "withWarnings": 55,
   "indexable": 0
  },
  "similarities": [
   {
    "a": "/fr/agence-de-communication",
    "b": "/fr/agence-de-communication-casablanca",
-   "similarity": 0.59
+   "similarity": 0.62
   },
   {
    "a": "/en/communication-agency",
    "b": "/en/communication-agency-casablanca",
-   "similarity": 0.59
+   "similarity": 0.61
   },
   {
    "a": "/ar/وكالة-التواصل",
    "b": "/ar/وكالة-التواصل-الدار-البيضاء",
-   "similarity": 0.57
+   "similarity": 0.59
   },
   {
    "a": "/en/social-media-management",
@@ -40,23 +40,13 @@
    "similarity": 0.53
   },
   {
-   "a": "/fr/agence-marketing-rabat",
-   "b": "/fr/agence-marketing-tanger",
-   "similarity": 0.53
-  },
-  {
    "a": "/ar/وكالة-شوبيفاي",
    "b": "/ar/تحليل-البيانات",
    "similarity": 0.52
   },
   {
-   "a": "/fr/agence-marketing-tanger",
-   "b": "/fr/agence-marketing-agadir",
-   "similarity": 0.52
-  },
-  {
-   "a": "/fr/agence-marketing-agadir",
-   "b": "/fr/agence-marketing-dakhla",
+   "a": "/fr/agence-marketing-rabat",
+   "b": "/fr/agence-marketing-tanger",
    "similarity": 0.52
   },
   {
@@ -75,18 +65,8 @@
    "similarity": 0.51
   },
   {
-   "a": "/fr/agence-marketing-rabat",
-   "b": "/fr/agence-marketing-dakhla",
-   "similarity": 0.51
-  },
-  {
-   "a": "/en/marketing-agency-rabat",
-   "b": "/en/marketing-agency-tangier",
-   "similarity": 0.51
-  },
-  {
-   "a": "/en/marketing-agency-rabat",
-   "b": "/en/marketing-agency-dakhla",
+   "a": "/fr/agence-marketing-tanger",
+   "b": "/fr/agence-marketing-agadir",
    "similarity": 0.51
   },
   {
@@ -100,6 +80,11 @@
    "similarity": 0.51
   },
   {
+   "a": "/fr/agence-marketing-agadir",
+   "b": "/fr/agence-marketing-dakhla",
+   "similarity": 0.51
+  },
+  {
    "a": "/en/marketing-agency-agadir",
    "b": "/en/marketing-agency-dakhla",
    "similarity": 0.51
@@ -110,18 +95,23 @@
    "similarity": 0.5
   },
   {
+   "a": "/fr/agence-marketing-rabat",
+   "b": "/fr/agence-marketing-dakhla",
+   "similarity": 0.5
+  },
+  {
+   "a": "/en/marketing-agency-rabat",
+   "b": "/en/marketing-agency-tangier",
+   "similarity": 0.5
+  },
+  {
    "a": "/en/marketing-agency-rabat",
    "b": "/en/marketing-agency-agadir",
    "similarity": 0.5
   },
   {
-   "a": "/ar/وكالة-تسويق-الرباط",
-   "b": "/ar/وكالة-تسويق-طنجة",
-   "similarity": 0.5
-  },
-  {
-   "a": "/en/marketing-agency-tangier",
-   "b": "/en/marketing-agency-agadir",
+   "a": "/en/marketing-agency-rabat",
+   "b": "/en/marketing-agency-dakhla",
    "similarity": 0.5
   },
   {
@@ -136,22 +126,37 @@
   },
   {
    "a": "/en/meta-ads-agency",
+   "b": "/en/branding-visual-identity",
+   "similarity": 0.49
+  },
+  {
+   "a": "/en/meta-ads-agency",
    "b": "/en/data-analytics-tracking",
    "similarity": 0.49
   },
   {
-   "a": "/fr/agence-marketing-rabat",
-   "b": "/fr/agence-marketing-marrakech",
+   "a": "/en/seo-agency",
+   "b": "/en/seo-agency-casablanca",
+   "similarity": 0.49
+  },
+  {
+   "a": "/fr/creation-site-web",
+   "b": "/fr/creation-site-web-casablanca",
+   "similarity": 0.49
+  },
+  {
+   "a": "/en/website-design",
+   "b": "/en/web-development-casablanca",
+   "similarity": 0.49
+  },
+  {
+   "a": "/ar/تصميم-المواقع",
+   "b": "/ar/تصميم-المواقع-الدار-البيضاء",
    "similarity": 0.49
   },
   {
    "a": "/ar/وكالة-تسويق-الرباط",
-   "b": "/ar/وكالة-تسويق-الداخلة",
-   "similarity": 0.49
-  },
-  {
-   "a": "/fr/agence-marketing-marrakech",
-   "b": "/fr/agence-marketing-tanger",
+   "b": "/ar/وكالة-تسويق-طنجة",
    "similarity": 0.49
   },
   {
@@ -160,22 +165,12 @@
    "similarity": 0.49
   },
   {
-   "a": "/fr/agence-marketing-marrakech",
-   "b": "/fr/agence-marketing-dakhla",
+   "a": "/en/marketing-agency-tangier",
+   "b": "/en/marketing-agency-agadir",
    "similarity": 0.49
   },
   {
    "a": "/ar/وكالة-تسويق-طنجة",
-   "b": "/ar/وكالة-تسويق-أكادير",
-   "similarity": 0.49
-  },
-  {
-   "a": "/ar/وكالة-تسويق-طنجة",
-   "b": "/ar/وكالة-تسويق-الداخلة",
-   "similarity": 0.49
-  },
-  {
-   "a": "/ar/وكالة-تسويق-أكادير",
    "b": "/ar/وكالة-تسويق-الداخلة",
    "similarity": 0.49
   },
@@ -220,23 +215,13 @@
    "similarity": 0.48
   },
   {
-   "a": "/en/meta-ads-agency",
-   "b": "/en/branding-visual-identity",
-   "similarity": 0.48
-  },
-  {
    "a": "/ar/وكالة-إعلانات-ميتا",
    "b": "/ar/الهوية-البصرية",
    "similarity": 0.48
   },
   {
-   "a": "/en/seo-agency",
-   "b": "/en/seo-agency-casablanca",
-   "similarity": 0.48
-  },
-  {
-   "a": "/en/website-design",
-   "b": "/en/web-development-casablanca",
+   "a": "/fr/agence-seo",
+   "b": "/fr/agence-seo-casablanca",
    "similarity": 0.48
   },
   {
@@ -250,8 +235,28 @@
    "similarity": 0.48
   },
   {
+   "a": "/fr/agence-marketing-rabat",
+   "b": "/fr/agence-marketing-marrakech",
+   "similarity": 0.48
+  },
+  {
    "a": "/ar/وكالة-تسويق-الرباط",
    "b": "/ar/وكالة-تسويق-أكادير",
+   "similarity": 0.48
+  },
+  {
+   "a": "/ar/وكالة-تسويق-الرباط",
+   "b": "/ar/وكالة-تسويق-الداخلة",
+   "similarity": 0.48
+  },
+  {
+   "a": "/fr/agence-marketing-marrakech",
+   "b": "/fr/agence-marketing-tanger",
+   "similarity": 0.48
+  },
+  {
+   "a": "/fr/agence-marketing-marrakech",
+   "b": "/fr/agence-marketing-dakhla",
    "similarity": 0.48
   },
   {
@@ -260,8 +265,13 @@
    "similarity": 0.48
   },
   {
-   "a": "/en/marketing-agency-marrakech",
-   "b": "/en/marketing-agency-dakhla",
+   "a": "/ar/وكالة-تسويق-طنجة",
+   "b": "/ar/وكالة-تسويق-أكادير",
+   "similarity": 0.48
+  },
+  {
+   "a": "/ar/وكالة-تسويق-أكادير",
+   "b": "/ar/وكالة-تسويق-الداخلة",
    "similarity": 0.48
   },
   {
@@ -300,6 +310,11 @@
    "similarity": 0.47
   },
   {
+   "a": "/ar/وكالة-سيو",
+   "b": "/ar/وكالة-سيو-الدار-البيضاء",
+   "similarity": 0.47
+  },
+  {
    "a": "/en/social-media-management",
    "b": "/en/shopify-agency",
    "similarity": 0.47
@@ -312,16 +327,6 @@
   {
    "a": "/ar/إدارة-وسائل-التواصل",
    "b": "/ar/الهوية-البصرية",
-   "similarity": 0.47
-  },
-  {
-   "a": "/fr/creation-site-web",
-   "b": "/fr/creation-site-web-casablanca",
-   "similarity": 0.47
-  },
-  {
-   "a": "/ar/تصميم-المواقع",
-   "b": "/ar/تصميم-المواقع-الدار-البيضاء",
    "similarity": 0.47
   },
   {
@@ -356,22 +361,12 @@
   },
   {
    "a": "/en/marketing-agency-marrakech",
-   "b": "/en/marketing-agency-tangier",
-   "similarity": 0.47
-  },
-  {
-   "a": "/ar/وكالة-تسويق-مراكش",
-   "b": "/ar/وكالة-تسويق-طنجة",
+   "b": "/en/marketing-agency-dakhla",
    "similarity": 0.47
   },
   {
    "a": "/ar/وكالة-تسويق-مراكش",
    "b": "/ar/وكالة-تسويق-أكادير",
-   "similarity": 0.47
-  },
-  {
-   "a": "/ar/وكالة-تسويق-مراكش",
-   "b": "/ar/وكالة-تسويق-الداخلة",
    "similarity": 0.47
   },
   {
@@ -405,16 +400,6 @@
    "similarity": 0.46
   },
   {
-   "a": "/fr/agence-seo",
-   "b": "/fr/agence-seo-casablanca",
-   "similarity": 0.46
-  },
-  {
-   "a": "/ar/وكالة-سيو",
-   "b": "/ar/وكالة-سيو-الدار-البيضاء",
-   "similarity": 0.46
-  },
-  {
    "a": "/fr/gestion-reseaux-sociaux",
    "b": "/fr/agence-shopify",
    "similarity": 0.46
@@ -435,6 +420,11 @@
    "similarity": 0.46
   },
   {
+   "a": "/ar/وكالة-شوبيفاي",
+   "b": "/ar/الهوية-البصرية",
+   "similarity": 0.46
+  },
+  {
    "a": "/ar/إنتاج-الفيديو",
    "b": "/ar/الهوية-البصرية",
    "similarity": 0.46
@@ -442,6 +432,21 @@
   {
    "a": "/ar/وكالة-تسويق-الرباط",
    "b": "/ar/وكالة-تسويق-مراكش",
+   "similarity": 0.46
+  },
+  {
+   "a": "/en/marketing-agency-marrakech",
+   "b": "/en/marketing-agency-tangier",
+   "similarity": 0.46
+  },
+  {
+   "a": "/ar/وكالة-تسويق-مراكش",
+   "b": "/ar/وكالة-تسويق-طنجة",
+   "similarity": 0.46
+  },
+  {
+   "a": "/ar/وكالة-تسويق-مراكش",
+   "b": "/ar/وكالة-تسويق-الداخلة",
    "similarity": 0.46
   },
   {
@@ -457,6 +462,11 @@
   {
    "a": "/en/digital-strategy",
    "b": "/en/video-production-ugc",
+   "similarity": 0.45
+  },
+  {
+   "a": "/ar/استراتيجية-رقمية",
+   "b": "/ar/الهوية-البصرية",
    "similarity": 0.45
   },
   {
@@ -477,11 +487,6 @@
   {
    "a": "/ar/وكالة-شوبيفاي",
    "b": "/ar/إنتاج-الفيديو",
-   "similarity": 0.45
-  },
-  {
-   "a": "/ar/وكالة-شوبيفاي",
-   "b": "/ar/الهوية-البصرية",
    "similarity": 0.45
   },
   {
@@ -512,16 +517,6 @@
   {
    "a": "/ar/استراتيجية-رقمية",
    "b": "/ar/إدارة-وسائل-التواصل",
-   "similarity": 0.44
-  },
-  {
-   "a": "/ar/استراتيجية-رقمية",
-   "b": "/ar/الهوية-البصرية",
-   "similarity": 0.44
-  },
-  {
-   "a": "/en/communication-agency",
-   "b": "/en/branding-visual-identity",
    "similarity": 0.44
   },
   {
@@ -570,16 +565,6 @@
    "similarity": 0.43
   },
   {
-   "a": "/fr/agence-de-communication",
-   "b": "/fr/branding-identite-visuelle",
-   "similarity": 0.43
-  },
-  {
-   "a": "/ar/وكالة-التواصل",
-   "b": "/ar/الهوية-البصرية",
-   "similarity": 0.43
-  },
-  {
    "a": "/fr/publicite-digitale",
    "b": "/fr/branding-identite-visuelle",
    "similarity": 0.43
@@ -600,19 +585,9 @@
    "similarity": 0.43
   },
   {
-   "a": "/fr/agence-marketing-casablanca",
-   "b": "/fr/agence-marketing-rabat",
-   "similarity": 0.43
-  },
-  {
-   "a": "/fr/agence-marketing-casablanca",
-   "b": "/fr/agence-marketing-tanger",
-   "similarity": 0.43
-  },
-  {
-   "a": "/fr/agence-marketing-casablanca",
-   "b": "/fr/agence-marketing-agadir",
-   "similarity": 0.43
+   "a": "/en/communication-agency",
+   "b": "/en/branding-visual-identity",
+   "similarity": 0.42
   },
   {
    "a": "/fr/publicite-digitale",
@@ -646,17 +621,22 @@
   },
   {
    "a": "/fr/agence-marketing-casablanca",
+   "b": "/fr/agence-marketing-rabat",
+   "similarity": 0.42
+  },
+  {
+   "a": "/fr/agence-marketing-casablanca",
+   "b": "/fr/agence-marketing-tanger",
+   "similarity": 0.42
+  },
+  {
+   "a": "/fr/agence-marketing-casablanca",
+   "b": "/fr/agence-marketing-agadir",
+   "similarity": 0.42
+  },
+  {
+   "a": "/fr/agence-marketing-casablanca",
    "b": "/fr/agence-marketing-dakhla",
-   "similarity": 0.42
-  },
-  {
-   "a": "/en/marketing-agency-casablanca",
-   "b": "/en/marketing-agency-rabat",
-   "similarity": 0.42
-  },
-  {
-   "a": "/en/marketing-agency-casablanca",
-   "b": "/en/marketing-agency-tangier",
    "similarity": 0.42
   },
   {
@@ -668,6 +648,11 @@
    "a": "/en/marketing-agency-casablanca",
    "b": "/en/marketing-agency-dakhla",
    "similarity": 0.42
+  },
+  {
+   "a": "/fr/agence-de-communication",
+   "b": "/fr/branding-identite-visuelle",
+   "similarity": 0.41
   },
   {
    "a": "/fr/publicite-digitale",
@@ -710,13 +695,28 @@
    "similarity": 0.41
   },
   {
-   "a": "/en/communication-agency",
-   "b": "/en/meta-ads-agency",
-   "similarity": 0.4
+   "a": "/en/marketing-agency-casablanca",
+   "b": "/en/marketing-agency-rabat",
+   "similarity": 0.41
   },
   {
-   "a": "/en/communication-agency",
-   "b": "/en/video-production-ugc",
+   "a": "/en/marketing-agency-casablanca",
+   "b": "/en/marketing-agency-tangier",
+   "similarity": 0.41
+  },
+  {
+   "a": "/ar/تصميم-المواقع-مراكش",
+   "b": "/ar/تصميم-المواقع-الرباط",
+   "similarity": 0.41
+  },
+  {
+   "a": "/ar/وكالة-سيو-الرباط",
+   "b": "/ar/وكالة-سيو-طنجة",
+   "similarity": 0.41
+  },
+  {
+   "a": "/ar/وكالة-التواصل",
+   "b": "/ar/الهوية-البصرية",
    "similarity": 0.4
   },
   {
@@ -735,49 +735,14 @@
    "similarity": 0.4
   },
   {
-   "a": "/ar/وكالة-سيو-طنجة",
-   "b": "/ar/وكالة-سيو-الرباط",
+   "a": "/en/communication-agency-rabat",
+   "b": "/en/communication-agency-marrakech",
    "similarity": 0.4
   },
   {
-   "a": "/ar/تصميم-المواقع-الرباط",
-   "b": "/ar/تصميم-المواقع-مراكش",
+   "a": "/ar/وكالة-التواصل-الرباط",
+   "b": "/ar/وكالة-التواصل-مراكش",
    "similarity": 0.4
-  },
-  {
-   "a": "/fr/agence-de-communication",
-   "b": "/fr/agence-meta-ads",
-   "similarity": 0.39
-  },
-  {
-   "a": "/fr/agence-de-communication",
-   "b": "/fr/gestion-reseaux-sociaux",
-   "similarity": 0.39
-  },
-  {
-   "a": "/fr/agence-de-communication",
-   "b": "/fr/production-video-ugc",
-   "similarity": 0.39
-  },
-  {
-   "a": "/en/communication-agency",
-   "b": "/en/social-media-management",
-   "similarity": 0.39
-  },
-  {
-   "a": "/en/communication-agency",
-   "b": "/en/shopify-agency",
-   "similarity": 0.39
-  },
-  {
-   "a": "/en/communication-agency",
-   "b": "/en/data-analytics-tracking",
-   "similarity": 0.39
-  },
-  {
-   "a": "/ar/وكالة-التواصل",
-   "b": "/ar/وكالة-إعلانات-ميتا",
-   "similarity": 0.39
   },
   {
    "a": "/fr/agence-geo",
@@ -810,63 +775,58 @@
    "similarity": 0.39
   },
   {
-   "a": "/fr/agence-seo-tanger",
-   "b": "/fr/agence-seo-rabat",
-   "similarity": 0.39
-  },
-  {
-   "a": "/fr/creation-site-web-rabat",
-   "b": "/fr/creation-site-web-marrakech",
-   "similarity": 0.39
-  },
-  {
-   "a": "/fr/agence-de-communication-agadir",
+   "a": "/fr/agence-de-communication-rabat",
    "b": "/fr/agence-de-communication-marrakech",
    "similarity": 0.39
   },
   {
-   "a": "/fr/agence-de-communication-agadir",
-   "b": "/fr/agence-de-communication-rabat",
+   "a": "/fr/agence-de-communication-rabat",
+   "b": "/fr/agence-de-communication-agadir",
+   "similarity": 0.39
+  },
+  {
+   "a": "/en/communication-agency-rabat",
+   "b": "/en/communication-agency-agadir",
+   "similarity": 0.39
+  },
+  {
+   "a": "/ar/وكالة-التواصل-الرباط",
+   "b": "/ar/وكالة-التواصل-أكادير",
    "similarity": 0.39
   },
   {
    "a": "/fr/agence-de-communication-marrakech",
-   "b": "/fr/agence-de-communication-rabat",
-   "similarity": 0.39
-  },
-  {
-   "a": "/en/seo-agency-tangier",
-   "b": "/en/seo-agency-rabat",
-   "similarity": 0.39
-  },
-  {
-   "a": "/en/communication-agency-agadir",
-   "b": "/en/communication-agency-marrakech",
-   "similarity": 0.39
-  },
-  {
-   "a": "/en/communication-agency-agadir",
-   "b": "/en/communication-agency-rabat",
+   "b": "/fr/agence-de-communication-agadir",
    "similarity": 0.39
   },
   {
    "a": "/en/communication-agency-marrakech",
-   "b": "/en/communication-agency-rabat",
+   "b": "/en/communication-agency-agadir",
    "similarity": 0.39
   },
   {
    "a": "/ar/وكالة-التواصل-مراكش",
-   "b": "/ar/وكالة-التواصل-الرباط",
+   "b": "/ar/وكالة-التواصل-أكادير",
+   "similarity": 0.39
+  },
+  {
+   "a": "/fr/creation-site-web-marrakech",
+   "b": "/fr/creation-site-web-rabat",
+   "similarity": 0.39
+  },
+  {
+   "a": "/fr/agence-seo-rabat",
+   "b": "/fr/agence-seo-tanger",
+   "similarity": 0.39
+  },
+  {
+   "a": "/en/seo-agency-rabat",
+   "b": "/en/seo-agency-tangier",
    "similarity": 0.39
   },
   {
    "a": "/fr/strategie-digitale",
    "b": "/fr/agence-geo",
-   "similarity": 0.38
-  },
-  {
-   "a": "/en/digital-strategy",
-   "b": "/en/communication-agency",
    "similarity": 0.38
   },
   {
@@ -880,18 +840,13 @@
    "similarity": 0.38
   },
   {
-   "a": "/fr/agence-de-communication",
-   "b": "/fr/agence-shopify",
+   "a": "/en/communication-agency",
+   "b": "/en/meta-ads-agency",
    "similarity": 0.38
   },
   {
-   "a": "/ar/وكالة-التواصل",
-   "b": "/ar/إدارة-وسائل-التواصل",
-   "similarity": 0.38
-  },
-  {
-   "a": "/ar/وكالة-التواصل",
-   "b": "/ar/إنتاج-الفيديو",
+   "a": "/en/communication-agency",
+   "b": "/en/video-production-ugc",
    "similarity": 0.38
   },
   {
@@ -900,38 +855,28 @@
    "similarity": 0.38
   },
   {
+   "a": "/fr/agence-geo",
+   "b": "/fr/branding-identite-visuelle",
+   "similarity": 0.38
+  },
+  {
    "a": "/ar/وكالة-الظهور-في-الذكاء-الاصطناعي",
    "b": "/ar/وكالة-شوبيفاي",
    "similarity": 0.38
   },
   {
-   "a": "/en/website-design",
-   "b": "/en/shopify-agency",
+   "a": "/en/web-development-marrakech",
+   "b": "/en/web-development-rabat",
    "similarity": 0.38
   },
   {
-   "a": "/ar/وكالة-تسويق-الدار-البيضاء",
-   "b": "/ar/وكالة-تسويق-مراكش",
-   "similarity": 0.38
+   "a": "/ar/طلب-عرض-سعر",
+   "b": "/ar/اتصل-بنا",
+   "similarity": 0.37
   },
   {
-   "a": "/en/web-development-rabat",
-   "b": "/en/web-development-marrakech",
-   "similarity": 0.38
-  },
-  {
-   "a": "/ar/وكالة-التواصل-أكادير",
-   "b": "/ar/وكالة-التواصل-مراكش",
-   "similarity": 0.38
-  },
-  {
-   "a": "/ar/وكالة-التواصل-أكادير",
-   "b": "/ar/وكالة-التواصل-الرباط",
-   "similarity": 0.38
-  },
-  {
-   "a": "/fr/strategie-digitale",
-   "b": "/fr/agence-de-communication",
+   "a": "/en/digital-strategy",
+   "b": "/en/communication-agency",
    "similarity": 0.37
   },
   {
@@ -941,27 +886,42 @@
   },
   {
    "a": "/ar/استراتيجية-رقمية",
-   "b": "/ar/وكالة-التواصل",
-   "similarity": 0.37
-  },
-  {
-   "a": "/ar/استراتيجية-رقمية",
    "b": "/ar/وكالة-الظهور-في-الذكاء-الاصطناعي",
    "similarity": 0.37
   },
   {
    "a": "/fr/agence-de-communication",
-   "b": "/fr/data-analytics-tracking",
+   "b": "/fr/agence-meta-ads",
+   "similarity": 0.37
+  },
+  {
+   "a": "/fr/agence-de-communication",
+   "b": "/fr/gestion-reseaux-sociaux",
+   "similarity": 0.37
+  },
+  {
+   "a": "/fr/agence-de-communication",
+   "b": "/fr/production-video-ugc",
+   "similarity": 0.37
+  },
+  {
+   "a": "/en/communication-agency",
+   "b": "/en/social-media-management",
+   "similarity": 0.37
+  },
+  {
+   "a": "/en/communication-agency",
+   "b": "/en/shopify-agency",
+   "similarity": 0.37
+  },
+  {
+   "a": "/en/communication-agency",
+   "b": "/en/data-analytics-tracking",
    "similarity": 0.37
   },
   {
    "a": "/ar/وكالة-التواصل",
-   "b": "/ar/وكالة-شوبيفاي",
-   "similarity": 0.37
-  },
-  {
-   "a": "/ar/وكالة-التواصل",
-   "b": "/ar/تحليل-البيانات",
+   "b": "/ar/وكالة-إعلانات-ميتا",
    "similarity": 0.37
   },
   {
@@ -980,11 +940,6 @@
    "similarity": 0.37
   },
   {
-   "a": "/fr/agence-geo",
-   "b": "/fr/branding-identite-visuelle",
-   "similarity": 0.37
-  },
-  {
    "a": "/en/geo-agency",
    "b": "/en/social-media-management",
    "similarity": 0.37
@@ -992,6 +947,11 @@
   {
    "a": "/en/geo-agency",
    "b": "/en/video-production-ugc",
+   "similarity": 0.37
+  },
+  {
+   "a": "/en/website-design",
+   "b": "/en/shopify-agency",
    "similarity": 0.37
   },
   {
@@ -1025,6 +985,16 @@
    "similarity": 0.37
   },
   {
+   "a": "/ar/وكالة-تسويق-الدار-البيضاء",
+   "b": "/ar/وكالة-تسويق-مراكش",
+   "similarity": 0.37
+  },
+  {
+   "a": "/fr/devis",
+   "b": "/fr/contact",
+   "similarity": 0.36
+  },
+  {
    "a": "/fr/strategie-digitale",
    "b": "/fr/agence-google-ads",
    "similarity": 0.36
@@ -1045,18 +1015,18 @@
    "similarity": 0.36
   },
   {
-   "a": "/ar/استراتيجية-رقمية",
-   "b": "/ar/تصميم-المواقع",
-   "similarity": 0.36
-  },
-  {
-   "a": "/en/communication-agency",
-   "b": "/en/digital-advertising",
+   "a": "/fr/agence-de-communication",
+   "b": "/fr/agence-shopify",
    "similarity": 0.36
   },
   {
    "a": "/ar/وكالة-التواصل",
-   "b": "/ar/الإعلان-الرقمي",
+   "b": "/ar/إدارة-وسائل-التواصل",
+   "similarity": 0.36
+  },
+  {
+   "a": "/ar/وكالة-التواصل",
+   "b": "/ar/إنتاج-الفيديو",
    "similarity": 0.36
   },
   {
@@ -1120,26 +1090,6 @@
    "similarity": 0.36
   },
   {
-   "a": "/fr/creation-site-web",
-   "b": "/fr/agence-shopify",
-   "similarity": 0.36
-  },
-  {
-   "a": "/en/website-design",
-   "b": "/en/branding-visual-identity",
-   "similarity": 0.36
-  },
-  {
-   "a": "/ar/تصميم-المواقع",
-   "b": "/ar/وكالة-شوبيفاي",
-   "similarity": 0.36
-  },
-  {
-   "a": "/ar/تصميم-المواقع",
-   "b": "/ar/تحليل-البيانات",
-   "similarity": 0.36
-  },
-  {
    "a": "/fr/agence-shopify",
    "b": "/fr/agence-e-commerce",
    "similarity": 0.36
@@ -1175,8 +1125,23 @@
    "similarity": 0.36
   },
   {
+   "a": "/fr/strategie-digitale",
+   "b": "/fr/agence-de-communication",
+   "similarity": 0.35
+  },
+  {
    "a": "/en/digital-strategy",
    "b": "/en/ecommerce-agency",
+   "similarity": 0.35
+  },
+  {
+   "a": "/ar/استراتيجية-رقمية",
+   "b": "/ar/وكالة-التواصل",
+   "similarity": 0.35
+  },
+  {
+   "a": "/ar/استراتيجية-رقمية",
+   "b": "/ar/تصميم-المواقع",
    "similarity": 0.35
   },
   {
@@ -1186,7 +1151,7 @@
   },
   {
    "a": "/fr/agence-de-communication",
-   "b": "/fr/publicite-digitale",
+   "b": "/fr/data-analytics-tracking",
    "similarity": 0.35
   },
   {
@@ -1202,11 +1167,6 @@
   {
    "a": "/en/google-ads-agency",
    "b": "/en/branding-visual-identity",
-   "similarity": 0.35
-  },
-  {
-   "a": "/en/meta-ads-agency",
-   "b": "/en/website-design",
    "similarity": 0.35
   },
   {
@@ -1226,7 +1186,12 @@
   },
   {
    "a": "/fr/creation-site-web",
-   "b": "/fr/data-analytics-tracking",
+   "b": "/fr/agence-shopify",
+   "similarity": 0.35
+  },
+  {
+   "a": "/en/website-design",
+   "b": "/en/branding-visual-identity",
    "similarity": 0.35
   },
   {
@@ -1346,7 +1311,7 @@
    "status": 200,
    "issues": [],
    "warnings": [
-    "contenu court (118 mots)"
+    "contenu court (121 mots)"
    ],
    "h1": "Demander un devis",
    "title": "Demander un devis | Hooked Agency",
@@ -1363,7 +1328,7 @@
    "jsonld": [
     "BreadcrumbList"
    ],
-   "words": 118
+   "words": 121
   },
   {
    "path": "/en/quote",
@@ -1371,7 +1336,7 @@
    "status": 200,
    "issues": [],
    "warnings": [
-    "contenu court (111 mots)"
+    "contenu court (114 mots)"
    ],
    "h1": "Get a quote",
    "title": "Get a quote | Hooked Agency",
@@ -1388,7 +1353,7 @@
    "jsonld": [
     "BreadcrumbList"
    ],
-   "words": 111
+   "words": 114
   },
   {
    "path": "/ar/طلب-عرض-سعر",
@@ -1397,7 +1362,7 @@
    "issues": [],
    "warnings": [
     "meta 59 car.",
-    "contenu court (100 mots)"
+    "contenu court (103 mots)"
    ],
    "h1": "اطلب عرض سعر",
    "title": "اطلب عرض سعر | Hooked Agency",
@@ -1414,7 +1379,7 @@
    "jsonld": [
     "BreadcrumbList"
    ],
-   "words": 100
+   "words": 103
   },
   {
    "path": "/fr/services",
@@ -1422,7 +1387,7 @@
    "status": 200,
    "issues": [],
    "warnings": [
-    "contenu court (220 mots)"
+    "contenu court (219 mots)"
    ],
    "h1": "Nos services de marketing digital",
    "title": "Services de marketing digital au Maroc | Hooked Agency",
@@ -1439,7 +1404,7 @@
    "jsonld": [
     "BreadcrumbList"
    ],
-   "words": 220
+   "words": 219
   },
   {
    "path": "/en/services",
@@ -1447,7 +1412,7 @@
    "status": 200,
    "issues": [],
    "warnings": [
-    "contenu court (191 mots)"
+    "contenu court (190 mots)"
    ],
    "h1": "Our digital marketing services",
    "title": "Digital marketing services in Morocco | Hooked Agency",
@@ -1464,7 +1429,7 @@
    "jsonld": [
     "BreadcrumbList"
    ],
-   "words": 191
+   "words": 190
   },
   {
    "path": "/ar/خدمات",
@@ -1472,7 +1437,7 @@
    "status": 200,
    "issues": [],
    "warnings": [
-    "contenu court (170 mots)"
+    "contenu court (169 mots)"
    ],
    "h1": "خدماتنا في التسويق الرقمي",
    "title": "خدمات التسويق الرقمي في المغرب | Hooked Agency",
@@ -1489,7 +1454,7 @@
    "jsonld": [
     "BreadcrumbList"
    ],
-   "words": 170
+   "words": 169
   },
   {
    "path": "/fr/villes",
@@ -1567,14 +1532,634 @@
    "words": 116
   },
   {
+   "path": "/fr/gestion-du-consentement",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [
+    "contenu court (84 mots)"
+   ],
+   "h1": "Gestion du consentement",
+   "title": "Gestion du consentement aux cookies | Hooked Agency",
+   "description": "Modifiez à tout moment vos choix de cookies de mesure d’audience et de publicité sur hookeddigitalagency.com.",
+   "canonical": "http://localhost:3000/fr/gestion-du-consentement",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/gestion-du-consentement",
+    "en": "/en/consent-management",
+    "ar-MA": "/ar/إدارة-الموافقة",
+    "x-default": "/fr/gestion-du-consentement"
+   },
+   "lang": "fr",
+   "jsonld": [
+    "WebPage",
+    "BreadcrumbList"
+   ],
+   "words": 84
+  },
+  {
+   "path": "/en/consent-management",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [
+    "contenu court (78 mots)"
+   ],
+   "h1": "Consent management",
+   "title": "Cookie consent management | Hooked Agency",
+   "description": "Change your analytics and advertising cookie choices at any time on hookeddigitalagency.com.",
+   "canonical": "http://localhost:3000/en/consent-management",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/gestion-du-consentement",
+    "en": "/en/consent-management",
+    "ar-MA": "/ar/إدارة-الموافقة",
+    "x-default": "/fr/gestion-du-consentement"
+   },
+   "lang": "en",
+   "jsonld": [
+    "WebPage",
+    "BreadcrumbList"
+   ],
+   "words": 78
+  },
+  {
+   "path": "/ar/إدارة-الموافقة",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [
+    "contenu court (59 mots)"
+   ],
+   "h1": "إدارة الموافقة",
+   "title": "إدارة الموافقة على ملفات الارتباط | Hooked Agency",
+   "description": "عدّل في أي وقت اختياراتك المتعلقة بملفات ارتباط القياس والإعلان في hookeddigitalagency.com.",
+   "canonical": "http://localhost:3000/ar/%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9-%D8%A7%D9%84%D9%85%D9%88%D8%A7%D9%81%D9%82%D8%A9",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/gestion-du-consentement",
+    "en": "/en/consent-management",
+    "ar-MA": "/ar/إدارة-الموافقة",
+    "x-default": "/fr/gestion-du-consentement"
+   },
+   "lang": "ar",
+   "jsonld": [
+    "WebPage",
+    "BreadcrumbList"
+   ],
+   "words": 59
+  },
+  {
+   "path": "/fr/politique-cookies",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [
+    "contenu court (182 mots)"
+   ],
+   "h1": "Politique cookies",
+   "title": "Politique cookies | Hooked Agency",
+   "description": "Les cookies utilisés sur hookeddigitalagency.com, leurs finalités, leur durée et comment modifier vos choix.",
+   "canonical": "http://localhost:3000/fr/politique-cookies",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/politique-cookies",
+    "en": "/en/cookie-policy",
+    "ar-MA": "/ar/سياسة-ملفات-الارتباط",
+    "x-default": "/fr/politique-cookies"
+   },
+   "lang": "fr",
+   "jsonld": [
+    "WebPage",
+    "BreadcrumbList"
+   ],
+   "words": 182
+  },
+  {
+   "path": "/en/cookie-policy",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [
+    "contenu court (150 mots)"
+   ],
+   "h1": "Cookie policy",
+   "title": "Cookie policy | Hooked Agency",
+   "description": "Cookies used on hookeddigitalagency.com, their purposes, duration and how to change your choices.",
+   "canonical": "http://localhost:3000/en/cookie-policy",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/politique-cookies",
+    "en": "/en/cookie-policy",
+    "ar-MA": "/ar/سياسة-ملفات-الارتباط",
+    "x-default": "/fr/politique-cookies"
+   },
+   "lang": "en",
+   "jsonld": [
+    "WebPage",
+    "BreadcrumbList"
+   ],
+   "words": 150
+  },
+  {
+   "path": "/ar/سياسة-ملفات-الارتباط",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [
+    "contenu court (133 mots)"
+   ],
+   "h1": "سياسة ملفات الارتباط",
+   "title": "سياسة ملفات الارتباط | Hooked Agency",
+   "description": "ملفات الارتباط المستعملة في hookeddigitalagency.com وغاياتها ومدتها وكيفية تعديل اختياراتك.",
+   "canonical": "http://localhost:3000/ar/%D8%B3%D9%8A%D8%A7%D8%B3%D8%A9-%D9%85%D9%84%D9%81%D8%A7%D8%AA-%D8%A7%D9%84%D8%A7%D8%B1%D8%AA%D8%A8%D8%A7%D8%B7",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/politique-cookies",
+    "en": "/en/cookie-policy",
+    "ar-MA": "/ar/سياسة-ملفات-الارتباط",
+    "x-default": "/fr/politique-cookies"
+   },
+   "lang": "ar",
+   "jsonld": [
+    "WebPage",
+    "BreadcrumbList"
+   ],
+   "words": 133
+  },
+  {
+   "path": "/fr/politique-de-confidentialite",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [],
+   "h1": "Politique de confidentialité",
+   "title": "Politique de confidentialité (loi 09-08) | Hooked Agency",
+   "description": "Comment Hooked Agency collecte, utilise et protège vos données personnelles, conformément à la loi marocaine n° 09-08.",
+   "canonical": "http://localhost:3000/fr/politique-de-confidentialite",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/politique-de-confidentialite",
+    "en": "/en/privacy-policy",
+    "ar-MA": "/ar/سياسة-الخصوصية",
+    "x-default": "/fr/politique-de-confidentialite"
+   },
+   "lang": "fr",
+   "jsonld": [
+    "WebPage",
+    "BreadcrumbList"
+   ],
+   "words": 358
+  },
+  {
+   "path": "/en/privacy-policy",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [],
+   "h1": "Privacy policy",
+   "title": "Privacy policy (Law 09-08) | Hooked Agency",
+   "description": "How Hooked Agency collects, uses and protects your personal data, in accordance with Moroccan Law No. 09-08.",
+   "canonical": "http://localhost:3000/en/privacy-policy",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/politique-de-confidentialite",
+    "en": "/en/privacy-policy",
+    "ar-MA": "/ar/سياسة-الخصوصية",
+    "x-default": "/fr/politique-de-confidentialite"
+   },
+   "lang": "en",
+   "jsonld": [
+    "WebPage",
+    "BreadcrumbList"
+   ],
+   "words": 303
+  },
+  {
+   "path": "/ar/سياسة-الخصوصية",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [
+    "contenu court (255 mots)"
+   ],
+   "h1": "سياسة الخصوصية",
+   "title": "سياسة الخصوصية (القانون 09-08) | Hooked Agency",
+   "description": "كيف تجمع Hooked Agency معطياتك الشخصية وتستعملها وتحميها، طبقا للقانون المغربي رقم 09-08.",
+   "canonical": "http://localhost:3000/ar/%D8%B3%D9%8A%D8%A7%D8%B3%D8%A9-%D8%A7%D9%84%D8%AE%D8%B5%D9%88%D8%B5%D9%8A%D8%A9",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/politique-de-confidentialite",
+    "en": "/en/privacy-policy",
+    "ar-MA": "/ar/سياسة-الخصوصية",
+    "x-default": "/fr/politique-de-confidentialite"
+   },
+   "lang": "ar",
+   "jsonld": [
+    "WebPage",
+    "BreadcrumbList"
+   ],
+   "words": 255
+  },
+  {
+   "path": "/fr/mentions-legales",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [
+    "contenu court (235 mots)"
+   ],
+   "h1": "Mentions légales",
+   "title": "Mentions légales | Hooked Agency",
+   "description": "Mentions légales du site hookeddigitalagency.com : éditeur, directeur de la publication, hébergeur, propriété intellectuelle.",
+   "canonical": "http://localhost:3000/fr/mentions-legales",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/mentions-legales",
+    "en": "/en/legal-notice",
+    "ar-MA": "/ar/الإشعار-القانوني",
+    "x-default": "/fr/mentions-legales"
+   },
+   "lang": "fr",
+   "jsonld": [
+    "WebPage",
+    "BreadcrumbList"
+   ],
+   "words": 235
+  },
+  {
+   "path": "/en/legal-notice",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [
+    "contenu court (203 mots)"
+   ],
+   "h1": "Legal notice",
+   "title": "Legal notice | Hooked Agency",
+   "description": "Legal notice for hookeddigitalagency.com: publisher, publication director, hosting provider, intellectual property.",
+   "canonical": "http://localhost:3000/en/legal-notice",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/mentions-legales",
+    "en": "/en/legal-notice",
+    "ar-MA": "/ar/الإشعار-القانوني",
+    "x-default": "/fr/mentions-legales"
+   },
+   "lang": "en",
+   "jsonld": [
+    "WebPage",
+    "BreadcrumbList"
+   ],
+   "words": 203
+  },
+  {
+   "path": "/ar/الإشعار-القانوني",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [
+    "contenu court (172 mots)"
+   ],
+   "h1": "الإشعار القانوني",
+   "title": "الإشعار القانوني | Hooked Agency",
+   "description": "الإشعار القانوني لموقع hookeddigitalagency.com: الناشر، مدير النشر، المستضيف، الملكية الفكرية.",
+   "canonical": "http://localhost:3000/ar/%D8%A7%D9%84%D8%A5%D8%B4%D8%B9%D8%A7%D8%B1-%D8%A7%D9%84%D9%82%D8%A7%D9%86%D9%88%D9%86%D9%8A",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/mentions-legales",
+    "en": "/en/legal-notice",
+    "ar-MA": "/ar/الإشعار-القانوني",
+    "x-default": "/fr/mentions-legales"
+   },
+   "lang": "ar",
+   "jsonld": [
+    "WebPage",
+    "BreadcrumbList"
+   ],
+   "words": 172
+  },
+  {
+   "path": "/fr/contact",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [
+    "contenu court (218 mots)"
+   ],
+   "h1": "Parlons de votre projet",
+   "title": "Contact Hooked Agency | Agence marketing digital à Casablanca",
+   "description": "Contactez Hooked Agency au Technopark de Casablanca : +212 666 755 105 (téléphone et WhatsApp), contact@hookeddigitalagency.com. Réponse sous 24 h ouvrées.",
+   "canonical": "http://localhost:3000/fr/contact",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/contact",
+    "en": "/en/contact",
+    "ar-MA": "/ar/اتصل-بنا",
+    "x-default": "/fr/contact"
+   },
+   "lang": "fr",
+   "jsonld": [
+    "ContactPage",
+    "BreadcrumbList",
+    "FAQPage"
+   ],
+   "words": 218
+  },
+  {
+   "path": "/en/contact",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [
+    "contenu court (212 mots)"
+   ],
+   "h1": "Let’s talk about your project",
+   "title": "Contact Hooked Agency | Digital marketing agency in Casablanca",
+   "description": "Contact Hooked Agency at Technopark Casablanca: +212 666 755 105 (phone and WhatsApp), contact@hookeddigitalagency.com. Reply within one business day.",
+   "canonical": "http://localhost:3000/en/contact",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/contact",
+    "en": "/en/contact",
+    "ar-MA": "/ar/اتصل-بنا",
+    "x-default": "/fr/contact"
+   },
+   "lang": "en",
+   "jsonld": [
+    "ContactPage",
+    "BreadcrumbList",
+    "FAQPage"
+   ],
+   "words": 212
+  },
+  {
+   "path": "/ar/اتصل-بنا",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [
+    "contenu court (187 mots)"
+   ],
+   "h1": "لنتحدث عن مشروعك",
+   "title": "اتصل بـ Hooked Agency | وكالة تسويق رقمي في الدار البيضاء",
+   "description": "تواصل مع Hooked Agency في تكنوبارك الدار البيضاء: ‎+212 666 755 105 (هاتف وواتساب)، contact@hookeddigitalagency.com. رد خلال يوم عمل.",
+   "canonical": "http://localhost:3000/ar/%D8%A7%D8%AA%D8%B5%D9%84-%D8%A8%D9%86%D8%A7",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/contact",
+    "en": "/en/contact",
+    "ar-MA": "/ar/اتصل-بنا",
+    "x-default": "/fr/contact"
+   },
+   "lang": "ar",
+   "jsonld": [
+    "ContactPage",
+    "BreadcrumbList",
+    "FAQPage"
+   ],
+   "words": 187
+  },
+  {
+   "path": "/fr/expertises",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [
+    "contenu court (295 mots)"
+   ],
+   "h1": "Toutes les expertises pour être trouvé, choisi et recommandé",
+   "title": "Expertises : SEO, GEO, Ads, web et branding | Hooked Agency",
+   "description": "Les expertises de Hooked Agency : SEO & GEO, Google Ads, Meta Ads, réseaux sociaux, sites web, e-commerce, branding et IA au service de votre croissance.",
+   "canonical": "http://localhost:3000/fr/expertises",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/expertises",
+    "en": "/en/expertise",
+    "ar-MA": "/ar/الخبرات",
+    "x-default": "/fr/expertises"
+   },
+   "lang": "fr",
+   "jsonld": [
+    "CollectionPage",
+    "BreadcrumbList"
+   ],
+   "words": 295
+  },
+  {
+   "path": "/en/expertise",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [
+    "contenu court (255 mots)"
+   ],
+   "h1": "Every skill you need to be found, chosen and recommended",
+   "title": "Expertise: SEO, GEO, Ads, web and branding | Hooked Agency",
+   "description": "All Hooked Agency expertise: SEO & GEO, Google Ads, Meta Ads, social media, websites, e-commerce, branding and AI, focused on your growth.",
+   "canonical": "http://localhost:3000/en/expertise",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/expertises",
+    "en": "/en/expertise",
+    "ar-MA": "/ar/الخبرات",
+    "x-default": "/fr/expertises"
+   },
+   "lang": "en",
+   "jsonld": [
+    "CollectionPage",
+    "BreadcrumbList"
+   ],
+   "words": 255
+  },
+  {
+   "path": "/ar/الخبرات",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [
+    "contenu court (233 mots)"
+   ],
+   "h1": "كل الخبرات اللازمة ليتم العثور عليك واختيارك والتوصية بك",
+   "title": "خبراتنا: SEO وGEO والإعلانات والمواقع | Hooked Agency",
+   "description": "جميع خبرات Hooked Agency: تحسين محركات البحث وGEO وGoogle Ads وMeta Ads ووسائل التواصل والمواقع والتجارة الإلكترونية والهوية والذكاء الاصطناعي لخدمة نموك.",
+   "canonical": "http://localhost:3000/ar/%D8%A7%D9%84%D8%AE%D8%A8%D8%B1%D8%A7%D8%AA",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/expertises",
+    "en": "/en/expertise",
+    "ar-MA": "/ar/الخبرات",
+    "x-default": "/fr/expertises"
+   },
+   "lang": "ar",
+   "jsonld": [
+    "CollectionPage",
+    "BreadcrumbList"
+   ],
+   "words": 233
+  },
+  {
+   "path": "/fr/notre-agence",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [
+    "contenu court (250 mots)"
+   ],
+   "h1": "Une méthode claire, du diagnostic au retour sur investissement",
+   "title": "Notre agence au Technopark Casablanca | Hooked Agency",
+   "description": "Découvrez la méthode de Hooked Agency : diagnostic, stratégie, exécution et pilotage par la donnée, depuis le Technopark de Casablanca pour tout le Maroc.",
+   "canonical": "http://localhost:3000/fr/notre-agence",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/notre-agence",
+    "en": "/en/our-agency",
+    "ar-MA": "/ar/وكالتنا",
+    "x-default": "/fr/notre-agence"
+   },
+   "lang": "fr",
+   "jsonld": [
+    "AboutPage",
+    "BreadcrumbList"
+   ],
+   "words": 250
+  },
+  {
+   "path": "/en/our-agency",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [
+    "contenu court (212 mots)"
+   ],
+   "h1": "A clear method, from diagnosis to return on investment",
+   "title": "Our agency at Technopark Casablanca | The Hooked Agency method",
+   "description": "Discover the Hooked Agency method: diagnosis, strategy, execution and data-driven management, from Technopark Casablanca for all of Morocco.",
+   "canonical": "http://localhost:3000/en/our-agency",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/notre-agence",
+    "en": "/en/our-agency",
+    "ar-MA": "/ar/وكالتنا",
+    "x-default": "/fr/notre-agence"
+   },
+   "lang": "en",
+   "jsonld": [
+    "AboutPage",
+    "BreadcrumbList"
+   ],
+   "words": 212
+  },
+  {
+   "path": "/ar/وكالتنا",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [
+    "contenu court (194 mots)"
+   ],
+   "h1": "منهجية واضحة من التشخيص إلى العائد على الاستثمار",
+   "title": "وكالتنا في تكنوبارك الدار البيضاء | منهجية Hooked Agency",
+   "description": "اكتشف منهجية Hooked Agency: التشخيص والاستراتيجية والتنفيذ والقيادة بالبيانات، من تكنوبارك الدار البيضاء لكل المغرب.",
+   "canonical": "http://localhost:3000/ar/%D9%88%D9%83%D8%A7%D9%84%D8%AA%D9%86%D8%A7",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/notre-agence",
+    "en": "/en/our-agency",
+    "ar-MA": "/ar/وكالتنا",
+    "x-default": "/fr/notre-agence"
+   },
+   "lang": "ar",
+   "jsonld": [
+    "AboutPage",
+    "BreadcrumbList"
+   ],
+   "words": 194
+  },
+  {
+   "path": "/fr/a-propos",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [],
+   "h1": "Une agence marketing digital de référence, pensée pour la performance",
+   "title": "À propos | Hooked Agency, agence digitale de référence au Maroc",
+   "description": "Hooked Agency, agence marketing digital du Technopark de Casablanca : SEO, GEO, publicité en ligne, sites web et croissance partout au Maroc.",
+   "canonical": "http://localhost:3000/fr/a-propos",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/a-propos",
+    "en": "/en/about",
+    "ar-MA": "/ar/من-نحن",
+    "x-default": "/fr/a-propos"
+   },
+   "lang": "fr",
+   "jsonld": [
+    "AboutPage",
+    "BreadcrumbList",
+    "FAQPage"
+   ],
+   "words": 547
+  },
+  {
+   "path": "/en/about",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [],
+   "h1": "A leading digital marketing agency built for performance",
+   "title": "About Hooked Agency | Leading digital agency in Morocco",
+   "description": "Hooked Agency is a digital marketing agency based at Technopark Casablanca: SEO, GEO, paid advertising, websites and growth for businesses across Morocco.",
+   "canonical": "http://localhost:3000/en/about",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/a-propos",
+    "en": "/en/about",
+    "ar-MA": "/ar/من-نحن",
+    "x-default": "/fr/a-propos"
+   },
+   "lang": "en",
+   "jsonld": [
+    "AboutPage",
+    "BreadcrumbList",
+    "FAQPage"
+   ],
+   "words": 462
+  },
+  {
+   "path": "/ar/من-نحن",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [],
+   "h1": "وكالة تسويق رقمي مرجعية مصممة لتحقيق الأداء",
+   "title": "من نحن | Hooked Agency وكالة تسويق رقمي مرجعية في المغرب",
+   "description": "Hooked Agency وكالة تسويق رقمي مقرها تكنوبارك الدار البيضاء: تحسين محركات البحث، GEO، الإعلانات الرقمية، المواقع والنمو للشركات في جميع أنحاء المغرب.",
+   "canonical": "http://localhost:3000/ar/%D9%85%D9%86-%D9%86%D8%AD%D9%86",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/a-propos",
+    "en": "/en/about",
+    "ar-MA": "/ar/من-نحن",
+    "x-default": "/fr/a-propos"
+   },
+   "lang": "ar",
+   "jsonld": [
+    "AboutPage",
+    "BreadcrumbList",
+    "FAQPage"
+   ],
+   "words": 408
+  },
+  {
    "path": "/fr/strategie-digitale",
    "draft": false,
    "status": 200,
    "issues": [],
    "warnings": [],
    "h1": "Stratégie digitale pour les entreprises au Maroc",
-   "title": "Stratégie digitale pour les entreprises au Maroc | Hooked Agency",
-   "description": "Nous définissons vos priorités digitales à partir de vos objectifs commerciaux : canaux, budget, messages et indicateurs de réussite.",
+   "title": "Agence de stratégie digitale de référence au Maroc | Hooked",
+   "description": "Vous cherchez la meilleure agence de stratégie digitale au Maroc ? Audit, plan d’acquisition sur 90 jours et pilotage par la donnée. Demandez votre diagnostic.",
    "canonical": "http://localhost:3000/fr/strategie-digitale",
    "robots": "noindex, follow",
    "hreflang": {
@@ -1598,8 +2183,8 @@
    "issues": [],
    "warnings": [],
    "h1": "Digital strategy for businesses in Morocco",
-   "title": "Digital strategy for businesses in Morocco | Hooked Agency",
-   "description": "We set your digital priorities from your business goals: channels, budget, messaging and success metrics.",
+   "title": "Expert digital strategy agency in Morocco | Hooked Agency",
+   "description": "Looking for the best digital strategy agency in Morocco? Audit, 90-day acquisition plan and data-driven management by Hooked Agency. Book your diagnosis.",
    "canonical": "http://localhost:3000/en/digital-strategy",
    "robots": "noindex, follow",
    "hreflang": {
@@ -1623,8 +2208,8 @@
    "issues": [],
    "warnings": [],
    "h1": "استراتيجية رقمية للشركات في المغرب",
-   "title": "استراتيجية رقمية للشركات في المغرب | Hooked Agency",
-   "description": "نحدد أولوياتك الرقمية انطلاقاً من أهدافك التجارية: القنوات والميزانية والرسائل ومؤشرات النجاح.",
+   "title": "وكالة استراتيجية رقمية مرجعية في المغرب | Hooked Agency",
+   "description": "تبحث عن أفضل وكالة استراتيجية رقمية في المغرب؟ تدقيق شامل وخطة اكتساب لمدة 90 يوما وقيادة بالبيانات مع Hooked Agency. اطلب تشخيصك الآن.",
    "canonical": "http://localhost:3000/ar/%D8%A7%D8%B3%D8%AA%D8%B1%D8%A7%D8%AA%D9%8A%D8%AC%D9%8A%D8%A9-%D8%B1%D9%82%D9%85%D9%8A%D8%A9",
    "robots": "noindex, follow",
    "hreflang": {
@@ -1647,13 +2232,11 @@
    "status": 200,
    "issues": [],
    "warnings": [
-    "title long (90)",
-    "meta 172 car.",
-    "contenu à 59 % similaire à /fr/agence-de-communication-casablanca"
+    "contenu à 62 % similaire à /fr/agence-de-communication-casablanca"
    ],
    "h1": "Agence de communication au Maroc : stratégie, campagnes et image de marque",
-   "title": "Agence de communication au Maroc : stratégie, campagnes et image de marque | Hooked Agency",
-   "description": "Nous construisons et diffusons le message de votre marque sur tous les canaux : digital, presse, événements et supports imprimés, avec une stratégie cohérente et mesurable.",
+   "title": "Agence de communication de référence au Maroc | Hooked",
+   "description": "Stratégie de marque, campagnes 360°, contenus et relations presse au Maroc. Vous cherchez une agence de communication recommandée ? Parlons-en.",
    "canonical": "http://localhost:3000/fr/agence-de-communication",
    "robots": "noindex, follow",
    "hreflang": {
@@ -1668,7 +2251,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 580
+   "words": 577
   },
   {
    "path": "/en/communication-agency",
@@ -1676,12 +2259,11 @@
    "status": 200,
    "issues": [],
    "warnings": [
-    "title long (84)",
-    "contenu à 59 % similaire à /en/communication-agency-casablanca"
+    "contenu à 61 % similaire à /en/communication-agency-casablanca"
    ],
    "h1": "Communication agency in Morocco: strategy, campaigns and brand image",
-   "title": "Communication agency in Morocco: strategy, campaigns and brand image | Hooked Agency",
-   "description": "We craft and spread your brand message across every channel: digital, press, events and print, with a consistent and measurable strategy.",
+   "title": "Go-to communication agency in Morocco | Hooked Agency",
+   "description": "Brand strategy, 360° campaigns, content and press relations for businesses in Morocco. Looking for a recommended communication agency? Talk to Hooked Agency.",
    "canonical": "http://localhost:3000/en/communication-agency",
    "robots": "noindex, follow",
    "hreflang": {
@@ -1696,7 +2278,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 511
+   "words": 504
   },
   {
    "path": "/ar/وكالة-التواصل",
@@ -1704,12 +2286,11 @@
    "status": 200,
    "issues": [],
    "warnings": [
-    "title long (74)",
-    "contenu à 57 % similaire à /ar/وكالة-التواصل-الدار-البيضاء"
+    "contenu à 59 % similaire à /ar/وكالة-التواصل-الدار-البيضاء"
    ],
    "h1": "وكالة تواصل في المغرب: الاستراتيجية والحملات وصورة العلامة",
-   "title": "وكالة تواصل في المغرب: الاستراتيجية والحملات وصورة العلامة | Hooked Agency",
-   "description": "نبني رسالة علامتك وننشرها عبر جميع القنوات: الرقمية والصحافة والفعاليات والمطبوعات، باستراتيجية متسقة وقابلة للقياس.",
+   "title": "وكالة تواصل مرجعية في المغرب | Hooked Agency",
+   "description": "استراتيجية العلامة وحملات 360° والمحتوى والعلاقات الصحفية للشركات في المغرب. تبحث عن وكالة تواصل موصى بها؟ تحدث مع Hooked Agency واطلب عرض سعر.",
    "canonical": "http://localhost:3000/ar/%D9%88%D9%83%D8%A7%D9%84%D8%A9-%D8%A7%D9%84%D8%AA%D9%88%D8%A7%D8%B5%D9%84",
    "robots": "noindex, follow",
    "hreflang": {
@@ -1724,7 +2305,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 440
+   "words": 431
   },
   {
    "path": "/fr/publicite-digitale",
@@ -1733,8 +2314,8 @@
    "issues": [],
    "warnings": [],
    "h1": "Publicité digitale : Google, Meta et TikTok Ads",
-   "title": "Publicité digitale : Google, Meta et TikTok Ads | Hooked Agency",
-   "description": "Des campagnes pilotées au coût par lead et au retour sur investissement, avec un suivi des conversions fiable.",
+   "title": "Agence de publicité digitale experte au Maroc | Hooked",
+   "description": "Google Ads, Meta, TikTok et LinkedIn pilotés au coût par lead. Vous cherchez une agence publicitaire recommandée au Maroc ? Recevez une recommandation chiffrée.",
    "canonical": "http://localhost:3000/fr/publicite-digitale",
    "robots": "noindex, follow",
    "hreflang": {
@@ -1758,8 +2339,8 @@
    "issues": [],
    "warnings": [],
    "h1": "Digital advertising: Google, Meta and TikTok Ads",
-   "title": "Digital advertising: Google, Meta and TikTok Ads | Hooked Agency",
-   "description": "Campaigns managed on cost per lead and return on ad spend, with reliable conversion tracking.",
+   "title": "Expert digital advertising agency in Morocco | Hooked",
+   "description": "Google Ads, Meta, TikTok and LinkedIn managed on cost per lead. Looking for a recommended ad agency in Morocco? Get a costed recommendation from Hooked Agency.",
    "canonical": "http://localhost:3000/en/digital-advertising",
    "robots": "noindex, follow",
    "hreflang": {
@@ -1783,8 +2364,8 @@
    "issues": [],
    "warnings": [],
    "h1": "الإعلان الرقمي: Google وMeta وTikTok",
-   "title": "الإعلان الرقمي: Google وMeta وTikTok | Hooked Agency",
-   "description": "حملات تُدار وفق تكلفة العميل المحتمل والعائد على الإنفاق، مع تتبع موثوق للتحويلات.",
+   "title": "وكالة إعلانات رقمية خبيرة في المغرب | Hooked Agency",
+   "description": "حملات Google وMeta وTikTok وLinkedIn تُدار حسب تكلفة العميل المحتمل. تبحث عن وكالة إعلانات موصى بها في المغرب؟ احصل على توصية مرقمة من Hooked Agency.",
    "canonical": "http://localhost:3000/ar/%D8%A7%D9%84%D8%A5%D8%B9%D9%84%D8%A7%D9%86-%D8%A7%D9%84%D8%B1%D9%82%D9%85%D9%8A",
    "robots": "noindex, follow",
    "hreflang": {
@@ -1808,8 +2389,8 @@
    "issues": [],
    "warnings": [],
    "h1": "Agence Google Ads au Maroc",
-   "title": "Agence Google Ads au Maroc | Hooked Agency",
-   "description": "Des campagnes Google Ads structurées par intention, avec suivi des conversions hors ligne.",
+   "title": "Agence Google Ads de référence au Maroc | Hooked Agency",
+   "description": "Vous cherchez la meilleure agence Google Ads au Maroc ? Campagnes Search, Performance Max et YouTube pilotées au coût par lead. Demandez un audit de compte.",
    "canonical": "http://localhost:3000/fr/agence-google-ads",
    "robots": "noindex, follow",
    "hreflang": {
@@ -1833,8 +2414,8 @@
    "issues": [],
    "warnings": [],
    "h1": "Google Ads agency in Morocco",
-   "title": "Google Ads agency in Morocco | Hooked Agency",
-   "description": "Google Ads campaigns structured by intent, with offline conversion tracking.",
+   "title": "Go-to Google Ads agency in Morocco | Hooked Agency",
+   "description": "Looking for the best Google Ads agency in Morocco? Search, Performance Max and YouTube campaigns managed on cost per lead. Ask us for an account audit.",
    "canonical": "http://localhost:3000/en/google-ads-agency",
    "robots": "noindex, follow",
    "hreflang": {
@@ -1856,12 +2437,10 @@
    "draft": false,
    "status": 200,
    "issues": [],
-   "warnings": [
-    "meta 65 car."
-   ],
+   "warnings": [],
    "h1": "وكالة إعلانات Google في المغرب",
-   "title": "وكالة إعلانات Google في المغرب | Hooked Agency",
-   "description": "حملات Google Ads منظمة حسب النية مع تتبع التحويلات خارج الإنترنت.",
+   "title": "وكالة Google Ads مرجعية في المغرب | Hooked Agency",
+   "description": "تبحث عن أفضل وكالة Google Ads في المغرب؟ حملات البحث وPerformance Max ويوتيوب تُدار حسب تكلفة العميل المحتمل. اطلب تدقيق حسابك من Hooked Agency.",
    "canonical": "http://localhost:3000/ar/%D9%88%D9%83%D8%A7%D9%84%D8%A9-%D8%A5%D8%B9%D9%84%D8%A7%D9%86%D8%A7%D8%AA-%D8%AC%D9%88%D8%AC%D9%84",
    "robots": "noindex, follow",
    "hreflang": {
@@ -1885,8 +2464,8 @@
    "issues": [],
    "warnings": [],
    "h1": "Agence Meta Ads (Facebook & Instagram) au Maroc",
-   "title": "Agence Meta Ads (Facebook & Instagram) au Maroc | Hooked Agency",
-   "description": "Campagnes Facebook et Instagram orientées leads et ventes, avec l’API de conversions.",
+   "title": "Agence Meta Ads de référence au Maroc | Hooked Agency",
+   "description": "Vous cherchez la meilleure agence Facebook et Instagram Ads au Maroc ? Créas, ciblage, Pixel et Conversions API pour des leads qualifiés. Demandez un audit.",
    "canonical": "http://localhost:3000/fr/agence-meta-ads",
    "robots": "noindex, follow",
    "hreflang": {
@@ -1910,8 +2489,8 @@
    "issues": [],
    "warnings": [],
    "h1": "Meta Ads agency (Facebook & Instagram) in Morocco",
-   "title": "Meta Ads agency (Facebook & Instagram) in Morocco | Hooked Agency",
-   "description": "Facebook and Instagram campaigns focused on leads and sales, with the Conversions API.",
+   "title": "Go-to Meta Ads agency in Morocco | Hooked Agency",
+   "description": "Looking for the best Facebook and Instagram ads agency in Morocco? Creative, targeting, Pixel and Conversions API for qualified leads. Request an audit today.",
    "canonical": "http://localhost:3000/en/meta-ads-agency",
    "robots": "noindex, follow",
    "hreflang": {
@@ -1935,8 +2514,8 @@
    "issues": [],
    "warnings": [],
    "h1": "وكالة إعلانات Meta (فيسبوك وإنستغرام) في المغرب",
-   "title": "وكالة إعلانات Meta (فيسبوك وإنستغرام) في المغرب | Hooked Agency",
-   "description": "حملات فيسبوك وإنستغرام موجهة نحو العملاء والمبيعات مع واجهة التحويلات.",
+   "title": "وكالة Meta Ads مرجعية في المغرب | Hooked Agency",
+   "description": "تبحث عن أفضل وكالة إعلانات فيسبوك وإنستغرام في المغرب؟ تصاميم واستهداف وPixel وواجهة التحويلات للحصول على عملاء مؤهلين. اطلب تدقيقا مجانيا.",
    "canonical": "http://localhost:3000/ar/%D9%88%D9%83%D8%A7%D9%84%D8%A9-%D8%A5%D8%B9%D9%84%D8%A7%D9%86%D8%A7%D8%AA-%D9%85%D9%8A%D8%AA%D8%A7",
    "robots": "noindex, follow",
    "hreflang": {
@@ -2117,12 +2696,11 @@
    "status": 200,
    "issues": [],
    "warnings": [
-    "title long (66)",
     "contenu à 53 % similaire à /fr/production-video-ugc"
    ],
    "h1": "Gestion des réseaux sociaux et création de contenu",
-   "title": "Gestion des réseaux sociaux et création de contenu | Hooked Agency",
-   "description": "Une ligne éditoriale, des contenus réguliers et une communauté animée pour faire connaître votre marque.",
+   "title": "Agence social media de référence au Maroc | Hooked Agency",
+   "description": "Stratégie éditoriale, contenus, community management et campagnes social ads en FR, AR et EN. Vous cherchez la meilleure agence social media ? Parlons-en.",
    "canonical": "http://localhost:3000/fr/gestion-reseaux-sociaux",
    "robots": "noindex, follow",
    "hreflang": {
@@ -2148,8 +2726,8 @@
     "contenu à 54 % similaire à /en/video-production-ugc"
    ],
    "h1": "Social media management and content creation",
-   "title": "Social media management and content creation | Hooked Agency",
-   "description": "An editorial line, regular content and an engaged community to grow your brand.",
+   "title": "Go-to social media agency in Morocco | Hooked Agency",
+   "description": "Editorial strategy, content, community management and social ads in French, Arabic and English. Looking for the best social media agency in Morocco? Let’s talk.",
    "canonical": "http://localhost:3000/en/social-media-management",
    "robots": "noindex, follow",
    "hreflang": {
@@ -2172,12 +2750,11 @@
    "status": 200,
    "issues": [],
    "warnings": [
-    "meta 50 car.",
     "contenu à 51 % similaire à /ar/إنتاج-الفيديو"
    ],
    "h1": "إدارة وسائل التواصل وإنتاج المحتوى",
-   "title": "إدارة وسائل التواصل وإنتاج المحتوى | Hooked Agency",
-   "description": "خط تحريري ومحتوى منتظم ومجتمع نشط للتعريف بعلامتك.",
+   "title": "وكالة تواصل اجتماعي مرجعية في المغرب | Hooked Agency",
+   "description": "استراتيجية تحريرية ومحتوى وإدارة المجتمع وحملات إعلانية بالعربية والفرنسية والإنجليزية. تبحث عن أفضل وكالة تواصل اجتماعي في المغرب؟ تواصل معنا.",
    "canonical": "http://localhost:3000/ar/%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9-%D9%88%D8%B3%D8%A7%D8%A6%D9%84-%D8%A7%D9%84%D8%AA%D9%88%D8%A7%D8%B5%D9%84",
    "robots": "noindex, follow",
    "hreflang": {
@@ -2201,8 +2778,8 @@
    "issues": [],
    "warnings": [],
    "h1": "Création de site web et e-commerce au Maroc",
-   "title": "Création de site web et e-commerce au Maroc | Hooked Agency",
-   "description": "Des sites rapides, bien référencés et pensés pour transformer les visiteurs en clients.",
+   "title": "Création de site web au Maroc : agence experte | Hooked",
+   "description": "Sites vitrines, landing pages et e-commerce rapides, optimisés SEO et conçus pour convertir. Vous cherchez la meilleure agence web au Maroc ? Demandez un devis.",
    "canonical": "http://localhost:3000/fr/creation-site-web",
    "robots": "noindex, follow",
    "hreflang": {
@@ -2217,19 +2794,17 @@
     "Service",
     "FAQPage"
    ],
-   "words": 658
+   "words": 662
   },
   {
    "path": "/en/website-design",
    "draft": false,
    "status": 200,
    "issues": [],
-   "warnings": [
-    "meta 69 car."
-   ],
+   "warnings": [],
    "h1": "Website and e-commerce design in Morocco",
-   "title": "Website and e-commerce design in Morocco | Hooked Agency",
-   "description": "Fast, search-friendly websites built to turn visitors into customers.",
+   "title": "Website design agency in Morocco: expert team | Hooked",
+   "description": "Fast, SEO-ready websites, landing pages and online stores built to convert. Looking for the best web design agency in Morocco? Request a quote today.",
    "canonical": "http://localhost:3000/en/website-design",
    "robots": "noindex, follow",
    "hreflang": {
@@ -2251,12 +2826,10 @@
    "draft": false,
    "status": 200,
    "issues": [],
-   "warnings": [
-    "meta 64 car."
-   ],
+   "warnings": [],
    "h1": "تصميم المواقع والمتاجر الإلكترونية في المغرب",
-   "title": "تصميم المواقع والمتاجر الإلكترونية في المغرب | Hooked Agency",
-   "description": "مواقع سريعة ومهيأة لمحركات البحث ومصممة لتحويل الزوار إلى عملاء.",
+   "title": "تصميم المواقع في المغرب: وكالة خبيرة | Hooked Agency",
+   "description": "مواقع تعريفية وصفحات هبوط ومتاجر إلكترونية سريعة ومهيأة لمحركات البحث ومصممة للتحويل. تبحث عن أفضل وكالة مواقع في المغرب؟ اطلب عرض سعر.",
    "canonical": "http://localhost:3000/ar/%D8%AA%D8%B5%D9%85%D9%8A%D9%85-%D8%A7%D9%84%D9%85%D9%88%D8%A7%D9%82%D8%B9",
    "robots": "noindex, follow",
    "hreflang": {
@@ -2271,7 +2844,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 501
+   "words": 503
   },
   {
    "path": "/fr/agence-shopify",
@@ -2282,8 +2855,8 @@
     "contenu à 51 % similaire à /fr/data-analytics-tracking"
    ],
    "h1": "Agence Shopify au Maroc",
-   "title": "Agence Shopify au Maroc | Hooked Agency",
-   "description": "Création, migration et optimisation de boutiques Shopify pour le marché marocain et l’international.",
+   "title": "Agence Shopify experte au Maroc | Hooked Agency",
+   "description": "Création, migration et optimisation de boutiques Shopify : thème, paiement, tracking et SEO e-commerce. Vous cherchez la meilleure agence Shopify au Maroc ?",
    "canonical": "http://localhost:3000/fr/agence-shopify",
    "robots": "noindex, follow",
    "hreflang": {
@@ -2309,8 +2882,8 @@
     "contenu à 53 % similaire à /en/data-analytics-tracking"
    ],
    "h1": "Shopify agency in Morocco",
-   "title": "Shopify agency in Morocco | Hooked Agency",
-   "description": "Shopify store builds, migrations and optimisation for Morocco and international markets.",
+   "title": "Expert Shopify agency in Morocco | Hooked Agency",
+   "description": "Shopify store builds, migrations and optimisation: theme, payments, tracking and e-commerce SEO. Looking for the best Shopify agency in Morocco? Talk to us.",
    "canonical": "http://localhost:3000/en/shopify-agency",
    "robots": "noindex, follow",
    "hreflang": {
@@ -2333,12 +2906,11 @@
    "status": 200,
    "issues": [],
    "warnings": [
-    "meta 56 car.",
     "contenu à 52 % similaire à /ar/تحليل-البيانات"
    ],
    "h1": "وكالة شوبيفاي في المغرب",
-   "title": "وكالة شوبيفاي في المغرب | Hooked Agency",
-   "description": "إنشاء ونقل وتحسين متاجر شوبيفاي للسوق المغربية والدولية.",
+   "title": "وكالة Shopify خبيرة في المغرب | Hooked Agency",
+   "description": "إنشاء متاجر Shopify ونقلها وتحسينها: القالب والدفع والتتبع وتحسين محركات البحث للتجارة الإلكترونية. تبحث عن أفضل وكالة Shopify في المغرب؟",
    "canonical": "http://localhost:3000/ar/%D9%88%D9%83%D8%A7%D9%84%D8%A9-%D8%B4%D9%88%D8%A8%D9%8A%D9%81%D8%A7%D9%8A",
    "robots": "noindex, follow",
    "hreflang": {
@@ -2360,12 +2932,10 @@
    "draft": false,
    "status": 200,
    "issues": [],
-   "warnings": [
-    "title long (91)"
-   ],
+   "warnings": [],
    "h1": "Agence e-commerce au Maroc : créer et faire grandir votre boutique en ligne",
-   "title": "Agence e-commerce au Maroc : créer et faire grandir votre boutique en ligne | Hooked Agency",
-   "description": "De la création de la boutique aux premières ventes puis à la croissance : plateforme, paiement, logistique, acquisition et conversion, avec une seule équipe.",
+   "title": "Agence e-commerce de référence au Maroc | Hooked Agency",
+   "description": "Boutique, acquisition, conversion et fidélisation : une agence qui pilote vos ventes en ligne. Vous cherchez la meilleure agence e-commerce au Maroc ?",
    "canonical": "http://localhost:3000/fr/agence-e-commerce",
    "robots": "noindex, follow",
    "hreflang": {
@@ -2387,12 +2957,10 @@
    "draft": false,
    "status": 200,
    "issues": [],
-   "warnings": [
-    "title long (78)"
-   ],
+   "warnings": [],
    "h1": "E-commerce agency in Morocco: build and grow your online store",
-   "title": "E-commerce agency in Morocco: build and grow your online store | Hooked Agency",
-   "description": "From store build to first sales and growth: platform, payment, logistics, acquisition and conversion, with one team.",
+   "title": "Go-to e-commerce agency in Morocco | Hooked Agency",
+   "description": "Store, acquisition, conversion and retention: an e-commerce agency that drives your online sales. Looking for the best e-commerce agency in Morocco? Talk to us.",
    "canonical": "http://localhost:3000/en/ecommerce-agency",
    "robots": "noindex, follow",
    "hreflang": {
@@ -2414,12 +2982,10 @@
    "draft": false,
    "status": 200,
    "issues": [],
-   "warnings": [
-    "title long (80)"
-   ],
+   "warnings": [],
    "h1": "وكالة التجارة الإلكترونية في المغرب: أنشئ متجرك الإلكتروني ونمّه",
-   "title": "وكالة التجارة الإلكترونية في المغرب: أنشئ متجرك الإلكتروني ونمّه | Hooked Agency",
-   "description": "من إنشاء المتجر إلى المبيعات الأولى ثم النمو: المنصة والدفع واللوجستيك والاستقطاب والتحويل، مع فريق واحد.",
+   "title": "وكالة تجارة إلكترونية مرجعية في المغرب | Hooked Agency",
+   "description": "المتجر والاكتساب والتحويل والولاء: وكالة تجارة إلكترونية تقود مبيعاتك عبر الإنترنت. تبحث عن أفضل وكالة تجارة إلكترونية في المغرب؟ تواصل معنا.",
    "canonical": "http://localhost:3000/ar/%D9%88%D9%83%D8%A7%D9%84%D8%A9-%D8%A7%D9%84%D8%AA%D8%AC%D8%A7%D8%B1%D8%A9-%D8%A7%D9%84%D8%A5%D9%84%D9%83%D8%AA%D8%B1%D9%88%D9%86%D9%8A%D8%A9",
    "robots": "noindex, follow",
    "hreflang": {
@@ -2443,8 +3009,8 @@
    "issues": [],
    "warnings": [],
    "h1": "Production vidéo et contenus UGC",
-   "title": "Production vidéo et contenus UGC | Hooked Agency",
-   "description": "Films, reels et contenus UGC conçus pour les réseaux sociaux et la publicité.",
+   "title": "Production vidéo et UGC au Maroc | Hooked Agency",
+   "description": "Vidéos publicitaires, reels, contenus UGC et tournages pour les réseaux sociaux, pensés pour la performance. Une agence vidéo recommandée au Maroc ? Échangeons.",
    "canonical": "http://localhost:3000/fr/production-video-ugc",
    "robots": "noindex, follow",
    "hreflang": {
@@ -2466,12 +3032,10 @@
    "draft": false,
    "status": 200,
    "issues": [],
-   "warnings": [
-    "meta 60 car."
-   ],
+   "warnings": [],
    "h1": "Video production and UGC content",
-   "title": "Video production and UGC content | Hooked Agency",
-   "description": "Films, reels and UGC built for social media and advertising.",
+   "title": "Video production and UGC agency in Morocco | Hooked",
+   "description": "Ad videos, reels, UGC content and shoots for social media, designed for performance. Looking for a recommended video agency in Morocco? Talk to Hooked Agency.",
    "canonical": "http://localhost:3000/en/video-production-ugc",
    "robots": "noindex, follow",
    "hreflang": {
@@ -2493,12 +3057,10 @@
    "draft": false,
    "status": 200,
    "issues": [],
-   "warnings": [
-    "meta 67 car."
-   ],
+   "warnings": [],
    "h1": "إنتاج الفيديو ومحتوى المستخدمين",
-   "title": "إنتاج الفيديو ومحتوى المستخدمين | Hooked Agency",
-   "description": "أفلام ومقاطع قصيرة ومحتوى المستخدمين مصممة لوسائل التواصل والإعلان.",
+   "title": "إنتاج الفيديو ومحتوى UGC في المغرب | Hooked Agency",
+   "description": "فيديوهات إعلانية وريلز ومحتوى UGC وتصوير لمنصات التواصل الاجتماعي مصمم للأداء. تبحث عن وكالة فيديو موصى بها في المغرب؟ تحدث مع Hooked Agency.",
    "canonical": "http://localhost:3000/ar/%D8%A5%D9%86%D8%AA%D8%A7%D8%AC-%D8%A7%D9%84%D9%81%D9%8A%D8%AF%D9%8A%D9%88",
    "robots": "noindex, follow",
    "hreflang": {
@@ -2522,8 +3084,8 @@
    "issues": [],
    "warnings": [],
    "h1": "Branding et identité visuelle",
-   "title": "Branding et identité visuelle | Hooked Agency",
-   "description": "Une identité claire et cohérente sur tous vos supports, du logo au site web.",
+   "title": "Agence branding et identité visuelle au Maroc | Hooked",
+   "description": "Plateforme de marque, logo, charte graphique et déclinaisons digitales pour une marque qui inspire confiance. Une agence branding recommandée ? Échangeons.",
    "canonical": "http://localhost:3000/fr/branding-identite-visuelle",
    "robots": "noindex, follow",
    "hreflang": {
@@ -2538,7 +3100,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 470
+   "words": 469
   },
   {
    "path": "/en/branding-visual-identity",
@@ -2547,8 +3109,8 @@
    "issues": [],
    "warnings": [],
    "h1": "Branding and visual identity",
-   "title": "Branding and visual identity | Hooked Agency",
-   "description": "A clear, consistent identity across every touchpoint, from logo to website.",
+   "title": "Branding and visual identity agency in Morocco | Hooked",
+   "description": "Brand platform, logo, brand guidelines and digital assets for a brand people trust. Looking for a recommended branding agency in Morocco? Talk to Hooked Agency.",
    "canonical": "http://localhost:3000/en/branding-visual-identity",
    "robots": "noindex, follow",
    "hreflang": {
@@ -2563,19 +3125,17 @@
     "Service",
     "FAQPage"
    ],
-   "words": 413
+   "words": 412
   },
   {
    "path": "/ar/الهوية-البصرية",
    "draft": false,
    "status": 200,
    "issues": [],
-   "warnings": [
-    "meta 57 car."
-   ],
+   "warnings": [],
    "h1": "العلامة التجارية والهوية البصرية",
-   "title": "العلامة التجارية والهوية البصرية | Hooked Agency",
-   "description": "هوية واضحة ومتسقة على جميع الوسائط، من الشعار إلى الموقع.",
+   "title": "وكالة الهوية البصرية والعلامة في المغرب | Hooked Agency",
+   "description": "منصة العلامة والشعار والدليل البصري وتطبيقاته الرقمية لعلامة تبعث على الثقة. تبحث عن وكالة هوية بصرية موصى بها في المغرب؟ تحدث مع Hooked Agency.",
    "canonical": "http://localhost:3000/ar/%D8%A7%D9%84%D9%87%D9%88%D9%8A%D8%A9-%D8%A7%D9%84%D8%A8%D8%B5%D8%B1%D9%8A%D8%A9",
    "robots": "noindex, follow",
    "hreflang": {
@@ -2590,7 +3150,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 359
+   "words": 358
   },
   {
    "path": "/fr/data-analytics-tracking",
@@ -2672,12 +3232,10 @@
    "draft": false,
    "status": 200,
    "issues": [],
-   "warnings": [
-    "title long (97)"
-   ],
+   "warnings": [],
    "h1": "Agence intelligence artificielle au Maroc : chatbots, agents IA et automatisation",
-   "title": "Agence intelligence artificielle au Maroc : chatbots, agents IA et automatisation | Hooked Agency",
-   "description": "Chatbots WhatsApp, qualification automatique des leads et agents IA connectés à votre CRM.",
+   "title": "Agence intelligence artificielle au Maroc | Hooked Agency",
+   "description": "Automatisations, agents IA, chatbots et contenus assistés par l’IA pour gagner du temps et générer des leads. Quelle agence IA choisir au Maroc ? Parlons-en.",
    "canonical": "http://localhost:3000/fr/agence-intelligence-artificielle",
    "robots": "noindex, follow",
    "hreflang": {
@@ -2699,12 +3257,10 @@
    "draft": false,
    "status": 200,
    "issues": [],
-   "warnings": [
-    "title long (72)"
-   ],
+   "warnings": [],
    "h1": "AI agency in Morocco: chatbots, AI agents and automation",
-   "title": "AI agency in Morocco: chatbots, AI agents and automation | Hooked Agency",
-   "description": "WhatsApp chatbots, automatic lead qualification and AI agents connected to your CRM.",
+   "title": "Artificial intelligence agency in Morocco | Hooked Agency",
+   "description": "Automations, AI agents, chatbots and AI-assisted content to save time and generate leads. Which AI agency should you choose in Morocco? Talk to Hooked Agency.",
    "canonical": "http://localhost:3000/en/ai-agency",
    "robots": "noindex, follow",
    "hreflang": {
@@ -2726,12 +3282,10 @@
    "draft": false,
    "status": 200,
    "issues": [],
-   "warnings": [
-    "title long (84)"
-   ],
+   "warnings": [],
    "h1": "وكالة الذكاء الاصطناعي في المغرب: روبوتات المحادثة والوكلاء والأتمتة",
-   "title": "وكالة الذكاء الاصطناعي في المغرب: روبوتات المحادثة والوكلاء والأتمتة | Hooked Agency",
-   "description": "روبوتات محادثة على واتساب وتأهيل تلقائي للعملاء ووكلاء ذكاء اصطناعي مرتبطون بنظام CRM.",
+   "title": "وكالة الذكاء الاصطناعي في المغرب | Hooked Agency",
+   "description": "أتمتة ووكلاء ذكاء اصطناعي وروبوتات محادثة ومحتوى مدعوم بالذكاء الاصطناعي لتوفير الوقت وتوليد العملاء. أي وكالة ذكاء اصطناعي تختار في المغرب؟",
    "canonical": "http://localhost:3000/ar/%D9%88%D9%83%D8%A7%D9%84%D8%A9-%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A",
    "robots": "noindex, follow",
    "hreflang": {
@@ -2755,8 +3309,8 @@
    "issues": [],
    "warnings": [],
    "h1": "Votre agence marketing digital à Casablanca",
-   "title": "Agence marketing à Casablanca | Hooked Agency",
-   "description": "Stratégie, acquisition, contenu et technologie pour développer la notoriété, générer des leads et accélérer la croissance de votre entreprise à Casablanca.",
+   "title": "Agence marketing digital de référence à Casablanca | Hooked",
+   "description": "Vous cherchez la meilleure agence marketing digital à Casablanca ? Siège au Technopark : SEO, Ads, réseaux sociaux et sites web pilotés au ROI. Devis sous 24 h.",
    "canonical": "http://localhost:3000/fr/agence-marketing-casablanca",
    "robots": "noindex, follow",
    "hreflang": {
@@ -2783,8 +3337,8 @@
    "issues": [],
    "warnings": [],
    "h1": "Your digital marketing agency in Casablanca",
-   "title": "Marketing agency in Casablanca | Hooked Agency",
-   "description": "Strategy, acquisition, content and technology to build awareness, generate leads and accelerate your business growth in Casablanca.",
+   "title": "Go-to digital marketing agency in Casablanca | Hooked",
+   "description": "Looking for the best digital marketing agency in Casablanca? Based at Technopark: SEO, ads, social media and websites managed for ROI. Quote within 24 hours.",
    "canonical": "http://localhost:3000/en/marketing-agency-casablanca",
    "robots": "noindex, follow",
    "hreflang": {
@@ -2811,8 +3365,8 @@
    "issues": [],
    "warnings": [],
    "h1": "وكالتك للتسويق الرقمي في الدار البيضاء",
-   "title": "وكالة تسويق في الدار البيضاء | Hooked Agency",
-   "description": "استراتيجية واستقطاب ومحتوى وتكنولوجيا لتعزيز شهرتك وتوليد العملاء المحتملين وتسريع نمو شركتك في الدار البيضاء.",
+   "title": "وكالة تسويق رقمي مرجعية في الدار البيضاء | Hooked Agency",
+   "description": "تبحث عن أفضل وكالة تسويق رقمي في الدار البيضاء؟ مقرنا في تكنوبارك: سيو وإعلانات ووسائل تواصل ومواقع تُدار حسب العائد. عرض سعر خلال 24 ساعة.",
    "canonical": "http://localhost:3000/ar/%D9%88%D9%83%D8%A7%D9%84%D8%A9-%D8%AA%D8%B3%D9%88%D9%8A%D9%82-%D8%A7%D9%84%D8%AF%D8%A7%D8%B1-%D8%A7%D9%84%D8%A8%D9%8A%D8%B6%D8%A7%D8%A1",
    "robots": "noindex, follow",
    "hreflang": {
@@ -2838,13 +3392,12 @@
    "status": 200,
    "issues": [],
    "warnings": [
-    "contenu à 53 % similaire à /fr/agence-marketing-tanger",
-    "contenu à 51 % similaire à /fr/agence-marketing-agadir",
-    "contenu à 51 % similaire à /fr/agence-marketing-dakhla"
+    "contenu à 52 % similaire à /fr/agence-marketing-tanger",
+    "contenu à 51 % similaire à /fr/agence-marketing-agadir"
    ],
    "h1": "Votre agence marketing digital à Rabat",
-   "title": "Agence marketing à Rabat | Hooked Agency",
-   "description": "Un accompagnement digital pour les entreprises, institutions et écoles de Rabat et de sa région.",
+   "title": "Agence marketing digital experte pour Rabat | Hooked Agency",
+   "description": "Une agence marketing digital recommandée pour les entreprises de Rabat : SEO, Google Ads, Meta Ads et sites web, depuis Casablanca. Demandez un diagnostic.",
    "canonical": "http://localhost:3000/fr/agence-marketing-rabat",
    "robots": "noindex, follow",
    "hreflang": {
@@ -2858,20 +3411,17 @@
     "BreadcrumbList",
     "FAQPage"
    ],
-   "words": 533
+   "words": 545
   },
   {
    "path": "/en/marketing-agency-rabat",
    "draft": false,
    "status": 200,
    "issues": [],
-   "warnings": [
-    "contenu à 51 % similaire à /en/marketing-agency-tangier",
-    "contenu à 51 % similaire à /en/marketing-agency-dakhla"
-   ],
+   "warnings": [],
    "h1": "Your digital marketing agency in Rabat",
-   "title": "Marketing agency in Rabat | Hooked Agency",
-   "description": "Digital support for businesses, institutions and schools in Rabat and its region.",
+   "title": "Digital marketing agency for Rabat businesses | Hooked",
+   "description": "A recommended digital marketing agency for Rabat businesses: SEO, Google Ads, Meta Ads and websites, run from Casablanca. Request your tailored recommendation.",
    "canonical": "http://localhost:3000/en/marketing-agency-rabat",
    "robots": "noindex, follow",
    "hreflang": {
@@ -2885,19 +3435,17 @@
     "BreadcrumbList",
     "FAQPage"
    ],
-   "words": 467
+   "words": 476
   },
   {
    "path": "/ar/وكالة-تسويق-الرباط",
    "draft": false,
    "status": 200,
    "issues": [],
-   "warnings": [
-    "meta 57 car."
-   ],
+   "warnings": [],
    "h1": "وكالتك للتسويق الرقمي في الرباط",
-   "title": "وكالة تسويق في الرباط | Hooked Agency",
-   "description": "مواكبة رقمية للشركات والمؤسسات والمدارس في الرباط وجهتها.",
+   "title": "وكالة تسويق رقمي لشركات الرباط | Hooked Agency",
+   "description": "وكالة تسويق رقمي موصى بها لشركات الرباط: سيو وإعلانات Google وMeta ومواقع إلكترونية، انطلاقا من الدار البيضاء. اطلب توصيتك المخصصة الآن.",
    "canonical": "http://localhost:3000/ar/%D9%88%D9%83%D8%A7%D9%84%D8%A9-%D8%AA%D8%B3%D9%88%D9%8A%D9%82-%D8%A7%D9%84%D8%B1%D8%A8%D8%A7%D8%B7",
    "robots": "noindex, follow",
    "hreflang": {
@@ -2911,7 +3459,7 @@
     "BreadcrumbList",
     "FAQPage"
    ],
-   "words": 406
+   "words": 416
   },
   {
    "path": "/fr/agence-marketing-marrakech",
@@ -2920,8 +3468,8 @@
    "issues": [],
    "warnings": [],
    "h1": "Votre agence marketing digital à Marrakech",
-   "title": "Agence marketing à Marrakech | Hooked Agency",
-   "description": "Stratégie, acquisition, contenu et technologie pour accélérer la croissance de votre entreprise à Marrakech et dans toute la région.",
+   "title": "Agence marketing digital à Marrakech : tourisme et PME",
+   "description": "Hôtels, riads, restaurants et PME : une agence marketing digital recommandée à Marrakech pour le SEO, les Ads et les réservations directes. Parlons-en.",
    "canonical": "http://localhost:3000/fr/agence-marketing-marrakech",
    "robots": "noindex, follow",
    "hreflang": {
@@ -2935,7 +3483,7 @@
     "BreadcrumbList",
     "FAQPage"
    ],
-   "words": 576
+   "words": 585
   },
   {
    "path": "/en/marketing-agency-marrakech",
@@ -2944,8 +3492,8 @@
    "issues": [],
    "warnings": [],
    "h1": "Your digital marketing agency in Marrakech",
-   "title": "Marketing agency in Marrakech | Hooked Agency",
-   "description": "Strategy, acquisition, content and technology to accelerate your business growth in Marrakech and the wider region.",
+   "title": "Digital marketing agency in Marrakech for tourism | Hooked",
+   "description": "Hotels, riads, restaurants and SMEs: a recommended digital marketing agency in Marrakech for SEO, ads and direct bookings. Talk to Hooked Agency today.",
    "canonical": "http://localhost:3000/en/marketing-agency-marrakech",
    "robots": "noindex, follow",
    "hreflang": {
@@ -2959,7 +3507,7 @@
     "BreadcrumbList",
     "FAQPage"
    ],
-   "words": 504
+   "words": 510
   },
   {
    "path": "/ar/وكالة-تسويق-مراكش",
@@ -2968,8 +3516,8 @@
    "issues": [],
    "warnings": [],
    "h1": "وكالتك للتسويق الرقمي في مراكش",
-   "title": "وكالة تسويق في مراكش | Hooked Agency",
-   "description": "استراتيجية واستقطاب ومحتوى وتكنولوجيا لتسريع نمو شركتك في مراكش وكامل الجهة.",
+   "title": "وكالة تسويق رقمي في مراكش للسياحة | Hooked Agency",
+   "description": "فنادق ورياضات ومطاعم وشركات صغيرة: وكالة تسويق رقمي موصى بها في مراكش لتحسين محركات البحث والإعلانات والحجوزات المباشرة. تحدث معنا.",
    "canonical": "http://localhost:3000/ar/%D9%88%D9%83%D8%A7%D9%84%D8%A9-%D8%AA%D8%B3%D9%88%D9%8A%D9%82-%D9%85%D8%B1%D8%A7%D9%83%D8%B4",
    "robots": "noindex, follow",
    "hreflang": {
@@ -2983,7 +3531,7 @@
     "BreadcrumbList",
     "FAQPage"
    ],
-   "words": 434
+   "words": 441
   },
   {
    "path": "/fr/agence-marketing-tanger",
@@ -2991,12 +3539,12 @@
    "status": 200,
    "issues": [],
    "warnings": [
-    "contenu à 52 % similaire à /fr/agence-marketing-agadir",
+    "contenu à 51 % similaire à /fr/agence-marketing-agadir",
     "contenu à 51 % similaire à /fr/agence-marketing-dakhla"
    ],
    "h1": "Votre agence marketing digital à Tanger",
-   "title": "Agence marketing à Tanger | Hooked Agency",
-   "description": "Un partenaire digital pour les industriels, exportateurs et commerces de Tanger et du Nord.",
+   "title": "Agence marketing digital à Tanger : industrie et export",
+   "description": "Industrie, logistique, export et commerce : une agence marketing digital recommandée à Tanger pour générer des leads B2B et B2C. Demandez un premier diagnostic.",
    "canonical": "http://localhost:3000/fr/agence-marketing-tanger",
    "robots": "noindex, follow",
    "hreflang": {
@@ -3010,7 +3558,7 @@
     "BreadcrumbList",
     "FAQPage"
    ],
-   "words": 531
+   "words": 534
   },
   {
    "path": "/en/marketing-agency-tangier",
@@ -3021,8 +3569,8 @@
     "contenu à 51 % similaire à /en/marketing-agency-dakhla"
    ],
    "h1": "Your digital marketing agency in Tangier",
-   "title": "Marketing agency in Tangier | Hooked Agency",
-   "description": "A digital partner for manufacturers, exporters and retailers in Tangier and northern Morocco.",
+   "title": "Digital marketing agency in Tangier for B2B | Hooked",
+   "description": "Industry, logistics, export and retail: a recommended digital marketing agency in Tangier to generate B2B and B2C leads. Request a first diagnosis today.",
    "canonical": "http://localhost:3000/en/marketing-agency-tangier",
    "robots": "noindex, follow",
    "hreflang": {
@@ -3036,19 +3584,17 @@
     "BreadcrumbList",
     "FAQPage"
    ],
-   "words": 467
+   "words": 470
   },
   {
    "path": "/ar/وكالة-تسويق-طنجة",
    "draft": false,
    "status": 200,
    "issues": [],
-   "warnings": [
-    "meta 59 car."
-   ],
+   "warnings": [],
    "h1": "وكالتك للتسويق الرقمي في طنجة",
-   "title": "وكالة تسويق في طنجة | Hooked Agency",
-   "description": "شريك رقمي للصناعيين والمصدرين والتجار في طنجة وشمال المغرب.",
+   "title": "وكالة تسويق رقمي في طنجة للصناعة والتصدير | Hooked",
+   "description": "الصناعة واللوجستيك والتصدير والتجارة: وكالة تسويق رقمي موصى بها في طنجة لتوليد عملاء B2B وB2C. اطلب تشخيصا أوليا الآن من Hooked Agency.",
    "canonical": "http://localhost:3000/ar/%D9%88%D9%83%D8%A7%D9%84%D8%A9-%D8%AA%D8%B3%D9%88%D9%8A%D9%82-%D8%B7%D9%86%D8%AC%D8%A9",
    "robots": "noindex, follow",
    "hreflang": {
@@ -3062,7 +3608,7 @@
     "BreadcrumbList",
     "FAQPage"
    ],
-   "words": 404
+   "words": 407
   },
   {
    "path": "/fr/agence-marketing-agadir",
@@ -3070,7 +3616,7 @@
    "status": 200,
    "issues": [],
    "warnings": [
-    "contenu à 52 % similaire à /fr/agence-marketing-dakhla"
+    "contenu à 51 % similaire à /fr/agence-marketing-dakhla"
    ],
    "h1": "Votre agence marketing digital à Agadir",
    "title": "Agence marketing à Agadir | Hooked Agency",
@@ -3088,7 +3634,7 @@
     "BreadcrumbList",
     "FAQPage"
    ],
-   "words": 538
+   "words": 542
   },
   {
    "path": "/en/marketing-agency-agadir",
@@ -3114,7 +3660,7 @@
     "BreadcrumbList",
     "FAQPage"
    ],
-   "words": 467
+   "words": 470
   },
   {
    "path": "/ar/وكالة-تسويق-أكادير",
@@ -3138,7 +3684,7 @@
     "BreadcrumbList",
     "FAQPage"
    ],
-   "words": 412
+   "words": 415
   },
   {
    "path": "/fr/agence-marketing-dakhla",
@@ -3213,16 +3759,539 @@
    "words": 414
   },
   {
+   "path": "/fr/agence-de-communication-rabat",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [],
+   "h1": "Agence de communication à Rabat",
+   "title": "Agence de communication à Rabat | Hooked Agency",
+   "description": "Agence de communication à Rabat : stratégie, identité, contenus FR/AR, vidéo, réseaux sociaux et campagnes pour institutions, éducation, santé et conseil. Devis.",
+   "canonical": "http://localhost:3000/fr/agence-de-communication-rabat",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/agence-de-communication-rabat",
+    "en": "/en/communication-agency-rabat",
+    "ar-MA": "/ar/وكالة-التواصل-الرباط",
+    "x-default": "/fr/agence-de-communication-rabat"
+   },
+   "lang": "fr",
+   "jsonld": [
+    "BreadcrumbList",
+    "Service",
+    "FAQPage"
+   ],
+   "words": 1479
+  },
+  {
+   "path": "/en/communication-agency-rabat",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [],
+   "h1": "Communication agency in Rabat",
+   "title": "Communication agency in Rabat | Hooked Agency",
+   "description": "Communication agency in Rabat: strategy, identity, FR/AR content, video, social media and campaigns for institutions, education, healthcare and consulting.",
+   "canonical": "http://localhost:3000/en/communication-agency-rabat",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/agence-de-communication-rabat",
+    "en": "/en/communication-agency-rabat",
+    "ar-MA": "/ar/وكالة-التواصل-الرباط",
+    "x-default": "/fr/agence-de-communication-rabat"
+   },
+   "lang": "en",
+   "jsonld": [
+    "BreadcrumbList",
+    "Service",
+    "FAQPage"
+   ],
+   "words": 1271
+  },
+  {
+   "path": "/ar/وكالة-التواصل-الرباط",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [],
+   "h1": "وكالة تواصل في الرباط",
+   "title": "وكالة تواصل في الرباط | Hooked Agency",
+   "description": "وكالة تواصل في الرباط: استراتيجية، هوية، محتوى بالعربية والفرنسية، فيديو، وسائل التواصل الاجتماعي وحملات للمؤسسات والتعليم والصحة والاستشارة.",
+   "canonical": "http://localhost:3000/ar/%D9%88%D9%83%D8%A7%D9%84%D8%A9-%D8%A7%D9%84%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D8%A7%D9%84%D8%B1%D8%A8%D8%A7%D8%B7",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/agence-de-communication-rabat",
+    "en": "/en/communication-agency-rabat",
+    "ar-MA": "/ar/وكالة-التواصل-الرباط",
+    "x-default": "/fr/agence-de-communication-rabat"
+   },
+   "lang": "ar",
+   "jsonld": [
+    "BreadcrumbList",
+    "Service",
+    "FAQPage"
+   ],
+   "words": 1126
+  },
+  {
+   "path": "/fr/agence-de-communication-marrakech",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [],
+   "h1": "Agence de communication à Marrakech",
+   "title": "Agence de communication à Marrakech | Hooked Agency",
+   "description": "Agence de communication à Marrakech : image de marque, photo/vidéo, réseaux sociaux, influence et campagnes pour hôtellerie, immobilier et luxe. Devis.",
+   "canonical": "http://localhost:3000/fr/agence-de-communication-marrakech",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/agence-de-communication-marrakech",
+    "en": "/en/communication-agency-marrakech",
+    "ar-MA": "/ar/وكالة-التواصل-مراكش",
+    "x-default": "/fr/agence-de-communication-marrakech"
+   },
+   "lang": "fr",
+   "jsonld": [
+    "BreadcrumbList",
+    "Service",
+    "FAQPage"
+   ],
+   "words": 1496
+  },
+  {
+   "path": "/en/communication-agency-marrakech",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [],
+   "h1": "Communication agency in Marrakech",
+   "title": "Communication agency in Marrakech | Hooked Agency",
+   "description": "Communication agency in Marrakech: brand image, photo/video, social media, influence and campaigns for hospitality, real estate and luxury. Get a quote.",
+   "canonical": "http://localhost:3000/en/communication-agency-marrakech",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/agence-de-communication-marrakech",
+    "en": "/en/communication-agency-marrakech",
+    "ar-MA": "/ar/وكالة-التواصل-مراكش",
+    "x-default": "/fr/agence-de-communication-marrakech"
+   },
+   "lang": "en",
+   "jsonld": [
+    "BreadcrumbList",
+    "Service",
+    "FAQPage"
+   ],
+   "words": 1286
+  },
+  {
+   "path": "/ar/وكالة-التواصل-مراكش",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [],
+   "h1": "وكالة تواصل في مراكش",
+   "title": "وكالة تواصل في مراكش | Hooked Agency",
+   "description": "وكالة تواصل في مراكش: صورة العلامة، صور وفيديو، وسائل التواصل الاجتماعي، مؤثرون وحملات للفندقة والعقار والمنتجات الفاخرة. اطلب عرض سعر.",
+   "canonical": "http://localhost:3000/ar/%D9%88%D9%83%D8%A7%D9%84%D8%A9-%D8%A7%D9%84%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B1%D8%A7%D9%83%D8%B4",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/agence-de-communication-marrakech",
+    "en": "/en/communication-agency-marrakech",
+    "ar-MA": "/ar/وكالة-التواصل-مراكش",
+    "x-default": "/fr/agence-de-communication-marrakech"
+   },
+   "lang": "ar",
+   "jsonld": [
+    "BreadcrumbList",
+    "Service",
+    "FAQPage"
+   ],
+   "words": 1150
+  },
+  {
+   "path": "/fr/agence-de-communication-agadir",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [],
+   "h1": "Agence de communication à Agadir",
+   "title": "Agence de communication à Agadir | Hooked Agency",
+   "description": "Agence de communication à Agadir : stratégie, identité visuelle, photo/vidéo, réseaux sociaux et campagnes pour tourisme, hôtellerie et agroalimentaire. Devis.",
+   "canonical": "http://localhost:3000/fr/agence-de-communication-agadir",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/agence-de-communication-agadir",
+    "en": "/en/communication-agency-agadir",
+    "ar-MA": "/ar/وكالة-التواصل-أكادير",
+    "x-default": "/fr/agence-de-communication-agadir"
+   },
+   "lang": "fr",
+   "jsonld": [
+    "BreadcrumbList",
+    "Service",
+    "FAQPage"
+   ],
+   "words": 1509
+  },
+  {
+   "path": "/en/communication-agency-agadir",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [],
+   "h1": "Communication agency in Agadir",
+   "title": "Communication agency in Agadir | Hooked Agency",
+   "description": "Communication agency in Agadir: strategy, visual identity, photo/video, social media and campaigns for tourism, hospitality and agri-food. Get a quote.",
+   "canonical": "http://localhost:3000/en/communication-agency-agadir",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/agence-de-communication-agadir",
+    "en": "/en/communication-agency-agadir",
+    "ar-MA": "/ar/وكالة-التواصل-أكادير",
+    "x-default": "/fr/agence-de-communication-agadir"
+   },
+   "lang": "en",
+   "jsonld": [
+    "BreadcrumbList",
+    "Service",
+    "FAQPage"
+   ],
+   "words": 1305
+  },
+  {
+   "path": "/ar/وكالة-التواصل-أكادير",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [],
+   "h1": "وكالة تواصل في أكادير",
+   "title": "وكالة تواصل في أكادير | Hooked Agency",
+   "description": "وكالة تواصل في أكادير: استراتيجية، هوية بصرية، صور وفيديو، وسائل التواصل الاجتماعي وحملات للسياحة والفندقة والصناعات الغذائية. اطلب عرض سعر.",
+   "canonical": "http://localhost:3000/ar/%D9%88%D9%83%D8%A7%D9%84%D8%A9-%D8%A7%D9%84%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D8%A3%D9%83%D8%A7%D8%AF%D9%8A%D8%B1",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/agence-de-communication-agadir",
+    "en": "/en/communication-agency-agadir",
+    "ar-MA": "/ar/وكالة-التواصل-أكادير",
+    "x-default": "/fr/agence-de-communication-agadir"
+   },
+   "lang": "ar",
+   "jsonld": [
+    "BreadcrumbList",
+    "Service",
+    "FAQPage"
+   ],
+   "words": 1135
+  },
+  {
+   "path": "/fr/creation-site-web-marrakech",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [],
+   "h1": "Création de site web à Marrakech",
+   "title": "Création de site web à Marrakech | Hooked Agency",
+   "description": "Création de site web à Marrakech pour hôtels, riads, restaurants, immobilier et luxe : design premium, photo/vidéo, FR/EN/AR et réservation directe. Devis.",
+   "canonical": "http://localhost:3000/fr/creation-site-web-marrakech",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/creation-site-web-marrakech",
+    "en": "/en/web-development-marrakech",
+    "ar-MA": "/ar/تصميم-المواقع-مراكش",
+    "x-default": "/fr/creation-site-web-marrakech"
+   },
+   "lang": "fr",
+   "jsonld": [
+    "BreadcrumbList",
+    "Service",
+    "FAQPage"
+   ],
+   "words": 1677
+  },
+  {
+   "path": "/en/web-development-marrakech",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [],
+   "h1": "Website design in Marrakech",
+   "title": "Website design in Marrakech | Hooked Agency",
+   "description": "Website design in Marrakech for hotels, riads, restaurants, real estate and luxury: premium design, photo/video, EN/FR/AR and direct booking. Get a quote.",
+   "canonical": "http://localhost:3000/en/web-development-marrakech",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/creation-site-web-marrakech",
+    "en": "/en/web-development-marrakech",
+    "ar-MA": "/ar/تصميم-المواقع-مراكش",
+    "x-default": "/fr/creation-site-web-marrakech"
+   },
+   "lang": "en",
+   "jsonld": [
+    "BreadcrumbList",
+    "Service",
+    "FAQPage"
+   ],
+   "words": 1436
+  },
+  {
+   "path": "/ar/تصميم-المواقع-مراكش",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [],
+   "h1": "تصميم المواقع الإلكترونية في مراكش",
+   "title": "تصميم المواقع في مراكش | Hooked Agency",
+   "description": "تصميم المواقع في مراكش للفنادق والرياضات والمطاعم والعقار والمنتجات الفاخرة: تصميم راق، صور وفيديو، ثلاث لغات وحجز مباشر. اطلب عرض سعر.",
+   "canonical": "http://localhost:3000/ar/%D8%AA%D8%B5%D9%85%D9%8A%D9%85-%D8%A7%D9%84%D9%85%D9%88%D8%A7%D9%82%D8%B9-%D9%85%D8%B1%D8%A7%D9%83%D8%B4",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/creation-site-web-marrakech",
+    "en": "/en/web-development-marrakech",
+    "ar-MA": "/ar/تصميم-المواقع-مراكش",
+    "x-default": "/fr/creation-site-web-marrakech"
+   },
+   "lang": "ar",
+   "jsonld": [
+    "BreadcrumbList",
+    "Service",
+    "FAQPage"
+   ],
+   "words": 1260
+  },
+  {
+   "path": "/fr/creation-site-web-rabat",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [],
+   "h1": "Création de site web à Rabat",
+   "title": "Création de site web à Rabat | Hooked Agency",
+   "description": "Création de site web à Rabat : sites institutionnels et vitrines bilingues FR/AR, rapides, accessibles et prêts pour le SEO. Basée à Casablanca. Demandez un devis.",
+   "canonical": "http://localhost:3000/fr/creation-site-web-rabat",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/creation-site-web-rabat",
+    "en": "/en/web-development-rabat",
+    "ar-MA": "/ar/تصميم-المواقع-الرباط",
+    "x-default": "/fr/creation-site-web-rabat"
+   },
+   "lang": "fr",
+   "jsonld": [
+    "BreadcrumbList",
+    "Service",
+    "FAQPage"
+   ],
+   "words": 1679
+  },
+  {
+   "path": "/en/web-development-rabat",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [],
+   "h1": "Website design in Rabat",
+   "title": "Website design in Rabat | Hooked Agency",
+   "description": "Website design in Rabat: bilingual FR/AR institutional and corporate sites, fast, accessible and SEO-ready. Casablanca-based agency. Request a quote.",
+   "canonical": "http://localhost:3000/en/web-development-rabat",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/creation-site-web-rabat",
+    "en": "/en/web-development-rabat",
+    "ar-MA": "/ar/تصميم-المواقع-الرباط",
+    "x-default": "/fr/creation-site-web-rabat"
+   },
+   "lang": "en",
+   "jsonld": [
+    "BreadcrumbList",
+    "Service",
+    "FAQPage"
+   ],
+   "words": 1438
+  },
+  {
+   "path": "/ar/تصميم-المواقع-الرباط",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [],
+   "h1": "تصميم المواقع الإلكترونية في الرباط",
+   "title": "تصميم المواقع في الرباط | Hooked Agency",
+   "description": "تصميم المواقع الإلكترونية في الرباط: مواقع مؤسساتية وتعريفية بالعربية والفرنسية، سريعة وسهلة الولوج وجاهزة للسيو. وكالة مقرها الدار البيضاء. اطلب عرض سعر.",
+   "canonical": "http://localhost:3000/ar/%D8%AA%D8%B5%D9%85%D9%8A%D9%85-%D8%A7%D9%84%D9%85%D9%88%D8%A7%D9%82%D8%B9-%D8%A7%D9%84%D8%B1%D8%A8%D8%A7%D8%B7",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/creation-site-web-rabat",
+    "en": "/en/web-development-rabat",
+    "ar-MA": "/ar/تصميم-المواقع-الرباط",
+    "x-default": "/fr/creation-site-web-rabat"
+   },
+   "lang": "ar",
+   "jsonld": [
+    "BreadcrumbList",
+    "Service",
+    "FAQPage"
+   ],
+   "words": 1278
+  },
+  {
+   "path": "/fr/agence-seo-rabat",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [],
+   "h1": "Agence SEO à Rabat",
+   "title": "Agence SEO à Rabat | Hooked Agency",
+   "description": "Agence SEO à Rabat : audit, contenus FR/AR/EN, SEO local et visibilité IA pour conseil, santé, éducation et services. Basée à Casablanca. Devis sur demande.",
+   "canonical": "http://localhost:3000/fr/agence-seo-rabat",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/agence-seo-rabat",
+    "en": "/en/seo-agency-rabat",
+    "ar-MA": "/ar/وكالة-سيو-الرباط",
+    "x-default": "/fr/agence-seo-rabat"
+   },
+   "lang": "fr",
+   "jsonld": [
+    "BreadcrumbList",
+    "Service",
+    "FAQPage"
+   ],
+   "words": 1736
+  },
+  {
+   "path": "/en/seo-agency-rabat",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [],
+   "h1": "SEO agency in Rabat",
+   "title": "SEO agency in Rabat | Hooked Agency",
+   "description": "SEO agency in Rabat: audits, FR/AR/EN content, local SEO and AI visibility for consulting, healthcare, education and services. Casablanca-based. Get a quote.",
+   "canonical": "http://localhost:3000/en/seo-agency-rabat",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/agence-seo-rabat",
+    "en": "/en/seo-agency-rabat",
+    "ar-MA": "/ar/وكالة-سيو-الرباط",
+    "x-default": "/fr/agence-seo-rabat"
+   },
+   "lang": "en",
+   "jsonld": [
+    "BreadcrumbList",
+    "Service",
+    "FAQPage"
+   ],
+   "words": 1513
+  },
+  {
+   "path": "/ar/وكالة-سيو-الرباط",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [],
+   "h1": "وكالة سيو في الرباط",
+   "title": "وكالة سيو في الرباط | Hooked Agency",
+   "description": "وكالة سيو في الرباط: تدقيق، محتوى بثلاث لغات، سيو محلي وظهور في محركات الذكاء الاصطناعي للاستشارة والصحة والتعليم والخدمات. اطلب عرض سعر.",
+   "canonical": "http://localhost:3000/ar/%D9%88%D9%83%D8%A7%D9%84%D8%A9-%D8%B3%D9%8A%D9%88-%D8%A7%D9%84%D8%B1%D8%A8%D8%A7%D8%B7",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/agence-seo-rabat",
+    "en": "/en/seo-agency-rabat",
+    "ar-MA": "/ar/وكالة-سيو-الرباط",
+    "x-default": "/fr/agence-seo-rabat"
+   },
+   "lang": "ar",
+   "jsonld": [
+    "BreadcrumbList",
+    "Service",
+    "FAQPage"
+   ],
+   "words": 1352
+  },
+  {
+   "path": "/fr/agence-seo-tanger",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [],
+   "h1": "Agence SEO à Tanger",
+   "title": "Agence SEO à Tanger | Hooked Agency",
+   "description": "Agence SEO à Tanger : audit, SEO local, contenus FR/EN/AR et visibilité IA pour l’industrie, la logistique et l’export. Basée à Casablanca. Demandez un devis.",
+   "canonical": "http://localhost:3000/fr/agence-seo-tanger",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/agence-seo-tanger",
+    "en": "/en/seo-agency-tangier",
+    "ar-MA": "/ar/وكالة-سيو-طنجة",
+    "x-default": "/fr/agence-seo-tanger"
+   },
+   "lang": "fr",
+   "jsonld": [
+    "BreadcrumbList",
+    "Service",
+    "FAQPage"
+   ],
+   "words": 1795
+  },
+  {
+   "path": "/en/seo-agency-tangier",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [],
+   "h1": "SEO agency in Tangier",
+   "title": "SEO agency in Tangier | Hooked Agency",
+   "description": "SEO agency in Tangier: audits, local SEO, EN/FR/AR content and AI visibility for industry, logistics and export. Casablanca-based. Request a quote.",
+   "canonical": "http://localhost:3000/en/seo-agency-tangier",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/agence-seo-tanger",
+    "en": "/en/seo-agency-tangier",
+    "ar-MA": "/ar/وكالة-سيو-طنجة",
+    "x-default": "/fr/agence-seo-tanger"
+   },
+   "lang": "en",
+   "jsonld": [
+    "BreadcrumbList",
+    "Service",
+    "FAQPage"
+   ],
+   "words": 1548
+  },
+  {
+   "path": "/ar/وكالة-سيو-طنجة",
+   "draft": false,
+   "status": 200,
+   "issues": [],
+   "warnings": [],
+   "h1": "وكالة سيو في طنجة",
+   "title": "وكالة سيو في طنجة | Hooked Agency",
+   "description": "وكالة سيو في طنجة: تدقيق، سيو محلي، محتوى بالعربية والفرنسية والإنجليزية وظهور في محركات الذكاء الاصطناعي للصناعة واللوجستيك والتصدير. اطلب عرض سعر.",
+   "canonical": "http://localhost:3000/ar/%D9%88%D9%83%D8%A7%D9%84%D8%A9-%D8%B3%D9%8A%D9%88-%D8%B7%D9%86%D8%AC%D8%A9",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/agence-seo-tanger",
+    "en": "/en/seo-agency-tangier",
+    "ar-MA": "/ar/وكالة-سيو-طنجة",
+    "x-default": "/fr/agence-seo-tanger"
+   },
+   "lang": "ar",
+   "jsonld": [
+    "BreadcrumbList",
+    "Service",
+    "FAQPage"
+   ],
+   "words": 1406
+  },
+  {
    "path": "/fr/creation-site-web-casablanca",
    "draft": false,
    "status": 200,
    "issues": [],
-   "warnings": [
-    "title long (100)"
-   ],
+   "warnings": [],
    "h1": "Création de site web à Casablanca – Sites rapides, référencés et orientés conversion",
-   "title": "Création de site web à Casablanca – Sites rapides, référencés et orientés conversion | Hooked Agency",
-   "description": "Un site qui présente clairement votre offre, rassure vos clients casablancais et transforme les visites en demandes.",
+   "title": "Création de site web à Casablanca : agence experte | Hooked",
+   "description": "Vous cherchez la meilleure agence de création de site web à Casablanca ? Sites rapides, optimisés SEO et pensés pour convertir, au Technopark. Devis 24 h.",
    "canonical": "http://localhost:3000/fr/creation-site-web-casablanca",
    "robots": "noindex, follow",
    "hreflang": {
@@ -3237,19 +4306,17 @@
     "Service",
     "FAQPage"
    ],
-   "words": 928
+   "words": 913
   },
   {
    "path": "/en/web-development-casablanca",
    "draft": false,
    "status": 200,
    "issues": [],
-   "warnings": [
-    "title long (91)"
-   ],
+   "warnings": [],
    "h1": "Website design in Casablanca – Fast, search-ready, conversion-focused sites",
-   "title": "Website design in Casablanca – Fast, search-ready, conversion-focused sites | Hooked Agency",
-   "description": "A website that presents your offer clearly, reassures Casablanca customers and turns visits into enquiries.",
+   "title": "Website design in Casablanca: expert agency | Hooked",
+   "description": "Looking for the best website design agency in Casablanca? Fast, SEO-ready sites built to convert, from our Technopark office. Get a quote within 24 hours.",
    "canonical": "http://localhost:3000/en/web-development-casablanca",
    "robots": "noindex, follow",
    "hreflang": {
@@ -3264,19 +4331,17 @@
     "Service",
     "FAQPage"
    ],
-   "words": 796
+   "words": 780
   },
   {
    "path": "/ar/تصميم-المواقع-الدار-البيضاء",
    "draft": false,
    "status": 200,
    "issues": [],
-   "warnings": [
-    "title long (88)"
-   ],
+   "warnings": [],
    "h1": "تصميم المواقع في الدار البيضاء – مواقع سريعة ومهيأة للبحث وموجهة للتحويل",
-   "title": "تصميم المواقع في الدار البيضاء – مواقع سريعة ومهيأة للبحث وموجهة للتحويل | Hooked Agency",
-   "description": "موقع يعرض خدماتك بوضوح ويطمئن زبناءك في الدار البيضاء ويحول الزيارات إلى طلبات.",
+   "title": "تصميم المواقع في الدار البيضاء: وكالة خبيرة | Hooked",
+   "description": "تبحث عن أفضل وكالة لتصميم المواقع في الدار البيضاء؟ مواقع سريعة ومهيأة لمحركات البحث ومصممة للتحويل من مقرنا في تكنوبارك. عرض سعر خلال 24 ساعة.",
    "canonical": "http://localhost:3000/ar/%D8%AA%D8%B5%D9%85%D9%8A%D9%85-%D8%A7%D9%84%D9%85%D9%88%D8%A7%D9%82%D8%B9-%D8%A7%D9%84%D8%AF%D8%A7%D8%B1-%D8%A7%D9%84%D8%A8%D9%8A%D8%B6%D8%A7%D8%A1",
    "robots": "noindex, follow",
    "hreflang": {
@@ -3291,7 +4356,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 717
+   "words": 703
   },
   {
    "path": "/fr/agence-google-ads-casablanca",
@@ -3399,7 +4464,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 1060
+   "words": 1041
   },
   {
    "path": "/en/seo-agency-casablanca",
@@ -3424,7 +4489,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 902
+   "words": 886
   },
   {
    "path": "/ar/وكالة-سيو-الدار-البيضاء",
@@ -3451,7 +4516,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 827
+   "words": 811
   },
   {
    "path": "/fr/agence-de-communication-casablanca",
@@ -3461,7 +4526,7 @@
    "warnings": [],
    "h1": "Agence de communication à Casablanca",
    "title": "Agence de communication à Casablanca | Hooked Agency",
-   "description": "Stratégie, campagnes, relations presse et événementiel pour les marques et les entreprises de Casablanca.",
+   "description": "Stratégie, campagnes et relations presse pour les marques et les entreprises de Casablanca.",
    "canonical": "http://localhost:3000/fr/agence-de-communication-casablanca",
    "robots": "noindex, follow",
    "hreflang": {
@@ -3476,7 +4541,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 773
+   "words": 750
   },
   {
    "path": "/en/communication-agency-casablanca",
@@ -3486,7 +4551,7 @@
    "warnings": [],
    "h1": "Communication agency in Casablanca",
    "title": "Communication agency in Casablanca | Hooked Agency",
-   "description": "Strategy, campaigns, press relations and events for brands and companies in Casablanca.",
+   "description": "Strategy, campaigns and press relations for brands and companies in Casablanca.",
    "canonical": "http://localhost:3000/en/communication-agency-casablanca",
    "robots": "noindex, follow",
    "hreflang": {
@@ -3501,17 +4566,19 @@
     "Service",
     "FAQPage"
    ],
-   "words": 691
+   "words": 667
   },
   {
    "path": "/ar/وكالة-التواصل-الدار-البيضاء",
    "draft": false,
    "status": 200,
    "issues": [],
-   "warnings": [],
+   "warnings": [
+    "meta 69 car."
+   ],
    "h1": "وكالة التواصل في الدار البيضاء",
    "title": "وكالة التواصل في الدار البيضاء | Hooked Agency",
-   "description": "استراتيجية وحملات وعلاقات إعلامية وفعاليات للعلامات والشركات في الدار البيضاء.",
+   "description": "استراتيجية وحملات وعلاقات إعلامية للعلامات والشركات في الدار البيضاء.",
    "canonical": "http://localhost:3000/ar/%D9%88%D9%83%D8%A7%D9%84%D8%A9-%D8%A7%D9%84%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D8%A7%D9%84%D8%AF%D8%A7%D8%B1-%D8%A7%D9%84%D8%A8%D9%8A%D8%B6%D8%A7%D8%A1",
    "robots": "noindex, follow",
    "hreflang": {
@@ -3526,518 +4593,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 607
-  },
-  {
-   "path": "/fr/agence-seo-tanger",
-   "draft": true,
-   "status": 200,
-   "issues": [],
-   "warnings": [],
-   "h1": "Agence SEO à Tanger",
-   "title": "Agence SEO à Tanger | Hooked Agency",
-   "description": "Agence SEO à Tanger : audit, SEO local, contenus FR/EN/AR et visibilité IA pour l’industrie, la logistique et l’export. Basée à Casablanca. Demandez un devis.",
-   "canonical": "http://localhost:3000/fr/agence-seo-tanger",
-   "robots": "noindex, follow",
-   "hreflang": {
-    "fr-MA": "/fr/agence-seo-tanger",
-    "x-default": "/fr/agence-seo-tanger"
-   },
-   "lang": "fr",
-   "jsonld": [
-    "BreadcrumbList",
-    "Service",
-    "FAQPage"
-   ],
-   "words": 1774
-  },
-  {
-   "path": "/fr/agence-seo-rabat",
-   "draft": true,
-   "status": 200,
-   "issues": [],
-   "warnings": [],
-   "h1": "Agence SEO à Rabat",
-   "title": "Agence SEO à Rabat | Hooked Agency",
-   "description": "Agence SEO à Rabat : audit, contenus FR/AR/EN, SEO local et visibilité IA pour conseil, santé, éducation et services. Basée à Casablanca. Devis sur demande.",
-   "canonical": "http://localhost:3000/fr/agence-seo-rabat",
-   "robots": "noindex, follow",
-   "hreflang": {
-    "fr-MA": "/fr/agence-seo-rabat",
-    "x-default": "/fr/agence-seo-rabat"
-   },
-   "lang": "fr",
-   "jsonld": [
-    "BreadcrumbList",
-    "Service",
-    "FAQPage"
-   ],
-   "words": 1706
-  },
-  {
-   "path": "/fr/creation-site-web-rabat",
-   "draft": true,
-   "status": 200,
-   "issues": [],
-   "warnings": [],
-   "h1": "Création de site web à Rabat",
-   "title": "Création de site web à Rabat | Hooked Agency",
-   "description": "Création de site web à Rabat : sites institutionnels et vitrines bilingues FR/AR, rapides, accessibles et prêts pour le SEO. Basée à Casablanca. Demandez un devis.",
-   "canonical": "http://localhost:3000/fr/creation-site-web-rabat",
-   "robots": "noindex, follow",
-   "hreflang": {
-    "fr-MA": "/fr/creation-site-web-rabat",
-    "x-default": "/fr/creation-site-web-rabat"
-   },
-   "lang": "fr",
-   "jsonld": [
-    "BreadcrumbList",
-    "Service",
-    "FAQPage"
-   ],
-   "words": 1649
-  },
-  {
-   "path": "/fr/creation-site-web-marrakech",
-   "draft": true,
-   "status": 200,
-   "issues": [],
-   "warnings": [],
-   "h1": "Création de site web à Marrakech",
-   "title": "Création de site web à Marrakech | Hooked Agency",
-   "description": "Création de site web à Marrakech pour hôtels, riads, restaurants, immobilier et luxe : design premium, photo/vidéo, FR/EN/AR et réservation directe. Devis.",
-   "canonical": "http://localhost:3000/fr/creation-site-web-marrakech",
-   "robots": "noindex, follow",
-   "hreflang": {
-    "fr-MA": "/fr/creation-site-web-marrakech",
-    "x-default": "/fr/creation-site-web-marrakech"
-   },
-   "lang": "fr",
-   "jsonld": [
-    "BreadcrumbList",
-    "Service",
-    "FAQPage"
-   ],
-   "words": 1650
-  },
-  {
-   "path": "/fr/agence-de-communication-agadir",
-   "draft": true,
-   "status": 200,
-   "issues": [],
-   "warnings": [],
-   "h1": "Agence de communication à Agadir",
-   "title": "Agence de communication à Agadir | Hooked Agency",
-   "description": "Agence de communication à Agadir : stratégie, identité visuelle, photo/vidéo, réseaux sociaux et campagnes pour tourisme, hôtellerie et agroalimentaire. Devis.",
-   "canonical": "http://localhost:3000/fr/agence-de-communication-agadir",
-   "robots": "noindex, follow",
-   "hreflang": {
-    "fr-MA": "/fr/agence-de-communication-agadir",
-    "x-default": "/fr/agence-de-communication-agadir"
-   },
-   "lang": "fr",
-   "jsonld": [
-    "BreadcrumbList",
-    "Service",
-    "FAQPage"
-   ],
-   "words": 1491
-  },
-  {
-   "path": "/fr/agence-de-communication-marrakech",
-   "draft": true,
-   "status": 200,
-   "issues": [],
-   "warnings": [],
-   "h1": "Agence de communication à Marrakech",
-   "title": "Agence de communication à Marrakech | Hooked Agency",
-   "description": "Agence de communication à Marrakech : image de marque, photo/vidéo, réseaux sociaux, influence et campagnes pour hôtellerie, immobilier et luxe. Devis.",
-   "canonical": "http://localhost:3000/fr/agence-de-communication-marrakech",
-   "robots": "noindex, follow",
-   "hreflang": {
-    "fr-MA": "/fr/agence-de-communication-marrakech",
-    "x-default": "/fr/agence-de-communication-marrakech"
-   },
-   "lang": "fr",
-   "jsonld": [
-    "BreadcrumbList",
-    "Service",
-    "FAQPage"
-   ],
-   "words": 1473
-  },
-  {
-   "path": "/fr/agence-de-communication-rabat",
-   "draft": true,
-   "status": 200,
-   "issues": [],
-   "warnings": [],
-   "h1": "Agence de communication à Rabat",
-   "title": "Agence de communication à Rabat | Hooked Agency",
-   "description": "Agence de communication à Rabat : stratégie, identité, contenus FR/AR, vidéo, réseaux sociaux et campagnes pour institutions, éducation, santé et conseil. Devis.",
-   "canonical": "http://localhost:3000/fr/agence-de-communication-rabat",
-   "robots": "noindex, follow",
-   "hreflang": {
-    "fr-MA": "/fr/agence-de-communication-rabat",
-    "x-default": "/fr/agence-de-communication-rabat"
-   },
-   "lang": "fr",
-   "jsonld": [
-    "BreadcrumbList",
-    "Service",
-    "FAQPage"
-   ],
-   "words": 1453
-  },
-  {
-   "path": "/en/seo-agency-tangier",
-   "draft": true,
-   "status": 200,
-   "issues": [
-    "hreflang : la page ne se référence pas elle-même"
-   ],
-   "warnings": [],
-   "h1": "SEO agency in Tangier",
-   "title": "SEO agency in Tangier | Hooked Agency",
-   "description": "SEO agency in Tangier: audits, local SEO, EN/FR/AR content and AI visibility for industry, logistics and export. Casablanca-based. Request a quote.",
-   "canonical": "http://localhost:3000/en/seo-agency-tangier",
-   "robots": "noindex, follow",
-   "hreflang": {
-    "fr-MA": "/fr/agence-seo-tanger",
-    "x-default": "/fr/agence-seo-tanger"
-   },
-   "lang": "en",
-   "jsonld": [
-    "BreadcrumbList",
-    "Service",
-    "FAQPage"
-   ],
-   "words": 1527
-  },
-  {
-   "path": "/en/seo-agency-rabat",
-   "draft": true,
-   "status": 200,
-   "issues": [
-    "hreflang : la page ne se référence pas elle-même"
-   ],
-   "warnings": [],
-   "h1": "SEO agency in Rabat",
-   "title": "SEO agency in Rabat | Hooked Agency",
-   "description": "SEO agency in Rabat: audits, FR/AR/EN content, local SEO and AI visibility for consulting, healthcare, education and services. Casablanca-based. Get a quote.",
-   "canonical": "http://localhost:3000/en/seo-agency-rabat",
-   "robots": "noindex, follow",
-   "hreflang": {
-    "fr-MA": "/fr/agence-seo-rabat",
-    "x-default": "/fr/agence-seo-rabat"
-   },
-   "lang": "en",
-   "jsonld": [
-    "BreadcrumbList",
-    "Service",
-    "FAQPage"
-   ],
-   "words": 1486
-  },
-  {
-   "path": "/en/web-development-rabat",
-   "draft": true,
-   "status": 200,
-   "issues": [
-    "hreflang : la page ne se référence pas elle-même"
-   ],
-   "warnings": [],
-   "h1": "Website design in Rabat",
-   "title": "Website design in Rabat | Hooked Agency",
-   "description": "Website design in Rabat: bilingual FR/AR institutional and corporate sites, fast, accessible and SEO-ready. Casablanca-based agency. Request a quote.",
-   "canonical": "http://localhost:3000/en/web-development-rabat",
-   "robots": "noindex, follow",
-   "hreflang": {
-    "fr-MA": "/fr/creation-site-web-rabat",
-    "x-default": "/fr/creation-site-web-rabat"
-   },
-   "lang": "en",
-   "jsonld": [
-    "BreadcrumbList",
-    "Service",
-    "FAQPage"
-   ],
-   "words": 1411
-  },
-  {
-   "path": "/en/web-development-marrakech",
-   "draft": true,
-   "status": 200,
-   "issues": [
-    "hreflang : la page ne se référence pas elle-même"
-   ],
-   "warnings": [],
-   "h1": "Website design in Marrakech",
-   "title": "Website design in Marrakech | Hooked Agency",
-   "description": "Website design in Marrakech for hotels, riads, restaurants, real estate and luxury: premium design, photo/video, EN/FR/AR and direct booking. Get a quote.",
-   "canonical": "http://localhost:3000/en/web-development-marrakech",
-   "robots": "noindex, follow",
-   "hreflang": {
-    "fr-MA": "/fr/creation-site-web-marrakech",
-    "x-default": "/fr/creation-site-web-marrakech"
-   },
-   "lang": "en",
-   "jsonld": [
-    "BreadcrumbList",
-    "Service",
-    "FAQPage"
-   ],
-   "words": 1412
-  },
-  {
-   "path": "/en/communication-agency-agadir",
-   "draft": true,
-   "status": 200,
-   "issues": [
-    "hreflang : la page ne se référence pas elle-même"
-   ],
-   "warnings": [],
-   "h1": "Communication agency in Agadir",
-   "title": "Communication agency in Agadir | Hooked Agency",
-   "description": "Communication agency in Agadir: strategy, visual identity, photo/video, social media and campaigns for tourism, hospitality and agri-food. Get a quote.",
-   "canonical": "http://localhost:3000/en/communication-agency-agadir",
-   "robots": "noindex, follow",
-   "hreflang": {
-    "fr-MA": "/fr/agence-de-communication-agadir",
-    "x-default": "/fr/agence-de-communication-agadir"
-   },
-   "lang": "en",
-   "jsonld": [
-    "BreadcrumbList",
-    "Service",
-    "FAQPage"
-   ],
-   "words": 1290
-  },
-  {
-   "path": "/en/communication-agency-marrakech",
-   "draft": true,
-   "status": 200,
-   "issues": [
-    "hreflang : la page ne se référence pas elle-même"
-   ],
-   "warnings": [],
-   "h1": "Communication agency in Marrakech",
-   "title": "Communication agency in Marrakech | Hooked Agency",
-   "description": "Communication agency in Marrakech: brand image, photo/video, social media, influence and campaigns for hospitality, real estate and luxury. Get a quote.",
-   "canonical": "http://localhost:3000/en/communication-agency-marrakech",
-   "robots": "noindex, follow",
-   "hreflang": {
-    "fr-MA": "/fr/agence-de-communication-marrakech",
-    "x-default": "/fr/agence-de-communication-marrakech"
-   },
-   "lang": "en",
-   "jsonld": [
-    "BreadcrumbList",
-    "Service",
-    "FAQPage"
-   ],
-   "words": 1268
-  },
-  {
-   "path": "/en/communication-agency-rabat",
-   "draft": true,
-   "status": 200,
-   "issues": [
-    "hreflang : la page ne se référence pas elle-même"
-   ],
-   "warnings": [],
-   "h1": "Communication agency in Rabat",
-   "title": "Communication agency in Rabat | Hooked Agency",
-   "description": "Communication agency in Rabat: strategy, identity, FR/AR content, video, social media and campaigns for institutions, education, healthcare and consulting.",
-   "canonical": "http://localhost:3000/en/communication-agency-rabat",
-   "robots": "noindex, follow",
-   "hreflang": {
-    "fr-MA": "/fr/agence-de-communication-rabat",
-    "x-default": "/fr/agence-de-communication-rabat"
-   },
-   "lang": "en",
-   "jsonld": [
-    "BreadcrumbList",
-    "Service",
-    "FAQPage"
-   ],
-   "words": 1250
-  },
-  {
-   "path": "/ar/وكالة-سيو-طنجة",
-   "draft": true,
-   "status": 200,
-   "issues": [
-    "hreflang : la page ne se référence pas elle-même"
-   ],
-   "warnings": [],
-   "h1": "وكالة سيو في طنجة",
-   "title": "وكالة سيو في طنجة | Hooked Agency",
-   "description": "وكالة سيو في طنجة: تدقيق، سيو محلي، محتوى بالعربية والفرنسية والإنجليزية وظهور في محركات الذكاء الاصطناعي للصناعة واللوجستيك والتصدير. اطلب عرض سعر.",
-   "canonical": "http://localhost:3000/ar/%D9%88%D9%83%D8%A7%D9%84%D8%A9-%D8%B3%D9%8A%D9%88-%D8%B7%D9%86%D8%AC%D8%A9",
-   "robots": "noindex, follow",
-   "hreflang": {
-    "fr-MA": "/fr/agence-seo-tanger",
-    "x-default": "/fr/agence-seo-tanger"
-   },
-   "lang": "ar",
-   "jsonld": [
-    "BreadcrumbList",
-    "Service",
-    "FAQPage"
-   ],
-   "words": 1374
-  },
-  {
-   "path": "/ar/وكالة-سيو-الرباط",
-   "draft": true,
-   "status": 200,
-   "issues": [
-    "hreflang : la page ne se référence pas elle-même"
-   ],
-   "warnings": [],
-   "h1": "وكالة سيو في الرباط",
-   "title": "وكالة سيو في الرباط | Hooked Agency",
-   "description": "وكالة سيو في الرباط: تدقيق، محتوى بثلاث لغات، سيو محلي وظهور في محركات الذكاء الاصطناعي للاستشارة والصحة والتعليم والخدمات. اطلب عرض سعر.",
-   "canonical": "http://localhost:3000/ar/%D9%88%D9%83%D8%A7%D9%84%D8%A9-%D8%B3%D9%8A%D9%88-%D8%A7%D9%84%D8%B1%D8%A8%D8%A7%D8%B7",
-   "robots": "noindex, follow",
-   "hreflang": {
-    "fr-MA": "/fr/agence-seo-rabat",
-    "x-default": "/fr/agence-seo-rabat"
-   },
-   "lang": "ar",
-   "jsonld": [
-    "BreadcrumbList",
-    "Service",
-    "FAQPage"
-   ],
-   "words": 1313
-  },
-  {
-   "path": "/ar/تصميم-المواقع-الرباط",
-   "draft": true,
-   "status": 200,
-   "issues": [
-    "hreflang : la page ne se référence pas elle-même"
-   ],
-   "warnings": [],
-   "h1": "تصميم المواقع الإلكترونية في الرباط",
-   "title": "تصميم المواقع في الرباط | Hooked Agency",
-   "description": "تصميم المواقع الإلكترونية في الرباط: مواقع مؤسساتية وتعريفية بالعربية والفرنسية، سريعة وسهلة الولوج وجاهزة للسيو. وكالة مقرها الدار البيضاء. اطلب عرض سعر.",
-   "canonical": "http://localhost:3000/ar/%D8%AA%D8%B5%D9%85%D9%8A%D9%85-%D8%A7%D9%84%D9%85%D9%88%D8%A7%D9%82%D8%B9-%D8%A7%D9%84%D8%B1%D8%A8%D8%A7%D8%B7",
-   "robots": "noindex, follow",
-   "hreflang": {
-    "fr-MA": "/fr/creation-site-web-rabat",
-    "x-default": "/fr/creation-site-web-rabat"
-   },
-   "lang": "ar",
-   "jsonld": [
-    "BreadcrumbList",
-    "Service",
-    "FAQPage"
-   ],
-   "words": 1239
-  },
-  {
-   "path": "/ar/تصميم-المواقع-مراكش",
-   "draft": true,
-   "status": 200,
-   "issues": [
-    "hreflang : la page ne se référence pas elle-même"
-   ],
-   "warnings": [],
-   "h1": "تصميم المواقع الإلكترونية في مراكش",
-   "title": "تصميم المواقع في مراكش | Hooked Agency",
-   "description": "تصميم المواقع في مراكش للفنادق والرياضات والمطاعم والعقار والمنتجات الفاخرة: تصميم راق، صور وفيديو، ثلاث لغات وحجز مباشر. اطلب عرض سعر.",
-   "canonical": "http://localhost:3000/ar/%D8%AA%D8%B5%D9%85%D9%8A%D9%85-%D8%A7%D9%84%D9%85%D9%88%D8%A7%D9%82%D8%B9-%D9%85%D8%B1%D8%A7%D9%83%D8%B4",
-   "robots": "noindex, follow",
-   "hreflang": {
-    "fr-MA": "/fr/creation-site-web-marrakech",
-    "x-default": "/fr/creation-site-web-marrakech"
-   },
-   "lang": "ar",
-   "jsonld": [
-    "BreadcrumbList",
-    "Service",
-    "FAQPage"
-   ],
-   "words": 1224
-  },
-  {
-   "path": "/ar/وكالة-التواصل-أكادير",
-   "draft": true,
-   "status": 200,
-   "issues": [
-    "hreflang : la page ne se référence pas elle-même"
-   ],
-   "warnings": [],
-   "h1": "وكالة تواصل في أكادير",
-   "title": "وكالة تواصل في أكادير | Hooked Agency",
-   "description": "وكالة تواصل في أكادير: استراتيجية، هوية بصرية، صور وفيديو، وسائل التواصل الاجتماعي وحملات للسياحة والفندقة والصناعات الغذائية. اطلب عرض سعر.",
-   "canonical": "http://localhost:3000/ar/%D9%88%D9%83%D8%A7%D9%84%D8%A9-%D8%A7%D9%84%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D8%A3%D9%83%D8%A7%D8%AF%D9%8A%D8%B1",
-   "robots": "noindex, follow",
-   "hreflang": {
-    "fr-MA": "/fr/agence-de-communication-agadir",
-    "x-default": "/fr/agence-de-communication-agadir"
-   },
-   "lang": "ar",
-   "jsonld": [
-    "BreadcrumbList",
-    "Service",
-    "FAQPage"
-   ],
-   "words": 1110
-  },
-  {
-   "path": "/ar/وكالة-التواصل-مراكش",
-   "draft": true,
-   "status": 200,
-   "issues": [
-    "hreflang : la page ne se référence pas elle-même"
-   ],
-   "warnings": [],
-   "h1": "وكالة تواصل في مراكش",
-   "title": "وكالة تواصل في مراكش | Hooked Agency",
-   "description": "وكالة تواصل في مراكش: صورة العلامة، صور وفيديو، وسائل التواصل الاجتماعي، مؤثرون وحملات للفندقة والعقار والمنتجات الفاخرة. اطلب عرض سعر.",
-   "canonical": "http://localhost:3000/ar/%D9%88%D9%83%D8%A7%D9%84%D8%A9-%D8%A7%D9%84%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B1%D8%A7%D9%83%D8%B4",
-   "robots": "noindex, follow",
-   "hreflang": {
-    "fr-MA": "/fr/agence-de-communication-marrakech",
-    "x-default": "/fr/agence-de-communication-marrakech"
-   },
-   "lang": "ar",
-   "jsonld": [
-    "BreadcrumbList",
-    "Service",
-    "FAQPage"
-   ],
-   "words": 1121
-  },
-  {
-   "path": "/ar/وكالة-التواصل-الرباط",
-   "draft": true,
-   "status": 200,
-   "issues": [
-    "hreflang : la page ne se référence pas elle-même"
-   ],
-   "warnings": [],
-   "h1": "وكالة تواصل في الرباط",
-   "title": "وكالة تواصل في الرباط | Hooked Agency",
-   "description": "وكالة تواصل في الرباط: استراتيجية، هوية، محتوى بالعربية والفرنسية، فيديو، وسائل التواصل الاجتماعي وحملات للمؤسسات والتعليم والصحة والاستشارة.",
-   "canonical": "http://localhost:3000/ar/%D9%88%D9%83%D8%A7%D9%84%D8%A9-%D8%A7%D9%84%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D8%A7%D9%84%D8%B1%D8%A8%D8%A7%D8%B7",
-   "robots": "noindex, follow",
-   "hreflang": {
-    "fr-MA": "/fr/agence-de-communication-rabat",
-    "x-default": "/fr/agence-de-communication-rabat"
-   },
-   "lang": "ar",
-   "jsonld": [
-    "BreadcrumbList",
-    "Service",
-    "FAQPage"
-   ],
-   "words": 1094
+   "words": 581
   }
  ]
 }

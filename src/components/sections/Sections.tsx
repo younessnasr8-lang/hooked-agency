@@ -45,9 +45,16 @@ export function StatsRow({ settings, dark = true }: { settings: SiteSetting; dar
   return (
     <dl className="flex flex-wrap gap-y-4">
       {stats.map((s, i) => (
-        <div key={s.id ?? i} className={`pe-6 sm:pe-8 ${i > 0 ? `border-s ps-6 sm:ps-8 ${dark ? 'border-white/20' : 'border-line'}` : ''}`}>
+        <div
+          key={s.id ?? i}
+          className={`pe-6 sm:pe-8 ${i > 0 ? `border-s ps-6 sm:ps-8 ${dark ? 'border-white/20' : 'border-line'}` : ''}`}
+        >
           <dt className="sr-only">{s.label}</dt>
-          <dd className={`text-[26px] font-bold tracking-tight ${dark ? 'text-white' : 'text-ink'}`}>{s.value}</dd>
+          <dd
+            className={`text-[26px] font-bold tracking-tight ${dark ? 'text-white' : 'text-ink'}`}
+          >
+            {s.value}
+          </dd>
           <dd className={`text-[13px] ${dark ? 'text-white/75' : 'text-muted'}`}>{s.label}</dd>
         </div>
       ))}
@@ -72,9 +79,17 @@ export function ClientsBar({ locale, clients }: { locale: Locale; clients: Clien
               <li key={c.id} className="flex h-10 items-center">
                 {logo ? (
                   // eslint-disable-next-line @next/next/no-img-element
-                  <img src={logo.url!} alt={c.name} className="max-h-10 w-auto object-contain grayscale-[30%]" loading="lazy" />
+                  <img
+                    src={logo.url!}
+                    alt={c.name}
+                    className="max-h-10 w-auto object-contain grayscale-[30%]"
+                    loading="lazy"
+                  />
                 ) : (
-                  <span className="text-lg font-bold tracking-tight text-hooked/80" title={c.verified ? undefined : t.common.example}>
+                  <span
+                    className="text-lg font-bold tracking-tight text-hooked/80"
+                    title={c.verified ? undefined : t.common.example}
+                  >
                     {c.name}
                   </span>
                 )}
@@ -101,7 +116,9 @@ export function ServiceCards({
 }) {
   const t = getDictionary(locale)
   return (
-    <ul className={`grid gap-4 sm:grid-cols-2 ${layout === 'row' ? 'lg:grid-cols-3' : 'lg:grid-cols-4'}`}>
+    <ul
+      className={`grid gap-4 sm:grid-cols-2 ${layout === 'row' ? 'lg:grid-cols-3' : 'lg:grid-cols-4'}`}
+    >
       {(limit ? services.slice(0, limit) : services).map((s) => (
         <li key={s.id}>
           <Link
@@ -130,10 +147,15 @@ export function AIBanner({ locale, href }: { locale: Locale; href: string }) {
   return (
     <section className="container-x py-6">
       <div className="bg-cta relative overflow-hidden rounded-[var(--radius-panel)] px-6 py-10 sm:px-10 lg:ps-[300px]">
-        <InfinityRibbon id="ai" className="absolute start-6 top-1/2 hidden w-60 -translate-y-1/2 lg:block" />
+        <InfinityRibbon
+          id="ai"
+          className="absolute start-6 top-1/2 hidden w-60 -translate-y-1/2 lg:block"
+        />
         <div className="relative flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
           <div className="max-w-xl">
-            <span className="rounded-full bg-violet-light px-2.5 py-0.5 text-xs font-semibold text-white">{t.home.aiBadge}</span>
+            <span className="rounded-full bg-violet-light px-2.5 py-0.5 text-xs font-semibold text-white">
+              {t.home.aiBadge}
+            </span>
             <h2 className="mt-3 text-2xl font-bold text-white sm:text-3xl">{t.home.aiTitle}</h2>
             <p className="mt-2 text-white/80">{t.home.aiText}</p>
             <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm text-white/90">
@@ -167,11 +189,23 @@ export function CitiesBand({ locale, cities }: { locale: Locale; cities: City[] 
         <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
           {cities.slice(0, 5).map((c, i) => (
             <li key={c.id}>
-              <Link href={pagePath(locale, c.slug)} className="group block overflow-hidden rounded-2xl ring-1 ring-white/10">
-                <MediaTile image={c.cardImage || c.heroImage} alt={c.name} tone={tones[i % 3]} className="aspect-[4/5]" sizes="200px">
+              <Link
+                href={pagePath(locale, c.slug)}
+                className="group block overflow-hidden rounded-2xl ring-1 ring-white/10"
+              >
+                <MediaTile
+                  image={c.cardImage || c.heroImage}
+                  alt={c.name}
+                  tone={tones[i % 3]}
+                  className="aspect-[4/5]"
+                  sizes="200px"
+                >
                   <span className="absolute inset-x-0 bottom-0 flex items-center justify-between bg-gradient-to-t from-black/70 to-transparent p-3 text-sm font-semibold text-white">
                     {c.name}
-                    <ArrowUpRight className="flip-rtl size-4 transition group-hover:-translate-y-0.5" aria-hidden="true" />
+                    <ArrowUpRight
+                      className="flip-rtl size-4 transition group-hover:-translate-y-0.5"
+                      aria-hidden="true"
+                    />
                   </span>
                 </MediaTile>
               </Link>
@@ -202,7 +236,12 @@ export function CaseStudyCards({ locale, cases }: { locale: Locale; cases: CaseS
         const sector = typeof c.sector === 'object' ? c.sector : null
         return (
           <li key={c.id} className="card card-hover overflow-hidden">
-            <MediaTile image={c.image} alt={c.title} tone={(['dusk', 'night', 'violet'] as const)[i % 3]} className="aspect-[16/9]">
+            <MediaTile
+              image={c.image}
+              alt={c.title}
+              tone={(['dusk', 'night', 'violet'] as const)[i % 3]}
+              className="aspect-[16/9]"
+            >
               {sector && (
                 <span className="absolute start-3 bottom-3 rounded-full bg-violet px-2.5 py-0.5 text-xs font-semibold text-white">
                   {sector.name}
@@ -245,12 +284,18 @@ export function CaseStudyBanner({ locale, study }: { locale: Locale; study?: Cas
           <InfinityRibbon id="csb" className="absolute -end-10 -bottom-12 w-72 opacity-40" />
           <div className="relative flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between">
             <div>
-              <span className="rounded-full bg-violet-light px-2.5 py-0.5 text-xs font-semibold text-white">{t.common.caseStudy}</span>
+              <span className="rounded-full bg-violet-light px-2.5 py-0.5 text-xs font-semibold text-white">
+                {t.common.caseStudy}
+              </span>
               {!study.verified && (
-                <span className="ms-2 rounded-full bg-amber-300 px-2 py-0.5 text-[11px] font-semibold text-ink">{t.common.example}</span>
+                <span className="ms-2 rounded-full bg-amber-300 px-2 py-0.5 text-[11px] font-semibold text-ink">
+                  {t.common.example}
+                </span>
               )}
               <h2 className="mt-3 max-w-lg text-2xl font-bold text-white">{study.title}</h2>
-              {study.summary && <p className="mt-2 max-w-lg text-sm text-white/75">{study.summary}</p>}
+              {study.summary && (
+                <p className="mt-2 max-w-lg text-sm text-white/75">{study.summary}</p>
+              )}
             </div>
             <span className="inline-flex h-10 shrink-0 items-center gap-2 rounded-full bg-white px-5 text-sm font-semibold text-ink">
               {t.common.seeCase} <ArrowUpRight className="flip-rtl size-4" aria-hidden="true" />
@@ -279,9 +324,18 @@ export function InsightCards({ locale, posts }: { locale: Locale; posts: Post[] 
     <ul className="grid gap-5 md:grid-cols-3">
       {posts.map((p, i) => (
         <li key={p.id} className="card card-hover flex overflow-hidden">
-          <MediaTile image={p.image} alt={p.title} tone={(['violet', 'night', 'dusk'] as const)[i % 3]} className="w-[42%] shrink-0" />
+          <MediaTile
+            image={p.image}
+            alt={p.title}
+            tone={(['violet', 'night', 'dusk'] as const)[i % 3]}
+            className="w-[42%] shrink-0"
+          />
           <div className="flex flex-1 flex-col p-4">
-            {p.category && <span className="w-fit rounded-full bg-lavande px-2 py-0.5 text-[11px] font-semibold text-violet">{p.category}</span>}
+            {p.category && (
+              <span className="w-fit rounded-full bg-lavande px-2 py-0.5 text-[11px] font-semibold text-violet">
+                {p.category}
+              </span>
+            )}
             <p className="mt-2 text-[15px] leading-snug font-bold text-ink">{p.title}</p>
           </div>
         </li>
@@ -291,7 +345,15 @@ export function InsightCards({ locale, posts }: { locale: Locale; posts: Post[] 
 }
 
 /* ---------- Secteurs ---------- */
-export function SectorsBand({ locale, sectors, eyebrow }: { locale: Locale; sectors: Sector[]; eyebrow: string }) {
+export function SectorsBand({
+  locale,
+  sectors,
+  eyebrow,
+}: {
+  locale: Locale
+  sectors: Sector[]
+  eyebrow: string
+}) {
   if (!sectors.length) return null
   const t = getDictionary(locale)
   return (
@@ -304,7 +366,12 @@ export function SectorsBand({ locale, sectors, eyebrow }: { locale: Locale; sect
       <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
         {sectors.slice(0, 6).map((s, i) => (
           <li key={s.id}>
-            <MediaTile image={s.image} alt={s.name} tone={(['dusk', 'night', 'violet'] as const)[i % 3]} className="aspect-[3/4] rounded-2xl">
+            <MediaTile
+              image={s.image}
+              alt={s.name}
+              tone={(['dusk', 'night', 'violet'] as const)[i % 3]}
+              className="aspect-[3/4] rounded-2xl"
+            >
               <span className="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-black/75 via-black/10 to-transparent p-3">
                 <Icon name={s.icon} className="mb-auto size-6 text-white/90" />
                 <span className="text-sm leading-tight font-semibold text-white">{s.name}</span>
@@ -318,7 +385,15 @@ export function SectorsBand({ locale, sectors, eyebrow }: { locale: Locale; sect
 }
 
 /* ---------- Explorer (maillage) ---------- */
-export function ExploreLinks({ locale, cities, currentCityId }: { locale: Locale; cities: City[]; currentCityId?: number }) {
+export function ExploreLinks({
+  locale,
+  cities,
+  currentCityId,
+}: {
+  locale: Locale
+  cities: City[]
+  currentCityId?: number
+}) {
   const t = getDictionary(locale)
   const others = cities.filter((c) => c.id !== currentCityId)
   return (
@@ -357,7 +432,13 @@ export function ExploreLinks({ locale, cities, currentCityId }: { locale: Locale
 }
 
 /* ---------- FAQ (contenu visible = contenu balisé) ---------- */
-export function FAQ({ locale, faqs }: { locale: Locale; faqs?: { question: string; answer: string; id?: string | null }[] | null }) {
+export function FAQ({
+  locale,
+  faqs,
+}: {
+  locale: Locale
+  faqs?: { question: string; answer: string; id?: string | null }[] | null
+}) {
   if (!faqs?.length) return null
   const t = getDictionary(locale)
   return (
@@ -368,7 +449,10 @@ export function FAQ({ locale, faqs }: { locale: Locale; faqs?: { question: strin
           <details key={f.id ?? i} className="group p-5 [&_summary::-webkit-details-marker]:hidden">
             <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-ink">
               {f.question}
-              <ChevronDown className="size-5 shrink-0 text-violet transition group-open:rotate-180" aria-hidden="true" />
+              <ChevronDown
+                className="size-5 shrink-0 text-violet transition group-open:rotate-180"
+                aria-hidden="true"
+              />
             </summary>
             <p className="mt-3 leading-relaxed text-muted">{f.answer}</p>
           </details>
@@ -384,7 +468,10 @@ export function CTABand({ locale }: { locale: Locale }) {
   return (
     <section className="container-x py-10">
       <div className="bg-cta relative overflow-hidden rounded-[var(--radius-panel)] px-6 py-10 sm:px-10 lg:ps-[300px]">
-        <InfinityRibbon id="cta" className="absolute start-4 top-1/2 hidden w-64 -translate-y-1/2 lg:block" />
+        <InfinityRibbon
+          id="cta"
+          className="absolute start-4 top-1/2 hidden w-64 -translate-y-1/2 lg:block"
+        />
         <div className="relative flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
           <div className="max-w-xl">
             <h2 className="text-2xl font-bold text-white sm:text-[30px]">{t.cta.title}</h2>
@@ -394,7 +481,10 @@ export function CTABand({ locale }: { locale: Locale }) {
             <Button href={systemPath(locale, 'quote')} variant="light">
               {t.cta.primary}
             </Button>
-            <Link href={systemPath(locale, 'quote')} className="text-sm text-white/85 underline underline-offset-4 hover:text-white">
+            <Link
+              href={systemPath(locale, 'quote')}
+              className="text-sm text-white/85 underline underline-offset-4 hover:text-white"
+            >
               {t.cta.secondary} →
             </Link>
           </div>
@@ -405,7 +495,15 @@ export function CTABand({ locale }: { locale: Locale }) {
 }
 
 /* ---------- Pourquoi Hooked ---------- */
-export function WhyHooked({ locale, city, max = 3 }: { locale: Locale; city?: string; max?: number }) {
+export function WhyHooked({
+  locale,
+  city,
+  max = 3,
+}: {
+  locale: Locale
+  city?: string
+  max?: number
+}) {
   const t = getDictionary(locale)
   const icons = ['layers', 'sparkles', 'target', 'search', 'globe', 'bar-chart'] as const
   return (
@@ -423,9 +521,14 @@ export function WhyHooked({ locale, city, max = 3 }: { locale: Locale; city?: st
             )}
           </h2>
         </div>
-        <ul className={`grid gap-6 sm:grid-cols-2 ${max === 4 ? 'lg:grid-cols-2' : 'lg:grid-cols-3'}`}>
+        <ul
+          className={`grid gap-6 sm:grid-cols-2 ${max === 4 ? 'lg:grid-cols-2' : 'lg:grid-cols-3'}`}
+        >
           {t.why.points.slice(0, max).map((p, i) => (
-            <li key={p.title} className={max === 3 && i > 0 ? 'lg:border-s lg:border-line lg:ps-6' : ''}>
+            <li
+              key={p.title}
+              className={max === 3 && i > 0 ? 'lg:border-s lg:border-line lg:ps-6' : ''}
+            >
               <Icon name={icons[i]} className="size-7 text-violet" />
               <p className="mt-3 font-bold text-ink">{p.title}</p>
               <p className="mt-1 text-sm text-muted">{p.text}</p>
@@ -438,7 +541,13 @@ export function WhyHooked({ locale, city, max = 3 }: { locale: Locale; city?: st
 }
 
 /* ---------- Méthode (5 étapes) ---------- */
-export function MethodSteps({ locale, steps }: { locale: Locale; steps?: { title: string; text?: string | null; id?: string | null }[] | null }) {
+export function MethodSteps({
+  locale,
+  steps,
+}: {
+  locale: Locale
+  steps?: { title: string; text?: string | null; id?: string | null }[] | null
+}) {
   const t = getDictionary(locale)
   const list = steps?.length ? steps : t.method.steps
   return (
@@ -448,7 +557,9 @@ export function MethodSteps({ locale, steps }: { locale: Locale; steps?: { title
         <ol className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
           {list.map((m, i) => (
             <li key={m.title} className="card relative p-5">
-              <span className="grid size-9 place-items-center rounded-full bg-gradient-to-br from-violet to-hooked text-sm font-bold text-white">{i + 1}</span>
+              <span className="grid size-9 place-items-center rounded-full bg-gradient-to-br from-violet to-hooked text-sm font-bold text-white">
+                {i + 1}
+              </span>
               <p className="mt-3 font-bold text-ink">{m.title}</p>
               {m.text && <p className="mt-1 text-sm text-muted">{m.text}</p>}
             </li>
@@ -467,7 +578,10 @@ export function SectorChips({ title, sectors }: { title: string; sectors: Sector
       <h2 className="text-xl font-bold text-ink">{title}</h2>
       <ul className="mt-4 flex flex-wrap gap-2">
         {sectors.map((s) => (
-          <li key={s.id} className="inline-flex items-center gap-2 rounded-full bg-lavande px-4 py-2 text-sm font-medium text-hooked">
+          <li
+            key={s.id}
+            className="inline-flex items-center gap-2 rounded-full bg-lavande px-4 py-2 text-sm font-medium text-hooked"
+          >
             <Icon name={s.icon} className="size-4" />
             {s.name}
           </li>

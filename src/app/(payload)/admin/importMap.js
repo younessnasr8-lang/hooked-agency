@@ -25,6 +25,7 @@ import { KeywordInsights as KeywordInsights_2feed87729bc2f2bb266f55a12b5b8b7 } f
 import { KeywordImport as KeywordImport_90397b7455572ac11647f4c1c6234fd0 } from '@/components/admin/KeywordImport'
 import { OpportunityPanel as OpportunityPanel_6a3f78438c92f0aa1a1088a18ef04f61 } from '@/components/admin/OpportunityPanel'
 import { CompetitorPanel as CompetitorPanel_cac9012097e6348a6c25513dbc511ec6 } from '@/components/admin/CompetitorPanel'
+import { LinkingPanel as LinkingPanel_1ac85384a55ef0b5e665593f3502b50f } from '@/components/admin/LinkingPanel'
 import { GeoInsights as GeoInsights_57cae4705c26b59ac5af1529620b58fa } from '@/components/admin/GeoInsights'
 import { Readiness as Readiness_20f2a1150c1bef3739f043ac9a328357 } from '@/components/admin/Readiness'
 import { CollectionCards as CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1 } from '@payloadcms/next/rsc'
@@ -58,6 +59,7 @@ export const importMap = {
   "@/components/admin/KeywordImport#KeywordImport": KeywordImport_90397b7455572ac11647f4c1c6234fd0,
   "@/components/admin/OpportunityPanel#OpportunityPanel": OpportunityPanel_6a3f78438c92f0aa1a1088a18ef04f61,
   "@/components/admin/CompetitorPanel#CompetitorPanel": CompetitorPanel_cac9012097e6348a6c25513dbc511ec6,
+  "@/components/admin/LinkingPanel#LinkingPanel": LinkingPanel_1ac85384a55ef0b5e665593f3502b50f,
   "@/components/admin/GeoInsights#GeoInsights": GeoInsights_57cae4705c26b59ac5af1529620b58fa,
   "@/components/admin/Readiness#Readiness": Readiness_20f2a1150c1bef3739f043ac9a328357,
   "@payloadcms/next/rsc#CollectionCards": CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1

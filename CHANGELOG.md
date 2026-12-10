@@ -1,5 +1,36 @@
 # Changelog
 
+## 0.7.0 — 2026-12-10 (Phase 1 : conformité, Page Builder, tracking, déploiement)
+- Informations officielles (HOOKED DIGITAL SARL, Technopark bureau 462, +212 666 755 105, contact@…, RC / ICE / IF / CNSS, fondateur)
+  centralisées dans les Paramètres du site et utilisées partout (pied de page, contact, mentions légales, JSON-LD Organization).
+- Radio et organisation d'événements retirées de l'offre (livrables masqués, réactivables ; textes nettoyés FR/EN/AR).
+- Page Builder : collection `pages` (18 blocs : hero, texte riche, cartes, services, villes, FAQ, CTA, formulaire, équipe,
+  références, études de cas, avis, tarifs, tableau, média, coordonnées, liens auto/manuels), un seul H1 garanti, canonical,
+  schema, fil d'Ariane, aperçu live (390 / 820 / 1440), autosave, versions + restauration, publication programmée (Payload Jobs).
+- Collections FAQ, Offres tarifaires (« Sur devis » tant que `validated` n'est pas coché), Avis (sources Google / Clutch,
+  avis Hooked Digital non publiables sur Hooked Agency).
+- 13 pages institutionnelles et légales FR/EN/AR (`scripts/seed-pages.ts`) : 8 publiées en staging, 5 en brouillon (preuves à valider).
+  Pages légales : publication en production bloquée tant que « Validé par un juriste » n'est pas coché.
+- Consentement : bandeau FR/EN/AR (Accepter / Refuser au même niveau / Personnaliser), Consent Mode v2 refusé par défaut,
+  GTM / GA4 / Google Ads / Meta Pixel chargés uniquement après accord, réouverture depuis le pied de page.
+- Tracking : dataLayer `generate_lead`, `phone_click`, `whatsapp_click`, `email_click`, `file_download`, `consent_update` ;
+  Meta Conversions API côté serveur (hachage SHA-256, `event_id` partagé avec le Pixel, uniquement avec consentement) ;
+  attribution enrichie (utm_content, fbclid, event_id, statut CAPI).
+- Internal Linking Engine (`internal-links`) : 9 règles, statuts auto / suggéré / manuel / désactivé, reconstruction sans
+  écraser les modifications manuelles, analyse par langue (orphelines, cassés, excessifs), panneau admin. 903 liens, 0 orpheline.
+- 7 pages locales : FAQ de recommandation portées à 80–180 mots, nouvelle adresse, QA automatique (`scripts/publish-local-pages.ts`)
+  puis publication en staging.
+- Titles / metas optimisés (intentions « meilleure / recommandée » sans classement affirmé) publiés sur 17 pages × 3 langues
+  (`scripts/content-titles.ts`, `scripts/apply-titles.ts`) ; historique conservé.
+- Correctif : des mises à jour sans `_status` explicite dépubliaient les pages ayant un brouillon plus récent (Payload repart
+  de la dernière version) — scripts corrigés, pages republiées, contenu vérifié identique à la dernière version publiée.
+- Liens vers une page nationale non publiée retirés des pages locales (fil d'Ariane, JSON-LD, lien « national »).
+- Déploiement : `setup-vps.sh` staging/production (UFW additif, fail2ban, SSH durci optionnel, basic auth + X-Robots-Tag
+  noindex en staging, en-têtes de sécurité, rate-limit), `/healthz`, images étiquetées par commit, rotation des logs,
+  `hooked-backup` / `hooked-restore` (cron quotidien, 14 jours), rollback automatique dans le workflow, workflow production manuel.
+- Tests : 24 nouveaux tests E2E (pages, brouillons, mentions légales, consentement, dataLayer, pied de page, sitemap),
+  test d'aperçu mis à jour ; build de production OK ; migrations vérifiées sur base vide.
+
 ## 0.6.0 — 2026-12-10 (pages locales rédigées, GEO 1 000+, concurrents, contrôle qualité)
 - 7 pages locales validées rédigées en FR, EN et AR (21 versions, brouillons non publiés) : hero, présentation de Hooked, contexte économique
   local, expertise sectorielle, problématiques, solutions, prestations, méthode, livrables, références vérifiées, tarifs sur devis,

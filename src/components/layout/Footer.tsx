@@ -3,6 +3,7 @@ import { Mail, MapPin, Phone } from 'lucide-react'
 import type { Locale } from '@/i18n/config'
 import { getDictionary } from '@/i18n/dictionaries'
 import type { City, Service, SiteSetting } from '@/payload-types'
+import type { SystemPageLinks } from '@/lib/data'
 import { homePath, pagePath, systemPath } from '@/lib/urls'
 import { Logo } from '../brand/Brand'
 import { Button } from '../ui/Button'
@@ -19,7 +20,19 @@ const SOCIAL_LABEL: Record<string, string> = {
   google: 'G',
 }
 
-export function Footer({ locale, settings, services, cities }: { locale: Locale; settings: SiteSetting; services: Service[]; cities: City[] }) {
+export function Footer({
+  locale,
+  settings,
+  services,
+  cities,
+  pageLinks = {},
+}: {
+  locale: Locale
+  settings: SiteSetting
+  services: Service[]
+  cities: City[]
+  pageLinks?: SystemPageLinks
+}) {
   const t = getDictionary(locale)
   const a = settings.address
   const year = new Date().getFullYear()
@@ -51,15 +64,21 @@ export function Footer({ locale, settings, services, cities }: { locale: Locale;
         <nav aria-label={t.nav.services}>
           <p className="mb-3 font-semibold text-white">{t.nav.services}</p>
           <ul className="space-y-2 text-sm">
-            {services.filter((s) => s.featured).slice(0, 8).map((s) => (
-              <li key={s.id}>
-                <Link href={pagePath(locale, s.slug)} className="hover:text-white">
-                  {s.title}
-                </Link>
-              </li>
-            ))}
+            {services
+              .filter((s) => s.featured)
+              .slice(0, 8)
+              .map((s) => (
+                <li key={s.id}>
+                  <Link href={pagePath(locale, s.slug)} className="hover:text-white">
+                    {s.title}
+                  </Link>
+                </li>
+              ))}
             <li>
-              <Link href={systemPath(locale, 'services')} className="text-violet-light hover:text-white">
+              <Link
+                href={systemPath(locale, 'services')}
+                className="text-violet-light hover:text-white"
+              >
                 {t.nav.allServices}
               </Link>
             </li>
@@ -77,7 +96,10 @@ export function Footer({ locale, settings, services, cities }: { locale: Locale;
               </li>
             ))}
             <li>
-              <Link href={systemPath(locale, 'cities')} className="text-violet-light hover:text-white">
+              <Link
+                href={systemPath(locale, 'cities')}
+                className="text-violet-light hover:text-white"
+              >
                 {t.nav.allCities}
               </Link>
             </li>
@@ -85,6 +107,25 @@ export function Footer({ locale, settings, services, cities }: { locale: Locale;
         </nav>
 
         <div>
+          {(['about', 'agency', 'expertise', 'team', 'references', 'contact'] as const).some(
+            (k) => pageLinks[k],
+          ) && (
+            <nav aria-label={t.nav.agency} className="mb-8">
+              <p className="mb-3 font-semibold text-white">{t.nav.agency}</p>
+              <ul className="space-y-2 text-sm">
+                {(['about', 'agency', 'expertise', 'team', 'references', 'contact'] as const).map(
+                  (k) =>
+                    pageLinks[k] ? (
+                      <li key={k}>
+                        <Link href={pageLinks[k]!.path} className="hover:text-white">
+                          {pageLinks[k]!.title}
+                        </Link>
+                      </li>
+                    ) : null,
+                )}
+              </ul>
+            </nav>
+          )}
           <p className="mb-3 font-semibold text-white">{t.nav.contact}</p>
           {/* NAP : doit rester identique à la fiche Google Business Profile */}
           <address className="space-y-3 text-sm not-italic">
@@ -101,7 +142,11 @@ export function Footer({ locale, settings, services, cities }: { locale: Locale;
             {settings.phone && (
               <p className="flex gap-2">
                 <Phone className="size-4 shrink-0 text-violet-light" aria-hidden="true" />
-                <a href={`tel:${settings.phone.replace(/\s/g, '')}`} dir="ltr" className="hover:text-white">
+                <a
+                  href={`tel:${settings.phone.replace(/\s/g, '')}`}
+                  dir="ltr"
+                  className="hover:text-white"
+                >
                   {settings.phone}
                 </a>
               </p>
@@ -115,7 +160,12 @@ export function Footer({ locale, settings, services, cities }: { locale: Locale;
               </p>
             )}
           </address>
-          <Button href={systemPath(locale, 'quote')} variant="outline-light" size="sm" className="mt-5">
+          <Button
+            href={systemPath(locale, 'quote')}
+            variant="outline-light"
+            size="sm"
+            className="mt-5"
+          >
             {t.nav.quote}
           </Button>
         </div>
@@ -126,13 +176,35 @@ export function Footer({ locale, settings, services, cities }: { locale: Locale;
             © {year} {settings.brandName} — {settings.legalName}
             {settings.shareCapital ? ` · ${t.common.capital} ${settings.shareCapital}` : ''}
             {settings.rc ? ` · RC ${settings.rc}` : ''}
-            {settings.ice ? ` · ICE ${settings.ice}` : ''}. {t.common.allRightsReserved}
+            {settings.ice ? ` · ICE ${settings.ice}` : ''}
+            {settings.ifNumber ? ` · IF ${settings.ifNumber}` : ''}. {t.common.allRightsReserved}
           </p>
-          <p className="flex gap-5">
-            <span>{t.common.legal}</span>
-            <span>{t.common.privacy}</span>
-            <span>{t.common.cookies}</span>
-          </p>
+          <nav aria-label={t.common.legal} className="flex flex-wrap gap-x-5 gap-y-2">
+            {(
+              [
+                ['legal-notice', t.common.legal],
+                ['privacy', t.common.privacy],
+                ['cookies', t.common.cookies],
+              ] as const
+            ).map(([k, label]) =>
+              pageLinks[k] ? (
+                <Link key={k} href={pageLinks[k]!.path} className="hover:text-white">
+                  {label}
+                </Link>
+              ) : null,
+            )}
+            <a
+              href={
+                pageLinks.consent?.path
+                  ? `${pageLinks.consent.path}#cookies-preferences`
+                  : '#cookies-preferences'
+              }
+              data-consent-open
+              className="hover:text-white"
+            >
+              {t.cookieBanner.manage}
+            </a>
+          </nav>
         </div>
       </div>
     </footer>
