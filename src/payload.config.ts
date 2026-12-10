@@ -20,6 +20,8 @@ import { SeoOpportunities } from './collections/SeoOpportunities'
 import { Pages } from './collections/Pages'
 import { withPublishGuard } from './lib/publishGuard'
 import { PageTemplates } from './collections/PageTemplates'
+import { AdSpend, LeadTasks } from './collections/Crm'
+import { sendCrmReminders } from './lib/crm/reminders'
 import { IntegrationRuns, PerformanceAudits, SearchPerformance } from './collections/Intelligence'
 import { InternalLinks } from './collections/InternalLinks'
 import { Faqs, PricingOffers, Reviews } from './collections/Business'
@@ -45,7 +47,7 @@ export default buildConfig({
     },
     importMap: { baseDir: path.resolve(dirname) },
   },
-  collections: withPublishGuard([Pages, PageTemplates, Faqs, PricingOffers, Reviews, Services, Cities, Sectors, LocalServices, CaseStudies, Clients, Testimonials, Experts, Posts, PostCategories, Media, Leads, Keywords, SeoOpportunities, Competitors, CompetitorObservations, InternalLinks, SearchPerformance, PerformanceAudits, IntegrationRuns, AiPrompts, AiObservations, Redirects, Users]),
+  collections: withPublishGuard([Pages, PageTemplates, Faqs, PricingOffers, Reviews, Services, Cities, Sectors, LocalServices, CaseStudies, Clients, Testimonials, Experts, Posts, PostCategories, Media, Leads, LeadTasks, AdSpend, Keywords, SeoOpportunities, Competitors, CompetitorObservations, InternalLinks, SearchPerformance, PerformanceAudits, IntegrationRuns, AiPrompts, AiObservations, Redirects, Users]),
   globals: [SiteSettings],
   localization: {
     locales: [
@@ -70,6 +72,14 @@ export default buildConfig({
   // File de tâches (publication programmée des pages, futures synchronisations API).
   // Exécutée par le serveur Node toutes les minutes ; désactivée pendant le build.
   jobs: {
+    tasks: [
+      {
+        slug: 'crmReminders',
+        label: 'Rappels CRM',
+        schedule: [{ cron: '0 * * * *', queue: 'default' }],
+        handler: async ({ req }) => ({ output: await sendCrmReminders(req.payload) }),
+      },
+    ],
     autoRun: [{ cron: '* * * * *', limit: 20, queue: 'default' }],
     shouldAutoRun: () => process.env.NEXT_PHASE !== 'phase-production-build' && process.env.JOBS_AUTORUN !== 'false',
   },

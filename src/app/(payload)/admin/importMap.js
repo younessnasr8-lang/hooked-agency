@@ -23,6 +23,7 @@ import { UnderlineFeatureClient as UnderlineFeatureClient_e70f5e05f09f93e00b997e
 import { BoldFeatureClient as BoldFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
 import { ItalicFeatureClient as ItalicFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
 import { PageTemplatesPanel as PageTemplatesPanel_b1c3b6f497bf570957fd31241d45ecec } from '@/components/admin/PageTemplatesPanel'
+import { CrmPanel as CrmPanel_29c0a8ea1bb98a26929a93894a697d4f } from '@/components/admin/CrmPanel'
 import { KeywordInsights as KeywordInsights_2feed87729bc2f2bb266f55a12b5b8b7 } from '@/components/admin/KeywordInsights'
 import { KeywordImport as KeywordImport_90397b7455572ac11647f4c1c6234fd0 } from '@/components/admin/KeywordImport'
 import { OpportunityPanel as OpportunityPanel_6a3f78438c92f0aa1a1088a18ef04f61 } from '@/components/admin/OpportunityPanel'
@@ -61,6 +62,7 @@ export const importMap = {
   "@payloadcms/richtext-lexical/client#BoldFeatureClient": BoldFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
   "@payloadcms/richtext-lexical/client#ItalicFeatureClient": ItalicFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
   "@/components/admin/PageTemplatesPanel#PageTemplatesPanel": PageTemplatesPanel_b1c3b6f497bf570957fd31241d45ecec,
+  "@/components/admin/CrmPanel#CrmPanel": CrmPanel_29c0a8ea1bb98a26929a93894a697d4f,
   "@/components/admin/KeywordInsights#KeywordInsights": KeywordInsights_2feed87729bc2f2bb266f55a12b5b8b7,
   "@/components/admin/KeywordImport#KeywordImport": KeywordImport_90397b7455572ac11647f4c1c6234fd0,
   "@/components/admin/OpportunityPanel#OpportunityPanel": OpportunityPanel_6a3f78438c92f0aa1a1088a18ef04f61,

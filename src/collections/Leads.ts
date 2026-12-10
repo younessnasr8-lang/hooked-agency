@@ -1,5 +1,7 @@
 import type { CollectionConfig } from 'payload'
 import { canReadLeads, canUpdateLeads, isAdmin } from '../access/roles'
+import { leadAfterCreate, leadBeforeChange } from '../lib/crm/hooks'
+import { PIPELINE } from '../lib/crm/pipeline'
 
 /**
  * Prospects. Création uniquement côté serveur (Server Action validée + anti-spam),
@@ -11,8 +13,18 @@ export const Leads: CollectionConfig = {
   admin: {
     useAsTitle: 'name',
     group: 'CRM',
-    defaultColumns: ['name', 'email', 'phone', 'status', 'createdAt'],
+    defaultColumns: [
+      'name',
+      'company',
+      'status',
+      'score',
+      'assignedTo',
+      'nextActionAt',
+      'createdAt',
+    ],
+    components: { beforeListTable: ['@/components/admin/CrmPanel#CrmPanel'] },
   },
+  hooks: { beforeChange: [leadBeforeChange], afterChange: [leadAfterCreate] },
   access: { create: () => false, read: canReadLeads, update: canUpdateLeads, delete: isAdmin },
   timestamps: true,
   fields: [
@@ -20,16 +32,67 @@ export const Leads: CollectionConfig = {
       name: 'status',
       type: 'select',
       defaultValue: 'new',
-      options: [
-        { label: 'Nouveau', value: 'new' },
-        { label: 'Contacté', value: 'contacted' },
-        { label: 'Qualifié', value: 'qualified' },
-        { label: 'Proposition envoyée', value: 'proposal' },
-        { label: 'Gagné', value: 'won' },
-        { label: 'Perdu', value: 'lost' },
-        { label: 'Spam', value: 'spam' },
-      ],
+      label: 'Étape du pipeline',
+      options: PIPELINE.map((p) => ({ label: p.label, value: p.value })),
       admin: { position: 'sidebar' },
+    },
+    {
+      name: 'lostReason',
+      type: 'select',
+      label: 'Motif de perte',
+      options: [
+        { label: 'Budget', value: 'budget' },
+        { label: 'Concurrent choisi', value: 'competitor' },
+        { label: 'Projet reporté', value: 'postponed' },
+        { label: 'Pas de réponse', value: 'no-answer' },
+        { label: 'Hors cible', value: 'off-target' },
+        { label: 'Autre', value: 'other' },
+      ],
+      admin: { position: 'sidebar', condition: (d) => d?.status === 'lost' },
+    },
+    {
+      type: 'row',
+      admin: { position: 'sidebar' },
+      fields: [
+        { name: 'score', type: 'number', label: 'Score', admin: { readOnly: true, width: '50%' } },
+        { name: 'grade', type: 'text', label: 'Note', admin: { readOnly: true, width: '50%' } },
+      ],
+    },
+    {
+      name: 'channel',
+      type: 'text',
+      label: 'Canal d’acquisition',
+      admin: { position: 'sidebar', readOnly: true },
+    },
+    {
+      name: 'scoreDetails',
+      type: 'json',
+      label: 'Détail du score',
+      admin: { readOnly: true, position: 'sidebar' },
+    },
+    {
+      type: 'collapsible',
+      label: 'Suivi commercial',
+      admin: { position: 'sidebar' },
+      fields: [
+        { name: 'nextAction', type: 'text', label: 'Prochaine action' },
+        {
+          name: 'nextActionAt',
+          type: 'date',
+          label: 'Échéance',
+          admin: { date: { pickerAppearance: 'dayAndTime' } },
+        },
+        { name: 'dealValue', type: 'number', label: 'Montant estimé (MAD HT)' },
+        { name: 'expectedCloseDate', type: 'date', label: 'Signature prévue' },
+        {
+          name: 'firstResponseAt',
+          type: 'date',
+          label: 'Premier contact',
+          admin: { readOnly: true },
+        },
+        { name: 'qualifiedAt', type: 'date', admin: { readOnly: true } },
+        { name: 'closedAt', type: 'date', admin: { readOnly: true } },
+      ],
     },
     {
       name: 'assignedTo',
@@ -68,6 +131,18 @@ export const Leads: CollectionConfig = {
         { name: 'fbclid', type: 'text' },
         { name: 'eventId', type: 'text', label: 'ID d’événement (déduplication Pixel / CAPI)' },
         { name: 'capiStatus', type: 'text', label: 'Meta Conversions API' },
+      ],
+    },
+    {
+      name: 'activity',
+      type: 'array',
+      label: 'Historique automatique',
+      admin: { readOnly: true, initCollapsed: true },
+      fields: [
+        { name: 'at', type: 'date' },
+        { name: 'type', type: 'text' },
+        { name: 'text', type: 'text' },
+        { name: 'by', type: 'text' },
       ],
     },
     {

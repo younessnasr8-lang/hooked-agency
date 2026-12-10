@@ -84,6 +84,8 @@ export interface Config {
     'post-categories': PostCategory;
     media: Media;
     leads: Lead;
+    'lead-tasks': LeadTask;
+    'ad-spend': AdSpend;
     keywords: Keyword;
     'seo-opportunities': SeoOpportunity;
     competitors: Competitor;
@@ -121,6 +123,8 @@ export interface Config {
     'post-categories': PostCategoriesSelect<false> | PostCategoriesSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     leads: LeadsSelect<false> | LeadsSelect<true>;
+    'lead-tasks': LeadTasksSelect<false> | LeadTasksSelect<true>;
+    'ad-spend': AdSpendSelect<false> | AdSpendSelect<true>;
     keywords: KeywordsSelect<false> | KeywordsSelect<true>;
     'seo-opportunities': SeoOpportunitiesSelect<false> | SeoOpportunitiesSelect<true>;
     competitors: CompetitorsSelect<false> | CompetitorsSelect<true>;
@@ -145,9 +149,11 @@ export interface Config {
   fallbackLocale: ('false' | 'none' | 'null') | false | null | ('fr' | 'en' | 'ar') | ('fr' | 'en' | 'ar')[];
   globals: {
     'site-settings': SiteSetting;
+    'payload-jobs-stats': PayloadJobsStat;
   };
   globalsSelect: {
     'site-settings': SiteSettingsSelect<false> | SiteSettingsSelect<true>;
+    'payload-jobs-stats': PayloadJobsStatsSelect<false> | PayloadJobsStatsSelect<true>;
   };
   locale: 'fr' | 'en' | 'ar';
   widgets: {
@@ -156,6 +162,7 @@ export interface Config {
   user: User;
   jobs: {
     tasks: {
+      crmReminders: TaskCrmReminders;
       schedulePublish: TaskSchedulePublish;
       inline: {
         input: unknown;
@@ -1875,7 +1882,40 @@ export interface Testimonial {
  */
 export interface Lead {
   id: number;
-  status?: ('new' | 'contacted' | 'qualified' | 'proposal' | 'won' | 'lost' | 'spam') | null;
+  status?:
+    | (
+        | 'new'
+        | 'to-contact'
+        | 'contacted'
+        | 'qualified'
+        | 'meeting'
+        | 'proposal'
+        | 'negotiation'
+        | 'won'
+        | 'lost'
+        | 'spam'
+      )
+    | null;
+  lostReason?: ('budget' | 'competitor' | 'postponed' | 'no-answer' | 'off-target' | 'other') | null;
+  score?: number | null;
+  grade?: string | null;
+  channel?: string | null;
+  scoreDetails?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  nextAction?: string | null;
+  nextActionAt?: string | null;
+  dealValue?: number | null;
+  expectedCloseDate?: string | null;
+  firstResponseAt?: string | null;
+  qualifiedAt?: string | null;
+  closedAt?: string | null;
   assignedTo?: (number | null) | User;
   name: string;
   email: string;
@@ -1907,6 +1947,15 @@ export interface Lead {
     eventId?: string | null;
     capiStatus?: string | null;
   };
+  activity?:
+    | {
+        at?: string | null;
+        type?: string | null;
+        text?: string | null;
+        by?: string | null;
+        id?: string | null;
+      }[]
+    | null;
   notes?:
     | {
         date?: string | null;
@@ -1914,6 +1963,36 @@ export interface Lead {
         id?: string | null;
       }[]
     | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "lead-tasks".
+ */
+export interface LeadTask {
+  id: number;
+  title: string;
+  lead: number | Lead;
+  owner?: (number | null) | User;
+  dueAt: string;
+  type?: ('call' | 'whatsapp' | 'email' | 'meeting' | 'proposal' | 'follow-up') | null;
+  done?: boolean | null;
+  reminded?: boolean | null;
+  notes?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ad-spend".
+ */
+export interface AdSpend {
+  id: number;
+  month: string;
+  channel: 'paid-search' | 'paid-social';
+  amount: number;
+  note?: string | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -2177,7 +2256,7 @@ export interface PayloadJob {
     | {
         executedAt: string;
         completedAt: string;
-        taskSlug: 'inline' | 'schedulePublish';
+        taskSlug: 'inline' | 'crmReminders' | 'schedulePublish';
         taskID: string;
         input?:
           | {
@@ -2210,10 +2289,19 @@ export interface PayloadJob {
         id?: string | null;
       }[]
     | null;
-  taskSlug?: ('inline' | 'schedulePublish') | null;
+  taskSlug?: ('inline' | 'crmReminders' | 'schedulePublish') | null;
   queue?: string | null;
   waitUntil?: string | null;
   processing?: boolean | null;
+  meta?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -2291,6 +2379,14 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'leads';
         value: number | Lead;
+      } | null)
+    | ({
+        relationTo: 'lead-tasks';
+        value: number | LeadTask;
+      } | null)
+    | ({
+        relationTo: 'ad-spend';
+        value: number | AdSpend;
       } | null)
     | ({
         relationTo: 'keywords';
@@ -3439,6 +3535,18 @@ export interface MediaSelect<T extends boolean = true> {
  */
 export interface LeadsSelect<T extends boolean = true> {
   status?: T;
+  lostReason?: T;
+  score?: T;
+  grade?: T;
+  channel?: T;
+  scoreDetails?: T;
+  nextAction?: T;
+  nextActionAt?: T;
+  dealValue?: T;
+  expectedCloseDate?: T;
+  firstResponseAt?: T;
+  qualifiedAt?: T;
+  closedAt?: T;
   assignedTo?: T;
   name?: T;
   email?: T;
@@ -3469,6 +3577,15 @@ export interface LeadsSelect<T extends boolean = true> {
         eventId?: T;
         capiStatus?: T;
       };
+  activity?:
+    | T
+    | {
+        at?: T;
+        type?: T;
+        text?: T;
+        by?: T;
+        id?: T;
+      };
   notes?:
     | T
     | {
@@ -3476,6 +3593,34 @@ export interface LeadsSelect<T extends boolean = true> {
         note?: T;
         id?: T;
       };
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "lead-tasks_select".
+ */
+export interface LeadTasksSelect<T extends boolean = true> {
+  title?: T;
+  lead?: T;
+  owner?: T;
+  dueAt?: T;
+  type?: T;
+  done?: T;
+  reminded?: T;
+  notes?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ad-spend_select".
+ */
+export interface AdSpendSelect<T extends boolean = true> {
+  month?: T;
+  channel?: T;
+  amount?: T;
+  note?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -3800,6 +3945,7 @@ export interface PayloadJobsSelect<T extends boolean = true> {
   queue?: T;
   waitUntil?: T;
   processing?: T;
+  meta?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -3921,6 +4067,24 @@ export interface SiteSetting {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "payload-jobs-stats".
+ */
+export interface PayloadJobsStat {
+  id: number;
+  stats?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "site-settings_select".
  */
 export interface SiteSettingsSelect<T extends boolean = true> {
@@ -3986,6 +4150,16 @@ export interface SiteSettingsSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "payload-jobs-stats_select".
+ */
+export interface PayloadJobsStatsSelect<T extends boolean = true> {
+  stats?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "collections_widget".
  */
 export interface CollectionsWidget {
@@ -3993,6 +4167,14 @@ export interface CollectionsWidget {
     [k: string]: unknown;
   };
   width: 'full';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "TaskCrmReminders".
+ */
+export interface TaskCrmReminders {
+  input?: unknown;
+  output?: unknown;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
