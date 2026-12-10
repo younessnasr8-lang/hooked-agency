@@ -21,7 +21,8 @@
     "check:links": "node scripts/check-links.mjs",
     "import:keywords": "cross-env NODE_OPTIONS=--no-deprecation tsx scripts/import-keywords.ts",
     "test:publish-guard": "tsx scripts/test-publish-guard.ts",
-    "check:published": "tsx scripts/check-published.ts"
+    "check:published": "tsx scripts/check-published.ts",
+    "test:unit": "tsx --test tests/unit/*.test.ts"
   },
   "dependencies": {
     "@fontsource-variable/inter": "5.3.1",

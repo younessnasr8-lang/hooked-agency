@@ -4,6 +4,7 @@ import { useMemo, useState } from 'react'
 import type { Locale } from '@/i18n/config'
 import type { ToolKey } from '@/lib/tools/registry'
 import { trackEvent } from '@/lib/tracking/client'
+import * as C from '@/lib/tools/calc'
 
 /* ---------- libellés communs ---------- */
 const W: Record<Locale, Record<string, string>> = {
@@ -252,8 +253,8 @@ const W: Record<Locale, Record<string, string>> = {
 
 const field =
   'mt-1 w-full rounded-xl border border-line bg-white px-3 py-2 text-ink focus:border-violet focus:outline-none'
-const fmt = (locale: Locale, n: number, d = 0) =>
-  Number.isFinite(n)
+const fmt = (locale: Locale, n: number | null, d = 0) =>
+  n !== null && Number.isFinite(n)
     ? n.toLocaleString(locale === 'ar' ? 'ar-MA' : locale === 'en' ? 'en-US' : 'fr-FR', {
         maximumFractionDigits: d,
       })
@@ -351,8 +352,7 @@ function AdsBudget({ locale, w }: P) {
   const [cpc, setCpc] = useState(4),
     [cr, setCr] = useState(3),
     [leads, setLeads] = useState(30)
-  const clicks = leads / (cr / 100),
-    budget = clicks * cpc
+  const { clicks, monthly: budget, daily } = C.adsBudget(cpc, cr, leads)
   return (
     <>
       <Grid>
@@ -364,7 +364,7 @@ function AdsBudget({ locale, w }: P) {
         rows={[
           [w.clicks, fmt(locale, clicks)],
           [w.budget, `${fmt(locale, budget)} MAD`],
-          [w.perDay, `${fmt(locale, budget / 30.4)} MAD`],
+          [w.perDay, `${fmt(locale, daily)} MAD`],
         ]}
       />
     </>
@@ -374,8 +374,7 @@ function Roas({ locale, w }: P) {
   const [spend, setSpend] = useState(10000),
     [rev, setRev] = useState(40000),
     [m, setM] = useState(35)
-  const roas = rev / spend,
-    profit = rev * (m / 100) - spend
+  const r = C.roas(spend, rev, m)
   return (
     <>
       <Grid>
@@ -385,9 +384,9 @@ function Roas({ locale, w }: P) {
       </Grid>
       <Out
         rows={[
-          [w.roas, `${fmt(locale, roas, 2)}×`],
-          [w.roi, `${fmt(locale, (profit / spend) * 100, 1)} %`],
-          [w.breakEven, `${fmt(locale, 1 / (m / 100), 2)}×`],
+          [w.roas, `${fmt(locale, r.roas, 2)}×`],
+          [w.roi, `${fmt(locale, r.roiPct, 1)} %`],
+          [w.breakEven, `${fmt(locale, r.breakEven, 2)}×`],
         ]}
       />
     </>
@@ -397,7 +396,7 @@ function CpaTarget({ locale, w }: P) {
   const [v, setV] = useState(20000),
     [m, setM] = useState(40),
     [c, setC] = useState(15)
-  const cac = v * (m / 100)
+  const { maxCac, maxCpl } = C.cpaTarget(v, m, c)
   return (
     <>
       <Grid>
@@ -407,14 +406,13 @@ function CpaTarget({ locale, w }: P) {
       </Grid>
       <Out
         rows={[
-          [w.maxCac, `${fmt(locale, cac)} MAD`],
-          [w.maxCpl, `${fmt(locale, cac * (c / 100))} MAD`],
+          [w.maxCac, `${fmt(locale, maxCac)} MAD`],
+          [w.maxCpl, `${fmt(locale, maxCpl)} MAD`],
         ]}
       />
     </>
   )
 }
-const clean = (s: string) => s.trim().toLowerCase().replace(/\s+/g, '_')
 function Utm({ w }: P) {
   const [u, setU] = useState('https://'),
     [s, setS] = useState(''),
@@ -422,22 +420,10 @@ function Utm({ w }: P) {
     [c, setC] = useState(''),
     [t, setT] = useState(''),
     [ct, setCt] = useState('')
-  const out = useMemo(() => {
-    try {
-      const x = new URL(u)
-      for (const [k, v] of [
-        ['utm_source', s],
-        ['utm_medium', md],
-        ['utm_campaign', c],
-        ['utm_term', t],
-        ['utm_content', ct],
-      ])
-        if (v.trim()) x.searchParams.set(k, clean(v))
-      return x.toString()
-    } catch {
-      return ''
-    }
-  }, [u, s, md, c, t, ct])
+  const out = useMemo(
+    () => C.buildUtm(u, { source: s, medium: md, campaign: c, term: t, content: ct }),
+    [u, s, md, c, t, ct],
+  )
   return (
     <>
       <Txt label={w.url} value={u} set={setU} dir="ltr" />
@@ -458,8 +444,8 @@ function Serp({ w }: P) {
       'Audit, contenus et SEO local pour être trouvé sur Google et dans les moteurs IA. Demandez votre diagnostic.',
     ),
     [u, setU] = useState('https://hookeddigitalagency.com/fr/agence-seo-casablanca')
-  const st = (n: number, min: number, max: number) =>
-    n > max ? w.tooLong : n < min ? w.tooShort : w.ok
+  const st = (n: number, lim: readonly [number, number]) =>
+    ({ long: w.tooLong, short: w.tooShort, ok: w.ok })[C.lengthStatus(n, lim)]
   return (
     <>
       <Txt label={w.title} value={t} set={setT} />
@@ -475,8 +461,8 @@ function Serp({ w }: P) {
         </p>
       </div>
       <p className="text-sm text-muted">
-        {w.title} : {t.length} {w.chars} ({st(t.length, 30, 60)}) · {w.desc} : {d.length} {w.chars}{' '}
-        ({st(d.length, 110, 160)})
+        {w.title} : {t.length} {w.chars} ({st(t.length, C.SERP_LIMITS.title)}) · {w.desc} :{' '}
+        {d.length} {w.chars} ({st(d.length, C.SERP_LIMITS.description)})
       </p>
     </>
   )
@@ -608,22 +594,24 @@ function LocalSchema({ w }: P) {
 function Whatsapp({ w }: P) {
   const [p, setP] = useState('212'),
     [m, setM] = useState('')
-  const link = `https://wa.me/${p.replace(/\D/g, '')}${m ? `?text=${encodeURIComponent(m)}` : ''}`
+  const link = C.whatsappLink(p, m)
   return (
     <>
       <Grid>
         <Txt label={w.phone} value={p} set={setP} dir="ltr" />
         <Txt label={w.message} value={m} set={setM} />
       </Grid>
-      <Code code={link} w={w} tool="whatsapp-link" />
-      <a
-        href={link}
-        target="_blank"
-        rel="noopener"
-        className="inline-block rounded-full bg-[#25D366] px-5 py-2 text-sm font-semibold text-white"
-      >
-        {w.test}
-      </a>
+      {link && <Code code={link} w={w} tool="whatsapp-link" />}
+      {link && (
+        <a
+          href={link}
+          target="_blank"
+          rel="noopener"
+          className="inline-block rounded-full bg-[#25D366] px-5 py-2 text-sm font-semibold text-white"
+        >
+          {w.test}
+        </a>
+      )}
     </>
   )
 }
@@ -631,7 +619,7 @@ function Conversion({ locale, w }: P) {
   const [v, setV] = useState(5000),
     [c, setC] = useState(60),
     [t, setT] = useState(2)
-  const r = (c / v) * 100
+  const conv = C.conversion(v, c, t)
   return (
     <>
       <Grid>
@@ -641,44 +629,32 @@ function Conversion({ locale, w }: P) {
       </Grid>
       <Out
         rows={[
-          [w.rate, `${fmt(locale, r, 2)} %`],
-          [w.gain, fmt(locale, Math.max(0, v * (t / 100) - c))],
+          [w.rate, `${fmt(locale, conv.ratePct, 2)} %`],
+          [w.gain, fmt(locale, conv.gain)],
         ]}
       />
     </>
   )
 }
-const STOP = new Set(
-  'le la les de des du un une et en à au aux pour par sur dans avec est sont que qui ce ces vous nous votre vos the a an of to in and for on with is are you your our في من على إلى عن مع هذا هذه التي الذي و أو'.split(
-    ' ',
-  ),
-)
 function Density({ locale, w }: P) {
   const [t, setT] = useState(''),
     [k, setK] = useState('')
-  const words = t.toLowerCase().match(/[\p{L}\p{N}']+/gu) ?? []
-  const freq = Object.entries(
-    words
-      .filter((x) => x.length > 2 && !STOP.has(x))
-      .reduce<Record<string, number>>((a, x) => ((a[x] = (a[x] ?? 0) + 1), a), {}),
-  )
-    .sort((a, b) => b[1] - a[1])
-    .slice(0, 10)
-  const occ = k.trim() ? t.toLowerCase().split(k.trim().toLowerCase()).length - 1 : 0
+  const d = C.density(t, k)
+  const freq = d.top
   return (
     <>
       <Txt label={w.text} value={t} set={setT} area />
       <Txt label={w.keyword} value={k} set={setK} />
       <Out
         rows={[
-          [w.words, fmt(locale, words.length)],
-          [w.reading, fmt(locale, Math.max(1, Math.round(words.length / 220)))],
+          [w.words, fmt(locale, d.words)],
+          [w.reading, fmt(locale, d.readingMin)],
           ...(k
             ? [
-                [
-                  w.occurrences,
-                  `${occ} (${fmt(locale, words.length ? (occ / words.length) * 100 : 0, 1)} %)`,
-                ] as [string, string],
+                [w.occurrences, `${d.occurrences} (${fmt(locale, d.densityPct, 1)} %)`] as [
+                  string,
+                  string,
+                ],
               ]
             : []),
         ]}
@@ -786,7 +762,7 @@ function Engagement({ locale, w }: P) {
     [v, setV] = useState(10),
     [r, setR] = useState(4000),
     [f, setF] = useState(8000)
-  const e = l + c + s + v
+  const e = C.engagement(l, c, s, v, r, f)
   return (
     <>
       <Grid>
@@ -799,8 +775,8 @@ function Engagement({ locale, w }: P) {
       </Grid>
       <Out
         rows={[
-          [w.byReach, `${fmt(locale, (e / r) * 100, 2)} %`],
-          [w.byFollowers, `${fmt(locale, (e / f) * 100, 2)} %`],
+          [w.byReach, `${fmt(locale, e.byReachPct, 2)} %`],
+          [w.byFollowers, `${fmt(locale, e.byFollowersPct, 2)} %`],
         ]}
       />
     </>
@@ -811,7 +787,7 @@ function Clv({ locale, w }: P) {
     [fq, setFq] = useState(3),
     [y, setY] = useState(2),
     [m, setM] = useState(30)
-  const clv = o * fq * y * (m / 100)
+  const clv = C.clv(o, fq, y, m)
   return (
     <>
       <Grid>
@@ -888,7 +864,7 @@ const GEO_ITEMS: Record<Locale, [string, string][]> = {
 function GeoChecklist({ locale, w }: P) {
   const items = GEO_ITEMS[locale]
   const [on, setOn] = useState<boolean[]>(items.map(() => false))
-  const score = Math.round((on.filter(Boolean).length / items.length) * 100)
+  const score = C.geoScore(on.filter(Boolean).length, items.length) ?? 0
   return (
     <>
       <ul className="space-y-2">
