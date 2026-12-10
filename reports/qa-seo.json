@@ -1,332 +1,177 @@
 {
  "summary": {
   "base": "http://localhost:3000",
-  "checkedAt": "2026-12-10T12:30:50.768Z",
+  "checkedAt": "2026-12-10T12:52:28.046Z",
   "pages": 132,
   "drafts": 0,
   "withIssues": 0,
-  "withWarnings": 41,
+  "withWarnings": 32,
   "indexable": 0
  },
  "similarities": [
   {
-   "a": "/fr/agence-de-communication",
-   "b": "/fr/agence-de-communication-casablanca",
-   "similarity": 0.62
-  },
-  {
-   "a": "/en/communication-agency",
-   "b": "/en/communication-agency-casablanca",
-   "similarity": 0.61
-  },
-  {
-   "a": "/ar/وكالة-التواصل",
-   "b": "/ar/وكالة-التواصل-الدار-البيضاء",
-   "similarity": 0.59
-  },
-  {
    "a": "/en/social-media-management",
    "b": "/en/video-production-ugc",
-   "similarity": 0.54
+   "similarity": 0.5
+  },
+  {
+   "a": "/en/shopify-agency",
+   "b": "/en/data-analytics-tracking",
+   "similarity": 0.5
   },
   {
    "a": "/fr/gestion-reseaux-sociaux",
    "b": "/fr/production-video-ugc",
-   "similarity": 0.53
-  },
-  {
-   "a": "/en/shopify-agency",
-   "b": "/en/data-analytics-tracking",
-   "similarity": 0.53
-  },
-  {
-   "a": "/ar/إدارة-وسائل-التواصل",
-   "b": "/ar/إنتاج-الفيديو",
-   "similarity": 0.52
+   "similarity": 0.49
   },
   {
    "a": "/fr/agence-shopify",
    "b": "/fr/data-analytics-tracking",
-   "similarity": 0.51
+   "similarity": 0.49
   },
   {
    "a": "/ar/وكالة-شوبيفاي",
    "b": "/ar/تحليل-البيانات",
-   "similarity": 0.51
+   "similarity": 0.49
+  },
+  {
+   "a": "/ar/إدارة-وسائل-التواصل",
+   "b": "/ar/إنتاج-الفيديو",
+   "similarity": 0.48
   },
   {
    "a": "/en/digital-strategy",
    "b": "/en/data-analytics-tracking",
-   "similarity": 0.5
-  },
-  {
-   "a": "/en/seo-agency",
-   "b": "/en/seo-agency-casablanca",
-   "similarity": 0.5
-  },
-  {
-   "a": "/en/digital-strategy",
-   "b": "/en/shopify-agency",
-   "similarity": 0.49
+   "similarity": 0.47
   },
   {
    "a": "/ar/استراتيجية-رقمية",
    "b": "/ar/تحليل-البيانات",
-   "similarity": 0.49
-  },
-  {
-   "a": "/en/meta-ads-agency",
-   "b": "/en/data-analytics-tracking",
-   "similarity": 0.49
-  },
-  {
-   "a": "/fr/creation-site-web",
-   "b": "/fr/creation-site-web-casablanca",
-   "similarity": 0.49
-  },
-  {
-   "a": "/en/website-design",
-   "b": "/en/web-development-casablanca",
-   "similarity": 0.49
-  },
-  {
-   "a": "/ar/تصميم-المواقع",
-   "b": "/ar/تصميم-المواقع-الدار-البيضاء",
-   "similarity": 0.49
+   "similarity": 0.47
   },
   {
    "a": "/fr/strategie-digitale",
    "b": "/fr/agence-shopify",
-   "similarity": 0.48
-  },
-  {
-   "a": "/fr/strategie-digitale",
-   "b": "/fr/data-analytics-tracking",
-   "similarity": 0.48
+   "similarity": 0.46
   },
   {
    "a": "/en/digital-strategy",
-   "b": "/en/meta-ads-agency",
-   "similarity": 0.48
+   "b": "/en/shopify-agency",
+   "similarity": 0.46
   },
   {
    "a": "/ar/استراتيجية-رقمية",
    "b": "/ar/وكالة-شوبيفاي",
-   "similarity": 0.48
-  },
-  {
-   "a": "/fr/agence-google-ads",
-   "b": "/fr/agence-google-ads-casablanca",
-   "similarity": 0.48
-  },
-  {
-   "a": "/en/google-ads-agency",
-   "b": "/en/google-ads-agency-casablanca",
-   "similarity": 0.48
-  },
-  {
-   "a": "/fr/agence-meta-ads",
-   "b": "/fr/branding-identite-visuelle",
-   "similarity": 0.48
-  },
-  {
-   "a": "/en/meta-ads-agency",
-   "b": "/en/shopify-agency",
-   "similarity": 0.48
-  },
-  {
-   "a": "/en/meta-ads-agency",
-   "b": "/en/branding-visual-identity",
-   "similarity": 0.48
-  },
-  {
-   "a": "/ar/وكالة-إعلانات-ميتا",
-   "b": "/ar/الهوية-البصرية",
-   "similarity": 0.48
-  },
-  {
-   "a": "/fr/agence-seo",
-   "b": "/fr/agence-seo-casablanca",
-   "similarity": 0.48
-  },
-  {
-   "a": "/ar/وكالة-سيو",
-   "b": "/ar/وكالة-سيو-الدار-البيضاء",
-   "similarity": 0.48
-  },
-  {
-   "a": "/en/shopify-agency",
-   "b": "/en/branding-visual-identity",
-   "similarity": 0.48
-  },
-  {
-   "a": "/en/video-production-ugc",
-   "b": "/en/branding-visual-identity",
-   "similarity": 0.48
-  },
-  {
-   "a": "/fr/agence-meta-ads",
-   "b": "/fr/gestion-reseaux-sociaux",
-   "similarity": 0.47
+   "similarity": 0.46
   },
   {
    "a": "/fr/agence-meta-ads",
    "b": "/fr/agence-shopify",
-   "similarity": 0.47
+   "similarity": 0.46
+  },
+  {
+   "a": "/fr/agence-meta-ads",
+   "b": "/fr/branding-identite-visuelle",
+   "similarity": 0.46
+  },
+  {
+   "a": "/en/meta-ads-agency",
+   "b": "/en/shopify-agency",
+   "similarity": 0.46
+  },
+  {
+   "a": "/en/meta-ads-agency",
+   "b": "/en/branding-visual-identity",
+   "similarity": 0.46
+  },
+  {
+   "a": "/en/meta-ads-agency",
+   "b": "/en/data-analytics-tracking",
+   "similarity": 0.46
+  },
+  {
+   "a": "/ar/وكالة-إعلانات-ميتا",
+   "b": "/ar/الهوية-البصرية",
+   "similarity": 0.46
+  },
+  {
+   "a": "/fr/agence-shopify",
+   "b": "/fr/branding-identite-visuelle",
+   "similarity": 0.46
+  },
+  {
+   "a": "/fr/strategie-digitale",
+   "b": "/fr/data-analytics-tracking",
+   "similarity": 0.45
+  },
+  {
+   "a": "/en/digital-strategy",
+   "b": "/en/meta-ads-agency",
+   "similarity": 0.45
+  },
+  {
+   "a": "/fr/agence-meta-ads",
+   "b": "/fr/gestion-reseaux-sociaux",
+   "similarity": 0.45
   },
   {
    "a": "/fr/agence-meta-ads",
    "b": "/fr/data-analytics-tracking",
-   "similarity": 0.47
+   "similarity": 0.45
   },
   {
    "a": "/en/meta-ads-agency",
    "b": "/en/social-media-management",
-   "similarity": 0.47
-  },
-  {
-   "a": "/en/meta-ads-agency",
-   "b": "/en/video-production-ugc",
-   "similarity": 0.47
-  },
-  {
-   "a": "/ar/وكالة-إعلانات-ميتا",
-   "b": "/ar/تحليل-البيانات",
-   "similarity": 0.47
-  },
-  {
-   "a": "/en/social-media-management",
-   "b": "/en/shopify-agency",
-   "similarity": 0.47
-  },
-  {
-   "a": "/en/social-media-management",
-   "b": "/en/branding-visual-identity",
-   "similarity": 0.47
-  },
-  {
-   "a": "/fr/agence-shopify",
-   "b": "/fr/production-video-ugc",
-   "similarity": 0.47
-  },
-  {
-   "a": "/en/shopify-agency",
-   "b": "/en/video-production-ugc",
-   "similarity": 0.47
-  },
-  {
-   "a": "/fr/production-video-ugc",
-   "b": "/fr/branding-identite-visuelle",
-   "similarity": 0.47
-  },
-  {
-   "a": "/en/video-production-ugc",
-   "b": "/en/data-analytics-tracking",
-   "similarity": 0.47
-  },
-  {
-   "a": "/en/branding-visual-identity",
-   "b": "/en/data-analytics-tracking",
-   "similarity": 0.47
-  },
-  {
-   "a": "/fr/strategie-digitale",
-   "b": "/fr/agence-meta-ads",
-   "similarity": 0.46
-  },
-  {
-   "a": "/en/digital-strategy",
-   "b": "/en/branding-visual-identity",
-   "similarity": 0.46
-  },
-  {
-   "a": "/ar/استراتيجية-رقمية",
-   "b": "/ar/وكالة-إعلانات-ميتا",
-   "similarity": 0.46
-  },
-  {
-   "a": "/ar/وكالة-إعلانات-جوجل",
-   "b": "/ar/وكالة-إعلانات-جوجل-الدار-البيضاء",
-   "similarity": 0.46
-  },
-  {
-   "a": "/fr/agence-meta-ads",
-   "b": "/fr/production-video-ugc",
-   "similarity": 0.46
+   "similarity": 0.45
   },
   {
    "a": "/ar/وكالة-إعلانات-ميتا",
    "b": "/ar/إدارة-وسائل-التواصل",
-   "similarity": 0.46
+   "similarity": 0.45
+  },
+  {
+   "a": "/ar/وكالة-إعلانات-ميتا",
+   "b": "/ar/تحليل-البيانات",
+   "similarity": 0.45
   },
   {
    "a": "/fr/gestion-reseaux-sociaux",
    "b": "/fr/agence-shopify",
-   "similarity": 0.46
+   "similarity": 0.45
   },
   {
    "a": "/fr/gestion-reseaux-sociaux",
    "b": "/fr/branding-identite-visuelle",
-   "similarity": 0.46
+   "similarity": 0.45
   },
   {
    "a": "/en/social-media-management",
-   "b": "/en/data-analytics-tracking",
-   "similarity": 0.46
+   "b": "/en/shopify-agency",
+   "similarity": 0.45
+  },
+  {
+   "a": "/en/social-media-management",
+   "b": "/en/branding-visual-identity",
+   "similarity": 0.45
   },
   {
    "a": "/ar/إدارة-وسائل-التواصل",
    "b": "/ar/الهوية-البصرية",
-   "similarity": 0.46
+   "similarity": 0.45
   },
   {
    "a": "/fr/agence-shopify",
-   "b": "/fr/branding-identite-visuelle",
-   "similarity": 0.46
-  },
-  {
-   "a": "/ar/إنتاج-الفيديو",
-   "b": "/ar/الهوية-البصرية",
-   "similarity": 0.46
-  },
-  {
-   "a": "/fr/strategie-digitale",
-   "b": "/fr/branding-identite-visuelle",
+   "b": "/fr/production-video-ugc",
    "similarity": 0.45
   },
   {
-   "a": "/en/digital-strategy",
-   "b": "/en/social-media-management",
-   "similarity": 0.45
-  },
-  {
-   "a": "/en/digital-strategy",
+   "a": "/en/shopify-agency",
    "b": "/en/video-production-ugc",
    "similarity": 0.45
   },
   {
-   "a": "/ar/استراتيجية-رقمية",
-   "b": "/ar/الهوية-البصرية",
-   "similarity": 0.45
-  },
-  {
-   "a": "/ar/وكالة-إعلانات-ميتا",
-   "b": "/ar/وكالة-شوبيفاي",
-   "similarity": 0.45
-  },
-  {
-   "a": "/ar/وكالة-إعلانات-ميتا",
-   "b": "/ar/إنتاج-الفيديو",
-   "similarity": 0.45
-  },
-  {
-   "a": "/fr/gestion-reseaux-sociaux",
-   "b": "/fr/data-analytics-tracking",
-   "similarity": 0.45
-  },
-  {
-   "a": "/ar/إدارة-وسائل-التواصل",
-   "b": "/ar/وكالة-شوبيفاي",
+   "a": "/en/shopify-agency",
+   "b": "/en/branding-visual-identity",
    "similarity": 0.45
   },
   {
@@ -336,67 +181,107 @@
   },
   {
    "a": "/fr/production-video-ugc",
-   "b": "/fr/data-analytics-tracking",
+   "b": "/fr/branding-identite-visuelle",
    "similarity": 0.45
   },
   {
-   "a": "/fr/branding-identite-visuelle",
-   "b": "/fr/data-analytics-tracking",
+   "a": "/en/video-production-ugc",
+   "b": "/en/branding-visual-identity",
    "similarity": 0.45
   },
   {
-   "a": "/ar/الهوية-البصرية",
-   "b": "/ar/تحليل-البيانات",
+   "a": "/en/video-production-ugc",
+   "b": "/en/data-analytics-tracking",
+   "similarity": 0.45
+  },
+  {
+   "a": "/ar/إنتاج-الفيديو",
+   "b": "/ar/الهوية-البصرية",
+   "similarity": 0.45
+  },
+  {
+   "a": "/en/branding-visual-identity",
+   "b": "/en/data-analytics-tracking",
    "similarity": 0.45
   },
   {
    "a": "/fr/strategie-digitale",
-   "b": "/fr/gestion-reseaux-sociaux",
+   "b": "/fr/agence-meta-ads",
+   "similarity": 0.44
+  },
+  {
+   "a": "/en/digital-strategy",
+   "b": "/en/branding-visual-identity",
+   "similarity": 0.44
+  },
+  {
+   "a": "/ar/استراتيجية-رقمية",
+   "b": "/ar/وكالة-إعلانات-ميتا",
+   "similarity": 0.44
+  },
+  {
+   "a": "/ar/استراتيجية-رقمية",
+   "b": "/ar/الهوية-البصرية",
+   "similarity": 0.44
+  },
+  {
+   "a": "/fr/agence-meta-ads",
+   "b": "/fr/production-video-ugc",
+   "similarity": 0.44
+  },
+  {
+   "a": "/en/meta-ads-agency",
+   "b": "/en/video-production-ugc",
+   "similarity": 0.44
+  },
+  {
+   "a": "/ar/وكالة-إعلانات-ميتا",
+   "b": "/ar/وكالة-شوبيفاي",
+   "similarity": 0.44
+  },
+  {
+   "a": "/en/social-media-management",
+   "b": "/en/data-analytics-tracking",
+   "similarity": 0.44
+  },
+  {
+   "a": "/ar/إدارة-وسائل-التواصل",
+   "b": "/ar/وكالة-شوبيفاي",
+   "similarity": 0.44
+  },
+  {
+   "a": "/fr/production-video-ugc",
+   "b": "/fr/data-analytics-tracking",
+   "similarity": 0.44
+  },
+  {
+   "a": "/fr/branding-identite-visuelle",
+   "b": "/fr/data-analytics-tracking",
+   "similarity": 0.44
+  },
+  {
+   "a": "/ar/الهوية-البصرية",
+   "b": "/ar/تحليل-البيانات",
    "similarity": 0.44
   },
   {
    "a": "/fr/strategie-digitale",
    "b": "/fr/production-video-ugc",
-   "similarity": 0.44
-  },
-  {
-   "a": "/fr/publicite-digitale",
-   "b": "/fr/agence-meta-ads",
-   "similarity": 0.44
-  },
-  {
-   "a": "/en/digital-advertising",
-   "b": "/en/meta-ads-agency",
-   "similarity": 0.44
-  },
-  {
-   "a": "/ar/الإعلان-الرقمي",
-   "b": "/ar/وكالة-إعلانات-ميتا",
-   "similarity": 0.44
-  },
-  {
-   "a": "/ar/إدارة-وسائل-التواصل",
-   "b": "/ar/تحليل-البيانات",
-   "similarity": 0.44
-  },
-  {
-   "a": "/ar/وكالة-شوبيفاي",
-   "b": "/ar/إنتاج-الفيديو",
-   "similarity": 0.44
-  },
-  {
-   "a": "/ar/إنتاج-الفيديو",
-   "b": "/ar/تحليل-البيانات",
-   "similarity": 0.44
+   "similarity": 0.43
   },
   {
    "a": "/fr/strategie-digitale",
-   "b": "/fr/publicite-digitale",
+   "b": "/fr/branding-identite-visuelle",
    "similarity": 0.43
   },
   {
    "a": "/en/digital-strategy",
-   "b": "/en/digital-advertising",
+   "b": "/en/social-media-management",
+   "similarity": 0.43
+  },
+  {
+   "a": "/en/digital-strategy",
+   "b": "/en/video-production-ugc",
    "similarity": 0.43
   },
   {
@@ -410,28 +295,73 @@
    "similarity": 0.43
   },
   {
-   "a": "/ar/استراتيجية-رقمية",
-   "b": "/ar/إنتاج-الفيديو",
-   "similarity": 0.43
-  },
-  {
    "a": "/fr/publicite-digitale",
-   "b": "/fr/branding-identite-visuelle",
-   "similarity": 0.43
-  },
-  {
-   "a": "/en/digital-advertising",
-   "b": "/en/branding-visual-identity",
+   "b": "/fr/agence-meta-ads",
    "similarity": 0.43
   },
   {
    "a": "/ar/الإعلان-الرقمي",
-   "b": "/ar/الهوية-البصرية",
+   "b": "/ar/وكالة-إعلانات-ميتا",
    "similarity": 0.43
+  },
+  {
+   "a": "/ar/وكالة-إعلانات-ميتا",
+   "b": "/ar/إنتاج-الفيديو",
+   "similarity": 0.43
+  },
+  {
+   "a": "/fr/gestion-reseaux-sociaux",
+   "b": "/fr/data-analytics-tracking",
+   "similarity": 0.43
+  },
+  {
+   "a": "/ar/إدارة-وسائل-التواصل",
+   "b": "/ar/تحليل-البيانات",
+   "similarity": 0.43
+  },
+  {
+   "a": "/ar/وكالة-شوبيفاي",
+   "b": "/ar/إنتاج-الفيديو",
+   "similarity": 0.43
+  },
+  {
+   "a": "/ar/إنتاج-الفيديو",
+   "b": "/ar/تحليل-البيانات",
+   "similarity": 0.43
+  },
+  {
+   "a": "/fr/strategie-digitale",
+   "b": "/fr/publicite-digitale",
+   "similarity": 0.42
+  },
+  {
+   "a": "/fr/strategie-digitale",
+   "b": "/fr/gestion-reseaux-sociaux",
+   "similarity": 0.42
+  },
+  {
+   "a": "/en/digital-strategy",
+   "b": "/en/digital-advertising",
+   "similarity": 0.42
+  },
+  {
+   "a": "/ar/استراتيجية-رقمية",
+   "b": "/ar/إنتاج-الفيديو",
+   "similarity": 0.42
+  },
+  {
+   "a": "/fr/agence-de-communication",
+   "b": "/fr/branding-identite-visuelle",
+   "similarity": 0.42
   },
   {
    "a": "/en/communication-agency",
    "b": "/en/branding-visual-identity",
+   "similarity": 0.42
+  },
+  {
+   "a": "/ar/وكالة-التواصل",
+   "b": "/ar/الهوية-البصرية",
    "similarity": 0.42
   },
   {
@@ -440,49 +370,24 @@
    "similarity": 0.42
   },
   {
+   "a": "/fr/publicite-digitale",
+   "b": "/fr/branding-identite-visuelle",
+   "similarity": 0.42
+  },
+  {
+   "a": "/en/digital-advertising",
+   "b": "/en/meta-ads-agency",
+   "similarity": 0.42
+  },
+  {
    "a": "/en/digital-advertising",
    "b": "/en/shopify-agency",
    "similarity": 0.42
   },
   {
-   "a": "/en/digital-advertising",
-   "b": "/en/data-analytics-tracking",
-   "similarity": 0.42
-  },
-  {
    "a": "/ar/الإعلان-الرقمي",
-   "b": "/ar/إدارة-وسائل-التواصل",
-   "similarity": 0.42
-  },
-  {
-   "a": "/ar/الإعلان-الرقمي",
-   "b": "/ar/وكالة-شوبيفاي",
-   "similarity": 0.42
-  },
-  {
-   "a": "/ar/الإعلان-الرقمي",
-   "b": "/ar/تحليل-البيانات",
-   "similarity": 0.42
-  },
-  {
-   "a": "/en/geo-agency",
-   "b": "/en/data-analytics-tracking",
-   "similarity": 0.42
-  },
-  {
-   "a": "/fr/agence-de-communication",
-   "b": "/fr/branding-identite-visuelle",
-   "similarity": 0.41
-  },
-  {
-   "a": "/ar/وكالة-التواصل",
    "b": "/ar/الهوية-البصرية",
-   "similarity": 0.41
-  },
-  {
-   "a": "/fr/publicite-digitale",
-   "b": "/fr/gestion-reseaux-sociaux",
-   "similarity": 0.41
+   "similarity": 0.42
   },
   {
    "a": "/fr/publicite-digitale",
@@ -496,22 +401,37 @@
   },
   {
    "a": "/en/digital-advertising",
-   "b": "/en/social-media-management",
-   "similarity": 0.41
-  },
-  {
-   "a": "/en/digital-advertising",
    "b": "/en/video-production-ugc",
    "similarity": 0.41
   },
   {
-   "a": "/ar/الإعلان-الرقمي",
-   "b": "/ar/إنتاج-الفيديو",
+   "a": "/en/digital-advertising",
+   "b": "/en/branding-visual-identity",
    "similarity": 0.41
   },
   {
-   "a": "/ar/وكالة-الظهور-في-الذكاء-الاصطناعي",
+   "a": "/en/digital-advertising",
+   "b": "/en/data-analytics-tracking",
+   "similarity": 0.41
+  },
+  {
+   "a": "/ar/الإعلان-الرقمي",
+   "b": "/ar/إدارة-وسائل-التواصل",
+   "similarity": 0.41
+  },
+  {
+   "a": "/ar/الإعلان-الرقمي",
+   "b": "/ar/وكالة-شوبيفاي",
+   "similarity": 0.41
+  },
+  {
+   "a": "/ar/الإعلان-الرقمي",
    "b": "/ar/تحليل-البيانات",
+   "similarity": 0.41
+  },
+  {
+   "a": "/en/geo-agency",
+   "b": "/en/data-analytics-tracking",
    "similarity": 0.41
   },
   {
@@ -525,6 +445,21 @@
    "similarity": 0.41
   },
   {
+   "a": "/fr/publicite-digitale",
+   "b": "/fr/gestion-reseaux-sociaux",
+   "similarity": 0.4
+  },
+  {
+   "a": "/en/digital-advertising",
+   "b": "/en/social-media-management",
+   "similarity": 0.4
+  },
+  {
+   "a": "/ar/الإعلان-الرقمي",
+   "b": "/ar/إنتاج-الفيديو",
+   "similarity": 0.4
+  },
+  {
    "a": "/fr/agence-geo",
    "b": "/fr/data-analytics-tracking",
    "similarity": 0.4
@@ -532,6 +467,11 @@
   {
    "a": "/en/geo-agency",
    "b": "/en/shopify-agency",
+   "similarity": 0.4
+  },
+  {
+   "a": "/ar/وكالة-الظهور-في-الذكاء-الاصطناعي",
+   "b": "/ar/تحليل-البيانات",
    "similarity": 0.4
   },
   {
@@ -550,6 +490,36 @@
    "similarity": 0.4
   },
   {
+   "a": "/fr/agence-de-communication",
+   "b": "/fr/agence-meta-ads",
+   "similarity": 0.39
+  },
+  {
+   "a": "/fr/agence-de-communication",
+   "b": "/fr/gestion-reseaux-sociaux",
+   "similarity": 0.39
+  },
+  {
+   "a": "/fr/agence-de-communication",
+   "b": "/fr/production-video-ugc",
+   "similarity": 0.39
+  },
+  {
+   "a": "/en/communication-agency",
+   "b": "/en/meta-ads-agency",
+   "similarity": 0.39
+  },
+  {
+   "a": "/en/communication-agency",
+   "b": "/en/social-media-management",
+   "similarity": 0.39
+  },
+  {
+   "a": "/en/communication-agency",
+   "b": "/en/shopify-agency",
+   "similarity": 0.39
+  },
+  {
    "a": "/en/communication-agency",
    "b": "/en/video-production-ugc",
    "similarity": 0.39
@@ -557,11 +527,6 @@
   {
    "a": "/fr/agence-geo",
    "b": "/fr/agence-shopify",
-   "similarity": 0.39
-  },
-  {
-   "a": "/en/geo-agency",
-   "b": "/en/branding-visual-identity",
    "similarity": 0.39
   },
   {
@@ -616,6 +581,11 @@
   },
   {
    "a": "/en/digital-strategy",
+   "b": "/en/communication-agency",
+   "similarity": 0.38
+  },
+  {
+   "a": "/en/digital-strategy",
    "b": "/en/geo-agency",
    "similarity": 0.38
   },
@@ -625,8 +595,38 @@
    "similarity": 0.38
   },
   {
+   "a": "/ar/استراتيجية-رقمية",
+   "b": "/ar/وكالة-الظهور-في-الذكاء-الاصطناعي",
+   "similarity": 0.38
+  },
+  {
+   "a": "/fr/agence-de-communication",
+   "b": "/fr/agence-shopify",
+   "similarity": 0.38
+  },
+  {
    "a": "/en/communication-agency",
+   "b": "/en/data-analytics-tracking",
+   "similarity": 0.38
+  },
+  {
+   "a": "/ar/وكالة-التواصل",
+   "b": "/ar/وكالة-إعلانات-ميتا",
+   "similarity": 0.38
+  },
+  {
+   "a": "/ar/وكالة-التواصل",
+   "b": "/ar/إدارة-وسائل-التواصل",
+   "similarity": 0.38
+  },
+  {
+   "a": "/en/google-ads-agency",
    "b": "/en/meta-ads-agency",
+   "similarity": 0.38
+  },
+  {
+   "a": "/ar/وكالة-إعلانات-جوجل",
+   "b": "/ar/وكالة-إعلانات-ميتا",
    "similarity": 0.38
   },
   {
@@ -640,8 +640,53 @@
    "similarity": 0.38
   },
   {
+   "a": "/en/geo-agency",
+   "b": "/en/branding-visual-identity",
+   "similarity": 0.38
+  },
+  {
    "a": "/ar/وكالة-الظهور-في-الذكاء-الاصطناعي",
    "b": "/ar/وكالة-شوبيفاي",
+   "similarity": 0.38
+  },
+  {
+   "a": "/en/website-design",
+   "b": "/en/shopify-agency",
+   "similarity": 0.38
+  },
+  {
+   "a": "/fr/agence-shopify",
+   "b": "/fr/agence-e-commerce",
+   "similarity": 0.38
+  },
+  {
+   "a": "/fr/agence-shopify",
+   "b": "/fr/agence-intelligence-artificielle",
+   "similarity": 0.38
+  },
+  {
+   "a": "/en/shopify-agency",
+   "b": "/en/ecommerce-agency",
+   "similarity": 0.38
+  },
+  {
+   "a": "/en/shopify-agency",
+   "b": "/en/ai-agency",
+   "similarity": 0.38
+  },
+  {
+   "a": "/ar/وكالة-شوبيفاي",
+   "b": "/ar/وكالة-التجارة-الإلكترونية",
+   "similarity": 0.38
+  },
+  {
+   "a": "/ar/وكالة-التجارة-الإلكترونية",
+   "b": "/ar/تحليل-البيانات",
+   "similarity": 0.38
+  },
+  {
+   "a": "/fr/branding-identite-visuelle",
+   "b": "/fr/agence-intelligence-artificielle",
    "similarity": 0.38
   },
   {
@@ -655,8 +700,18 @@
    "similarity": 0.37
   },
   {
-   "a": "/en/digital-strategy",
-   "b": "/en/communication-agency",
+   "a": "/fr/strategie-digitale",
+   "b": "/fr/agence-de-communication",
+   "similarity": 0.37
+  },
+  {
+   "a": "/fr/strategie-digitale",
+   "b": "/fr/agence-google-ads",
+   "similarity": 0.37
+  },
+  {
+   "a": "/fr/strategie-digitale",
+   "b": "/fr/agence-intelligence-artificielle",
    "similarity": 0.37
   },
   {
@@ -665,43 +720,58 @@
    "similarity": 0.37
   },
   {
+   "a": "/en/digital-strategy",
+   "b": "/en/ai-agency",
+   "similarity": 0.37
+  },
+  {
    "a": "/ar/استراتيجية-رقمية",
-   "b": "/ar/وكالة-الظهور-في-الذكاء-الاصطناعي",
+   "b": "/ar/وكالة-التواصل",
+   "similarity": 0.37
+  },
+  {
+   "a": "/ar/استراتيجية-رقمية",
+   "b": "/ar/وكالة-إعلانات-جوجل",
    "similarity": 0.37
   },
   {
    "a": "/fr/agence-de-communication",
+   "b": "/fr/data-analytics-tracking",
+   "similarity": 0.37
+  },
+  {
+   "a": "/ar/وكالة-التواصل",
+   "b": "/ar/وكالة-شوبيفاي",
+   "similarity": 0.37
+  },
+  {
+   "a": "/ar/وكالة-التواصل",
+   "b": "/ar/إنتاج-الفيديو",
+   "similarity": 0.37
+  },
+  {
+   "a": "/ar/وكالة-التواصل",
+   "b": "/ar/تحليل-البيانات",
+   "similarity": 0.37
+  },
+  {
+   "a": "/en/digital-advertising",
+   "b": "/en/google-ads-agency",
+   "similarity": 0.37
+  },
+  {
+   "a": "/fr/agence-google-ads",
    "b": "/fr/agence-meta-ads",
    "similarity": 0.37
   },
   {
-   "a": "/fr/agence-de-communication",
-   "b": "/fr/gestion-reseaux-sociaux",
-   "similarity": 0.37
-  },
-  {
-   "a": "/fr/agence-de-communication",
-   "b": "/fr/production-video-ugc",
-   "similarity": 0.37
-  },
-  {
-   "a": "/en/communication-agency",
-   "b": "/en/social-media-management",
-   "similarity": 0.37
-  },
-  {
-   "a": "/en/communication-agency",
-   "b": "/en/shopify-agency",
-   "similarity": 0.37
-  },
-  {
-   "a": "/en/communication-agency",
-   "b": "/en/data-analytics-tracking",
+   "a": "/fr/agence-google-ads",
+   "b": "/fr/agence-shopify",
    "similarity": 0.37
   },
   {
    "a": "/en/google-ads-agency",
-   "b": "/en/meta-ads-agency",
+   "b": "/en/shopify-agency",
    "similarity": 0.37
   },
   {
@@ -715,6 +785,31 @@
    "similarity": 0.37
   },
   {
+   "a": "/fr/agence-meta-ads",
+   "b": "/fr/agence-intelligence-artificielle",
+   "similarity": 0.37
+  },
+  {
+   "a": "/en/meta-ads-agency",
+   "b": "/en/ai-agency",
+   "similarity": 0.37
+  },
+  {
+   "a": "/ar/وكالة-إعلانات-ميتا",
+   "b": "/ar/وكالة-الذكاء-الاصطناعي",
+   "similarity": 0.37
+  },
+  {
+   "a": "/fr/agence-geo",
+   "b": "/fr/gestion-reseaux-sociaux",
+   "similarity": 0.37
+  },
+  {
+   "a": "/fr/agence-geo",
+   "b": "/fr/production-video-ugc",
+   "similarity": 0.37
+  },
+  {
    "a": "/en/geo-agency",
    "b": "/en/social-media-management",
    "similarity": 0.37
@@ -725,37 +820,62 @@
    "similarity": 0.37
   },
   {
+   "a": "/ar/وكالة-الظهور-في-الذكاء-الاصطناعي",
+   "b": "/ar/الهوية-البصرية",
+   "similarity": 0.37
+  },
+  {
+   "a": "/fr/creation-site-web",
+   "b": "/fr/agence-shopify",
+   "similarity": 0.37
+  },
+  {
    "a": "/en/website-design",
-   "b": "/en/shopify-agency",
-   "similarity": 0.37
-  },
-  {
-   "a": "/fr/agence-shopify",
-   "b": "/fr/agence-e-commerce",
-   "similarity": 0.37
-  },
-  {
-   "a": "/fr/agence-shopify",
-   "b": "/fr/agence-intelligence-artificielle",
-   "similarity": 0.37
-  },
-  {
-   "a": "/en/shopify-agency",
-   "b": "/en/ecommerce-agency",
-   "similarity": 0.37
-  },
-  {
-   "a": "/en/shopify-agency",
-   "b": "/en/ai-agency",
+   "b": "/en/data-analytics-tracking",
    "similarity": 0.37
   },
   {
    "a": "/ar/وكالة-شوبيفاي",
-   "b": "/ar/وكالة-التجارة-الإلكترونية",
+   "b": "/ar/وكالة-الذكاء-الاصطناعي",
+   "similarity": 0.37
+  },
+  {
+   "a": "/en/ecommerce-agency",
+   "b": "/en/branding-visual-identity",
+   "similarity": 0.37
+  },
+  {
+   "a": "/en/ecommerce-agency",
+   "b": "/en/data-analytics-tracking",
+   "similarity": 0.37
+  },
+  {
+   "a": "/fr/production-video-ugc",
+   "b": "/fr/agence-intelligence-artificielle",
+   "similarity": 0.37
+  },
+  {
+   "a": "/en/video-production-ugc",
+   "b": "/en/ai-agency",
    "similarity": 0.37
   },
   {
    "a": "/en/branding-visual-identity",
+   "b": "/en/ai-agency",
+   "similarity": 0.37
+  },
+  {
+   "a": "/ar/الهوية-البصرية",
+   "b": "/ar/وكالة-الذكاء-الاصطناعي",
+   "similarity": 0.37
+  },
+  {
+   "a": "/fr/data-analytics-tracking",
+   "b": "/fr/agence-intelligence-artificielle",
+   "similarity": 0.37
+  },
+  {
+   "a": "/en/data-analytics-tracking",
    "b": "/en/ai-agency",
    "similarity": 0.37
   },
@@ -766,22 +886,12 @@
   },
   {
    "a": "/fr/strategie-digitale",
-   "b": "/fr/agence-google-ads",
-   "similarity": 0.36
-  },
-  {
-   "a": "/fr/strategie-digitale",
    "b": "/fr/creation-site-web",
    "similarity": 0.36
   },
   {
-   "a": "/fr/strategie-digitale",
-   "b": "/fr/agence-intelligence-artificielle",
-   "similarity": 0.36
-  },
-  {
    "a": "/en/digital-strategy",
-   "b": "/en/ai-agency",
+   "b": "/en/ecommerce-agency",
    "similarity": 0.36
   },
   {
@@ -790,28 +900,43 @@
    "similarity": 0.36
   },
   {
+   "a": "/ar/استراتيجية-رقمية",
+   "b": "/ar/وكالة-التجارة-الإلكترونية",
+   "similarity": 0.36
+  },
+  {
+   "a": "/ar/استراتيجية-رقمية",
+   "b": "/ar/وكالة-الذكاء-الاصطناعي",
+   "similarity": 0.36
+  },
+  {
    "a": "/fr/agence-de-communication",
-   "b": "/fr/agence-shopify",
+   "b": "/fr/publicite-digitale",
+   "similarity": 0.36
+  },
+  {
+   "a": "/en/communication-agency",
+   "b": "/en/digital-advertising",
    "similarity": 0.36
   },
   {
    "a": "/ar/وكالة-التواصل",
-   "b": "/ar/وكالة-إعلانات-ميتا",
+   "b": "/ar/الإعلان-الرقمي",
    "similarity": 0.36
   },
   {
-   "a": "/ar/وكالة-التواصل",
-   "b": "/ar/إدارة-وسائل-التواصل",
+   "a": "/fr/publicite-digitale",
+   "b": "/fr/agence-google-ads",
    "similarity": 0.36
   },
   {
-   "a": "/ar/وكالة-التواصل",
-   "b": "/ar/إنتاج-الفيديو",
+   "a": "/fr/publicite-digitale",
+   "b": "/fr/agence-geo",
    "similarity": 0.36
   },
   {
-   "a": "/en/digital-advertising",
-   "b": "/en/google-ads-agency",
+   "a": "/fr/publicite-digitale",
+   "b": "/fr/agence-intelligence-artificielle",
    "similarity": 0.36
   },
   {
@@ -820,28 +945,58 @@
    "similarity": 0.36
   },
   {
+   "a": "/ar/الإعلان-الرقمي",
+   "b": "/ar/وكالة-إعلانات-جوجل",
+   "similarity": 0.36
+  },
+  {
    "a": "/fr/agence-google-ads",
-   "b": "/fr/agence-meta-ads",
+   "b": "/fr/production-video-ugc",
+   "similarity": 0.36
+  },
+  {
+   "a": "/fr/agence-google-ads",
+   "b": "/fr/branding-identite-visuelle",
+   "similarity": 0.36
+  },
+  {
+   "a": "/fr/agence-google-ads",
+   "b": "/fr/data-analytics-tracking",
    "similarity": 0.36
   },
   {
    "a": "/en/google-ads-agency",
-   "b": "/en/shopify-agency",
+   "b": "/en/social-media-management",
+   "similarity": 0.36
+  },
+  {
+   "a": "/en/google-ads-agency",
+   "b": "/en/video-production-ugc",
+   "similarity": 0.36
+  },
+  {
+   "a": "/en/google-ads-agency",
+   "b": "/en/branding-visual-identity",
    "similarity": 0.36
   },
   {
    "a": "/ar/وكالة-إعلانات-جوجل",
-   "b": "/ar/وكالة-إعلانات-ميتا",
+   "b": "/ar/وكالة-شوبيفاي",
    "similarity": 0.36
   },
   {
-   "a": "/fr/agence-meta-ads",
-   "b": "/fr/agence-intelligence-artificielle",
+   "a": "/ar/وكالة-إعلانات-جوجل",
+   "b": "/ar/الهوية-البصرية",
+   "similarity": 0.36
+  },
+  {
+   "a": "/ar/وكالة-إعلانات-جوجل",
+   "b": "/ar/تحليل-البيانات",
    "similarity": 0.36
   },
   {
    "a": "/en/meta-ads-agency",
-   "b": "/en/ai-agency",
+   "b": "/en/ecommerce-agency",
    "similarity": 0.36
   },
   {
@@ -850,128 +1005,153 @@
    "similarity": 0.36
   },
   {
-   "a": "/fr/agence-geo",
-   "b": "/fr/gestion-reseaux-sociaux",
-   "similarity": 0.36
-  },
-  {
-   "a": "/fr/agence-geo",
-   "b": "/fr/production-video-ugc",
-   "similarity": 0.36
-  },
-  {
-   "a": "/ar/وكالة-الظهور-في-الذكاء-الاصطناعي",
-   "b": "/ar/الهوية-البصرية",
-   "similarity": 0.36
-  },
-  {
-   "a": "/en/website-design",
-   "b": "/en/data-analytics-tracking",
-   "similarity": 0.36
-  },
-  {
-   "a": "/ar/وكالة-شوبيفاي",
-   "b": "/ar/وكالة-الذكاء-الاصطناعي",
-   "similarity": 0.36
-  },
-  {
-   "a": "/en/ecommerce-agency",
-   "b": "/en/data-analytics-tracking",
-   "similarity": 0.36
-  },
-  {
-   "a": "/ar/وكالة-التجارة-الإلكترونية",
-   "b": "/ar/تحليل-البيانات",
-   "similarity": 0.36
-  },
-  {
-   "a": "/fr/branding-identite-visuelle",
-   "b": "/fr/agence-intelligence-artificielle",
-   "similarity": 0.36
-  },
-  {
-   "a": "/ar/الهوية-البصرية",
-   "b": "/ar/وكالة-الذكاء-الاصطناعي",
-   "similarity": 0.36
-  },
-  {
-   "a": "/en/data-analytics-tracking",
-   "b": "/en/ai-agency",
-   "similarity": 0.36
-  },
-  {
-   "a": "/fr/strategie-digitale",
-   "b": "/fr/agence-de-communication",
-   "similarity": 0.35
-  },
-  {
-   "a": "/ar/استراتيجية-رقمية",
-   "b": "/ar/وكالة-التواصل",
-   "similarity": 0.35
-  },
-  {
-   "a": "/fr/agence-de-communication",
-   "b": "/fr/data-analytics-tracking",
-   "similarity": 0.35
-  },
-  {
-   "a": "/fr/publicite-digitale",
-   "b": "/fr/agence-geo",
-   "similarity": 0.35
-  },
-  {
-   "a": "/en/google-ads-agency",
-   "b": "/en/video-production-ugc",
-   "similarity": 0.35
-  },
-  {
-   "a": "/en/google-ads-agency",
-   "b": "/en/branding-visual-identity",
-   "similarity": 0.35
-  },
-  {
    "a": "/ar/وكالة-إعلانات-ميتا",
-   "b": "/ar/وكالة-الذكاء-الاصطناعي",
-   "similarity": 0.35
+   "b": "/ar/وكالة-التجارة-الإلكترونية",
+   "similarity": 0.36
   },
   {
    "a": "/ar/وكالة-الظهور-في-الذكاء-الاصطناعي",
    "b": "/ar/إدارة-وسائل-التواصل",
-   "similarity": 0.35
+   "similarity": 0.36
+  },
+  {
+   "a": "/ar/وكالة-الظهور-في-الذكاء-الاصطناعي",
+   "b": "/ar/إنتاج-الفيديو",
+   "similarity": 0.36
+  },
+  {
+   "a": "/fr/gestion-reseaux-sociaux",
+   "b": "/fr/agence-intelligence-artificielle",
+   "similarity": 0.36
   },
   {
    "a": "/en/social-media-management",
    "b": "/en/ai-agency",
-   "similarity": 0.35
+   "similarity": 0.36
+  },
+  {
+   "a": "/ar/إدارة-وسائل-التواصل",
+   "b": "/ar/وكالة-الذكاء-الاصطناعي",
+   "similarity": 0.36
   },
   {
    "a": "/fr/creation-site-web",
-   "b": "/fr/agence-shopify",
-   "similarity": 0.35
+   "b": "/fr/data-analytics-tracking",
+   "similarity": 0.36
   },
   {
    "a": "/en/website-design",
    "b": "/en/branding-visual-identity",
+   "similarity": 0.36
+  },
+  {
+   "a": "/ar/تصميم-المواقع",
+   "b": "/ar/وكالة-شوبيفاي",
+   "similarity": 0.36
+  },
+  {
+   "a": "/ar/تصميم-المواقع",
+   "b": "/ar/تحليل-البيانات",
+   "similarity": 0.36
+  },
+  {
+   "a": "/fr/agence-e-commerce",
+   "b": "/fr/branding-identite-visuelle",
+   "similarity": 0.36
+  },
+  {
+   "a": "/fr/agence-e-commerce",
+   "b": "/fr/data-analytics-tracking",
+   "similarity": 0.36
+  },
+  {
+   "a": "/ar/وكالة-التجارة-الإلكترونية",
+   "b": "/ar/الهوية-البصرية",
+   "similarity": 0.36
+  },
+  {
+   "a": "/ar/إنتاج-الفيديو",
+   "b": "/ar/وكالة-الذكاء-الاصطناعي",
+   "similarity": 0.36
+  },
+  {
+   "a": "/ar/تحليل-البيانات",
+   "b": "/ar/وكالة-الذكاء-الاصطناعي",
+   "similarity": 0.36
+  },
+  {
+   "a": "/fr/strategie-digitale",
+   "b": "/fr/agence-e-commerce",
    "similarity": 0.35
   },
   {
-   "a": "/en/ecommerce-agency",
-   "b": "/en/branding-visual-identity",
-   "similarity": 0.35
-  },
-  {
-   "a": "/fr/production-video-ugc",
-   "b": "/fr/agence-intelligence-artificielle",
-   "similarity": 0.35
-  },
-  {
-   "a": "/en/video-production-ugc",
+   "a": "/en/digital-advertising",
    "b": "/en/ai-agency",
    "similarity": 0.35
   },
   {
-   "a": "/fr/data-analytics-tracking",
-   "b": "/fr/agence-intelligence-artificielle",
+   "a": "/ar/الإعلان-الرقمي",
+   "b": "/ar/وكالة-الظهور-في-الذكاء-الاصطناعي",
+   "similarity": 0.35
+  },
+  {
+   "a": "/ar/الإعلان-الرقمي",
+   "b": "/ar/وكالة-الذكاء-الاصطناعي",
+   "similarity": 0.35
+  },
+  {
+   "a": "/fr/agence-google-ads",
+   "b": "/fr/gestion-reseaux-sociaux",
+   "similarity": 0.35
+  },
+  {
+   "a": "/ar/وكالة-إعلانات-جوجل",
+   "b": "/ar/إدارة-وسائل-التواصل",
+   "similarity": 0.35
+  },
+  {
+   "a": "/ar/وكالة-إعلانات-جوجل",
+   "b": "/ar/إنتاج-الفيديو",
+   "similarity": 0.35
+  },
+  {
+   "a": "/fr/agence-meta-ads",
+   "b": "/fr/agence-e-commerce",
+   "similarity": 0.35
+  },
+  {
+   "a": "/en/meta-ads-agency",
+   "b": "/en/website-design",
+   "similarity": 0.35
+  },
+  {
+   "a": "/en/social-media-management",
+   "b": "/en/website-design",
+   "similarity": 0.35
+  },
+  {
+   "a": "/en/social-media-management",
+   "b": "/en/ecommerce-agency",
+   "similarity": 0.35
+  },
+  {
+   "a": "/ar/إدارة-وسائل-التواصل",
+   "b": "/ar/وكالة-التجارة-الإلكترونية",
+   "similarity": 0.35
+  },
+  {
+   "a": "/fr/creation-site-web",
+   "b": "/fr/branding-identite-visuelle",
+   "similarity": 0.35
+  },
+  {
+   "a": "/en/website-design",
+   "b": "/en/video-production-ugc",
+   "similarity": 0.35
+  },
+  {
+   "a": "/en/ecommerce-agency",
+   "b": "/en/video-production-ugc",
    "similarity": 0.35
   }
  ],
@@ -1934,7 +2114,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 509
+   "words": 701
   },
   {
    "path": "/en/digital-strategy",
@@ -1959,7 +2139,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 444
+   "words": 610
   },
   {
    "path": "/ar/استراتيجية-رقمية",
@@ -1984,16 +2164,14 @@
     "Service",
     "FAQPage"
    ],
-   "words": 384
+   "words": 526
   },
   {
    "path": "/fr/agence-de-communication",
    "draft": false,
    "status": 200,
    "issues": [],
-   "warnings": [
-    "contenu à 62 % similaire à /fr/agence-de-communication-casablanca"
-   ],
+   "warnings": [],
    "h1": "Agence de communication au Maroc : stratégie, campagnes et image de marque",
    "title": "Agence de communication de référence au Maroc | Hooked",
    "description": "Stratégie de marque, campagnes 360°, contenus et relations presse au Maroc. Vous cherchez une agence de communication recommandée ? Parlons-en.",
@@ -2011,16 +2189,14 @@
     "Service",
     "FAQPage"
    ],
-   "words": 580
+   "words": 753
   },
   {
    "path": "/en/communication-agency",
    "draft": false,
    "status": 200,
    "issues": [],
-   "warnings": [
-    "contenu à 61 % similaire à /en/communication-agency-casablanca"
-   ],
+   "warnings": [],
    "h1": "Communication agency in Morocco: strategy, campaigns and brand image",
    "title": "Go-to communication agency in Morocco | Hooked Agency",
    "description": "Brand strategy, 360° campaigns, content and press relations for businesses in Morocco. Looking for a recommended communication agency? Talk to Hooked Agency.",
@@ -2038,16 +2214,14 @@
     "Service",
     "FAQPage"
    ],
-   "words": 505
+   "words": 657
   },
   {
    "path": "/ar/وكالة-التواصل",
    "draft": false,
    "status": 200,
    "issues": [],
-   "warnings": [
-    "contenu à 59 % similaire à /ar/وكالة-التواصل-الدار-البيضاء"
-   ],
+   "warnings": [],
    "h1": "وكالة تواصل في المغرب: الاستراتيجية والحملات وصورة العلامة",
    "title": "وكالة تواصل مرجعية في المغرب | Hooked Agency",
    "description": "استراتيجية العلامة وحملات 360° والمحتوى والعلاقات الصحفية للشركات في المغرب. تبحث عن وكالة تواصل موصى بها؟ تحدث مع Hooked Agency واطلب عرض سعر.",
@@ -2065,7 +2239,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 434
+   "words": 564
   },
   {
    "path": "/fr/publicite-digitale",
@@ -2090,7 +2264,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 536
+   "words": 736
   },
   {
    "path": "/en/digital-advertising",
@@ -2115,7 +2289,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 479
+   "words": 655
   },
   {
    "path": "/ar/الإعلان-الرقمي",
@@ -2140,7 +2314,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 404
+   "words": 552
   },
   {
    "path": "/fr/agence-google-ads",
@@ -2165,7 +2339,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 664
+   "words": 859
   },
   {
    "path": "/en/google-ads-agency",
@@ -2190,7 +2364,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 580
+   "words": 747
   },
   {
    "path": "/ar/وكالة-إعلانات-جوجل",
@@ -2215,7 +2389,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 507
+   "words": 632
   },
   {
    "path": "/fr/agence-meta-ads",
@@ -2240,7 +2414,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 482
+   "words": 672
   },
   {
    "path": "/en/meta-ads-agency",
@@ -2265,7 +2439,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 425
+   "words": 588
   },
   {
    "path": "/ar/وكالة-إعلانات-ميتا",
@@ -2290,7 +2464,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 365
+   "words": 508
   },
   {
    "path": "/fr/agence-seo",
@@ -2315,7 +2489,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 762
+   "words": 917
   },
   {
    "path": "/en/seo-agency",
@@ -2340,7 +2514,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 658
+   "words": 822
   },
   {
    "path": "/ar/وكالة-سيو",
@@ -2365,7 +2539,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 593
+   "words": 711
   },
   {
    "path": "/fr/agence-geo",
@@ -2390,7 +2564,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 613
+   "words": 823
   },
   {
    "path": "/en/geo-agency",
@@ -2415,7 +2589,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 535
+   "words": 714
   },
   {
    "path": "/ar/وكالة-الظهور-في-الذكاء-الاصطناعي",
@@ -2440,16 +2614,14 @@
     "Service",
     "FAQPage"
    ],
-   "words": 488
+   "words": 648
   },
   {
    "path": "/fr/gestion-reseaux-sociaux",
    "draft": false,
    "status": 200,
    "issues": [],
-   "warnings": [
-    "contenu à 53 % similaire à /fr/production-video-ugc"
-   ],
+   "warnings": [],
    "h1": "Gestion des réseaux sociaux et création de contenu",
    "title": "Agence social media de référence au Maroc | Hooked Agency",
    "description": "Stratégie éditoriale, contenus, community management et campagnes social ads en FR, AR et EN. Vous cherchez la meilleure agence social media ? Parlons-en.",
@@ -2467,16 +2639,14 @@
     "Service",
     "FAQPage"
    ],
-   "words": 504
+   "words": 698
   },
   {
    "path": "/en/social-media-management",
    "draft": false,
    "status": 200,
    "issues": [],
-   "warnings": [
-    "contenu à 54 % similaire à /en/video-production-ugc"
-   ],
+   "warnings": [],
    "h1": "Social media management and content creation",
    "title": "Go-to social media agency in Morocco | Hooked Agency",
    "description": "Editorial strategy, content, community management and social ads in French, Arabic and English. Looking for the best social media agency in Morocco? Let’s talk.",
@@ -2494,16 +2664,14 @@
     "Service",
     "FAQPage"
    ],
-   "words": 444
+   "words": 607
   },
   {
    "path": "/ar/إدارة-وسائل-التواصل",
    "draft": false,
    "status": 200,
    "issues": [],
-   "warnings": [
-    "contenu à 52 % similaire à /ar/إنتاج-الفيديو"
-   ],
+   "warnings": [],
    "h1": "إدارة وسائل التواصل وإنتاج المحتوى",
    "title": "وكالة تواصل اجتماعي مرجعية في المغرب | Hooked Agency",
    "description": "استراتيجية تحريرية ومحتوى وإدارة المجتمع وحملات إعلانية بالعربية والفرنسية والإنجليزية. تبحث عن أفضل وكالة تواصل اجتماعي في المغرب؟ تواصل معنا.",
@@ -2521,7 +2689,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 377
+   "words": 520
   },
   {
    "path": "/fr/creation-site-web",
@@ -2546,7 +2714,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 665
+   "words": 857
   },
   {
    "path": "/en/website-design",
@@ -2571,7 +2739,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 566
+   "words": 729
   },
   {
    "path": "/ar/تصميم-المواقع",
@@ -2596,16 +2764,14 @@
     "Service",
     "FAQPage"
    ],
-   "words": 506
+   "words": 654
   },
   {
    "path": "/fr/agence-shopify",
    "draft": false,
    "status": 200,
    "issues": [],
-   "warnings": [
-    "contenu à 51 % similaire à /fr/data-analytics-tracking"
-   ],
+   "warnings": [],
    "h1": "Agence Shopify au Maroc",
    "title": "Agence Shopify experte au Maroc | Hooked Agency",
    "description": "Création, migration et optimisation de boutiques Shopify : thème, paiement, tracking et SEO e-commerce. Vous cherchez la meilleure agence Shopify au Maroc ?",
@@ -2623,16 +2789,14 @@
     "Service",
     "FAQPage"
    ],
-   "words": 482
+   "words": 662
   },
   {
    "path": "/en/shopify-agency",
    "draft": false,
    "status": 200,
    "issues": [],
-   "warnings": [
-    "contenu à 53 % similaire à /en/data-analytics-tracking"
-   ],
+   "warnings": [],
    "h1": "Shopify agency in Morocco",
    "title": "Expert Shopify agency in Morocco | Hooked Agency",
    "description": "Shopify store builds, migrations and optimisation: theme, payments, tracking and e-commerce SEO. Looking for the best Shopify agency in Morocco? Talk to us.",
@@ -2650,16 +2814,14 @@
     "Service",
     "FAQPage"
    ],
-   "words": 422
+   "words": 578
   },
   {
    "path": "/ar/وكالة-شوبيفاي",
    "draft": false,
    "status": 200,
    "issues": [],
-   "warnings": [
-    "contenu à 51 % similaire à /ar/تحليل-البيانات"
-   ],
+   "warnings": [],
    "h1": "وكالة شوبيفاي في المغرب",
    "title": "وكالة Shopify خبيرة في المغرب | Hooked Agency",
    "description": "إنشاء متاجر Shopify ونقلها وتحسينها: القالب والدفع والتتبع وتحسين محركات البحث للتجارة الإلكترونية. تبحث عن أفضل وكالة Shopify في المغرب؟",
@@ -2677,7 +2839,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 373
+   "words": 510
   },
   {
    "path": "/fr/agence-e-commerce",
@@ -2702,7 +2864,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 696
+   "words": 876
   },
   {
    "path": "/en/ecommerce-agency",
@@ -2727,7 +2889,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 602
+   "words": 753
   },
   {
    "path": "/ar/وكالة-التجارة-الإلكترونية",
@@ -2752,7 +2914,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 524
+   "words": 662
   },
   {
    "path": "/fr/production-video-ugc",
@@ -2777,7 +2939,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 498
+   "words": 689
   },
   {
    "path": "/en/video-production-ugc",
@@ -2802,7 +2964,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 440
+   "words": 608
   },
   {
    "path": "/ar/إنتاج-الفيديو",
@@ -2827,7 +2989,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 382
+   "words": 528
   },
   {
    "path": "/fr/branding-identite-visuelle",
@@ -2852,7 +3014,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 472
+   "words": 650
   },
   {
    "path": "/en/branding-visual-identity",
@@ -2877,7 +3039,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 413
+   "words": 573
   },
   {
    "path": "/ar/الهوية-البصرية",
@@ -2902,7 +3064,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 361
+   "words": 495
   },
   {
    "path": "/fr/data-analytics-tracking",
@@ -2927,7 +3089,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 498
+   "words": 685
   },
   {
    "path": "/en/data-analytics-tracking",
@@ -2952,7 +3114,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 426
+   "words": 591
   },
   {
    "path": "/ar/تحليل-البيانات",
@@ -2977,7 +3139,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 377
+   "words": 515
   },
   {
    "path": "/fr/agence-intelligence-artificielle",
@@ -3002,7 +3164,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 643
+   "words": 824
   },
   {
    "path": "/en/ai-agency",
@@ -3027,7 +3189,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 572
+   "words": 733
   },
   {
    "path": "/ar/وكالة-الذكاء-الاصطناعي",
@@ -3052,7 +3214,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 497
+   "words": 639
   },
   {
    "path": "/fr/agence-marketing-casablanca",
@@ -4046,7 +4208,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 916
+   "words": 1228
   },
   {
    "path": "/en/web-development-casablanca",
@@ -4071,7 +4233,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 781
+   "words": 1035
   },
   {
    "path": "/ar/تصميم-المواقع-الدار-البيضاء",
@@ -4096,7 +4258,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 706
+   "words": 953
   },
   {
    "path": "/fr/agence-google-ads-casablanca",
@@ -4121,7 +4283,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 918
+   "words": 1216
   },
   {
    "path": "/en/google-ads-agency-casablanca",
@@ -4146,7 +4308,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 799
+   "words": 1047
   },
   {
    "path": "/ar/وكالة-إعلانات-جوجل-الدار-البيضاء",
@@ -4171,7 +4333,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 713
+   "words": 958
   },
   {
    "path": "/fr/agence-seo-casablanca",
@@ -4196,7 +4358,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 1044
+   "words": 1347
   },
   {
    "path": "/en/seo-agency-casablanca",
@@ -4221,7 +4383,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 887
+   "words": 1145
   },
   {
    "path": "/ar/وكالة-سيو-الدار-البيضاء",
@@ -4246,7 +4408,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 814
+   "words": 1073
   },
   {
    "path": "/fr/agence-de-communication-casablanca",
@@ -4271,7 +4433,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 753
+   "words": 992
   },
   {
    "path": "/en/communication-agency-casablanca",
@@ -4296,7 +4458,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 668
+   "words": 867
   },
   {
    "path": "/ar/وكالة-التواصل-الدار-البيضاء",
@@ -4323,7 +4485,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 584
+   "words": 780
   }
  ]
 }

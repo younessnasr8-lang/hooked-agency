@@ -1,6 +1,6 @@
-# Contrôle qualité SEO — 2026-12-10T12:30
+# Contrôle qualité SEO — 2026-12-10T12:52
 
-132 pages (0 brouillons en aperçu) · 0 avec erreurs · 41 avec avertissements · 0 indexables
+132 pages (0 brouillons en aperçu) · 0 avec erreurs · 32 avec avertissements · 0 indexables
 
 ## Erreurs
 
@@ -36,40 +36,31 @@
 - /fr/notre-agence : contenu court (250 mots)
 - /en/our-agency : contenu court (212 mots)
 - /ar/وكالتنا : contenu court (194 mots)
-- /fr/agence-de-communication : contenu à 62 % similaire à /fr/agence-de-communication-casablanca
-- /en/communication-agency : contenu à 61 % similaire à /en/communication-agency-casablanca
-- /ar/وكالة-التواصل : contenu à 59 % similaire à /ar/وكالة-التواصل-الدار-البيضاء
-- /fr/gestion-reseaux-sociaux : contenu à 53 % similaire à /fr/production-video-ugc
-- /en/social-media-management : contenu à 54 % similaire à /en/video-production-ugc
-- /ar/إدارة-وسائل-التواصل : contenu à 52 % similaire à /ar/إنتاج-الفيديو
-- /fr/agence-shopify : contenu à 51 % similaire à /fr/data-analytics-tracking
-- /en/shopify-agency : contenu à 53 % similaire à /en/data-analytics-tracking
-- /ar/وكالة-شوبيفاي : contenu à 51 % similaire à /ar/تحليل-البيانات
 - /ar/وكالة-التواصل-الدار-البيضاء : meta 69 car.
 
 ## Paires de pages les plus proches (même langue)
-- 62 % : /fr/agence-de-communication ↔ /fr/agence-de-communication-casablanca
-- 61 % : /en/communication-agency ↔ /en/communication-agency-casablanca
-- 59 % : /ar/وكالة-التواصل ↔ /ar/وكالة-التواصل-الدار-البيضاء
-- 54 % : /en/social-media-management ↔ /en/video-production-ugc
-- 53 % : /fr/gestion-reseaux-sociaux ↔ /fr/production-video-ugc
-- 53 % : /en/shopify-agency ↔ /en/data-analytics-tracking
-- 52 % : /ar/إدارة-وسائل-التواصل ↔ /ar/إنتاج-الفيديو
-- 51 % : /fr/agence-shopify ↔ /fr/data-analytics-tracking
-- 51 % : /ar/وكالة-شوبيفاي ↔ /ar/تحليل-البيانات
-- 50 % : /en/digital-strategy ↔ /en/data-analytics-tracking
-- 50 % : /en/seo-agency ↔ /en/seo-agency-casablanca
-- 49 % : /en/digital-strategy ↔ /en/shopify-agency
-- 49 % : /ar/استراتيجية-رقمية ↔ /ar/تحليل-البيانات
-- 49 % : /en/meta-ads-agency ↔ /en/data-analytics-tracking
-- 49 % : /fr/creation-site-web ↔ /fr/creation-site-web-casablanca
-- 49 % : /en/website-design ↔ /en/web-development-casablanca
-- 49 % : /ar/تصميم-المواقع ↔ /ar/تصميم-المواقع-الدار-البيضاء
-- 48 % : /fr/strategie-digitale ↔ /fr/agence-shopify
-- 48 % : /fr/strategie-digitale ↔ /fr/data-analytics-tracking
-- 48 % : /en/digital-strategy ↔ /en/meta-ads-agency
-- 48 % : /ar/استراتيجية-رقمية ↔ /ar/وكالة-شوبيفاي
-- 48 % : /fr/agence-google-ads ↔ /fr/agence-google-ads-casablanca
-- 48 % : /en/google-ads-agency ↔ /en/google-ads-agency-casablanca
-- 48 % : /fr/agence-meta-ads ↔ /fr/branding-identite-visuelle
-- 48 % : /en/meta-ads-agency ↔ /en/shopify-agency
+- 50 % : /en/social-media-management ↔ /en/video-production-ugc
+- 50 % : /en/shopify-agency ↔ /en/data-analytics-tracking
+- 49 % : /fr/gestion-reseaux-sociaux ↔ /fr/production-video-ugc
+- 49 % : /fr/agence-shopify ↔ /fr/data-analytics-tracking
+- 49 % : /ar/وكالة-شوبيفاي ↔ /ar/تحليل-البيانات
+- 48 % : /ar/إدارة-وسائل-التواصل ↔ /ar/إنتاج-الفيديو
+- 47 % : /en/digital-strategy ↔ /en/data-analytics-tracking
+- 47 % : /ar/استراتيجية-رقمية ↔ /ar/تحليل-البيانات
+- 46 % : /fr/strategie-digitale ↔ /fr/agence-shopify
+- 46 % : /en/digital-strategy ↔ /en/shopify-agency
+- 46 % : /ar/استراتيجية-رقمية ↔ /ar/وكالة-شوبيفاي
+- 46 % : /fr/agence-meta-ads ↔ /fr/agence-shopify
+- 46 % : /fr/agence-meta-ads ↔ /fr/branding-identite-visuelle
+- 46 % : /en/meta-ads-agency ↔ /en/shopify-agency
+- 46 % : /en/meta-ads-agency ↔ /en/branding-visual-identity
+- 46 % : /en/meta-ads-agency ↔ /en/data-analytics-tracking
+- 46 % : /ar/وكالة-إعلانات-ميتا ↔ /ar/الهوية-البصرية
+- 46 % : /fr/agence-shopify ↔ /fr/branding-identite-visuelle
+- 45 % : /fr/strategie-digitale ↔ /fr/data-analytics-tracking
+- 45 % : /en/digital-strategy ↔ /en/meta-ads-agency
+- 45 % : /fr/agence-meta-ads ↔ /fr/gestion-reseaux-sociaux
+- 45 % : /fr/agence-meta-ads ↔ /fr/data-analytics-tracking
+- 45 % : /en/meta-ads-agency ↔ /en/social-media-management
+- 45 % : /ar/وكالة-إعلانات-ميتا ↔ /ar/إدارة-وسائل-التواصل
+- 45 % : /ar/وكالة-إعلانات-ميتا ↔ /ar/تحليل-البيانات
