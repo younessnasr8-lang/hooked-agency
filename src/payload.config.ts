@@ -11,7 +11,7 @@ import { Services } from './collections/Services'
 import { Cities } from './collections/Cities'
 import { Sectors } from './collections/Sectors'
 import { LocalServices } from './collections/LocalServices'
-import { CaseStudies, Clients, Posts, Testimonials } from './collections/Proof'
+import { CaseStudies, Clients, PostCategories, Posts, Testimonials } from './collections/Proof'
 import { Leads } from './collections/Leads'
 import { Experts } from './collections/Experts'
 import { Redirects } from './collections/Redirects'
@@ -38,7 +38,7 @@ export default buildConfig({
     components: { beforeDashboard: ['@/components/admin/Readiness#Readiness'] },
     importMap: { baseDir: path.resolve(dirname) },
   },
-  collections: withPublishGuard([Pages, PageTemplates, Faqs, PricingOffers, Reviews, Services, Cities, Sectors, LocalServices, CaseStudies, Clients, Testimonials, Experts, Posts, Media, Leads, Keywords, SeoOpportunities, Competitors, CompetitorObservations, InternalLinks, AiPrompts, AiObservations, Redirects, Users]),
+  collections: withPublishGuard([Pages, PageTemplates, Faqs, PricingOffers, Reviews, Services, Cities, Sectors, LocalServices, CaseStudies, Clients, Testimonials, Experts, Posts, PostCategories, Media, Leads, Keywords, SeoOpportunities, Competitors, CompetitorObservations, InternalLinks, AiPrompts, AiObservations, Redirects, Users]),
   globals: [SiteSettings],
   localization: {
     locales: [

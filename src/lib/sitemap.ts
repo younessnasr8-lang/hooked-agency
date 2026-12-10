@@ -15,6 +15,7 @@ export const SITEMAP_SEGMENTS = [
   'cities',
   'local-services',
   'sectors',
+  'blog',
 ] as const
 export type SitemapSegment = (typeof SITEMAP_SEGMENTS)[number]
 
@@ -47,7 +48,37 @@ function render(entries: Entry[]) {
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">${urls.join('')}</urlset>`
 }
 
+async function blogEntries(): Promise<Entry[]> {
+  const { getPayloadClient } = await import('./payload')
+  const payload = await getPayloadClient()
+  const posts = await payload.find({
+    collection: 'posts',
+    locale: 'all',
+    depth: 0,
+    limit: 5000,
+    where: { _status: { equals: 'published' } },
+    select: { slug: true, title: true, updatedAt: true, seo: true },
+  })
+  const entries: Entry[] = []
+  for (const d of posts.docs as unknown as {
+    slug?: Partial<Record<Locale, string>>
+    title?: Partial<Record<Locale, string>>
+    updatedAt: string
+    seo?: { noindex?: boolean }
+  }[]) {
+    if (d.seo?.noindex) continue
+    const alt: Partial<Record<Locale, string>> = {}
+    for (const l of locales) if (d.slug?.[l] && d.title?.[l]) alt[l] = `/${l}/blog/${d.slug[l]}`
+    if (Object.keys(alt).length)
+      entries.push({ alternates: alt, lastmod: d.updatedAt?.slice(0, 10) })
+  }
+  if (entries.length)
+    entries.unshift({ alternates: { fr: '/fr/blog', en: '/en/blog', ar: '/ar/blog' } })
+  return entries
+}
+
 export async function buildSegment(segment: SitemapSegment): Promise<string> {
+  if (segment === 'blog') return render(await blogEntries())
   if (segment === 'pages') {
     const sys = (Object.keys(systemPages) as SystemPageKey[]).map((k) => ({
       alternates: alternatesForSystem(k),

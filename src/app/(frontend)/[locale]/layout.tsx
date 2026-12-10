@@ -15,7 +15,13 @@ export const viewport: Viewport = { themeColor: '#0B0B2B', width: 'device-width'
 export function generateStaticParams() {
   return []
 }
-export default async function LocaleLayout({ children, params }: { children: React.ReactNode; params: Promise<{ locale: string }> }) {
+export default async function LocaleLayout({
+  children,
+  params,
+}: {
+  children: React.ReactNode
+  params: Promise<{ locale: string }>
+}) {
   const { locale } = await params
   if (!isLocale(locale)) notFound()
   return (

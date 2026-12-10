@@ -1,6 +1,6 @@
 import type { CollectionConfig } from 'payload'
 import { canEditContent, canManageContent, publicRead } from '../access/roles'
-import { seoGroup, slugField, verifiedField } from '../fields/common'
+import { faqField, reviewField, seoGroup, slugField, verifiedField } from '../fields/common'
 import { revalidateAfterChange, revalidateAfterDelete } from '../lib/revalidate'
 
 const hooks = { afterChange: [revalidateAfterChange], afterDelete: [revalidateAfterDelete] }
@@ -135,7 +135,8 @@ export const Posts: CollectionConfig = {
   admin: {
     useAsTitle: 'title',
     group: 'Contenus',
-    defaultColumns: ['title', 'category', 'publishedAt', '_status'],
+    defaultColumns: ['title', 'kind', 'review', 'publishedAt', '_status'],
+    preview: (doc, { locale }) => `/preview?url=${encodeURIComponent(`/${locale || 'fr'}/blog/${String((doc as { slug?: string }).slug ?? '')}`)}`,
   },
   versions: { drafts: { schedulePublish: true }, maxPerDoc: 30 },
   access,
@@ -163,10 +164,80 @@ export const Posts: CollectionConfig = {
       admin: { position: 'sidebar' },
     },
     { name: 'author', type: 'relationship', relationTo: 'users', admin: { position: 'sidebar' } },
+    {
+      name: 'authors',
+      type: 'relationship',
+      relationTo: 'experts',
+      hasMany: true,
+      label: 'Auteurs affichés',
+      admin: { position: 'sidebar', description: 'Vide = « L’équipe Hooked Agency ». N’ajoutez que des profils validés.' },
+    },
+    { name: 'reviewedBy', type: 'relationship', relationTo: 'experts', label: 'Relu par', admin: { position: 'sidebar' } },
+    {
+      name: 'categories',
+      type: 'relationship',
+      relationTo: 'post-categories',
+      hasMany: true,
+      label: 'Catégories Hooked Insights',
+      admin: { position: 'sidebar' },
+    },
+    {
+      name: 'kind',
+      type: 'select',
+      defaultValue: 'guide',
+      label: 'Type de contenu',
+      options: [
+        { label: 'Guide pratique', value: 'guide' },
+        { label: 'Article commercial (choisir, comparer, coût)', value: 'commercial' },
+        { label: 'Actualité / tendance', value: 'news' },
+        { label: 'Étude / données', value: 'study' },
+      ],
+      admin: { position: 'sidebar' },
+    },
+    reviewField,
     { name: 'image', type: 'upload', relationTo: 'media' },
     { name: 'excerpt', type: 'textarea', localized: true },
     { name: 'body', type: 'richText', localized: true },
+    {
+      name: 'sources',
+      type: 'array',
+      localized: true,
+      label: 'Sources citées',
+      admin: { description: 'Toute donnée chiffrée doit avoir une source vérifiable.' },
+      fields: [
+        { name: 'title', type: 'text', required: true },
+        { name: 'url', type: 'text', required: true },
+      ],
+    },
+    faqField,
+    {
+      name: 'cta',
+      type: 'group',
+      label: 'Appel à l’action',
+      fields: [
+        { name: 'title', type: 'text', localized: true },
+        { name: 'text', type: 'textarea', localized: true },
+      ],
+    },
     { name: 'relatedServices', type: 'relationship', relationTo: 'services', hasMany: true },
+    { name: 'opportunity', type: 'relationship', relationTo: 'seo-opportunities', label: 'Opportunité SEO d’origine', admin: { position: 'sidebar' } },
     seoGroup,
+  ],
+}
+
+/** Catégories du blog Hooked Insights (18), localisées FR / EN / AR. */
+export const PostCategories: CollectionConfig = {
+  slug: 'post-categories',
+  labels: { singular: 'Catégorie d’article', plural: 'Catégories d’articles' },
+  admin: { useAsTitle: 'name', group: 'Contenus', defaultColumns: ['name', 'slug', 'order'] },
+  access,
+  hooks,
+  defaultSort: 'order',
+  fields: [
+    { name: 'name', type: 'text', required: true, localized: true },
+    slugField(),
+    { name: 'description', type: 'textarea', localized: true },
+    { name: 'order', type: 'number', defaultValue: 100, admin: { position: 'sidebar' } },
+    { name: 'service', type: 'relationship', relationTo: 'services', label: 'Service associé' },
   ],
 }

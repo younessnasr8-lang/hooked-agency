@@ -123,6 +123,11 @@ export function Footer({
                       </li>
                     ) : null,
                 )}
+                <li>
+                  <Link href={`/${locale}/blog`} className="hover:text-white">
+                    {t.blog.name}
+                  </Link>
+                </li>
               </ul>
             </nav>
           )}

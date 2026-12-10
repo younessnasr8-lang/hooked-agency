@@ -81,6 +81,7 @@ export interface Config {
     testimonials: Testimonial;
     experts: Expert;
     posts: Post;
+    'post-categories': PostCategory;
     media: Media;
     leads: Lead;
     keywords: Keyword;
@@ -114,6 +115,7 @@ export interface Config {
     testimonials: TestimonialsSelect<false> | TestimonialsSelect<true>;
     experts: ExpertsSelect<false> | ExpertsSelect<true>;
     posts: PostsSelect<false> | PostsSelect<true>;
+    'post-categories': PostCategoriesSelect<false> | PostCategoriesSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     leads: LeadsSelect<false> | LeadsSelect<true>;
     keywords: KeywordsSelect<false> | KeywordsSelect<true>;
@@ -1034,6 +1036,17 @@ export interface Post {
   publishedAt?: string | null;
   updatedOn?: string | null;
   author?: (number | null) | User;
+  /**
+   * Vide = « L’équipe Hooked Agency ». N’ajoutez que des profils validés.
+   */
+  authors?: (number | Expert)[] | null;
+  reviewedBy?: (number | null) | Expert;
+  categories?: (number | PostCategory)[] | null;
+  kind?: ('guide' | 'commercial' | 'news' | 'study') | null;
+  /**
+   * Changer de langue en haut de l’écran pour valider FR, EN et AR indépendamment.
+   */
+  review?: ('todo' | 'draft' | 'to-review' | 'approved') | null;
   image?: (number | null) | Media;
   excerpt?: string | null;
   body?: {
@@ -1051,7 +1064,29 @@ export interface Post {
     };
     [k: string]: unknown;
   } | null;
+  /**
+   * Toute donnée chiffrée doit avoir une source vérifiable.
+   */
+  sources?:
+    | {
+        title: string;
+        url: string;
+        id?: string | null;
+      }[]
+    | null;
+  faqs?:
+    | {
+        question: string;
+        answer: string;
+        id?: string | null;
+      }[]
+    | null;
+  cta?: {
+    title?: string | null;
+    text?: string | null;
+  };
   relatedServices?: (number | Service)[] | null;
+  opportunity?: (number | null) | SeoOpportunity;
   /**
    * Laisser vide pour utiliser les valeurs générées automatiquement.
    */
@@ -1101,6 +1136,196 @@ export interface User {
     | null;
   password?: string | null;
   collection: 'users';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "experts".
+ */
+export interface Expert {
+  id: number;
+  /**
+   * Prénom uniquement (consigne de la direction).
+   */
+  name: string;
+  published?: boolean | null;
+  jobTitle: string;
+  photo?: (number | null) | Media;
+  bio?: string | null;
+  skills?: string[] | null;
+  certifications?:
+    | {
+        name: string;
+        url?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  linkedin?: string | null;
+  order?: number | null;
+  services?: (number | Service)[] | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "post-categories".
+ */
+export interface PostCategory {
+  id: number;
+  name: string;
+  /**
+   * Partie finale de l’URL, propre à chaque langue. Ne pas modifier après indexation sans créer de redirection 301.
+   */
+  slug: string;
+  description?: string | null;
+  order?: number | null;
+  service?: (number | null) | Service;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Indice de demande = somme des volumes Keyword Planner du groupe (tranches Google). Les titles, metas et plans sont des propositions à relire avant toute création de page.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "seo-opportunities".
+ */
+export interface SeoOpportunity {
+  id: number;
+  /**
+   * langue|type|service|ville|secteur
+   */
+  key?: string | null;
+  status?: ('proposed' | 'validated' | 'draft-created' | 'published' | 'rejected') | null;
+  priority?: ('1' | '2' | '3') | null;
+  /**
+   * Indice × poids d’intention (×1,2 si la page n’existe pas).
+   */
+  score?: number | null;
+  localServiceDraft?: (number | null) | LocalService;
+  computedAt?: string | null;
+  kind?:
+    | (
+        | 'optimize-existing'
+        | 'new-local-page'
+        | 'complete-service-page'
+        | 'sector-section'
+        | 'content-guide'
+        | 'strategic'
+      )
+    | null;
+  language?: ('fr' | 'en' | 'ar') | null;
+  intent?: ('local-commercial' | 'commercial' | 'transactional' | 'informational' | 'navigational') | null;
+  pageExists?: boolean | null;
+  service?: (number | null) | Service;
+  city?: (number | null) | City;
+  sector?: (number | null) | Sector;
+  primaryKeywordText?: string | null;
+  primaryVolumeRange?: string | null;
+  cpcMax?: number | null;
+  primaryKeyword?: (number | null) | Keyword;
+  demandIndex?: number | null;
+  keywordCount?: number | null;
+  measuredCount?: number | null;
+  secondaryText?: string | null;
+  secondaryKeywords?: (number | Keyword)[] | null;
+  cannibalisation?: string | null;
+  recommendedUrl?: string | null;
+  seoTitle?: string | null;
+  metaDescription?: string | null;
+  h1?: string | null;
+  outline?:
+    | {
+        h2: string;
+        h3?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Calculé par l’Internal Linking Engine : parent, ville, même ville, même service, services liés, conversion.
+   */
+  internalLinks?:
+    | {
+        url?: string | null;
+        anchor?: string | null;
+        reason?: string | null;
+        exists?: boolean | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Suggestions (fréquence réelle inconnue). Ajoutées aux « Prompts IA » quand l’opportunité est validée.
+   */
+  geoPrompts?: string | null;
+  coverageScore?: number | null;
+  auditedAt?: string | null;
+  /**
+   * Title / meta proposés enregistrés comme version brouillon de la page.
+   */
+  optimizationDraft?: boolean | null;
+  onPageAudit?: string | null;
+  strategicRationale?: string | null;
+  notes?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "keywords".
+ */
+export interface Keyword {
+  id: number;
+  keyword: string;
+  keywordType?: ('primary' | 'secondary' | 'long-tail' | 'question' | 'price' | 'comparison' | 'sector') | null;
+  /**
+   * Calculé : « Mesuré » pour un volume exact, « Tranche » quand Google n’affiche qu’une fourchette.
+   */
+  dataStatus?: ('to-analyze' | 'measured' | 'range') | null;
+  language: 'fr' | 'en' | 'ar';
+  country?: string | null;
+  service?: (number | null) | Service;
+  subService?: string | null;
+  city?: (number | null) | City;
+  dataLocation?: string | null;
+  sector?: (number | null) | Sector;
+  cluster?: string | null;
+  intent?: ('local-commercial' | 'commercial' | 'transactional' | 'informational' | 'navigational') | null;
+  volume?: number | null;
+  /**
+   * Ex. 100 – 1 000 : fourchette affichée par Keyword Planner.
+   */
+  volumeRange?: string | null;
+  difficulty?: number | null;
+  cpcLow?: number | null;
+  cpc?: number | null;
+  adCompetition?: string | null;
+  position?: number | null;
+  priority?: ('1' | '2' | '3') | null;
+  targetUrl?: string | null;
+  mapping?: ('mapped' | 'missing-page' | 'unmapped') | null;
+  source:
+    | 'keyword-planner'
+    | 'ahrefs'
+    | 'semrush'
+    | 'keyword-tool'
+    | 'search-console'
+    | 'google-trends'
+    | 'google-autocomplete'
+    | 'bing-webmaster'
+    | 'generator'
+    | 'manual'
+    | 'other';
+  collectedAt?: string | null;
+  /**
+   * Proposée automatiquement à l’import, modifiable.
+   */
+  relevance?: ('target' | 'secondary' | 'off-target') | null;
+  relevanceReason?: string | null;
+  trend3m?: string | null;
+  trendYoY?: string | null;
+  importBatch?: string | null;
+  competitorUrls?: string[] | null;
+  notes?: string | null;
+  updatedAt: string;
+  createdAt: string;
 }
 /**
  * Une question = une intention. Évitez les doublons d’une page à l’autre : la même question ne doit pas apparaître sur deux pages concurrentes.
@@ -1640,34 +1865,6 @@ export interface Testimonial {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "experts".
- */
-export interface Expert {
-  id: number;
-  /**
-   * Prénom uniquement (consigne de la direction).
-   */
-  name: string;
-  published?: boolean | null;
-  jobTitle: string;
-  photo?: (number | null) | Media;
-  bio?: string | null;
-  skills?: string[] | null;
-  certifications?:
-    | {
-        name: string;
-        url?: string | null;
-        id?: string | null;
-      }[]
-    | null;
-  linkedin?: string | null;
-  order?: number | null;
-  services?: (number | Service)[] | null;
-  updatedAt: string;
-  createdAt: string;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "leads".
  */
 export interface Lead {
@@ -1711,151 +1908,6 @@ export interface Lead {
         id?: string | null;
       }[]
     | null;
-  updatedAt: string;
-  createdAt: string;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "keywords".
- */
-export interface Keyword {
-  id: number;
-  keyword: string;
-  keywordType?: ('primary' | 'secondary' | 'long-tail' | 'question' | 'price' | 'comparison' | 'sector') | null;
-  /**
-   * Calculé : « Mesuré » pour un volume exact, « Tranche » quand Google n’affiche qu’une fourchette.
-   */
-  dataStatus?: ('to-analyze' | 'measured' | 'range') | null;
-  language: 'fr' | 'en' | 'ar';
-  country?: string | null;
-  service?: (number | null) | Service;
-  subService?: string | null;
-  city?: (number | null) | City;
-  dataLocation?: string | null;
-  sector?: (number | null) | Sector;
-  cluster?: string | null;
-  intent?: ('local-commercial' | 'commercial' | 'transactional' | 'informational' | 'navigational') | null;
-  volume?: number | null;
-  /**
-   * Ex. 100 – 1 000 : fourchette affichée par Keyword Planner.
-   */
-  volumeRange?: string | null;
-  difficulty?: number | null;
-  cpcLow?: number | null;
-  cpc?: number | null;
-  adCompetition?: string | null;
-  position?: number | null;
-  priority?: ('1' | '2' | '3') | null;
-  targetUrl?: string | null;
-  mapping?: ('mapped' | 'missing-page' | 'unmapped') | null;
-  source:
-    | 'keyword-planner'
-    | 'ahrefs'
-    | 'semrush'
-    | 'keyword-tool'
-    | 'search-console'
-    | 'google-trends'
-    | 'google-autocomplete'
-    | 'bing-webmaster'
-    | 'generator'
-    | 'manual'
-    | 'other';
-  collectedAt?: string | null;
-  /**
-   * Proposée automatiquement à l’import, modifiable.
-   */
-  relevance?: ('target' | 'secondary' | 'off-target') | null;
-  relevanceReason?: string | null;
-  trend3m?: string | null;
-  trendYoY?: string | null;
-  importBatch?: string | null;
-  competitorUrls?: string[] | null;
-  notes?: string | null;
-  updatedAt: string;
-  createdAt: string;
-}
-/**
- * Indice de demande = somme des volumes Keyword Planner du groupe (tranches Google). Les titles, metas et plans sont des propositions à relire avant toute création de page.
- *
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "seo-opportunities".
- */
-export interface SeoOpportunity {
-  id: number;
-  /**
-   * langue|type|service|ville|secteur
-   */
-  key?: string | null;
-  status?: ('proposed' | 'validated' | 'draft-created' | 'published' | 'rejected') | null;
-  priority?: ('1' | '2' | '3') | null;
-  /**
-   * Indice × poids d’intention (×1,2 si la page n’existe pas).
-   */
-  score?: number | null;
-  localServiceDraft?: (number | null) | LocalService;
-  computedAt?: string | null;
-  kind?:
-    | (
-        | 'optimize-existing'
-        | 'new-local-page'
-        | 'complete-service-page'
-        | 'sector-section'
-        | 'content-guide'
-        | 'strategic'
-      )
-    | null;
-  language?: ('fr' | 'en' | 'ar') | null;
-  intent?: ('local-commercial' | 'commercial' | 'transactional' | 'informational' | 'navigational') | null;
-  pageExists?: boolean | null;
-  service?: (number | null) | Service;
-  city?: (number | null) | City;
-  sector?: (number | null) | Sector;
-  primaryKeywordText?: string | null;
-  primaryVolumeRange?: string | null;
-  cpcMax?: number | null;
-  primaryKeyword?: (number | null) | Keyword;
-  demandIndex?: number | null;
-  keywordCount?: number | null;
-  measuredCount?: number | null;
-  secondaryText?: string | null;
-  secondaryKeywords?: (number | Keyword)[] | null;
-  cannibalisation?: string | null;
-  recommendedUrl?: string | null;
-  seoTitle?: string | null;
-  metaDescription?: string | null;
-  h1?: string | null;
-  outline?:
-    | {
-        h2: string;
-        h3?: string | null;
-        id?: string | null;
-      }[]
-    | null;
-  /**
-   * Calculé par l’Internal Linking Engine : parent, ville, même ville, même service, services liés, conversion.
-   */
-  internalLinks?:
-    | {
-        url?: string | null;
-        anchor?: string | null;
-        reason?: string | null;
-        exists?: boolean | null;
-        id?: string | null;
-      }[]
-    | null;
-  /**
-   * Suggestions (fréquence réelle inconnue). Ajoutées aux « Prompts IA » quand l’opportunité est validée.
-   */
-  geoPrompts?: string | null;
-  coverageScore?: number | null;
-  auditedAt?: string | null;
-  /**
-   * Title / meta proposés enregistrés comme version brouillon de la page.
-   */
-  optimizationDraft?: boolean | null;
-  onPageAudit?: string | null;
-  strategicRationale?: string | null;
-  notes?: string | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -2166,6 +2218,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'posts';
         value: number | Post;
+      } | null)
+    | ({
+        relationTo: 'post-categories';
+        value: number | PostCategory;
       } | null)
     | ({
         relationTo: 'media';
@@ -3187,10 +3243,36 @@ export interface PostsSelect<T extends boolean = true> {
   publishedAt?: T;
   updatedOn?: T;
   author?: T;
+  authors?: T;
+  reviewedBy?: T;
+  categories?: T;
+  kind?: T;
+  review?: T;
   image?: T;
   excerpt?: T;
   body?: T;
+  sources?:
+    | T
+    | {
+        title?: T;
+        url?: T;
+        id?: T;
+      };
+  faqs?:
+    | T
+    | {
+        question?: T;
+        answer?: T;
+        id?: T;
+      };
+  cta?:
+    | T
+    | {
+        title?: T;
+        text?: T;
+      };
   relatedServices?: T;
+  opportunity?: T;
   seo?:
     | T
     | {
@@ -3205,6 +3287,19 @@ export interface PostsSelect<T extends boolean = true> {
   updatedAt?: T;
   createdAt?: T;
   _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "post-categories_select".
+ */
+export interface PostCategoriesSelect<T extends boolean = true> {
+  name?: T;
+  slug?: T;
+  description?: T;
+  order?: T;
+  service?: T;
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

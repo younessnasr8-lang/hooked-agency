@@ -1,4 +1,5 @@
 import { linkPolicy } from '@/lib/linking'
+import { getPostsForService } from '@/lib/blog'
 import { RelatedLinks } from '../sections/RelatedLinks'
 import Link from 'next/link'
 import { ArrowRight, CheckCircle2, ExternalLink, MapPin, Quote } from 'lucide-react'
@@ -163,13 +164,15 @@ export async function ServiceTemplate({
   const localProblems = local?.doc.localProblems ?? []
   const localSolutions = local?.doc.localSolutions ?? []
   const problems = localProblems.length ? localProblems : (service.problems ?? [])
-  // Le bloc s'active quand la route du blog existe (pas de lien vers une page absente)
-  const BLOG_ROUTE_READY = false
-  const articles = !BLOG_ROUTE_READY
-    ? []
-    : ((local?.doc.relatedArticles ?? []).filter(
-        (a) => typeof a === 'object' && isPublished(a),
-      ) as { id: number; title: string; slug: string }[])
+  // Articles Hooked Insights publiés : choisis sur la page locale, sinon ceux liés au service
+  const chosen = (local?.doc.relatedArticles ?? []).filter(
+    (a) => typeof a === 'object' && isPublished(a),
+  ) as {
+    id: number
+    title: string
+    slug: string
+  }[]
+  const articles = chosen.length ? chosen : await getPostsForService(locale, service.id)
   const pricing = service.pricing
   const showPricing = Boolean(
     pricing?.factors?.length ||

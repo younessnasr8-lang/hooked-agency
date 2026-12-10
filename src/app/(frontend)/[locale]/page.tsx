@@ -2,12 +2,27 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { isLocale, type Locale } from '@/i18n/config'
 import { getDictionary } from '@/i18n/dictionaries'
-import { getCaseStudies, getCities, getClients, getPosts, getServices, getSettings } from '@/lib/data'
+import {
+  getCaseStudies,
+  getCities,
+  getClients,
+  getPosts,
+  getServices,
+  getSettings,
+} from '@/lib/data'
 import { buildMetadata, organizationJsonLd, websiteJsonLd } from '@/lib/seo'
 import { alternatesForHome, homePath, pagePath, systemPath } from '@/lib/urls'
 import { PageShell } from '@/components/layout/PageShell'
 import { Hero, Pillars } from '@/components/sections/Hero'
-import { AIBanner, CaseStudyCards, CitiesBand, ClientsBar, CTABand, InsightCards, StatsRow } from '@/components/sections/Sections'
+import {
+  AIBanner,
+  CaseStudyCards,
+  CitiesBand,
+  ClientsBar,
+  CTABand,
+  InsightCards,
+  StatsRow,
+} from '@/components/sections/Sections'
 import { ServiceCards } from '@/components/sections/Sections'
 import { Button, SectionHeading } from '@/components/ui/Button'
 import { JsonLd } from '@/components/JsonLd'
@@ -32,10 +47,19 @@ const META: Record<Locale, { title: string; description: string }> = {
   },
 }
 
-export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>
+}): Promise<Metadata> {
   const { locale } = await params
   if (!isLocale(locale)) return {}
-  return buildMetadata({ locale, ...META[locale], path: homePath(locale), alternates: alternatesForHome() })
+  return buildMetadata({
+    locale,
+    ...META[locale],
+    path: homePath(locale),
+    alternates: alternatesForHome(),
+  })
 }
 
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
@@ -78,27 +102,43 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             <StatsRow settings={settings} />
           </div>
         }
-        badge={settings.address?.street ? { title: settings.address.street, subtitle: settings.address.office ?? undefined } : undefined}
+        badge={
+          settings.address?.street
+            ? { title: settings.address.street, subtitle: settings.address.office ?? undefined }
+            : undefined
+        }
       />
 
       <ClientsBar locale={locale} clients={clients} />
 
       <section id="expertises" className="bg-soft scroll-mt-20 py-16">
         <div className="container-x">
-          <SectionHeading eyebrow={t.home.expertisesEyebrow} titleA={t.home.expertisesTitleA} titleB={t.home.expertisesTitleB} />
+          <SectionHeading
+            eyebrow={t.home.expertisesEyebrow}
+            titleA={t.home.expertisesTitleA}
+            titleB={t.home.expertisesTitleB}
+          />
           <div className="mt-10">
             <ServiceCards locale={locale} services={featured} limit={6} />
           </div>
         </div>
       </section>
 
-      <AIBanner locale={locale} href={aiService ? pagePath(locale, aiService.slug) : systemPath(locale, 'services')} />
+      <AIBanner
+        locale={locale}
+        href={aiService ? pagePath(locale, aiService.slug) : systemPath(locale, 'services')}
+      />
       <CitiesBand locale={locale} cities={cities} />
 
       {cases.length > 0 && (
         <section className="container-x py-14">
           <div className="flex flex-wrap items-end justify-between gap-4">
-            <SectionHeading align="start" eyebrow={t.home.casesEyebrow} titleA={t.home.casesTitleA} titleB={t.home.casesTitleB} />
+            <SectionHeading
+              align="start"
+              eyebrow={t.home.casesEyebrow}
+              titleA={t.home.casesTitleA}
+              titleB={t.home.casesTitleB}
+            />
           </div>
           <div className="mt-8">
             <CaseStudyCards locale={locale} cases={cases} />
@@ -108,7 +148,12 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
       {posts.length > 0 && (
         <section className="container-x py-10">
-          <SectionHeading align="start" eyebrow={t.home.insightsEyebrow} titleA={t.home.insightsTitleA} titleB={t.home.insightsTitleB} />
+          <SectionHeading
+            align="start"
+            eyebrow={t.home.insightsEyebrow}
+            titleA={t.home.insightsTitleA}
+            titleB={t.home.insightsTitleB}
+          />
           <div className="mt-8">
             <InsightCards locale={locale} posts={posts} />
           </div>
