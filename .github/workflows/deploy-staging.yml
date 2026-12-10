@@ -6,6 +6,7 @@ name: Deploy staging
 #   VPS_USER       utilisateur de déploiement (ex. deploy)
 #   VPS_SSH_KEY    clé privée SSH de cet utilisateur (format OpenSSH)
 #   VPS_PORT       port SSH (optionnel, 22 par défaut)
+# Puis activer le déploiement : variable de dépôt DEPLOY_ENABLED = true (Settings → Variables).
 
 on:
   push:
@@ -18,6 +19,8 @@ concurrency:
 
 jobs:
   deploy:
+    # Désactivé tant que le VPS n'est pas installé (évite des échecs à chaque push).
+    if: vars.DEPLOY_ENABLED == 'true'
     runs-on: ubuntu-latest
     environment: staging
     steps:
