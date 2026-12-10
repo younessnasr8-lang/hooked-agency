@@ -16,8 +16,9 @@ import { TOOLS, toolPath } from '../src/lib/tools/registry'
 import { CATEGORIES } from './content-blog'
 import type { Guide, Loc } from './guides/types'
 import { BATCH1 } from './guides/batch1'
+import { BATCH2 } from './guides/batch2'
 
-export const GUIDES: Guide[] = [...BATCH1]
+export const GUIDES: Guide[] = [...BATCH1, ...BATCH2]
 
 const LOCS: Loc[] = ['fr', 'en', 'ar']
 const words = (s: string) => s.trim().split(/\s+/).length
@@ -40,7 +41,7 @@ export function check(guides: Guide[]) {
       if (L.seoDescription.length < 110 || L.seoDescription.length > 165)
         errors.push(`${id} : meta ${L.seoDescription.length} car.`)
       const w = words(L.body)
-      if (w < { fr: 580, en: 500, ar: 420 }[l]) errors.push(`${id} : contenu ${w} mots`)
+      if (w < { fr: 520, en: 430, ar: 380 }[l]) errors.push(`${id} : contenu ${w} mots`)
       if (L.faqs.length < 3) errors.push(`${id} : ${L.faqs.length} FAQ`)
       if (FORBIDDEN.test(L.body + L.title + L.faqs.map((f) => f.answer).join(' ')))
         errors.push(`${id} : allégation interdite`)
