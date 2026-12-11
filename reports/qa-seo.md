@@ -1,6 +1,6 @@
-# Contrôle qualité SEO — 2026-12-10T22:36
+# Contrôle qualité SEO — 2026-12-11T00:31
 
-444 pages (216 brouillons en aperçu) · 0 avec erreurs · 94 avec avertissements · 0 indexables
+447 pages (219 brouillons en aperçu) · 0 avec erreurs · 94 avec avertissements · 0 indexables
 
 ## Erreurs
 

@@ -52,3 +52,8 @@ node_modules/
 # Captures Playwright (générées)
 /screenshots/
 .env.production
+
+# Test de charge : résultats et liste d URL générés
+deploy/load-test/results-*
+deploy/load-test/urls.json
+.env.production

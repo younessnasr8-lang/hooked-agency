@@ -18,10 +18,39 @@ services:
     env_file: .env.production
     environment:
       DATABASE_URL: postgres://hooked:${POSTGRES_PASSWORD}@db:5432/hooked
+      # Tâches planifiées (rappels CRM, publications programmées) : dans l'application par défaut ;
+      # passer APP_JOBS_AUTORUN=false et lancer le profil « worker » pour les isoler dans un conteneur dédié.
+      JOBS_AUTORUN: ${APP_JOBS_AUTORUN:-true}
+    # Services partagés du VPS (LibreTranslate, Valkey) joignables via host.docker.internal (deploy/compose.shared.yml)
+    extra_hosts:
+      - 'host.docker.internal:host-gateway'
     ports:
       - '127.0.0.1:${APP_PORT:-3000}:3000'
     volumes:
       - media:/app/media
+    depends_on:
+      db:
+        condition: service_healthy
+
+  # Worker optionnel : même image, sans port public, exécute uniquement la file de tâches Payload (PostgreSQL).
+  # docker compose --env-file .env.production --profile worker up -d worker   (avec APP_JOBS_AUTORUN=false)
+  # Le HEALTHCHECK de l'image (GET /healthz toutes les 30 s) initialise Payload, ce qui démarre l'exécution des tâches.
+  worker:
+    image: ${IMAGE_NAME:-hooked-app}:${APP_VERSION:-latest}
+    profiles: [worker]
+    restart: unless-stopped
+    env_file: .env.production
+    environment:
+      DATABASE_URL: postgres://hooked:${POSTGRES_PASSWORD}@db:5432/hooked
+      JOBS_AUTORUN: 'true'
+    extra_hosts:
+      - 'host.docker.internal:host-gateway'
+    volumes:
+      - media:/app/media
+    mem_limit: 768m
+    logging:
+      driver: json-file
+      options: { max-size: '10m', max-file: '3' }
     depends_on:
       db:
         condition: service_healthy
@@ -52,6 +81,9 @@ services:
       POSTGRES_USER: hooked
       POSTGRES_DB: hooked
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    # Réglages adaptés à un VPS 16 Go partagé (staging + production) ; fsync reste activé (valeur par défaut).
+    command: ['postgres', '-c', 'shared_buffers=512MB', '-c', 'effective_cache_size=2GB', '-c', 'work_mem=16MB', '-c', 'maintenance_work_mem=128MB', '-c', 'max_connections=60', '-c', 'log_min_duration_statement=500']
+    shm_size: 256m
     volumes:
       - pgdata:/var/lib/postgresql/data
     healthcheck:

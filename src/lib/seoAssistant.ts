@@ -58,10 +58,16 @@ export function suggestMeta(d: { title?: string; h1?: string; intro?: string; di
 /* ------------------------------------------------------------------ Mots-clés */
 const RANK: Record<string, number> = { '0 – 10': 0, '10 – 100': 1, '100 – 1 000': 2, '1 000 – 10 000': 3, '10 000 – 100 000': 4 }
 const STOP = new Set(['pour', 'les', 'des', 'une', 'avec', 'dans', 'sur', 'aux', 'maroc', 'test', 'for', 'the', 'and', 'with', 'morocco', 'في', 'من', 'على', 'إلى', 'المغرب', 'hooked', 'agency'])
-/** Mots utiles d'une requête, réduits à une racine courte (dentaires → dent, cliniques → clin) pour rapprocher les formes proches. */
+/** Racine simple FR/EN : retire les terminaisons courantes (dentaires, dentiste → dent ; cliniques → clin). */
+const stem = (w: string) => {
+  const r = w.toLowerCase().replace(/(aires?|istes?|iques?|ales?|aux|ements?|ments?|ions?|eurs?|euses?|ers?|ing|al|s|x)$/u, '')
+  return r.length >= 3 ? r : w.toLowerCase()
+}
+/** Mots utiles d'une requête, réduits à leur racine pour rapprocher les formes proches. */
 export const topicTokens = (q: string) =>
-  [...new Set(q.toLowerCase().replace(/\[[^\]]*\]/g, ' ').split(/[^\p{L}\p{N}]+/u).filter((t) => t.length > 2 && !STOP.has(t)).map((t) => (t.length >= 7 ? t.slice(0, 4) : t.replace(/[sx]$/, ''))))].slice(0, 5)
-const hasWord = (kw: string, t: string) => new RegExp(`(^|[^\\p{L}])${t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`, 'iu').test(kw)
+  [...new Set(q.toLowerCase().replace(/\[[^\]]*\]/g, ' ').split(/[^\p{L}\p{N}]+/u).filter((t) => t.length > 2 && !STOP.has(t)).map(stem))].slice(0, 5)
+/** Vrai si un mot du mot-clé a la même racine que t (« dentiste » ↔ dent, mais pas « dentsu »). */
+const hasWord = (kw: string, t: string) => kw.toLowerCase().split(/[^\p{L}\p{N}]+/u).some((w) => w === t || stem(w) === t)
 export async function suggestKeywords(payload: Payload, q: string, locale: Locale, limit = 15) {
   const tokens = topicTokens(q)
   if (!tokens.length) return []
@@ -79,7 +85,7 @@ export async function suggestKeywords(payload: Payload, q: string, locale: Local
       return { keyword: k.keyword, volumeRange: k.volumeRange ?? '—', rank: RANK[k.volumeRange] ?? -1, match: hit.length, score: hit.reduce((a, t) => a + 1 / Math.log2(1 + freq[t]), 0), cpc: k.cpc ?? null, intent: k.intent ?? null, targetUrl: k.targetUrl ?? null }
     })
     .filter((k, i, a) => k.match > 0 && a.findIndex((x) => x.keyword === k.keyword) === i)
-    .sort((a, b) => b.score - a.score || b.rank - a.rank || (b.cpc ?? 0) - (a.cpc ?? 0))
+    .sort((a, b) => b.match - a.match || b.score - a.score || b.rank - a.rank || (b.cpc ?? 0) - (a.cpc ?? 0))
     .slice(0, limit)
 }
 
@@ -108,10 +114,68 @@ export async function suggestFaq(payload: Payload, q: string, locale: Locale, se
 }
 
 /* ------------------------------------------------------------------ Traduction (LibreTranslate auto-hébergé) */
-export const translationConfigured = () => Boolean(process.env.LIBRETRANSLATE_URL)
-export async function translateText(text: string, from: Locale, to: Locale): Promise<string> {
-  const url = process.env.LIBRETRANSLATE_URL
-  if (!url) throw new APIError('Traduction automatique non configurée (LIBRETRANSLATE_URL) : service gratuit auto-hébergé à installer sur le VPS.', 501)
+/**
+ * Fournisseurs de traduction (variable TRANSLATION_PROVIDER) :
+ *  - libretranslate (défaut) : auto-hébergé sur le VPS, gratuit, LIBRETRANSLATE_URL (+ LIBRETRANSLATE_KEY facultative) ;
+ *  - deepl / anthropic : alternatives IA OPTIONNELLES et PAYANTES (DEEPL_API_KEY / ANTHROPIC_API_KEY), jamais actives
+ *    sans choix explicite de TRANSLATION_PROVIDER — à n'activer qu'après autorisation de dépense.
+ * Dans tous les cas : glossaire protégé (marques, plateformes, sigles) et résultat enregistré en brouillon « à relire ».
+ */
+type Provider = 'libretranslate' | 'deepl' | 'anthropic'
+const provider = (): Provider => (['deepl', 'anthropic'].includes(process.env.TRANSLATION_PROVIDER ?? '') ? (process.env.TRANSLATION_PROVIDER as Provider) : 'libretranslate')
+export const translationConfigured = () =>
+  ({ libretranslate: !!process.env.LIBRETRANSLATE_URL, deepl: !!process.env.DEEPL_API_KEY, anthropic: !!process.env.ANTHROPIC_API_KEY })[provider()]
+/** Termes jamais traduits (remplacés par des jetons avant traduction, rétablis ensuite). Complétable : TRANSLATION_GLOSSARY="Terme A,Terme B". */
+const GLOSSARY = [
+  'Hooked Agency', 'Hooked OS', 'Hooked Digital', 'Google Business Profile', 'Google Ads', 'Google Maps', 'Google Analytics', 'Search Console',
+  'Meta Ads', 'TikTok Ads', 'LinkedIn Ads', 'Performance Max', 'Shopify', 'WooCommerce', 'WordPress', 'WhatsApp', 'ChatGPT', 'Gemini',
+  'Perplexity', 'Instagram', 'Facebook', 'TikTok', 'LinkedIn', 'YouTube', 'GA4', 'GTM', 'SEO', 'GEO', 'AEO', 'SEA', 'UGC', 'CRM', 'CRO', 'KPI', 'B2B', 'B2C', 'Hooked',
+  ...(process.env.TRANSLATION_GLOSSARY ?? '').split(',').map((x) => x.trim()).filter(Boolean),
+].sort((a, b) => b.length - a.length)
+const protect = (text: string) => {
+  const kept: string[] = []
+  let out = text
+  for (const term of GLOSSARY) {
+    const re = new RegExp(`(?<![\\p{L}\\p{N}])${term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\p{L}\\p{N}])`, 'gu')
+    out = out.replace(re, (m) => `ZXQ${kept.push(m) - 1}QXZ`)
+  }
+  return { out, restore: (t: string) => t.replace(/ZXQ\s*(\d+)\s*QXZ/gi, (_, i) => kept[Number(i)] ?? '') }
+}
+const LANG_NAME: Record<Locale, string> = { fr: 'French', en: 'English', ar: 'Modern Standard Arabic' }
+async function rawTranslate(text: string, from: Locale, to: Locale): Promise<string> {
+  const p = provider()
+  if (!translationConfigured()) {
+    throw new APIError(
+      p === 'libretranslate'
+        ? 'Traduction automatique non configurée (LIBRETRANSLATE_URL) : service gratuit auto-hébergé à installer sur le VPS.'
+        : `Fournisseur ${p} choisi mais clé absente : alternative payante, à activer seulement après autorisation.`,
+      501,
+    )
+  }
+  if (p === 'deepl') {
+    const r = await fetch(process.env.DEEPL_API_URL || 'https://api-free.deepl.com/v2/translate', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', authorization: `DeepL-Auth-Key ${process.env.DEEPL_API_KEY}` },
+      body: JSON.stringify({ text: [text], source_lang: from.toUpperCase(), target_lang: to === 'en' ? 'EN-GB' : to.toUpperCase(), formality: 'prefer_more' }),
+    })
+    if (!r.ok) throw new APIError(`DeepL indisponible (${r.status})`, 502)
+    return ((await r.json()) as { translations: { text: string }[] }).translations[0].text
+  }
+  if (p === 'anthropic') {
+    const r = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', 'x-api-key': process.env.ANTHROPIC_API_KEY!, 'anthropic-version': '2023-06-01' },
+      body: JSON.stringify({
+        model: process.env.ANTHROPIC_MODEL || 'claude-haiku-5-5',
+        max_tokens: 2000,
+        system: `You translate marketing website copy from ${LANG_NAME[from]} to ${LANG_NAME[to]} for a digital marketing agency in Morocco. Keep tokens like ZXQ0QXZ unchanged, keep the meaning, tone and length close to the source, never add claims. Reply with the translation only.`,
+        messages: [{ role: 'user', content: text }],
+      }),
+    })
+    if (!r.ok) throw new APIError(`Traduction IA indisponible (${r.status})`, 502)
+    return ((await r.json()) as { content: { text: string }[] }).content.map((c) => c.text).join('').trim()
+  }
+  const url = process.env.LIBRETRANSLATE_URL!
   const r = await fetch(`${url.replace(/\/$/, '')}/translate`, {
     method: 'POST',
     headers: { 'content-type': 'application/json' },
@@ -119,6 +183,25 @@ export async function translateText(text: string, from: Locale, to: Locale): Pro
   })
   if (!r.ok) throw new APIError(`Traduction indisponible (${r.status})`, 502)
   return ((await r.json()) as { translatedText: string }).translatedText
+}
+export async function translateText(text: string, from: Locale, to: Locale): Promise<string> {
+  const { out, restore } = protect(text)
+  return restore(await rawTranslate(out, from, to)).replace(/\s{2,}/g, ' ').trim()
+}
+/** Page Builder : textes des sections (clés connues + nœuds texte de l'éditeur riche). */
+const BLOCK_TEXT_KEYS = new Set(['eyebrow', 'title', 'lead', 'heading', 'text', 'intro', 'question', 'answer', 'label', 'caption', 'alt'])
+async function translateBlocks(v: any, to: Locale, key?: string): Promise<any> {
+  if (Array.isArray(v)) return Promise.all(v.map((x) => translateBlocks(x, to)))
+  if (v && typeof v === 'object') {
+    const out: any = {}
+    for (const [k, x] of Object.entries(v)) {
+      if (k === 'id') continue // nouvelles lignes dans la langue cible
+      if (typeof x === 'string' && x.trim() && (BLOCK_TEXT_KEYS.has(k) || (k === 'text' && v.type === 'text'))) out[k] = await translateText(x, 'fr', to)
+      else out[k] = await translateBlocks(x, to, k)
+    }
+    return out
+  }
+  return v
 }
 const TRANSLATABLE: Record<Routable, string[]> = {
   services: ['title', 'h1', 'cardDescription', 'intro', 'directAnswer', 'seo.title', 'seo.description'],
@@ -148,13 +231,18 @@ export async function translateDoc(payload: Payload, collection: Routable, id: n
       done.push(f)
     }
   }
+  // Page Builder : si la langue cible n'a encore aucune section, les sections FR sont copiées et traduites
+  if (collection === 'pages' && Array.isArray(fr.layout) && fr.layout.length && !(cur.layout ?? []).length) {
+    data.layout = await translateBlocks(fr.layout, to)
+    done.push(`layout (${fr.layout.length} sections)`)
+  }
   if (!get(cur, 'slug') && (get(data, 'title') || get(data, 'name') || get(data, 'h1'))) {
     data.slug = suggestSlug(get(data, 'h1') || get(data, 'title') || get(data, 'name'), to)
     done.push('slug')
   }
   if (!done.length) return { translated: [] }
   if (data.seo) data.seo = { ...(cur.seo ?? {}), ...data.seo }
-  await payload.update({ collection, id, locale: to, draft: true, overrideAccess: true, data: { ...data, ...(collection === 'services' || collection === 'local-services' ? { review: 'to-review' } : {}), _status: 'draft' } as never })
+  await payload.update({ collection, id, locale: to, draft: true, overrideAccess: true, data: { ...data, ...(['services', 'local-services', 'pages', 'cities'].includes(collection) ? { review: 'to-review' } : {}), _status: 'draft' } as never })
   return { translated: done }
 }
 
@@ -173,6 +261,8 @@ export async function slugConflicts(payload: Payload, collection: Routable, id: 
 
 /* ------------------------------------------------------------------ Audit avant publication */
 export type Check = { level: 'error' | 'warning' | 'ok'; label: string }
+/** Texte d'exemple laissé par un modèle : « [Service] », « [80 à 180 mots] », « […] », « [القطاع] »… */
+const PLACEHOLDER = /\[(?=[^\]]*[\p{L}…])[^\]\["{}]{1,40}\]/gu
 const GEO_TYPES: Routable[] = ['services', 'local-services', 'cities']
 export async function auditDoc(payload: Payload, collection: Routable, docIn: any, locale: Locale): Promise<{ score: number; checks: Check[] }> {
   const checks: Check[] = []
@@ -184,9 +274,10 @@ export async function auditDoc(payload: Payload, collection: Routable, docIn: an
   const layout: any[] = Array.isArray(doc.layout) ? doc.layout : []
   if (collection === 'pages') {
     const heroes = layout.filter((b) => b?.blockType === 'hero')
-    push(heroes.length === 1, 'error', heroes.length === 1 ? 'Un seul H1 (bloc Hero)' : `${heroes.length} bloc(s) Hero : un seul H1 attendu`)
+    // Sans bloc Hero, le gabarit affiche le titre de la page en H1 (pages légales) : seul un doublon est une erreur
+    push(heroes.length <= 1, 'error', heroes.length === 1 ? 'Un seul H1 (bloc Hero)' : heroes.length === 0 ? 'Un seul H1 (titre de la page, sans bloc Hero)' : `${heroes.length} blocs Hero : un seul H1 attendu`)
     if (heroes[0]?.title) doc = { ...doc, h1: heroes[0].title, image: doc.image ?? heroes[0].image ?? layout.find((b) => b?.blockType === 'media')?.image }
-    const placeholders = JSON.stringify(layout).match(/\[(?=[^\]]*[\p{L}…])[^\]\["{}]{1,40}\]/gu) ?? []
+    const placeholders = JSON.stringify(layout).match(PLACEHOLDER) ?? []
     push(!placeholders.length, 'error', placeholders.length ? `Texte d’exemple du modèle à remplacer : ${[...new Set(placeholders)].slice(0, 3).join(', ')}` : 'Aucun texte d’exemple du modèle')
     const faqBlock = layout.find((b) => b?.blockType === 'faq')
     if (faqBlock) push((faqBlock.items ?? []).length + (faqBlock.faqs ?? []).length >= 2, 'warning', 'Bloc FAQ : au moins 2 questions')
@@ -202,9 +293,11 @@ export async function auditDoc(payload: Payload, collection: Routable, docIn: an
   push(!m || (m.length >= 110 && m.length <= 165), 'warning', m ? `Meta ${m.length} car. (110–165)` : 'Meta générée automatiquement')
   push(!!doc.seo?.primaryKeyword || collection === 'pages' || collection === 'posts', 'warning', 'Mot-clé principal')
   if (doc.seo?.primaryKeyword && (doc.h1 || title)) {
-    const k = String(doc.seo.primaryKeyword).toLowerCase().split(/\s+/).filter((w: string) => w.length > 3)
-    const h = String(doc.h1 || title).toLowerCase()
-    push(k.some((w: string) => h.includes(w)), 'warning', 'Mot-clé présent dans le H1')
+    // Comparaison par racines, mots vides exclus (« seo dentiste » ↔ « SEO pour cliniques dentaires »)
+    const k = topicTokens(String(doc.seo.primaryKeyword))
+    const h = String(doc.h1 || title)
+    const hit = k.filter((t) => hasWord(h, t)).length
+    push(k.length > 0 && hit === k.length, 'warning', hit === k.length ? 'Mot-clé présent dans le H1' : `Mot-clé partiellement dans le H1 (${hit}/${k.length})`)
   }
   if (GEO_TYPES.includes(collection)) push(!!doc.directAnswer || collection === 'cities', 'warning', 'Réponse directe (GEO) renseignée')
   if ('faqs' in doc) push((doc.faqs ?? []).length >= 2, 'warning', 'Au moins 2 FAQ propres (FAQPage)')
@@ -233,30 +326,85 @@ export const prePublishAudit = (collection: Routable): CollectionBeforeChangeHoo
   const doc = { ...(originalDoc ?? {}), ...data, id: originalDoc?.id }
   const { checks } = await auditDoc(req.payload, collection, doc, locale)
   const errors = checks.filter((c) => c.level === 'error')
+  // La publication porte sur toutes les langues : textes d'exemple du modèle recherchés aussi dans EN / AR (Page Builder)
+  if (collection === 'pages' && originalDoc?.id)
+    for (const l of locales.filter((x) => x !== locale)) {
+      const other = (await req.payload.findByID({ collection, id: originalDoc.id, locale: l, draft: true, depth: 0, overrideAccess: true, fallbackLocale: false as never }).catch(() => null)) as any
+      const found = JSON.stringify(other?.layout ?? []).match(PLACEHOLDER) ?? []
+      if (found.length) errors.push({ level: 'error', label: `${l.toUpperCase()} : texte d’exemple du modèle à remplacer : ${[...new Set(found)].slice(0, 3).join(', ')}` })
+    }
   if (errors.length) throw new APIError(`Audit avant publication (${operation}) : ${errors.map((e) => e.label).join(' ; ')}`, 400, undefined, true)
   return data
 }
 
 /* ------------------------------------------------------------------ Redirections 301 automatiques */
-export const autoRedirect = (collection: Routable): CollectionAfterChangeHook => async ({ doc, previousDoc, req }) => {
-  const locale = (req.locale as Locale) || 'fr'
-  if (!locales.includes(locale)) return doc
-  // uniquement si la version PUBLIÉE change d'alias (un brouillon ne crée pas de redirection)
-  if (doc._status !== 'published' || previousDoc?._status !== 'published') return doc
-  const before = previousDoc?.slug
-  const after = doc.slug
-  if (!before || !after || before === after) return doc
-  const from = pathOf(collection, locale, before)
-  const to = pathOf(collection, locale, after)
+/**
+ * Redirections 301 automatiques. Avec l'enregistrement automatique (Page Builder), la « version précédente » vue au
+ * moment de publier est déjà le brouillon qui porte le nouvel alias : on lit donc l'alias PUBLIÉ avant l'écriture
+ * (beforeChange), puis on compare, langue par langue, avec l'alias publié après l'écriture (afterChange).
+ */
+/** Alias publiés lus avant l'écriture, transmis à afterChange par la requête (le contexte des hooks n'est pas
+ *  partagé dans tous les chemins, et une relecture dans afterChange peut renvoyer une valeur mise en cache). */
+const publishedBefore = new WeakMap<object, Map<string, Partial<Record<Locale, string>>>>()
+const pubKey = (collection: Routable, id: unknown) => `${collection}:${id}`
+const publishedSlugs = async (req: any, collection: Routable, id: unknown): Promise<Partial<Record<Locale, string>>> => {
+  // Lecture SANS `req` : avec `req`, locale 'all' modifierait la langue de la requête en cours (l'écriture qui suit
+  // serait alors appliquée à la mauvaise langue). On lit l'état publié déjà enregistré, avant l'écriture.
+  const d = (await req.payload.findByID({ collection, id, locale: 'all', draft: false, depth: 0, overrideAccess: true, select: { slug: true, _status: true } as never }).catch(() => null)) as any
+  if (!d || d._status !== 'published') return {}
+  return typeof d.slug === 'object' && d.slug ? d.slug : {}
+}
+export const captureSlugsBeforePublish = (collection: Routable): CollectionBeforeChangeHook => async ({ data, originalDoc, req, operation }) => {
+  if (operation === 'update' && data?._status === 'published' && originalDoc?.id) {
+    const m = publishedBefore.get(req) ?? new Map()
+    m.set(pubKey(collection, originalDoc.id), await publishedSlugs(req, collection, originalDoc.id))
+    publishedBefore.set(req, m)
+  }
+  return data
+}
+const saveRedirect = async (req: any, from: string, to: string) => {
+  if (from === to) return
+  // Une restauration de version s'exécute en locale « all » : les redirections (non localisées) sont écrites en
+  // locale fixe, puis la locale de la requête est rétablie pour la suite de l'opération.
+  const prev = { locale: req.locale, fallbackLocale: req.fallbackLocale }
   try {
-    const existing = await req.payload.find({ collection: 'redirects', where: { from: { equals: from } }, limit: 1, depth: 0, overrideAccess: true, req })
-    if (existing.docs[0]) await req.payload.update({ collection: 'redirects', id: existing.docs[0].id, data: { to, type: '301' }, overrideAccess: true, req })
-    else await req.payload.create({ collection: 'redirects', data: { from, to, type: '301' }, overrideAccess: true, req })
-    // chaînes : toute redirection qui pointait vers l'ancien chemin pointe maintenant vers le nouveau
-    const chain = await req.payload.find({ collection: 'redirects', where: { to: { equals: from } }, limit: 100, depth: 0, overrideAccess: true, req })
-    for (const r of chain.docs) await req.payload.update({ collection: 'redirects', id: r.id, data: { to }, overrideAccess: true, req })
-  } catch (e) {
-    req.payload.logger.error(`Redirection automatique ${from} → ${to} : ${(e as Error).message}`)
+    await writeRedirect(req, from, to)
+  } finally {
+    req.locale = prev.locale
+    req.fallbackLocale = prev.fallbackLocale
+  }
+}
+const writeRedirect = async (req: any, from: string, to: string) => {
+  const q = { depth: 0, overrideAccess: true, req, locale: 'fr' as const, fallbackLocale: false as never }
+  // 1. boucle : une redirection qui part du NOUVEAU chemin (retour à un ancien alias) est supprimée en premier
+  const loop = await req.payload.find({ collection: 'redirects', where: { from: { equals: to } }, limit: 10, ...q })
+  for (const r of loop.docs) await req.payload.delete({ collection: 'redirects', id: r.id, ...q })
+  // 2. chaînes : toute redirection qui pointait vers l'ancien chemin pointe maintenant vers le nouveau
+  const chain = await req.payload.find({ collection: 'redirects', where: { to: { equals: from } }, limit: 100, ...q })
+  for (const r of chain.docs) if (r.from !== to) await req.payload.update({ collection: 'redirects', id: r.id, data: { from: r.from, to, type: r.type ?? '301' }, ...q })
+  // 3. ancien chemin → nouveau chemin (créée ou mise à jour)
+  const existing = await req.payload.find({ collection: 'redirects', where: { from: { equals: from } }, limit: 1, ...q })
+  if (existing.docs[0]) await req.payload.update({ collection: 'redirects', id: existing.docs[0].id, data: { from, to, type: '301' }, ...q })
+  else await req.payload.create({ collection: 'redirects', data: { from, to, type: '301' }, ...q })
+}
+export const autoRedirect = (collection: Routable): CollectionAfterChangeHook => async ({ doc, previousDoc, req }) => {
+  if (doc._status !== 'published') return doc // un brouillon ne crée jamais de redirection
+  const asMap = (v: unknown): Partial<Record<Locale, string>> =>
+    typeof v === 'string' ? { [(req.locale as Locale) || 'fr']: v } : v && typeof v === 'object' ? (v as Partial<Record<Locale, string>>) : {}
+  const captured = publishedBefore.get(req)?.get(pubKey(collection, doc.id))
+  const before = captured ?? (previousDoc?._status === 'published' ? asMap(previousDoc?.slug) : {})
+  const after = asMap(doc.slug)
+  for (const l of locales) {
+    const b = before[l]
+    const a = after[l]
+    if (!b || !a || a === b) continue
+    const from = pathOf(collection, l, b)
+    const to = pathOf(collection, l, a)
+    try {
+      await saveRedirect(req, from, to)
+    } catch (e) {
+      req.payload.logger.error(`Redirection automatique ${from} → ${to} : ${(e as Error).message}`)
+    }
   }
   return doc
 }
@@ -317,7 +465,7 @@ export async function seoStatus(payload: Payload) {
     hreflang[c] = { total, missing: [...ids].filter((id) => locales.some((l) => !has[l].has(id))).length }
   }
   return {
-    translation: { configured: translationConfigured(), engine: 'LibreTranslate (auto-hébergé, gratuit)' },
+    translation: { configured: translationConfigured(), engine: ({ libretranslate: 'LibreTranslate (auto-hébergé, gratuit)', deepl: 'DeepL (payant, optionnel)', anthropic: 'IA Anthropic (payant, optionnel)' } as const)[provider()] },
     redirects,
     images: { media, avif: mediaAvif, og: mediaOg, sansAlt: mediaNoAlt },
     hreflang,

@@ -101,6 +101,7 @@ async function loadGraph(payload: Payload) {
         pageType: true,
         schemaType: true,
         breadcrumbParent: true,
+        relatedServices: true,
         _status: true,
       },
     }),
@@ -166,9 +167,11 @@ async function loadGraph(payload: Payload) {
     pageType?: string
     schemaType?: string
     breadcrumbParent?: number | null
+    relatedServices?: (number | { id: number })[]
     _status?: string
   }[])
     docs.push({
+      related: (d.relatedServices ?? []).map((x) => (typeof x === 'object' ? x.id : x)),
       key: `pages:${d.id}`,
       node: { collection: 'pages', id: d.id },
       slug: d.slug,
@@ -263,7 +266,21 @@ function candidates(src: Doc, all: Doc[]): { target: Doc; rule: Rule; score: num
       for (const s of services) add(s, 'child', 60)
     if (src.schemaType === 'AboutPage' && src.parent) for (const c of cities) add(c, 'city-hub', 55)
     for (const p of pages.filter((p) => p.pageType === 'institutional')) add(p, 'institutional', 40)
+    // Pages commerciales du Page Builder (service × secteur, landing, comparatif…) : page parente, services liés,
+    // pages enfants ; conversion et confiance comme pour les autres pages commerciales
+    if (!['institutional', 'legal'].includes(src.pageType ?? '')) {
+      add(pages.find((p) => p.node.id === src.parent), 'parent', 90)
+      for (const r of src.related ?? []) add(services.find((s) => s.node.id === r), 'related-service', 70)
+      for (const p of pages.filter((p) => p.parent === src.node.id)) add(p, 'child', 60)
+      for (const p of pages.filter((p) => ['contact', 'references'].includes(p.pageType ?? '')))
+        add(p, p.pageType === 'contact' ? 'conversion' : 'institutional', 30)
+      add(pages.find((p) => p.schemaType === 'AboutPage' && !p.parent && p.pageType === 'institutional'), 'institutional', 25)
+    }
   }
+  // Lien entrant vers les pages du Page Builder depuis les services qu'elles déclarent (« Services liés »)
+  if (src.node.collection === 'services')
+    for (const p of pages.filter((p) => p.related?.includes(src.node.id) && !['institutional', 'legal'].includes(p.pageType ?? '')))
+      add(p, 'related-service', 45)
   // « À propos » (AboutPage racine) : lien de confiance depuis chaque page commerciale
   const about = pages.find(
     (p) => p.schemaType === 'AboutPage' && !p.parent && p.pageType === 'institutional',
@@ -289,7 +306,7 @@ export async function rebuildLinks(payload: Payload, approved: Rule[] = DEFAULT_
     pagination: false,
     overrideAccess: true,
   })
-  type L = { id: number; sourceKey: string; targetKey: string; language: Loc; status: string }
+  type L = { id: number; sourceKey: string; targetKey: string; language: Loc; status: string; rule?: string; score?: number; anchor?: string }
   const byKey = new Map(
     (existing.docs as unknown as L[]).map((l) => [
       `${l.sourceKey}>${l.targetKey}|${l.language}`,
@@ -311,6 +328,8 @@ export async function rebuildLinks(payload: Payload, approved: Rule[] = DEFAULT_
         const ex = byKey.get(k)
         if (ex) {
           if (ex.status === 'manual' || ex.status === 'disabled') continue
+          const cur = ex as unknown as { rule?: string; score?: number; anchor?: string }
+          if (cur.rule === c.rule && cur.score === c.score && ex.status === status && cur.anchor === anchor) continue
           await payload.update({
             collection: 'internal-links',
             id: ex.id,
@@ -492,4 +511,21 @@ export async function linkPolicy(locale: Locale, node: Node) {
       return all.filter((l) => !ex.has(decodeURI(l.href))).slice(0, limit)
     },
   }
+}
+
+/**
+ * Reconstruction automatique du maillage après une publication, une dépublication ou un changement d'alias
+ * (hook afterChange). Différée de quelques secondes et regroupée : plusieurs publications successives
+ * déclenchent une seule reconstruction. Ne touche jamais aux liens « manuel » ou « désactivé ».
+ */
+let pending: ReturnType<typeof setTimeout> | null = null
+export const scheduleLinkRebuild = (payload: Payload, delayMs = 5000) => {
+  if (process.env.LINKS_AUTO_REBUILD === 'off') return
+  if (pending) clearTimeout(pending)
+  pending = setTimeout(() => {
+    pending = null
+    rebuildLinks(payload)
+      .then((r) => payload.logger.info(`Maillage reconstruit : +${r.created} · ~${r.updated} · -${r.removed}`))
+      .catch((e) => payload.logger.error(`Maillage : reconstruction impossible (${(e as Error).message})`))
+  }, delayMs)
 }

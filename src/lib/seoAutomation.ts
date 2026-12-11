@@ -6,6 +6,7 @@ import {
   type Routable,
   auditDoc,
   autoRedirect,
+  captureSlugsBeforePublish,
   cannibalisation,
   prePublishAudit,
   seoStatus,
@@ -15,6 +16,15 @@ import {
   suggestSlug,
   translateDoc,
 } from './seoAssistant'
+import { scheduleLinkRebuild } from './linking'
+import type { CollectionAfterChangeHook } from 'payload'
+
+/** Publication (ou republication après changement d'alias) : le maillage interne est recalculé automatiquement.
+ *  Les sauvegardes de brouillon ne déclenchent rien ; les cibles dépubliées sont déjà filtrées à l'affichage. */
+const rebuildLinksAfterPublish: CollectionAfterChangeHook = ({ doc, req }) => {
+  if (doc?._status === 'published') scheduleLinkRebuild(req.payload)
+  return doc
+}
 
 /** Ajoute aux collections routables : assistant SEO/GEO (barre latérale), audit avant publication, redirections 301. */
 export function withSeoAutomation(collections: CollectionConfig[]): CollectionConfig[] {
@@ -33,8 +43,8 @@ export function withSeoAutomation(collections: CollectionConfig[]): CollectionCo
       ],
       hooks: {
         ...c.hooks,
-        beforeChange: [...(c.hooks?.beforeChange ?? []), prePublishAudit(slug)],
-        afterChange: [...(c.hooks?.afterChange ?? []), autoRedirect(slug)],
+        beforeChange: [...(c.hooks?.beforeChange ?? []), prePublishAudit(slug), captureSlugsBeforePublish(slug)],
+        afterChange: [...(c.hooks?.afterChange ?? []), autoRedirect(slug), rebuildLinksAfterPublish],
       },
     }
   })

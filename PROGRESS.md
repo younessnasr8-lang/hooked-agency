@@ -1,4 +1,13 @@
-# Progression — 10 décembre 2026 (v0.13.0)
+# Progression — 11 décembre 2026 (v0.14.0)
+
+## v0.14.0
+| Fonctionnalité | Statut |
+| --- | --- |
+| Service Référencement local FR/EN/AR (6 sous-services) | En attente de validation éditoriale (brouillon) |
+| Test complet Hooked OS (16 étapes, 42 captures) | Terminé — 6 défauts corrigés |
+| Traduction automatique (fournisseurs, glossaire, Page Builder, évaluation) | Prête — moteur à installer sur le VPS |
+| Configuration VPS complète + test de charge | Préparée — en attente d'accès et d'accord |
+| Contrôle final (528 URL, QA 447 pages, 0 erreur) | Terminé — GO staging / NO-GO production |
 
 ## v0.13.0
 | Fonctionnalité | Statut |

@@ -1,4 +1,4 @@
-# Blocages et éléments en attente — 10 décembre 2026 (v0.13.0)
+# Blocages et éléments en attente — 10 décembre 2026 (v0.14.0)
 
 Liste détaillée des accès : **ACCESS-CHECKLIST.md**.
 
@@ -33,6 +33,8 @@ Statuts : **En attente d'informations** · **En attente de validation** · **Blo
 | 25 | Illustrations (172 générées, v2) et photos | En attente de validation | Valider la planche `reports/illustrations-planche.jpg` puis `publish-visuals.ts --confirm` ; fournir les photos réelles (équipe, Technopark) | Visuels reliés en brouillon |
 | 26 | Leads de test (8, e2e@example.com) | En attente de validation | Avant production : `backup-leads.sh` puis `clean-test-leads.ts --confirm --backup=…` (procédure prête, rien supprimé) | CRM et rapports faussés en production sinon |
 | 27 | 49 nouveaux sous-services (9 services) | En attente de validation éditoriale | Rédigés FR/EN/AR et illustrés en brouillon ; relecture | Pages services moins détaillées en production |
-| 28 | Service « Référencement local / Google Business Profile » (318 mots-clés) | En attente de décision | Accord pour le créer en brouillon | Demande non couverte |
+| 28 | Service Référencement local (services/124) | En attente de validation éditoriale | Relecture FR/EN/AR puis publication ; accès à la fiche Google Business Profile de Hooked Agency | Brouillon prêt |
 | 29 | 10 nouveaux secteurs | En attente de validation | Relecture puis activation de la page | Pages désactivées |
 | 30 | Test de charge | En attente d'autorisation | Autoriser autocannon (refusé par la politique de sécurité) ou le lancer sur le staging | Dimensionnement VPS non confirmé sous charge |
+| 31 | LibreTranslate | En attente de validation | Accord d'installation sur le VPS (gratuit, 2–4 Go RAM) puis `scripts/translation/evaluate.ts` ; alternative IA payante : décision | Traduction automatique inactive |
+| 32 | Sauvegardes externes et surveillance | En attente d'informations | Choix du stockage externe (compte), e-mail UptimeRobot, webhook d'alerte facultatif | Résilience |

@@ -175,7 +175,7 @@ DOMAINS="-d $DOMAIN"; [ "$ENVIRONMENT" = production ] && DOMAINS="$DOMAINS -d ww
 certbot --nginx $DOMAINS --non-interactive --agree-tos -m "$ADMIN_EMAIL" --redirect || \
   echo "   HTTPS : vérifiez que le DNS pointe vers ce serveur, puis : certbot --nginx $DOMAINS"
 
-echo "== 9/9 Sauvegardes quotidiennes (base + médias, 14 jours) et rotation des logs"
+echo "== 9/9 Sauvegardes (locales 14 j + externes chiffrées 30 j), surveillance et rotation des logs"
 install -m 755 "$APP_DIR/deploy/backup.sh" /usr/local/bin/hooked-backup
 install -m 755 "$APP_DIR/deploy/restore.sh" /usr/local/bin/hooked-restore
 # Le workflow GitHub lance la sauvegarde pré-déploiement via sudo sans mot de passe, pour cette seule commande.
@@ -184,6 +184,21 @@ chmod 440 /etc/sudoers.d/hooked-backup
 CRON="15 3 * * * root /usr/local/bin/hooked-backup $ENVIRONMENT >> /var/log/hooked-backup.log 2>&1"
 echo "$CRON" > /etc/cron.d/$PROJECT-backup
 /usr/local/bin/hooked-backup "$ENVIRONMENT" || echo "   Première sauvegarde échouée : voir /var/log/hooked-backup.log"
+# Copie externe chiffrée (rclone) : active seulement si le remote « hooked-offsite » est configuré (voir backup-offsite.sh)
+install -m 755 "$APP_DIR/deploy/backup-offsite.sh" /usr/local/bin/hooked-backup-offsite
+echo "45 3 * * * root /usr/local/bin/hooked-backup-offsite $ENVIRONMENT >> /var/log/hooked-backup.log 2>&1" > /etc/cron.d/$PROJECT-backup-offsite
+# Surveillance locale toutes les 5 minutes (healthz, conteneurs, disque, mémoire, sauvegardes, séquences, certificat)
+install -m 755 "$APP_DIR/deploy/monitor.sh" /usr/local/bin/hooked-monitor
+echo "*/5 * * * * root /usr/local/bin/hooked-monitor $ENVIRONMENT >> /var/log/hooked-monitor.log 2>&1" > /etc/cron.d/$PROJECT-monitor
+[ -f /etc/logrotate.d/hooked ] || cat > /etc/logrotate.d/hooked <<'LR'
+/var/log/hooked-*.log {
+  weekly
+  rotate 8
+  compress
+  missingok
+  notifempty
+}
+LR
 
 echo
 echo "Terminé ($ENVIRONMENT). Prochaines étapes :"

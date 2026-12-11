@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-10T22:25:34.909Z",
+ "generatedAt": "2026-12-11T00:32:00.169Z",
  "counts": {
   "leads": 8,
   "lead-tasks": 0,
@@ -25,7 +25,7 @@
   "page-templates": 5,
   "users": 2,
   "post-categories": 18,
-  "media": 172
+  "media": 179
  },
  "urls": [
   {
@@ -1314,6 +1314,42 @@
    }
   },
   {
+   "path": "/fr/agence-referencement-local",
+   "lang": "fr",
+   "type": "Service",
+   "group": "seo",
+   "titre": "Référencement local",
+   "statut": "brouillon",
+   "indexation": "noindex",
+   "illustration": "image CMS",
+   "ref": "services:124",
+   "qa": {
+    "path": "/fr/agence-referencement-local",
+    "draft": true,
+    "status": 200,
+    "issues": [],
+    "warnings": [],
+    "h1": "Agence de référencement local au Maroc",
+    "title": "Agence de référencement local au Maroc : Google Maps | Hooked",
+    "description": "Référencement local au Maroc : fiche Google Business Profile, Google Maps, citations, avis et visibilité dans les moteurs IA. Demandez votre audit SEO local.",
+    "canonical": "http://localhost:3000/fr/agence-referencement-local",
+    "robots": "noindex, follow",
+    "hreflang": {
+     "fr-MA": "/fr/agence-referencement-local",
+     "en": "/en/local-seo-agency",
+     "ar-MA": "/ar/وكالة-السيو-المحلي",
+     "x-default": "/fr/agence-referencement-local"
+    },
+    "lang": "fr",
+    "jsonld": [
+     "BreadcrumbList",
+     "Service",
+     "FAQPage"
+    ],
+    "words": 1034
+   }
+  },
+  {
    "path": "/fr/agence-geo",
    "lang": "fr",
    "type": "Service",
@@ -2136,7 +2172,7 @@
      "Service",
      "FAQPage"
     ],
-    "words": 1488
+    "words": 1573
    }
   },
   {
@@ -2172,7 +2208,7 @@
      "Service",
      "FAQPage"
     ],
-    "words": 1504
+    "words": 1589
    }
   },
   {
@@ -2244,7 +2280,7 @@
      "Service",
      "FAQPage"
     ],
-    "words": 1463
+    "words": 1531
    }
   },
   {
@@ -2280,7 +2316,7 @@
      "Service",
      "FAQPage"
     ],
-    "words": 1610
+    "words": 1695
    }
   },
   {
@@ -2688,7 +2724,32 @@
    "statut": "désactivée (aperçu)",
    "indexation": "non routée",
    "illustration": "image CMS",
-   "ref": "sectors:49"
+   "ref": "sectors:49",
+   "qa": {
+    "path": "/fr/marketing-digital-hotellerie-tourisme",
+    "draft": true,
+    "status": 200,
+    "issues": [],
+    "warnings": [],
+    "h1": "Marketing digital pour l’hôtellerie et le tourisme au Maroc",
+    "title": "Marketing digital hôtellerie et tourisme au Maroc | Hooked",
+    "description": "Plus de réservations directes pour hôtels, riads et activités : SEO multilingue, Google Business Profile, Ads et contenus. Quelle agence tourisme choisir ?",
+    "canonical": "http://localhost:3000/fr/marketing-digital-hotellerie-tourisme",
+    "robots": "noindex, follow",
+    "hreflang": {
+     "fr-MA": "/fr/marketing-digital-hotellerie-tourisme",
+     "en": "/en/digital-marketing-hospitality-tourism",
+     "ar-MA": "/ar/التسويق-الرقمي-للفندقة-والسياحة",
+     "x-default": "/fr/marketing-digital-hotellerie-tourisme"
+    },
+    "lang": "fr",
+    "jsonld": [
+     "BreadcrumbList",
+     "Service",
+     "FAQPage"
+    ],
+    "words": 409
+   }
   },
   {
    "path": "/fr/marketing-digital-tourisme-agences-voyages",
@@ -2699,7 +2760,31 @@
    "statut": "désactivée (aperçu)",
    "indexation": "non routée",
    "illustration": "image CMS",
-   "ref": "sectors:57"
+   "ref": "sectors:57",
+   "qa": {
+    "path": "/fr/marketing-digital-tourisme-agences-voyages",
+    "draft": true,
+    "status": 200,
+    "issues": [],
+    "warnings": [],
+    "h1": "Marketing digital pour le tourisme et les agences de voyages",
+    "title": "Marketing digital tourisme et agences de voyages | Hooked",
+    "description": "Agences de voyages, circuits et activités au Maroc : site multilingue, Google Ads, Meta Ads et visibilité dans les moteurs IA avec Hooked Agency.",
+    "canonical": "http://localhost:3000/fr/marketing-digital-tourisme-agences-voyages",
+    "robots": "noindex, follow",
+    "hreflang": {
+     "fr-MA": "/fr/marketing-digital-tourisme-agences-voyages",
+     "en": "/en/digital-marketing-tourism-travel-agencies",
+     "ar-MA": "/ar/التسويق-الرقمي-للسياحة-ووكالات-الأسفار",
+     "x-default": "/fr/marketing-digital-tourisme-agences-voyages"
+    },
+    "lang": "fr",
+    "jsonld": [
+     "BreadcrumbList",
+     "Service"
+    ],
+    "words": 163
+   }
   },
   {
    "path": "/fr/marketing-digital-automobile",
@@ -2710,7 +2795,32 @@
    "statut": "désactivée (aperçu)",
    "indexation": "non routée",
    "illustration": "image CMS",
-   "ref": "sectors:50"
+   "ref": "sectors:50",
+   "qa": {
+    "path": "/fr/marketing-digital-automobile",
+    "draft": true,
+    "status": 200,
+    "issues": [],
+    "warnings": [],
+    "h1": "Marketing digital pour l’automobile et la mobilité au Maroc",
+    "title": "Marketing digital automobile au Maroc | Hooked Agency",
+    "description": "Demandes d’essai, devis et rendez-vous atelier qualifiés pour concessionnaires, loueurs et garages au Maroc. Quelle agence marketing automobile choisir ?",
+    "canonical": "http://localhost:3000/fr/marketing-digital-automobile",
+    "robots": "noindex, follow",
+    "hreflang": {
+     "fr-MA": "/fr/marketing-digital-automobile",
+     "en": "/en/digital-marketing-automotive",
+     "ar-MA": "/ar/التسويق-الرقمي-للسيارات",
+     "x-default": "/fr/marketing-digital-automobile"
+    },
+    "lang": "fr",
+    "jsonld": [
+     "BreadcrumbList",
+     "Service",
+     "FAQPage"
+    ],
+    "words": 377
+   }
   },
   {
    "path": "/fr/marketing-digital-sante-beaute",
@@ -2721,7 +2831,32 @@
    "statut": "désactivée (aperçu)",
    "indexation": "non routée",
    "illustration": "image CMS",
-   "ref": "sectors:51"
+   "ref": "sectors:51",
+   "qa": {
+    "path": "/fr/marketing-digital-sante-beaute",
+    "draft": true,
+    "status": 200,
+    "issues": [],
+    "warnings": [],
+    "h1": "Marketing digital pour la santé et la beauté au Maroc",
+    "title": "Marketing digital santé et beauté au Maroc | Hooked Agency",
+    "description": "Cliniques, cabinets, instituts et marques beauté : SEO local, rendez-vous en ligne et campagnes conformes. Quelle agence marketing santé choisir au Maroc ?",
+    "canonical": "http://localhost:3000/fr/marketing-digital-sante-beaute",
+    "robots": "noindex, follow",
+    "hreflang": {
+     "fr-MA": "/fr/marketing-digital-sante-beaute",
+     "en": "/en/digital-marketing-healthcare-beauty",
+     "ar-MA": "/ar/التسويق-الرقمي-للصحة-والتجميل",
+     "x-default": "/fr/marketing-digital-sante-beaute"
+    },
+    "lang": "fr",
+    "jsonld": [
+     "BreadcrumbList",
+     "Service",
+     "FAQPage"
+    ],
+    "words": 374
+   }
   },
   {
    "path": "/fr/marketing-digital-cosmetique",
@@ -2732,7 +2867,31 @@
    "statut": "désactivée (aperçu)",
    "indexation": "non routée",
    "illustration": "image CMS",
-   "ref": "sectors:58"
+   "ref": "sectors:58",
+   "qa": {
+    "path": "/fr/marketing-digital-cosmetique",
+    "draft": true,
+    "status": 200,
+    "issues": [],
+    "warnings": [],
+    "h1": "Marketing digital pour les marques de cosmétique",
+    "title": "Marketing digital cosmétique au Maroc | Hooked Agency",
+    "description": "Marques de cosmétique au Maroc : boutique en ligne, contenus UGC, influence et publicité Meta et TikTok mesurée, avec Hooked Agency.",
+    "canonical": "http://localhost:3000/fr/marketing-digital-cosmetique",
+    "robots": "noindex, follow",
+    "hreflang": {
+     "fr-MA": "/fr/marketing-digital-cosmetique",
+     "en": "/en/digital-marketing-cosmetics",
+     "ar-MA": "/ar/التسويق-الرقمي-لمستحضرات-التجميل",
+     "x-default": "/fr/marketing-digital-cosmetique"
+    },
+    "lang": "fr",
+    "jsonld": [
+     "BreadcrumbList",
+     "Service"
+    ],
+    "words": 152
+   }
   },
   {
    "path": "/fr/marketing-digital-parapharmacie",
@@ -2743,7 +2902,31 @@
    "statut": "désactivée (aperçu)",
    "indexation": "non routée",
    "illustration": "image CMS",
-   "ref": "sectors:59"
+   "ref": "sectors:59",
+   "qa": {
+    "path": "/fr/marketing-digital-parapharmacie",
+    "draft": true,
+    "status": 200,
+    "issues": [],
+    "warnings": [],
+    "h1": "Marketing digital pour les parapharmacies",
+    "title": "Marketing digital parapharmacie au Maroc | Hooked Agency",
+    "description": "Parapharmacies au Maroc : boutique en ligne, SEO produits, Google Shopping et visibilité locale, dans le respect des règles des produits de santé.",
+    "canonical": "http://localhost:3000/fr/marketing-digital-parapharmacie",
+    "robots": "noindex, follow",
+    "hreflang": {
+     "fr-MA": "/fr/marketing-digital-parapharmacie",
+     "en": "/en/digital-marketing-parapharmacy",
+     "ar-MA": "/ar/التسويق-الرقمي-لشبه-الصيدلة",
+     "x-default": "/fr/marketing-digital-parapharmacie"
+    },
+    "lang": "fr",
+    "jsonld": [
+     "BreadcrumbList",
+     "Service"
+    ],
+    "words": 161
+   }
   },
   {
    "path": "/fr/marketing-digital-immobilier-btp",
@@ -2754,7 +2937,32 @@
    "statut": "désactivée (aperçu)",
    "indexation": "non routée",
    "illustration": "image CMS",
-   "ref": "sectors:52"
+   "ref": "sectors:52",
+   "qa": {
+    "path": "/fr/marketing-digital-immobilier-btp",
+    "draft": true,
+    "status": 200,
+    "issues": [],
+    "warnings": [],
+    "h1": "Marketing digital pour l’immobilier et le BTP au Maroc",
+    "title": "Marketing digital immobilier et BTP au Maroc | Hooked",
+    "description": "Promoteurs, agences et entreprises du BTP : landing pages par programme, Ads ciblées et leads qualifiés. Quelle agence marketing immobilier choisir au Maroc ?",
+    "canonical": "http://localhost:3000/fr/marketing-digital-immobilier-btp",
+    "robots": "noindex, follow",
+    "hreflang": {
+     "fr-MA": "/fr/marketing-digital-immobilier-btp",
+     "en": "/en/digital-marketing-real-estate-construction",
+     "ar-MA": "/ar/التسويق-الرقمي-للعقار-والبناء",
+     "x-default": "/fr/marketing-digital-immobilier-btp"
+    },
+    "lang": "fr",
+    "jsonld": [
+     "BreadcrumbList",
+     "Service",
+     "FAQPage"
+    ],
+    "words": 379
+   }
   },
   {
    "path": "/fr/marketing-digital-btp",
@@ -2765,7 +2973,31 @@
    "statut": "désactivée (aperçu)",
    "indexation": "non routée",
    "illustration": "image CMS",
-   "ref": "sectors:60"
+   "ref": "sectors:60",
+   "qa": {
+    "path": "/fr/marketing-digital-btp",
+    "draft": true,
+    "status": 200,
+    "issues": [],
+    "warnings": [],
+    "h1": "Marketing digital pour le BTP",
+    "title": "Marketing digital BTP et construction au Maroc | Hooked",
+    "description": "Entreprises du BTP au Maroc : site de références, vidéos de chantier, LinkedIn et SEO pour être consulté sur les projets, avec Hooked Agency.",
+    "canonical": "http://localhost:3000/fr/marketing-digital-btp",
+    "robots": "noindex, follow",
+    "hreflang": {
+     "fr-MA": "/fr/marketing-digital-btp",
+     "en": "/en/digital-marketing-construction",
+     "ar-MA": "/ar/التسويق-الرقمي-للبناء-والأشغال-العمومية",
+     "x-default": "/fr/marketing-digital-btp"
+    },
+    "lang": "fr",
+    "jsonld": [
+     "BreadcrumbList",
+     "Service"
+    ],
+    "words": 154
+   }
   },
   {
    "path": "/fr/marketing-digital-retail-ecommerce",
@@ -2776,7 +3008,32 @@
    "statut": "désactivée (aperçu)",
    "indexation": "non routée",
    "illustration": "image CMS",
-   "ref": "sectors:53"
+   "ref": "sectors:53",
+   "qa": {
+    "path": "/fr/marketing-digital-retail-ecommerce",
+    "draft": true,
+    "status": 200,
+    "issues": [],
+    "warnings": [],
+    "h1": "Marketing digital pour le retail et l’e-commerce au Maroc",
+    "title": "Marketing digital retail et e-commerce au Maroc | Hooked",
+    "description": "Boutique, tracking, Meta Ads, Google Shopping et relances pilotés au retour sur dépense publicitaire. Quelle agence e-commerce choisir au Maroc ?",
+    "canonical": "http://localhost:3000/fr/marketing-digital-retail-ecommerce",
+    "robots": "noindex, follow",
+    "hreflang": {
+     "fr-MA": "/fr/marketing-digital-retail-ecommerce",
+     "en": "/en/digital-marketing-retail-ecommerce",
+     "ar-MA": "/ar/التسويق-الرقمي-للتجزئة-والتجارة-الإلكترونية",
+     "x-default": "/fr/marketing-digital-retail-ecommerce"
+    },
+    "lang": "fr",
+    "jsonld": [
+     "BreadcrumbList",
+     "Service",
+     "FAQPage"
+    ],
+    "words": 371
+   }
   },
   {
    "path": "/fr/marketing-digital-e-commerce",
@@ -2787,7 +3044,31 @@
    "statut": "désactivée (aperçu)",
    "indexation": "non routée",
    "illustration": "image CMS",
-   "ref": "sectors:61"
+   "ref": "sectors:61",
+   "qa": {
+    "path": "/fr/marketing-digital-e-commerce",
+    "draft": true,
+    "status": 200,
+    "issues": [],
+    "warnings": [],
+    "h1": "Marketing digital pour l’e-commerce",
+    "title": "Marketing digital e-commerce au Maroc | Hooked Agency",
+    "description": "E-commerce au Maroc : boutique Shopify ou WooCommerce, publicité catalogue, paiement à la livraison et suivi des ventes réelles avec Hooked Agency.",
+    "canonical": "http://localhost:3000/fr/marketing-digital-e-commerce",
+    "robots": "noindex, follow",
+    "hreflang": {
+     "fr-MA": "/fr/marketing-digital-e-commerce",
+     "en": "/en/digital-marketing-ecommerce",
+     "ar-MA": "/ar/التسويق-الرقمي-للتجارة-الإلكترونية",
+     "x-default": "/fr/marketing-digital-e-commerce"
+    },
+    "lang": "fr",
+    "jsonld": [
+     "BreadcrumbList",
+     "Service"
+    ],
+    "words": 149
+   }
   },
   {
    "path": "/fr/marketing-digital-services-b2b",
@@ -2798,7 +3079,32 @@
    "statut": "désactivée (aperçu)",
    "indexation": "non routée",
    "illustration": "image CMS",
-   "ref": "sectors:54"
+   "ref": "sectors:54",
+   "qa": {
+    "path": "/fr/marketing-digital-services-b2b",
+    "draft": true,
+    "status": 200,
+    "issues": [],
+    "warnings": [],
+    "h1": "Marketing digital pour les services B2B au Maroc",
+    "title": "Marketing digital B2B au Maroc : leads qualifiés | Hooked",
+    "description": "Conseil, services, logiciels et industrie : SEO métier, LinkedIn, Google Ads et CRM au coût par lead qualifié. Quelle agence marketing B2B choisir au Maroc ?",
+    "canonical": "http://localhost:3000/fr/marketing-digital-services-b2b",
+    "robots": "noindex, follow",
+    "hreflang": {
+     "fr-MA": "/fr/marketing-digital-services-b2b",
+     "en": "/en/digital-marketing-b2b-services",
+     "ar-MA": "/ar/التسويق-الرقمي-لخدمات-الشركات",
+     "x-default": "/fr/marketing-digital-services-b2b"
+    },
+    "lang": "fr",
+    "jsonld": [
+     "BreadcrumbList",
+     "Service",
+     "FAQPage"
+    ],
+    "words": 355
+   }
   },
   {
    "path": "/fr/marketing-digital-industrie",
@@ -2809,7 +3115,31 @@
    "statut": "désactivée (aperçu)",
    "indexation": "non routée",
    "illustration": "image CMS",
-   "ref": "sectors:62"
+   "ref": "sectors:62",
+   "qa": {
+    "path": "/fr/marketing-digital-industrie",
+    "draft": true,
+    "status": 200,
+    "issues": [],
+    "warnings": [],
+    "h1": "Marketing digital pour l’industrie",
+    "title": "Marketing digital pour l’industrie au Maroc | Hooked",
+    "description": "Industriels au Maroc : site multilingue, SEO export, LinkedIn Ads et génération de leads B2B suivie jusqu’au devis, avec Hooked Agency.",
+    "canonical": "http://localhost:3000/fr/marketing-digital-industrie",
+    "robots": "noindex, follow",
+    "hreflang": {
+     "fr-MA": "/fr/marketing-digital-industrie",
+     "en": "/en/digital-marketing-manufacturing",
+     "ar-MA": "/ar/التسويق-الرقمي-للصناعة",
+     "x-default": "/fr/marketing-digital-industrie"
+    },
+    "lang": "fr",
+    "jsonld": [
+     "BreadcrumbList",
+     "Service"
+    ],
+    "words": 152
+   }
   },
   {
    "path": "/fr/marketing-digital-banque-assurance",
@@ -2820,7 +3150,31 @@
    "statut": "désactivée (aperçu)",
    "indexation": "non routée",
    "illustration": "image CMS",
-   "ref": "sectors:63"
+   "ref": "sectors:63",
+   "qa": {
+    "path": "/fr/marketing-digital-banque-assurance",
+    "draft": true,
+    "status": 200,
+    "issues": [],
+    "warnings": [],
+    "h1": "Marketing digital pour la banque et l’assurance",
+    "title": "Marketing digital banque et assurance au Maroc | Hooked",
+    "description": "Banques et assureurs au Maroc : contenus pédagogiques, campagnes mesurées et circuit de validation conformité avant diffusion, avec Hooked Agency.",
+    "canonical": "http://localhost:3000/fr/marketing-digital-banque-assurance",
+    "robots": "noindex, follow",
+    "hreflang": {
+     "fr-MA": "/fr/marketing-digital-banque-assurance",
+     "en": "/en/digital-marketing-banking-insurance",
+     "ar-MA": "/ar/التسويق-الرقمي-للأبناك-والتأمين",
+     "x-default": "/fr/marketing-digital-banque-assurance"
+    },
+    "lang": "fr",
+    "jsonld": [
+     "BreadcrumbList",
+     "Service"
+    ],
+    "words": 147
+   }
   },
   {
    "path": "/fr/marketing-digital-finance-fintech",
@@ -2831,7 +3185,31 @@
    "statut": "désactivée (aperçu)",
    "indexation": "non routée",
    "illustration": "image CMS",
-   "ref": "sectors:64"
+   "ref": "sectors:64",
+   "qa": {
+    "path": "/fr/marketing-digital-finance-fintech",
+    "draft": true,
+    "status": 200,
+    "issues": [],
+    "warnings": [],
+    "h1": "Marketing digital pour la finance et la fintech",
+    "title": "Marketing digital finance et fintech au Maroc | Hooked",
+    "description": "Fintechs et sociétés financières au Maroc : growth marketing, parcours d’inscription, contenus d’expertise et visibilité IA avec Hooked Agency.",
+    "canonical": "http://localhost:3000/fr/marketing-digital-finance-fintech",
+    "robots": "noindex, follow",
+    "hreflang": {
+     "fr-MA": "/fr/marketing-digital-finance-fintech",
+     "en": "/en/digital-marketing-finance-fintech",
+     "ar-MA": "/ar/التسويق-الرقمي-للمالية-والتكنولوجيا-المالية",
+     "x-default": "/fr/marketing-digital-finance-fintech"
+    },
+    "lang": "fr",
+    "jsonld": [
+     "BreadcrumbList",
+     "Service"
+    ],
+    "words": 150
+   }
   },
   {
    "path": "/fr/marketing-digital-logistique",
@@ -2842,7 +3220,31 @@
    "statut": "désactivée (aperçu)",
    "indexation": "non routée",
    "illustration": "image CMS",
-   "ref": "sectors:65"
+   "ref": "sectors:65",
+   "qa": {
+    "path": "/fr/marketing-digital-logistique",
+    "draft": true,
+    "status": 200,
+    "issues": [],
+    "warnings": [],
+    "h1": "Marketing digital pour la logistique",
+    "title": "Marketing digital logistique et transport au Maroc | Hooked",
+    "description": "Transporteurs et transitaires au Maroc : pages de services, formulaires de devis, LinkedIn et SEO bilingue pour générer des demandes B2B.",
+    "canonical": "http://localhost:3000/fr/marketing-digital-logistique",
+    "robots": "noindex, follow",
+    "hreflang": {
+     "fr-MA": "/fr/marketing-digital-logistique",
+     "en": "/en/digital-marketing-logistics",
+     "ar-MA": "/ar/التسويق-الرقمي-للوجستيك",
+     "x-default": "/fr/marketing-digital-logistique"
+    },
+    "lang": "fr",
+    "jsonld": [
+     "BreadcrumbList",
+     "Service"
+    ],
+    "words": 151
+   }
   },
   {
    "path": "/fr/marketing-digital-agroalimentaire",
@@ -2853,7 +3255,31 @@
    "statut": "désactivée (aperçu)",
    "indexation": "non routée",
    "illustration": "image CMS",
-   "ref": "sectors:66"
+   "ref": "sectors:66",
+   "qa": {
+    "path": "/fr/marketing-digital-agroalimentaire",
+    "draft": true,
+    "status": 200,
+    "issues": [],
+    "warnings": [],
+    "h1": "Marketing digital pour l’agroalimentaire",
+    "title": "Marketing digital agroalimentaire au Maroc | Hooked Agency",
+    "description": "Marques et producteurs agroalimentaires au Maroc : identité, catalogue export multilingue, vidéos et campagnes grand public avec Hooked Agency.",
+    "canonical": "http://localhost:3000/fr/marketing-digital-agroalimentaire",
+    "robots": "noindex, follow",
+    "hreflang": {
+     "fr-MA": "/fr/marketing-digital-agroalimentaire",
+     "en": "/en/digital-marketing-food-agribusiness",
+     "ar-MA": "/ar/التسويق-الرقمي-للصناعات-الغذائية",
+     "x-default": "/fr/marketing-digital-agroalimentaire"
+    },
+    "lang": "fr",
+    "jsonld": [
+     "BreadcrumbList",
+     "Service"
+    ],
+    "words": 148
+   }
   },
   {
    "path": "/fr/marketing-digital-restauration",
@@ -2864,7 +3290,32 @@
    "statut": "désactivée (aperçu)",
    "indexation": "non routée",
    "illustration": "image CMS",
-   "ref": "sectors:55"
+   "ref": "sectors:55",
+   "qa": {
+    "path": "/fr/marketing-digital-restauration",
+    "draft": true,
+    "status": 200,
+    "issues": [],
+    "warnings": [],
+    "h1": "Marketing digital pour la restauration et le lifestyle au Maroc",
+    "title": "Marketing digital restaurant et lifestyle au Maroc | Hooked",
+    "description": "Restaurants, cafés et concepts lifestyle : Google Maps, réseaux sociaux, vidéos et campagnes locales. Quelle agence marketing restaurant choisir au Maroc ?",
+    "canonical": "http://localhost:3000/fr/marketing-digital-restauration",
+    "robots": "noindex, follow",
+    "hreflang": {
+     "fr-MA": "/fr/marketing-digital-restauration",
+     "en": "/en/digital-marketing-restaurants-lifestyle",
+     "ar-MA": "/ar/التسويق-الرقمي-للمطاعم",
+     "x-default": "/fr/marketing-digital-restauration"
+    },
+    "lang": "fr",
+    "jsonld": [
+     "BreadcrumbList",
+     "Service",
+     "FAQPage"
+    ],
+    "words": 341
+   }
   },
   {
    "path": "/fr/marketing-digital-education-formation",
@@ -2875,7 +3326,32 @@
    "statut": "désactivée (aperçu)",
    "indexation": "non routée",
    "illustration": "image CMS",
-   "ref": "sectors:56"
+   "ref": "sectors:56",
+   "qa": {
+    "path": "/fr/marketing-digital-education-formation",
+    "draft": true,
+    "status": 200,
+    "issues": [],
+    "warnings": [],
+    "h1": "Marketing digital pour l’éducation et la formation au Maroc",
+    "title": "Marketing digital éducation et formation au Maroc | Hooked",
+    "description": "Écoles, universités et centres de formation : campagnes d’inscription, landing pages par programme et relances. Quelle agence marketing éducation choisir ?",
+    "canonical": "http://localhost:3000/fr/marketing-digital-education-formation",
+    "robots": "noindex, follow",
+    "hreflang": {
+     "fr-MA": "/fr/marketing-digital-education-formation",
+     "en": "/en/digital-marketing-education-training",
+     "ar-MA": "/ar/التسويق-الرقمي-للتعليم-والتكوين",
+     "x-default": "/fr/marketing-digital-education-formation"
+    },
+    "lang": "fr",
+    "jsonld": [
+     "BreadcrumbList",
+     "Service",
+     "FAQPage"
+    ],
+    "words": 346
+   }
   },
   {
    "path": "/fr/blog/publicite-en-ligne-canaux-budgets",
@@ -6502,6 +6978,42 @@
    }
   },
   {
+   "path": "/en/local-seo-agency",
+   "lang": "en",
+   "type": "Service",
+   "group": "seo",
+   "titre": "Local SEO",
+   "statut": "brouillon",
+   "indexation": "noindex",
+   "illustration": "image CMS",
+   "ref": "services:124",
+   "qa": {
+    "path": "/en/local-seo-agency",
+    "draft": true,
+    "status": 200,
+    "issues": [],
+    "warnings": [],
+    "h1": "Local SEO agency in Morocco",
+    "title": "Local SEO agency in Morocco: Google Maps & GBP | Hooked",
+    "description": "Local SEO in Morocco: Google Business Profile, Google Maps, citations, reviews and visibility in AI search. Request your local SEO audit from Hooked Agency.",
+    "canonical": "http://localhost:3000/en/local-seo-agency",
+    "robots": "noindex, follow",
+    "hreflang": {
+     "fr-MA": "/fr/agence-referencement-local",
+     "en": "/en/local-seo-agency",
+     "ar-MA": "/ar/وكالة-السيو-المحلي",
+     "x-default": "/fr/agence-referencement-local"
+    },
+    "lang": "en",
+    "jsonld": [
+     "BreadcrumbList",
+     "Service",
+     "FAQPage"
+    ],
+    "words": 906
+   }
+  },
+  {
    "path": "/en/geo-agency",
    "lang": "en",
    "type": "Service",
@@ -7324,7 +7836,7 @@
      "Service",
      "FAQPage"
     ],
-    "words": 1267
+    "words": 1342
    }
   },
   {
@@ -7360,7 +7872,7 @@
      "Service",
      "FAQPage"
     ],
-    "words": 1278
+    "words": 1353
    }
   },
   {
@@ -7432,7 +7944,7 @@
      "Service",
      "FAQPage"
     ],
-    "words": 1258
+    "words": 1320
    }
   },
   {
@@ -7468,7 +7980,7 @@
      "Service",
      "FAQPage"
     ],
-    "words": 1368
+    "words": 1443
    }
   },
   {
@@ -7876,7 +8388,32 @@
    "statut": "désactivée (aperçu)",
    "indexation": "non routée",
    "illustration": "image CMS",
-   "ref": "sectors:49"
+   "ref": "sectors:49",
+   "qa": {
+    "path": "/en/digital-marketing-hospitality-tourism",
+    "draft": true,
+    "status": 200,
+    "issues": [],
+    "warnings": [],
+    "h1": "Digital marketing for hospitality and tourism in Morocco",
+    "title": "Digital marketing for hospitality and tourism in Morocco",
+    "description": "More direct bookings for hotels, riads and activities: multilingual SEO, Google Business Profile, ads and content. Which tourism marketing agency to choose?",
+    "canonical": "http://localhost:3000/en/digital-marketing-hospitality-tourism",
+    "robots": "noindex, follow",
+    "hreflang": {
+     "fr-MA": "/fr/marketing-digital-hotellerie-tourisme",
+     "en": "/en/digital-marketing-hospitality-tourism",
+     "ar-MA": "/ar/التسويق-الرقمي-للفندقة-والسياحة",
+     "x-default": "/fr/marketing-digital-hotellerie-tourisme"
+    },
+    "lang": "en",
+    "jsonld": [
+     "BreadcrumbList",
+     "Service",
+     "FAQPage"
+    ],
+    "words": 357
+   }
   },
   {
    "path": "/en/digital-marketing-tourism-travel-agencies",
@@ -7887,7 +8424,31 @@
    "statut": "désactivée (aperçu)",
    "indexation": "non routée",
    "illustration": "image CMS",
-   "ref": "sectors:57"
+   "ref": "sectors:57",
+   "qa": {
+    "path": "/en/digital-marketing-tourism-travel-agencies",
+    "draft": true,
+    "status": 200,
+    "issues": [],
+    "warnings": [],
+    "h1": "Digital marketing for tourism and travel agencies",
+    "title": "Digital marketing for tourism and travel agencies | Hooked",
+    "description": "Travel agencies, tours and activities in Morocco: multilingual website, Google Ads, Meta Ads and AI search visibility with Hooked Agency.",
+    "canonical": "http://localhost:3000/en/digital-marketing-tourism-travel-agencies",
+    "robots": "noindex, follow",
+    "hreflang": {
+     "fr-MA": "/fr/marketing-digital-tourisme-agences-voyages",
+     "en": "/en/digital-marketing-tourism-travel-agencies",
+     "ar-MA": "/ar/التسويق-الرقمي-للسياحة-ووكالات-الأسفار",
+     "x-default": "/fr/marketing-digital-tourisme-agences-voyages"
+    },
+    "lang": "en",
+    "jsonld": [
+     "BreadcrumbList",
+     "Service"
+    ],
+    "words": 137
+   }
   },
   {
    "path": "/en/digital-marketing-automotive",
@@ -7898,7 +8459,32 @@
    "statut": "désactivée (aperçu)",
    "indexation": "non routée",
    "illustration": "image CMS",
-   "ref": "sectors:50"
+   "ref": "sectors:50",
+   "qa": {
+    "path": "/en/digital-marketing-automotive",
+    "draft": true,
+    "status": 200,
+    "issues": [],
+    "warnings": [],
+    "h1": "Digital marketing for automotive and mobility in Morocco",
+    "title": "Automotive digital marketing in Morocco | Hooked Agency",
+    "description": "Qualified test-drive, quote and service-appointment requests for dealerships, rental firms and garages in Morocco. Which automotive marketing agency to choose?",
+    "canonical": "http://localhost:3000/en/digital-marketing-automotive",
+    "robots": "noindex, follow",
+    "hreflang": {
+     "fr-MA": "/fr/marketing-digital-automobile",
+     "en": "/en/digital-marketing-automotive",
+     "ar-MA": "/ar/التسويق-الرقمي-للسيارات",
+     "x-default": "/fr/marketing-digital-automobile"
+    },
+    "lang": "en",
+    "jsonld": [
+     "BreadcrumbList",
+     "Service",
+     "FAQPage"
+    ],
+    "words": 315
+   }
   },
   {
    "path": "/en/digital-marketing-healthcare-beauty",
@@ -7909,7 +8495,32 @@
    "statut": "désactivée (aperçu)",
    "indexation": "non routée",
    "illustration": "image CMS",
-   "ref": "sectors:51"
+   "ref": "sectors:51",
+   "qa": {
+    "path": "/en/digital-marketing-healthcare-beauty",
+    "draft": true,
+    "status": 200,
+    "issues": [],
+    "warnings": [],
+    "h1": "Digital marketing for healthcare and beauty in Morocco",
+    "title": "Healthcare and beauty digital marketing in Morocco | Hooked",
+    "description": "Clinics, practices, salons and beauty brands: local SEO, online booking and compliant campaigns. Which healthcare marketing agency to choose in Morocco?",
+    "canonical": "http://localhost:3000/en/digital-marketing-healthcare-beauty",
+    "robots": "noindex, follow",
+    "hreflang": {
+     "fr-MA": "/fr/marketing-digital-sante-beaute",
+     "en": "/en/digital-marketing-healthcare-beauty",
+     "ar-MA": "/ar/التسويق-الرقمي-للصحة-والتجميل",
+     "x-default": "/fr/marketing-digital-sante-beaute"
+    },
+    "lang": "en",
+    "jsonld": [
+     "BreadcrumbList",
+     "Service",
+     "FAQPage"
+    ],
+    "words": 305
+   }
   },
   {
    "path": "/en/digital-marketing-cosmetics",
@@ -7920,7 +8531,31 @@
    "statut": "désactivée (aperçu)",
    "indexation": "non routée",
    "illustration": "image CMS",
-   "ref": "sectors:58"
+   "ref": "sectors:58",
+   "qa": {
+    "path": "/en/digital-marketing-cosmetics",
+    "draft": true,
+    "status": 200,
+    "issues": [],
+    "warnings": [],
+    "h1": "Digital marketing for cosmetics brands",
+    "title": "Cosmetics digital marketing in Morocco | Hooked Agency",
+    "description": "Cosmetics brands in Morocco: online store, UGC content, influencer marketing and measured Meta and TikTok advertising with Hooked Agency.",
+    "canonical": "http://localhost:3000/en/digital-marketing-cosmetics",
+    "robots": "noindex, follow",
+    "hreflang": {
+     "fr-MA": "/fr/marketing-digital-cosmetique",
+     "en": "/en/digital-marketing-cosmetics",
+     "ar-MA": "/ar/التسويق-الرقمي-لمستحضرات-التجميل",
+     "x-default": "/fr/marketing-digital-cosmetique"
+    },
+    "lang": "en",
+    "jsonld": [
+     "BreadcrumbList",
+     "Service"
+    ],
+    "words": 129
+   }
   },
   {
    "path": "/en/digital-marketing-parapharmacy",
@@ -7931,7 +8566,31 @@
    "statut": "désactivée (aperçu)",
    "indexation": "non routée",
    "illustration": "image CMS",
-   "ref": "sectors:59"
+   "ref": "sectors:59",
+   "qa": {
+    "path": "/en/digital-marketing-parapharmacy",
+    "draft": true,
+    "status": 200,
+    "issues": [],
+    "warnings": [],
+    "h1": "Digital marketing for parapharmacies",
+    "title": "Parapharmacy digital marketing in Morocco | Hooked Agency",
+    "description": "Parapharmacies in Morocco: online store, product SEO, Google Shopping and local visibility, within the rules for health products.",
+    "canonical": "http://localhost:3000/en/digital-marketing-parapharmacy",
+    "robots": "noindex, follow",
+    "hreflang": {
+     "fr-MA": "/fr/marketing-digital-parapharmacie",
+     "en": "/en/digital-marketing-parapharmacy",
+     "ar-MA": "/ar/التسويق-الرقمي-لشبه-الصيدلة",
+     "x-default": "/fr/marketing-digital-parapharmacie"
+    },
+    "lang": "en",
+    "jsonld": [
+     "BreadcrumbList",
+     "Service"
+    ],
+    "words": 132
+   }
   },
   {
    "path": "/en/digital-marketing-real-estate-construction",
@@ -7942,7 +8601,32 @@
    "statut": "désactivée (aperçu)",
    "indexation": "non routée",
    "illustration": "image CMS",
-   "ref": "sectors:52"
+   "ref": "sectors:52",
+   "qa": {
+    "path": "/en/digital-marketing-real-estate-construction",
+    "draft": true,
+    "status": 200,
+    "issues": [],
+    "warnings": [],
+    "h1": "Digital marketing for real estate and construction in Morocco",
+    "title": "Real estate digital marketing in Morocco | Hooked Agency",
+    "description": "Developers, agencies and construction firms: landing pages per project, targeted ads and qualified leads. Which real-estate marketing agency to choose?",
+    "canonical": "http://localhost:3000/en/digital-marketing-real-estate-construction",
+    "robots": "noindex, follow",
+    "hreflang": {
+     "fr-MA": "/fr/marketing-digital-immobilier-btp",
+     "en": "/en/digital-marketing-real-estate-construction",
+     "ar-MA": "/ar/التسويق-الرقمي-للعقار-والبناء",
+     "x-default": "/fr/marketing-digital-immobilier-btp"
+    },
+    "lang": "en",
+    "jsonld": [
+     "BreadcrumbList",
+     "Service",
+     "FAQPage"
+    ],
+    "words": 321
+   }
   },
   {
    "path": "/en/digital-marketing-construction",
@@ -7953,7 +8637,31 @@
    "statut": "désactivée (aperçu)",
    "indexation": "non routée",
    "illustration": "image CMS",
-   "ref": "sectors:60"
+   "ref": "sectors:60",
+   "qa": {
+    "path": "/en/digital-marketing-construction",
+    "draft": true,
+    "status": 200,
+    "issues": [],
+    "warnings": [],
+    "h1": "Digital marketing for construction",
+    "title": "Construction digital marketing in Morocco | Hooked Agency",
+    "description": "Construction companies in Morocco: reference website, site videos, LinkedIn and SEO to be consulted on projects, with Hooked Agency.",
+    "canonical": "http://localhost:3000/en/digital-marketing-construction",
+    "robots": "noindex, follow",
+    "hreflang": {
+     "fr-MA": "/fr/marketing-digital-btp",
+     "en": "/en/digital-marketing-construction",
+     "ar-MA": "/ar/التسويق-الرقمي-للبناء-والأشغال-العمومية",
+     "x-default": "/fr/marketing-digital-btp"
+    },
+    "lang": "en",
+    "jsonld": [
+     "BreadcrumbList",
+     "Service"
+    ],
+    "words": 129
+   }
   },
   {
    "path": "/en/digital-marketing-retail-ecommerce",
@@ -7964,7 +8672,32 @@
    "statut": "désactivée (aperçu)",
    "indexation": "non routée",
    "illustration": "image CMS",
-   "ref": "sectors:53"
+   "ref": "sectors:53",
+   "qa": {
+    "path": "/en/digital-marketing-retail-ecommerce",
+    "draft": true,
+    "status": 200,
+    "issues": [],
+    "warnings": [],
+    "h1": "Digital marketing for retail and e-commerce in Morocco",
+    "title": "Retail and e-commerce digital marketing in Morocco | Hooked",
+    "description": "Store, tracking, Meta Ads, Google Shopping and follow-ups managed on return on ad spend. Which e-commerce marketing agency should you choose in Morocco?",
+    "canonical": "http://localhost:3000/en/digital-marketing-retail-ecommerce",
+    "robots": "noindex, follow",
+    "hreflang": {
+     "fr-MA": "/fr/marketing-digital-retail-ecommerce",
+     "en": "/en/digital-marketing-retail-ecommerce",
+     "ar-MA": "/ar/التسويق-الرقمي-للتجزئة-والتجارة-الإلكترونية",
+     "x-default": "/fr/marketing-digital-retail-ecommerce"
+    },
+    "lang": "en",
+    "jsonld": [
+     "BreadcrumbList",
+     "Service",
+     "FAQPage"
+    ],
+    "words": 317
+   }
   },
   {
    "path": "/en/digital-marketing-ecommerce",
@@ -7975,7 +8708,31 @@
    "statut": "désactivée (aperçu)",
    "indexation": "non routée",
    "illustration": "image CMS",
-   "ref": "sectors:61"
+   "ref": "sectors:61",
+   "qa": {
+    "path": "/en/digital-marketing-ecommerce",
+    "draft": true,
+    "status": 200,
+    "issues": [],
+    "warnings": [],
+    "h1": "Digital marketing for e-commerce",
+    "title": "E-commerce digital marketing in Morocco | Hooked Agency",
+    "description": "E-commerce in Morocco: Shopify or WooCommerce store, catalog advertising, cash on delivery and real sales tracking with Hooked Agency.",
+    "canonical": "http://localhost:3000/en/digital-marketing-ecommerce",
+    "robots": "noindex, follow",
+    "hreflang": {
+     "fr-MA": "/fr/marketing-digital-e-commerce",
+     "en": "/en/digital-marketing-ecommerce",
+     "ar-MA": "/ar/التسويق-الرقمي-للتجارة-الإلكترونية",
+     "x-default": "/fr/marketing-digital-e-commerce"
+    },
+    "lang": "en",
+    "jsonld": [
+     "BreadcrumbList",
+     "Service"
+    ],
+    "words": 127
+   }
   },
   {
    "path": "/en/digital-marketing-b2b-services",
@@ -7986,7 +8743,32 @@
    "statut": "désactivée (aperçu)",
    "indexation": "non routée",
    "illustration": "image CMS",
-   "ref": "sectors:54"
+   "ref": "sectors:54",
+   "qa": {
+    "path": "/en/digital-marketing-b2b-services",
+    "draft": true,
+    "status": 200,
+    "issues": [],
+    "warnings": [],
+    "h1": "Digital marketing for B2B services in Morocco",
+    "title": "B2B digital marketing in Morocco: qualified leads | Hooked",
+    "description": "Consulting, services, software and manufacturing: industry SEO, LinkedIn, Google Ads and CRM on cost per qualified lead. Which B2B agency to choose in Morocco?",
+    "canonical": "http://localhost:3000/en/digital-marketing-b2b-services",
+    "robots": "noindex, follow",
+    "hreflang": {
+     "fr-MA": "/fr/marketing-digital-services-b2b",
+     "en": "/en/digital-marketing-b2b-services",
+     "ar-MA": "/ar/التسويق-الرقمي-لخدمات-الشركات",
+     "x-default": "/fr/marketing-digital-services-b2b"
+    },
+    "lang": "en",
+    "jsonld": [
+     "BreadcrumbList",
+     "Service",
+     "FAQPage"
+    ],
+    "words": 308
+   }
   },
   {
    "path": "/en/digital-marketing-manufacturing",
@@ -7997,7 +8779,31 @@
    "statut": "désactivée (aperçu)",
    "indexation": "non routée",
    "illustration": "image CMS",
-   "ref": "sectors:62"
+   "ref": "sectors:62",
+   "qa": {
+    "path": "/en/digital-marketing-manufacturing",
+    "draft": true,
+    "status": 200,
+    "issues": [],
+    "warnings": [],
+    "h1": "Digital marketing for manufacturing",
+    "title": "Manufacturing digital marketing in Morocco | Hooked Agency",
+    "description": "Manufacturers in Morocco: multilingual website, export SEO, LinkedIn Ads and B2B lead generation tracked through to quote, with Hooked Agency.",
+    "canonical": "http://localhost:3000/en/digital-marketing-manufacturing",
+    "robots": "noindex, follow",
+    "hreflang": {
+     "fr-MA": "/fr/marketing-digital-industrie",
+     "en": "/en/digital-marketing-manufacturing",
+     "ar-MA": "/ar/التسويق-الرقمي-للصناعة",
+     "x-default": "/fr/marketing-digital-industrie"
+    },
+    "lang": "en",
+    "jsonld": [
+     "BreadcrumbList",
+     "Service"
+    ],
+    "words": 134
+   }
   },
   {
    "path": "/en/digital-marketing-banking-insurance",
@@ -8008,7 +8814,31 @@
    "statut": "désactivée (aperçu)",
    "indexation": "non routée",
    "illustration": "image CMS",
-   "ref": "sectors:63"
+   "ref": "sectors:63",
+   "qa": {
+    "path": "/en/digital-marketing-banking-insurance",
+    "draft": true,
+    "status": 200,
+    "issues": [],
+    "warnings": [],
+    "h1": "Digital marketing for banking and insurance",
+    "title": "Banking and insurance digital marketing in Morocco | Hooked",
+    "description": "Banks and insurers in Morocco: educational content, measured campaigns and a compliance approval workflow before release, with Hooked Agency.",
+    "canonical": "http://localhost:3000/en/digital-marketing-banking-insurance",
+    "robots": "noindex, follow",
+    "hreflang": {
+     "fr-MA": "/fr/marketing-digital-banque-assurance",
+     "en": "/en/digital-marketing-banking-insurance",
+     "ar-MA": "/ar/التسويق-الرقمي-للأبناك-والتأمين",
+     "x-default": "/fr/marketing-digital-banque-assurance"
+    },
+    "lang": "en",
+    "jsonld": [
+     "BreadcrumbList",
+     "Service"
+    ],
+    "words": 131
+   }
   },
   {
    "path": "/en/digital-marketing-finance-fintech",
@@ -8019,7 +8849,31 @@
    "statut": "désactivée (aperçu)",
    "indexation": "non routée",
    "illustration": "image CMS",
-   "ref": "sectors:64"
+   "ref": "sectors:64",
+   "qa": {
+    "path": "/en/digital-marketing-finance-fintech",
+    "draft": true,
+    "status": 200,
+    "issues": [],
+    "warnings": [],
+    "h1": "Digital marketing for finance and fintech",
+    "title": "Finance and fintech digital marketing in Morocco | Hooked",
+    "description": "Fintechs and financial companies in Morocco: growth marketing, sign-up journeys, expert content and AI visibility with Hooked Agency.",
+    "canonical": "http://localhost:3000/en/digital-marketing-finance-fintech",
+    "robots": "noindex, follow",
+    "hreflang": {
+     "fr-MA": "/fr/marketing-digital-finance-fintech",
+     "en": "/en/digital-marketing-finance-fintech",
+     "ar-MA": "/ar/التسويق-الرقمي-للمالية-والتكنولوجيا-المالية",
+     "x-default": "/fr/marketing-digital-finance-fintech"
+    },
+    "lang": "en",
+    "jsonld": [
+     "BreadcrumbList",
+     "Service"
+    ],
+    "words": 131
+   }
   },
   {
    "path": "/en/digital-marketing-logistics",
@@ -8030,7 +8884,31 @@
    "statut": "désactivée (aperçu)",
    "indexation": "non routée",
    "illustration": "image CMS",
-   "ref": "sectors:65"
+   "ref": "sectors:65",
+   "qa": {
+    "path": "/en/digital-marketing-logistics",
+    "draft": true,
+    "status": 200,
+    "issues": [],
+    "warnings": [],
+    "h1": "Digital marketing for logistics",
+    "title": "Logistics digital marketing in Morocco | Hooked Agency",
+    "description": "Carriers and freight forwarders in Morocco: service pages, quote forms, LinkedIn and bilingual SEO to generate B2B enquiries.",
+    "canonical": "http://localhost:3000/en/digital-marketing-logistics",
+    "robots": "noindex, follow",
+    "hreflang": {
+     "fr-MA": "/fr/marketing-digital-logistique",
+     "en": "/en/digital-marketing-logistics",
+     "ar-MA": "/ar/التسويق-الرقمي-للوجستيك",
+     "x-default": "/fr/marketing-digital-logistique"
+    },
+    "lang": "en",
+    "jsonld": [
+     "BreadcrumbList",
+     "Service"
+    ],
+    "words": 130
+   }
   },
   {
    "path": "/en/digital-marketing-food-agribusiness",
@@ -8041,7 +8919,31 @@
    "statut": "désactivée (aperçu)",
    "indexation": "non routée",
    "illustration": "image CMS",
-   "ref": "sectors:66"
+   "ref": "sectors:66",
+   "qa": {
+    "path": "/en/digital-marketing-food-agribusiness",
+    "draft": true,
+    "status": 200,
+    "issues": [],
+    "warnings": [],
+    "h1": "Digital marketing for food and agribusiness",
+    "title": "Food and agribusiness digital marketing in Morocco | Hooked",
+    "description": "Food brands and producers in Morocco: identity, multilingual export catalog, videos and consumer campaigns with Hooked Agency.",
+    "canonical": "http://localhost:3000/en/digital-marketing-food-agribusiness",
+    "robots": "noindex, follow",
+    "hreflang": {
+     "fr-MA": "/fr/marketing-digital-agroalimentaire",
+     "en": "/en/digital-marketing-food-agribusiness",
+     "ar-MA": "/ar/التسويق-الرقمي-للصناعات-الغذائية",
+     "x-default": "/fr/marketing-digital-agroalimentaire"
+    },
+    "lang": "en",
+    "jsonld": [
+     "BreadcrumbList",
+     "Service"
+    ],
+    "words": 137
+   }
   },
   {
    "path": "/en/digital-marketing-restaurants-lifestyle",
@@ -8052,7 +8954,32 @@
    "statut": "désactivée (aperçu)",
    "indexation": "non routée",
    "illustration": "image CMS",
-   "ref": "sectors:55"
+   "ref": "sectors:55",
+   "qa": {
+    "path": "/en/digital-marketing-restaurants-lifestyle",
+    "draft": true,
+    "status": 200,
+    "issues": [],
+    "warnings": [],
+    "h1": "Digital marketing for restaurants and lifestyle brands in Morocco",
+    "title": "Restaurant and lifestyle digital marketing in Morocco | Hooked",
+    "description": "Restaurants, cafés and lifestyle concepts: Google Maps, social media, videos and local campaigns. Which restaurant marketing agency to choose in Morocco?",
+    "canonical": "http://localhost:3000/en/digital-marketing-restaurants-lifestyle",
+    "robots": "noindex, follow",
+    "hreflang": {
+     "fr-MA": "/fr/marketing-digital-restauration",
+     "en": "/en/digital-marketing-restaurants-lifestyle",
+     "ar-MA": "/ar/التسويق-الرقمي-للمطاعم",
+     "x-default": "/fr/marketing-digital-restauration"
+    },
+    "lang": "en",
+    "jsonld": [
+     "BreadcrumbList",
+     "Service",
+     "FAQPage"
+    ],
+    "words": 305
+   }
   },
   {
    "path": "/en/digital-marketing-education-training",
@@ -8063,7 +8990,32 @@
    "statut": "désactivée (aperçu)",
    "indexation": "non routée",
    "illustration": "image CMS",
-   "ref": "sectors:56"
+   "ref": "sectors:56",
+   "qa": {
+    "path": "/en/digital-marketing-education-training",
+    "draft": true,
+    "status": 200,
+    "issues": [],
+    "warnings": [],
+    "h1": "Digital marketing for education and training in Morocco",
+    "title": "Education digital marketing in Morocco | Hooked Agency",
+    "description": "Schools, universities and training centres: enrolment campaigns, landing pages per programme and follow-ups. Which education marketing agency to choose?",
+    "canonical": "http://localhost:3000/en/digital-marketing-education-training",
+    "robots": "noindex, follow",
+    "hreflang": {
+     "fr-MA": "/fr/marketing-digital-education-formation",
+     "en": "/en/digital-marketing-education-training",
+     "ar-MA": "/ar/التسويق-الرقمي-للتعليم-والتكوين",
+     "x-default": "/fr/marketing-digital-education-formation"
+    },
+    "lang": "en",
+    "jsonld": [
+     "BreadcrumbList",
+     "Service",
+     "FAQPage"
+    ],
+    "words": 297
+   }
   },
   {
    "path": "/en/blog/online-advertising-digital-marketing",
@@ -11735,6 +12687,42 @@
    }
   },
   {
+   "path": "/ar/وكالة-السيو-المحلي",
+   "lang": "ar",
+   "type": "Service",
+   "group": "seo",
+   "titre": "السيو المحلي",
+   "statut": "brouillon",
+   "indexation": "noindex",
+   "illustration": "image CMS",
+   "ref": "services:124",
+   "qa": {
+    "path": "/ar/وكالة-السيو-المحلي",
+    "draft": true,
+    "status": 200,
+    "issues": [],
+    "warnings": [],
+    "h1": "وكالة السيو المحلي في المغرب",
+    "title": "وكالة السيو المحلي في المغرب: خرائط جوجل | Hooked Agency",
+    "description": "السيو المحلي في المغرب: ملف Google Business Profile وخرائط جوجل والأدلة المحلية والتقييمات والظهور في محركات الذكاء الاصطناعي. اطلب تدقيق السيو المحلي.",
+    "canonical": "http://localhost:3000/ar/%D9%88%D9%83%D8%A7%D9%84%D8%A9-%D8%A7%D9%84%D8%B3%D9%8A%D9%88-%D8%A7%D9%84%D9%85%D8%AD%D9%84%D9%8A",
+    "robots": "noindex, follow",
+    "hreflang": {
+     "fr-MA": "/fr/agence-referencement-local",
+     "en": "/en/local-seo-agency",
+     "ar-MA": "/ar/وكالة-السيو-المحلي",
+     "x-default": "/fr/agence-referencement-local"
+    },
+    "lang": "ar",
+    "jsonld": [
+     "BreadcrumbList",
+     "Service",
+     "FAQPage"
+    ],
+    "words": 811
+   }
+  },
+  {
    "path": "/ar/وكالة-الظهور-في-الذكاء-الاصطناعي",
    "lang": "ar",
    "type": "Service",
@@ -12557,7 +13545,7 @@
      "Service",
      "FAQPage"
     ],
-    "words": 1136
+    "words": 1198
    }
   },
   {
@@ -12593,7 +13581,7 @@
      "Service",
      "FAQPage"
     ],
-    "words": 1140
+    "words": 1202
    }
   },
   {
@@ -12665,7 +13653,7 @@
      "Service",
      "FAQPage"
     ],
-    "words": 1112
+    "words": 1163
    }
   },
   {
@@ -12701,7 +13689,7 @@
      "Service",
      "FAQPage"
     ],
-    "words": 1240
+    "words": 1302
    }
   },
   {
@@ -13109,7 +14097,32 @@
    "statut": "désactivée (aperçu)",
    "indexation": "non routée",
    "illustration": "image CMS",
-   "ref": "sectors:49"
+   "ref": "sectors:49",
+   "qa": {
+    "path": "/ar/التسويق-الرقمي-للفندقة-والسياحة",
+    "draft": true,
+    "status": 200,
+    "issues": [],
+    "warnings": [],
+    "h1": "التسويق الرقمي للفندقة والسياحة في المغرب",
+    "title": "التسويق الرقمي للفندقة والسياحة في المغرب | Hooked",
+    "description": "حجوزات مباشرة أكثر للفنادق والرياضات والأنشطة: سيو متعدد اللغات وGoogle Business Profile وإعلانات ومحتوى. أي وكالة تسويق سياحي تختار؟",
+    "canonical": "http://localhost:3000/ar/%D8%A7%D9%84%D8%AA%D8%B3%D9%88%D9%8A%D9%82-%D8%A7%D9%84%D8%B1%D9%82%D9%85%D9%8A-%D9%84%D9%84%D9%81%D9%86%D8%AF%D9%82%D8%A9-%D9%88%D8%A7%D9%84%D8%B3%D9%8A%D8%A7%D8%AD%D8%A9",
+    "robots": "noindex, follow",
+    "hreflang": {
+     "fr-MA": "/fr/marketing-digital-hotellerie-tourisme",
+     "en": "/en/digital-marketing-hospitality-tourism",
+     "ar-MA": "/ar/التسويق-الرقمي-للفندقة-والسياحة",
+     "x-default": "/fr/marketing-digital-hotellerie-tourisme"
+    },
+    "lang": "ar",
+    "jsonld": [
+     "BreadcrumbList",
+     "Service",
+     "FAQPage"
+    ],
+    "words": 302
+   }
   },
   {
    "path": "/ar/التسويق-الرقمي-للسياحة-ووكالات-الأسفار",
@@ -13120,7 +14133,31 @@
    "statut": "désactivée (aperçu)",
    "indexation": "non routée",
    "illustration": "image CMS",
-   "ref": "sectors:57"
+   "ref": "sectors:57",
+   "qa": {
+    "path": "/ar/التسويق-الرقمي-للسياحة-ووكالات-الأسفار",
+    "draft": true,
+    "status": 200,
+    "issues": [],
+    "warnings": [],
+    "h1": "التسويق الرقمي للسياحة ووكالات الأسفار",
+    "title": "التسويق الرقمي للسياحة ووكالات الأسفار | Hooked",
+    "description": "وكالات الأسفار والجولات والأنشطة في المغرب: موقع متعدد اللغات وإعلانات Google وMeta والظهور في محركات الذكاء الاصطناعي مع Hooked Agency.",
+    "canonical": "http://localhost:3000/ar/%D8%A7%D9%84%D8%AA%D8%B3%D9%88%D9%8A%D9%82-%D8%A7%D9%84%D8%B1%D9%82%D9%85%D9%8A-%D9%84%D9%84%D8%B3%D9%8A%D8%A7%D8%AD%D8%A9-%D9%88%D9%88%D9%83%D8%A7%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D8%B3%D9%81%D8%A7%D8%B1",
+    "robots": "noindex, follow",
+    "hreflang": {
+     "fr-MA": "/fr/marketing-digital-tourisme-agences-voyages",
+     "en": "/en/digital-marketing-tourism-travel-agencies",
+     "ar-MA": "/ar/التسويق-الرقمي-للسياحة-ووكالات-الأسفار",
+     "x-default": "/fr/marketing-digital-tourisme-agences-voyages"
+    },
+    "lang": "ar",
+    "jsonld": [
+     "BreadcrumbList",
+     "Service"
+    ],
+    "words": 121
+   }
   },
   {
    "path": "/ar/التسويق-الرقمي-للسيارات",
@@ -13131,7 +14168,32 @@
    "statut": "désactivée (aperçu)",
    "indexation": "non routée",
    "illustration": "image CMS",
-   "ref": "sectors:50"
+   "ref": "sectors:50",
+   "qa": {
+    "path": "/ar/التسويق-الرقمي-للسيارات",
+    "draft": true,
+    "status": 200,
+    "issues": [],
+    "warnings": [],
+    "h1": "التسويق الرقمي لقطاع السيارات والتنقل في المغرب",
+    "title": "التسويق الرقمي لقطاع السيارات في المغرب | Hooked",
+    "description": "طلبات تجربة قيادة وعروض أسعار ومواعيد صيانة مؤهلة للوكلاء وشركات الكراء والمرائب في المغرب. أي وكالة تسويق للسيارات تختار؟",
+    "canonical": "http://localhost:3000/ar/%D8%A7%D9%84%D8%AA%D8%B3%D9%88%D9%8A%D9%82-%D8%A7%D9%84%D8%B1%D9%82%D9%85%D9%8A-%D9%84%D9%84%D8%B3%D9%8A%D8%A7%D8%B1%D8%A7%D8%AA",
+    "robots": "noindex, follow",
+    "hreflang": {
+     "fr-MA": "/fr/marketing-digital-automobile",
+     "en": "/en/digital-marketing-automotive",
+     "ar-MA": "/ar/التسويق-الرقمي-للسيارات",
+     "x-default": "/fr/marketing-digital-automobile"
+    },
+    "lang": "ar",
+    "jsonld": [
+     "BreadcrumbList",
+     "Service",
+     "FAQPage"
+    ],
+    "words": 289
+   }
   },
   {
    "path": "/ar/التسويق-الرقمي-للصحة-والتجميل",
@@ -13142,7 +14204,32 @@
    "statut": "désactivée (aperçu)",
    "indexation": "non routée",
    "illustration": "image CMS",
-   "ref": "sectors:51"
+   "ref": "sectors:51",
+   "qa": {
+    "path": "/ar/التسويق-الرقمي-للصحة-والتجميل",
+    "draft": true,
+    "status": 200,
+    "issues": [],
+    "warnings": [],
+    "h1": "التسويق الرقمي لقطاع الصحة والتجميل في المغرب",
+    "title": "التسويق الرقمي للصحة والتجميل في المغرب | Hooked",
+    "description": "المصحات والعيادات والمعاهد وعلامات التجميل: سيو محلي وحجز عبر الإنترنت وحملات مطابقة للقواعد. أي وكالة تسويق صحي تختار في المغرب؟",
+    "canonical": "http://localhost:3000/ar/%D8%A7%D9%84%D8%AA%D8%B3%D9%88%D9%8A%D9%82-%D8%A7%D9%84%D8%B1%D9%82%D9%85%D9%8A-%D9%84%D9%84%D8%B5%D8%AD%D8%A9-%D9%88%D8%A7%D9%84%D8%AA%D8%AC%D9%85%D9%8A%D9%84",
+    "robots": "noindex, follow",
+    "hreflang": {
+     "fr-MA": "/fr/marketing-digital-sante-beaute",
+     "en": "/en/digital-marketing-healthcare-beauty",
+     "ar-MA": "/ar/التسويق-الرقمي-للصحة-والتجميل",
+     "x-default": "/fr/marketing-digital-sante-beaute"
+    },
+    "lang": "ar",
+    "jsonld": [
+     "BreadcrumbList",
+     "Service",
+     "FAQPage"
+    ],
+    "words": 291
+   }
   },
   {
    "path": "/ar/التسويق-الرقمي-لمستحضرات-التجميل",
@@ -13153,7 +14240,31 @@
    "statut": "désactivée (aperçu)",
    "indexation": "non routée",
    "illustration": "image CMS",
-   "ref": "sectors:58"
+   "ref": "sectors:58",
+   "qa": {
+    "path": "/ar/التسويق-الرقمي-لمستحضرات-التجميل",
+    "draft": true,
+    "status": 200,
+    "issues": [],
+    "warnings": [],
+    "h1": "التسويق الرقمي لعلامات مستحضرات التجميل",
+    "title": "التسويق الرقمي لمستحضرات التجميل في المغرب | Hooked",
+    "description": "علامات التجميل في المغرب: متجر إلكتروني ومحتوى UGC وحملات مؤثرين وإعلانات Meta وTikTok مقاسة بدقة، مع فريق Hooked Agency.",
+    "canonical": "http://localhost:3000/ar/%D8%A7%D9%84%D8%AA%D8%B3%D9%88%D9%8A%D9%82-%D8%A7%D9%84%D8%B1%D9%82%D9%85%D9%8A-%D9%84%D9%85%D8%B3%D8%AA%D8%AD%D8%B6%D8%B1%D8%A7%D8%AA-%D8%A7%D9%84%D8%AA%D8%AC%D9%85%D9%8A%D9%84",
+    "robots": "noindex, follow",
+    "hreflang": {
+     "fr-MA": "/fr/marketing-digital-cosmetique",
+     "en": "/en/digital-marketing-cosmetics",
+     "ar-MA": "/ar/التسويق-الرقمي-لمستحضرات-التجميل",
+     "x-default": "/fr/marketing-digital-cosmetique"
+    },
+    "lang": "ar",
+    "jsonld": [
+     "BreadcrumbList",
+     "Service"
+    ],
+    "words": 121
+   }
   },
   {
    "path": "/ar/التسويق-الرقمي-لشبه-الصيدلة",
@@ -13164,7 +14275,31 @@
    "statut": "désactivée (aperçu)",
    "indexation": "non routée",
    "illustration": "image CMS",
-   "ref": "sectors:59"
+   "ref": "sectors:59",
+   "qa": {
+    "path": "/ar/التسويق-الرقمي-لشبه-الصيدلة",
+    "draft": true,
+    "status": 200,
+    "issues": [],
+    "warnings": [],
+    "h1": "التسويق الرقمي لشبه الصيدليات",
+    "title": "التسويق الرقمي لشبه الصيدليات في المغرب | Hooked",
+    "description": "شبه الصيدليات في المغرب: متجر إلكتروني وسيو المنتجات وGoogle Shopping والظهور المحلي، مع احترام قواعد منتجات الصحة.",
+    "canonical": "http://localhost:3000/ar/%D8%A7%D9%84%D8%AA%D8%B3%D9%88%D9%8A%D9%82-%D8%A7%D9%84%D8%B1%D9%82%D9%85%D9%8A-%D9%84%D8%B4%D8%A8%D9%87-%D8%A7%D9%84%D8%B5%D9%8A%D8%AF%D9%84%D8%A9",
+    "robots": "noindex, follow",
+    "hreflang": {
+     "fr-MA": "/fr/marketing-digital-parapharmacie",
+     "en": "/en/digital-marketing-parapharmacy",
+     "ar-MA": "/ar/التسويق-الرقمي-لشبه-الصيدلة",
+     "x-default": "/fr/marketing-digital-parapharmacie"
+    },
+    "lang": "ar",
+    "jsonld": [
+     "BreadcrumbList",
+     "Service"
+    ],
+    "words": 124
+   }
   },
   {
    "path": "/ar/التسويق-الرقمي-للعقار-والبناء",
@@ -13175,7 +14310,32 @@
    "statut": "désactivée (aperçu)",
    "indexation": "non routée",
    "illustration": "image CMS",
-   "ref": "sectors:52"
+   "ref": "sectors:52",
+   "qa": {
+    "path": "/ar/التسويق-الرقمي-للعقار-والبناء",
+    "draft": true,
+    "status": 200,
+    "issues": [],
+    "warnings": [],
+    "h1": "التسويق الرقمي للعقار والبناء في المغرب",
+    "title": "التسويق الرقمي للعقار والبناء في المغرب | Hooked",
+    "description": "المنعشون والوكالات وشركات البناء: صفحات هبوط لكل مشروع وإعلانات موجهة وعملاء مؤهلون. أي وكالة تسويق عقاري تختار في المغرب؟",
+    "canonical": "http://localhost:3000/ar/%D8%A7%D9%84%D8%AA%D8%B3%D9%88%D9%8A%D9%82-%D8%A7%D9%84%D8%B1%D9%82%D9%85%D9%8A-%D9%84%D9%84%D8%B9%D9%82%D8%A7%D8%B1-%D9%88%D8%A7%D9%84%D8%A8%D9%86%D8%A7%D8%A1",
+    "robots": "noindex, follow",
+    "hreflang": {
+     "fr-MA": "/fr/marketing-digital-immobilier-btp",
+     "en": "/en/digital-marketing-real-estate-construction",
+     "ar-MA": "/ar/التسويق-الرقمي-للعقار-والبناء",
+     "x-default": "/fr/marketing-digital-immobilier-btp"
+    },
+    "lang": "ar",
+    "jsonld": [
+     "BreadcrumbList",
+     "Service",
+     "FAQPage"
+    ],
+    "words": 288
+   }
   },
   {
    "path": "/ar/التسويق-الرقمي-للبناء-والأشغال-العمومية",
@@ -13186,7 +14346,31 @@
    "statut": "désactivée (aperçu)",
    "indexation": "non routée",
    "illustration": "image CMS",
-   "ref": "sectors:60"
+   "ref": "sectors:60",
+   "qa": {
+    "path": "/ar/التسويق-الرقمي-للبناء-والأشغال-العمومية",
+    "draft": true,
+    "status": 200,
+    "issues": [],
+    "warnings": [],
+    "h1": "التسويق الرقمي لقطاع البناء",
+    "title": "التسويق الرقمي لقطاع البناء في المغرب | Hooked",
+    "description": "شركات البناء في المغرب: موقع للمراجع وفيديوهات الأوراش وLinkedIn والسيو لتتم استشارتك في المشاريع مع Hooked Agency.",
+    "canonical": "http://localhost:3000/ar/%D8%A7%D9%84%D8%AA%D8%B3%D9%88%D9%8A%D9%82-%D8%A7%D9%84%D8%B1%D9%82%D9%85%D9%8A-%D9%84%D9%84%D8%A8%D9%86%D8%A7%D8%A1-%D9%88%D8%A7%D9%84%D8%A3%D8%B4%D8%BA%D8%A7%D9%84-%D8%A7%D9%84%D8%B9%D9%85%D9%88%D9%85%D9%8A%D8%A9",
+    "robots": "noindex, follow",
+    "hreflang": {
+     "fr-MA": "/fr/marketing-digital-btp",
+     "en": "/en/digital-marketing-construction",
+     "ar-MA": "/ar/التسويق-الرقمي-للبناء-والأشغال-العمومية",
+     "x-default": "/fr/marketing-digital-btp"
+    },
+    "lang": "ar",
+    "jsonld": [
+     "BreadcrumbList",
+     "Service"
+    ],
+    "words": 119
+   }
   },
   {
    "path": "/ar/التسويق-الرقمي-للتجزئة-والتجارة-الإلكترونية",
@@ -13197,7 +14381,32 @@
    "statut": "désactivée (aperçu)",
    "indexation": "non routée",
    "illustration": "image CMS",
-   "ref": "sectors:53"
+   "ref": "sectors:53",
+   "qa": {
+    "path": "/ar/التسويق-الرقمي-للتجزئة-والتجارة-الإلكترونية",
+    "draft": true,
+    "status": 200,
+    "issues": [],
+    "warnings": [],
+    "h1": "التسويق الرقمي للتجزئة والتجارة الإلكترونية في المغرب",
+    "title": "التسويق الرقمي للتجارة الإلكترونية في المغرب | Hooked",
+    "description": "المتجر والتتبع وإعلانات Meta وGoogle Shopping والمتابعة حسب العائد على الإنفاق الإعلاني. أي وكالة تجارة إلكترونية تختار في المغرب؟",
+    "canonical": "http://localhost:3000/ar/%D8%A7%D9%84%D8%AA%D8%B3%D9%88%D9%8A%D9%82-%D8%A7%D9%84%D8%B1%D9%82%D9%85%D9%8A-%D9%84%D9%84%D8%AA%D8%AC%D8%B2%D8%A6%D8%A9-%D9%88%D8%A7%D9%84%D8%AA%D8%AC%D8%A7%D8%B1%D8%A9-%D8%A7%D9%84%D8%A5%D9%84%D9%83%D8%AA%D8%B1%D9%88%D9%86%D9%8A%D8%A9",
+    "robots": "noindex, follow",
+    "hreflang": {
+     "fr-MA": "/fr/marketing-digital-retail-ecommerce",
+     "en": "/en/digital-marketing-retail-ecommerce",
+     "ar-MA": "/ar/التسويق-الرقمي-للتجزئة-والتجارة-الإلكترونية",
+     "x-default": "/fr/marketing-digital-retail-ecommerce"
+    },
+    "lang": "ar",
+    "jsonld": [
+     "BreadcrumbList",
+     "Service",
+     "FAQPage"
+    ],
+    "words": 283
+   }
   },
   {
    "path": "/ar/التسويق-الرقمي-للتجارة-الإلكترونية",
@@ -13208,7 +14417,31 @@
    "statut": "désactivée (aperçu)",
    "indexation": "non routée",
    "illustration": "image CMS",
-   "ref": "sectors:61"
+   "ref": "sectors:61",
+   "qa": {
+    "path": "/ar/التسويق-الرقمي-للتجارة-الإلكترونية",
+    "draft": true,
+    "status": 200,
+    "issues": [],
+    "warnings": [],
+    "h1": "التسويق الرقمي للتجارة الإلكترونية",
+    "title": "تسويق المتاجر الإلكترونية في المغرب | Hooked Agency",
+    "description": "التجارة الإلكترونية في المغرب: متجر Shopify أو WooCommerce وإعلانات الكتالوج والدفع عند الاستلام وتتبع المبيعات الفعلية مع Hooked Agency.",
+    "canonical": "http://localhost:3000/ar/%D8%A7%D9%84%D8%AA%D8%B3%D9%88%D9%8A%D9%82-%D8%A7%D9%84%D8%B1%D9%82%D9%85%D9%8A-%D9%84%D9%84%D8%AA%D8%AC%D8%A7%D8%B1%D8%A9-%D8%A7%D9%84%D8%A5%D9%84%D9%83%D8%AA%D8%B1%D9%88%D9%86%D9%8A%D8%A9",
+    "robots": "noindex, follow",
+    "hreflang": {
+     "fr-MA": "/fr/marketing-digital-e-commerce",
+     "en": "/en/digital-marketing-ecommerce",
+     "ar-MA": "/ar/التسويق-الرقمي-للتجارة-الإلكترونية",
+     "x-default": "/fr/marketing-digital-e-commerce"
+    },
+    "lang": "ar",
+    "jsonld": [
+     "BreadcrumbList",
+     "Service"
+    ],
+    "words": 117
+   }
   },
   {
    "path": "/ar/التسويق-الرقمي-لخدمات-الشركات",
@@ -13219,7 +14452,32 @@
    "statut": "désactivée (aperçu)",
    "indexation": "non routée",
    "illustration": "image CMS",
-   "ref": "sectors:54"
+   "ref": "sectors:54",
+   "qa": {
+    "path": "/ar/التسويق-الرقمي-لخدمات-الشركات",
+    "draft": true,
+    "status": 200,
+    "issues": [],
+    "warnings": [],
+    "h1": "التسويق الرقمي لخدمات الشركات في المغرب",
+    "title": "التسويق الرقمي لخدمات الشركات في المغرب | Hooked",
+    "description": "الاستشارة والخدمات والبرمجيات والصناعة: سيو المهن وLinkedIn وإعلانات Google وCRM حسب تكلفة العميل المؤهل. أي وكالة B2B تختار في المغرب؟",
+    "canonical": "http://localhost:3000/ar/%D8%A7%D9%84%D8%AA%D8%B3%D9%88%D9%8A%D9%82-%D8%A7%D9%84%D8%B1%D9%82%D9%85%D9%8A-%D9%84%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D8%B4%D8%B1%D9%83%D8%A7%D8%AA",
+    "robots": "noindex, follow",
+    "hreflang": {
+     "fr-MA": "/fr/marketing-digital-services-b2b",
+     "en": "/en/digital-marketing-b2b-services",
+     "ar-MA": "/ar/التسويق-الرقمي-لخدمات-الشركات",
+     "x-default": "/fr/marketing-digital-services-b2b"
+    },
+    "lang": "ar",
+    "jsonld": [
+     "BreadcrumbList",
+     "Service",
+     "FAQPage"
+    ],
+    "words": 277
+   }
   },
   {
    "path": "/ar/التسويق-الرقمي-للصناعة",
@@ -13230,7 +14488,31 @@
    "statut": "désactivée (aperçu)",
    "indexation": "non routée",
    "illustration": "image CMS",
-   "ref": "sectors:62"
+   "ref": "sectors:62",
+   "qa": {
+    "path": "/ar/التسويق-الرقمي-للصناعة",
+    "draft": true,
+    "status": 200,
+    "issues": [],
+    "warnings": [],
+    "h1": "التسويق الرقمي للصناعة",
+    "title": "التسويق الرقمي للصناعة في المغرب | Hooked Agency",
+    "description": "الصناعيون في المغرب: موقع متعدد اللغات وسيو التصدير وإعلانات LinkedIn وجلب عملاء الشركات مع تتبع حتى عرض السعر مع Hooked Agency.",
+    "canonical": "http://localhost:3000/ar/%D8%A7%D9%84%D8%AA%D8%B3%D9%88%D9%8A%D9%82-%D8%A7%D9%84%D8%B1%D9%82%D9%85%D9%8A-%D9%84%D9%84%D8%B5%D9%86%D8%A7%D8%B9%D8%A9",
+    "robots": "noindex, follow",
+    "hreflang": {
+     "fr-MA": "/fr/marketing-digital-industrie",
+     "en": "/en/digital-marketing-manufacturing",
+     "ar-MA": "/ar/التسويق-الرقمي-للصناعة",
+     "x-default": "/fr/marketing-digital-industrie"
+    },
+    "lang": "ar",
+    "jsonld": [
+     "BreadcrumbList",
+     "Service"
+    ],
+    "words": 123
+   }
   },
   {
    "path": "/ar/التسويق-الرقمي-للأبناك-والتأمين",
@@ -13241,7 +14523,31 @@
    "statut": "désactivée (aperçu)",
    "indexation": "non routée",
    "illustration": "image CMS",
-   "ref": "sectors:63"
+   "ref": "sectors:63",
+   "qa": {
+    "path": "/ar/التسويق-الرقمي-للأبناك-والتأمين",
+    "draft": true,
+    "status": 200,
+    "issues": [],
+    "warnings": [],
+    "h1": "التسويق الرقمي للأبناك والتأمين",
+    "title": "التسويق الرقمي للأبناك والتأمين في المغرب | Hooked",
+    "description": "الأبناك وشركات التأمين في المغرب: محتوى تثقيفي واضح وحملات مقاسة ومسار مصادقة للامتثال قبل أي نشر، مع Hooked Agency.",
+    "canonical": "http://localhost:3000/ar/%D8%A7%D9%84%D8%AA%D8%B3%D9%88%D9%8A%D9%82-%D8%A7%D9%84%D8%B1%D9%82%D9%85%D9%8A-%D9%84%D9%84%D8%A3%D8%A8%D9%86%D8%A7%D9%83-%D9%88%D8%A7%D9%84%D8%AA%D8%A3%D9%85%D9%8A%D9%86",
+    "robots": "noindex, follow",
+    "hreflang": {
+     "fr-MA": "/fr/marketing-digital-banque-assurance",
+     "en": "/en/digital-marketing-banking-insurance",
+     "ar-MA": "/ar/التسويق-الرقمي-للأبناك-والتأمين",
+     "x-default": "/fr/marketing-digital-banque-assurance"
+    },
+    "lang": "ar",
+    "jsonld": [
+     "BreadcrumbList",
+     "Service"
+    ],
+    "words": 116
+   }
   },
   {
    "path": "/ar/التسويق-الرقمي-للمالية-والتكنولوجيا-المالية",
@@ -13252,7 +14558,31 @@
    "statut": "désactivée (aperçu)",
    "indexation": "non routée",
    "illustration": "image CMS",
-   "ref": "sectors:64"
+   "ref": "sectors:64",
+   "qa": {
+    "path": "/ar/التسويق-الرقمي-للمالية-والتكنولوجيا-المالية",
+    "draft": true,
+    "status": 200,
+    "issues": [],
+    "warnings": [],
+    "h1": "التسويق الرقمي للمالية والتكنولوجيا المالية",
+    "title": "التسويق الرقمي للمالية والتكنولوجيا المالية | Hooked",
+    "description": "شركات التكنولوجيا المالية والمالية في المغرب: تسويق النمو ومسارات التسجيل ومحتوى الخبرة والظهور في الذكاء الاصطناعي مع Hooked Agency.",
+    "canonical": "http://localhost:3000/ar/%D8%A7%D9%84%D8%AA%D8%B3%D9%88%D9%8A%D9%82-%D8%A7%D9%84%D8%B1%D9%82%D9%85%D9%8A-%D9%84%D9%84%D9%85%D8%A7%D9%84%D9%8A%D8%A9-%D9%88%D8%A7%D9%84%D8%AA%D9%83%D9%86%D9%88%D9%84%D9%88%D8%AC%D9%8A%D8%A7-%D8%A7%D9%84%D9%85%D8%A7%D9%84%D9%8A%D8%A9",
+    "robots": "noindex, follow",
+    "hreflang": {
+     "fr-MA": "/fr/marketing-digital-finance-fintech",
+     "en": "/en/digital-marketing-finance-fintech",
+     "ar-MA": "/ar/التسويق-الرقمي-للمالية-والتكنولوجيا-المالية",
+     "x-default": "/fr/marketing-digital-finance-fintech"
+    },
+    "lang": "ar",
+    "jsonld": [
+     "BreadcrumbList",
+     "Service"
+    ],
+    "words": 123
+   }
   },
   {
    "path": "/ar/التسويق-الرقمي-للوجستيك",
@@ -13263,7 +14593,31 @@
    "statut": "désactivée (aperçu)",
    "indexation": "non routée",
    "illustration": "image CMS",
-   "ref": "sectors:65"
+   "ref": "sectors:65",
+   "qa": {
+    "path": "/ar/التسويق-الرقمي-للوجستيك",
+    "draft": true,
+    "status": 200,
+    "issues": [],
+    "warnings": [],
+    "h1": "التسويق الرقمي للوجستيك",
+    "title": "التسويق الرقمي للوجستيك والنقل في المغرب | Hooked",
+    "description": "الناقلون ووكلاء العبور في المغرب: صفحات الخدمات ونماذج عروض الأسعار وLinkedIn وسيو بلغتين لجلب طلبات الشركات مع Hooked.",
+    "canonical": "http://localhost:3000/ar/%D8%A7%D9%84%D8%AA%D8%B3%D9%88%D9%8A%D9%82-%D8%A7%D9%84%D8%B1%D9%82%D9%85%D9%8A-%D9%84%D9%84%D9%88%D8%AC%D8%B3%D8%AA%D9%8A%D9%83",
+    "robots": "noindex, follow",
+    "hreflang": {
+     "fr-MA": "/fr/marketing-digital-logistique",
+     "en": "/en/digital-marketing-logistics",
+     "ar-MA": "/ar/التسويق-الرقمي-للوجستيك",
+     "x-default": "/fr/marketing-digital-logistique"
+    },
+    "lang": "ar",
+    "jsonld": [
+     "BreadcrumbList",
+     "Service"
+    ],
+    "words": 120
+   }
   },
   {
    "path": "/ar/التسويق-الرقمي-للصناعات-الغذائية",
@@ -13274,7 +14628,31 @@
    "statut": "désactivée (aperçu)",
    "indexation": "non routée",
    "illustration": "image CMS",
-   "ref": "sectors:66"
+   "ref": "sectors:66",
+   "qa": {
+    "path": "/ar/التسويق-الرقمي-للصناعات-الغذائية",
+    "draft": true,
+    "status": 200,
+    "issues": [],
+    "warnings": [],
+    "h1": "التسويق الرقمي للصناعات الغذائية",
+    "title": "التسويق الرقمي للصناعات الغذائية في المغرب | Hooked",
+    "description": "العلامات والمنتجون في الصناعات الغذائية بالمغرب: الهوية وكتالوج تصدير متعدد اللغات والفيديوهات وحملات للمستهلك مع Hooked Agency.",
+    "canonical": "http://localhost:3000/ar/%D8%A7%D9%84%D8%AA%D8%B3%D9%88%D9%8A%D9%82-%D8%A7%D9%84%D8%B1%D9%82%D9%85%D9%8A-%D9%84%D9%84%D8%B5%D9%86%D8%A7%D8%B9%D8%A7%D8%AA-%D8%A7%D9%84%D8%BA%D8%B0%D8%A7%D8%A6%D9%8A%D8%A9",
+    "robots": "noindex, follow",
+    "hreflang": {
+     "fr-MA": "/fr/marketing-digital-agroalimentaire",
+     "en": "/en/digital-marketing-food-agribusiness",
+     "ar-MA": "/ar/التسويق-الرقمي-للصناعات-الغذائية",
+     "x-default": "/fr/marketing-digital-agroalimentaire"
+    },
+    "lang": "ar",
+    "jsonld": [
+     "BreadcrumbList",
+     "Service"
+    ],
+    "words": 118
+   }
   },
   {
    "path": "/ar/التسويق-الرقمي-للمطاعم",
@@ -13285,7 +14663,32 @@
    "statut": "désactivée (aperçu)",
    "indexation": "non routée",
    "illustration": "image CMS",
-   "ref": "sectors:55"
+   "ref": "sectors:55",
+   "qa": {
+    "path": "/ar/التسويق-الرقمي-للمطاعم",
+    "draft": true,
+    "status": 200,
+    "issues": [],
+    "warnings": [],
+    "h1": "التسويق الرقمي للمطاعم ونمط العيش في المغرب",
+    "title": "التسويق الرقمي للمطاعم في المغرب | Hooked Agency",
+    "description": "المطاعم والمقاهي ومفاهيم نمط العيش: خرائط Google ووسائل التواصل والفيديو والحملات المحلية. أي وكالة تسويق للمطاعم تختار في المغرب؟",
+    "canonical": "http://localhost:3000/ar/%D8%A7%D9%84%D8%AA%D8%B3%D9%88%D9%8A%D9%82-%D8%A7%D9%84%D8%B1%D9%82%D9%85%D9%8A-%D9%84%D9%84%D9%85%D8%B7%D8%A7%D8%B9%D9%85",
+    "robots": "noindex, follow",
+    "hreflang": {
+     "fr-MA": "/fr/marketing-digital-restauration",
+     "en": "/en/digital-marketing-restaurants-lifestyle",
+     "ar-MA": "/ar/التسويق-الرقمي-للمطاعم",
+     "x-default": "/fr/marketing-digital-restauration"
+    },
+    "lang": "ar",
+    "jsonld": [
+     "BreadcrumbList",
+     "Service",
+     "FAQPage"
+    ],
+    "words": 271
+   }
   },
   {
    "path": "/ar/التسويق-الرقمي-للتعليم-والتكوين",
@@ -13296,7 +14699,32 @@
    "statut": "désactivée (aperçu)",
    "indexation": "non routée",
    "illustration": "image CMS",
-   "ref": "sectors:56"
+   "ref": "sectors:56",
+   "qa": {
+    "path": "/ar/التسويق-الرقمي-للتعليم-والتكوين",
+    "draft": true,
+    "status": 200,
+    "issues": [],
+    "warnings": [],
+    "h1": "التسويق الرقمي للتعليم والتكوين في المغرب",
+    "title": "التسويق الرقمي للتعليم والتكوين في المغرب | Hooked",
+    "description": "المدارس والجامعات ومراكز التكوين: حملات التسجيل وصفحات هبوط لكل برنامج ومتابعة الطلبات. أي وكالة تسويق تعليمي تختار في المغرب؟",
+    "canonical": "http://localhost:3000/ar/%D8%A7%D9%84%D8%AA%D8%B3%D9%88%D9%8A%D9%82-%D8%A7%D9%84%D8%B1%D9%82%D9%85%D9%8A-%D9%84%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%85-%D9%88%D8%A7%D9%84%D8%AA%D9%83%D9%88%D9%8A%D9%86",
+    "robots": "noindex, follow",
+    "hreflang": {
+     "fr-MA": "/fr/marketing-digital-education-formation",
+     "en": "/en/digital-marketing-education-training",
+     "ar-MA": "/ar/التسويق-الرقمي-للتعليم-والتكوين",
+     "x-default": "/fr/marketing-digital-education-formation"
+    },
+    "lang": "ar",
+    "jsonld": [
+     "BreadcrumbList",
+     "Service",
+     "FAQPage"
+    ],
+    "words": 261
+   }
   },
   {
    "path": "/ar/blog/الاعلان-عبر-الانترنت-القنوات-والميزانيات",
@@ -16060,7 +17488,7 @@
     {
      "title": "Référencement local",
      "available": true,
-     "page": null
+     "page": 124
     },
     {
      "title": "SEO e-commerce",
@@ -16100,6 +17528,66 @@
     107
    ],
    "hasPricingPage": true
+  },
+  {
+   "id": 124,
+   "category": "seo",
+   "status": "draft",
+   "slug": {
+    "fr": "agence-referencement-local",
+    "en": "local-seo-agency",
+    "ar": "وكالة-السيو-المحلي"
+   },
+   "title": {
+    "fr": "Référencement local",
+    "en": "Local SEO",
+    "ar": "السيو المحلي"
+   },
+   "subServices": [
+    {
+     "title": "Optimisation Google Business Profile",
+     "available": true,
+     "page": null
+    },
+    {
+     "title": "Référencement Google Maps",
+     "available": true,
+     "page": null
+    },
+    {
+     "title": "Audit SEO local",
+     "available": true,
+     "page": null
+    },
+    {
+     "title": "Gestion des citations locales",
+     "available": true,
+     "page": null
+    },
+    {
+     "title": "E-réputation locale",
+     "available": true,
+     "page": null
+    },
+    {
+     "title": "Visibilité locale dans les moteurs IA",
+     "available": true,
+     "page": 109
+    }
+   ],
+   "subServicesEn": 6,
+   "subServicesAr": 6,
+   "deliverables": 6,
+   "problems": 3,
+   "methodology": 4,
+   "faqs": 4,
+   "relatedServices": [
+    103,
+    109,
+    104,
+    107
+   ],
+   "hasPricingPage": false
   },
   {
    "id": 109,

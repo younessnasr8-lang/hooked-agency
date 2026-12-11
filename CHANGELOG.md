@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.14.0 — 2026-12-11 (vérification avant staging)
+- **Référencement local** (services/124, brouillon FR/EN/AR) : 6 sous-services avec mot-clé et intention, 7 illustrations,
+  477 mots-clés réaffectés (`scripts/remap-keywords-local-seo.sql`), sous-service du SEO relié ; analyse des chevauchements.
+- **Test complet de Hooked OS** (page fictive, base jetable, 42 captures) et corrections :
+  enregistrement automatique des champs remplis par l'assistant ; assistant adapté au Page Builder (H1/intro du Hero,
+  meta ≥ 110 car., mots-clés par racines) ; audit des textes d'exemple du modèle dans les 3 langues ; champ « Services liés »
+  et recalcul automatique du maillage après publication (`LINKS_AUTO_REBUILD`) ; redirections 301 fiables avec
+  enregistrement automatique et restauration de version (boucles et chaînes).
+- **Traduction** : fournisseurs LibreTranslate (défaut) / DeepL / Anthropic (optionnels, payants, désactivés), glossaire
+  protégé, traduction des sections du Page Builder, script d'évaluation chrF `scripts/translation/evaluate.ts`.
+- **VPS** : `deploy/compose.shared.yml` (LibreTranslate, Valkey, Uptime Kuma), worker optionnel, réglages PostgreSQL,
+  sauvegardes externes chiffrées, surveillance, contrôle des séquences, test de charge k6 contrôlé.
+- QA : 447 pages, 0 erreur ; 528 URL. Rapport : `reports/RAPPORT-VERIFICATION-2026-12-11.md`. Aucune publication, aucun déploiement.
+
 ## 0.13.0 — 2026-12-10 (finalisation avant hébergement)
 - **Sous-services** : 49 nouveaux blocs FR/EN/AR pour les 9 services qui n'en avaient pas (brouillon) ; champs CMS
   `keyword` (FR/EN/AR) et `intent` sur les 125 sous-services, sans doublon par langue. Migration

@@ -126,3 +126,56 @@ Si une migration de base a été appliquée par la version fautive : restaurer l
   --load-only fr,en,ar`), puis `LIBRETRANSLATE_URL=http://127.0.0.1:5000`. Prévoir 2–4 Go de RAM.
 - Régénérer les illustrations : `npx tsx scripts/illustrations/run.ts --force` (≈ 7 min, reliées en brouillon).
 - Migration à appliquer : `20261210_215752_subservice_keyword_intent`.
+
+## Configuration complète du VPS (v0.14.0 — préparée, rien n'est installé)
+
+Ordre d'installation sur un VPS **Ubuntu 24.04** (recommandé : 6–8 vCPU, 16 Go RAM, 200 Go NVMe) :
+
+| # | Élément | Mise en place | Fichier |
+| --- | --- | --- | --- |
+| 1 | Système, Docker, Nginx, certbot, fail2ban, mises à jour automatiques | `setup-vps.sh` étapes 1–3 (installe seulement ce qui manque) | `deploy/setup-vps.sh` |
+| 2 | Pare-feu | UFW : OpenSSH + Nginx ; activé seulement avec `ENABLE_UFW=1` après `ss -tlnp` ; **en plus**, pare-feu du panneau Hostinger (22, 80, 443 uniquement) | idem |
+| 3 | Application Next.js + Payload CMS | Docker Compose, un projet par environnement, port local 3010 / 3020 | `docker-compose.yml` |
+| 4 | PostgreSQL 16 | conteneur sans port public ; réglages mémoire pour un VPS partagé ; `fsync` activé | idem |
+| 5 | Worker (tâches planifiées) | par défaut dans l'application ; option : `APP_JOBS_AUTORUN=false` + `--profile worker` | idem |
+| 6 | LibreTranslate (FR/EN/AR) | **un seul exemplaire partagé** : `docker compose -p hooked-shared -f deploy/compose.shared.yml --profile translation up -d` puis `LIBRETRANSLATE_URL=http://host.docker.internal:5000` dans `.env.production` | `deploy/compose.shared.yml` |
+| 7 | Valkey (compatible Redis) | optionnel, `--profile cache` — voir ci-dessous | idem |
+| 8 | Reverse proxy + SSL | vhost Nginx dédié + Let's Encrypt (renouvellement automatique) | `setup-vps.sh` étape 8 |
+| 9 | Staging privé et non indexé | mot de passe Nginx + `X-Robots-Tag: noindex, nofollow` + `SITE_INDEXABLE=false` + `robots.txt Disallow: /` | idem |
+| 10 | Sauvegardes | locales quotidiennes 14 j (`hooked-backup`) + **externes chiffrées** 30 j (`hooked-backup-offsite`, rclone crypt) | `deploy/backup.sh`, `deploy/backup-offsite.sh` |
+| 11 | Surveillance | `hooked-monitor` toutes les 5 min (healthz, conteneurs, disque, mémoire, sauvegardes, séquences PostgreSQL, certificat) + sonde externe gratuite (UptimeRobot) ; Uptime Kuma optionnel par tunnel SSH | `deploy/monitor.sh` |
+| 12 | Test de charge contrôlé | après installation du staging et validation du périmètre | `deploy/load-test/` |
+
+### LibreTranslate
+- Modèles disponibles (index Argos vérifié le 11/12/2026) : FR↔EN et AR↔EN. **Pas de modèle direct FR↔AR** : l'arabe
+  passe par l'anglais (FR → EN → AR), ce qui dégrade surtout l'arabe. Les modèles n'ont pas pu être téléchargés depuis
+  l'environnement de développement (site argos-net.com bloqué) : le test de qualité se fait sur le VPS.
+- Ressources : 2–4 Go de RAM (`LT_MEM_LIMIT=4g`), 2 vCPU, ~1 Go disque pour les modèles ; premier démarrage 5–10 min.
+- Vérification : `curl -s 127.0.0.1:5000/languages` doit lister `fr`, `en`, `ar`.
+- Qualité : `LIBRETRANSLATE_URL=http://127.0.0.1:5000 npx tsx scripts/translation/evaluate.ts --n=30` → `reports/translation-eval.md`
+  (score chrF contre nos traductions humaines + 10 exemples côte à côte pour relecture).
+- Glossaire protégé (jamais traduit) : Hooked Agency, Google Ads, Google Business Profile, SEO, GEO… (+ `TRANSLATION_GLOSSARY`).
+- **Alternative IA optionnelle** si la qualité est insuffisante (surtout en arabe) : `TRANSLATION_PROVIDER=deepl` (`DEEPL_API_KEY`)
+  ou `TRANSLATION_PROVIDER=anthropic` (`ANTHROPIC_API_KEY`, `ANTHROPIC_MODEL`). **Services payants : à activer seulement
+  après autorisation de dépense.** Le même script d'évaluation compare les moteurs. Toute traduction reste un brouillon « à relire ».
+
+### Valkey (Redis) : pourquoi optionnel
+L'application n'en a pas besoin aujourd'hui : la file de tâches est dans PostgreSQL (Payload Jobs), le cache ISR de Next.js
+est sur disque (une seule instance par environnement), les limites de débit sont dans Nginx. Valkey devient utile si l'on
+lance **plusieurs instances** de l'application (cache ISR partagé), ou des tâches lourdes en file (synchronisations GSC/Bing
+massives, suivi GEO). Le service est prêt (`--profile cache`, mot de passe `VALKEY_PASSWORD`, 256 Mo, sans persistance),
+mais il n'est pas branché : l'activer sans usage ajouterait un service à maintenir sans bénéfice.
+
+### Test de charge contrôlé (après installation du staging et validation du périmètre)
+```bash
+BASE_URL=https://staging.hookeddigitalagency.com STAGING_USER=hooked STAGING_PASS='…' bash deploy/load-test/run.sh
+```
+k6 en conteneur, pages lues dans le sitemap (200 max.), paliers 5 → 20 → 50 utilisateurs simultanés, ≈ 10 min,
+arrêt automatique au-delà de 1 % d'erreurs, confirmation « LANCER » obligatoire, refus de toute autre cible que le staging.
+Seuils : p95 < 800 ms sur les pages, p95 < 300 ms sur les fichiers statiques. Relevé CPU / mémoire des conteneurs pendant le test.
+Le test n'a pas été lancé : il attend votre accord (l'outil avait été refusé par la politique de sécurité de l'environnement de développement).
+
+### Points de contrôle après un incident
+- `psql -f scripts/check-sequences.sql` (lecture seule) : aucune ligne attendue. Une séquence en retard bloque les
+  enregistrements (« Value must be unique ») ; constaté sur une base de test après un arrêt brutal, corrigé par `setval`.
+- `LINKS_AUTO_REBUILD=off` désactive la reconstruction automatique du maillage après publication (bouton manuel conservé).

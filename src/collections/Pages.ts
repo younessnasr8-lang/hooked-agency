@@ -201,6 +201,18 @@ export const Pages: CollectionConfig = {
       },
     },
     {
+      name: 'relatedServices',
+      type: 'relationship',
+      relationTo: 'services',
+      hasMany: true,
+      label: 'Services liés (maillage automatique)',
+      admin: {
+        position: 'sidebar',
+        description:
+          'La page reçoit un lien depuis chacun de ces services et pointe vers eux. Les liens sont recalculés à chaque publication.',
+      },
+    },
+    {
       type: 'collapsible',
       label: 'SEO technique',
       admin: { initCollapsed: true },

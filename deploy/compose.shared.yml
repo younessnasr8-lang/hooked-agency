@@ -1,0 +1,65 @@
+# Services partagés Hooked (staging + production) — un seul exemplaire par VPS, n'écoutent que sur 127.0.0.1.
+# Lancer : docker compose -p hooked-shared -f deploy/compose.shared.yml --profile translation up -d
+# Profils (chacun optionnel) :
+#   translation : LibreTranslate FR/EN/AR (gratuit, auto-hébergé) — 2 à 4 Go de RAM, modèles téléchargés au 1er démarrage
+#   cache       : Valkey (compatible Redis) — NON utilisé par l'application aujourd'hui (voir DEPLOYMENT.md « Valkey »)
+#   monitoring  : Uptime Kuma — supervision interne, consultée par tunnel SSH (jamais exposée publiquement)
+# Les applications joignent ces services via host.docker.internal (extra_hosts: host-gateway dans docker-compose.yml).
+
+services:
+  libretranslate:
+    profiles: [translation]
+    # Épingler une version précise après le premier test (docker image inspect → RepoDigests).
+    image: ${LT_IMAGE:-libretranslate/libretranslate:latest}
+    restart: unless-stopped
+    environment:
+      LT_LOAD_ONLY: fr,en,ar # seules les paires FR↔EN et EN↔AR sont chargées (pas de modèle direct FR↔AR : pivot par l'anglais)
+      LT_UPDATE_MODELS: 'false'
+      LT_DISABLE_WEB_UI: 'true'
+      LT_THREADS: ${LT_THREADS:-2}
+      LT_REQ_LIMIT: ${LT_REQ_LIMIT:-0}
+      LT_CHAR_LIMIT: ${LT_CHAR_LIMIT:-20000}
+      LT_API_KEYS: ${LT_API_KEYS:-false} # si true : clés gérées par ltmanage ; inutile tant que le port reste local
+    ports:
+      - '127.0.0.1:5000:5000'
+    volumes:
+      - lt-models:/home/libretranslate/.local
+    mem_limit: ${LT_MEM_LIMIT:-4g}
+    cpus: ${LT_CPUS:-2}
+    healthcheck:
+      test: ['CMD-SHELL', 'python3 -c "import urllib.request;urllib.request.urlopen(\"http://127.0.0.1:5000/languages\")"']
+      interval: 30s
+      timeout: 10s
+      start_period: 300s # premier démarrage : téléchargement des modèles (~300–600 Mo)
+      retries: 5
+    logging:
+      driver: json-file
+      options: { max-size: '10m', max-file: '3' }
+
+  valkey:
+    profiles: [cache]
+    image: valkey/valkey:8-alpine
+    restart: unless-stopped
+    command: ['valkey-server', '--maxmemory', '256mb', '--maxmemory-policy', 'allkeys-lru', '--save', '', '--appendonly', 'no', '--requirepass', '${VALKEY_PASSWORD:?VALKEY_PASSWORD requis}']
+    ports:
+      - '127.0.0.1:6379:6379'
+    mem_limit: 384m
+    healthcheck:
+      test: ['CMD-SHELL', 'valkey-cli -a "$$VALKEY_PASSWORD" ping | grep -q PONG']
+      interval: 30s
+    environment:
+      VALKEY_PASSWORD: ${VALKEY_PASSWORD}
+
+  uptime-kuma:
+    profiles: [monitoring]
+    image: louislam/uptime-kuma:1
+    restart: unless-stopped
+    ports:
+      - '127.0.0.1:3901:3001' # accès : ssh -L 3901:127.0.0.1:3901 deploy@VPS puis http://localhost:3901
+    volumes:
+      - kuma:/app/data
+    mem_limit: 256m
+
+volumes:
+  lt-models:
+  kuma:

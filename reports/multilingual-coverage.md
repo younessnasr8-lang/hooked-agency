@@ -1,6 +1,6 @@
-# Couverture FR / EN / AR — 2026-12-10 22:28
+# Couverture FR / EN / AR — 2026-12-11 00:32
 
-112 contenus contrôlés (dernières versions, brouillons inclus) · 110 sans anomalie · 2 à corriger.
+113 contenus contrôlés (dernières versions, brouillons inclus) · 111 sans anomalie · 2 à corriger.
 
 | Type | Contenu | Statut | Anomalies |
 | --- | --- | --- | --- |

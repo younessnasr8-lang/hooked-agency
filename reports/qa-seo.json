@@ -1,9 +1,9 @@
 {
  "summary": {
-  "base": "http://127.0.0.1:3001",
-  "checkedAt": "2026-12-10T22:36:20.332Z",
-  "pages": 444,
-  "drafts": 216,
+  "base": "http://localhost:3000",
+  "checkedAt": "2026-12-11T00:31:38.297Z",
+  "pages": 447,
+  "drafts": 219,
   "withIssues": 0,
   "withWarnings": 94,
   "indexable": 0
@@ -7964,6 +7964,31 @@
    "words": 977
   },
   {
+   "path": "/fr/agence-referencement-local",
+   "draft": true,
+   "status": 200,
+   "issues": [],
+   "warnings": [],
+   "h1": "Agence de référencement local au Maroc",
+   "title": "Agence de référencement local au Maroc : Google Maps | Hooked",
+   "description": "Référencement local au Maroc : fiche Google Business Profile, Google Maps, citations, avis et visibilité dans les moteurs IA. Demandez votre audit SEO local.",
+   "canonical": "http://localhost:3000/fr/agence-referencement-local",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/agence-referencement-local",
+    "en": "/en/local-seo-agency",
+    "ar-MA": "/ar/وكالة-السيو-المحلي",
+    "x-default": "/fr/agence-referencement-local"
+   },
+   "lang": "fr",
+   "jsonld": [
+    "BreadcrumbList",
+    "Service",
+    "FAQPage"
+   ],
+   "words": 1034
+  },
+  {
    "path": "/fr/automatisation-marketing",
    "draft": true,
    "status": 200,
@@ -9749,6 +9774,31 @@
    "words": 831
   },
   {
+   "path": "/en/local-seo-agency",
+   "draft": true,
+   "status": 200,
+   "issues": [],
+   "warnings": [],
+   "h1": "Local SEO agency in Morocco",
+   "title": "Local SEO agency in Morocco: Google Maps & GBP | Hooked",
+   "description": "Local SEO in Morocco: Google Business Profile, Google Maps, citations, reviews and visibility in AI search. Request your local SEO audit from Hooked Agency.",
+   "canonical": "http://localhost:3000/en/local-seo-agency",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/agence-referencement-local",
+    "en": "/en/local-seo-agency",
+    "ar-MA": "/ar/وكالة-السيو-المحلي",
+    "x-default": "/fr/agence-referencement-local"
+   },
+   "lang": "en",
+   "jsonld": [
+    "BreadcrumbList",
+    "Service",
+    "FAQPage"
+   ],
+   "words": 906
+  },
+  {
    "path": "/en/marketing-automation",
    "draft": true,
    "status": 200,
@@ -11532,6 +11582,31 @@
     "FAQPage"
    ],
    "words": 743
+  },
+  {
+   "path": "/ar/وكالة-السيو-المحلي",
+   "draft": true,
+   "status": 200,
+   "issues": [],
+   "warnings": [],
+   "h1": "وكالة السيو المحلي في المغرب",
+   "title": "وكالة السيو المحلي في المغرب: خرائط جوجل | Hooked Agency",
+   "description": "السيو المحلي في المغرب: ملف Google Business Profile وخرائط جوجل والأدلة المحلية والتقييمات والظهور في محركات الذكاء الاصطناعي. اطلب تدقيق السيو المحلي.",
+   "canonical": "http://localhost:3000/ar/%D9%88%D9%83%D8%A7%D9%84%D8%A9-%D8%A7%D9%84%D8%B3%D9%8A%D9%88-%D8%A7%D9%84%D9%85%D8%AD%D9%84%D9%8A",
+   "robots": "noindex, follow",
+   "hreflang": {
+    "fr-MA": "/fr/agence-referencement-local",
+    "en": "/en/local-seo-agency",
+    "ar-MA": "/ar/وكالة-السيو-المحلي",
+    "x-default": "/fr/agence-referencement-local"
+   },
+   "lang": "ar",
+   "jsonld": [
+    "BreadcrumbList",
+    "Service",
+    "FAQPage"
+   ],
+   "words": 811
   },
   {
    "path": "/ar/أتمتة-التسويق",

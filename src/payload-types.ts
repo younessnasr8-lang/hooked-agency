@@ -557,6 +557,10 @@ export interface Page {
       )[]
     | null;
   /**
+   * La page reçoit un lien depuis chacun de ces services et pointe vers eux. Les liens sont recalculés à chaque publication.
+   */
+  relatedServices?: (number | Service)[] | null;
+  /**
    * Laisser vide pour utiliser les valeurs générées automatiquement.
    */
   seo?: {
@@ -2771,6 +2775,7 @@ export interface PagesSelect<T extends boolean = true> {
               blockName?: T;
             };
       };
+  relatedServices?: T;
   seo?:
     | T
     | {
