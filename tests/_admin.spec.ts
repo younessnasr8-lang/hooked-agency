@@ -59,6 +59,6 @@ test('admin : dashboard d’avancement, Keyword Intelligence, import, export, br
   await expect(page.getByText('Competitor Intelligence')).toBeVisible({ timeout: 90_000 })
   await page.screenshot({ path: 'screenshots/admin-competitors.png', fullPage: false })
   await page.goto('/admin/collections/ai-prompts')
-  await expect(page.getByText('GEO Intelligence')).toBeVisible({ timeout: 60_000 })
+  await expect(page.getByText('GEO Intelligence', { exact: true })).toBeVisible({ timeout: 60_000 })
   await page.screenshot({ path: 'screenshots/admin-geo.png' })
 })

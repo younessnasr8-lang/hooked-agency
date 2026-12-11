@@ -1,3 +1,4 @@
+import { loadSiteConfig } from '@/lib/siteConfig'
 import { getDictionary } from '@/i18n/dictionaries'
 import { getCities, getServices, getSettings } from '@/lib/data'
 import { absolute, homePath, pagePath, systemPath } from '@/lib/urls'
@@ -11,6 +12,7 @@ const CACHE = { 'cache-control': 'public, max-age=0, s-maxage=3600, stale-while-
  */
 export async function GET() {
   const locale = 'fr' as const
+  await loadSiteConfig(locale)
   const [settings, services, cities] = await Promise.all([getSettings(locale), getServices(locale), getCities(locale)])
   const t = getDictionary(locale)
   const a = settings.address

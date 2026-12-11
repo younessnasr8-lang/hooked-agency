@@ -4,6 +4,16 @@ import type { Media, SiteSetting } from '@/payload-types'
 import { SITE_INDEXABLE, SITE_URL } from './payload'
 import { absolute, homePath, mediaPath } from './urls'
 
+/** Paramètres SEO globaux (Paramètres du site → SEO global), chargés par loadSiteConfig. */
+type SeoDefaults = { systemPages?: { page?: string | null; title?: string | null; description?: string | null }[] | null; siteName?: string | null; titleSuffix?: string | null; defaultDescription?: string | null; defaultOgImage?: Media | number | null; twitterHandle?: string | null }
+const seoDefaults = new Map<Locale, SeoDefaults>()
+export const setSeoDefaults = (locale: Locale, d: SeoDefaults) => seoDefaults.set(locale, d)
+/** Title / meta d'une page système : valeur du dashboard si renseignée, sinon valeur par défaut du code. */
+export function systemMeta(locale: Locale, page: string, def: { title: string; description: string }) {
+  const o = seoDefaults.get(locale)?.systemPages?.find((x) => x.page === page)
+  return { title: o?.title || def.title, description: o?.description || def.description }
+}
+
 type BuildMetaArgs = {
   locale: Locale
   title: string
@@ -31,10 +41,12 @@ export function buildMetadata({
     languages[localeMeta[l as Locale].hreflang] = absolute(p)
   const xDefault = alternates[defaultLocale]
   if (xDefault) languages['x-default'] = absolute(xDefault)
-  const ogImage =
-    typeof image === 'object' && image?.url
-      ? absolute(mediaPath(image.sizes?.og?.url || image.url))
-      : undefined
+  const d = seoDefaults.get(locale) ?? {}
+  const siteName = d.siteName || 'Hooked Agency'
+  if (title && d.titleSuffix && !title.toLowerCase().includes(siteName.toLowerCase())) title = `${title}${d.titleSuffix}`
+  if (!description && d.defaultDescription) description = d.defaultDescription
+  const img = typeof image === 'object' && image?.url ? image : typeof d.defaultOgImage === 'object' ? d.defaultOgImage : null
+  const ogImage = img?.url ? absolute(mediaPath(img.sizes?.og?.url || img.url)) : undefined
   const index = SITE_INDEXABLE && !noindex
 
   return {
@@ -48,14 +60,14 @@ export function buildMetadata({
     robots: index ? { index: true, follow: true } : { index: false, follow: true },
     openGraph: {
       type: 'website',
-      siteName: 'Hooked Agency',
+      siteName,
       title,
       description,
       url: absolute(path),
       locale: localeMeta[locale].ogLocale,
       ...(ogImage ? { images: [{ url: ogImage, width: 1200, height: 630 }] } : {}),
     },
-    twitter: { card: 'summary_large_image', title, description },
+    twitter: { card: 'summary_large_image', title, description, ...(d.twitterHandle ? { site: d.twitterHandle } : {}) },
   }
 }
 

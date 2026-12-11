@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-11T00:32:00.169Z",
+ "generatedAt": "2026-12-11T08:24:51.040Z",
  "counts": {
   "leads": 8,
   "lead-tasks": 0,
@@ -1069,7 +1069,7 @@
    "titre": "Stratégie digitale",
    "statut": "publiée",
    "indexation": "index",
-   "illustration": "image CMS",
+   "illustration": "visuel générique de marque",
    "ref": "services:101",
    "qa": {
     "path": "/fr/strategie-digitale",
@@ -1094,7 +1094,7 @@
      "Service",
      "FAQPage"
     ],
-    "words": 779
+    "words": 918
    }
   },
   {
@@ -1130,7 +1130,7 @@
      "Service",
      "FAQPage"
     ],
-    "words": 977
+    "words": 966
    }
   },
   {
@@ -1850,7 +1850,7 @@
      "Service",
      "FAQPage"
     ],
-    "words": 872
+    "words": 847
    }
   },
   {
@@ -1922,7 +1922,7 @@
      "Service",
      "FAQPage"
     ],
-    "words": 835
+    "words": 824
    }
   },
   {
@@ -3638,7 +3638,7 @@
      "BreadcrumbList",
      "FAQPage"
     ],
-    "words": 840
+    "words": 842
    }
   },
   {
@@ -3890,7 +3890,7 @@
      "BreadcrumbList",
      "FAQPage"
     ],
-    "words": 854
+    "words": 856
    }
   },
   {
@@ -4322,7 +4322,7 @@
      "BreadcrumbList",
      "FAQPage"
     ],
-    "words": 726
+    "words": 728
    }
   },
   {
@@ -6733,7 +6733,7 @@
    "titre": "Digital strategy",
    "statut": "publiée",
    "indexation": "index",
-   "illustration": "image CMS",
+   "illustration": "visuel générique de marque",
    "ref": "services:101",
    "qa": {
     "path": "/en/digital-strategy",
@@ -6758,7 +6758,7 @@
      "Service",
      "FAQPage"
     ],
-    "words": 671
+    "words": 784
    }
   },
   {
@@ -6794,7 +6794,7 @@
      "Service",
      "FAQPage"
     ],
-    "words": 831
+    "words": 824
    }
   },
   {
@@ -7514,7 +7514,7 @@
      "Service",
      "FAQPage"
     ],
-    "words": 800
+    "words": 775
    }
   },
   {
@@ -7586,7 +7586,7 @@
      "Service",
      "FAQPage"
     ],
-    "words": 740
+    "words": 733
    }
   },
   {
@@ -9302,7 +9302,7 @@
      "BreadcrumbList",
      "FAQPage"
     ],
-    "words": 741
+    "words": 743
    }
   },
   {
@@ -9554,7 +9554,7 @@
      "BreadcrumbList",
      "FAQPage"
     ],
-    "words": 676
+    "words": 678
    }
   },
   {
@@ -9986,7 +9986,7 @@
      "BreadcrumbList",
      "FAQPage"
     ],
-    "words": 619
+    "words": 621
    }
   },
   {
@@ -11451,12 +11451,11 @@
     "status": 200,
     "issues": [],
     "warnings": [
-     "meta 59 car.",
      "contenu court (103 mots)"
     ],
     "h1": "اطلب عرض سعر",
     "title": "اطلب عرض سعر | Hooked Agency",
-    "description": "صف مشروعك في التسويق الرقمي: رد خلال يوم عمل مع توصية أولى.",
+    "description": "صف مشروعك في التسويق الرقمي في بضعة أسطر: يرد عليك فريق Hooked Agency خلال يوم عمل بتوصية أولى تناسب أهدافك.",
     "canonical": "http://localhost:3000/ar/%D8%B7%D9%84%D8%A8-%D8%B9%D8%B1%D8%B6-%D8%B3%D8%B9%D8%B1",
     "robots": "noindex, follow",
     "hreflang": {
@@ -12442,7 +12441,7 @@
    "titre": "الاستراتيجية الرقمية",
    "statut": "publiée",
    "indexation": "index",
-   "illustration": "image CMS",
+   "illustration": "visuel générique de marque",
    "ref": "services:101",
    "qa": {
     "path": "/ar/استراتيجية-رقمية",
@@ -12467,7 +12466,7 @@
      "Service",
      "FAQPage"
     ],
-    "words": 583
+    "words": 681
    }
   },
   {
@@ -12503,7 +12502,7 @@
      "Service",
      "FAQPage"
     ],
-    "words": 743
+    "words": 736
    }
   },
   {
@@ -13223,7 +13222,7 @@
      "Service",
      "FAQPage"
     ],
-    "words": 715
+    "words": 696
    }
   },
   {
@@ -13295,7 +13294,7 @@
      "Service",
      "FAQPage"
     ],
-    "words": 654
+    "words": 647
    }
   },
   {
@@ -15011,7 +15010,7 @@
      "BreadcrumbList",
      "FAQPage"
     ],
-    "words": 638
+    "words": 641
    }
   },
   {
@@ -15263,7 +15262,7 @@
      "BreadcrumbList",
      "FAQPage"
     ],
-    "words": 618
+    "words": 621
    }
   },
   {
@@ -15695,7 +15694,7 @@
      "BreadcrumbList",
      "FAQPage"
     ],
-    "words": 560
+    "words": 563
    }
   },
   {

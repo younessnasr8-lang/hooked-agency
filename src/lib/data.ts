@@ -16,6 +16,7 @@ import type {
 } from '@/payload-types'
 import { CONTENT_PREVIEW, getPayloadClient } from './payload'
 import type { LocalizedSlug } from './urls'
+import type { NavConfig, ServiceCategory } from './navigation'
 
 const published: Where = { _status: { equals: 'published' } }
 /** En production, seuls les contenus vérifiés sont visibles. En staging (CONTENT_PREVIEW), tout l’est. */
@@ -54,6 +55,24 @@ export const getCities = cache(async (locale: Locale): Promise<City[]> => {
     where: published,
   })
   return res.docs
+})
+
+/** Catégories de services (Contenu → Catégories de services), triées. */
+export const getServiceCategories = cache(async (locale: Locale): Promise<ServiceCategory[]> => {
+  const payload = await getPayloadClient()
+  const res = await payload.find({ collection: 'service-categories', locale, depth: 0, limit: 100, sort: 'order', pagination: false })
+  return res.docs as unknown as ServiceCategory[]
+})
+
+/** Menus et pied de page publiés (Réglages du site → Menus et pied de page). */
+export const getNavigation = cache(async (locale: Locale): Promise<NavConfig> => {
+  const payload = await getPayloadClient()
+  try {
+    // Sans repli sur le français : un libellé non traduit prend le libellé standard de la langue (Textes du site)
+    return (await payload.findGlobal({ slug: 'navigation', locale, depth: 1, draft: false, fallbackLocale: false as never })) as unknown as NavConfig
+  } catch {
+    return {}
+  }
 })
 
 export const getSectors = cache(async (locale: Locale): Promise<Sector[]> => {

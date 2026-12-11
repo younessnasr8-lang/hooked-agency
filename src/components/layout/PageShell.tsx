@@ -1,6 +1,8 @@
 import type { Locale } from '@/i18n/config'
 import { getDictionary } from '@/i18n/dictionaries'
-import { getCities, getSectors, getServices, getSettings, getSystemPageLinks } from '@/lib/data'
+import { getCities, getNavigation, getSectors, getServiceCategories, getServices, getSettings, getSystemPageLinks } from '@/lib/data'
+import { loadSiteConfig } from '@/lib/siteConfig'
+import { setSystemLabels } from '@/lib/navigation'
 import { ConsentManager } from '../tracking/ConsentManager'
 import { FloatingWhatsApp } from '../tracking/FloatingWhatsApp'
 import { TrackingHead } from '../tracking/TrackingHead'
@@ -20,14 +22,18 @@ export async function PageShell({
   active?: 'home' | 'services' | 'cities' | 'sectors'
   children: React.ReactNode
 }) {
-  const [settings, services, cities, sectors, pageLinks] = await Promise.all([
+  await loadSiteConfig(locale)
+  const [settings, services, cities, sectors, pageLinks, nav, categories] = await Promise.all([
     getSettings(locale),
     getServices(locale),
     getCities(locale),
     getSectors(locale),
     getSystemPageLinks(locale),
+    getNavigation(locale),
+    getServiceCategories(locale),
   ])
   const t = getDictionary(locale)
+  setSystemLabels(locale, { home: t.nav.home, quote: t.nav.quote, services: t.nav.allServices, cities: t.nav.allCities, tools: t.tools.name, academy: t.academy.name, observatory: t.observatory.name, pricing: t.pricingPage.navLabel, blog: t.blog.name })
   const s = settings as typeof settings & Record<string, string | boolean | null | undefined>
   return (
     <>
@@ -48,6 +54,8 @@ export async function PageShell({
           cities={cities}
           sectors={sectors}
           active={active}
+          nav={nav}
+          categories={categories}
         />
         <main id="contenu">{children}</main>
       </div>
@@ -57,6 +65,7 @@ export async function PageShell({
         services={services}
         cities={cities}
         pageLinks={pageLinks}
+        nav={nav}
       />
       <FloatingWhatsApp number={settings.whatsapp} label={t.cookieBanner.whatsapp} />
       <ConsentManager

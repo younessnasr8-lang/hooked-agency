@@ -31,11 +31,26 @@ import { OpportunityPanel as OpportunityPanel_6a3f78438c92f0aa1a1088a18ef04f61 }
 import { CompetitorPanel as CompetitorPanel_cac9012097e6348a6c25513dbc511ec6 } from '@/components/admin/CompetitorPanel'
 import { LinkingPanel as LinkingPanel_1ac85384a55ef0b5e665593f3502b50f } from '@/components/admin/LinkingPanel'
 import { GeoInsights as GeoInsights_57cae4705c26b59ac5af1529620b58fa } from '@/components/admin/GeoInsights'
+import { QueryPresetsAccessCell as QueryPresetsAccessCell_2b8867833a34864a02ddf429b0728a40 } from '@payloadcms/next/client'
+import { QueryPresetsWhereCell as QueryPresetsWhereCell_2b8867833a34864a02ddf429b0728a40 } from '@payloadcms/next/client'
+import { QueryPresetsWhereField as QueryPresetsWhereField_2b8867833a34864a02ddf429b0728a40 } from '@payloadcms/next/client'
+import { QueryPresetsColumnsCell as QueryPresetsColumnsCell_2b8867833a34864a02ddf429b0728a40 } from '@payloadcms/next/client'
+import { QueryPresetsColumnField as QueryPresetsColumnField_2b8867833a34864a02ddf429b0728a40 } from '@payloadcms/next/client'
+import { QueryPresetsGroupByCell as QueryPresetsGroupByCell_2b8867833a34864a02ddf429b0728a40 } from '@payloadcms/next/client'
+import { QueryPresetsGroupByField as QueryPresetsGroupByField_2b8867833a34864a02ddf429b0728a40 } from '@payloadcms/next/client'
+import { NavRowLabel as NavRowLabel_6535ab09692407578b8f91182877791f } from '@/components/admin/NavRowLabel'
+import { UiTextDefault as UiTextDefault_026c362ddc8dd9f63b9d0da06631e0b8 } from '@/components/admin/UiTextDefault'
 import { Readiness as Readiness_20f2a1150c1bef3739f043ac9a328357 } from '@/components/admin/Readiness'
 import { IntelligenceNavLink as IntelligenceNavLink_af8f1e1e764358f9062ccd5c5ef461f7 } from '@/components/admin/IntelligenceNavLink'
 import { SeoToolsNavLink as SeoToolsNavLink_af8f1e1e764358f9062ccd5c5ef461f7 } from '@/components/admin/IntelligenceNavLink'
+import { SeoBulkNavLink as SeoBulkNavLink_af8f1e1e764358f9062ccd5c5ef461f7 } from '@/components/admin/IntelligenceNavLink'
+import { TranslationsNavLink as TranslationsNavLink_af8f1e1e764358f9062ccd5c5ef461f7 } from '@/components/admin/IntelligenceNavLink'
+import { ContentToolsNavLink as ContentToolsNavLink_af8f1e1e764358f9062ccd5c5ef461f7 } from '@/components/admin/IntelligenceNavLink'
 import { IntelligenceView as IntelligenceView_966c5cbc986e6c594e97c73d3eabdbf4 } from '@/components/admin/IntelligenceView'
 import { SeoToolsView as SeoToolsView_40e84dc3270132cf033bc60ffacdc759 } from '@/components/admin/SeoToolsView'
+import { TranslationsView as TranslationsView_b7445b4658b400362b05f11e5334161d } from '@/components/admin/TranslationsView'
+import { SeoBulkView as SeoBulkView_414a04e1272ebc33895df54a763d8fc8 } from '@/components/admin/SeoBulkView'
+import { ContentToolsView as ContentToolsView_579544cd208ac272dc411b56452a1d16 } from '@/components/admin/ContentToolsView'
 import { CollectionCards as CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1 } from '@payloadcms/next/rsc'
 
 /** @type import('payload').ImportMap */
@@ -73,10 +88,25 @@ export const importMap = {
   "@/components/admin/CompetitorPanel#CompetitorPanel": CompetitorPanel_cac9012097e6348a6c25513dbc511ec6,
   "@/components/admin/LinkingPanel#LinkingPanel": LinkingPanel_1ac85384a55ef0b5e665593f3502b50f,
   "@/components/admin/GeoInsights#GeoInsights": GeoInsights_57cae4705c26b59ac5af1529620b58fa,
+  "@payloadcms/next/client#QueryPresetsAccessCell": QueryPresetsAccessCell_2b8867833a34864a02ddf429b0728a40,
+  "@payloadcms/next/client#QueryPresetsWhereCell": QueryPresetsWhereCell_2b8867833a34864a02ddf429b0728a40,
+  "@payloadcms/next/client#QueryPresetsWhereField": QueryPresetsWhereField_2b8867833a34864a02ddf429b0728a40,
+  "@payloadcms/next/client#QueryPresetsColumnsCell": QueryPresetsColumnsCell_2b8867833a34864a02ddf429b0728a40,
+  "@payloadcms/next/client#QueryPresetsColumnField": QueryPresetsColumnField_2b8867833a34864a02ddf429b0728a40,
+  "@payloadcms/next/client#QueryPresetsGroupByCell": QueryPresetsGroupByCell_2b8867833a34864a02ddf429b0728a40,
+  "@payloadcms/next/client#QueryPresetsGroupByField": QueryPresetsGroupByField_2b8867833a34864a02ddf429b0728a40,
+  "@/components/admin/NavRowLabel#NavRowLabel": NavRowLabel_6535ab09692407578b8f91182877791f,
+  "@/components/admin/UiTextDefault#UiTextDefault": UiTextDefault_026c362ddc8dd9f63b9d0da06631e0b8,
   "@/components/admin/Readiness#Readiness": Readiness_20f2a1150c1bef3739f043ac9a328357,
   "@/components/admin/IntelligenceNavLink#IntelligenceNavLink": IntelligenceNavLink_af8f1e1e764358f9062ccd5c5ef461f7,
   "@/components/admin/IntelligenceNavLink#SeoToolsNavLink": SeoToolsNavLink_af8f1e1e764358f9062ccd5c5ef461f7,
+  "@/components/admin/IntelligenceNavLink#SeoBulkNavLink": SeoBulkNavLink_af8f1e1e764358f9062ccd5c5ef461f7,
+  "@/components/admin/IntelligenceNavLink#TranslationsNavLink": TranslationsNavLink_af8f1e1e764358f9062ccd5c5ef461f7,
+  "@/components/admin/IntelligenceNavLink#ContentToolsNavLink": ContentToolsNavLink_af8f1e1e764358f9062ccd5c5ef461f7,
   "@/components/admin/IntelligenceView#IntelligenceView": IntelligenceView_966c5cbc986e6c594e97c73d3eabdbf4,
   "@/components/admin/SeoToolsView#SeoToolsView": SeoToolsView_40e84dc3270132cf033bc60ffacdc759,
+  "@/components/admin/TranslationsView#TranslationsView": TranslationsView_b7445b4658b400362b05f11e5334161d,
+  "@/components/admin/SeoBulkView#SeoBulkView": SeoBulkView_414a04e1272ebc33895df54a763d8fc8,
+  "@/components/admin/ContentToolsView#ContentToolsView": ContentToolsView_579544cd208ac272dc411b56452a1d16,
   "@payloadcms/next/rsc#CollectionCards": CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1
 }

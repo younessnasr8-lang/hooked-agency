@@ -1,12 +1,13 @@
 import type { Metadata } from 'next'
 import { draftMode } from 'next/headers'
+import { loadSiteConfig } from '@/lib/siteConfig'
 import { notFound, permanentRedirect, redirect } from 'next/navigation'
 import { isLocale, systemPages, type Locale, type SystemPageKey } from '@/i18n/config'
 import { getDictionary } from '@/i18n/dictionaries'
 import type { City, Service } from '@/payload-types'
 import { findRedirect, getAllSlugs, getServices, resolveSlug } from '@/lib/data'
 import { PricingHub } from '@/components/templates/PricingTemplate'
-import { buildMetadata } from '@/lib/seo'
+import { buildMetadata, systemMeta } from '@/lib/seo'
 import { alternatesForSystem, alternatesFromSlugs, pagePath } from '@/lib/urls'
 import { PageShell } from '@/components/layout/PageShell'
 import { CityTemplate } from '@/components/templates/CityTemplate'
@@ -132,7 +133,7 @@ const SYSTEM_META: Record<SystemPageKey, Record<Locale, { title: string; descrip
     },
     ar: {
       title: 'اطلب عرض سعر | Hooked Agency',
-      description: 'صف مشروعك في التسويق الرقمي: رد خلال يوم عمل مع توصية أولى.',
+      description: 'صف مشروعك في التسويق الرقمي في بضعة أسطر: يرد عليك فريق Hooked Agency خلال يوم عمل بتوصية أولى تناسب أهدافك.',
     },
   },
   services: {
@@ -174,6 +175,7 @@ const SYSTEM_META: Record<SystemPageKey, Record<Locale, { title: string; descrip
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { locale, slug: raw } = await params
   if (!isLocale(locale)) return {}
+  await loadSiteConfig(locale)
   const slug = decode(raw)
   const sys = systemKey(locale, slug)
   if (sys) {
@@ -184,7 +186,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
       (sys === 'observatory' && !OBSERVATORY_PUBLIC)
     return buildMetadata({
       locale,
-      ...SYSTEM_META[sys][locale],
+      ...systemMeta(locale, sys, SYSTEM_META[sys][locale]),
       path: pagePath(locale, slug),
       alternates: alternatesForSystem(sys),
       noindex,
@@ -262,6 +264,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
 export default async function SlugPage({ params }: { params: Params }) {
   const { locale, slug: raw } = await params
   if (!isLocale(locale)) notFound()
+  await loadSiteConfig(locale)
   const slug = decode(raw)
 
   const sys = systemKey(locale, slug)

@@ -1,7 +1,9 @@
+import { loadSiteConfig } from '@/lib/siteConfig'
 import Link from 'next/link'
 import { getDictionary } from '@/i18n/dictionaries'
 
-export default function NotFound() {
+export default async function NotFound() {
+  await loadSiteConfig('fr')
   const t = getDictionary('fr')
   return (
     <main className="bg-hero grid min-h-screen place-items-center px-6 text-center text-white">

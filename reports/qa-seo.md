@@ -1,4 +1,4 @@
-# Contrôle qualité SEO — 2026-12-11T00:31
+# Contrôle qualité SEO — 2026-12-11T08:24
 
 447 pages (219 brouillons en aperçu) · 0 avec erreurs · 94 avec avertissements · 0 indexables
 
@@ -7,7 +7,7 @@
 ## Avertissements
 - /fr/devis : contenu court (121 mots)
 - /en/quote : contenu court (114 mots)
-- /ar/طلب-عرض-سعر : meta 59 car. ; contenu court (103 mots)
+- /ar/طلب-عرض-سعر : contenu court (103 mots)
 - /fr/services : contenu court (226 mots)
 - /en/services : contenu court (195 mots)
 - /ar/خدمات : contenu court (174 mots)

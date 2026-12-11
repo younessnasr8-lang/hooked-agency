@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { loadSiteConfig } from '@/lib/siteConfig'
 import { notFound } from 'next/navigation'
 import { isLocale, type Locale } from '@/i18n/config'
 import { getDictionary } from '@/i18n/dictionaries'
@@ -39,6 +40,7 @@ async function load(locale: Locale, raw: string) {
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { locale, cat } = await params
   if (!isLocale(locale)) return {}
+  await loadSiteConfig(locale)
   const r = await load(locale, cat)
   if (!r) return {}
   const t = getDictionary(locale).blog
@@ -57,6 +59,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
 export default async function CategoryPage({ params }: { params: Params }) {
   const { locale, cat } = await params
   if (!isLocale(locale)) notFound()
+  await loadSiteConfig(locale)
   const r = await load(locale, cat)
   if (!r) notFound()
   const posts = await getPostList(locale, r.current.id)

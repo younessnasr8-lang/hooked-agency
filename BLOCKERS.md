@@ -1,4 +1,4 @@
-# Blocages et éléments en attente — 10 décembre 2026 (v0.14.0)
+# Blocages et éléments en attente — 11 décembre 2026 (v0.15.0)
 
 Liste détaillée des accès : **ACCESS-CHECKLIST.md**.
 
@@ -38,3 +38,7 @@ Statuts : **En attente d'informations** · **En attente de validation** · **Blo
 | 30 | Test de charge | En attente d'autorisation | Autoriser autocannon (refusé par la politique de sécurité) ou le lancer sur le staging | Dimensionnement VPS non confirmé sous charge |
 | 31 | LibreTranslate | En attente de validation | Accord d'installation sur le VPS (gratuit, 2–4 Go RAM) puis `scripts/translation/evaluate.ts` ; alternative IA payante : décision | Traduction automatique inactive |
 | 32 | Sauvegardes externes et surveillance | En attente d'informations | Choix du stockage externe (compte), e-mail UptimeRobot, webhook d'alerte facultatif | Résilience |
+| 23 | Pages tarifs « Sur devis » (28 avertissements « contenu court ») | En attente de validation | Choisir : `noindex` jusqu'à validation des prix, ou maintien | SEO (pages minces) |
+| 24 | Traduction automatique | En attente de validation | Accord pour installer LibreTranslate sur le VPS (gratuit) ; DeepL/Anthropic payants désactivés | Traduction en masse |
+| 25 | Brouillon « Navigation » | En attente de validation | Publier (reproduit le menu actuel) pour rendre les menus modifiables depuis l'admin | Aucun changement visuel |
+| 26 | Pages institutionnelles (contact, expertises, notre agence) | En attente d'informations | Contenu réel (équipe, histoire, méthode) — pas de remplissage artificiel | 9 avertissements « contenu court » |

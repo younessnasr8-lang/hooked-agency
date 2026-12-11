@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { loadSiteConfig } from '@/lib/siteConfig'
 import { notFound } from 'next/navigation'
 import { isLocale, type Locale } from '@/i18n/config'
 import { getDictionary } from '@/i18n/dictionaries'
@@ -12,7 +13,7 @@ import {
   getSettings,
   getSystemPageLinks,
 } from '@/lib/data'
-import { buildMetadata, faqJsonLd, organizationJsonLd, websiteJsonLd } from '@/lib/seo'
+import { buildMetadata, faqJsonLd, organizationJsonLd, websiteJsonLd, systemMeta } from '@/lib/seo'
 import { HOME } from '@/content/home'
 import {
   HomeEcosystem,
@@ -67,9 +68,10 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params
   if (!isLocale(locale)) return {}
+  await loadSiteConfig(locale)
   return buildMetadata({
     locale,
-    ...META[locale],
+    ...systemMeta(locale, 'home', META[locale]),
     path: homePath(locale),
     alternates: alternatesForHome(),
   })
@@ -78,6 +80,7 @@ export async function generateMetadata({
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params
   if (!isLocale(locale)) notFound()
+  await loadSiteConfig(locale)
   const t = getDictionary(locale)
   const h = HOME[locale]
   const [settings, featured, cities, clients, cases, posts, allServices, sectors, sysLinks] =
@@ -92,7 +95,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       getSectors(locale),
       getSystemPageLinks(locale),
     ])
-  const aiService = allServices.find((s) => s.category === 'ai')
+  // Bloc IA : service de la catégorie « ai » (clé de la catégorie gérée dans le dashboard, ancienne clé en repli)
+  const aiService = allServices.find((s) => (typeof s.serviceCategory === 'object' && s.serviceCategory ? (s.serviceCategory as { key?: string }).key : s.category) === 'ai')
 
   return (
     <PageShell locale={locale} alternates={alternatesForHome()} active="home">

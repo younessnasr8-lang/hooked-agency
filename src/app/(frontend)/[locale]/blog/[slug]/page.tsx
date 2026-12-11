@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { draftMode } from 'next/headers'
+import { loadSiteConfig } from '@/lib/siteConfig'
 import { notFound } from 'next/navigation'
 import { isLocale } from '@/i18n/config'
 import { getPost, getPostSlugs } from '@/lib/blog'
@@ -17,6 +18,7 @@ type Params = Promise<{ locale: string; slug: string }>
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { locale, slug } = await params
   if (!isLocale(locale)) return {}
+  await loadSiteConfig(locale)
   const preview = (await draftMode()).isEnabled
   const post = await getPost(locale, decodeURIComponent(slug), preview)
   if (!post) return {}
@@ -34,6 +36,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
 export default async function PostPage({ params }: { params: Params }) {
   const { locale, slug } = await params
   if (!isLocale(locale)) notFound()
+  await loadSiteConfig(locale)
   const preview = (await draftMode()).isEnabled
   const post = await getPost(locale, decodeURIComponent(slug), preview)
   if (!post) notFound()

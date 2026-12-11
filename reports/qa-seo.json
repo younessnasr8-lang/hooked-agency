@@ -1,7 +1,7 @@
 {
  "summary": {
   "base": "http://localhost:3000",
-  "checkedAt": "2026-12-11T00:31:38.297Z",
+  "checkedAt": "2026-12-11T08:24:34.116Z",
   "pages": 447,
   "drafts": 219,
   "withIssues": 0,
@@ -178,11 +178,6 @@
    "a": "/ar/التسويق-الرقمي-للأبناك-والتأمين",
    "b": "/ar/التسويق-الرقمي-للصناعات-الغذائية",
    "similarity": 0.44
-  },
-  {
-   "a": "/en/digital-strategy",
-   "b": "/en/data-analytics-tracking",
-   "similarity": 0.43
   },
   {
    "a": "/ar/إدارة-وسائل-التواصل",
@@ -388,26 +383,6 @@
    "a": "/ar/التسويق-الرقمي-للوجستيك",
    "b": "/ar/التسويق-الرقمي-للصناعات-الغذائية",
    "similarity": 0.43
-  },
-  {
-   "a": "/fr/strategie-digitale",
-   "b": "/fr/agence-shopify",
-   "similarity": 0.42
-  },
-  {
-   "a": "/en/digital-strategy",
-   "b": "/en/shopify-agency",
-   "similarity": 0.42
-  },
-  {
-   "a": "/ar/استراتيجية-رقمية",
-   "b": "/ar/وكالة-شوبيفاي",
-   "similarity": 0.42
-  },
-  {
-   "a": "/ar/استراتيجية-رقمية",
-   "b": "/ar/تحليل-البيانات",
-   "similarity": 0.42
   },
   {
    "a": "/fr/agence-meta-ads",
@@ -643,26 +618,6 @@
    "a": "/ar/التسويق-الرقمي-للمالية-والتكنولوجيا-المالية",
    "b": "/ar/التسويق-الرقمي-للصناعات-الغذائية",
    "similarity": 0.42
-  },
-  {
-   "a": "/fr/strategie-digitale",
-   "b": "/fr/agence-meta-ads",
-   "similarity": 0.41
-  },
-  {
-   "a": "/fr/strategie-digitale",
-   "b": "/fr/data-analytics-tracking",
-   "similarity": 0.41
-  },
-  {
-   "a": "/en/digital-strategy",
-   "b": "/en/meta-ads-agency",
-   "similarity": 0.41
-  },
-  {
-   "a": "/ar/استراتيجية-رقمية",
-   "b": "/ar/وكالة-إعلانات-ميتا",
-   "similarity": 0.41
   },
   {
    "a": "/fr/agence-meta-ads",
@@ -930,36 +885,6 @@
    "similarity": 0.41
   },
   {
-   "a": "/fr/strategie-digitale",
-   "b": "/fr/production-video-ugc",
-   "similarity": 0.4
-  },
-  {
-   "a": "/fr/strategie-digitale",
-   "b": "/fr/branding-identite-visuelle",
-   "similarity": 0.4
-  },
-  {
-   "a": "/en/digital-strategy",
-   "b": "/en/social-media-management",
-   "similarity": 0.4
-  },
-  {
-   "a": "/en/digital-strategy",
-   "b": "/en/video-production-ugc",
-   "similarity": 0.4
-  },
-  {
-   "a": "/en/digital-strategy",
-   "b": "/en/branding-visual-identity",
-   "similarity": 0.4
-  },
-  {
-   "a": "/ar/استراتيجية-رقمية",
-   "b": "/ar/الهوية-البصرية",
-   "similarity": 0.4
-  },
-  {
    "a": "/fr/agence-de-communication",
    "b": "/fr/branding-identite-visuelle",
    "similarity": 0.4
@@ -1065,26 +990,6 @@
    "similarity": 0.4
   },
   {
-   "a": "/fr/strategie-digitale",
-   "b": "/fr/gestion-reseaux-sociaux",
-   "similarity": 0.39
-  },
-  {
-   "a": "/en/digital-strategy",
-   "b": "/en/digital-advertising",
-   "similarity": 0.39
-  },
-  {
-   "a": "/ar/استراتيجية-رقمية",
-   "b": "/ar/إدارة-وسائل-التواصل",
-   "similarity": 0.39
-  },
-  {
-   "a": "/ar/استراتيجية-رقمية",
-   "b": "/ar/إنتاج-الفيديو",
-   "similarity": 0.39
-  },
-  {
    "a": "/ar/وكالة-التواصل",
    "b": "/ar/الهوية-البصرية",
    "similarity": 0.39
@@ -1120,13 +1025,8 @@
    "similarity": 0.39
   },
   {
-   "a": "/fr/strategie-digitale",
-   "b": "/fr/publicite-digitale",
-   "similarity": 0.38
-  },
-  {
-   "a": "/ar/استراتيجية-رقمية",
-   "b": "/ar/الإعلان-الرقمي",
+   "a": "/en/digital-strategy",
+   "b": "/en/data-analytics-tracking",
    "similarity": 0.38
   },
   {
@@ -1235,23 +1135,18 @@
    "similarity": 0.37
   },
   {
-   "a": "/fr/strategie-digitale",
-   "b": "/fr/agence-intelligence-artificielle",
+   "a": "/en/digital-strategy",
+   "b": "/en/shopify-agency",
    "similarity": 0.37
   },
   {
-   "a": "/en/digital-strategy",
-   "b": "/en/google-ads-agency",
+   "a": "/ar/استراتيجية-رقمية",
+   "b": "/ar/وكالة-شوبيفاي",
    "similarity": 0.37
   },
   {
-   "a": "/en/digital-strategy",
-   "b": "/en/website-design",
-   "similarity": 0.37
-  },
-  {
-   "a": "/en/digital-strategy",
-   "b": "/en/ai-agency",
+   "a": "/ar/استراتيجية-رقمية",
+   "b": "/ar/تحليل-البيانات",
    "similarity": 0.37
   },
   {
@@ -1421,42 +1316,22 @@
   },
   {
    "a": "/fr/strategie-digitale",
-   "b": "/fr/agence-google-ads",
+   "b": "/fr/agence-shopify",
    "similarity": 0.36
   },
   {
    "a": "/fr/strategie-digitale",
-   "b": "/fr/creation-site-web",
+   "b": "/fr/data-analytics-tracking",
    "similarity": 0.36
   },
   {
    "a": "/en/digital-strategy",
-   "b": "/en/communication-agency",
-   "similarity": 0.36
-  },
-  {
-   "a": "/en/digital-strategy",
-   "b": "/en/ecommerce-agency",
+   "b": "/en/meta-ads-agency",
    "similarity": 0.36
   },
   {
    "a": "/ar/استراتيجية-رقمية",
-   "b": "/ar/وكالة-إعلانات-جوجل",
-   "similarity": 0.36
-  },
-  {
-   "a": "/ar/استراتيجية-رقمية",
-   "b": "/ar/تصميم-المواقع",
-   "similarity": 0.36
-  },
-  {
-   "a": "/ar/استراتيجية-رقمية",
-   "b": "/ar/وكالة-التجارة-الإلكترونية",
-   "similarity": 0.36
-  },
-  {
-   "a": "/ar/استراتيجية-رقمية",
-   "b": "/ar/وكالة-الذكاء-الاصطناعي",
+   "b": "/ar/وكالة-إعلانات-ميتا",
    "similarity": 0.36
   },
   {
@@ -1646,17 +1521,27 @@
   },
   {
    "a": "/fr/strategie-digitale",
-   "b": "/fr/agence-de-communication",
+   "b": "/fr/agence-meta-ads",
    "similarity": 0.35
   },
   {
    "a": "/en/digital-strategy",
-   "b": "/en/geo-agency",
+   "b": "/en/social-media-management",
+   "similarity": 0.35
+  },
+  {
+   "a": "/en/digital-strategy",
+   "b": "/en/video-production-ugc",
+   "similarity": 0.35
+  },
+  {
+   "a": "/en/digital-strategy",
+   "b": "/en/branding-visual-identity",
    "similarity": 0.35
   },
   {
    "a": "/ar/استراتيجية-رقمية",
-   "b": "/ar/وكالة-التواصل",
+   "b": "/ar/الهوية-البصرية",
    "similarity": 0.35
   },
   {
@@ -1886,12 +1771,11 @@
    "status": 200,
    "issues": [],
    "warnings": [
-    "meta 59 car.",
     "contenu court (103 mots)"
    ],
    "h1": "اطلب عرض سعر",
    "title": "اطلب عرض سعر | Hooked Agency",
-   "description": "صف مشروعك في التسويق الرقمي: رد خلال يوم عمل مع توصية أولى.",
+   "description": "صف مشروعك في التسويق الرقمي في بضعة أسطر: يرد عليك فريق Hooked Agency خلال يوم عمل بتوصية أولى تناسب أهدافك.",
    "canonical": "http://localhost:3000/ar/%D8%B7%D9%84%D8%A8-%D8%B9%D8%B1%D8%B6-%D8%B3%D8%B9%D8%B1",
    "robots": "noindex, follow",
    "hreflang": {
@@ -2848,7 +2732,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 779
+   "words": 918
   },
   {
    "path": "/en/digital-strategy",
@@ -2873,7 +2757,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 671
+   "words": 784
   },
   {
    "path": "/ar/استراتيجية-رقمية",
@@ -2898,7 +2782,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 583
+   "words": 681
   },
   {
    "path": "/fr/agence-de-communication",
@@ -7961,7 +7845,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 977
+   "words": 966
   },
   {
    "path": "/fr/agence-referencement-local",
@@ -8111,7 +7995,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 872
+   "words": 847
   },
   {
    "path": "/fr/agence-tiktok-ads",
@@ -8161,7 +8045,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 835
+   "words": 824
   },
   {
    "path": "/fr/agence-publicite-tanger",
@@ -8926,7 +8810,7 @@
     "BreadcrumbList",
     "FAQPage"
    ],
-   "words": 840
+   "words": 842
   },
   {
    "path": "/fr/blog/site-web-immobilier-agences-promoteurs",
@@ -9101,7 +8985,7 @@
     "BreadcrumbList",
     "FAQPage"
    ],
-   "words": 854
+   "words": 856
   },
   {
    "path": "/fr/blog/verifier-backlinks-methode",
@@ -9401,7 +9285,7 @@
     "BreadcrumbList",
     "FAQPage"
    ],
-   "words": 726
+   "words": 728
   },
   {
    "path": "/en/choose-b2b-lead-generation-agency",
@@ -9771,7 +9655,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 831
+   "words": 824
   },
   {
    "path": "/en/local-seo-agency",
@@ -9921,7 +9805,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 800
+   "words": 775
   },
   {
    "path": "/en/tiktok-ads-agency",
@@ -9971,7 +9855,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 740
+   "words": 733
   },
   {
    "path": "/en/advertising-agency-tangier",
@@ -10736,7 +10620,7 @@
     "BreadcrumbList",
     "FAQPage"
    ],
-   "words": 741
+   "words": 743
   },
   {
    "path": "/en/blog/real-estate-website-design-guide",
@@ -10911,7 +10795,7 @@
     "BreadcrumbList",
     "FAQPage"
    ],
-   "words": 676
+   "words": 678
   },
   {
    "path": "/en/blog/how-to-check-backlinks",
@@ -11211,7 +11095,7 @@
     "BreadcrumbList",
     "FAQPage"
    ],
-   "words": 619
+   "words": 621
   },
   {
    "path": "/ar/اختيار-وكالة-توليد-العملاء-b2b",
@@ -11581,7 +11465,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 743
+   "words": 736
   },
   {
    "path": "/ar/وكالة-السيو-المحلي",
@@ -11731,7 +11615,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 715
+   "words": 696
   },
   {
    "path": "/ar/وكالة-إعلانات-تيك-توك",
@@ -11781,7 +11665,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 654
+   "words": 647
   },
   {
    "path": "/ar/وكالة-اشهار-طنجة",
@@ -12546,7 +12430,7 @@
     "BreadcrumbList",
     "FAQPage"
    ],
-   "words": 638
+   "words": 641
   },
   {
    "path": "/ar/blog/موقع-الكتروني-عقاري",
@@ -12721,7 +12605,7 @@
     "BreadcrumbList",
     "FAQPage"
    ],
-   "words": 618
+   "words": 621
   },
   {
    "path": "/ar/blog/التحقق-من-الروابط-الخلفية",
@@ -13021,7 +12905,7 @@
     "BreadcrumbList",
     "FAQPage"
    ],
-   "words": 560
+   "words": 563
   }
  ]
 }

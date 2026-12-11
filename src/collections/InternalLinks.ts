@@ -1,6 +1,7 @@
 import type { CollectionConfig, PayloadRequest } from 'payload'
 import { hasRole, type Role } from '../access/roles'
 import { analyseLinks, rebuildLinks, RULE_LABELS } from '../lib/linking'
+import { revalidateAfterChange, revalidateAfterDelete } from '../lib/revalidate'
 
 const canSeo = ({ req }: { req: PayloadRequest }) =>
   hasRole(req.user as { roles?: Role[] }, 'admin', 'seo', 'editor', 'analyst')
@@ -24,6 +25,8 @@ export const InternalLinks: CollectionConfig = {
       'Passez un lien en « manuel » pour modifier son ancre, ou en « désactivé » pour le retirer définitivement du site.',
   },
   versions: { maxPerDoc: 20 },
+  // Une ancre modifiée ou un lien désactivé doit apparaître tout de suite sur le site (pages en ISR 300 s).
+  hooks: { afterChange: [revalidateAfterChange], afterDelete: [revalidateAfterDelete] },
   access: { read: canSeo, create: canEdit, update: canEdit, delete: canEdit },
   fields: [
     {

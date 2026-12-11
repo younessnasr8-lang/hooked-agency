@@ -28,8 +28,20 @@ import { Faqs, PricingOffers, Reviews } from './collections/Business'
 import { CompetitorObservations, Competitors } from './collections/Competitors'
 import { AiObservations, AiPrompts } from './collections/AiVisibility'
 import { SiteSettings } from './globals/SiteSettings'
+import { Navigation } from './globals/Navigation'
+import { UI_TEXT_GLOBALS } from './globals/UiTexts'
+import { ServiceCategories } from './collections/ServiceCategories'
+import { AutomationLogs, Glossary, TranslationMemory } from './collections/Automation'
+import { fr } from '@payloadcms/translations/languages/fr'
+import { en } from '@payloadcms/translations/languages/en'
+import { ar } from '@payloadcms/translations/languages/ar'
 import { migrations } from './migrations'
+import { hasRole, type Role } from './access/roles'
 import { seoEndpoints, withSeoAutomation } from './lib/seoAutomation'
+import { translationEndpoints } from './lib/automationEndpoints'
+import { bulkEndpoints } from './lib/seoBulk'
+import { contentEndpoints } from './lib/contentTools'
+import { withContentOps } from './lib/contentOps'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -41,17 +53,22 @@ export default buildConfig({
     meta: { titleSuffix: ' — Hooked OS' },
     components: {
       beforeDashboard: ['@/components/admin/Readiness#Readiness'],
-      beforeNavLinks: ['@/components/admin/IntelligenceNavLink#IntelligenceNavLink', '@/components/admin/IntelligenceNavLink#SeoToolsNavLink'],
+      beforeNavLinks: ['@/components/admin/IntelligenceNavLink#IntelligenceNavLink', '@/components/admin/IntelligenceNavLink#SeoToolsNavLink', '@/components/admin/IntelligenceNavLink#SeoBulkNavLink', '@/components/admin/IntelligenceNavLink#TranslationsNavLink', '@/components/admin/IntelligenceNavLink#ContentToolsNavLink'],
       views: {
         intelligence: { Component: '@/components/admin/IntelligenceView#IntelligenceView', path: '/intelligence' },
         seoTools: { Component: '@/components/admin/SeoToolsView#SeoToolsView', path: '/seo-tools' },
+        translations: { Component: '@/components/admin/TranslationsView#TranslationsView', path: '/translations' },
+        seoBulk: { Component: '@/components/admin/SeoBulkView#SeoBulkView', path: '/seo-bulk' },
+        contentTools: { Component: '@/components/admin/ContentToolsView#ContentToolsView', path: '/content-tools' },
       },
     },
     importMap: { baseDir: path.resolve(dirname) },
   },
-  collections: withSeoAutomation(withPublishGuard([Pages, PageTemplates, Faqs, PricingOffers, Reviews, Services, Cities, Sectors, LocalServices, CaseStudies, Clients, Testimonials, Experts, Posts, PostCategories, Media, Leads, LeadTasks, AdSpend, Keywords, SeoOpportunities, Competitors, CompetitorObservations, InternalLinks, SearchPerformance, PerformanceAudits, IntegrationRuns, AiPrompts, AiObservations, Redirects, Users])),
-  endpoints: seoEndpoints,
-  globals: [SiteSettings],
+  collections: withContentOps(withSeoAutomation(withPublishGuard([Pages, PageTemplates, Faqs, PricingOffers, Reviews, Services, ServiceCategories, Cities, Sectors, LocalServices, CaseStudies, Clients, Testimonials, Experts, Posts, PostCategories, Media, Leads, LeadTasks, AdSpend, Keywords, SeoOpportunities, Competitors, CompetitorObservations, InternalLinks, SearchPerformance, PerformanceAudits, IntegrationRuns, AiPrompts, AiObservations, Redirects, Users, Glossary, TranslationMemory, AutomationLogs]))),
+  endpoints: [...seoEndpoints, ...translationEndpoints, ...bulkEndpoints, ...contentEndpoints],
+  globals: [SiteSettings, Navigation, ...UI_TEXT_GLOBALS],
+  // Administration en français par défaut (cookie posé par src/proxy.ts) ; anglais ou arabe au choix dans « Compte ».
+  i18n: { supportedLanguages: { fr, en, ar }, fallbackLanguage: 'fr' },
   localization: {
     locales: [
       { label: 'Français', code: 'fr' },
@@ -84,6 +101,21 @@ export default buildConfig({
       },
     ],
     autoRun: [{ cron: '* * * * *', limit: 20, queue: 'default' }],
+    // Historique conservé (publications programmées exécutées, rappels CRM) : visible dans « Tâches planifiées »
+    deleteJobOnComplete: false,
+    // Tâches planifiées visibles dans le dashboard (publications programmées, rappels CRM) : statut, date, erreurs
+    jobsCollectionOverrides: ({ defaultJobsCollection }) => ({
+      ...defaultJobsCollection,
+      labels: { singular: 'Tâche planifiée', plural: 'Tâches planifiées' },
+      // Lecture seule pour l'équipe (création et exécution restent réservées au système)
+      access: { ...defaultJobsCollection.access, read: ({ req }) => hasRole(req.user as { roles?: Role[] } | null, 'admin', 'seo', 'editor', 'analyst') },
+      admin: {
+        ...(defaultJobsCollection.admin ?? {}),
+        hidden: false,
+        group: 'Hooked OS',
+        description: 'Publications et dépublications programmées, rappels CRM : date prévue, exécution, erreurs. Exécution automatique chaque minute.',
+      },
+    }),
     shouldAutoRun: () => process.env.NEXT_PHASE !== 'phase-production-build' && process.env.JOBS_AUTORUN !== 'false',
   },
   plugins: [],

@@ -1,4 +1,14 @@
-# Progression — 11 décembre 2026 (v0.14.0)
+# Progression — 11 décembre 2026 (v0.15.0)
+
+## v0.15.0
+| Fonctionnalité | Statut |
+| --- | --- |
+| Admin sans code (textes, menus, pied de page, catégories, SEO global, admin FR) | Terminée et testée — brouillon Navigation à publier |
+| Traduction intelligente (mémoire, retraduction ciblée, glossaire, comparaison) | Terminée — moteur LibreTranslate à installer sur le VPS |
+| SEO en masse (simulation, aperçu, application en brouillon) | Terminée et testée |
+| Import/export, filtres, historique, publication programmée, rôles | Terminée et testée (base isolée) |
+| Scripts staging + checklist | Prêts — en attente des accès VPS |
+| Rapport final (E2E 96/96, QA 0 erreur) | Terminé — GO staging / NO-GO production |
 
 ## v0.14.0
 | Fonctionnalité | Statut |

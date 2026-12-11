@@ -1,5 +1,25 @@
 # Changelog
 
+## 0.15.0 — 2026-12-11 (finalisation avant staging)
+- **Admin sans code** : 4 ensembles « Textes du site » (accueil, menus, CTA, pied de page, pages, formulaires, ressources ;
+  valeurs par défaut FR/EN/AR affichées, champ vide = texte d'origine), global **Navigation** (menus, sous-menus, pied de page,
+  liens internes/système/externes), collection **Catégories de services**, onglet **SEO global** (suffixe, description et
+  image par défaut, pages système). Admin en français par défaut (`src/proxy.ts`), bascule EN/AR.
+- **Traduction intelligente** : mémoire de traduction par champ (à jour / obsolète / manuelle), retraduction ciblée,
+  protection des traductions manuelles, traduction en masse (simulation → brouillon « à relire »), comparaison FR/EN/AR,
+  glossaire de marque, journal. LibreTranslate prêt, non démarré ; aucun service payant activé.
+- **SEO en masse** : 9 actions (4 écritures, 5 rapports), simulation + aperçu, application en brouillon, pages publiées
+  exclues par défaut.
+- **Gestion des contenus** : import/export Excel-CSV, présets de filtres, « Modifié par », publication programmée sur toutes
+  les collections éditoriales, journal des automatisations, garde de publication par rôle (traducteur : brouillon seulement).
+- **Corrections** : file de tâches démarrée sans visite de l'admin (`cron: true`) ; invalidation immédiate du cache après
+  modification d'un lien interne ; statut publié lu sur la version en ligne (import, SEO en masse).
+- **Staging** : `deploy/init-env.sh`, `deploy/export-dev-data.sh`, `deploy/restore.sh` (hors serveur, empreintes),
+  worker dépendant de l'application, checklist `reports/CHECKLIST-STAGING-2026-12-11.md`.
+- Migration unique `20261211_081801_admin_no_code_translation` (additive + amorçage des 7 catégories).
+- Tests : unitaires 12/12, garde 5/5, E2E 96/96, rôles 28/28, QA 447 pages 0 erreur. Rapport :
+  `reports/RAPPORT-FINAL-2026-12-11.md`. Aucune publication, aucun déploiement.
+
 ## 0.14.0 — 2026-12-11 (vérification avant staging)
 - **Référencement local** (services/124, brouillon FR/EN/AR) : 6 sous-services avec mot-clé et intention, 7 illustrations,
   477 mots-clés réaffectés (`scripts/remap-keywords-local-seo.sql`), sous-service du SEO relié ; analyse des chevauchements.

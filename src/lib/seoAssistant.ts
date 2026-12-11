@@ -132,15 +132,26 @@ const GLOSSARY = [
   'Perplexity', 'Instagram', 'Facebook', 'TikTok', 'LinkedIn', 'YouTube', 'GA4', 'GTM', 'SEO', 'GEO', 'AEO', 'SEA', 'UGC', 'CRM', 'CRO', 'KPI', 'B2B', 'B2C', 'Hooked',
   ...(process.env.TRANSLATION_GLOSSARY ?? '').split(',').map((x) => x.trim()).filter(Boolean),
 ].sort((a, b) => b.length - a.length)
-const protect = (text: string) => {
+/** Termes du glossaire de la marque (collection « Glossaire ») : à conserver ou traduction imposée par langue. */
+export type GlossaryEntry = { term: string; mode: 'keep' | 'fixed'; en?: string | null; ar?: string | null }
+const esc = (t: string) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+const protect = (text: string, to: Locale = 'en', extra: GlossaryEntry[] = []) => {
   const kept: string[] = []
   let out = text
-  for (const term of GLOSSARY) {
-    const re = new RegExp(`(?<![\\p{L}\\p{N}])${term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\p{L}\\p{N}])`, 'gu')
-    out = out.replace(re, (m) => `ZXQ${kept.push(m) - 1}QXZ`)
+  const terms: GlossaryEntry[] = [...extra, ...GLOSSARY.map((term) => ({ term, mode: 'keep' as const }))].sort((a, b) => b.term.length - a.term.length)
+  for (const g of terms) {
+    const re = new RegExp(`(?<![\\p{L}\\p{N}])${esc(g.term)}(?![\\p{L}\\p{N}])`, 'gu')
+    const fixed = g.mode === 'fixed' ? (to === 'ar' ? g.ar : to === 'en' ? g.en : null) : null
+    out = out.replace(re, (m) => `ZXQ${kept.push(fixed || m) - 1}QXZ`)
   }
   return { out, restore: (t: string) => t.replace(/ZXQ\s*(\d+)\s*QXZ/gi, (_, i) => kept[Number(i)] ?? '') }
 }
+/** Glossaire saisi dans le dashboard (lu à chaque traitement, quelques dizaines de termes). */
+export async function loadGlossary(payload: Payload): Promise<GlossaryEntry[]> {
+  const r = await payload.find({ collection: 'glossary', limit: 500, depth: 0, overrideAccess: true, pagination: false }).catch(() => null)
+  return ((r?.docs ?? []) as unknown as GlossaryEntry[]).filter((g) => g.term)
+}
+export const translationProvider = () => provider()
 const LANG_NAME: Record<Locale, string> = { fr: 'French', en: 'English', ar: 'Modern Standard Arabic' }
 async function rawTranslate(text: string, from: Locale, to: Locale): Promise<string> {
   const p = provider()
@@ -184,8 +195,8 @@ async function rawTranslate(text: string, from: Locale, to: Locale): Promise<str
   if (!r.ok) throw new APIError(`Traduction indisponible (${r.status})`, 502)
   return ((await r.json()) as { translatedText: string }).translatedText
 }
-export async function translateText(text: string, from: Locale, to: Locale): Promise<string> {
-  const { out, restore } = protect(text)
+export async function translateText(text: string, from: Locale, to: Locale, glossary: GlossaryEntry[] = []): Promise<string> {
+  const { out, restore } = protect(text, to, glossary)
   return restore(await rawTranslate(out, from, to)).replace(/\s{2,}/g, ' ').trim()
 }
 /** Page Builder : textes des sections (clés connues + nœuds texte de l'éditeur riche). */

@@ -179,3 +179,21 @@ Le test n'a pas été lancé : il attend votre accord (l'outil avait été refus
 - `psql -f scripts/check-sequences.sql` (lecture seule) : aucune ligne attendue. Une séquence en retard bloque les
   enregistrements (« Value must be unique ») ; constaté sur une base de test après un arrêt brutal, corrigé par `setval`.
 - `LINKS_AUTO_REBUILD=off` désactive la reconstruction automatique du maillage après publication (bouton manuel conservé).
+
+## Préparation du staging (v0.15.0)
+Checklist complète : `reports/CHECKLIST-STAGING-2026-12-11.md`.
+- **Secrets** : `bash deploy/init-env.sh staging` crée `.env.production` sur le serveur (600, secrets aléatoires non
+  affichés, refus d'écraser ; `--rotate` sauvegarde l'ancien). Les accès GitHub (`VPS_*`) vont dans les secrets de
+  l'environnement `staging`. Rien dans Git.
+- **Premier chargement** : `bash deploy/export-dev-data.sh` (poste de développement) produit `staging-data/<date>/`
+  (dump, médias, SHA256SUMS) sur une copie de la base, avec les migrations versionnées marquées comme appliquées et un
+  contrôle des séquences. Testé : restauration sur base neuve + démarrage sans rejouer les migrations.
+- **Restauration** : `hooked-restore staging <dump | offsite:chemin> [media.tgz]` vérifie SHA256SUMS, sauvegarde avant,
+  restaure, contrôle les séquences et `/healthz`.
+- **Migrations** : appliquées au démarrage du conteneur (`prodMigrations`) ; le worker optionnel attend que
+  l'application soit saine (pas de migrations concurrentes).
+- **Tâches planifiées** : la file démarre dès la première initialisation, même sans visite de l'admin
+  (`getPayload({ cron: true })`) — corrigé le 11/12 : avant, une publication programmée pouvait ne pas s'exécuter après
+  un redémarrage tant que personne n'ouvrait le dashboard.
+- **Données de démarrage** (déjà incluses dans l'export) : catégories de services, menus actuels en brouillon
+  (`scripts/seed-navigation.ts`), suivi des traductions existantes (`scripts/translation-baseline.ts`, 6 180 champs).

@@ -2,13 +2,14 @@ import Link from 'next/link'
 import { Mail, MapPin, Phone } from 'lucide-react'
 import type { Locale } from '@/i18n/config'
 import { getDictionary } from '@/i18n/dictionaries'
-import { getCities, getSectors, getServices, getSettings } from '@/lib/data'
+import { getCities, getSectors, getServices, getSettings, getServiceCategories } from '@/lib/data'
 import { breadcrumbJsonLd } from '@/lib/seo'
 import { homePath, pagePath, systemPath } from '@/lib/urls'
 import { SERVICE_CATEGORIES } from '@/collections/Services'
 import { Hero } from '../sections/Hero'
 import { Breadcrumbs, CitiesBand, CTABand, ServiceCards } from '../sections/Sections'
 import { categoryLabel } from '../layout/Header'
+import { categoryOf, type ServiceCategory } from '@/lib/navigation'
 import { QuoteForm } from '../forms/QuoteForm'
 import { JsonLd } from '../JsonLd'
 import { TOOLS, toolPath } from '@/lib/tools/registry'
@@ -79,22 +80,24 @@ export async function QuoteTemplate({ locale }: { locale: Locale }) {
 
 export async function ServicesIndexTemplate({ locale }: { locale: Locale }) {
   const t = getDictionary(locale)
-  const services = await getServices(locale)
+  const [services, cats] = await Promise.all([getServices(locale), getServiceCategories(locale)])
   const path = systemPath(locale, 'services')
+  const groups: { key: string; name: string; description?: string | null }[] = cats.length
+    ? cats
+    : SERVICE_CATEGORIES.map((c) => ({ key: c.value, name: categoryLabel(locale, c.value) }))
   const c = crumbsFor(locale, t.nav.services, path)
   return (
     <>
       <JsonLd data={c.json} />
       <Hero compact breadcrumbs={c.ui} title={t.servicesIndex.title} lead={t.servicesIndex.lead} />
       <div className="container-x space-y-12 py-16">
-        {SERVICE_CATEGORIES.map((cat) => {
-          const items = services.filter((s) => s.category === cat.value)
+        {groups.map((cat) => {
+          const items = services.filter((s) => categoryOf(s, cats as ServiceCategory[])?.key === cat.key || (!cats.length && s.category === cat.key))
           if (!items.length) return null
           return (
-            <section key={cat.value}>
-              <h2 className="mb-5 text-xl font-bold text-ink">
-                {categoryLabel(locale, cat.value)}
-              </h2>
+            <section key={cat.key}>
+              <h2 className="mb-5 text-xl font-bold text-ink">{cat.name}</h2>
+              {cat.description && <p className="-mt-3 mb-5 max-w-3xl text-sm text-muted">{cat.description}</p>}
               <ServiceCards locale={locale} services={items} />
             </section>
           )

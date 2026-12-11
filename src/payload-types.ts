@@ -73,6 +73,7 @@ export interface Config {
     'pricing-offers': PricingOffer;
     reviews: Review;
     services: Service;
+    'service-categories': ServiceCategory;
     cities: City;
     sectors: Sector;
     'local-services': LocalService;
@@ -98,11 +99,15 @@ export interface Config {
     'ai-observations': AiObservation;
     redirects: Redirect;
     users: User;
+    glossary: Glossary;
+    'translation-memory': TranslationMemory;
+    'automation-logs': AutomationLog;
     'payload-kv': PayloadKv;
     'payload-jobs': PayloadJob;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
     'payload-migrations': PayloadMigration;
+    'payload-query-presets': PayloadQueryPreset;
   };
   collectionsJoins: {};
   collectionsSelect: {
@@ -112,6 +117,7 @@ export interface Config {
     'pricing-offers': PricingOffersSelect<false> | PricingOffersSelect<true>;
     reviews: ReviewsSelect<false> | ReviewsSelect<true>;
     services: ServicesSelect<false> | ServicesSelect<true>;
+    'service-categories': ServiceCategoriesSelect<false> | ServiceCategoriesSelect<true>;
     cities: CitiesSelect<false> | CitiesSelect<true>;
     sectors: SectorsSelect<false> | SectorsSelect<true>;
     'local-services': LocalServicesSelect<false> | LocalServicesSelect<true>;
@@ -137,11 +143,15 @@ export interface Config {
     'ai-observations': AiObservationsSelect<false> | AiObservationsSelect<true>;
     redirects: RedirectsSelect<false> | RedirectsSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
+    glossary: GlossarySelect<false> | GlossarySelect<true>;
+    'translation-memory': TranslationMemorySelect<false> | TranslationMemorySelect<true>;
+    'automation-logs': AutomationLogsSelect<false> | AutomationLogsSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-jobs': PayloadJobsSelect<false> | PayloadJobsSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
     'payload-migrations': PayloadMigrationsSelect<false> | PayloadMigrationsSelect<true>;
+    'payload-query-presets': PayloadQueryPresetsSelect<false> | PayloadQueryPresetsSelect<true>;
   };
   db: {
     defaultIDType: number;
@@ -149,10 +159,20 @@ export interface Config {
   fallbackLocale: ('false' | 'none' | 'null') | false | null | ('fr' | 'en' | 'ar') | ('fr' | 'en' | 'ar')[];
   globals: {
     'site-settings': SiteSetting;
+    navigation: Navigation;
+    'ui-texts': UiText;
+    'ui-texts-pages': UiTextsPage;
+    'ui-texts-forms': UiTextsForm;
+    'ui-texts-resources': UiTextsResource;
     'payload-jobs-stats': PayloadJobsStat;
   };
   globalsSelect: {
     'site-settings': SiteSettingsSelect<false> | SiteSettingsSelect<true>;
+    navigation: NavigationSelect<false> | NavigationSelect<true>;
+    'ui-texts': UiTextsSelect<false> | UiTextsSelect<true>;
+    'ui-texts-pages': UiTextsPagesSelect<false> | UiTextsPagesSelect<true>;
+    'ui-texts-forms': UiTextsFormsSelect<false> | UiTextsFormsSelect<true>;
+    'ui-texts-resources': UiTextsResourcesSelect<false> | UiTextsResourcesSelect<true>;
     'payload-jobs-stats': PayloadJobsStatsSelect<false> | PayloadJobsStatsSelect<true>;
   };
   locale: 'fr' | 'en' | 'ar';
@@ -581,6 +601,10 @@ export interface Page {
   canonical?: string | null;
   schemaType?: ('WebPage' | 'AboutPage' | 'ContactPage' | 'CollectionPage' | 'FAQPage' | 'ItemPage') | null;
   breadcrumbParent?: (number | null) | Page;
+  /**
+   * Dernier auteur (renseigné automatiquement, visible dans l’historique des versions).
+   */
+  updatedBy?: (number | null) | User;
   updatedAt: string;
   createdAt: string;
   _status?: ('draft' | 'published') | null;
@@ -602,7 +626,11 @@ export interface Service {
    * Changer de langue en haut de l’écran pour valider FR, EN et AR indépendamment.
    */
   review?: ('todo' | 'draft' | 'to-review' | 'approved') | null;
-  category: 'strategy' | 'seo' | 'ads' | 'social' | 'web' | 'brand' | 'ai';
+  /**
+   * Catégories gérées dans Contenu → Catégories de services.
+   */
+  serviceCategory: number | ServiceCategory;
+  category?: ('strategy' | 'seo' | 'ads' | 'social' | 'web' | 'brand' | 'ai') | null;
   icon?:
     | (
         | 'chart'
@@ -733,9 +761,93 @@ export interface Service {
     noindex?: boolean | null;
     ogImage?: (number | null) | Media;
   };
+  /**
+   * Dernier auteur (renseigné automatiquement, visible dans l’historique des versions).
+   */
+  updatedBy?: (number | null) | User;
   updatedAt: string;
   createdAt: string;
   _status?: ('draft' | 'published') | null;
+}
+/**
+ * Regroupement des services dans le menu, la page « Tous les services » et les services associés.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "service-categories".
+ */
+export interface ServiceCategory {
+  id: number;
+  name: string;
+  /**
+   * Fixée à la création (ex. « seo », « ads ») ; modifiable par un administrateur.
+   */
+  key: string;
+  description?: string | null;
+  order?: number | null;
+  showInMenu?: boolean | null;
+  icon?:
+    | (
+        | 'chart'
+        | 'megaphone'
+        | 'search'
+        | 'layers'
+        | 'laptop'
+        | 'video'
+        | 'bar-chart'
+        | 'cpu'
+        | 'target'
+        | 'sparkles'
+        | 'palette'
+        | 'globe'
+        | 'bed'
+        | 'utensils'
+        | 'building'
+        | 'shopping-bag'
+        | 'flower'
+        | 'briefcase'
+        | 'car'
+        | 'heart-pulse'
+        | 'hard-hat'
+        | 'graduation-cap'
+      )
+    | null;
+  /**
+   * Dernier auteur (renseigné automatiquement, visible dans l’historique des versions).
+   */
+  updatedBy?: (number | null) | User;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "users".
+ */
+export interface User {
+  id: number;
+  name?: string | null;
+  roles?: ('super-admin' | 'admin' | 'seo' | 'editor' | 'translator' | 'sales' | 'analyst')[] | null;
+  jobTitle?: string | null;
+  bio?: string | null;
+  linkedin?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  email: string;
+  resetPasswordToken?: string | null;
+  resetPasswordExpiration?: string | null;
+  salt?: string | null;
+  hash?: string | null;
+  resetPasswordRequestedAt?: string | null;
+  loginAttempts?: number | null;
+  lockUntil?: string | null;
+  sessions?:
+    | {
+        id: string;
+        createdAt?: string | null;
+        expiresAt: string;
+      }[]
+    | null;
+  password?: string | null;
+  collection: 'users';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -907,6 +1019,10 @@ export interface City {
     noindex?: boolean | null;
     ogImage?: (number | null) | Media;
   };
+  /**
+   * Dernier auteur (renseigné automatiquement, visible dans l’historique des versions).
+   */
+  updatedBy?: (number | null) | User;
   updatedAt: string;
   createdAt: string;
   _status?: ('draft' | 'published') | null;
@@ -988,6 +1104,10 @@ export interface Sector {
     noindex?: boolean | null;
     ogImage?: (number | null) | Media;
   };
+  /**
+   * Dernier auteur (renseigné automatiquement, visible dans l’historique des versions).
+   */
+  updatedBy?: (number | null) | User;
   updatedAt: string;
   createdAt: string;
   _status?: ('draft' | 'published') | null;
@@ -1084,6 +1204,10 @@ export interface LocalService {
    * Non affiché sur le site : plan, mots-clés et liens à intégrer.
    */
   editorialBrief?: string | null;
+  /**
+   * Dernier auteur (renseigné automatiquement, visible dans l’historique des versions).
+   */
+  updatedBy?: (number | null) | User;
   updatedAt: string;
   createdAt: string;
   _status?: ('draft' | 'published') | null;
@@ -1169,40 +1293,13 @@ export interface Post {
     noindex?: boolean | null;
     ogImage?: (number | null) | Media;
   };
+  /**
+   * Dernier auteur (renseigné automatiquement, visible dans l’historique des versions).
+   */
+  updatedBy?: (number | null) | User;
   updatedAt: string;
   createdAt: string;
   _status?: ('draft' | 'published') | null;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "users".
- */
-export interface User {
-  id: number;
-  name?: string | null;
-  roles?: ('super-admin' | 'admin' | 'seo' | 'editor' | 'translator' | 'sales' | 'analyst')[] | null;
-  jobTitle?: string | null;
-  bio?: string | null;
-  linkedin?: string | null;
-  updatedAt: string;
-  createdAt: string;
-  email: string;
-  resetPasswordToken?: string | null;
-  resetPasswordExpiration?: string | null;
-  salt?: string | null;
-  hash?: string | null;
-  resetPasswordRequestedAt?: string | null;
-  loginAttempts?: number | null;
-  lockUntil?: string | null;
-  sessions?:
-    | {
-        id: string;
-        createdAt?: string | null;
-        expiresAt: string;
-      }[]
-    | null;
-  password?: string | null;
-  collection: 'users';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1426,6 +1523,10 @@ export interface Faq {
   service?: (number | null) | Service;
   city?: (number | null) | City;
   sector?: (number | null) | Sector;
+  /**
+   * Dernier auteur (renseigné automatiquement, visible dans l’historique des versions).
+   */
+  updatedBy?: (number | null) | User;
   updatedAt: string;
   createdAt: string;
 }
@@ -1906,6 +2007,10 @@ export interface CaseStudy {
     noindex?: boolean | null;
     ogImage?: (number | null) | Media;
   };
+  /**
+   * Dernier auteur (renseigné automatiquement, visible dans l’historique des versions).
+   */
+  updatedBy?: (number | null) | User;
   updatedAt: string;
   createdAt: string;
   _status?: ('draft' | 'published') | null;
@@ -2242,6 +2347,86 @@ export interface Redirect {
   createdAt: string;
 }
 /**
+ * Termes protégés lors des traductions automatiques. S’ajoute à la liste intégrée (Hooked Agency, Google Ads, SEO…).
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "glossary".
+ */
+export interface Glossary {
+  id: number;
+  term: string;
+  mode: 'keep' | 'fixed';
+  en?: string | null;
+  ar?: string | null;
+  notes?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Tenue automatiquement. Consulter plutôt la vue « Traductions ».
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "translation-memory".
+ */
+export interface TranslationMemory {
+  id: number;
+  docKey: string;
+  locale: 'en' | 'ar';
+  path: string;
+  sourceHash: string;
+  targetHash?: string | null;
+  origin: 'auto' | 'manual';
+  provider?: string | null;
+  sourceText?: string | null;
+  translatedAt?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Historique de chaque automatisation : qui, quand, sur quoi, résultat et erreurs.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "automation-logs".
+ */
+export interface AutomationLog {
+  id: number;
+  type: 'translation' | 'seo-bulk' | 'import' | 'links' | 'schedule';
+  action: string;
+  mode?: ('simulation' | 'application') | null;
+  status?: ('ok' | 'partial' | 'error') | null;
+  user?: (number | null) | User;
+  scope?: string | null;
+  counts?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  details?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  errors?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
@@ -2259,6 +2444,8 @@ export interface PayloadKv {
     | null;
 }
 /**
+ * Publications et dépublications programmées, rappels CRM : date prévue, exécution, erreurs. Exécution automatique chaque minute.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-jobs".
  */
@@ -2391,6 +2578,10 @@ export interface PayloadLockedDocument {
         value: number | Service;
       } | null)
     | ({
+        relationTo: 'service-categories';
+        value: number | ServiceCategory;
+      } | null)
+    | ({
         relationTo: 'cities';
         value: number | City;
       } | null)
@@ -2489,6 +2680,18 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'users';
         value: number | User;
+      } | null)
+    | ({
+        relationTo: 'glossary';
+        value: number | Glossary;
+      } | null)
+    | ({
+        relationTo: 'translation-memory';
+        value: number | TranslationMemory;
+      } | null)
+    | ({
+        relationTo: 'automation-logs';
+        value: number | AutomationLog;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -2529,6 +2732,69 @@ export interface PayloadMigration {
   id: number;
   name?: string | null;
   batch?: number | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "payload-query-presets".
+ */
+export interface PayloadQueryPreset {
+  id: number;
+  title: string;
+  isShared?: boolean | null;
+  access?: {
+    read?: {
+      constraint?: ('everyone' | 'onlyMe' | 'specificUsers') | null;
+      users?: (number | User)[] | null;
+    };
+    update?: {
+      constraint?: ('everyone' | 'onlyMe' | 'specificUsers') | null;
+      users?: (number | User)[] | null;
+    };
+    delete?: {
+      constraint?: ('everyone' | 'onlyMe' | 'specificUsers') | null;
+      users?: (number | User)[] | null;
+    };
+  };
+  where?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  columns?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  groupBy?: string | null;
+  relatedCollection:
+    | 'pages'
+    | 'faqs'
+    | 'services'
+    | 'service-categories'
+    | 'cities'
+    | 'sectors'
+    | 'local-services'
+    | 'case-studies'
+    | 'posts'
+    | 'leads'
+    | 'keywords'
+    | 'seo-opportunities'
+    | 'internal-links'
+    | 'redirects';
+  /**
+   * This is a temporary field used to determine if updating the preset would remove the user's access to it. When `true`, this record will be deleted after running the preset's `validate` function.
+   */
+  isTemp?: boolean | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -2790,6 +3056,7 @@ export interface PagesSelect<T extends boolean = true> {
   canonical?: T;
   schemaType?: T;
   breadcrumbParent?: T;
+  updatedBy?: T;
   updatedAt?: T;
   createdAt?: T;
   _status?: T;
@@ -3051,6 +3318,7 @@ export interface FaqsSelect<T extends boolean = true> {
   service?: T;
   city?: T;
   sector?: T;
+  updatedBy?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -3111,6 +3379,7 @@ export interface ServicesSelect<T extends boolean = true> {
   title?: T;
   slug?: T;
   review?: T;
+  serviceCategory?: T;
   category?: T;
   icon?: T;
   order?: T;
@@ -3199,9 +3468,25 @@ export interface ServicesSelect<T extends boolean = true> {
         noindex?: T;
         ogImage?: T;
       };
+  updatedBy?: T;
   updatedAt?: T;
   createdAt?: T;
   _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "service-categories_select".
+ */
+export interface ServiceCategoriesSelect<T extends boolean = true> {
+  name?: T;
+  key?: T;
+  description?: T;
+  order?: T;
+  showInMenu?: T;
+  icon?: T;
+  updatedBy?: T;
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -3255,6 +3540,7 @@ export interface CitiesSelect<T extends boolean = true> {
         noindex?: T;
         ogImage?: T;
       };
+  updatedBy?: T;
   updatedAt?: T;
   createdAt?: T;
   _status?: T;
@@ -3300,6 +3586,7 @@ export interface SectorsSelect<T extends boolean = true> {
         noindex?: T;
         ogImage?: T;
       };
+  updatedBy?: T;
   updatedAt?: T;
   createdAt?: T;
   _status?: T;
@@ -3361,6 +3648,7 @@ export interface LocalServicesSelect<T extends boolean = true> {
         ogImage?: T;
       };
   editorialBrief?: T;
+  updatedBy?: T;
   updatedAt?: T;
   createdAt?: T;
   _status?: T;
@@ -3399,6 +3687,7 @@ export interface CaseStudiesSelect<T extends boolean = true> {
         noindex?: T;
         ogImage?: T;
       };
+  updatedBy?: T;
   updatedAt?: T;
   createdAt?: T;
   _status?: T;
@@ -3512,6 +3801,7 @@ export interface PostsSelect<T extends boolean = true> {
         noindex?: T;
         ogImage?: T;
       };
+  updatedBy?: T;
   updatedAt?: T;
   createdAt?: T;
   _status?: T;
@@ -4000,6 +4290,53 @@ export interface UsersSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "glossary_select".
+ */
+export interface GlossarySelect<T extends boolean = true> {
+  term?: T;
+  mode?: T;
+  en?: T;
+  ar?: T;
+  notes?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "translation-memory_select".
+ */
+export interface TranslationMemorySelect<T extends boolean = true> {
+  docKey?: T;
+  locale?: T;
+  path?: T;
+  sourceHash?: T;
+  targetHash?: T;
+  origin?: T;
+  provider?: T;
+  sourceText?: T;
+  translatedAt?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "automation-logs_select".
+ */
+export interface AutomationLogsSelect<T extends boolean = true> {
+  type?: T;
+  action?: T;
+  mode?: T;
+  status?: T;
+  user?: T;
+  scope?: T;
+  counts?: T;
+  details?: T;
+  errors?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv_select".
  */
 export interface PayloadKvSelect<T extends boolean = true> {
@@ -4072,6 +4409,43 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "payload-query-presets_select".
+ */
+export interface PayloadQueryPresetsSelect<T extends boolean = true> {
+  title?: T;
+  isShared?: T;
+  access?:
+    | T
+    | {
+        read?:
+          | T
+          | {
+              constraint?: T;
+              users?: T;
+            };
+        update?:
+          | T
+          | {
+              constraint?: T;
+              users?: T;
+            };
+        delete?:
+          | T
+          | {
+              constraint?: T;
+              users?: T;
+            };
+      };
+  where?: T;
+  columns?: T;
+  groupBy?: T;
+  relatedCollection?: T;
+  isTemp?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "site-settings".
  */
 export interface SiteSetting {
@@ -4135,6 +4509,34 @@ export interface SiteSetting {
   bingVerification?: string | null;
   googleSiteVerification?: string | null;
   /**
+   * Appliqués quand une page ne définit pas sa propre valeur. Les pages gardent la priorité.
+   */
+  seoDefaults?: {
+    siteName?: string | null;
+    /**
+     * Ex. « | Hooked Agency ». Vide = aucun ajout. Ajouté seulement si le titre ne contient pas déjà le nom du site.
+     */
+    titleSuffix?: string | null;
+    /**
+     * Utilisée si une page n’a pas de description (110–160 caractères conseillés).
+     */
+    defaultDescription?: string | null;
+    defaultOgImage?: (number | null) | Media;
+    /**
+     * Accueil, devis, hubs, outils, académie, tarifs, blog. Champ vide = valeur par défaut actuelle (définie dans le code).
+     */
+    systemPages?:
+      | {
+          page: 'home' | 'quote' | 'services' | 'cities' | 'tools' | 'academy' | 'observatory' | 'pricing' | 'blog';
+          title?: string | null;
+          description?: string | null;
+          id?: string | null;
+        }[]
+      | null;
+    twitterHandle?: string | null;
+    maxTitleLength?: number | null;
+  };
+  /**
    * Les robots non cochés reçoivent « Disallow: / ». Les robots de recherche (OAI-SearchBot, PerplexityBot, Claude-SearchBot) conditionnent les citations dans les réponses IA.
    */
   allowedAiBots?:
@@ -4151,6 +4553,669 @@ export interface SiteSetting {
       )[]
     | null;
   llmsIntro?: string | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Menu principal, sous-menus, bouton d’appel à l’action et colonnes du pied de page. Enregistrer = brouillon ; « Publier » = en ligne.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "navigation".
+ */
+export interface Navigation {
+  id: number;
+  header?: {
+    items?:
+      | {
+          kind: 'home' | 'services' | 'cities' | 'sectors' | 'link' | 'submenu';
+          /**
+           * Vide = libellé par défaut (Textes du site), traduit automatiquement dans chaque langue.
+           */
+          label?: string | null;
+          hidden?: boolean | null;
+          link?: {
+            linkType?: ('internal' | 'system' | 'external') | null;
+            doc?:
+              | ({
+                  relationTo: 'pages';
+                  value: number | Page;
+                } | null)
+              | ({
+                  relationTo: 'services';
+                  value: number | Service;
+                } | null)
+              | ({
+                  relationTo: 'cities';
+                  value: number | City;
+                } | null)
+              | ({
+                  relationTo: 'sectors';
+                  value: number | Sector;
+                } | null)
+              | ({
+                  relationTo: 'local-services';
+                  value: number | LocalService;
+                } | null)
+              | ({
+                  relationTo: 'posts';
+                  value: number | Post;
+                } | null);
+            system?:
+              | ('home' | 'quote' | 'services' | 'cities' | 'tools' | 'academy' | 'observatory' | 'pricing' | 'blog')
+              | null;
+            url?: string | null;
+            newTab?: boolean | null;
+          };
+          children?:
+            | {
+                /**
+                 * Vide = titre du contenu lié.
+                 */
+                label?: string | null;
+                linkType?: ('internal' | 'system' | 'external') | null;
+                doc?:
+                  | ({
+                      relationTo: 'pages';
+                      value: number | Page;
+                    } | null)
+                  | ({
+                      relationTo: 'services';
+                      value: number | Service;
+                    } | null)
+                  | ({
+                      relationTo: 'cities';
+                      value: number | City;
+                    } | null)
+                  | ({
+                      relationTo: 'sectors';
+                      value: number | Sector;
+                    } | null)
+                  | ({
+                      relationTo: 'local-services';
+                      value: number | LocalService;
+                    } | null)
+                  | ({
+                      relationTo: 'posts';
+                      value: number | Post;
+                    } | null);
+                system?:
+                  | (
+                      | 'home'
+                      | 'quote'
+                      | 'services'
+                      | 'cities'
+                      | 'tools'
+                      | 'academy'
+                      | 'observatory'
+                      | 'pricing'
+                      | 'blog'
+                    )
+                  | null;
+                url?: string | null;
+                newTab?: boolean | null;
+                id?: string | null;
+              }[]
+            | null;
+          showAllLink?: boolean | null;
+          id?: string | null;
+        }[]
+      | null;
+    cta?: {
+      /**
+       * Vide = « Demander un devis ».
+       */
+      label?: string | null;
+      linkType?: ('internal' | 'system' | 'external') | null;
+      doc?:
+        | ({
+            relationTo: 'pages';
+            value: number | Page;
+          } | null)
+        | ({
+            relationTo: 'services';
+            value: number | Service;
+          } | null)
+        | ({
+            relationTo: 'cities';
+            value: number | City;
+          } | null)
+        | ({
+            relationTo: 'sectors';
+            value: number | Sector;
+          } | null)
+        | ({
+            relationTo: 'local-services';
+            value: number | LocalService;
+          } | null)
+        | ({
+            relationTo: 'posts';
+            value: number | Post;
+          } | null);
+      system?:
+        ('home' | 'quote' | 'services' | 'cities' | 'tools' | 'academy' | 'observatory' | 'pricing' | 'blog') | null;
+      url?: string | null;
+      newTab?: boolean | null;
+    };
+  };
+  footer?: {
+    columns?:
+      | {
+          kind: 'services' | 'cities' | 'agency' | 'contact' | 'agency-contact' | 'links';
+          /**
+           * Vide = libellé par défaut (Textes du site), traduit automatiquement dans chaque langue.
+           */
+          title?: string | null;
+          limit?: number | null;
+          /**
+           * Pour « Agence » : liens ajoutés après les liens automatiques.
+           */
+          links?:
+            | {
+                label?: string | null;
+                linkType?: ('internal' | 'system' | 'external') | null;
+                doc?:
+                  | ({
+                      relationTo: 'pages';
+                      value: number | Page;
+                    } | null)
+                  | ({
+                      relationTo: 'services';
+                      value: number | Service;
+                    } | null)
+                  | ({
+                      relationTo: 'cities';
+                      value: number | City;
+                    } | null)
+                  | ({
+                      relationTo: 'sectors';
+                      value: number | Sector;
+                    } | null)
+                  | ({
+                      relationTo: 'local-services';
+                      value: number | LocalService;
+                    } | null)
+                  | ({
+                      relationTo: 'posts';
+                      value: number | Post;
+                    } | null);
+                system?:
+                  | (
+                      | 'home'
+                      | 'quote'
+                      | 'services'
+                      | 'cities'
+                      | 'tools'
+                      | 'academy'
+                      | 'observatory'
+                      | 'pricing'
+                      | 'blog'
+                    )
+                  | null;
+                url?: string | null;
+                newTab?: boolean | null;
+                id?: string | null;
+              }[]
+            | null;
+          id?: string | null;
+        }[]
+      | null;
+    /**
+     * Mentions légales, confidentialité, cookies et gestion du consentement restent automatiques.
+     */
+    legalLinks?:
+      | {
+          label: string;
+          linkType?: ('internal' | 'system' | 'external') | null;
+          doc?:
+            | ({
+                relationTo: 'pages';
+                value: number | Page;
+              } | null)
+            | ({
+                relationTo: 'services';
+                value: number | Service;
+              } | null)
+            | ({
+                relationTo: 'cities';
+                value: number | City;
+              } | null)
+            | ({
+                relationTo: 'sectors';
+                value: number | Sector;
+              } | null)
+            | ({
+                relationTo: 'local-services';
+                value: number | LocalService;
+              } | null)
+            | ({
+                relationTo: 'posts';
+                value: number | Post;
+              } | null);
+          system?:
+            | ('home' | 'quote' | 'services' | 'cities' | 'tools' | 'academy' | 'observatory' | 'pricing' | 'blog')
+            | null;
+          url?: string | null;
+          newTab?: boolean | null;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Textes d’interface en FR / EN / AR (sélecteur de langue en haut à droite). Champ vide = texte par défaut affiché sous le champ. Enregistrer = brouillon ; « Publier » = en ligne ; « Versions » = historique et restauration.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ui-texts".
+ */
+export interface UiText {
+  id: number;
+  home?: {
+    eyebrow?: string | null;
+    titleA?: string | null;
+    titleB?: string | null;
+    titleC?: string | null;
+    lead?: string | null;
+    secondaryCta?: string | null;
+    pillars?:
+      | {
+          value: string;
+          id?: string | null;
+        }[]
+      | null;
+    expertisesEyebrow?: string | null;
+    expertisesTitleA?: string | null;
+    expertisesTitleB?: string | null;
+    citiesTitleA?: string | null;
+    citiesTitleB?: string | null;
+    casesEyebrow?: string | null;
+    casesTitleA?: string | null;
+    casesTitleB?: string | null;
+    allCases?: string | null;
+    insightsEyebrow?: string | null;
+    insightsTitleA?: string | null;
+    insightsTitleB?: string | null;
+    allPosts?: string | null;
+    aiBadge?: string | null;
+    aiTitle?: string | null;
+    aiText?: string | null;
+    aiCta?: string | null;
+    aiPoints?:
+      | {
+          value: string;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  nav?: {
+    home?: string | null;
+    agency?: string | null;
+    services?: string | null;
+    cities?: string | null;
+    sectors?: string | null;
+    references?: string | null;
+    resources?: string | null;
+    quote?: string | null;
+    allServices?: string | null;
+    allCities?: string | null;
+    about?: string | null;
+    approach?: string | null;
+    contact?: string | null;
+    blog?: string | null;
+    guides?: string | null;
+    cases?: string | null;
+    menu?: string | null;
+    language?: string | null;
+    skip?: string | null;
+  };
+  cta?: {
+    title?: string | null;
+    text?: string | null;
+    primary?: string | null;
+    secondary?: string | null;
+  };
+  common?: {
+    trustedBy?: string | null;
+    alsoExplore?: string | null;
+    learnMore?: string | null;
+    seeCase?: string | null;
+    caseStudy?: string | null;
+    breadcrumbHome?: string | null;
+    faqTitle?: string | null;
+    previewBanner?: string | null;
+    example?: string | null;
+    allRightsReserved?: string | null;
+    capital?: string | null;
+    legal?: string | null;
+    privacy?: string | null;
+    cookies?: string | null;
+    footerAbout?: string | null;
+    otherCities?: string | null;
+    relatedServices?: string | null;
+    citiesServed?: string | null;
+  };
+  why?: {
+    eyebrow?: string | null;
+    title?: string | null;
+    cityTitleA?: string | null;
+    cityTitleB?: string | null;
+    points?:
+      | {
+          title: string;
+          text?: string | null;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  method?: {
+    eyebrow?: string | null;
+    title?: string | null;
+    steps?:
+      | {
+          title: string;
+          text?: string | null;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  cookieBanner?: {
+    title?: string | null;
+    text?: string | null;
+    acceptAll?: string | null;
+    rejectAll?: string | null;
+    customize?: string | null;
+    save?: string | null;
+    necessary?: string | null;
+    analytics?: string | null;
+    marketing?: string | null;
+    policy?: string | null;
+    manage?: string | null;
+    whatsapp?: string | null;
+  };
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Textes d’interface en FR / EN / AR (sélecteur de langue en haut à droite). Champ vide = texte par défaut affiché sous le champ. Enregistrer = brouillon ; « Publier » = en ligne ; « Versions » = historique et restauration.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ui-texts-pages".
+ */
+export interface UiTextsPage {
+  id: number;
+  service?: {
+    eyebrow?: string | null;
+    problemsTitle?: string | null;
+    deliverablesTitle?: string | null;
+    methodTitle?: string | null;
+    citiesTitle?: string | null;
+    relatedTitle?: string | null;
+    formTitle?: string | null;
+  };
+  city?: {
+    eyebrow?: string | null;
+    titleA?: string | null;
+    titleB?: string | null;
+    servicesEyebrow?: string | null;
+    servicesTitleA?: string | null;
+    challengesTitle?: string | null;
+    playbooksTitle?: string | null;
+    howWeWorkTitle?: string | null;
+    sectorsEyebrow?: string | null;
+    sectorsTitle?: string | null;
+    sectorsText?: string | null;
+    exploreTitle?: string | null;
+    exploreText?: string | null;
+    otherCitiesCard?: string | null;
+    allServicesCard?: string | null;
+    guidesCard?: string | null;
+    guidesCardText?: string | null;
+    formTitleA?: string | null;
+    formTitleB?: string | null;
+    formText?: string | null;
+    perks?:
+      | {
+          value: string;
+          id?: string | null;
+        }[]
+      | null;
+    basedIn?: string | null;
+    servesFrom?: string | null;
+  };
+  sector?: {
+    crumb?: string | null;
+    eyebrow?: string | null;
+    challengesTitle?: string | null;
+    approachTitle?: string | null;
+    servicesTitle?: string | null;
+  };
+  page?: {
+    inBrief?: string | null;
+    presentationTitle?: string | null;
+    localTitle?: string | null;
+    subServicesTitle?: string | null;
+    secondaryCta?: string | null;
+    pricingTitle?: string | null;
+    pricingFactors?: string | null;
+    pricingIncluded?: string | null;
+    pricingOnQuote?: string | null;
+    pricingCta?: string | null;
+    pricingExcl?: string | null;
+    expertsTitle?: string | null;
+    testimonialsTitle?: string | null;
+    sameCityTitle?: string | null;
+    aboutTitle?: string | null;
+    sectorsLocalTitle?: string | null;
+    sectorsLocalNote?: string | null;
+    problemsLocalTitle?: string | null;
+    solutionsTitle?: string | null;
+    articlesTitle?: string | null;
+    quoteOnlyTitle?: string | null;
+    quoteOnlyText?: string | null;
+    otherCitiesTitle?: string | null;
+    nationalLink?: string | null;
+    cityPage?: string | null;
+  };
+  servicesIndex?: {
+    title?: string | null;
+    lead?: string | null;
+  };
+  citiesIndex?: {
+    title?: string | null;
+    lead?: string | null;
+  };
+  extra?: {
+    sectorsTitle?: string | null;
+    casesTitle?: string | null;
+  };
+  notFound?: {
+    title?: string | null;
+    text?: string | null;
+    back?: string | null;
+  };
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Textes d’interface en FR / EN / AR (sélecteur de langue en haut à droite). Champ vide = texte par défaut affiché sous le champ. Enregistrer = brouillon ; « Publier » = en ligne ; « Versions » = historique et restauration.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ui-texts-forms".
+ */
+export interface UiTextsForm {
+  id: number;
+  form?: {
+    title?: string | null;
+    name?: string | null;
+    email?: string | null;
+    phone?: string | null;
+    sector?: string | null;
+    sectorPlaceholder?: string | null;
+    message?: string | null;
+    consent?: string | null;
+    submit?: string | null;
+    sending?: string | null;
+    success?: string | null;
+    error?: string | null;
+    rateLimited?: string | null;
+    required?: string | null;
+    otherSector?: string | null;
+    company?: string | null;
+    city?: string | null;
+    cityPlaceholder?: string | null;
+    service?: string | null;
+    servicePlaceholder?: string | null;
+    budget?: string | null;
+    budgetPlaceholder?: string | null;
+    budgets?:
+      | {
+          value: string;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  quote?: {
+    title?: string | null;
+    lead?: string | null;
+  };
+  contact?: {
+    address?: string | null;
+    phone?: string | null;
+    email?: string | null;
+    legalName?: string | null;
+    legalForm?: string | null;
+  };
+  pricing?: {
+    onQuote?: string | null;
+    ht?: string | null;
+    from?: string | null;
+    monthly?: string | null;
+    project?: string | null;
+    cta?: string | null;
+    empty?: string | null;
+  };
+  pricingPage?: {
+    navLabel?: string | null;
+    hubTitle?: string | null;
+    hubIntro?: string | null;
+    title?: string | null;
+    answer?: string | null;
+    meta?: string | null;
+    onQuote?: string | null;
+    onQuoteText?: string | null;
+    included?: string | null;
+    factors?: string | null;
+    formats?: string | null;
+    deliverables?: string | null;
+    excluded?: string | null;
+    service?: string | null;
+    cost?: string | null;
+    cta?: string | null;
+    ctaText?: string | null;
+    others?: string | null;
+    open?: string | null;
+  };
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Textes d’interface en FR / EN / AR (sélecteur de langue en haut à droite). Champ vide = texte par défaut affiché sous le champ. Enregistrer = brouillon ; « Publier » = en ligne ; « Versions » = historique et restauration.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ui-texts-resources".
+ */
+export interface UiTextsResource {
+  id: number;
+  blog?: {
+    name?: string | null;
+    title?: string | null;
+    intro?: string | null;
+    all?: string | null;
+    categories?: string | null;
+    empty?: string | null;
+    readTime?: string | null;
+    published?: string | null;
+    updated?: string | null;
+    by?: string | null;
+    team?: string | null;
+    reviewedBy?: string | null;
+    toc?: string | null;
+    sources?: string | null;
+    faq?: string | null;
+    related?: string | null;
+    ctaTitle?: string | null;
+    ctaText?: string | null;
+  };
+  tools?: {
+    name?: string | null;
+    title?: string | null;
+    intro?: string | null;
+    howTo?: string | null;
+    method?: string | null;
+    tips?: string | null;
+    privacy?: string | null;
+    related?: string | null;
+    others?: string | null;
+    open?: string | null;
+    ctaTitle?: string | null;
+    ctaText?: string | null;
+    categories?: {
+      ads?: string | null;
+      seo?: string | null;
+      geo?: string | null;
+      social?: string | null;
+      business?: string | null;
+    };
+  };
+  academy?: {
+    name?: string | null;
+    title?: string | null;
+    intro?: string | null;
+    guides?: string | null;
+    tools?: string | null;
+    pending?: string | null;
+    allGuides?: string | null;
+  };
+  observatory?: {
+    name?: string | null;
+    title?: string | null;
+    intro?: string | null;
+    method?: string | null;
+    methodText?: string | null;
+    limits?: string | null;
+    keywords?: string | null;
+    byLang?: string | null;
+    byRange?: string | null;
+    themes?: string | null;
+    theme?: string | null;
+    upper?: string | null;
+    trend?: string | null;
+    up?: string | null;
+    down?: string | null;
+    new?: string | null;
+    flat?: string | null;
+    top?: string | null;
+    cities?: string | null;
+    city?: string | null;
+    langs?: {
+      fr?: string | null;
+      en?: string | null;
+      ar?: string | null;
+    };
+    preview?: string | null;
+  };
+  ecosystem?: {
+    title?: string | null;
+    searches?: string | null;
+    source?: string | null;
+    guides?: string | null;
+  };
+  _status?: ('draft' | 'published') | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -4231,8 +5296,574 @@ export interface SiteSettingsSelect<T extends boolean = true> {
   googleAdsLeadLabel?: T;
   bingVerification?: T;
   googleSiteVerification?: T;
+  seoDefaults?:
+    | T
+    | {
+        siteName?: T;
+        titleSuffix?: T;
+        defaultDescription?: T;
+        defaultOgImage?: T;
+        systemPages?:
+          | T
+          | {
+              page?: T;
+              title?: T;
+              description?: T;
+              id?: T;
+            };
+        twitterHandle?: T;
+        maxTitleLength?: T;
+      };
   allowedAiBots?: T;
   llmsIntro?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "navigation_select".
+ */
+export interface NavigationSelect<T extends boolean = true> {
+  header?:
+    | T
+    | {
+        items?:
+          | T
+          | {
+              kind?: T;
+              label?: T;
+              hidden?: T;
+              link?:
+                | T
+                | {
+                    linkType?: T;
+                    doc?: T;
+                    system?: T;
+                    url?: T;
+                    newTab?: T;
+                  };
+              children?:
+                | T
+                | {
+                    label?: T;
+                    linkType?: T;
+                    doc?: T;
+                    system?: T;
+                    url?: T;
+                    newTab?: T;
+                    id?: T;
+                  };
+              showAllLink?: T;
+              id?: T;
+            };
+        cta?:
+          | T
+          | {
+              label?: T;
+              linkType?: T;
+              doc?: T;
+              system?: T;
+              url?: T;
+              newTab?: T;
+            };
+      };
+  footer?:
+    | T
+    | {
+        columns?:
+          | T
+          | {
+              kind?: T;
+              title?: T;
+              limit?: T;
+              links?:
+                | T
+                | {
+                    label?: T;
+                    linkType?: T;
+                    doc?: T;
+                    system?: T;
+                    url?: T;
+                    newTab?: T;
+                    id?: T;
+                  };
+              id?: T;
+            };
+        legalLinks?:
+          | T
+          | {
+              label?: T;
+              linkType?: T;
+              doc?: T;
+              system?: T;
+              url?: T;
+              newTab?: T;
+              id?: T;
+            };
+      };
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ui-texts_select".
+ */
+export interface UiTextsSelect<T extends boolean = true> {
+  home?:
+    | T
+    | {
+        eyebrow?: T;
+        titleA?: T;
+        titleB?: T;
+        titleC?: T;
+        lead?: T;
+        secondaryCta?: T;
+        pillars?:
+          | T
+          | {
+              value?: T;
+              id?: T;
+            };
+        expertisesEyebrow?: T;
+        expertisesTitleA?: T;
+        expertisesTitleB?: T;
+        citiesTitleA?: T;
+        citiesTitleB?: T;
+        casesEyebrow?: T;
+        casesTitleA?: T;
+        casesTitleB?: T;
+        allCases?: T;
+        insightsEyebrow?: T;
+        insightsTitleA?: T;
+        insightsTitleB?: T;
+        allPosts?: T;
+        aiBadge?: T;
+        aiTitle?: T;
+        aiText?: T;
+        aiCta?: T;
+        aiPoints?:
+          | T
+          | {
+              value?: T;
+              id?: T;
+            };
+      };
+  nav?:
+    | T
+    | {
+        home?: T;
+        agency?: T;
+        services?: T;
+        cities?: T;
+        sectors?: T;
+        references?: T;
+        resources?: T;
+        quote?: T;
+        allServices?: T;
+        allCities?: T;
+        about?: T;
+        approach?: T;
+        contact?: T;
+        blog?: T;
+        guides?: T;
+        cases?: T;
+        menu?: T;
+        language?: T;
+        skip?: T;
+      };
+  cta?:
+    | T
+    | {
+        title?: T;
+        text?: T;
+        primary?: T;
+        secondary?: T;
+      };
+  common?:
+    | T
+    | {
+        trustedBy?: T;
+        alsoExplore?: T;
+        learnMore?: T;
+        seeCase?: T;
+        caseStudy?: T;
+        breadcrumbHome?: T;
+        faqTitle?: T;
+        previewBanner?: T;
+        example?: T;
+        allRightsReserved?: T;
+        capital?: T;
+        legal?: T;
+        privacy?: T;
+        cookies?: T;
+        footerAbout?: T;
+        otherCities?: T;
+        relatedServices?: T;
+        citiesServed?: T;
+      };
+  why?:
+    | T
+    | {
+        eyebrow?: T;
+        title?: T;
+        cityTitleA?: T;
+        cityTitleB?: T;
+        points?:
+          | T
+          | {
+              title?: T;
+              text?: T;
+              id?: T;
+            };
+      };
+  method?:
+    | T
+    | {
+        eyebrow?: T;
+        title?: T;
+        steps?:
+          | T
+          | {
+              title?: T;
+              text?: T;
+              id?: T;
+            };
+      };
+  cookieBanner?:
+    | T
+    | {
+        title?: T;
+        text?: T;
+        acceptAll?: T;
+        rejectAll?: T;
+        customize?: T;
+        save?: T;
+        necessary?: T;
+        analytics?: T;
+        marketing?: T;
+        policy?: T;
+        manage?: T;
+        whatsapp?: T;
+      };
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ui-texts-pages_select".
+ */
+export interface UiTextsPagesSelect<T extends boolean = true> {
+  service?:
+    | T
+    | {
+        eyebrow?: T;
+        problemsTitle?: T;
+        deliverablesTitle?: T;
+        methodTitle?: T;
+        citiesTitle?: T;
+        relatedTitle?: T;
+        formTitle?: T;
+      };
+  city?:
+    | T
+    | {
+        eyebrow?: T;
+        titleA?: T;
+        titleB?: T;
+        servicesEyebrow?: T;
+        servicesTitleA?: T;
+        challengesTitle?: T;
+        playbooksTitle?: T;
+        howWeWorkTitle?: T;
+        sectorsEyebrow?: T;
+        sectorsTitle?: T;
+        sectorsText?: T;
+        exploreTitle?: T;
+        exploreText?: T;
+        otherCitiesCard?: T;
+        allServicesCard?: T;
+        guidesCard?: T;
+        guidesCardText?: T;
+        formTitleA?: T;
+        formTitleB?: T;
+        formText?: T;
+        perks?:
+          | T
+          | {
+              value?: T;
+              id?: T;
+            };
+        basedIn?: T;
+        servesFrom?: T;
+      };
+  sector?:
+    | T
+    | {
+        crumb?: T;
+        eyebrow?: T;
+        challengesTitle?: T;
+        approachTitle?: T;
+        servicesTitle?: T;
+      };
+  page?:
+    | T
+    | {
+        inBrief?: T;
+        presentationTitle?: T;
+        localTitle?: T;
+        subServicesTitle?: T;
+        secondaryCta?: T;
+        pricingTitle?: T;
+        pricingFactors?: T;
+        pricingIncluded?: T;
+        pricingOnQuote?: T;
+        pricingCta?: T;
+        pricingExcl?: T;
+        expertsTitle?: T;
+        testimonialsTitle?: T;
+        sameCityTitle?: T;
+        aboutTitle?: T;
+        sectorsLocalTitle?: T;
+        sectorsLocalNote?: T;
+        problemsLocalTitle?: T;
+        solutionsTitle?: T;
+        articlesTitle?: T;
+        quoteOnlyTitle?: T;
+        quoteOnlyText?: T;
+        otherCitiesTitle?: T;
+        nationalLink?: T;
+        cityPage?: T;
+      };
+  servicesIndex?:
+    | T
+    | {
+        title?: T;
+        lead?: T;
+      };
+  citiesIndex?:
+    | T
+    | {
+        title?: T;
+        lead?: T;
+      };
+  extra?:
+    | T
+    | {
+        sectorsTitle?: T;
+        casesTitle?: T;
+      };
+  notFound?:
+    | T
+    | {
+        title?: T;
+        text?: T;
+        back?: T;
+      };
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ui-texts-forms_select".
+ */
+export interface UiTextsFormsSelect<T extends boolean = true> {
+  form?:
+    | T
+    | {
+        title?: T;
+        name?: T;
+        email?: T;
+        phone?: T;
+        sector?: T;
+        sectorPlaceholder?: T;
+        message?: T;
+        consent?: T;
+        submit?: T;
+        sending?: T;
+        success?: T;
+        error?: T;
+        rateLimited?: T;
+        required?: T;
+        otherSector?: T;
+        company?: T;
+        city?: T;
+        cityPlaceholder?: T;
+        service?: T;
+        servicePlaceholder?: T;
+        budget?: T;
+        budgetPlaceholder?: T;
+        budgets?:
+          | T
+          | {
+              value?: T;
+              id?: T;
+            };
+      };
+  quote?:
+    | T
+    | {
+        title?: T;
+        lead?: T;
+      };
+  contact?:
+    | T
+    | {
+        address?: T;
+        phone?: T;
+        email?: T;
+        legalName?: T;
+        legalForm?: T;
+      };
+  pricing?:
+    | T
+    | {
+        onQuote?: T;
+        ht?: T;
+        from?: T;
+        monthly?: T;
+        project?: T;
+        cta?: T;
+        empty?: T;
+      };
+  pricingPage?:
+    | T
+    | {
+        navLabel?: T;
+        hubTitle?: T;
+        hubIntro?: T;
+        title?: T;
+        answer?: T;
+        meta?: T;
+        onQuote?: T;
+        onQuoteText?: T;
+        included?: T;
+        factors?: T;
+        formats?: T;
+        deliverables?: T;
+        excluded?: T;
+        service?: T;
+        cost?: T;
+        cta?: T;
+        ctaText?: T;
+        others?: T;
+        open?: T;
+      };
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ui-texts-resources_select".
+ */
+export interface UiTextsResourcesSelect<T extends boolean = true> {
+  blog?:
+    | T
+    | {
+        name?: T;
+        title?: T;
+        intro?: T;
+        all?: T;
+        categories?: T;
+        empty?: T;
+        readTime?: T;
+        published?: T;
+        updated?: T;
+        by?: T;
+        team?: T;
+        reviewedBy?: T;
+        toc?: T;
+        sources?: T;
+        faq?: T;
+        related?: T;
+        ctaTitle?: T;
+        ctaText?: T;
+      };
+  tools?:
+    | T
+    | {
+        name?: T;
+        title?: T;
+        intro?: T;
+        howTo?: T;
+        method?: T;
+        tips?: T;
+        privacy?: T;
+        related?: T;
+        others?: T;
+        open?: T;
+        ctaTitle?: T;
+        ctaText?: T;
+        categories?:
+          | T
+          | {
+              ads?: T;
+              seo?: T;
+              geo?: T;
+              social?: T;
+              business?: T;
+            };
+      };
+  academy?:
+    | T
+    | {
+        name?: T;
+        title?: T;
+        intro?: T;
+        guides?: T;
+        tools?: T;
+        pending?: T;
+        allGuides?: T;
+      };
+  observatory?:
+    | T
+    | {
+        name?: T;
+        title?: T;
+        intro?: T;
+        method?: T;
+        methodText?: T;
+        limits?: T;
+        keywords?: T;
+        byLang?: T;
+        byRange?: T;
+        themes?: T;
+        theme?: T;
+        upper?: T;
+        trend?: T;
+        up?: T;
+        down?: T;
+        new?: T;
+        flat?: T;
+        top?: T;
+        cities?: T;
+        city?: T;
+        langs?:
+          | T
+          | {
+              fr?: T;
+              en?: T;
+              ar?: T;
+            };
+        preview?: T;
+      };
+  ecosystem?:
+    | T
+    | {
+        title?: T;
+        searches?: T;
+        source?: T;
+        guides?: T;
+      };
+  _status?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
@@ -4279,10 +5910,30 @@ export interface TaskSchedulePublish {
           value: number | Page;
         } | null)
       | ({
+          relationTo: 'services';
+          value: number | Service;
+        } | null)
+      | ({
+          relationTo: 'cities';
+          value: number | City;
+        } | null)
+      | ({
+          relationTo: 'sectors';
+          value: number | Sector;
+        } | null)
+      | ({
+          relationTo: 'local-services';
+          value: number | LocalService;
+        } | null)
+      | ({
+          relationTo: 'case-studies';
+          value: number | CaseStudy;
+        } | null)
+      | ({
           relationTo: 'posts';
           value: number | Post;
         } | null);
-    global?: string | null;
+    global?: ('navigation' | 'ui-texts' | 'ui-texts-pages' | 'ui-texts-forms' | 'ui-texts-resources') | null;
     user?: {
       relationTo: 'users';
       value: number | User;

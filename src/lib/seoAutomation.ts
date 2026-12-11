@@ -17,6 +17,7 @@ import {
   translateDoc,
 } from './seoAssistant'
 import { scheduleLinkRebuild } from './linking'
+import { logAutomation, runTranslation, type TargetLocale } from './translationMemory'
 import type { CollectionAfterChangeHook } from 'payload'
 
 /** Publication (ou republication après changement d'alias) : le maillage interne est recalculé automatiquement.
@@ -79,7 +80,10 @@ export const seoEndpoints: Endpoint[] = [
       if (!ROUTABLE.includes(b.collection)) throw Object.assign(new Error('Collection non prise en charge'), { status: 400 })
       const to = loc(b.to)
       if (to === 'fr') throw Object.assign(new Error('La langue source est le français'), { status: 400 })
-      return translateDoc(req.payload, b.collection, Number(b.id), to)
+      // Moteur suivi (mémoire de traduction) : manquants et obsolètes seulement, validées à la main préservées
+      const r = await runTranslation(req.payload, b.collection, Number(b.id), to as TargetLocale, { apply: true })
+      await logAutomation(req.payload, { type: 'translation', action: 'Traduction depuis la fiche', mode: 'application', status: r.errors.length ? 'partial' : 'ok', user: (req.user as { id?: number } | null)?.id ?? null, scope: `${b.collection}/${b.id} · ${to}`, counts: { traduits: r.applied.length, aRevoir: r.plan.filter((p) => p.action === 'review').length }, errors: r.errors })
+      return { translated: [...r.applied, ...(r.slug ? ['slug'] : [])], review: r.plan.filter((p) => p.action === 'review').map((p) => p.path) }
     }),
   },
   {

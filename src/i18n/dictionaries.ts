@@ -1,4 +1,5 @@
 import type { Locale } from './config'
+import { getUiOverrides } from '../lib/uiTexts'
 
 const fr = {
   nav: {
@@ -1172,8 +1173,49 @@ const ar: Dict = {
 
 const dictionaries: Record<Locale, Dict> = { fr, en, ar }
 
-export function getDictionary(locale: Locale): Dict {
+/** Textes par défaut, définis dans le code (référence affichée dans le dashboard « Textes du site »). */
+export function defaultDictionary(locale: Locale): Dict {
   return dictionaries[locale]
+}
+
+/**
+ * Fusionne un texte publié depuis le dashboard avec le texte par défaut. Vide = défaut. Les textes à variables
+ * (fonctions) acceptent {1}, {2}… ; une liste remplie remplace entièrement la liste par défaut.
+ */
+function merge(def: unknown, ov: unknown): unknown {
+  if (ov === null || ov === undefined || ov === '') return def
+  if (typeof def === 'function') {
+    if (typeof ov !== 'string' || !ov.trim()) return def
+    return (...args: unknown[]) => ov.replace(/\{(\d)\}/g, (_, i) => String(args[Number(i) - 1] ?? ''))
+  }
+  if (Array.isArray(def)) {
+    if (!Array.isArray(ov) || !ov.length) return def
+    const objects = def.some((x) => typeof x === 'object')
+    const rows = ov
+      .map((r: any) => (objects ? { title: r?.title ?? '', text: r?.text ?? '' } : r?.value))
+      .filter((r: any) => (objects ? r.title : typeof r === 'string' && r.trim()))
+    return rows.length ? rows : def
+  }
+  if (def && typeof def === 'object') {
+    if (typeof ov !== 'object') return def
+    const out: Record<string, unknown> = {}
+    for (const [k, v] of Object.entries(def)) out[k] = merge(v, (ov as Record<string, unknown>)[k])
+    return out
+  }
+  return typeof ov === 'string' && ov.trim() ? ov : def
+}
+
+const mergedCache = new Map<Locale, { version: number; dict: Dict }>()
+
+/** Textes du site : défauts du code + textes publiés dans le dashboard (chargés par loadUiTexts). */
+export function getDictionary(locale: Locale): Dict {
+  const ov = getUiOverrides(locale)
+  if (!ov) return dictionaries[locale]
+  const hit = mergedCache.get(locale)
+  if (hit && hit.version === ov.version) return hit.dict
+  const dict = merge(dictionaries[locale], ov.data) as Dict
+  mergedCache.set(locale, { version: ov.version, dict })
+  return dict
 }
 
 export type Dictionary = Dict

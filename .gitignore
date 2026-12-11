@@ -57,3 +57,4 @@ node_modules/
 deploy/load-test/results-*
 deploy/load-test/urls.json
 .env.production
+staging-data/

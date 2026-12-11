@@ -51,8 +51,11 @@ services:
     logging:
       driver: json-file
       options: { max-size: '10m', max-file: '3' }
+    # Démarre après l'application (qui applique les migrations au démarrage) : pas de migrations concurrentes
     depends_on:
       db:
+        condition: service_healthy
+      app:
         condition: service_healthy
 
   # Outil ponctuel : remplit la base avec les contenus initiaux (staging).

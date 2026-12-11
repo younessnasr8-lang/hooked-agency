@@ -1,4 +1,5 @@
-import type { CollectionBeforeOperationHook, CollectionConfig } from 'payload'
+import { APIError, type GlobalBeforeChangeHook, type CollectionBeforeChangeHook, type CollectionBeforeOperationHook, type CollectionConfig } from 'payload'
+import { hasRole, type Role } from '../access/roles'
 
 /**
  * Garde anti-dépublication.
@@ -32,6 +33,18 @@ export const preservePublishedStatus: CollectionBeforeOperationHook = async ({
   return args
 }
 
+/**
+ * Publication réservée aux rôles administrateur, responsable SEO et rédacteur : un traducteur (ou tout autre rôle
+ * autorisé à modifier) enregistre des brouillons. Les opérations système (publication programmée, scripts) n'ont pas
+ * d'utilisateur et ne sont pas concernées.
+ */
+export const publishRoleGuard: CollectionBeforeChangeHook = ({ data, req }) => {
+  if (data?._status !== 'published' || !req.user || req.user.collection !== 'users') return data
+  if (!hasRole(req.user as { roles?: Role[] }, 'admin', 'seo', 'editor'))
+    throw new APIError('Publication réservée aux rôles Administrateur, Responsable SEO et Rédacteur : enregistrez en brouillon pour relecture.', 403, undefined, true)
+  return data
+}
+
 /** Ajoute la garde à toutes les collections avec brouillons. */
 export function withPublishGuard(collections: CollectionConfig[]): CollectionConfig[] {
   return collections.map((c) => {
@@ -42,7 +55,16 @@ export function withPublishGuard(collections: CollectionConfig[]): CollectionCon
       hooks: {
         ...c.hooks,
         beforeOperation: [...(c.hooks?.beforeOperation ?? []), preservePublishedStatus],
+        beforeChange: [publishRoleGuard, ...(c.hooks?.beforeChange ?? [])],
       },
     }
   })
+}
+
+/** Même règle pour les réglages globaux avec brouillons (menus, textes du site). */
+export const globalPublishRoleGuard: GlobalBeforeChangeHook = ({ data, req }) => {
+  if (data?._status !== 'published' || !req.user || req.user.collection !== 'users') return data
+  if (!hasRole(req.user as { roles?: Role[] }, 'admin', 'seo', 'editor'))
+    throw new APIError('Publication réservée aux rôles Administrateur, Responsable SEO et Rédacteur : enregistrez en brouillon pour relecture.', 403, undefined, true)
+  return data
 }

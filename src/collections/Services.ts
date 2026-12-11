@@ -19,7 +19,7 @@ export const Services: CollectionConfig = {
   admin: {
     useAsTitle: 'title',
     group: 'Pages commerciales',
-    defaultColumns: ['title', 'category', 'review', 'featured', '_status'],
+    defaultColumns: ['title', 'serviceCategory', 'review', 'featured', '_status'],
     description:
       'Une page nationale par service. Fusionner les services dont l’intention de recherche est identique.',
   },
@@ -43,11 +43,31 @@ export const Services: CollectionConfig = {
     slugField(),
     reviewField,
     {
+      name: 'serviceCategory',
+      type: 'relationship',
+      relationTo: 'service-categories',
+      label: 'Catégorie',
+      required: true,
+      admin: { position: 'sidebar', description: 'Catégories gérées dans Contenu → Catégories de services.' },
+    },
+    {
+      // Ancienne catégorie fixe : conservée pour compatibilité, synchronisée avec « Catégorie » si la clé existe.
       name: 'category',
       type: 'select',
-      required: true,
       options: [...SERVICE_CATEGORIES],
-      admin: { position: 'sidebar' },
+      admin: { hidden: true },
+      hooks: {
+        beforeChange: [
+          async ({ siblingData, value, req }) => {
+            const ref = siblingData?.serviceCategory
+            const id = typeof ref === 'object' && ref ? ref.id : ref
+            if (!id) return value
+            const cat = await req.payload.findByID({ collection: 'service-categories', id, depth: 0, overrideAccess: true, req, select: { key: true } as never }).catch(() => null)
+            const key = (cat as { key?: string } | null)?.key
+            return SERVICE_CATEGORIES.some((c) => c.value === key) ? key : null
+          },
+        ],
+      },
     },
     iconField,
     { name: 'order', type: 'number', defaultValue: 100, admin: { position: 'sidebar' } },

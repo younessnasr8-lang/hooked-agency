@@ -1,3 +1,4 @@
+import { loadSiteConfig } from '@/lib/siteConfig'
 import type { Metadata } from 'next'
 import { draftMode } from 'next/headers'
 import { notFound } from 'next/navigation'
@@ -51,6 +52,7 @@ async function resolve(
   preview: boolean,
 ): Promise<Resolved | null> {
   if (!isLocale(locale)) return null
+  await loadSiteConfig(locale)
   const section = dec(slug)
   if (section === TOOLS_SECTION[locale]) {
     const tool = toolBySlug(locale, dec(item))

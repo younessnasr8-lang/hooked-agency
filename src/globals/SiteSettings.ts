@@ -259,6 +259,83 @@ export const SiteSettings: GlobalConfig = {
           ],
         },
         {
+          label: 'SEO global',
+          fields: [
+            {
+              name: 'seoDefaults',
+              type: 'group',
+              label: 'Paramètres SEO par défaut',
+              admin: { description: 'Appliqués quand une page ne définit pas sa propre valeur. Les pages gardent la priorité.' },
+              fields: [
+                {
+                  type: 'row',
+                  fields: [
+                    { name: 'siteName', type: 'text', label: 'Nom du site (Open Graph)', defaultValue: 'Hooked Agency', admin: { width: '50%' } },
+                    {
+                      name: 'titleSuffix',
+                      type: 'text',
+                      label: 'Suffixe des titres',
+                      localized: true,
+                      admin: { width: '50%', description: 'Ex. « | Hooked Agency ». Vide = aucun ajout. Ajouté seulement si le titre ne contient pas déjà le nom du site.' },
+                    },
+                  ],
+                },
+                {
+                  name: 'defaultDescription',
+                  type: 'textarea',
+                  label: 'Meta description par défaut',
+                  localized: true,
+                  admin: { description: 'Utilisée si une page n’a pas de description (110–160 caractères conseillés).' },
+                },
+                { name: 'defaultOgImage', type: 'upload', relationTo: 'media', label: 'Image de partage par défaut (1200 × 630)' },
+                {
+                  name: 'systemPages',
+                  type: 'array',
+                  label: 'Title et meta des pages système',
+                  labels: { singular: 'Page système', plural: 'Pages système' },
+                  admin: {
+                    initCollapsed: true,
+                    description: 'Accueil, devis, hubs, outils, académie, tarifs, blog. Champ vide = valeur par défaut actuelle (définie dans le code).',
+                  },
+                  fields: [
+                    {
+                      name: 'page',
+                      type: 'select',
+                      required: true,
+                      options: [
+                        { label: 'Accueil', value: 'home' },
+                        { label: 'Demande de devis', value: 'quote' },
+                        { label: 'Tous les services', value: 'services' },
+                        { label: 'Toutes les villes', value: 'cities' },
+                        { label: 'Outils', value: 'tools' },
+                        { label: 'Académie', value: 'academy' },
+                        { label: 'Observatoire', value: 'observatory' },
+                        { label: 'Tarifs (hub)', value: 'pricing' },
+                        { label: 'Blog', value: 'blog' },
+                      ],
+                    },
+                    { name: 'title', type: 'text', label: 'Balise title', localized: true },
+                    { name: 'description', type: 'textarea', label: 'Meta description', localized: true },
+                  ],
+                },
+                {
+                  type: 'row',
+                  fields: [
+                    { name: 'twitterHandle', type: 'text', label: 'Compte X / Twitter (@…)', admin: { width: '50%' } },
+                    {
+                      name: 'maxTitleLength',
+                      type: 'number',
+                      label: 'Longueur max. des titres (audit)',
+                      defaultValue: 65,
+                      admin: { width: '50%' },
+                    },
+                  ],
+                },
+              ],
+            },
+          ],
+        },
+        {
           label: 'Robots & IA',
           fields: [
             {

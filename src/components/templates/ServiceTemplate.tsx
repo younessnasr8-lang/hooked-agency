@@ -138,6 +138,9 @@ export async function ServiceTemplate({
   )
   const localByCity = new Map(pagesOfService.map((p) => [idOf(p.city as number), p]))
 
+  // Même catégorie : relation « Catégorie » (dashboard) d'abord, ancienne clé en repli
+  const catId = (x: Service) => (typeof x.serviceCategory === 'object' && x.serviceCategory ? x.serviceCategory.id : x.serviceCategory)
+  const sameCategory = (a: Service, b: Service) => (catId(a) && catId(b) ? catId(a) === catId(b) : a.category === b.category)
   const related =
     (
       service.relatedServices?.filter((s) => typeof s === 'object') as Service[] | undefined
@@ -146,7 +149,7 @@ export async function ServiceTemplate({
     related.length
       ? related
       : allServices
-          .filter((s) => s.category === service.category && s.id !== service.id)
+          .filter((s) => s.id !== service.id && sameCategory(s, service))
           .slice(0, 3)
   ).filter((s) => !policy.isDisabled('services', s.id))
   const shownHrefs = [
