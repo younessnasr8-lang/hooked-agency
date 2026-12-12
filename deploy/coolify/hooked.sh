@@ -81,8 +81,9 @@ cmd_backup() {
   c=$(dbc "$e"); [ -n "$c" ] || die "base $e arrêtée"
   a=""; [ -n "$(appuuid "$e")" ] && a=$(appc "$e"); dest=$BK_ROOT/$e; stamp=$(date +%F-%H%M); mkdir -p "$dest"
   DB=$(dbenv "$c" POSTGRES_DB); U=$(dbenv "$c" POSTGRES_USER)
-  docker exec "$c" pg_dump -U "$U" -d "${DB:-postgres}" -Fc > "$dest/db-$stamp.dump" || die "pg_dump a échoué"
-  docker exec -i "$c" pg_restore --list < "$dest/db-$stamp.dump" >/dev/null || die "sauvegarde illisible"
+  docker exec "$c" pg_dump -U "$U" -d "${DB:-postgres}" -Fc > "$dest/.db-$stamp.partial" || { rm -f "$dest/.db-$stamp.partial"; die "pg_dump a échoué"; }
+  docker exec -i "$c" pg_restore --list < "$dest/.db-$stamp.partial" >/dev/null || { rm -f "$dest/.db-$stamp.partial"; die "sauvegarde illisible"; }
+  mv "$dest/.db-$stamp.partial" "$dest/db-$stamp.dump"
   local vol=""
   [ -n "$a" ] && vol=$(docker inspect -f '{{range .Mounts}}{{if eq .Destination "/app/media"}}{{.Name}}{{end}}{{end}}' "$a")
   if [ -n "$vol" ]; then docker run --rm -v "$vol:/media:ro" -v "$dest:/out" alpine:3.22 tar czf "/out/media-$stamp.tgz" -C /media .
