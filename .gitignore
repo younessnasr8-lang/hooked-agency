@@ -69,3 +69,6 @@ reports/agents/data/
 reports/agents/runs/
 reports/agents/drafts/
 reports/agents/monday/
+
+# Surcharge locale du staging (empreinte du mot de passe d’accès)
+docker-compose.traefik.local.yml
