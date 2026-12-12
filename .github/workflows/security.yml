@@ -32,13 +32,14 @@ jobs:
 
   semgrep:
     runs-on: ubuntu-latest
+    # Image officielle (le paquet pip de Semgrep plante avec le Python 3.14 des runners).
+    container: semgrep/semgrep:1.131.0
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           persist-credentials: false
       - name: Semgrep (OWASP Top 10, TypeScript, Next.js, secrets)
         run: |
-          python3 -m pip install --quiet semgrep==1.131.0
           semgrep scan --config p/owasp-top-ten --config p/typescript --config p/nextjs --config p/secrets \
             --exclude node_modules --exclude reports --exclude src/payload-types.ts --exclude src/migrations \
             --severity ERROR --error --metrics off
@@ -56,13 +57,16 @@ jobs:
       - run: npm ci --ignore-scripts
       - name: npm audit (production, élevée et critique bloquantes)
         run: npm audit --omit=dev --audit-level=high
+      # Trivy sans aquasecurity/trivy-action ni setup-trivy : ces deux actions ont été compromises
+      # le 19/03/2026 (GHSA-69fq-xp46-6x23) et leurs anciennes étiquettes ont été supprimées.
+      # Image officielle en version saine (0.69.3, pas 0.69.4/0.69.5/0.69.6) ; l'empreinte est affichée
+      # pour pouvoir épingler ensuite l'image par digest.
       - name: Trivy (dépendances, secrets, Dockerfile, docker-compose)
-        uses: aquasecurity/trivy-action@b6643a29fecd7f34b3597bc6acb0a98b03d33ff8 # v0.33.1
-        with:
-          scan-type: fs
-          scan-ref: .
-          scanners: vuln,secret,misconfig
-          severity: HIGH,CRITICAL
-          ignore-unfixed: true
-          exit-code: '1'
-          skip-dirs: node_modules,reports
+        env:
+          TRIVY_IMAGE: aquasec/trivy:0.69.3
+        run: |
+          docker pull "$TRIVY_IMAGE"
+          docker image inspect --format '{{index .RepoDigests 0}}' "$TRIVY_IMAGE"
+          docker run --rm -v "$PWD:/src:ro" -w /src "$TRIVY_IMAGE" fs . \
+            --scanners vuln,secret,misconfig --severity HIGH,CRITICAL --ignore-unfixed \
+            --skip-dirs node_modules,reports --exit-code 1 --no-progress
