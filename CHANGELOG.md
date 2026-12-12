@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.17.4 — 12/12/2026 — Staging en ligne sur le VPS
+
+- `deploy/staging-quick.sh` : staging en une commande sur le VPS Coolify (swap, code `develop`, secrets générés sur le serveur, publication HTTPS par le Traefik de Coolify avec mot de passe d'accès et `X-Robots-Tag: noindex`, contrôle de santé) ; sous-commandes `import` (empreintes vérifiées, confirmation « RESTAURER »), `admin`, `access` (changement du mot de passe d'accès, saisie masquée), `status`.
+- Serveur : pare-feu Hostinger `hooked-vps` (22/80/443 + ICMP, IPv4 et IPv6), clé SSH de l'administrateur ajoutée et testée, compte Coolify avec 2FA.
+- https://staging.hookeddigitalagency.com en ligne : contenus importés (22 954 mots-clés, médias, 8 leads de test), mot de passe admin défini sur le serveur.
+
 ## 0.17.3 — 12/12/2026 — Coolify : interventions simplifiées et sécurisées
 
 - Traduction : `TRANSLATION_PROVIDER=claude-code` par défaut (aucun moteur sur le serveur ; traductions préparées par Claude Code puis importées après validation).

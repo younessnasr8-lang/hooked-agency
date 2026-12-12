@@ -1,4 +1,8 @@
-# Progression — 12 décembre 2026 (v0.17.1)
+# Progression — 12 décembre 2026 (v0.17.4)
+
+## v0.17.4 — staging en ligne
+- Fait : pare-feu Hostinger, clé SSH testée, Coolify (2FA), DNS `coolify` et `staging`, staging déployé, contenus importés, admin défini, accès protégé.
+- Reste avant production : 2FA admin à enrôler, adresse admin réelle ; Coolify (domaine d'instance, inscriptions fermées, mot de passe) ; durcissement serveur (Fail2ban, mises à jour, rotation du mot de passe root, verrouillage SSH après confirmation) ; sauvegardes quotidiennes + copie externe chiffrée + test de restauration ; tests de sécurité du staging, HSTS, CSP ; dépôt privé ; CNDP. Ne pas lancer `do-release-upgrade`.
 
 ## v0.17.1 — lancement : seule priorité (gel des nouveaux modules)
 | Élément | Statut |
