@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.18.0 — 12/12/2026 — 14 nouveaux services, 9 brouillons publiés, pages Casablanca (staging)
+
+- 14 services FR/EN/AR (`scripts/content-services-v2/svc-*.ts`) : génération de leads B2B & B2C, performance marketing, media buying, WhatsApp marketing, e-réputation, production audiovisuelle, développement web sur mesure, chatbots IA, agents IA, inbound marketing, email marketing, intégration CRM, CRO, applications mobiles. Périmètres distincts des pages existantes (Vidéo & UGC, Sites web, Acquisition & Ads, Solutions IA) ; aucun chiffre, client, tarif ou partenariat.
+- 5 pages Casablanca (leads, audiovisuel, web sur mesure, media buying, performance) ; analyse des opportunités Rabat, Marrakech, Tanger, Agadir, Dakhla (`cities-analysis.md`).
+- `scripts/apply-services-v2.ts` : contrôle qualité, création/mise à jour idempotente, publication, publication des 9 services en brouillon (leads B2B devient la spécialisation du service leads), maillage (sous-services, services liés, secteurs), rattachement de 220 mots-clés du registre. Refuse de s'exécuter hors staging/local.
+- `staging-quick.sh content` : sauvegarde de la base, mise à jour du code, publication des contenus (service Docker `content`, profil tools).
+
 ## 0.17.4 — 12/12/2026 — Staging en ligne sur le VPS
 
 - `deploy/staging-quick.sh` : staging en une commande sur le VPS Coolify (swap, code `develop`, secrets générés sur le serveur, publication HTTPS par le Traefik de Coolify avec mot de passe d'accès et `X-Robots-Tag: noindex`, contrôle de santé) ; sous-commandes `import` (empreintes vérifiées, confirmation « RESTAURER »), `admin`, `access` (changement du mot de passe d'accès, saisie masquée), `status`.

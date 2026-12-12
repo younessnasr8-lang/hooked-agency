@@ -7,6 +7,7 @@
 #   bash staging-quick.sh up       installe / met à jour le staging (develop) et le publie en HTTPS, protégé par mot de passe
 #   bash staging-quick.sh import   charge db.dump + media.tgz + SHA256SUMS depuis /srv/hooked-backups/staging/initial
 #   bash staging-quick.sh admin    définit le mot de passe d'un compte Hooked OS (saisie masquée, 2FA à réenrôler)
+#   bash staging-quick.sh content  met à jour le code et publie les contenus préparés (sauvegarde de la base avant)
 #   bash staging-quick.sh access   change le mot de passe d'accès au staging (utilisateur hooked, saisie masquée)
 #   bash staging-quick.sh status   état des conteneurs, /healthz et certificat
 set -euo pipefail
@@ -118,6 +119,25 @@ cmd_import() {
 
 cmd_admin() { docker exec -it "$(dc ps -q app)" node /app/ops/set-admin-password.mjs; }
 
+cmd_content() {
+  [ -f "$OVR" ] || { echo "✘ staging non installé : lancez d'abord « up »"; exit 1; }
+  grep -q '^NEXT_PUBLIC_SITE_URL=https://staging\.' "$APP/.env.production" || { echo "✘ refusé : ce n'est pas le staging"; exit 1; }
+  echo "== 1/4 Code ($BRANCH)"
+  git -C "$APP" fetch -q origin "$BRANCH" && git -C "$APP" checkout -q -B "$BRANCH" "origin/$BRANCH"
+  echo "   commit $(git -C "$APP" rev-parse --short HEAD)"
+  echo "== 2/4 Sauvegarde de la base avant modification"
+  local F; F="$BK/avant-contenus-$(date +%Y%m%d-%H%M).dump"
+  dc exec -T db pg_dump -U hooked -d hooked -Fc > "$F" && chmod 600 "$F"
+  echo "   $F ($(du -h "$F" | cut -f1))"
+  echo "== 3/4 Préparation de l'outil (quelques minutes)"
+  dc --profile tools build -q content
+  echo "== 4/4 Publication des contenus"
+  dc --profile tools run --rm content
+  echo
+  echo "✔ Contenus publiés. Pages visibles d'ici 5 minutes (cache)."
+  echo "  Sauvegarde d'avant la publication : $F"
+}
+
 cmd_access() {
   [ -f "$OVR" ] || { echo "✘ staging non installé : lancez d'abord « up »"; exit 1; }
   local A B
@@ -139,4 +159,4 @@ cmd_status() {
   echo | openssl s_client -servername "$DOMAIN" -connect "$DOMAIN:443" 2>/dev/null | openssl x509 -noout -issuer -enddate 2>/dev/null || echo "certificat : pas encore délivré"
 }
 
-case "${1:-}" in up) cmd_up ;; import) cmd_import ;; admin) cmd_admin ;; access) cmd_access ;; status) cmd_status ;; *) sed -n 2,12p "$0" | sed 's/^# \{0,1\}//'; exit 1 ;; esac
+case "${1:-}" in up) cmd_up ;; import) cmd_import ;; admin) cmd_admin ;; access) cmd_access ;; content) cmd_content ;; status) cmd_status ;; *) sed -n 2,13p "$0" | sed 's/^# \{0,1\}//'; exit 1 ;; esac

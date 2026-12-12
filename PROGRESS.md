@@ -1,4 +1,8 @@
-# Progression — 12 décembre 2026 (v0.17.4)
+# Progression — 12 décembre 2026 (v0.18.0)
+
+## v0.18.0 — offre élargie (staging)
+- 38 services publiés sur le staging (15 + 9 brouillons + 14 nouveaux), 5 pages Casablanca ; testés en local : 200, un H1, hreflang FR/EN/AR, RTL, sitemap.
+- À valider par la direction : contenus des nouvelles pages ; capacité réelle en développement web/mobile ; transferts de mots-clés entre pages ; brouillons EN/AR en attente sur 102, 105, 106, 108 (maillage retour non appliqué tant qu'ils ne sont pas validés) ; mots-clés WhatsApp/e-réputation/AR à mesurer.
 
 ## v0.17.4 — staging en ligne
 - Fait : pare-feu Hostinger, clé SSH testée, Coolify (2FA), DNS `coolify` et `staging`, staging déployé, contenus importés, admin défini, accès protégé.

@@ -95,6 +95,23 @@ services:
       db:
         condition: service_healthy
 
+  # Outil ponctuel : publie les services v2 sur le staging (refuse de s'exécuter hors staging).
+  # bash deploy/staging-quick.sh content
+  content:
+    build:
+      context: .
+      target: builder
+    profiles: [tools]
+    env_file: .env.production
+    environment:
+      NODE_ENV: production
+      DATABASE_URL: postgres://hooked_app:${APP_DB_PASSWORD}@db:5432/hooked
+    networks: [backend]
+    command: ['npx', 'tsx', 'scripts/apply-services-v2.ts']
+    depends_on:
+      db:
+        condition: service_healthy
+
   db:
     image: postgres:16-alpine
     restart: unless-stopped
