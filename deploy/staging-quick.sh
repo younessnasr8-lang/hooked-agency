@@ -7,6 +7,7 @@
 #   bash staging-quick.sh up       installe / met à jour le staging (develop) et le publie en HTTPS, protégé par mot de passe
 #   bash staging-quick.sh import   charge db.dump + media.tgz + SHA256SUMS depuis /srv/hooked-backups/staging/initial
 #   bash staging-quick.sh admin    définit le mot de passe d'un compte Hooked OS (saisie masquée, 2FA à réenrôler)
+#   bash staging-quick.sh access   change le mot de passe d'accès au staging (utilisateur hooked, saisie masquée)
 #   bash staging-quick.sh status   état des conteneurs, /healthz et certificat
 set -euo pipefail
 [ "$(id -u)" = 0 ] || { echo "À lancer en root"; exit 1; }
@@ -117,10 +118,25 @@ cmd_import() {
 
 cmd_admin() { docker exec -it "$(dc ps -q app)" node /app/ops/set-admin-password.mjs; }
 
+cmd_access() {
+  [ -f "$OVR" ] || { echo "✘ staging non installé : lancez d'abord « up »"; exit 1; }
+  local A B
+  read -rsp "Nouveau mot de passe d'accès (12 caractères minimum, non affiché) : " A; echo
+  read -rsp "Confirmer : " B; echo
+  [ "$A" = "$B" ] || { echo "✘ Les mots de passe diffèrent. Rien n'a été modifié."; exit 1; }
+  [ ${#A} -ge 12 ] || { echo "✘ Trop court (12 caractères minimum). Rien n'a été modifié."; exit 1; }
+  HASH=$(printf '%s' "$A" | openssl passwd -apr1 -stdin | sed 's/\$/$$/g') \
+    awk '/basicauth\.users=/{sub(/users=.*/, "users=hooked:" ENVIRON["HASH"])}1' "$OVR" > "$OVR.tmp"
+  grep -q 'basicauth.users=hooked:\$\$apr1' "$OVR.tmp" || { rm -f "$OVR.tmp"; echo "✘ échec, rien n'a été modifié"; exit 1; }
+  install -m 600 "$OVR.tmp" "$OVR" && rm -f "$OVR.tmp"
+  dc up -d app >/dev/null
+  echo "✔ Mot de passe d'accès changé (utilisateur : hooked). Rechargez la page dans 10 secondes."
+}
+
 cmd_status() {
   dc ps --format 'table {{.Service}}\t{{.Status}}'
   health && echo "/healthz : OK" || echo "/healthz : KO"
   echo | openssl s_client -servername "$DOMAIN" -connect "$DOMAIN:443" 2>/dev/null | openssl x509 -noout -issuer -enddate 2>/dev/null || echo "certificat : pas encore délivré"
 }
 
-case "${1:-}" in up) cmd_up ;; import) cmd_import ;; admin) cmd_admin ;; status) cmd_status ;; *) sed -n 2,11p "$0" | sed 's/^# \{0,1\}//'; exit 1 ;; esac
+case "${1:-}" in up) cmd_up ;; import) cmd_import ;; admin) cmd_admin ;; access) cmd_access ;; status) cmd_status ;; *) sed -n 2,12p "$0" | sed 's/^# \{0,1\}//'; exit 1 ;; esac
