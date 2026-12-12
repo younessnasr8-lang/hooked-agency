@@ -1,4 +1,14 @@
-# Progression — 12 décembre 2026 (v0.16.0)
+# Progression — 12 décembre 2026 (v0.17.0)
+
+## v0.17.0 — Hooked AI OS (agents préparés, activation après lancement)
+| Élément | Statut |
+| --- | --- |
+| 14 agents + Hooked AI Director (Claude Code) | Prêts dans `.claude/agents/` |
+| Registre, règles, contrat de sortie, garde-fou | Prêts, 170/170 contrôles (`npm run agents:test`, CI) |
+| Instantané lecture seule + rapport du lundi | Fonctionnels sur la base locale |
+| Pilote réel | Local SEO & Expansion — Dakhla (demande non mesurée) |
+| Données réelles (GSC, Bing, GA4, relevés GEO) | Après lancement |
+| Vue « Agents » dans Hooked OS, tâche planifiée du lundi | Après lancement |
 
 ## v0.16.0 — sécurité et finalisation commerciale
 | Élément | Statut |

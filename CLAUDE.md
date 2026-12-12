@@ -31,5 +31,11 @@ en français, anglais et arabe. Next.js 16 + Payload CMS 3 + PostgreSQL 16. Voir
 ## Commandes
 `npm run dev` · `npm run typecheck` · `npm run build` · `npm run seed` · `npm run screenshots` · `npm run test:e2e`
 
+## Agents IA (Hooked AI OS)
+Définitions dans `.claude/agents/` (14 agents + Hooked AI Director), registre `.claude/agents/registry.json`,
+règles et contrat dans `.claude/skills/hooked-agent-rules/`. Les agents lisent l'instantané `npm run agents:snapshot`
+(lecture seule, sans données personnelles), écrivent seulement dans `reports/agents/` (garde-fou
+`.claude/hooks/agent-guard.mjs`) et chaque résultat passe `npm run agents:validate`. Voir HOOKED-AI-OS.md.
+
 ## Suivi
 Mettre à jour PROGRESS.md et CHANGELOG.md à chaque session.

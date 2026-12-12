@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.17.0 — 12/12/2026 — Hooked AI OS (définitions des agents)
+
+- 14 agents Claude Code + orchestrateur Hooked AI Director (`.claude/agents/`), registre JSON (missions, sources, permissions, fréquence, statut, budget, collections Hooked OS réutilisées).
+- Skills : règles communes et contrat `hooked-agent-run/1`, rapport du lundi, relevé GEO manuel, stratégie d'une nouvelle ville.
+- Garde-fou PreToolUse : écriture limitée à `reports/agents/`, secrets, base, SSH, push, déploiement et réseau externe bloqués ; paramètres projet interdisant la lecture des secrets.
+- `npm run agents:snapshot` (instantané lecture seule, CRM en agrégats), `agents:validate`, `agents:report` (rapport du lundi déterministe), `agents:test` (170 contrôles, en CI).
+- Compatibilité Claude Pro vérifiée et documentée (HOOKED-AI-OS.md) ; pilote réel sur Dakhla.
+
 ## 0.16.0 — 2026-12-12 (sécurité renforcée + finalisation commerciale)
 
 - CI Sécurité exécutée : Gitleaks 0 fuite, Trivy 0 élevée/critique, npm audit 0 élevée ; Semgrep a relevé un déchiffrement AES-GCM sans longueur d'étiquette (corrigé, V-26). Trivy lancé depuis l'image officielle 0.69.3 épinglée par digest (actions Trivy compromises en mars 2026 abandonnées) ; Semgrep en image officielle.

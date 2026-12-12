@@ -37,6 +37,8 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run typecheck
+      - name: Hooked AI OS (définitions d'agents, contrat, garde-fou)
+        run: npm run agents:test
       - run: npx payload migrate
       # Seed en mode production : pas de synchronisation dynamique du schéma (« push »). Sinon le serveur de production
       # détecte une base « poussée en dev » au démarrage et attend une réponse interactive : les tests E2E échouent.

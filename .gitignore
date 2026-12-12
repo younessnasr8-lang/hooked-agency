@@ -63,3 +63,9 @@ staging-data/
 reports/audit/*.csv
 .secrets/
 backups/
+
+# Hooked AI OS : instantanés de données, résultats et brouillons des agents (données métier, hors Git)
+reports/agents/data/
+reports/agents/runs/
+reports/agents/drafts/
+reports/agents/monday/

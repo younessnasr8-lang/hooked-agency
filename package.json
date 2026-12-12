@@ -25,7 +25,11 @@
     "test:unit": "tsx --test tests/unit/*.test.ts",
     "security:scan": "tsx scripts/security/scan.ts",
     "security:test": "node scripts/security-tests.mjs && node scripts/security/roles-test.mjs",
-    "security:rotate": "tsx scripts/security/rotate-local-accounts.ts"
+    "security:rotate": "tsx scripts/security/rotate-local-accounts.ts",
+    "agents:snapshot": "cross-env JOBS_AUTORUN=false NODE_OPTIONS=--no-deprecation tsx --env-file-if-exists=.env scripts/agents/snapshot.ts",
+    "agents:validate": "node scripts/agents/validate.mjs",
+    "agents:report": "node scripts/agents/monday-report.mjs",
+    "agents:test": "node scripts/agents/selftest.mjs"
   },
   "dependencies": {
     "@fontsource-variable/inter": "5.3.1",

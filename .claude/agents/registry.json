@@ -1,0 +1,745 @@
+{
+ "schema": "hooked-agents-registry/1",
+ "updated": "2026-12-12",
+ "execution": {
+  "runtime": "Claude Code (abonnement Claude Pro), sessions interactives",
+  "scheduled": "1 tâche planifiée hebdomadaire (rapport du lundi) — Pro : 5 exécutions planifiées par jour au maximum",
+  "containers": "aucun : pas de conteneur d'agent sur le VPS",
+  "data": "npm run agents:snapshot (lecture seule, hors Git)"
+ },
+ "schedule": {
+  "monday": [
+   "analytics-bi",
+   "seo-domination",
+   "competitor-ranking ou geo-domination (alternance)",
+   "technical-seo ou security-dev si alerte"
+  ],
+  "monthly": [
+   "keyword-intelligence",
+   "local-seo-expansion",
+   "authority-backlinks",
+   "internal-linking",
+   "brand-entity"
+  ],
+  "onDemand": [
+   "content-authority",
+   "translation-multilingual",
+   "cro-acquisition"
+  ]
+ },
+ "approvalRequired": [
+  "publication",
+  "mise en production / déploiement",
+  "suppression",
+  "redirection",
+  "noindex / robots.txt",
+  "dépense ou API payante",
+  "prise de contact externe",
+  "prix et offres",
+  "accès, rôles et secrets",
+  "toute modification de hookeddigital.net (interdite)"
+ ],
+ "agents": [
+  {
+   "id": "hooked-ai-director",
+   "name": "Hooked AI Director",
+   "role": "orchestrator",
+   "missions": [
+    "Distribuer les missions",
+    "Mutualiser les données (instantané unique)",
+    "Éviter les analyses en double",
+    "Prioriser les opportunités commerciales",
+    "Contrôler la consommation (4 agents max par session)",
+    "Centraliser les recommandations",
+    "Préparer les plans d'action et le rapport du lundi",
+    "Soumettre les actions sensibles à validation"
+   ],
+   "data": [
+    "reports/agents/data/*",
+    "reports/agents/runs/*"
+   ],
+   "external": [],
+   "frequency": "hebdomadaire (lundi) + à la demande",
+   "trigger": "/monday-report ou tâche planifiée Claude Code",
+   "status": "prêt",
+   "blockedBy": [],
+   "file": ".claude/agents/hooked-ai-director.md",
+   "permissions": {
+    "tools": "lecture du dépôt et de l'instantané, web public, écriture limitée à reports/agents/",
+    "database": "aucune (instantané en lecture seule)",
+    "personalData": "aucune (CRM en agrégats)",
+    "guard": ".claude/hooks/agent-guard.mjs reports"
+   },
+   "output": "reports/agents/runs/<date>/hooked-ai-director.json",
+   "costControl": {
+    "model": "inherit",
+    "maxTurns": 60
+   },
+   "hookedOs": {
+    "collectionsReused": [
+     "automation-logs"
+    ],
+    "dashboardSpace": "après lancement (vue Agents de Hooked OS)"
+   }
+  },
+  {
+   "id": "seo-domination",
+   "name": "SEO Domination Agent",
+   "role": "agent",
+   "missions": [
+    "Audit SEO complet",
+    "Suivi de l'indexation",
+    "Optimisation des pages commerciales",
+    "Détection de la cannibalisation",
+    "Opportunités de progression",
+    "Plan d'action vers les premières positions"
+   ],
+   "data": [
+    "opportunities.json",
+    "keywords.jsonl",
+    "catalog.json",
+    "internal-links.json",
+    "search-performance.json"
+   ],
+   "external": [
+    "Search Console (gratuit, après lancement)",
+    "Bing Webmaster (gratuit)"
+   ],
+   "frequency": "hebdomadaire, 3 à 5 pages P0",
+   "trigger": "à la demande / Director",
+   "status": "prêt (sans positions réelles avant lancement)",
+   "blockedBy": [
+    "Search Console non connectée"
+   ],
+   "file": ".claude/agents/seo-domination.md",
+   "permissions": {
+    "tools": "lecture du dépôt et de l'instantané, web public, écriture limitée à reports/agents/",
+    "database": "aucune (instantané en lecture seule)",
+    "personalData": "aucune (CRM en agrégats)",
+    "guard": ".claude/hooks/agent-guard.mjs reports"
+   },
+   "output": "reports/agents/runs/<date>/seo-domination.json",
+   "costControl": {
+    "model": "sonnet",
+    "maxTurns": 40
+   },
+   "hookedOs": {
+    "collectionsReused": [
+     "seo-opportunities",
+     "keywords",
+     "pages",
+     "services",
+     "local-services"
+    ],
+    "dashboardSpace": "après lancement (vue Agents de Hooked OS)"
+   }
+  },
+  {
+   "id": "competitor-ranking",
+   "name": "Competitor & Ranking Agent",
+   "role": "agent",
+   "missions": [
+    "Surveillance des 23 concurrents",
+    "Nouveaux concurrents",
+    "Positions par service, ville et langue (relevés datés)",
+    "Analyse des pages concurrentes",
+    "Keyword, Content et Backlink Gap",
+    "Gains et pertes de positions",
+    "Recommandations pour dépasser"
+   ],
+   "data": [
+    "competitors.json",
+    "competitor-observations.json",
+    "keywords.jsonl",
+    "catalog.json"
+   ],
+   "external": [
+    "Web public (WebSearch/WebFetch)",
+    "Ahrefs gratuit : DR public"
+   ],
+   "frequency": "hebdomadaire, un service × ville par semaine",
+   "trigger": "à la demande / Director",
+   "status": "prêt (Backlink Gap partiel)",
+   "blockedBy": [
+    "Export de backlinks concurrents = outil payant"
+   ],
+   "file": ".claude/agents/competitor-ranking.md",
+   "permissions": {
+    "tools": "lecture du dépôt et de l'instantané, web public, écriture limitée à reports/agents/",
+    "database": "aucune (instantané en lecture seule)",
+    "personalData": "aucune (CRM en agrégats)",
+    "guard": ".claude/hooks/agent-guard.mjs reports"
+   },
+   "output": "reports/agents/runs/<date>/competitor-ranking.json",
+   "costControl": {
+    "model": "sonnet",
+    "maxTurns": 40
+   },
+   "hookedOs": {
+    "collectionsReused": [
+     "competitors",
+     "competitor-observations"
+    ],
+    "dashboardSpace": "après lancement (vue Agents de Hooked OS)"
+   }
+  },
+  {
+   "id": "geo-domination",
+   "name": "GEO Domination Agent",
+   "role": "agent",
+   "missions": [
+    "Relevés ChatGPT, Gemini, Perplexity, Copilot, Google AI, Claude",
+    "Mentions et recommandations",
+    "Concurrents cités",
+    "Sources utilisées par les moteurs",
+    "Prompts par service, ville et langue",
+    "Optimisation pour la citation"
+   ],
+   "data": [
+    "ai-prompts.json",
+    "ai-observations.json",
+    "competitors.json",
+    "catalog.json"
+   ],
+   "external": [
+    "Relevés manuels datés (gratuit)",
+    "API OpenAI/Gemini/Perplexity : payantes, bloquées"
+   ],
+   "frequency": "hebdomadaire (préparation + analyse des relevés)",
+   "trigger": "à la demande / Director",
+   "status": "prêt (relevés manuels)",
+   "blockedBy": [
+    "Aucun relevé enregistré à ce jour"
+   ],
+   "file": ".claude/agents/geo-domination.md",
+   "permissions": {
+    "tools": "lecture du dépôt et de l'instantané, web public, écriture limitée à reports/agents/",
+    "database": "aucune (instantané en lecture seule)",
+    "personalData": "aucune (CRM en agrégats)",
+    "guard": ".claude/hooks/agent-guard.mjs reports"
+   },
+   "output": "reports/agents/runs/<date>/geo-domination.json",
+   "costControl": {
+    "model": "sonnet",
+    "maxTurns": 40
+   },
+   "hookedOs": {
+    "collectionsReused": [
+     "ai-prompts",
+     "ai-observations"
+    ],
+    "dashboardSpace": "après lancement (vue Agents de Hooked OS)"
+   }
+  },
+  {
+   "id": "keyword-intelligence",
+   "name": "Keyword Intelligence Agent",
+   "role": "agent",
+   "missions": [
+    "Exploitation des 22 954 mots-clés",
+    "Nouvelles opportunités",
+    "Classification par intention",
+    "Mapping mot-clé → page",
+    "Clusters thématiques",
+    "Priorisation commerciale"
+   ],
+   "data": [
+    "keywords.jsonl",
+    "opportunities.json",
+    "catalog.json"
+   ],
+   "external": [
+    "Exports Google Keyword Planner (gratuit)"
+   ],
+   "frequency": "mensuelle ou après un import de mots-clés",
+   "trigger": "à la demande / Director",
+   "status": "prêt",
+   "blockedBy": [],
+   "file": ".claude/agents/keyword-intelligence.md",
+   "permissions": {
+    "tools": "lecture du dépôt et de l'instantané, web public, écriture limitée à reports/agents/",
+    "database": "aucune (instantané en lecture seule)",
+    "personalData": "aucune (CRM en agrégats)",
+    "guard": ".claude/hooks/agent-guard.mjs reports"
+   },
+   "output": "reports/agents/runs/<date>/keyword-intelligence.json",
+   "costControl": {
+    "model": "haiku",
+    "maxTurns": 30
+   },
+   "hookedOs": {
+    "collectionsReused": [
+     "keywords",
+     "seo-opportunities"
+    ],
+    "dashboardSpace": "après lancement (vue Agents de Hooked OS)"
+   }
+  },
+  {
+   "id": "local-seo-expansion",
+   "name": "Local SEO & Expansion Agent",
+   "role": "agent",
+   "missions": [
+    "Analyse des six villes",
+    "Concurrents locaux",
+    "Opportunités par ville",
+    "Optimisation des pages locales",
+    "Citations et backlinks locaux",
+    "Expansion vers de nouvelles villes",
+    "Secteurs économiques locaux"
+   ],
+   "data": [
+    "catalog.json",
+    "keywords.jsonl",
+    "opportunities.json",
+    "competitor-observations.json"
+   ],
+   "external": [
+    "Sources publiques (HCP, CRI, CCI)",
+    "Google Maps (observation manuelle)"
+   ],
+   "frequency": "mensuelle par ville + à l'ajout d'une ville",
+   "trigger": "/new-city-strategy <ville>",
+   "status": "prêt",
+   "blockedBy": [],
+   "file": ".claude/agents/local-seo-expansion.md",
+   "permissions": {
+    "tools": "lecture du dépôt et de l'instantané, web public, écriture limitée à reports/agents/",
+    "database": "aucune (instantané en lecture seule)",
+    "personalData": "aucune (CRM en agrégats)",
+    "guard": ".claude/hooks/agent-guard.mjs reports"
+   },
+   "output": "reports/agents/runs/<date>/local-seo-expansion.json",
+   "costControl": {
+    "model": "sonnet",
+    "maxTurns": 40
+   },
+   "hookedOs": {
+    "collectionsReused": [
+     "cities",
+     "local-services",
+     "sectors"
+    ],
+    "dashboardSpace": "après lancement (vue Agents de Hooked OS)"
+   }
+  },
+  {
+   "id": "content-authority",
+   "name": "Content & Topical Authority Agent",
+   "role": "agent",
+   "missions": [
+    "Pages de services",
+    "Articles SEO",
+    "Guides et comparatifs",
+    "Contenus sectoriels",
+    "Études de cas (faits vérifiés)",
+    "Actualisation des contenus",
+    "Autorité thématique"
+   ],
+   "data": [
+    "catalog.json",
+    "keywords.jsonl",
+    "opportunities.json",
+    "proof.json"
+   ],
+   "external": [
+    "Sources publiques citées"
+   ],
+   "frequency": "hebdomadaire, 1 à 2 contenus",
+   "trigger": "à la demande / Director",
+   "status": "prêt (preuves à fournir par l'équipe)",
+   "blockedBy": [
+    "Aucune preuve vérifiée (études de cas, clients, témoignages)"
+   ],
+   "file": ".claude/agents/content-authority.md",
+   "permissions": {
+    "tools": "lecture du dépôt et de l'instantané, web public, écriture limitée à reports/agents/",
+    "database": "aucune (instantané en lecture seule)",
+    "personalData": "aucune (CRM en agrégats)",
+    "guard": ".claude/hooks/agent-guard.mjs reports"
+   },
+   "output": "reports/agents/runs/<date>/content-authority.json",
+   "costControl": {
+    "model": "sonnet",
+    "maxTurns": 50
+   },
+   "hookedOs": {
+    "collectionsReused": [
+     "posts",
+     "services",
+     "case-studies"
+    ],
+    "dashboardSpace": "après lancement (vue Agents de Hooked OS)"
+   }
+  },
+  {
+   "id": "translation-multilingual",
+   "name": "Translation & Multilingual SEO Agent",
+   "role": "agent",
+   "missions": [
+    "Traduction avec Claude Code",
+    "Transcréation SEO FR/EN/AR",
+    "Mots-clés par langue",
+    "Métadonnées et FAQ",
+    "Vérification hreflang",
+    "RTL arabe",
+    "Traductions obsolètes",
+    "Conservation dans PostgreSQL (translation-memory)"
+   ],
+   "data": [
+    "catalog.json",
+    "keywords.jsonl"
+   ],
+   "external": [
+    "LibreTranslate local (gratuit)"
+   ],
+   "frequency": "après chaque contenu FR validé",
+   "trigger": "à la demande / Director",
+   "status": "prêt",
+   "blockedBy": [],
+   "file": ".claude/agents/translation-multilingual.md",
+   "permissions": {
+    "tools": "lecture du dépôt et de l'instantané, web public, écriture limitée à reports/agents/",
+    "database": "aucune (instantané en lecture seule)",
+    "personalData": "aucune (CRM en agrégats)",
+    "guard": ".claude/hooks/agent-guard.mjs reports"
+   },
+   "output": "reports/agents/runs/<date>/translation-multilingual.json",
+   "costControl": {
+    "model": "sonnet",
+    "maxTurns": 50
+   },
+   "hookedOs": {
+    "collectionsReused": [
+     "translation-memory",
+     "glossary"
+    ],
+    "dashboardSpace": "après lancement (vue Agents de Hooked OS)"
+   }
+  },
+  {
+   "id": "authority-backlinks",
+   "name": "Authority & Backlink Agent",
+   "role": "agent",
+   "missions": [
+    "Backlinks des concurrents (sources gratuites)",
+    "Domaines référents pertinents",
+    "Annuaires professionnels",
+    "Médias et presse",
+    "Mentions sans lien",
+    "Demandes de collaboration (brouillons)",
+    "Liens gagnés et perdus"
+   ],
+   "data": [
+    "competitors.json",
+    "catalog.json"
+   ],
+   "external": [
+    "Search Console Liens, Bing Webmaster (gratuits)",
+    "Ahrefs gratuit : DR public",
+    "Web public"
+   ],
+   "frequency": "mensuelle",
+   "trigger": "à la demande / Director",
+   "status": "prêt (sans export de backlinks)",
+   "blockedBy": [
+    "Outil de backlinks payant non autorisé"
+   ],
+   "file": ".claude/agents/authority-backlinks.md",
+   "permissions": {
+    "tools": "lecture du dépôt et de l'instantané, web public, écriture limitée à reports/agents/",
+    "database": "aucune (instantané en lecture seule)",
+    "personalData": "aucune (CRM en agrégats)",
+    "guard": ".claude/hooks/agent-guard.mjs reports"
+   },
+   "output": "reports/agents/runs/<date>/authority-backlinks.json",
+   "costControl": {
+    "model": "sonnet",
+    "maxTurns": 40
+   },
+   "hookedOs": {
+    "collectionsReused": [
+     "competitors"
+    ],
+    "dashboardSpace": "après lancement (vue Agents de Hooked OS)"
+   }
+  },
+  {
+   "id": "internal-linking",
+   "name": "Internal Linking Agent",
+   "role": "agent",
+   "missions": [
+    "Maillage interne",
+    "Services, sous-services, villes, secteurs",
+    "Articles et études de cas",
+    "Pages orphelines",
+    "Liens cassés",
+    "Ancres",
+    "Pages commerciales prioritaires"
+   ],
+   "data": [
+    "internal-links.json",
+    "catalog.json"
+   ],
+   "external": [],
+   "frequency": "mensuelle + après publication de contenus",
+   "trigger": "à la demande / Director",
+   "status": "prêt",
+   "blockedBy": [],
+   "file": ".claude/agents/internal-linking.md",
+   "permissions": {
+    "tools": "lecture du dépôt et de l'instantané, web public, écriture limitée à reports/agents/",
+    "database": "aucune (instantané en lecture seule)",
+    "personalData": "aucune (CRM en agrégats)",
+    "guard": ".claude/hooks/agent-guard.mjs reports"
+   },
+   "output": "reports/agents/runs/<date>/internal-linking.json",
+   "costControl": {
+    "model": "haiku",
+    "maxTurns": 30
+   },
+   "hookedOs": {
+    "collectionsReused": [
+     "internal-links"
+    ],
+    "dashboardSpace": "après lancement (vue Agents de Hooked OS)"
+   }
+  },
+  {
+   "id": "brand-entity",
+   "name": "Brand Reputation & Entity Agent",
+   "role": "agent",
+   "missions": [
+    "Mentions de Hooked Agency",
+    "Réputation numérique",
+    "Cohérence de l'identité",
+    "Plateformes professionnelles",
+    "Preuves d'expertise",
+    "Présence dans les moteurs et les LLM"
+   ],
+   "data": [
+    "proof.json",
+    "catalog.json",
+    "ai-observations.json"
+   ],
+   "external": [
+    "Web public"
+   ],
+   "frequency": "mensuelle",
+   "trigger": "à la demande / Director",
+   "status": "prêt",
+   "blockedBy": [],
+   "file": ".claude/agents/brand-entity.md",
+   "permissions": {
+    "tools": "lecture du dépôt et de l'instantané, web public, écriture limitée à reports/agents/",
+    "database": "aucune (instantané en lecture seule)",
+    "personalData": "aucune (CRM en agrégats)",
+    "guard": ".claude/hooks/agent-guard.mjs reports"
+   },
+   "output": "reports/agents/runs/<date>/brand-entity.json",
+   "costControl": {
+    "model": "sonnet",
+    "maxTurns": 30
+   },
+   "hookedOs": {
+    "collectionsReused": [
+     "site-settings",
+     "clients",
+     "testimonials"
+    ],
+    "dashboardSpace": "après lancement (vue Agents de Hooked OS)"
+   }
+  },
+  {
+   "id": "cro-acquisition",
+   "name": "CRO & Client Acquisition Agent",
+   "role": "agent",
+   "missions": [
+    "Freins à l'achat",
+    "27 pages CRO prioritaires",
+    "CTA et formulaires",
+    "Parcours utilisateurs",
+    "Références clients",
+    "Conversions par service et ville",
+    "Qualification des prospects",
+    "Recommandations d'acquisition"
+   ],
+   "data": [
+    "crm-aggregate.json",
+    "catalog.json",
+    "proof.json"
+   ],
+   "external": [
+    "reports/commercial/AUDIT-CRO.xlsx"
+   ],
+   "frequency": "hebdomadaire (suivi des P0)",
+   "trigger": "à la demande / Director",
+   "status": "prêt (leads de test avant lancement)",
+   "blockedBy": [
+    "Pas encore de leads réels"
+   ],
+   "file": ".claude/agents/cro-acquisition.md",
+   "permissions": {
+    "tools": "lecture du dépôt et de l'instantané, web public, écriture limitée à reports/agents/",
+    "database": "aucune (instantané en lecture seule)",
+    "personalData": "aucune (CRM en agrégats)",
+    "guard": ".claude/hooks/agent-guard.mjs reports"
+   },
+   "output": "reports/agents/runs/<date>/cro-acquisition.json",
+   "costControl": {
+    "model": "sonnet",
+    "maxTurns": 40
+   },
+   "hookedOs": {
+    "collectionsReused": [
+     "leads (agrégats)"
+    ],
+    "dashboardSpace": "après lancement (vue Agents de Hooked OS)"
+   }
+  },
+  {
+   "id": "analytics-bi",
+   "name": "Analytics & Business Intelligence Agent",
+   "role": "agent",
+   "missions": [
+    "Search Console",
+    "GA4",
+    "Bing Webmaster Tools",
+    "CRM autorisé (agrégats)",
+    "Trafic SEO et GEO",
+    "Leads qualifiés",
+    "Rendez-vous et clients",
+    "Chiffre d'affaires attribuable",
+    "Rapports hebdomadaires et mensuels"
+   ],
+   "data": [
+    "search-performance.json",
+    "integrations.json",
+    "crm-aggregate.json",
+    "ai-observations.json"
+   ],
+   "external": [
+    "GSC, GA4, Bing via Hooked OS (gratuits)"
+   ],
+   "frequency": "hebdomadaire",
+   "trigger": "rapport du lundi",
+   "status": "après lancement",
+   "blockedBy": [
+    "GSC, GA4 et Bing non connectés (site non lancé)"
+   ],
+   "file": ".claude/agents/analytics-bi.md",
+   "permissions": {
+    "tools": "lecture du dépôt et de l'instantané, web public, écriture limitée à reports/agents/",
+    "database": "aucune (instantané en lecture seule)",
+    "personalData": "aucune (CRM en agrégats)",
+    "guard": ".claude/hooks/agent-guard.mjs reports"
+   },
+   "output": "reports/agents/runs/<date>/analytics-bi.json",
+   "costControl": {
+    "model": "haiku",
+    "maxTurns": 30
+   },
+   "hookedOs": {
+    "collectionsReused": [
+     "search-performance",
+     "integration-runs",
+     "leads (agrégats)"
+    ],
+    "dashboardSpace": "après lancement (vue Agents de Hooked OS)"
+   }
+  },
+  {
+   "id": "technical-seo",
+   "name": "Technical SEO & Performance Agent",
+   "role": "agent",
+   "missions": [
+    "Core Web Vitals",
+    "Vitesse",
+    "Sitemap et robots.txt",
+    "Canonical et hreflang",
+    "Erreurs 404 et 500",
+    "Images et cache",
+    "Ressources du VPS KVM 2",
+    "Tests après déploiement"
+   ],
+   "data": [
+    "performance-audits.json",
+    "catalog.json"
+   ],
+   "external": [
+    "PageSpeed Insights (gratuit)",
+    "/api/healthz"
+   ],
+   "frequency": "après chaque déploiement + mensuelle",
+   "trigger": "à la demande / Director",
+   "status": "partiel (code et local ; mesures réelles après staging)",
+   "blockedBy": [
+    "Staging non créé"
+   ],
+   "file": ".claude/agents/technical-seo.md",
+   "permissions": {
+    "tools": "lecture du dépôt et de l'instantané, web public, écriture limitée à reports/agents/",
+    "database": "aucune (instantané en lecture seule)",
+    "personalData": "aucune (CRM en agrégats)",
+    "guard": ".claude/hooks/agent-guard.mjs reports"
+   },
+   "output": "reports/agents/runs/<date>/technical-seo.json",
+   "costControl": {
+    "model": "sonnet",
+    "maxTurns": 40
+   },
+   "hookedOs": {
+    "collectionsReused": [
+     "performance-audits"
+    ],
+    "dashboardSpace": "après lancement (vue Agents de Hooked OS)"
+   }
+  },
+  {
+   "id": "security-dev",
+   "name": "Security & Developer Agent",
+   "role": "agent",
+   "missions": [
+    "Audit des vulnérabilités",
+    "Protection du dashboard et des API",
+    "Données CRM",
+    "Dépendances",
+    "Sauvegardes",
+    "Correction des bugs",
+    "Non-régression",
+    "Déploiement continu",
+    "Protection des agents contre les prompt injections",
+    "Accès et permissions"
+   ],
+   "data": [
+    "security-aggregate.json",
+    "code du dépôt"
+   ],
+   "external": [
+    "npm audit, workflow Sécurité (Gitleaks, Semgrep, Trivy)"
+   ],
+   "frequency": "hebdomadaire + à chaque alerte",
+   "trigger": "à la demande / Director",
+   "status": "prêt",
+   "blockedBy": [],
+   "file": ".claude/agents/security-dev.md",
+   "permissions": {
+    "tools": "lecture/écriture du code hors secrets, commits locaux, aucun push ni déploiement",
+    "database": "aucune (instantané en lecture seule)",
+    "personalData": "aucune (CRM en agrégats)",
+    "guard": ".claude/hooks/agent-guard.mjs code"
+   },
+   "output": "reports/agents/runs/<date>/security-dev.json",
+   "costControl": {
+    "model": "inherit",
+    "maxTurns": 60
+   },
+   "hookedOs": {
+    "collectionsReused": [
+     "security-events"
+    ],
+    "dashboardSpace": "après lancement (vue Agents de Hooked OS)"
+   }
+  }
+ ]
+}
