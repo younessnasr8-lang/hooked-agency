@@ -59,11 +59,10 @@ jobs:
         run: npm audit --omit=dev --audit-level=high
       # Trivy sans aquasecurity/trivy-action ni setup-trivy : ces deux actions ont été compromises
       # le 19/03/2026 (GHSA-69fq-xp46-6x23) et leurs anciennes étiquettes ont été supprimées.
-      # Image officielle en version saine (0.69.3, pas 0.69.4/0.69.5/0.69.6) ; l'empreinte est affichée
-      # pour pouvoir épingler ensuite l'image par digest.
+      # Image officielle en version saine (0.69.3, pas 0.69.4/0.69.5/0.69.6), épinglée par digest.
       - name: Trivy (dépendances, secrets, Dockerfile, docker-compose)
         env:
-          TRIVY_IMAGE: aquasec/trivy:0.69.3
+          TRIVY_IMAGE: aquasec/trivy:0.69.3@sha256:bcc376de8d77cfe086a917230e818dc9f8528e3c852f7b1aff648949b6258d1c
         run: |
           docker pull "$TRIVY_IMAGE"
           docker image inspect --format '{{index .RepoDigests 0}}' "$TRIVY_IMAGE"

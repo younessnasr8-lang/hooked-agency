@@ -66,8 +66,11 @@ export function decryptSecret(blob: string): string | null {
   try {
     const [v, iv, tag, enc] = blob.split('.')
     if (v !== 'v1') return null
-    const d = crypto.createDecipheriv('aes-256-gcm', derive('totp-at-rest'), Buffer.from(iv, 'base64url'))
-    d.setAuthTag(Buffer.from(tag, 'base64url'))
+    // Longueur d'étiquette imposée (16 octets) : une étiquette tronquée permettrait de forger un message.
+    const authTag = Buffer.from(tag, 'base64url')
+    if (authTag.length !== 16) return null
+    const d = crypto.createDecipheriv('aes-256-gcm', derive('totp-at-rest'), Buffer.from(iv, 'base64url'), { authTagLength: 16 })
+    d.setAuthTag(authTag)
     return Buffer.concat([d.update(Buffer.from(enc, 'base64url')), d.final()]).toString('utf8')
   } catch {
     return null

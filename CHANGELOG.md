@@ -1,6 +1,8 @@
 # Changelog
 
 ## 0.16.0 — 2026-12-12 (sécurité renforcée + finalisation commerciale)
+
+- CI Sécurité exécutée : Gitleaks 0 fuite, Trivy 0 élevée/critique, npm audit 0 élevée ; Semgrep a relevé un déchiffrement AES-GCM sans longueur d'étiquette (corrigé, V-26). Trivy lancé depuis l'image officielle 0.69.3 épinglée par digest (actions Trivy compromises en mars 2026 abandonnées) ; Semgrep en image officielle.
 - **Sécurité (OWASP Top 10 / API Top 10 / ASVS 2)** : double authentification TOTP obligatoire (admin, super-admin) avec
   codes de secours et anti-rejeu, contrôle dans `src/proxy.ts` ; limite de connexion par IP ; inactivité 1 h ; révocation
   des sessions à distance ; journal de sécurité append-only (`security-events`) et alertes signées ; **Security Center**

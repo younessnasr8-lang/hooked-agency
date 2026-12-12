@@ -21,7 +21,7 @@
 | `scripts/security-tests.mjs` | 80 attaques contrôlées (OWASP / API Top 10) | 66/78 au premier passage → **80/80** après correctifs |
 | `scripts/security/roles-test.mjs` | 44 contrôles de permissions (moindre privilège, BOLA/BFLA) | **44/44** |
 | Playwright E2E (96 tests) | Non-régression, double authentification comprise | **96/96** |
-| Gitleaks, Semgrep, Trivy officiels | — | **Non exécutés ici** : le mode automatique a bloqué le téléchargement de binaires. Configurés dans `.github/workflows/security.yml` (exécution sur GitHub à chaque push et chaque lundi) |
+| Gitleaks, Semgrep, Trivy officiels | Exécutés sur GitHub Actions (workflow `Sécurité`, 12/12/2026) : historique complet, 128 règles Semgrep sur 552 fichiers, Trivy 0.69.3 (dépendances, secrets, Dockerfile, compose) | Gitleaks **0 fuite** · Trivy **0 élevée/critique** · npm audit **0 élevée** · Semgrep **1 constat (V-26) corrigé**, à reconfirmer au prochain passage. Non exécutés en local (téléchargement de binaires bloqué par le mode automatique) |
 | OWASP ZAP | — | **Non exécuté** (même raison). À lancer sur le staging (`SECURITY-TESTS.md` §4) |
 
 ## 2. Synthèse des vulnérabilités
@@ -63,6 +63,7 @@ Les preuves détaillées (requête, statut, extrait de réponse) sont dans `repo
 | V-22 | Moyenne | Sauvegardes | Dumps locaux lisibles par le groupe | Lecture des données clients sur le serveur | `umask 077`, empreintes SHA-256, état publié pour le Security Center ; copie externe chiffrée (rclone crypt) | Restauration réelle mesurée (1 s + 2 s) | Copie externe non activée (choix du stockage) |
 | V-23 | Basse | Upload | Fichier de 30 Mo → 500 | Erreurs, journaux bruyants | Refus 413 dès le proxy (médias 16 Mo) | A04-upload-size → 413 | Aucun |
 | V-24 | Basse | Revue de code | 7 motifs relevés (`dangerouslySetInnerHTML` ×2, `fetch` ×4, SQL ×1) | — | Revus : JSON-LD échappé, script statique, URLs fixes du code, SQL statique (aucune interpolation) | — | Aucun |
+| V-26 | Moyenne | Chiffrement des secrets TOTP | Déchiffrement AES-GCM sans longueur d'étiquette imposée (Semgrep `gcm-no-tag-length`) | Une étiquette tronquée affaiblit l'authentification du chiffré | `authTagLength: 16` + refus de toute étiquette ≠ 16 octets ; test : chiffré valide déchiffré, étiquette tronquée refusée | Faible |
 | V-25 | Basse | PostgreSQL | Arrêt Docker en 10 s, puis SIGKILL | Récupération au redémarrage | `stop_grace_period: 60s`, sommes de contrôle | Diagnostic du 12/12 | Aucun |
 
 **Régression détectée pendant les tests et corrigée :** mon premier journal de sécurité écrivait l'événement de connexion pendant que Payload verrouillait la ligne de l'utilisateur, ce qui créait un interblocage (connexion bloquée). L'écriture est désormais différée ; elle a été retestée par 44 permissions, 80 attaques et 96 E2E.
@@ -75,7 +76,8 @@ Les preuves détaillées (requête, statut, extrait de réponse) sont dans `repo
 | `unsafe-inline` dans la CSP | Imposé par Next.js (scripts en ligne) et GTM ; passage aux nonces = chantier dédié | Après le staging |
 | Limiteurs en mémoire | Une seule instance prévue ; Valkey disponible si plusieurs instances | Si mise à l'échelle |
 | Monaco chargé depuis jsDelivr dans l'admin | Composant interne de Payload ; autorisé dans la CSP | — |
-| Gitleaks, Semgrep, Trivy, ZAP non exécutés localement | Bloqués par le mode automatique ; configurés en CI | Premier push après passage en privé |
+| ZAP non exécuté ; Gitleaks/Semgrep/Trivy seulement en CI | Bloqués en local par le mode automatique | ZAP sur le staging |
+| Chaîne d'outils de sécurité | `aquasecurity/trivy-action` et `setup-trivy` ont été compromis le 19/03/2026 (GHSA-69fq-xp46-6x23) : remplacés par l'image officielle Trivy 0.69.3 épinglée par digest | Surveiller les avis Trivy |
 
 ## 5. Conditions de mise en production (votre liste)
 
