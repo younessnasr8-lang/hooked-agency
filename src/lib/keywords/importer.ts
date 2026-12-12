@@ -33,7 +33,7 @@ const KNOWN_SOURCES = ['keyword-planner', 'ahrefs', 'semrush', 'keyword-tool', '
 
 /** Données de référence pour classer et mapper les mots-clés (services, villes, pages locales publiées). */
 export async function loadMappingContext(payload: Payload) {
-  const [services, cities, locals, sectors] = await Promise.all([
+  const [services, cities, locals, sectors, liveServices] = await Promise.all([
     payload.find({
       collection: 'services',
       locale: 'all',
@@ -68,10 +68,23 @@ export async function loadMappingContext(payload: Payload) {
       overrideAccess: true,
       pagination: false,
     }),
+    // Statut réellement en ligne : la lecture « draft: true » renvoie la dernière version, donc un service publié
+    // qui a des modifications en cours apparaîtrait comme brouillon (mots-clés classés à tort « page manquante »).
+    payload.find({
+      collection: 'services',
+      depth: 0,
+      limit: 500,
+      overrideAccess: true,
+      pagination: false,
+      draft: false,
+      where: { _status: { equals: 'published' } },
+      select: {},
+    }),
   ])
+  const live = new Set(liveServices.docs.map((d) => d.id))
   const svc = services.docs.map((d) => {
     const x = d as unknown as { id: number; slug: L3; _status?: string }
-    return { id: x.id, slug: x.slug, published: x._status === 'published' }
+    return { id: x.id, slug: x.slug, published: live.has(x.id) }
   })
   const city = cities.docs.map((d) => {
     const x = d as unknown as { id: number; slug: L3; name: L3 }

@@ -1,6 +1,6 @@
 # Hooked Agency — staging / production sur VPS.
 # Lancer : docker compose --env-file .env.production up -d --build
-# L’application écoute uniquement en local (127.0.0.1:3000) : Nginx fait le HTTPS devant.
+# L’application écoute uniquement en local (127.0.0.1:APP_PORT — 3010 staging, 3020 production) : Nginx fait le HTTPS devant.
 
 services:
   app:
@@ -77,6 +77,9 @@ services:
   db:
     image: postgres:16-alpine
     restart: unless-stopped
+    # Laisse à PostgreSQL le temps d'un arrêt propre (checkpoint) : le délai Docker par défaut (10 s) peut se terminer
+    # par un SIGKILL, suivi d'une récupération automatique au redémarrage.
+    stop_grace_period: 60s
     logging:
       driver: json-file
       options: { max-size: '10m', max-file: '3' }
@@ -84,6 +87,8 @@ services:
       POSTGRES_USER: hooked
       POSTGRES_DB: hooked
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      # Sommes de contrôle des pages : détecte une corruption disque (appliqué à la création du volume uniquement).
+      POSTGRES_INITDB_ARGS: '--data-checksums'
     # Réglages adaptés à un VPS 16 Go partagé (staging + production) ; fsync reste activé (valeur par défaut).
     command: ['postgres', '-c', 'shared_buffers=512MB', '-c', 'effective_cache_size=2GB', '-c', 'work_mem=16MB', '-c', 'maintenance_work_mem=128MB', '-c', 'max_connections=60', '-c', 'log_min_duration_statement=500']
     shm_size: 256m

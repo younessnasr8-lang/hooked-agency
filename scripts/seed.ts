@@ -1088,6 +1088,24 @@ async function main() {
     )
   }
 
+  // Catégories de services (créées par la migration 20261211 ; recréées ici si la base a été vidée).
+  const categoryIds: Record<string, number> = {}
+  const CATEGORY_NAMES: Record<string, string> = {
+    strategy: 'Marketing et stratégie', seo: 'Référencement et visibilité', ads: 'Publicité digitale',
+    social: 'Réseaux sociaux', web: 'Développement web', brand: 'Branding et audiovisuel', ai: 'IA et technologie',
+  }
+  for (const [i, key] of Object.keys(CATEGORY_NAMES).entries()) {
+    const found = await payload.find({ collection: 'service-categories', where: { key: { equals: key } }, limit: 1, overrideAccess: true })
+    categoryIds[key] =
+      (found.docs[0]?.id as number | undefined) ??
+      ((await payload.create({
+        collection: 'service-categories',
+        locale: 'fr',
+        data: { key, name: CATEGORY_NAMES[key], order: (i + 1) * 10, showInMenu: true } as never,
+        overrideAccess: true,
+      })).id as number)
+  }
+
   const serviceIds: Record<string, number> = {}
   for (const s of SERVICES) {
     serviceIds[s.key] = await createLocalized(
@@ -1099,6 +1117,7 @@ async function main() {
             title: s.title[l],
             slug: s.slug[l],
             category: s.category,
+            serviceCategory: categoryIds[s.category],
             icon: s.icon,
             order: s.order,
             featured: s.featured,
@@ -1145,6 +1164,7 @@ async function main() {
         title: d.title.fr,
         slug: d.slug.fr,
         category: d.category as never,
+        serviceCategory: categoryIds[d.category],
         icon: d.icon as never,
         cardDescription: d.card.fr,
         review: 'todo',

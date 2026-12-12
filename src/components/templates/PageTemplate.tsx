@@ -7,6 +7,7 @@ import { homePath, pagePath } from '@/lib/urls'
 import { RenderBlocks, collectFaqs } from '../blocks/RenderBlocks'
 import { JsonLd } from '../JsonLd'
 import { Breadcrumbs } from '../sections/Sections'
+import { Hero } from '../sections/Hero'
 
 /** Rendu d’une page du Page Builder : fil d’Ariane, H1 unique, blocs, données structurées. */
 export async function PageTemplate({ locale, page }: { locale: Locale; page: Page }) {
@@ -21,6 +22,11 @@ export async function PageTemplate({ locale, page }: { locale: Locale; page: Pag
   // Le premier bloc « Hero » porte le H1 ; sinon, le titre de la page devient le H1.
   const hasHero = page.layout?.[0]?.blockType === 'hero'
   const faqs = collectFaqs(page.layout)
+  const crumbsNode = (
+    <Breadcrumbs
+      items={crumbs.map((c, i) => ({ name: c.name, href: i < crumbs.length - 1 ? c.path : undefined }))}
+    />
+  )
   return (
     <>
       <JsonLd
@@ -36,20 +42,11 @@ export async function PageTemplate({ locale, page }: { locale: Locale; page: Pag
           faqJsonLd(faqs),
         ]}
       />
-      <div className="container-x pt-6">
-        <Breadcrumbs
-          items={crumbs.map((c, i) => ({
-            name: c.name,
-            href: i < crumbs.length - 1 ? c.path : undefined,
-          }))}
-        />
-      </div>
-      {!hasHero && (
-        <header className="container-x pb-2 pt-8">
-          <h1 className="text-3xl font-bold text-midnight md:text-5xl">{page.title}</h1>
-        </header>
-      )}
+      {/* L'en-tête du site est transparent (texte blanc) : le haut de page est toujours une bande sombre.
+          Avec un bloc Hero, le fil d'Ariane s'y affiche ; sinon, un Hero compact porte le fil d'Ariane et le H1. */}
+      {!hasHero && <Hero compact breadcrumbs={crumbsNode} title={<span>{page.title}</span>} />}
       <RenderBlocks
+        breadcrumbs={hasHero ? crumbsNode : undefined}
         locale={locale}
         blocks={page.layout}
         settings={settings}

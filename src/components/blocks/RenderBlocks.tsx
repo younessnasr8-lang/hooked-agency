@@ -131,12 +131,15 @@ export async function RenderBlocks({
   settings,
   page,
   path,
+  breadcrumbs,
 }: {
   locale: Locale
   blocks?: Blocks | null
   settings: SiteSetting
   page: Page
   path: string
+  /** Fil d'Ariane affiché dans le premier bloc Hero (sur fond sombre, sous l'en-tête transparent). */
+  breadcrumbs?: React.ReactNode
 }) {
   const t = getDictionary(locale)
   const out: React.ReactNode[] = []
@@ -150,6 +153,7 @@ export async function RenderBlocks({
         page={page}
         path={path}
         t={t}
+        breadcrumbs={i === 0 ? breadcrumbs : undefined}
       />,
     )
   return <>{out}</>
@@ -162,6 +166,7 @@ async function Block({
   page,
   path,
   t,
+  breadcrumbs,
 }: {
   locale: Locale
   b: Block
@@ -169,12 +174,14 @@ async function Block({
   page: Page
   path: string
   t: ReturnType<typeof getDictionary>
+  breadcrumbs?: React.ReactNode
 }) {
   switch (b.blockType) {
     case 'hero':
       return (
         <Hero
           compact
+          breadcrumbs={breadcrumbs}
           eyebrow={b.eyebrow ?? undefined}
           title={<span>{b.title}</span>}
           lead={b.lead}

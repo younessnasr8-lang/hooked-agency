@@ -80,7 +80,8 @@ export const Media: CollectionConfig = {
     { name: 'rightsExpireAt', type: 'date', label: 'Fin des droits (si licence limitée)' },
   ],
   upload: {
-    mimeTypes: ['image/*', 'video/mp4', 'video/webm'],
+    // Pas de SVG ni de formats exotiques : moins de surface d'attaque (librsvg / sharp), rendu prévisible.
+    mimeTypes: ['image/jpeg', 'image/png', 'image/webp', 'image/avif', 'image/gif', 'video/mp4', 'video/webm'],
     // Original et tailles en WebP ; variantes AVIF pré-générées ; Open Graph en JPEG (compatibilité réseaux sociaux).
     // Les pages servent les images via next/image : srcset responsive + négociation AVIF/WebP (next.config.ts).
     imageSizes: [

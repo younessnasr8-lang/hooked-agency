@@ -1,0 +1,526 @@
+{
+ "ids": {
+  "page": 2,
+  "service": 101,
+  "city": 37,
+  "sector": 49,
+  "local": 25,
+  "lead": 12,
+  "caseStudy": 21,
+  "media": 446
+ },
+ "proofs": [
+  {
+   "name": "a01-tableau-de-bord",
+   "url": "/admin",
+   "status": 200,
+   "ms": 2610,
+   "errorOnPage": false,
+   "ok": true
+  },
+  {
+   "name": "a02-pages-page-builder-liste",
+   "url": "/admin/collections/pages",
+   "status": 200,
+   "ms": 1925,
+   "errorOnPage": false,
+   "ok": true
+  },
+  {
+   "name": "a03-page-builder-edition",
+   "url": "/admin/collections/pages/2",
+   "status": 200,
+   "ms": 2058,
+   "errorOnPage": false,
+   "ok": true
+  },
+  {
+   "name": "a04-modeles-de-pages",
+   "url": "/admin/collections/page-templates",
+   "status": 200,
+   "ms": 1712,
+   "errorOnPage": false,
+   "ok": true
+  },
+  {
+   "name": "a05-services-liste",
+   "url": "/admin/collections/services",
+   "status": 200,
+   "ms": 1944,
+   "errorOnPage": false,
+   "ok": true
+  },
+  {
+   "name": "a06-service-edition",
+   "url": "/admin/collections/services/101",
+   "status": 200,
+   "ms": 2246,
+   "errorOnPage": false,
+   "ok": true
+  },
+  {
+   "name": "a07-service-sous-services",
+   "url": "/admin/collections/services/101",
+   "status": 200,
+   "ms": 3406,
+   "errorOnPage": false,
+   "ok": true
+  },
+  {
+   "name": "a08-villes",
+   "url": "/admin/collections/cities",
+   "status": 200,
+   "ms": 1824,
+   "errorOnPage": false,
+   "ok": true
+  },
+  {
+   "name": "a09-secteurs",
+   "url": "/admin/collections/sectors",
+   "status": 200,
+   "ms": 1697,
+   "errorOnPage": false,
+   "ok": true
+  },
+  {
+   "name": "a10-services-x-villes",
+   "url": "/admin/collections/local-services",
+   "status": 200,
+   "ms": 1835,
+   "errorOnPage": false,
+   "ok": true
+  },
+  {
+   "name": "a11-etudes-de-cas",
+   "url": "/admin/collections/case-studies",
+   "status": 200,
+   "ms": 1645,
+   "errorOnPage": false,
+   "ok": true
+  },
+  {
+   "name": "a12-etude-de-cas-edition",
+   "url": "/admin/collections/case-studies/21",
+   "status": 200,
+   "ms": 1709,
+   "errorOnPage": false,
+   "ok": true
+  },
+  {
+   "name": "a13-clients-references",
+   "url": "/admin/collections/clients",
+   "status": 200,
+   "ms": 1607,
+   "errorOnPage": false,
+   "ok": true
+  },
+  {
+   "name": "a14-temoignages",
+   "url": "/admin/collections/testimonials",
+   "status": 200,
+   "ms": 1612,
+   "errorOnPage": false,
+   "ok": true
+  },
+  {
+   "name": "a15-experts-equipe",
+   "url": "/admin/collections/experts",
+   "status": 200,
+   "ms": 1640,
+   "errorOnPage": false,
+   "ok": true
+  },
+  {
+   "name": "a16-avis-clients",
+   "url": "/admin/collections/reviews",
+   "status": 200,
+   "ms": 1648,
+   "errorOnPage": false,
+   "ok": true
+  },
+  {
+   "name": "a17-seo-geo-intelligence",
+   "url": "/admin/intelligence",
+   "status": 200,
+   "ms": 1839,
+   "errorOnPage": false,
+   "ok": true
+  },
+  {
+   "name": "a18-outils-seo",
+   "url": "/admin/seo-tools",
+   "status": 200,
+   "ms": 2330,
+   "errorOnPage": false,
+   "ok": true
+  },
+  {
+   "name": "a19-mots-cles",
+   "url": "/admin/collections/keywords",
+   "status": 200,
+   "ms": 4195,
+   "errorOnPage": false,
+   "ok": true
+  },
+  {
+   "name": "a20-opportunites",
+   "url": "/admin/collections/seo-opportunities",
+   "status": 200,
+   "ms": 2222,
+   "errorOnPage": false,
+   "ok": true
+  },
+  {
+   "name": "a21-concurrents",
+   "url": "/admin/collections/competitors",
+   "status": 200,
+   "ms": 1725,
+   "errorOnPage": false,
+   "ok": true
+  },
+  {
+   "name": "a22-prompts-ia-geo",
+   "url": "/admin/collections/ai-prompts",
+   "status": 200,
+   "ms": 1682,
+   "errorOnPage": false,
+   "ok": true
+  },
+  {
+   "name": "a23-observations-ia",
+   "url": "/admin/collections/ai-observations",
+   "status": 200,
+   "ms": 1624,
+   "errorOnPage": false,
+   "ok": true
+  },
+  {
+   "name": "a24-maillage-interne",
+   "url": "/admin/collections/internal-links",
+   "status": 200,
+   "ms": 1745,
+   "errorOnPage": false,
+   "ok": true
+  },
+  {
+   "name": "a25-performances-google-bing",
+   "url": "/admin/collections/search-performance",
+   "status": 200,
+   "ms": 1640,
+   "errorOnPage": false,
+   "ok": true
+  },
+  {
+   "name": "a26-pagespeed",
+   "url": "/admin/collections/performance-audits",
+   "status": 200,
+   "ms": 1649,
+   "errorOnPage": false,
+   "ok": true
+  },
+  {
+   "name": "a27-integrations-journal",
+   "url": "/admin/collections/integration-runs",
+   "status": 200,
+   "ms": 1644,
+   "errorOnPage": false,
+   "ok": true
+  },
+  {
+   "name": "a28-traductions",
+   "url": "/admin/translations",
+   "status": 200,
+   "ms": 2134,
+   "errorOnPage": false,
+   "ok": true
+  },
+  {
+   "name": "a29-glossaire",
+   "url": "/admin/collections/glossary",
+   "status": 200,
+   "ms": 1650,
+   "errorOnPage": false,
+   "ok": true
+  },
+  {
+   "name": "a30-crm-leads",
+   "url": "/admin/collections/leads",
+   "status": 200,
+   "ms": 1655,
+   "errorOnPage": false,
+   "ok": true
+  },
+  {
+   "name": "a31-crm-lead-fiche",
+   "url": "/admin/collections/leads/12",
+   "status": 200,
+   "ms": 1850,
+   "errorOnPage": false,
+   "ok": true
+  },
+  {
+   "name": "a32-crm-taches",
+   "url": "/admin/collections/lead-tasks",
+   "status": 200,
+   "ms": 1565,
+   "errorOnPage": false,
+   "ok": true
+  },
+  {
+   "name": "a33-depenses-publicitaires",
+   "url": "/admin/collections/ad-spend",
+   "status": 200,
+   "ms": 1565,
+   "errorOnPage": false,
+   "ok": true
+  },
+  {
+   "name": "a34-tracking-consentement",
+   "url": "/admin/globals/site-settings",
+   "status": 200,
+   "ms": 2968,
+   "errorOnPage": false,
+   "ok": true
+  },
+  {
+   "name": "a35-robots-ia",
+   "url": "/admin/globals/site-settings",
+   "status": 200,
+   "ms": 2887,
+   "errorOnPage": false,
+   "ok": true
+  },
+  {
+   "name": "a36-seo-global",
+   "url": "/admin/globals/site-settings",
+   "status": 200,
+   "ms": 2919,
+   "errorOnPage": false,
+   "ok": true
+  },
+  {
+   "name": "a37-navigation",
+   "url": "/admin/globals/navigation",
+   "status": 200,
+   "ms": 2534,
+   "errorOnPage": false,
+   "ok": true
+  },
+  {
+   "name": "a38-textes-du-site",
+   "url": "/admin/globals/ui-texts",
+   "status": 200,
+   "ms": 1702,
+   "errorOnPage": false,
+   "ok": true
+  },
+  {
+   "name": "a39-medias",
+   "url": "/admin/collections/media",
+   "status": 200,
+   "ms": 1724,
+   "errorOnPage": false,
+   "ok": true
+  },
+  {
+   "name": "a40-media-fiche",
+   "url": "/admin/collections/media/446",
+   "status": 200,
+   "ms": 1701,
+   "errorOnPage": false,
+   "ok": true
+  },
+  {
+   "name": "a41-utilisateurs",
+   "url": "/admin/collections/users",
+   "status": 200,
+   "ms": 1648,
+   "errorOnPage": false,
+   "ok": true
+  },
+  {
+   "name": "a42-redirections",
+   "url": "/admin/collections/redirects",
+   "status": 200,
+   "ms": 1630,
+   "errorOnPage": false,
+   "ok": true
+  },
+  {
+   "name": "a43-seo-en-masse",
+   "url": "/admin/seo-bulk",
+   "status": 200,
+   "ms": 1632,
+   "errorOnPage": false,
+   "ok": true
+  },
+  {
+   "name": "a44-import-export",
+   "url": "/admin/content-tools",
+   "status": 200,
+   "ms": 1640,
+   "errorOnPage": false,
+   "ok": true
+  },
+  {
+   "name": "a45-taches-planifiees",
+   "url": "/admin/collections/payload-jobs",
+   "status": 200,
+   "ms": 1695,
+   "errorOnPage": false,
+   "ok": true
+  },
+  {
+   "name": "a46-journal-automatisations",
+   "url": "/admin/collections/automation-logs",
+   "status": 200,
+   "ms": 1638,
+   "errorOnPage": false,
+   "ok": true
+  },
+  {
+   "name": "a47-faq",
+   "url": "/admin/collections/faqs",
+   "status": 200,
+   "ms": 1757,
+   "errorOnPage": false,
+   "ok": true
+  },
+  {
+   "name": "a48-tarifs-offres",
+   "url": "/admin/collections/pricing-offers",
+   "status": 200,
+   "ms": 1637,
+   "errorOnPage": false,
+   "ok": true
+  },
+  {
+   "name": "a49-articles",
+   "url": "/admin/collections/posts",
+   "status": 200,
+   "ms": 1686,
+   "errorOnPage": false,
+   "ok": true
+  },
+  {
+   "name": "a50-categories-services",
+   "url": "/admin/collections/service-categories",
+   "status": 200,
+   "ms": 1653,
+   "errorOnPage": false,
+   "ok": true
+  },
+  {
+   "name": "s01-accueil-fr",
+   "url": "/fr",
+   "status": 200,
+   "ms": 3388,
+   "errorOnPage": false,
+   "ok": true
+  },
+  {
+   "name": "s02-accueil-en",
+   "url": "/en",
+   "status": 200,
+   "ms": 3827,
+   "errorOnPage": false,
+   "ok": true
+  },
+  {
+   "name": "s03-accueil-ar",
+   "url": "/ar",
+   "status": 200,
+   "ms": 4077,
+   "errorOnPage": false,
+   "ok": true
+  },
+  {
+   "name": "s04-service-seo",
+   "url": "/fr/agence-seo",
+   "status": 200,
+   "ms": 1733,
+   "errorOnPage": false,
+   "ok": true
+  },
+  {
+   "name": "s05-ville-casablanca",
+   "url": "/fr/agence-marketing-casablanca",
+   "status": 200,
+   "ms": 2431,
+   "errorOnPage": false,
+   "ok": true
+  },
+  {
+   "name": "s06-page-locale",
+   "url": "/fr/agence-seo-tanger",
+   "status": 200,
+   "ms": 2360,
+   "errorOnPage": false,
+   "ok": true
+  },
+  {
+   "name": "s07-services-hub",
+   "url": "/fr/services",
+   "status": 200,
+   "ms": 2106,
+   "errorOnPage": false,
+   "ok": true
+  },
+  {
+   "name": "s08-outil",
+   "url": "/fr/outils",
+   "status": 200,
+   "ms": 3861,
+   "errorOnPage": false,
+   "ok": true
+  },
+  {
+   "name": "s09-tarif",
+   "url": "/fr/tarifs",
+   "status": 200,
+   "ms": 3789,
+   "errorOnPage": false,
+   "ok": true
+  },
+  {
+   "name": "s10-blog",
+   "url": "/fr/blog",
+   "status": 200,
+   "ms": 3216,
+   "errorOnPage": false,
+   "ok": true
+  },
+  {
+   "name": "s11-devis",
+   "url": "/fr/devis",
+   "status": 200,
+   "ms": 2276,
+   "errorOnPage": false,
+   "ok": true
+  },
+  {
+   "name": "s12-contact",
+   "url": "/fr/contact",
+   "status": 200,
+   "ms": 2175,
+   "errorOnPage": false,
+   "ok": true
+  },
+  {
+   "name": "s13-accueil-mobile",
+   "url": "/fr",
+   "status": 200,
+   "ms": 1410,
+   "errorOnPage": false,
+   "ok": true
+  },
+  {
+   "name": "s14-service-mobile-ar",
+   "url": "/ar",
+   "status": 200,
+   "ms": 1994,
+   "errorOnPage": false,
+   "ok": true
+  }
+ ]
+}

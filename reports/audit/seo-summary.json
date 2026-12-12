@@ -1,0 +1,369 @@
+{
+ "summary": {
+  "pages_inventory": 528,
+  "audited": 447,
+  "indexable_target": 228,
+  "tech_conform_indexable": 195,
+  "tech_issues": [
+   [
+    "meta description",
+    32
+   ],
+   [
+    "title",
+    13
+   ]
+  ],
+  "primary_sources_indexable": {
+   "déduit (mot-clé affecté le plus recherché)": 34,
+   "non requis": 27,
+   "aucun": 123,
+   "déclaré dans le CMS": 44
+  },
+  "potential_indexable": {
+   "élevé": 19,
+   "non applicable": 27,
+   "non mesuré (aucun mot-clé affecté)": 124,
+   "moyen": 21,
+   "faible": 37
+  },
+  "intent_sources": {
+   "mot-clé (import)": 103,
+   "déduite du type de page": 425
+  },
+  "geo_score_hist_indexable": {
+   "5": 102,
+   "3": 100,
+   "2": 8,
+   "4": 18
+  },
+  "geo_checks_indexable": {
+   "réponse directe en tête": 226,
+   "FAQ (≥ 3 questions balisées)": 102,
+   "structure (≥ 3 H2)": 216,
+   "listes ou tableaux": 228,
+   "date de mise à jour balisée": 0,
+   "sources externes citées": 0,
+   "entité locale (Casablanca / Maroc)": 126
+  },
+  "orphans_indexable_engine": 0,
+  "cannibalisation": 15,
+  "cann_kinds": {
+   "mot-clé principal affecté à une autre URL": 15
+  },
+  "missing_clusters": [
+   [
+    "site-web",
+    "fr",
+    68700,
+    "freelance site web",
+    "1 000 – 10 000"
+   ],
+   [
+    "communication",
+    "fr",
+    60150,
+    "agence communication",
+    "1 000 – 10 000"
+   ],
+   [
+    "site-web",
+    "en",
+    43850,
+    "web agency",
+    "100 – 1 000"
+   ],
+   [
+    "branding",
+    "ar",
+    39700,
+    "الشعارات",
+    "1 000 – 10 000"
+   ],
+   [
+    "publicite",
+    "en",
+    21800,
+    "advertising agency",
+    "100 – 1 000"
+   ],
+   [
+    "audiovisuel",
+    "fr",
+    19550,
+    "photographe professionnel",
+    "100 – 1 000"
+   ],
+   [
+    "communication",
+    "en",
+    19150,
+    "pr public relations",
+    "1 000 – 10 000"
+   ],
+   [
+    "branding",
+    "fr",
+    18200,
+    "créateur de logo",
+    "100 – 1 000"
+   ],
+   [
+    "social-media",
+    "en",
+    14550,
+    "iman gadzhi smma",
+    "10 – 100"
+   ],
+   [
+    "google-ads",
+    "en",
+    13050,
+    "search engine marketing",
+    "100 – 1 000"
+   ],
+   [
+    "meta-ads",
+    "fr",
+    12050,
+    "publicités meta",
+    "100 – 1 000"
+   ],
+   [
+    "publicite",
+    "fr",
+    10400,
+    "agence de pub",
+    "1 000 – 10 000"
+   ],
+   [
+    "seo",
+    "en",
+    8000,
+    "local seo companies near me",
+    "10 – 100"
+   ],
+   [
+    "e-commerce",
+    "fr",
+    7100,
+    "web site e commerce",
+    "100 – 1 000"
+   ],
+   [
+    "meta-ads",
+    "en",
+    6400,
+    "facebook ads agency",
+    "10 – 100"
+   ],
+   [
+    "community-management",
+    "fr",
+    5550,
+    "social manager",
+    "100 – 1 000"
+   ],
+   [
+    "b2b",
+    "fr",
+    5150,
+    "génération leads",
+    "100 – 1 000"
+   ],
+   [
+    "social-media",
+    "fr",
+    4700,
+    "creation de contenu",
+    "100 – 1 000"
+   ],
+   [
+    "site-web",
+    "ar",
+    4000,
+    "أنشاء موقع الكتروني",
+    "100 – 1 000"
+   ],
+   [
+    "e-commerce",
+    "en",
+    3900,
+    "ecommerce website design development",
+    "10 – 100"
+   ],
+   [
+    "b2b",
+    "en",
+    2850,
+    "lead generations",
+    "100 – 1 000"
+   ],
+   [
+    "e-commerce",
+    "ar",
+    2450,
+    "إنشاء متجر إلكتروني",
+    "100 – 1 000"
+   ],
+   [
+    "google-ads",
+    "fr",
+    2400,
+    "agence gestion adwords",
+    "10 – 100"
+   ],
+   [
+    "branding",
+    "en",
+    2350,
+    "brand design firm",
+    "10 – 100"
+   ],
+   [
+    "social-media",
+    "ar",
+    2250,
+    "صناعة المحتوى",
+    "100 – 1 000"
+   ]
+  ]
+ },
+ "cannibalisation": [
+  {
+   "kind": "mot-clé principal affecté à une autre URL",
+   "keyword": "agence création site ecommerce",
+   "lang": "fr",
+   "pages": [
+    "/fr/blog/choisir-prestataire-developpement-ecommerce (page qui le cible)",
+    "/fr/agence-e-commerce (URL affectée dans Mots-clés)"
+   ]
+  },
+  {
+   "kind": "mot-clé principal affecté à une autre URL",
+   "keyword": "gestion réseaux sociaux entreprise",
+   "lang": "fr",
+   "pages": [
+    "/fr/blog/gerer-reseaux-sociaux-entreprise-methode (page qui le cible)",
+    "/fr/gestion-reseaux-sociaux (URL affectée dans Mots-clés)"
+   ]
+  },
+  {
+   "kind": "mot-clé principal affecté à une autre URL",
+   "keyword": "génération de leads",
+   "lang": "fr",
+   "pages": [
+    "/fr/blog/generation-leads-methodes-b2b (page qui le cible)",
+    "/fr/generation-leads-b2b (URL affectée dans Mots-clés)"
+   ]
+  },
+  {
+   "kind": "mot-clé principal affecté à une autre URL",
+   "keyword": "outil marketing automation",
+   "lang": "fr",
+   "pages": [
+    "/fr/blog/outils-marketing-automation-guide (page qui le cible)",
+    "/fr/automatisation-marketing (URL affectée dans Mots-clés)"
+   ]
+  },
+  {
+   "kind": "mot-clé principal affecté à une autre URL",
+   "keyword": "audit netlinking",
+   "lang": "fr",
+   "pages": [
+    "/fr/blog/verifier-backlinks-methode (page qui le cible)",
+    "/fr/agence-seo (URL affectée dans Mots-clés)"
+   ]
+  },
+  {
+   "kind": "mot-clé principal affecté à une autre URL",
+   "keyword": "photo professionnelle",
+   "lang": "fr",
+   "pages": [
+    "/fr/blog/photos-professionnelles-entreprise-guide (page qui le cible)",
+    "/fr/production-video-ugc (URL affectée dans Mots-clés)"
+   ]
+  },
+  {
+   "kind": "mot-clé principal affecté à une autre URL",
+   "keyword": "seo search optimization",
+   "lang": "en",
+   "pages": [
+    "/en/blog/website-seo-fundamentals (page qui le cible)",
+    "/en/seo-agency (URL affectée dans Mots-clés)"
+   ]
+  },
+  {
+   "kind": "mot-clé principal affecté à une autre URL",
+   "keyword": "social media management packages",
+   "lang": "en",
+   "pages": [
+    "/en/blog/social-media-management-packages-guide (page qui le cible)",
+    "/en/social-media-management (URL affectée dans Mots-clés)"
+   ]
+  },
+  {
+   "kind": "mot-clé principal affecté à une autre URL",
+   "keyword": "وكالة ذكاء اصطناعي",
+   "lang": "ar",
+   "pages": [
+    "/ar/وكالة-الذكاء-الاصطناعي (page qui le cible)",
+    "/ar (URL affectée dans Mots-clés)"
+   ]
+  },
+  {
+   "kind": "mot-clé principal affecté à une autre URL",
+   "keyword": "ادارة حسابات التواصل الاجتماعي",
+   "lang": "ar",
+   "pages": [
+    "/ar/إدارة-حسابات-التواصل-الاجتماعي (page qui le cible)",
+    "/ar/إدارة-وسائل-التواصل (URL affectée dans Mots-clés)"
+   ]
+  },
+  {
+   "kind": "mot-clé principal affecté à une autre URL",
+   "keyword": "التسويق عبر المؤثرين",
+   "lang": "ar",
+   "pages": [
+    "/ar/blog/التسويق-عبر-المؤثرين (page qui le cible)",
+    "/ar (URL affectée dans Mots-clés)"
+   ]
+  },
+  {
+   "kind": "mot-clé principal affecté à une autre URL",
+   "keyword": "أتمتة التسويق",
+   "lang": "ar",
+   "pages": [
+    "/ar/blog/ادوات-اتمتة-التسويق (page qui le cible)",
+    "/ar (URL affectée dans Mots-clés)"
+   ]
+  },
+  {
+   "kind": "mot-clé principal affecté à une autre URL",
+   "keyword": "صناعة المحتوى",
+   "lang": "ar",
+   "pages": [
+    "/ar/blog/صناعة-المحتوى-للشركات (page qui le cible)",
+    "/ar/إدارة-وسائل-التواصل (URL affectée dans Mots-clés)"
+   ]
+  },
+  {
+   "kind": "mot-clé principal affecté à une autre URL",
+   "keyword": "باقات إدارة حسابات التواصل الاجتماعي",
+   "lang": "ar",
+   "pages": [
+    "/ar/blog/باقات-ادارة-حسابات-التواصل (page qui le cible)",
+    "/ar/إدارة-حسابات-التواصل-الاجتماعي (URL affectée dans Mots-clés)"
+   ]
+  },
+  {
+   "kind": "mot-clé principal affecté à une autre URL",
+   "keyword": "إنشاء متجر إلكتروني",
+   "lang": "ar",
+   "pages": [
+    "/ar/blog/كيفية-انشاء-متجر-الكتروني (page qui le cible)",
+    "/ar/وكالة-التجارة-الإلكترونية (URL affectée dans Mots-clés)"
+   ]
+  }
+ ]
+}

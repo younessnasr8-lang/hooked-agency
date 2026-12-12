@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.15.1 — 2026-12-12 (audit complet avant finalisation locale)
+- **Audit** : `AUDIT-COMPLET.md`, `SECURITY-AUDIT.md`, `ROADMAP-FINALISATION.md`, `BLOCKERS.md` (réécrit),
+  `reports/audit/INVENTAIRE-FONCTIONNALITES.xlsx` (38 fonctionnalités), `reports/audit/INVENTAIRE-SEO-GEO.xlsx` (528 URL),
+  64 captures et 3 planches. Scripts d'audit reproductibles `scripts/audit-*`.
+- **Corrections** : en-tête et fil d'Ariane invisibles sur les pages Page Builder (depuis la v0.7) ; file de tâches
+  démarrée au boot (`src/instrumentation.ts` — publication programmée prouvée sans aucune visite) ; Keyword Intelligence
+  lisait le statut brouillon (1 service publié reconnu sur 15) ; IP falsifiable dans la limitation du formulaire ;
+  comptes `@hooked.local` neutralisés dans l'export initial ; médias sans SVG ; `sharp` 0.35.6 ; arrêt propre de
+  PostgreSQL (`stop_grace_period`, sommes de contrôle) ; CI réparée (seed + catégories, seed en mode production) ;
+  incohérences Nginx/ports.
+- Tests : typecheck, build, unitaires 12/12, E2E 96/96, rôles 28/28, CI locale sur base vide 2/2, QA 447 pages 0 erreur.
+  Aucune publication, aucun déploiement, aucune suppression de données.
+
 ## 0.15.0 — 2026-12-11 (finalisation avant staging)
 - **Admin sans code** : 4 ensembles « Textes du site » (accueil, menus, CTA, pied de page, pages, formulaires, ressources ;
   valeurs par défaut FR/EN/AR affichées, champ vide = texte d'origine), global **Navigation** (menus, sous-menus, pied de page,

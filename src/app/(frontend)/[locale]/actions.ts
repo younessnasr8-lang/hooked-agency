@@ -51,7 +51,10 @@ const schema = z.object({
 
 export async function submitQuote(_prev: QuoteState, formData: FormData): Promise<QuoteState> {
   const h = await headers()
-  const ip = (h.get('x-forwarded-for') || h.get('x-real-ip') || 'unknown').split(',')[0].trim()
+  // X-Real-IP est posé par Nginx ($remote_addr) et ne peut pas être falsifié par le visiteur ; dans X-Forwarded-For,
+  // seule la dernière valeur (ajoutée par le proxy) est fiable — la première peut être inventée par le client.
+  const xff = (h.get('x-forwarded-for') || '').split(',').map((x) => x.trim()).filter(Boolean)
+  const ip = h.get('x-real-ip') || xff[xff.length - 1] || 'unknown'
   if (!rateLimit(`quote:${ip}`)) return { status: 'rate-limited' }
 
   const parsed = schema.safeParse(Object.fromEntries(formData))

@@ -151,7 +151,7 @@ Les catégories de blog vides ne sont plus comptées comme pages publiables.
 ---
 
 ## 5. Ce qui demande l'installation sur le VPS
-1. Le serveur lui-même (Docker, PostgreSQL, application, Caddy/HTTPS) : `setup-vps.sh`.
+1. Le serveur lui-même (Docker, PostgreSQL, application, Nginx + certbot pour le HTTPS) : `setup-vps.sh`.
 2. Les secrets, générés sur le serveur : `init-env.sh`.
 3. Le chargement des données de développement : `export-dev-data.sh`, puis `hooked-restore`.
 4. LibreTranslate, pour la traduction automatique gratuite.

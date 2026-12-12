@@ -1,4 +1,13 @@
-# Progression — 11 décembre 2026 (v0.15.0)
+# Progression — 12 décembre 2026 (v0.15.1)
+
+## v0.15.1 — audit complet (hébergement reporté à la dernière étape)
+| Élément | Statut |
+| --- | --- |
+| Audit technique (PostgreSQL, 528/447, 219 brouillons, Nginx, tâches planifiées, migrations, portabilité) | Terminé — 9 corrections appliquées et testées |
+| Audit fonctionnel (15 modules, 64 captures) | Terminé — `INVENTAIRE-FONCTIONNALITES.xlsx` |
+| Audit SEO / GEO (528 URL) | Terminé — `INVENTAIRE-SEO-GEO.xlsx` |
+| Audit contenus et sécurité | Terminé — `AUDIT-COMPLET.md`, `SECURITY-AUDIT.md` |
+| P0 restants (dépôt privé, experts, noindex tarifs, recalcul mapping) | En attente de vos décisions |
 
 ## v0.15.0
 | Fonctionnalité | Statut |
