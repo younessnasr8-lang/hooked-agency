@@ -61,7 +61,7 @@ SEO_AUDIT_BLOCKING=on
 LINKS_AUTO_REBUILD=on
 # Traduction : LibreTranslate partagé (deploy/compose.shared.yml). Vide = traduction désactivée.
 LIBRETRANSLATE_URL=
-TRANSLATION_PROVIDER=libretranslate
+TRANSLATION_PROVIDER=claude-code
 # Services optionnels — à renseigner seulement après accord (certains sont payants)
 VALKEY_PASSWORD=$(rand 16)
 MONITOR_WEBHOOK_URL=

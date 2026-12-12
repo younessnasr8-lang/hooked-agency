@@ -12,6 +12,9 @@
 #   hooked verify <env>                     contrôles bloquants (tableau à copier dans la conversation)
 #   hooked scan <env>                       Trivy (image), OWASP ZAP passif, en-têtes HTTP
 #   hooked status                           état rapide des deux environnements
+#   hooked load staging                     test de charge contrôlé (k6, 20 utilisateurs, 2 min, staging uniquement)
+#   hooked ssh-lockdown                     clés SSH uniquement, retour arrière automatique en 10 min sans confirmation
+#   hooked ssh-confirm                      à lancer DEPUIS VOTRE ORDINATEUR par SSH : confirme et garde le réglage
 # <env> : staging | production
 set -uo pipefail
 CONF=/etc/hooked/hooked.conf
@@ -243,6 +246,69 @@ cmd_scan() {
   printf '{"date":"%s","environment":"%s","image":"%s","trivy":{"critical":%d,"high":%d},"zap":{"high":%d,"medium":%d},"headersMissing":"%s","blocking":%d}\n' "$(date -Is)" "$e" "$img" "$TC" "$TH" "$ZH" "$ZM" "${M[*]:-}" "$B" | tee "$out/summary.json"
 }
 
+cmd_load() {
+  [ "${1:-}" = staging ] || die "test de charge réservé au staging"
+  local D; D=$(domain staging); local out=$SEC_ROOT/staging/load-$(date +%F-%H%M); mkdir -p "$out"
+  local p; read -rsp "Mot de passe d'accès au staging (non affiché) : " p; echo
+  local envf; envf=$(mktemp); printf 'BASE=https://%s\nAUTH=%s\n' "$D" "$(printf '%s:%s' "${STAGING_USER:-hooked}" "$p" | base64 -w0)" > "$envf"; unset p
+  cat > "$out/test.js" <<'K6'
+import http from 'k6/http'
+import { check, sleep } from 'k6'
+export const options = {
+  stages: [{ duration: '30s', target: 20 }, { duration: '60s', target: 20 }, { duration: '30s', target: 0 }],
+  thresholds: { http_req_failed: ['rate<0.01'], http_req_duration: ['p(95)<1500'] },
+}
+const pages = ['/fr', '/en', '/ar', '/fr/agence-seo', '/fr/agence-marketing-casablanca', '/fr/services', '/fr/contact', '/fr/devis', '/en/services', '/fr/villes']
+const params = { headers: { Authorization: `Basic ${__ENV.AUTH}` } }
+export default function () {
+  const r = http.get(__ENV.BASE + pages[Math.floor(Math.random() * pages.length)], params)
+  check(r, { 'pas d\'erreur serveur': (x) => x.status < 500 })
+  sleep(1)
+}
+K6
+  local a; a=$(appc staging)
+  docker run --rm -i --env-file "$envf" -v "$out:/out" "${K6_IMAGE:-grafana/k6:latest}" run --summary-export=/out/summary.json - < "$out/test.js" | tail -25
+  rm -f "$envf"
+  echo "Mémoire application pendant/après le test : $(docker stats --no-stream --format '{{.MemUsage}}' "$a")"
+  echo "Résumé : $out/summary.json"
+}
+
+SSHD_DROPIN=/etc/ssh/sshd_config.d/10-hooked.conf
+cmd_ssh_lockdown() {
+  grep -q 'hooked-agency-deploy' /root/.ssh/authorized_keys 2>/dev/null || die "votre clé « hooked-agency-deploy » est absente de /root/.ssh/authorized_keys"
+  [ -f "$SSHD_DROPIN" ] && cp -p "$SSHD_DROPIN" "$SSHD_DROPIN.bak"
+  cat > "$SSHD_DROPIN" <<'SSH'
+# Hooked Agency — prioritaire sur 50-cloud-init.conf (ordre alphabétique, première valeur retenue)
+PasswordAuthentication no
+KbdInteractiveAuthentication no
+PubkeyAuthentication yes
+# Coolify se connecte au serveur en root avec sa clé : « no » le casserait
+PermitRootLogin prohibit-password
+MaxAuthTries 3
+LoginGraceTime 30
+X11Forwarding no
+AllowAgentForwarding no
+ClientAliveInterval 300
+ClientAliveCountMax 2
+SSH
+  sshd -t || { rm -f "$SSHD_DROPIN"; die "configuration SSH invalide : rien n'a été appliqué"; }
+  # Filet de sécurité : sans confirmation sous 10 minutes, la configuration est retirée automatiquement
+  systemctl stop hooked-ssh-revert.timer hooked-ssh-revert.service >/dev/null 2>&1 || true
+  systemd-run --quiet --unit hooked-ssh-revert --on-active=10m /bin/sh -c "rm -f $SSHD_DROPIN; systemctl reload ssh || systemctl restart ssh; logger 'hooked: verrouillage SSH annulé (non confirmé)'"
+  systemctl reload ssh 2>/dev/null || systemctl restart ssh
+  sshd -T | grep -E '^(passwordauthentication|permitrootlogin|pubkeyauthentication) ' | sed 's/^/   /'
+  echo
+  echo "Verrouillage appliqué, ANNULÉ AUTOMATIQUEMENT dans 10 minutes sauf confirmation."
+  echo "Depuis VOTRE ORDINATEUR (nouvelle fenêtre) : ssh hooked-vps hooked ssh-confirm"
+  echo "Gardez ce terminal Hostinger ouvert jusque-là."
+}
+cmd_ssh_confirm() {
+  [ -n "${SSH_CONNECTION:-}" ] || die "à lancer depuis votre ordinateur par SSH (preuve que la clé fonctionne), pas depuis le terminal web"
+  systemctl stop hooked-ssh-revert.timer >/dev/null 2>&1 || true
+  systemctl list-timers --all 2>/dev/null | grep -q hooked-ssh-revert && die "le retour arrière est encore programmé"
+  echo "✔ Connexion par clé confirmée ($(echo "$SSH_CONNECTION" | cut -d' ' -f1)). Mots de passe SSH désactivés définitivement."
+}
+
 cmd_status() {
   local e; for e in staging production; do
     printf '%-11s app=%-40s db=%-30s dernière sauvegarde=%s\n' "$e" "$( [ -n "$(appuuid $e)" ] && appc $e || echo '-')" "$( [ -n "$(dbuuid $e)" ] && dbc $e || echo '-')" "$(ls -1t $BK_ROOT/$e/db-*.dump 2>/dev/null | head -1 | xargs -r basename)"
@@ -261,5 +327,8 @@ case "${1:-}" in
   verify) shift; cmd_verify "$@" ;;
   scan) shift; cmd_scan "$@" ;;
   status) cmd_status ;;
-  *) sed -n 2,16p "$0" | sed 's/^# \{0,1\}//'; exit 1 ;;
+  load) shift; cmd_load "$@" ;;
+  ssh-lockdown) cmd_ssh_lockdown ;;
+  ssh-confirm) cmd_ssh_confirm ;;
+  *) sed -n 2,19p "$0" | sed 's/^# \{0,1\}//'; exit 1 ;;
 esac

@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Durcissement d'un VPS Coolify (Ubuntu 24.04) pour Hooked Agency — à lancer UNE fois en root (terminal Hostinger).
 # Ne touche ni à Coolify ni à ses conteneurs. Idempotent (peut être relancé).
-#   - SSH : clés uniquement ; root par clé seulement (exigé par Coolify pour gérer le serveur « localhost »)
+#   - SSH : rien n'est modifié ici. « hooked ssh-lockdown » désactive les mots de passe ensuite, avec retour
+#     arrière automatique en 10 min si votre connexion par clé n'est pas confirmée
 #   - Fail2ban (SSH), mises à jour de sécurité automatiques, fichier d'échange 4 Go, rclone
 #   - installe l'outil « hooked » (sauvegardes, restauration, vérifications) et la sauvegarde quotidienne
 # Usage : bash bootstrap-host.sh   (dans le dossier contenant aussi hooked.sh)
@@ -29,25 +30,8 @@ if [ -z "$(swapon --noheadings 2>/dev/null)" ] && [ ! -f /swapfile ]; then
   echo "   Fichier d'échange de 4 Go créé."
 fi
 
-echo "== 3/6 SSH : clés uniquement"
-cat > /etc/ssh/sshd_config.d/10-hooked.conf <<'SSH'
-# Hooked Agency — prioritaire sur 50-cloud-init.conf (ordre alphabétique, première valeur retenue)
-PasswordAuthentication no
-KbdInteractiveAuthentication no
-PubkeyAuthentication yes
-# Coolify se connecte au serveur en root avec sa clé : « no » le casserait
-PermitRootLogin prohibit-password
-MaxAuthTries 3
-LoginGraceTime 30
-X11Forwarding no
-AllowAgentForwarding no
-ClientAliveInterval 300
-ClientAliveCountMax 2
-SSH
-sshd -t
-systemctl reload ssh 2>/dev/null || systemctl restart ssh
-sshd -T | grep -E '^(passwordauthentication|permitrootlogin|pubkeyauthentication|maxauthtries) ' | sed 's/^/   /'
-
+echo "== 3/6 SSH : inchangé à ce stade"
+echo "   Les mots de passe SSH ne sont désactivés qu'APRÈS un test réussi de votre clé : commande « hooked ssh-lockdown »."
 echo "== 4/6 Fail2ban"
 cat > /etc/fail2ban/jail.d/hooked.conf <<'F2B'
 [DEFAULT]
@@ -89,5 +73,5 @@ else
 fi
 
 echo
-echo "✔ Serveur durci. Gardez cette session ouverte et testez depuis votre ordinateur : ssh hooked-vps"
-echo "  Ensuite : pare-feu Hostinger (22 depuis votre IP, 80, 443 ; 8000/6001/6002 fermés une fois le domaine Coolify actif)."
+echo "✔ Préparation terminée. SSH n'a pas été modifié."
+echo "  Étape suivante : depuis votre ordinateur, ssh hooked-vps 'hostname'  (doit afficher le nom du serveur)."

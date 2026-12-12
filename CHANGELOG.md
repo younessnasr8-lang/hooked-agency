@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.17.3 — 12/12/2026 — Coolify : interventions simplifiées et sécurisées
+
+- Traduction : `TRANSLATION_PROVIDER=claude-code` par défaut (aucun moteur sur le serveur ; traductions préparées par Claude Code puis importées après validation).
+- SSH : le durcissement ne touche plus à SSH ; `hooked ssh-lockdown` désactive les mots de passe avec retour arrière automatique en 10 min, annulé uniquement par `hooked ssh-confirm` lancé par SSH depuis l'ordinateur de l'administrateur (preuve que la clé fonctionne).
+- Téléchargement des scripts : commit figé, jeton GitHub en lecture seule saisi masqué pour le dépôt privé, exécution conditionnée aux empreintes SHA-256.
+- GitHub App Coolify : permissions facultatives retirées, accès limité au dépôt `hooked-agency`, contrôle décrit.
+- Validation accélérée par paliers P1–P7 (remplace l'attente de 7 jours) ; `hooked load` (k6, staging uniquement).
+
 ## 0.17.2 — 12/12/2026 — Déploiement Coolify (VPS KVM 2 installé)
 
 - `DEPLOYMENT-COOLIFY.md` : procédure pas à pas (compte et pare-feu Coolify, durcissement, DNS, GitHub App, base et application staging, secrets générés sur le serveur, import, sauvegardes, vérifications, production).

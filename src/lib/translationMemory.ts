@@ -193,7 +193,7 @@ export async function runTranslation(payload: Payload, collection: TCollection, 
     if (needsSlug) result.slug = '(proposé à partir du titre traduit)'
     return result
   }
-  if (!translationConfigured()) throw new Error('Moteur de traduction non installé (LIBRETRANSLATE_URL) : utilisez la simulation, ou installez LibreTranslate sur le VPS.')
+  if (!translationConfigured()) throw new Error(translationProvider() === 'claude-code' ? 'Traductions préparées par Claude Code puis importées après validation : pas de traduction automatique ici (utilisez la simulation pour voir les champs à traduire).' : 'Moteur de traduction non configuré : utilisez la simulation, ou configurez le fournisseur choisi.')
   const glossary = opts.glossary ?? (await loadGlossary(payload))
   const tops = new Set<string>()
   const memWrites: { path: string; source: string; translated: string }[] = []

@@ -113,18 +113,22 @@ export async function suggestFaq(payload: Payload, q: string, locale: Locale, se
   }
 }
 
-/* ------------------------------------------------------------------ Traduction (LibreTranslate auto-hébergé) */
+/* ------------------------------------------------------------------ Traduction */
 /**
  * Fournisseurs de traduction (variable TRANSLATION_PROVIDER) :
- *  - libretranslate (défaut) : auto-hébergé sur le VPS, gratuit, LIBRETRANSLATE_URL (+ LIBRETRANSLATE_KEY facultative) ;
+ *  - claude-code (défaut, décision du 12/12/2026) : aucune traduction automatique dans l'application. Les traductions
+ *    sont préparées par l'agent « Translation & Multilingual SEO » dans Claude Code (abonnement, sans API payante),
+ *    puis importées en brouillon dans la mémoire de traduction après validation ;
+ *  - libretranslate : auto-hébergé, gratuit, LIBRETRANSLATE_URL (+ LIBRETRANSLATE_KEY facultative) — non retenu sur le KVM 2 ;
  *  - deepl / anthropic : alternatives IA OPTIONNELLES et PAYANTES (DEEPL_API_KEY / ANTHROPIC_API_KEY), jamais actives
  *    sans choix explicite de TRANSLATION_PROVIDER — à n'activer qu'après autorisation de dépense.
  * Dans tous les cas : glossaire protégé (marques, plateformes, sigles) et résultat enregistré en brouillon « à relire ».
  */
-type Provider = 'libretranslate' | 'deepl' | 'anthropic'
-const provider = (): Provider => (['deepl', 'anthropic'].includes(process.env.TRANSLATION_PROVIDER ?? '') ? (process.env.TRANSLATION_PROVIDER as Provider) : 'libretranslate')
+type Provider = 'claude-code' | 'libretranslate' | 'deepl' | 'anthropic'
+const provider = (): Provider =>
+  (['libretranslate', 'deepl', 'anthropic'].includes(process.env.TRANSLATION_PROVIDER ?? '') ? (process.env.TRANSLATION_PROVIDER as Provider) : 'claude-code')
 export const translationConfigured = () =>
-  ({ libretranslate: !!process.env.LIBRETRANSLATE_URL, deepl: !!process.env.DEEPL_API_KEY, anthropic: !!process.env.ANTHROPIC_API_KEY })[provider()]
+  ({ 'claude-code': false, libretranslate: !!process.env.LIBRETRANSLATE_URL, deepl: !!process.env.DEEPL_API_KEY, anthropic: !!process.env.ANTHROPIC_API_KEY })[provider()]
 /** Termes jamais traduits (remplacés par des jetons avant traduction, rétablis ensuite). Complétable : TRANSLATION_GLOSSARY="Terme A,Terme B". */
 const GLOSSARY = [
   'Hooked Agency', 'Hooked OS', 'Hooked Digital', 'Google Business Profile', 'Google Ads', 'Google Maps', 'Google Analytics', 'Search Console',
@@ -157,9 +161,11 @@ async function rawTranslate(text: string, from: Locale, to: Locale): Promise<str
   const p = provider()
   if (!translationConfigured()) {
     throw new APIError(
-      p === 'libretranslate'
-        ? 'Traduction automatique non configurée (LIBRETRANSLATE_URL) : service gratuit auto-hébergé à installer sur le VPS.'
-        : `Fournisseur ${p} choisi mais clé absente : alternative payante, à activer seulement après autorisation.`,
+      p === 'claude-code'
+        ? 'Traductions préparées par Claude Code (agent Translation & Multilingual SEO) puis importées en brouillon après validation : pas de traduction automatique dans le dashboard.'
+        : p === 'libretranslate'
+          ? 'Traduction automatique non configurée (LIBRETRANSLATE_URL) : service gratuit auto-hébergé.'
+          : `Fournisseur ${p} choisi mais clé absente : alternative payante, à activer seulement après autorisation.`,
       501,
     )
   }
@@ -476,7 +482,7 @@ export async function seoStatus(payload: Payload) {
     hreflang[c] = { total, missing: [...ids].filter((id) => locales.some((l) => !has[l].has(id))).length }
   }
   return {
-    translation: { configured: translationConfigured(), engine: ({ libretranslate: 'LibreTranslate (auto-hébergé, gratuit)', deepl: 'DeepL (payant, optionnel)', anthropic: 'IA Anthropic (payant, optionnel)' } as const)[provider()] },
+    translation: { configured: translationConfigured(), engine: ({ 'claude-code': 'Claude Code (agent de traduction, validation humaine)', libretranslate: 'LibreTranslate (auto-hébergé, gratuit)', deepl: 'DeepL (payant, optionnel)', anthropic: 'IA Anthropic (payant, optionnel)' } as const)[provider()] },
     redirects,
     images: { media, avif: mediaAvif, og: mediaOg, sansAlt: mediaNoAlt },
     hreflang,

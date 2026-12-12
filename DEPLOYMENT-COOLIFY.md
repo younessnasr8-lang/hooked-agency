@@ -34,20 +34,26 @@ Coolify lui-même consomme environ 1 à 1,5 Go. Le total reste sous 8 Go, avec u
    - Accepter TCP **8000, 6001, 6002** **depuis votre IP publique uniquement** (cherchez « mon adresse IP »).
    - Refuser tout le reste, puis activer le pare-feu sur le VPS.
 
-## Étape 1 — Durcir le serveur (5 min) 👤 dans le terminal Hostinger (root)
+## Étape 1 — Préparer puis verrouiller le serveur 👤 terminal web Hostinger (root)
 
-Votre clé `hooked-agency-deploy` doit être ajoutée dans hPanel → VPS → *Clés SSH*. Les commandes exactes, avec les
-empreintes SHA-256 à vérifier, sont dans le message de Claude (commit figé).
+**Méthode sécurisée par le terminal web Hostinger.** Il s'ouvre depuis hPanel, donc votre compte Hostinger donne un
+accès root :
+- **activez la double authentification de hPanel** avant toute chose ;
+- aucun secret n'est tapé en clair : les secrets sont générés sur le serveur, et le seul jeton saisi (GitHub, facultatif)
+  l'est par `read -s`, donc invisible et absent de l'historique ;
+- collez **une commande à la fois** et attendez son résultat.
 
-Le script `deploy/coolify/bootstrap-host.sh` fait ceci :
-- SSH par clé uniquement. Root reste autorisé **par clé seulement**, parce que Coolify s'en sert pour gérer le serveur.
-- Fail2ban, mises à jour automatiques et fichier d'échange de 4 Go.
-- Installation de l'outil `hooked` et de la sauvegarde quotidienne.
+**1a. Téléchargement vérifié.** Les scripts sont figés sur un commit. Si le dépôt est **privé**, un jeton GitHub
+*fine-grained* est demandé : dépôt `hooked-agency` uniquement, permission **Contents : Read-only**, expiration 1 jour.
+Avec un dépôt public, appuyez simplement sur Entrée. **Le script ne s'exécute que si les deux empreintes SHA-256 sont
+correctes** (`&&`). Les commandes exactes, avec le commit et les empreintes, sont données dans la conversation.
 
-Le script refuse de s'exécuter si votre clé est absente : vous ne pouvez pas vous enfermer dehors.
+**1b. Test de votre clé**, depuis votre ordinateur : `ssh hooked-vps hostname`.
 
-**Test depuis votre ordinateur** : `ssh hooked-vps` doit fonctionner.
-**À me renvoyer** : la sortie du script (aucun secret).
+**1c. Verrouillage avec filet de sécurité.** `hooked ssh-lockdown` désactive les mots de passe SSH et programme un
+**retour arrière automatique dans 10 minutes**. Seule une connexion par clé réussie peut l'annuler, depuis votre
+ordinateur : `ssh hooked-vps hooked ssh-confirm`. Si votre clé ne fonctionnait pas, l'ancien réglage revient tout seul.
+Root reste autorisé **par clé uniquement**, car Coolify l'exige.
 
 ## Étape 2 — DNS (5 min) 👤
 
@@ -65,12 +71,20 @@ Chez le gestionnaire DNS de `hookeddigitalagency.com`, créez des enregistrement
    ```
    Le résultat attendu : `True` pour 22, 80 et 443 ; `False` pour 6001, 6002 et 8000.
 
-## Étape 4 — Dépôt privé et connexion GitHub (5 min) 👤
+## Étape 4 — Dépôt privé et GitHub App limitée au dépôt (10 min) 👤
 
 1. GitHub → `hooked-agency` → Settings → **Change visibility → Private**.
-2. Coolify → *Sources* → **+ Add** → **GitHub App** → nom `hooked-coolify` → *Register now*.
-3. Sur GitHub : **Only select repositories** → `hooked-agency` → *Install*.
-   Aucune clé privée n'est copiée : la connexion passe par l'application GitHub de Coolify.
+2. Coolify → *Sources* → **+ Add** → **GitHub App**. Nom `hooked-coolify`, *Organization* vide (compte personnel),
+   webhook = `https://coolify.hookeddigitalagency.com`.
+   - **Décochez** les permissions facultatives *Preview deployments* (écriture sur les pull requests) et *GitHub
+     deployments* (écriture sur les déploiements).
+   - Restent seulement les droits obligatoires **en lecture** : contenu, métadonnées, adresses e-mail.
+3. *Register now* → sur GitHub, **Only select repositories** → `hooked-agency` → *Install*.
+4. **Contrôle** sur GitHub, à me décrire :
+   - Settings → Applications → *Installed GitHub Apps* → `hooked-coolify` → *Configure* : *Repository access* doit
+     afficher **uniquement** `hooked-agency` ;
+   - Settings → Developer settings → GitHub Apps → `hooked-coolify` → *Permissions & events* : uniquement des droits
+     « Read-only ».
 
 ## Étape 5 — Base et application staging (10 min) 👤 dans Coolify
 
@@ -116,9 +130,12 @@ CSP_ENFORCE=false
 SEO_AUDIT_BLOCKING=on
 LINKS_AUTO_REBUILD=on
 BACKUP_STATUS_FILE=/backups/status.json
-TRANSLATION_PROVIDER=libretranslate
+TRANSLATION_PROVIDER=claude-code
 ```
 Cochez **Build Variable** pour `NEXT_PUBLIC_SITE_URL`. Ajoutez enfin `DATABASE_URL`, `PAYLOAD_SECRET` et `WEBHOOK_SIGNING_SECRET`.
+
+La traduction se fait avec Claude Code (`TRANSLATION_PROVIDER=claude-code`) : aucun moteur de traduction n'est installé
+sur le serveur.
 
 Puis **Deploy**. Le premier build prend 5 à 10 minutes. **À me renvoyer** : en cas d'échec, les 40 dernières lignes du journal de déploiement.
 
@@ -148,17 +165,26 @@ hooked scan staging          # Trivy + ZAP passif + en-têtes → me coller la l
 - puis remote `hooked-offsite` de type **crypt** sur `hooked-raw:hooked`, avec deux mots de passe forts rangés dans le gestionnaire ;
 - puis `hooked backup staging && hooked restore-test staging --offsite`.
 
-## Étape 9 — Observation (7 jours), test de charge, recette 🔁
+## Étape 9 — Validation accélérée (remplace l'attente de 7 jours) 🔁
 
-Recette FR/EN/AR (mobile et ordinateur, formulaire, CRM), rapports CSP, journal de sécurité, sauvegardes.
+Chaque palier se franchit sur preuves, sans délai fixe. Il faut tout de même **un cycle nocturne complet** (sauvegarde
+planifiée + copie externe), qui ne peut pas être simulé.
 
-Test de charge contrôlé, sur le staging uniquement, à lancer depuis le serveur : je fournirai la commande (k6 en
-conteneur, 20 utilisateurs simultanés pendant 2 minutes) une fois le staging stable. Puis `CSP_ENFORCE=true`.
+| Palier | Preuve exigée | Durée |
+|---|---|---|
+| P1 Technique | `hooked verify staging` sans ⛔ (hors CSP) ; `hooked scan staging` : `"blocking":0` | ≈ 1 h avec correctifs |
+| P2 Données | `hooked restore-test staging` et `--offsite` « ok » ; comptages identiques | 15 min |
+| P3 Fonctionnel | Recette guidée FR/EN/AR (mobile + ordinateur) : 20 pages clés, formulaire → lead dans le CRM → notification, `/admin` + 2FA | 1 h (vous) |
+| P4 CSP accélérée | Exploration complète du staging (ZAP + parcours de recette), puis analyse des rapports CSP. Si aucune violation ne touche une ressource légitime : `CSP_ENFORCE=true`, puis nouvelle recette rapide de 10 pages | 1 à 2 h |
+| P5 Charge | Test contrôlé depuis le serveur (k6 en conteneur, staging uniquement, 20 utilisateurs, 2 min) : 0 erreur 5xx, p95 < 1,5 s, mémoire sous la limite | 15 min |
+| P6 Nuit | Sauvegarde planifiée réussie + copie externe + `hooked verify` du matin | 1 nuit |
+| P7 Hors serveur | Dépôt privé ✔, GitHub App limitée ✔, **récépissé CNDP** ✔, votre accord écrit | selon le juriste |
+
+Staging possible aujourd'hui (P1 à P5). Production au plus tôt **demain** après P6, **si P7 est rempli**.
 
 ## Étape 10 — Production (après votre validation écrite)
 
-Conditions : `hooked verify staging` sans ⛔, scan `"blocking":0`, restaurations locale et externe « ok », CSP appliquée,
-dépôt privé, récépissé CNDP, votre accord écrit.
+Conditions : paliers P1 à P7 de l'étape 9 franchis.
 
 1. DNS : `@` et `www` → `189.105.62.228`.
 2. Coolify, environnement **production** : base `hooked-prod-db` (1g) et application branche **`main`**, domaines
