@@ -8,8 +8,12 @@
 #   ENVIRONMENT=production DOMAIN=hookeddigitalagency.com         REPO=…                                                  bash setup-vps.sh
 # Options :
 #   ADMIN_EMAIL=…      e-mail Let's Encrypt (défaut : contact@hookeddigitalagency.com)
-#   HARDEN_SSH=1       désactive la connexion SSH par mot de passe et root (uniquement si une clé est déjà installée)
+#   HARDEN_SSH=1       désactive la connexion SSH par mot de passe ; désactive root si un utilisateur sudo non-root
+#                      a déjà une clé SSH (sinon root reste autorisé par clé seulement, pour ne pas perdre l'accès)
 #   ENABLE_UFW=1       active le pare-feu UFW s'il est inactif (vérifiez d'abord les ports des autres sites !)
+#   DOCKER_HARDEN=1    écrit /etc/docker/daemon.json s'il n'existe pas (redémarre Docker : à faire avant les autres conteneurs)
+#   CLOUDFLARE=1       Nginx restitue l'IP réelle des visiteurs derrière Cloudflare (plages officielles téléchargées)
+#   CF_FIREWALL=1      (avec CLOUDFLARE=1 et UFW actif) n'ouvre 80/443 qu'aux plages Cloudflare — origine non joignable en direct
 set -euo pipefail
 : "${ENVIRONMENT:?ENVIRONMENT=staging|production}"; : "${DOMAIN:?DOMAIN manquant}"; : "${REPO:?REPO manquant}"
 ADMIN_EMAIL=${ADMIN_EMAIL:-contact@hookeddigitalagency.com}
@@ -30,6 +34,24 @@ command -v certbot >/dev/null || apt-get install -y -qq certbot python3-certbot-
 command -v htpasswd >/dev/null || apt-get install -y -qq apache2-utils
 command -v fail2ban-client >/dev/null || apt-get install -y -qq fail2ban
 dpkg -s unattended-upgrades >/dev/null 2>&1 || apt-get install -y -qq unattended-upgrades
+command -v rclone  >/dev/null || apt-get install -y -qq rclone
+# KVM 2 (8 Go) : un fichier d'échange évite l'arrêt brutal d'un conteneur pendant la construction de l'image
+if [ -z "$(swapon --noheadings 2>/dev/null)" ] && [ ! -f /swapfile ]; then
+  fallocate -l 4G /swapfile && chmod 600 /swapfile && mkswap /swapfile >/dev/null && swapon /swapfile
+  grep -q '^/swapfile' /etc/fstab || echo '/swapfile none swap sw 0 0' >> /etc/fstab
+  sysctl -q -w vm.swappiness=10; echo 'vm.swappiness=10' > /etc/sysctl.d/90-hooked-swap.conf
+  echo "   Fichier d'échange de 4 Go créé."
+fi
+if [ "${DOCKER_HARDEN:-0}" = 1 ]; then
+  if [ ! -f /etc/docker/daemon.json ]; then
+    cat > /etc/docker/daemon.json <<'DKR'
+{ "live-restore": true, "no-new-privileges": true, "log-driver": "json-file", "log-opts": { "max-size": "10m", "max-file": "5" }, "userland-proxy": false }
+DKR
+    systemctl restart docker && echo "   Docker durci (daemon.json)."
+  else
+    echo "   /etc/docker/daemon.json existe déjà : non modifié. Comparer avec VPS-HARDENING.md §4."
+  fi
+fi
 
 echo "== 2/9 Pare-feu (règles ajoutées, rien n'est supprimé)"
 if command -v ufw >/dev/null; then
@@ -50,17 +72,33 @@ enabled = true
 maxretry = 5
 findtime = 10m
 bantime = 1h
+
+[nginx-limit-req]
+enabled = true
+port = http,https
+logpath = /var/log/nginx/error.log
+maxretry = 10
+findtime = 10m
+bantime = 1h
 F2B
 systemctl enable --now fail2ban >/dev/null 2>&1 || true
 systemctl restart fail2ban || true
 if [ "${HARDEN_SSH:-0}" = 1 ]; then
   if [ -s /root/.ssh/authorized_keys ] || ls /home/*/.ssh/authorized_keys >/dev/null 2>&1; then
-    cat > /etc/ssh/sshd_config.d/90-hooked-hardening.conf <<'SSH'
+    ROOT_LOGIN=prohibit-password
+    for u in $(getent group sudo | cut -d: -f4 | tr ',' ' '); do
+      [ "$u" != root ] && [ -s "/home/$u/.ssh/authorized_keys" ] && ROOT_LOGIN=no
+    done
+    cat > /etc/ssh/sshd_config.d/90-hooked-hardening.conf <<SSH
 PasswordAuthentication no
 KbdInteractiveAuthentication no
-PermitRootLogin prohibit-password
-MaxAuthTries 4
+PubkeyAuthentication yes
+PermitRootLogin $ROOT_LOGIN
+MaxAuthTries 3
+X11Forwarding no
 SSH
+    if [ "$ROOT_LOGIN" = no ]; then echo "   SSH : root désactivé."
+    else echo "   SSH : root autorisé par clé seulement (créer un utilisateur sudo avec votre clé, puis relancer HARDEN_SSH=1)"; fi
     sshd -t && systemctl reload ssh || systemctl reload sshd
     echo "   SSH : mots de passe désactivés (clés uniquement)."
   else
@@ -88,34 +126,21 @@ if [ ! -d "$APP_DIR/.git" ]; then
   sudo -u deploy GIT_SSH_COMMAND="ssh -o StrictHostKeyChecking=accept-new" git clone -q -b "$BRANCH" "$REPO" "$APP_DIR"
 fi
 
-echo "== 6/9 Variables d'environnement (générées sur le serveur, jamais dans Git)"
+echo "== 6/9 Variables d'environnement (générées sur le serveur, jamais dans Git, jamais affichées)"
 ENVF="$APP_DIR/.env.production"
-if [ ! -f "$ENVF" ]; then
-  cat > "$ENVF" <<ENV
-COMPOSE_PROJECT_NAME=$PROJECT
-IMAGE_NAME=$PROJECT-app
-NEXT_PUBLIC_SITE_URL=https://$DOMAIN
-PAYLOAD_SECRET=$(openssl rand -hex 32)
-POSTGRES_PASSWORD=$(openssl rand -hex 24)
-SITE_INDEXABLE=$INDEXABLE
-CONTENT_PREVIEW=$PREVIEW
-APP_PORT=$APP_PORT
-APP_VERSION=initial
-# Optionnels (à compléter plus tard, jamais dans Git) :
-LEADS_WEBHOOK_URL=
-META_CAPI_TOKEN=
-SMTP_HOST=
-SMTP_USER=
-SMTP_PASS=
-ENV
-  chown deploy:deploy "$ENVF"; chmod 600 "$ENVF"
-fi
+# deploy/init-env.sh : secrets distincts par environnement, compte PostgreSQL applicatif, réglages de sécurité
+sudo -u deploy DOMAIN="$DOMAIN" bash "$APP_DIR/deploy/init-env.sh" "$ENVIRONMENT"
+grep -q '^APP_DB_PASSWORD=' "$ENVF" || { echo "   $ENVF incomplet (APP_DB_PASSWORD manquant) : régénérer avec init-env.sh --rotate"; exit 1; }
+# État des sauvegardes monté dans l'application : le fichier doit exister avant le premier démarrage
+install -d -m 700 /srv/hooked-backups/$ENVIRONMENT
+[ -f /srv/hooked-backups/$ENVIRONMENT/status.json ] || { echo '{"status":"none"}' > /srv/hooked-backups/$ENVIRONMENT/status.json; chmod 644 /srv/hooked-backups/$ENVIRONMENT/status.json; }
 
 echo "== 7/9 Lancement (migrations appliquées au démarrage)"
 sudo -u deploy bash -c "cd $APP_DIR && APP_VERSION=\$(git rev-parse --short HEAD) docker compose --env-file .env.production up -d --build"
 for i in $(seq 1 40); do curl -fs "http://127.0.0.1:$APP_PORT/healthz" >/dev/null && break; sleep 5; done
 curl -fs "http://127.0.0.1:$APP_PORT/healthz" && echo || { echo "L'application ne répond pas : docker compose -p $PROJECT logs app"; exit 1; }
-if [ "$ENVIRONMENT" = staging ]; then
+# SKIP_SEED=1 : contenus chargés ensuite depuis l'export (deploy/export-dev-data.sh + hooked-restore)
+if [ "$ENVIRONMENT" = staging ] && [ "${SKIP_SEED:-0}" != 1 ]; then
   sudo -u deploy bash -c "cd $APP_DIR && docker compose --env-file .env.production --profile tools run --rm seed" || echo "   Seed ignoré (base déjà remplie ?)"
 fi
 
@@ -169,6 +194,18 @@ server {
   }
 }
 NGINX
+if [ "${CLOUDFLARE:-0}" = 1 ]; then
+  # IP réelle des visiteurs derrière Cloudflare (sinon toutes les requêtes semblent venir de Cloudflare)
+  CF4=$(curl -fsS https://www.cloudflare.com/ips-v4); CF6=$(curl -fsS https://www.cloudflare.com/ips-v6)
+  { echo "# Plages Cloudflare au $(date -I) — relancer setup-vps.sh avec CLOUDFLARE=1 pour mettre à jour"
+    for r in $CF4 $CF6; do echo "set_real_ip_from $r;"; done
+    echo "real_ip_header CF-Connecting-IP;"; } > /etc/nginx/conf.d/hooked-cloudflare-realip.conf
+  if [ "${CF_FIREWALL:-0}" = 1 ] && ufw status | grep -q "Status: active"; then
+    for r in $CF4 $CF6; do ufw allow proto tcp from "$r" to any port 80,443 >/dev/null; done
+    ufw delete allow 'Nginx Full' >/dev/null 2>&1 || true
+    echo "   UFW : 80/443 ouverts uniquement aux plages Cloudflare."
+  fi
+fi
 ln -sf "$VHOST" /etc/nginx/sites-enabled/$PROJECT
 nginx -t && systemctl reload nginx
 DOMAINS="-d $DOMAIN"; [ "$ENVIRONMENT" = production ] && DOMAINS="$DOMAINS -d www.$DOMAIN"

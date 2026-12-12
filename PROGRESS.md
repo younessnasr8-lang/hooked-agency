@@ -1,4 +1,11 @@
-# Progression — 12 décembre 2026 (v0.17.0)
+# Progression — 12 décembre 2026 (v0.17.1)
+
+## v0.17.1 — lancement : seule priorité (gel des nouveaux modules)
+| Élément | Statut |
+| --- | --- |
+| Contrôles bloquants | 11 restants sur 12 (analyses GitHub fermées) — détail : `DEPLOYMENT-CHECKLIST-FINAL.md` |
+| Scripts serveur (installation, vérification, restauration, tests de sécurité) | Prêts, testés hors serveur |
+| Staging / production | En attente des actions A1–A9 (vous), puis installation guidée |
 
 ## v0.17.0 — Hooked AI OS (agents préparés, activation après lancement)
 | Élément | Statut |

@@ -1,5 +1,9 @@
 # Déploiement — VPS Hostinger (staging puis production)
 
+> **Procédure de référence à jour : `DEPLOYMENT-CHECKLIST-FINAL.md`** (VPS KVM 2, 11 contrôles bloquants, actions à
+> réaliser de votre côté). Les secrets de déploiement sont des *Repository secrets* : les environnements GitHub ne sont
+> pas disponibles pour un dépôt privé sur l'offre gratuite.
+
 > Règles : aucune mise en production sans accord écrit de la direction · ne toucher à aucun autre site du VPS ·
 > aucune clé privée, mot de passe ou clé API dans Git ni dans une conversation · `hookeddigital.net` n'est ni modifié ni redirigé.
 

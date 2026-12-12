@@ -19,13 +19,22 @@ if [ "$ENVIRONMENT" = production ]; then
 else
   DOMAIN_DEFAULT=staging.hookeddigitalagency.com; PORT=3010; INDEX=false; PREVIEW=true
 fi
-read -r -p "Domaine [$DOMAIN_DEFAULT] : " DOMAIN; DOMAIN=${DOMAIN:-$DOMAIN_DEFAULT}
+# Domaine : variable DOMAIN (non interactif, utilisé par setup-vps.sh) ou question
+if [ -z "${DOMAIN:-}" ]; then read -r -p "Domaine [$DOMAIN_DEFAULT] : " DOMAIN; fi
+DOMAIN=${DOMAIN:-$DOMAIN_DEFAULT}
 PG=$(rand 24)
 APPDB=$(rand 24)
 cat > "$FILE" <<EOF
 # Généré le $(date -Is) par deploy/init-env.sh — NE JAMAIS COMMITTER CE FICHIER
 COMPOSE_PROJECT_NAME=hooked-$ENVIRONMENT
+IMAGE_NAME=hooked-$ENVIRONMENT-app
 APP_PORT=$PORT
+# Ressources (VPS KVM 2 : 2 vCPU, 8 Go, staging + production) — staging plus petit que la production
+APP_MEM_LIMIT=$([ "$ENVIRONMENT" = production ] && echo 1g || echo 768m)
+APP_CPUS=$([ "$ENVIRONMENT" = production ] && echo 1.0 || echo 0.5)
+DB_MEM_LIMIT=$([ "$ENVIRONMENT" = production ] && echo 1g || echo 512m)
+DB_SHARED_BUFFERS=$([ "$ENVIRONMENT" = production ] && echo 256MB || echo 128MB)
+DB_EFFECTIVE_CACHE=$([ "$ENVIRONMENT" = production ] && echo 1GB || echo 384MB)
 # Super-utilisateur PostgreSQL (maintenance uniquement) et compte applicatif sans privilège (utilisé par l'application)
 POSTGRES_PASSWORD=$PG
 APP_DB_PASSWORD=$APPDB

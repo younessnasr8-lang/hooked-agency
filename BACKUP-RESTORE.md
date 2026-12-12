@@ -10,7 +10,7 @@ Ces deux objectifs doivent être validés par un test réel sur le serveur. En l
 
 | Élément | Comment | Fréquence | Rétention |
 | --- | --- | --- | --- |
-| Base PostgreSQL | `deploy/backup.sh` → `pg_dump -Fc`, contrôle `pg_restore --list`, empreinte SHA-256 | Quotidienne (cron 02:30) + avant chaque déploiement + avant chaque restauration | 14 jours sur le serveur |
+| Base PostgreSQL | `deploy/backup.sh` → `pg_dump -Fc`, contrôle `pg_restore --list`, empreinte SHA-256 | Quotidienne (cron 03:15) + avant chaque déploiement + avant chaque restauration | 14 jours sur le serveur |
 | Médias | Archive `media-*.tgz` du volume Docker | Quotidienne | 14 jours |
 | Configuration | `docker-compose.yml`, scripts : dans Git. `.env.production` : **hors Git**, copie chiffrée manuelle (gestionnaire de mots de passe) après chaque modification | À chaque changement | — |
 | Copie externe | `deploy/backup-offsite.sh` : rclone vers un stockage externe, chiffré côté serveur (remote `crypt`, le fournisseur ne voit que des fichiers illisibles) | Quotidienne | 30 jours (`KEEP`) |
@@ -50,5 +50,5 @@ Ne jamais restaurer une sauvegarde postérieure à la compromission sans l'avoir
 ## 6. À faire au moment de l'hébergement
 - [ ] Choisir le stockage externe (offres gratuites possibles ; aucune dépense sans accord), configurer rclone + crypt.
 - [ ] Cron quotidien (installé par `setup-vps.sh`) et copie externe.
-- [ ] Test de restauration complet sur le staging, chronométré, pour valider le RTO.
+- [ ] Test de restauration complet sur le staging, chronométré, pour valider le RTO : `bash deploy/restore-test.sh staging` puis `--offsite` (résultat dans `restore-test.json`, contrôlé par `deploy/verify-server.sh`).
 - [ ] Monter `status.json` dans le conteneur (`BACKUP_DIR`).

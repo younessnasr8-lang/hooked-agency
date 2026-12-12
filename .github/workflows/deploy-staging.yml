@@ -1,11 +1,12 @@
 name: Deploy staging
 
-# Déploiement sur le VPS Hostinger (staging). Secrets GitHub (Settings → Secrets and variables → Actions,
-# environnement « staging ») :
+# Déploiement sur le VPS Hostinger (staging). Secrets GitHub de DÉPÔT (Settings → Secrets and variables → Actions →
+# Repository secrets) — les « environnements » GitHub ne sont pas disponibles pour un dépôt privé sur l'offre gratuite :
 #   VPS_HOST     adresse IP ou nom du VPS
 #   VPS_USER     utilisateur de déploiement (deploy)
 #   VPS_SSH_KEY  clé privée /home/deploy/.ssh/gha_deploy générée par deploy/setup-vps.sh (jamais dans le code)
 #   VPS_PORT     port SSH (optionnel, 22 par défaut)
+#   VPS_KNOWN_HOSTS  empreinte de l'hôte (ssh-keyscan relu sur le serveur) : évite de faire confiance à la 1re connexion
 # Activation : variable de dépôt DEPLOY_ENABLED = true.
 # Étapes : sauvegarde → build de l'image étiquetée par commit → démarrage (migrations) → contrôle /healthz →
 # rollback automatique vers la version précédente si le contrôle échoue.
@@ -26,14 +27,14 @@ jobs:
   deploy:
     if: vars.DEPLOY_ENABLED == 'true'
     runs-on: ubuntu-latest
-    environment: staging
     steps:
       - name: Préparer la clé SSH
         run: |
           mkdir -p ~/.ssh
           echo "${{ secrets.VPS_SSH_KEY }}" > ~/.ssh/id_deploy
           chmod 600 ~/.ssh/id_deploy
-          ssh-keyscan -p "${{ secrets.VPS_PORT || 22 }}" "${{ secrets.VPS_HOST }}" >> ~/.ssh/known_hosts
+          if [ -n "${{ secrets.VPS_KNOWN_HOSTS }}" ]; then echo "${{ secrets.VPS_KNOWN_HOSTS }}" > ~/.ssh/known_hosts
+          else ssh-keyscan -p "${{ secrets.VPS_PORT || 22 }}" "${{ secrets.VPS_HOST }}" >> ~/.ssh/known_hosts; fi
 
       - name: Sauvegarder, construire et relancer
         run: |

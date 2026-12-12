@@ -9,7 +9,7 @@ R = [
  ('Code source et GitHub','Aucun secret dans l\'historique Git','ASVS 2.10 / A07','Conforme','security:scan : 0 secret sur 41 commits','—','oui'),
  ('Code source et GitHub','Identifiants exposés révoqués','A07','Conforme','Rotation + 33 sessions révoquées ; ancien mot de passe refusé','—','oui'),
  ('Code source et GitHub','Protection des branches main / develop','ASVS 14.1','À faire','Selon votre offre GitHub pour un dépôt privé','Activer (revue obligatoire, push direct interdit)','non'),
- ('Code source et GitHub','Analyse Gitleaks / Semgrep / Trivy','ASVS 14.2','Partiel','Workflow security.yml prêt ; pas exécuté localement','Premier push après passage en privé','oui'),
+ ('Code source et GitHub','Analyse Gitleaks / Semgrep / Trivy','ASVS 14.2','Conforme','Workflow « Sécurité » vert sur GitHub (12/12) : Gitleaks 0 fuite, Semgrep 0 constat bloquant après correctif AES-GCM, Trivy 0 élevée/critique','Hebdomadaire (lundi) + chaque push','oui'),
  ('Code source et GitHub','GitHub Actions durcies','A08','Conforme','Actions épinglées, permissions en lecture, persist-credentials false','—','non'),
  ('Code source et GitHub','Dépendances sans vulnérabilité élevée','A06','Conforme','npm audit : 0 critique, 0 élevée (overrides)','Revue hebdomadaire CI','oui'),
  ('Authentification','2FA obligatoire pour les administrateurs','ASVS 2.7','Conforme','TOTP, proxy, tests A07-2fa','—','oui'),
@@ -55,13 +55,13 @@ R = [
  ('Base et workers','Tâches planifiées sûres','A04','Conforme','Rôle vérifié à l\'exécution ; démarrage au boot ; une exécution par job','—','non'),
  ('Sauvegardes','Sauvegarde quotidienne + intégrité','ASVS 10','Partiel','Scripts prêts, restauration testée en local','Activer sur le serveur','oui'),
  ('Sauvegardes','Copie externe chiffrée','ASVS 6','À faire','rclone crypt prêt','Choisir le stockage','oui'),
- ('Sauvegardes','Restauration testée sur le serveur (RTO)','—','À faire','Local : 1 s + 2 s','Test chronométré au staging','oui'),
+ ('Sauvegardes','Restauration testée sur le serveur (RTO)','—','À faire','Local : 1 s + 2 s ; deploy/restore-test.sh prêt (testé en local : 6 s, comptages identiques)','bash deploy/restore-test.sh staging (+ --offsite)','oui'),
  ('Hébergement','SSH par clé, root désactivé, UFW, Fail2ban','—','À faire','VPS-HARDENING.md','Au staging','oui'),
  ('Hébergement','Cloudflare Full Strict + origine protégée','—','À faire','VPS-HARDENING.md §5','Au staging','non'),
  ('Hébergement','Docker durci','—','Partiel','Configuration prête, non exécutée','Au staging','oui'),
  ('Supervision','Journal append-only + alertes','ASVS 7','Conforme','security-events ; SECURITY_WEBHOOK_URL','Configurer le webhook','non'),
  ('Supervision','Security Center (super-admin)','—','Conforme','/admin/security','—','non'),
- ('Tests','Tests de sécurité sur le staging (ZAP, Trivy image)','—','À faire','SECURITY-TESTS.md §4','Au staging','oui'),
+ ('Tests','Tests de sécurité sur le staging (ZAP, Trivy image)','—','À faire','deploy/staging-security-scan.sh prêt (Trivy épinglé, ZAP passif, en-têtes)','bash deploy/staging-security-scan.sh staging','oui'),
 ]
 wb = Workbook(); ws0 = wb.active; ws0.title = 'Synthèse'; ws = wb.create_sheet('Contrôles')
 ws.append(['Domaine','Contrôle','Référence','État','Preuve','Action','Bloquant production'])

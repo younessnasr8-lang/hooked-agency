@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.17.1 — 12/12/2026 — Préparation du lancement (aucun nouveau module)
+
+- `DEPLOYMENT-CHECKLIST-FINAL.md` : 11 contrôles bloquants restants, actions détaillées de votre côté (dépôt privé, CNDP, stockage externe gratuit, clé SSH, DNS), VPS, staging, production, J+1 à J+7.
+- Contrôle « Gitleaks / Semgrep / Trivy » fermé (workflow Sécurité vert) ; checklist de sécurité régénérée : 11 bloquants.
+- Serveur : `deploy/verify-server.sh` (vérification des contrôles bloquants sans afficher de secret), `deploy/restore-test.sh` (restauration chronométrée dans une base temporaire, locale ou externe chiffrée ; testé en local : 6 s, comptages identiques), `deploy/staging-security-scan.sh` (Trivy épinglé, ZAP passif, en-têtes).
+- `setup-vps.sh` : secrets générés par `init-env.sh` (corrige l'absence du mot de passe du compte `hooked_app`), fichier `status.json` créé avant le premier démarrage, fichier d'échange 4 Go, Docker durci (`DOCKER_HARDEN=1`), Fail2ban Nginx, root SSH désactivé quand un administrateur sudo a une clé, Cloudflare (IP réelle, pare-feu limité), `SKIP_SEED=1`, rclone.
+- KVM 2 : limites mémoire et PostgreSQL paramétrables (`APP_MEM_LIMIT`, `DB_MEM_LIMIT`, `DB_SHARED_BUFFERS`…), valeurs par environnement dans `init-env.sh`.
+- Export vers le staging : 2FA réinitialisée et journal de sécurité exclu (les secrets TOTP chiffrés avec la clé de développement auraient bloqué la connexion), aucun mot de passe affiché ; `scripts/security/set-admin-password.ts` (saisie masquée, sessions révoquées, testé).
+- `backup.sh` : état de la copie externe détecté réellement.
+- Workflows de déploiement : secrets de dépôt (environnements indisponibles en privé sur l'offre gratuite), empreinte d'hôte SSH `VPS_KNOWN_HOSTS`, production réservée au propriétaire avec phrase de confirmation.
+- `ROADMAP.md` : gel des développements jusqu'au lancement ; exigences Hooked AI OS post-lancement.
+
 ## 0.17.0 — 12/12/2026 — Hooked AI OS (définitions des agents)
 
 - 14 agents Claude Code + orchestrateur Hooked AI Director (`.claude/agents/`), registre JSON (missions, sources, permissions, fréquence, statut, budget, collections Hooked OS réutilisées).

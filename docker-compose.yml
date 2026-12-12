@@ -37,8 +37,10 @@ services:
     security_opt: ['no-new-privileges:true']
     cap_drop: [ALL]
     pids_limit: 512
-    mem_limit: 1536m
-    cpus: 1.5
+    # Valeurs par défaut adaptées à un VPS KVM 2 (2 vCPU, 8 Go) hébergeant staging + production ;
+    # ajustables dans .env.production (APP_MEM_LIMIT, APP_CPUS).
+    mem_limit: ${APP_MEM_LIMIT:-1g}
+    cpus: ${APP_CPUS:-1.0}
     tmpfs: ['/tmp:size=256m']
     depends_on:
       db:
@@ -109,10 +111,11 @@ services:
       APP_DB_PASSWORD: ${APP_DB_PASSWORD}
       # Sommes de contrôle des pages : détecte une corruption disque (appliqué à la création du volume uniquement).
       POSTGRES_INITDB_ARGS: '--data-checksums'
-    # Réglages adaptés à un VPS 16 Go partagé (staging + production) ; fsync reste activé (valeur par défaut).
-    command: ['postgres', '-c', 'shared_buffers=512MB', '-c', 'effective_cache_size=2GB', '-c', 'work_mem=16MB', '-c', 'maintenance_work_mem=128MB', '-c', 'max_connections=60', '-c', 'log_min_duration_statement=500']
+    # Réglages par défaut pour un VPS KVM 2 (8 Go) partagé staging + production, ajustables dans .env.production ;
+    # fsync reste activé (valeur par défaut).
+    command: ['postgres', '-c', 'shared_buffers=${DB_SHARED_BUFFERS:-256MB}', '-c', 'effective_cache_size=${DB_EFFECTIVE_CACHE:-1GB}', '-c', 'work_mem=16MB', '-c', 'maintenance_work_mem=128MB', '-c', 'max_connections=60', '-c', 'log_min_duration_statement=500']
     shm_size: 256m
-    mem_limit: 2g
+    mem_limit: ${DB_MEM_LIMIT:-1g}
     pids_limit: 512
     security_opt: ['no-new-privileges:true']
     # Réseau interne uniquement : aucune route vers Internet, aucun port publié

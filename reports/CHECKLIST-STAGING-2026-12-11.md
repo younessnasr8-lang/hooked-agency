@@ -5,7 +5,7 @@ Les secrets sont générés sur le serveur (`deploy/init-env.sh`) ou stockés da
 `staging` : jamais dans Git, jamais dans une conversation.
 
 ## 0. À recevoir de votre part
-- [ ] IP du VPS, port SSH, accès initial (clé SSH de préférence) — confirmation : Ubuntu 24.04, 6–8 vCPU, 16 Go, 200 Go NVMe
+- [ ] IP du VPS, port SSH, accès initial (clé SSH de préférence) — confirmation : Ubuntu 24.04 — **remplacé le 12/12 : VPS KVM 2 (2 vCPU, 8 Go, 100 Go), voir `DEPLOYMENT-CHECKLIST-FINAL.md`**
 - [ ] Accès DNS : enregistrement `A staging.hookeddigitalagency.com → IP du VPS`
 - [ ] Droits admin du dépôt GitHub (environnement `staging` + secrets)
 - [ ] Liste des sites déjà hébergés sur ce serveur (pour ne pas y toucher) ou confirmation que le VPS est dédié

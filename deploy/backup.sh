@@ -17,6 +17,10 @@ docker compose -p "$PROJECT" --env-file .env.production exec -T db pg_restore --
 find "$DEST" -type f -mtime +14 -delete
 ( cd "$DEST" && sha256sum "db-$STAMP.dump" "media-$STAMP.tgz" > "SHA256SUMS-$STAMP" )
 # État lu par le Security Center (aucune donnée sensible)
-printf '{"status":"ok","last":"%s","database":"db-%s.dump","size":"%s","retentionDays":14,"offsite":"%s"}\n' "$(date -Is)" "$STAMP" "$(du -h "$DEST/db-$STAMP.dump" | cut -f1)" "$( [ -n "${OFFSITE_REMOTE:-}" ] && echo configuré || echo 'non configuré')" > "$DEST/status.json"
+OFFSITE='non configuré'
+command -v rclone >/dev/null && rclone listremotes 2>/dev/null | grep -q "^${OFFSITE_REMOTE:-hooked-offsite}:" && OFFSITE=configuré
+# Si Docker a créé un dossier à la place du fichier (montage avant la première sauvegarde), le remplacer
+[ -d "$DEST/status.json" ] && rmdir "$DEST/status.json" 2>/dev/null || true
+printf '{"status":"ok","last":"%s","database":"db-%s.dump","size":"%s","retentionDays":14,"offsite":"%s"}\n' "$(date -Is)" "$STAMP" "$(du -h "$DEST/db-$STAMP.dump" | cut -f1)" "$OFFSITE" > "$DEST/status.json"
 chmod 644 "$DEST/status.json"
 echo "$(date -Is) OK $DEST/db-$STAMP.dump ($(du -h "$DEST/db-$STAMP.dump" | cut -f1))"
