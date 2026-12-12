@@ -1,4 +1,4 @@
-# Contrôle qualité SEO — 2026-12-12T10:35
+# Contrôle qualité SEO — 2026-12-12T15:25
 
 447 pages (219 brouillons en aperçu) · 0 avec erreurs · 94 avec avertissements · 0 indexables
 
@@ -18,16 +18,16 @@
 - /fr/tarifs : contenu court (141 mots)
 - /en/pricing : contenu court (116 mots)
 - /ar/الاسعار : contenu court (115 mots)
-- /fr/gestion-du-consentement : contenu court (84 mots)
-- /en/consent-management : contenu court (78 mots)
-- /ar/إدارة-الموافقة : contenu court (59 mots)
-- /fr/politique-cookies : contenu court (182 mots)
-- /en/cookie-policy : contenu court (150 mots)
-- /ar/سياسة-ملفات-الارتباط : contenu court (133 mots)
-- /ar/سياسة-الخصوصية : contenu court (255 mots)
-- /fr/mentions-legales : contenu court (235 mots)
-- /en/legal-notice : contenu court (203 mots)
-- /ar/الإشعار-القانوني : contenu court (172 mots)
+- /fr/gestion-du-consentement : contenu court (86 mots)
+- /en/consent-management : contenu court (79 mots)
+- /ar/إدارة-الموافقة : contenu court (60 mots)
+- /fr/politique-cookies : contenu court (183 mots)
+- /en/cookie-policy : contenu court (151 mots)
+- /ar/سياسة-ملفات-الارتباط : contenu court (135 mots)
+- /ar/سياسة-الخصوصية : contenu court (256 mots)
+- /fr/mentions-legales : contenu court (236 mots)
+- /en/legal-notice : contenu court (204 mots)
+- /ar/الإشعار-القانوني : contenu court (173 mots)
 - /fr/contact : contenu court (218 mots)
 - /en/contact : contenu court (212 mots)
 - /ar/اتصل-بنا : contenu court (187 mots)
@@ -62,7 +62,6 @@
 - /fr/outils/compteur-mots-densite-mots-cles : contenu court (299 mots)
 - /en/tools/word-counter-keyword-density : contenu court (249 mots)
 - /ar/ادوات/عداد-الكلمات-وكثافة-الكلمات-المفتاحية : contenu court (215 mots)
-- /ar/ادوات/مولد-robots-txt : contenu court (286 mots)
 - /en/tools/llms-txt-generator : contenu court (260 mots)
 - /ar/ادوات/مولد-ملف-llms-txt : contenu court (221 mots)
 - /en/tools/engagement-rate-calculator : contenu court (261 mots)
@@ -70,6 +69,7 @@
 - /fr/outils/calculateur-valeur-vie-client : contenu court (285 mots)
 - /en/tools/customer-lifetime-value-calculator : contenu court (246 mots)
 - /ar/ادوات/حاسبة-القيمة-الدائمة-للعميل : contenu court (208 mots)
+- /fr/outils/audit-geo-checklist : title long (107)
 - /ar/ادوات/تشخيص-جاهزية-geo : contenu court (296 mots)
 - /en/pricing/digital-strategy : contenu court (284 mots)
 - /ar/الاسعار/استراتيجية-رقمية : contenu court (233 mots)

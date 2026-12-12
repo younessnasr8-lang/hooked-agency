@@ -17,7 +17,9 @@ services:
       options: { max-size: '10m', max-file: '5' }
     env_file: .env.production
     environment:
-      DATABASE_URL: postgres://hooked:${POSTGRES_PASSWORD}@db:5432/hooked
+      # Compte applicatif sans privilège de super-utilisateur (deploy/postgres-init/10-app-role.sh)
+      DATABASE_URL: postgres://hooked_app:${APP_DB_PASSWORD}@db:5432/hooked
+      BACKUP_STATUS_FILE: /backups/status.json
       # Tâches planifiées (rappels CRM, publications programmées) : dans l'application par défaut ;
       # passer APP_JOBS_AUTORUN=false et lancer le profil « worker » pour les isoler dans un conteneur dédié.
       JOBS_AUTORUN: ${APP_JOBS_AUTORUN:-true}
@@ -28,6 +30,16 @@ services:
       - '127.0.0.1:${APP_PORT:-3000}:3000'
     volumes:
       - media:/app/media
+      # État de la dernière sauvegarde (lecture seule, affiché dans le Security Center)
+      - ${BACKUP_DIR:-/srv/hooked-backups/staging}/status.json:/backups/status.json:ro
+    networks: [default, backend]
+    # Durcissement : aucun privilège supplémentaire, aucune capacité Linux, ressources bornées
+    security_opt: ['no-new-privileges:true']
+    cap_drop: [ALL]
+    pids_limit: 512
+    mem_limit: 1536m
+    cpus: 1.5
+    tmpfs: ['/tmp:size=256m']
     depends_on:
       db:
         condition: service_healthy
@@ -41,13 +53,19 @@ services:
     restart: unless-stopped
     env_file: .env.production
     environment:
-      DATABASE_URL: postgres://hooked:${POSTGRES_PASSWORD}@db:5432/hooked
+      DATABASE_URL: postgres://hooked_app:${APP_DB_PASSWORD}@db:5432/hooked
       JOBS_AUTORUN: 'true'
     extra_hosts:
       - 'host.docker.internal:host-gateway'
     volumes:
       - media:/app/media
     mem_limit: 768m
+    cpus: 0.75
+    networks: [default, backend]
+    security_opt: ['no-new-privileges:true']
+    cap_drop: [ALL]
+    pids_limit: 256
+    tmpfs: ['/tmp:size=128m']
     logging:
       driver: json-file
       options: { max-size: '10m', max-file: '3' }
@@ -68,7 +86,8 @@ services:
     env_file: .env.production
     environment:
       NODE_ENV: production
-      DATABASE_URL: postgres://hooked:${POSTGRES_PASSWORD}@db:5432/hooked
+      DATABASE_URL: postgres://hooked_app:${APP_DB_PASSWORD}@db:5432/hooked
+    networks: [backend]
     command: ['npx', 'tsx', 'scripts/seed.ts']
     depends_on:
       db:
@@ -87,19 +106,30 @@ services:
       POSTGRES_USER: hooked
       POSTGRES_DB: hooked
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      APP_DB_PASSWORD: ${APP_DB_PASSWORD}
       # Sommes de contrôle des pages : détecte une corruption disque (appliqué à la création du volume uniquement).
       POSTGRES_INITDB_ARGS: '--data-checksums'
     # Réglages adaptés à un VPS 16 Go partagé (staging + production) ; fsync reste activé (valeur par défaut).
     command: ['postgres', '-c', 'shared_buffers=512MB', '-c', 'effective_cache_size=2GB', '-c', 'work_mem=16MB', '-c', 'maintenance_work_mem=128MB', '-c', 'max_connections=60', '-c', 'log_min_duration_statement=500']
     shm_size: 256m
+    mem_limit: 2g
+    pids_limit: 512
+    security_opt: ['no-new-privileges:true']
+    # Réseau interne uniquement : aucune route vers Internet, aucun port publié
+    networks: [backend]
     volumes:
       - pgdata:/var/lib/postgresql/data
+      - ./deploy/postgres-init:/docker-entrypoint-initdb.d:ro
     healthcheck:
       test: ['CMD-SHELL', 'pg_isready -U hooked -d hooked']
       interval: 10s
       timeout: 5s
       retries: 10
     # Pas de port exposé : la base n’est accessible que depuis le réseau Docker.
+
+networks:
+  backend:
+    internal: true
 
 volumes:
   pgdata:

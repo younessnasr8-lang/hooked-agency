@@ -124,15 +124,15 @@ const SYSTEM_META: Record<SystemPageKey, Record<Locale, { title: string; descrip
     fr: {
       title: 'Demander un devis | Hooked Agency',
       description:
-        'Décrivez votre projet de marketing digital : réponse sous 24h ouvrées avec une première recommandation.',
+        'Décrivez votre projet de marketing digital en quelques lignes : réponse sous 24 h ouvrées avec une première recommandation, sans engagement.',
     },
     en: {
-      title: 'Get a quote | Hooked Agency',
+      title: 'Get a digital marketing quote | Hooked Agency',
       description:
-        'Describe your digital marketing project: reply within one business day with a first recommendation.',
+        'Describe your digital marketing project in a few lines: we reply within one business day with a first recommendation, no commitment.',
     },
     ar: {
-      title: 'اطلب عرض سعر | Hooked Agency',
+      title: 'اطلب عرض سعر للتسويق الرقمي | Hooked Agency',
       description: 'صف مشروعك في التسويق الرقمي في بضعة أسطر: يرد عليك فريق Hooked Agency خلال يوم عمل بتوصية أولى تناسب أهدافك.',
     },
   },
@@ -140,17 +140,17 @@ const SYSTEM_META: Record<SystemPageKey, Record<Locale, { title: string; descrip
     fr: {
       title: 'Services de marketing digital au Maroc | Hooked Agency',
       description:
-        'SEO & GEO, Google Ads, Meta Ads, réseaux sociaux, sites web, branding et IA : toutes nos expertises.',
+        'SEO & GEO, Google Ads, Meta Ads, réseaux sociaux, sites web, branding et IA : toutes les expertises de Hooked Agency, à Casablanca et partout au Maroc.',
     },
     en: {
       title: 'Digital marketing services in Morocco | Hooked Agency',
       description:
-        'SEO & GEO, Google Ads, Meta Ads, social media, websites, branding and AI: all our expertise.',
+        'SEO & GEO, Google Ads, Meta Ads, social media, websites, branding and AI: every Hooked Agency service, from Casablanca across Morocco.',
     },
     ar: {
       title: 'خدمات التسويق الرقمي في المغرب | Hooked Agency',
       description:
-        'تحسين محركات البحث، إعلانات Google وMeta، وسائل التواصل، المواقع، الهوية والذكاء الاصطناعي.',
+        'تحسين محركات البحث والظهور في الذكاء الاصطناعي، إعلانات Google وMeta، وسائل التواصل، المواقع، الهوية البصرية: كل خدمات Hooked Agency في المغرب.',
     },
   },
   cities: {
@@ -167,7 +167,7 @@ const SYSTEM_META: Record<SystemPageKey, Record<Locale, { title: string; descrip
     ar: {
       title: 'وكالة تسويق رقمي في مدن المغرب | Hooked Agency',
       description:
-        'من الدار البيضاء، نرافق الشركات في الرباط ومراكش وطنجة وأكادير وجميع أنحاء المغرب.',
+        'من مقرها في الدار البيضاء، ترافق Hooked Agency الشركات في الرباط ومراكش وطنجة وأكادير والداخلة وجميع أنحاء المغرب.',
     },
   },
 }

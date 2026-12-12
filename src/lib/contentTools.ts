@@ -1,5 +1,7 @@
 import ExcelJS from 'exceljs'
 import Papa from 'papaparse'
+import { inspectZip, neutralizeFormula, unneutralizeFormula } from './security/core'
+import { logSecurityEvent } from './security/events'
 import type { Endpoint, Field, Payload, PayloadRequest } from 'payload'
 import { hasRole, type Role } from '@/access/roles'
 import { locales, type Locale } from '@/i18n/config'
@@ -67,7 +69,11 @@ export async function exportRows(payload: Payload, collection: IOColl) {
   return { headers, rows }
 }
 
-export async function toFile(headers: string[], rows: Record<string, string>[], format: 'xlsx' | 'csv', sheet: string) {
+/** Limite d'import (fichier) ; l'archive est inspectée par inspectZip (bombe zip, chemins, ZIP64). */
+export const IMPORT_MAX_BYTES = 5 * 1024 * 1024
+export async function toFile(headers: string[], rawRows: Record<string, string>[], format: 'xlsx' | 'csv', sheet: string) {
+  // Injection de formules (CSV / Excel) : toute valeur commençant par = + - @ est préfixée d'une apostrophe.
+  const rows = rawRows.map((r) => Object.fromEntries(Object.entries(r).map(([k, v]) => [k, neutralizeFormula(v) as string])))
   if (format === 'csv') return Buffer.from('﻿' + Papa.unparse({ fields: headers, data: rows.map((r) => headers.map((h) => r[h] ?? '')) }), 'utf8')
   const wb = new ExcelJS.Workbook()
   const ws = wb.addWorksheet(sheet.slice(0, 31))
@@ -89,10 +95,17 @@ export async function toFile(headers: string[], rows: Record<string, string>[], 
 }
 
 export async function parseFile(name: string, data: Buffer): Promise<Record<string, string>[]> {
+  const rows = await parseRaw(name, data)
+  return rows.map((r) => Object.fromEntries(Object.entries(r).map(([k, v]) => [k, unneutralizeFormula(v) as string])))
+}
+async function parseRaw(name: string, data: Buffer): Promise<Record<string, string>[]> {
+  if (data.length > IMPORT_MAX_BYTES) throw new Error('Fichier trop volumineux (5 Mo maximum)')
   if (/\.csv$/i.test(name)) {
     const r = Papa.parse<Record<string, string>>(data.toString('utf8').replace(/^﻿/, ''), { header: true, skipEmptyLines: true })
     return r.data
   }
+  if (!/\.xlsx$/i.test(name)) throw new Error('Format accepté : .xlsx ou .csv')
+  inspectZip(data)
   const wb = new ExcelJS.Workbook()
   await wb.xlsx.load(data as unknown as ArrayBuffer)
   const ws = wb.worksheets.find((w) => w.name !== 'Mode d’emploi') ?? wb.worksheets[0]
@@ -184,6 +197,7 @@ export const contentEndpoints: Endpoint[] = [
         const { headers, rows } = await exportRows(req.payload, collection)
         const file = await toFile(headers, rows, format, collection)
         await logAutomation(req.payload, { type: 'import', action: `Export ${format.toUpperCase()} ${collection}`, mode: 'application', status: 'ok', user: (req.user as { id?: number } | null)?.id ?? null, counts: { lignes: rows.length, colonnes: headers.length } })
+        await logSecurityEvent(req.payload, { type: 'export', summary: `Export ${format.toUpperCase()} ${collection} (${rows.length} lignes) par ${(req.user as { email?: string } | null)?.email}`, user: (req.user as { id?: number } | null)?.id ?? null, email: (req.user as { email?: string } | null)?.email ?? null, req })
         const name = `hooked-${collection}-${new Date().toISOString().slice(0, 10)}.${format}`
         return new Response(new Uint8Array(file), {
           headers: {
@@ -200,7 +214,15 @@ export const contentEndpoints: Endpoint[] = [
     path: '/content/import',
     method: 'post',
     handler: async (req) => {
-      const b = ((await req.json?.()) ?? {}) as Record<string, any>
+      if (!req.user) return Response.json({ error: 'Non authentifié' }, { status: 401 })
+      let b: Record<string, any> = {}
+      try {
+        b = ((await req.json?.()) ?? {}) as Record<string, any>
+      } catch {
+        return Response.json({ error: 'Requête invalide : fichier attendu en JSON (base64).' }, { status: 400 })
+      }
+      // base64 ≈ 4/3 de la taille du fichier
+      if (typeof b.data === 'string' && b.data.length > Math.ceil((IMPORT_MAX_BYTES * 4) / 3) + 16) return Response.json({ error: 'Fichier trop volumineux (5 Mo maximum)' }, { status: 413 })
       const apply = b.apply === true
       if (!can(req, ...(apply ? (['admin', 'seo', 'editor'] as Role[]) : (['admin', 'seo', 'editor', 'translator'] as Role[])))) return Response.json({ error: 'Accès refusé pour votre rôle' }, { status: 403 })
       try {

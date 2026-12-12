@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test'
+import { apiLogin } from './helpers/auth'
 
 /** Blog Hooked Insights : index, catégories, article publié (BlogPosting, sommaire, FAQ), brouillons invisibles. */
 test('blog : brouillon invisible, publication → article complet, retour en brouillon', async ({
@@ -6,14 +7,7 @@ test('blog : brouillon invisible, publication → article complet, retour en bro
 }) => {
   test.setTimeout(180_000)
   const h = { origin: 'http://localhost:3000' }
-  expect(
-    (
-      await request.post('/api/users/login', {
-        data: { email: 'qa@hooked.local', password: 'QaTest-2026!x' },
-        headers: h,
-      })
-    ).ok(),
-  ).toBeTruthy()
+  await apiLogin(request)
   expect((await request.get('/fr/blog')).status()).toBe(200)
   const slug = 'comment-choisir-agence-marketing-digital-maroc'
   expect((await request.get(`/fr/blog/${slug}`)).status()).toBe(404)

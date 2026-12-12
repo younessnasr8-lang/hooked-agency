@@ -54,7 +54,8 @@ const W: Record<Locale, Record<string, string>> = {
     reading: 'min de lecture',
     occurrences: 'occurrences du mot-clé',
     top: 'Termes les plus fréquents',
-    allowAi: 'Autoriser les robots des assistants IA',
+    allowAi: 'Autoriser la recherche IA (citations : OAI-SearchBot, Claude-SearchBot, PerplexityBot et lectures à la demande)',
+    allowTrain: 'Autoriser l’entraînement des modèles (GPTBot, ClaudeBot, Google-Extended, CCBot…) — sans effet sur les citations',
     disallow: 'Répertoires à exclure (un par ligne)',
     sitemap: 'URL du sitemap',
     name: 'Nom de l’entreprise',
@@ -135,7 +136,8 @@ const W: Record<Locale, Record<string, string>> = {
     reading: 'min read',
     occurrences: 'keyword occurrences',
     top: 'Most frequent terms',
-    allowAi: 'Allow AI assistant crawlers',
+    allowAi: 'Allow AI search (citations: OAI-SearchBot, Claude-SearchBot, PerplexityBot and on-demand fetchers)',
+    allowTrain: 'Allow model training (GPTBot, ClaudeBot, Google-Extended, CCBot…) — no effect on citations',
     disallow: 'Directories to exclude (one per line)',
     sitemap: 'Sitemap URL',
     name: 'Company name',
@@ -215,7 +217,8 @@ const W: Record<Locale, Record<string, string>> = {
     reading: 'دقائق قراءة',
     occurrences: 'مرات تكرار الكلمة',
     top: 'العبارات الأكثر تكرارا',
-    allowAi: 'السماح لروبوتات مساعدي الذكاء الاصطناعي',
+    allowAi: 'السماح بالبحث بالذكاء الاصطناعي (الاستشهادات: OAI-SearchBot وClaude-SearchBot وPerplexityBot والقراءة عند الطلب)',
+    allowTrain: 'السماح بتدريب النماذج (GPTBot وClaudeBot وGoogle-Extended وCCBot…) — دون أثر على الاستشهادات',
     disallow: 'المجلدات المستثناة (سطر لكل مجلد)',
     sitemap: 'رابط خريطة الموقع',
     name: 'اسم الشركة',
@@ -667,17 +670,12 @@ function Density({ locale, w }: P) {
     </>
   )
 }
-const AI_BOTS = [
-  'GPTBot',
-  'OAI-SearchBot',
-  'ChatGPT-User',
-  'ClaudeBot',
-  'PerplexityBot',
-  'Google-Extended',
-  'CCBot',
-]
+// Robots IA par usage : recherche et lecture à la demande (citations) / entraînement (aucune citation)
+const AI_SEARCH_BOTS = ['OAI-SearchBot', 'Claude-SearchBot', 'PerplexityBot', 'ChatGPT-User', 'Claude-User', 'Perplexity-User']
+const AI_TRAINING_BOTS = ['GPTBot', 'ClaudeBot', 'Google-Extended', 'Applebot-Extended', 'CCBot', 'Meta-ExternalAgent']
 function Robots({ w }: P) {
   const [ai, setAi] = useState(true),
+    [train, setTrain] = useState(false),
     [dis, setDis] = useState('/admin\n/api'),
     [sm, setSm] = useState('https://example.ma/sitemap.xml')
   const block = dis
@@ -689,7 +687,8 @@ function Robots({ w }: P) {
     ...block.map((x) => `Disallow: ${x}`),
     'Allow: /',
     '',
-    ...AI_BOTS.flatMap((b) => [`User-agent: ${b}`, ai ? 'Allow: /' : 'Disallow: /', '']),
+    ...AI_SEARCH_BOTS.flatMap((b) => [`User-agent: ${b}`, ai ? 'Allow: /' : 'Disallow: /', '']),
+    ...AI_TRAINING_BOTS.flatMap((b) => [`User-agent: ${b}`, train ? 'Allow: /' : 'Disallow: /', '']),
     sm ? `Sitemap: ${sm}` : '',
   ].join('\n')
   return (
@@ -702,6 +701,10 @@ function Robots({ w }: P) {
           className="accent-violet"
         />
         {w.allowAi}
+      </label>
+      <label className="flex items-center gap-2 text-sm font-medium text-ink">
+        <input type="checkbox" checked={train} onChange={(e) => setTrain(e.target.checked)} className="accent-violet" />
+        {w.allowTrain}
       </label>
       <Grid>
         <Txt label={w.disallow} value={dis} set={setDis} area dir="ltr" />

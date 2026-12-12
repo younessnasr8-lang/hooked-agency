@@ -88,10 +88,12 @@ async function blogEntries(): Promise<Entry[]> {
 export async function buildSegment(segment: SitemapSegment): Promise<string> {
   if (segment === 'blog') return render(await blogEntries())
   if (segment === 'pricing') {
-    const published = new Set((await getServices('fr')).map((x) => x.id))
+    const svcs = await getServices('fr')
+    const published = new Set(svcs.map((x) => x.id))
+    const noindex = new Set(svcs.filter((x) => (x as { pricing?: { pageNoindex?: boolean } }).pricing?.pageNoindex).map((x) => x.id))
     const entries: Entry[] = []
     for (const p of PRICING) {
-      if (!published.has(p.service)) continue
+      if (!published.has(p.service) || noindex.has(p.service)) continue
       const slugs = await getAllSlugs('services', p.service)
       const alternates: Partial<Record<Locale, string>> = {}
       for (const l of locales) {

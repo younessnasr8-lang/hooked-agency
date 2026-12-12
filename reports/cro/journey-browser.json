@@ -1,0 +1,36 @@
+{
+ "email": "parcours-1797078803077@example.com",
+ "landing": "/fr/agence-seo?utm_source=google&utm_medium=cpc&utm_campaign=test-parcours&gclid=TEST-GCLID-123",
+ "steps": [
+  {
+   "name": "Arrivée sur une page commerciale (mobile, UTM + gclid)",
+   "ok": true,
+   "detail": "Agence SEO de référence au Maroc | Hooked Agency"
+  },
+  {
+   "name": "CTA « devis » visible",
+   "ok": true,
+   "detail": "/fr/devis"
+  },
+  {
+   "name": "Formulaire envoyé, confirmation affichée",
+   "ok": false,
+   "detail": ""
+  },
+  {
+   "name": "Événement de conversion generate_lead dans le dataLayer",
+   "ok": true,
+   "detail": "generate_lead"
+  },
+  {
+   "name": "Notification webhook reçue",
+   "ok": true,
+   "detail": "type=new-lead leadId=14"
+  },
+  {
+   "name": "Signature HMAC valide et horodatage frais (anti-rejeu)",
+   "ok": true,
+   "detail": "signature=true frais=true"
+  }
+ ]
+}

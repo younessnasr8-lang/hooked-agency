@@ -277,6 +277,13 @@ export function QuoteForm({
         </label>
       </div>
       <input type="hidden" name="renderedAt" value={renderedAt} />
+      {/* Cloudflare Turnstile (facultatif, gratuit) : affiché seulement si une clé de site est configurée */}
+      {process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY && (
+        <>
+          <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer />
+          <div className="cf-turnstile mt-4" data-sitekey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY} data-language={locale} />
+        </>
+      )}
       <input type="hidden" name="locale" value={locale} />
       <input type="hidden" name="sourcePage" value={context.sourcePage} />
       <input type="hidden" name="pageType" value={context.pageType} />

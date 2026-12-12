@@ -140,7 +140,8 @@ export const getExperts = cache(async (locale: Locale, serviceId: number): Promi
     depth: 1,
     limit: 4,
     sort: 'order',
-    where: and({ published: { equals: true } }, { services: { contains: serviceId } }),
+    // Production : accord écrit confirmé obligatoire ; staging (CONTENT_PREVIEW) : profils publiés visibles pour relecture
+    where: and({ published: { equals: true } }, CONTENT_PREVIEW ? undefined : { consentConfirmed: { equals: true } }, { services: { contains: serviceId } }),
   })
   return res.docs
 })

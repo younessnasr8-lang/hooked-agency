@@ -1,4 +1,4 @@
-# Blocages et éléments en attente — 12 décembre 2026 (après audit)
+# Blocages et éléments en attente — 12 décembre 2026 (v0.16.0)
 
 Statuts : **Décision requise** · **En attente d'informations** · **En attente de validation** · **Bloqué techniquement** ·
 **Reporté (hébergement, dernière étape)**. Priorités : P0 avant toute démonstration externe ou staging · P1 avant la production
@@ -8,16 +8,16 @@ Statuts : **Décision requise** · **En attente d'informations** · **En attente
 | # | Sujet | Statut | Ce qu'il faut | Priorité |
 | --- | --- | --- | --- | --- |
 | A1 | Dépôt GitHub public | Décision requise | Passer `younessnasr8-lang/hooked-agency` en privé (Settings → General → Change visibility) | P0 |
-| A2 | 8 profils d'experts publiés sans contrôle d'accord | Décision requise | Ajouter un champ « Accord confirmé » (recommandé) ou dépublier ; fournir l'accord de chaque personne | P0 |
+| A2 | 8 profils d'experts | Champ « Accord écrit confirmé » ajouté : profils masqués en production | Fournir l'accord de chaque personne | P0 |
 | A3 | Ancien export `staging-data/20261211-0826` (anciens mots de passe) | Décision requise | Ne pas l'utiliser ; accord pour le supprimer (fichier local hors Git) | P0 |
 | A4 | Bases annexes `hooked_t`, `hooked_prod` (anciennes copies du 09/12) | Décision requise | Conserver ou supprimer | P2 |
 
 ## B. Décisions à prendre
 | # | Sujet | Statut | Proposition | Priorité |
 | --- | --- | --- | --- | --- |
-| B1 | Noindex temporaire de 8 pages tarifs (× 3 langues) | Décision requise (principe validé le 12/12) | Ajouter la case CMS « Page tarif : ne pas indexer », puis l'appliquer à : Stratégie digitale, Data & tracking, IA, GEO, Google Ads, Shopify, Communication, Vidéo/UGC | P0 |
-| B2 | Recalcul du mapping des mots-clés et des opportunités (après correctif du 12/12) | Décision requise | Lancer le recalcul (modifie les statuts d'analyse de 22 954 mots-clés et les 184 opportunités ; aucune page créée) | P0 |
-| B3 | Publication du brouillon « Navigation » en local | Validé le 12/12 | Publier dans la base locale puis contrôle visuel | P1 |
+| B1 | Noindex des pages tarifs | Case disponible (non appliquée) | Décider page par page (`reports/commercial/AUDIT-CRO.xlsx`, onglet Pages tarifs) | P1 |
+| B2 | Recalcul des mots-clés et opportunités | ✔ Fait le 12/12 (sauvegarde dans `backups/`) | — | — |
+| B3 | Navigation | ✔ Publiée en local, rendu identique FR/EN/AR | — | — |
 | B4 | Secteurs : doublons de périmètre | Décision requise | Fusionner : BTP / BTP & Immobilier ; E-commerce / Retail & E-commerce ; Hôtellerie & Tourisme / Tourisme et agences de voyages ; choisir les secteurs à activer | P1 |
 | B5 | Exemples d'études de cas du seed (3, visibles en staging) | Décision requise | Dépublier avant toute démonstration externe du staging | P1 |
 | B6 | Canal de notification des leads | Décision requise | Webhook (n8n, gratuit) et/ou SMTP (éventuellement payant : accord nécessaire) | P1 |
@@ -70,3 +70,12 @@ VPS, SSH, DNS `staging`, secrets GitHub de déploiement, sauvegardes externes (p
 | --- | --- |
 | 8 leads de test | Conservés (décision du 12/12). Avant production : `backup-leads.sh`, puis `clean-test-leads.ts --confirm --backup=…` sur votre accord |
 | hookeddigital.net | Jamais modifié ni redirigé sans accord écrit |
+
+## H. Ajouts du 12/12 (v0.16.0)
+| # | Sujet | Statut | Ce qu'il faut | Priorité |
+| --- | --- | --- | --- | --- |
+| H1 | Outils de sécurité locaux (Gitleaks, Semgrep, Trivy, ZAP) | Bloqués par le mode automatique (téléchargement de binaires) | Votre accord pour les installer ici, ou exécution en CI une fois le dépôt privé | P1 |
+| H2 | Brouillons à relire et publier | 192 fiches (mot-clé, intention), 8 meta descriptions | Relecture puis publication en lot | P1 |
+| H3 | Promesses commerciales vérifiables | Décision requise | Sans engagement ? Recommandation écrite ? Délai de réponse garanti ? | P0 |
+| H4 | Robots d'entraînement IA | Bloqués par défaut (cohérent avec GPTBot) | Confirmer ou autoriser dans Réglages → Robots & IA | P2 |
+| H5 | Protection des branches GitHub | À faire | Selon votre offre GitHub | P1 |

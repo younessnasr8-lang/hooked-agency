@@ -1,0 +1,183 @@
+{
+ "date": "2026-12-12T15:19:21.550Z",
+ "pass": 44,
+ "total": 44,
+ "results": [
+  {
+   "ok": true,
+   "line": "✔ translator modifier un service en brouillon                         → 200 (attendu autorisé)"
+  },
+  {
+   "ok": true,
+   "line": "✔ translator publier un service                                       → 403 (attendu refusé)"
+  },
+  {
+   "ok": true,
+   "line": "✔ analyst    modifier un service                                      → 403 (attendu refusé)"
+  },
+  {
+   "ok": true,
+   "line": "✔ sales      modifier un service                                      → 403 (attendu refusé)"
+  },
+  {
+   "ok": true,
+   "line": "✔ sales      lire les leads                                           → 200 (attendu autorisé)"
+  },
+  {
+   "ok": true,
+   "line": "✔ analyst    lire les leads                                           → 200 (attendu autorisé)"
+  },
+  {
+   "ok": true,
+   "line": "✔ editor     lire les leads                                           → 403 (attendu refusé)"
+  },
+  {
+   "ok": true,
+   "line": "✔ translator lire les leads                                           → 403 (attendu refusé)"
+  },
+  {
+   "ok": true,
+   "line": "✔ seo        lire les leads                                           → 403 (attendu refusé)"
+  },
+  {
+   "ok": true,
+   "line": "✔ analyst    modifier un lead                                         → 403 (attendu refusé)"
+  },
+  {
+   "ok": true,
+   "line": "✔ sales      supprimer un lead                                        → 403 (attendu refusé)"
+  },
+  {
+   "ok": true,
+   "line": "✔ editor     modifier les menus (brouillon)                           → 200 (attendu autorisé)"
+  },
+  {
+   "ok": true,
+   "line": "✔ translator modifier les menus                                       → 403 (attendu refusé)"
+  },
+  {
+   "ok": true,
+   "line": "✔ translator modifier les textes du site (brouillon)                  → 200 (attendu autorisé)"
+  },
+  {
+   "ok": true,
+   "line": "✔ seo        modifier les paramètres du site                          → 403 (attendu refusé)"
+  },
+  {
+   "ok": true,
+   "line": "✔ admin      modifier les paramètres du site                          → 200 (attendu autorisé)"
+  },
+  {
+   "ok": true,
+   "line": "✔ translator créer une redirection                                    → 403 (attendu refusé)"
+  },
+  {
+   "ok": true,
+   "line": "✔ admin      redirection vers un domaine externe                      → 400 (attendu refusé)"
+  },
+  {
+   "ok": true,
+   "line": "✔ analyst    SEO en masse : simulation                                → 200 (attendu autorisé)"
+  },
+  {
+   "ok": true,
+   "line": "✔ editor     SEO en masse : application                               → 403 (attendu refusé)"
+  },
+  {
+   "ok": true,
+   "line": "✔ translator SEO en masse : application                               → 403 (attendu refusé)"
+  },
+  {
+   "ok": true,
+   "line": "✔ sales      SEO en masse : rapport                                   → 403 (attendu refusé)"
+  },
+  {
+   "ok": true,
+   "line": "✔ translator traductions : état                                       → 200 (attendu autorisé)"
+  },
+  {
+   "ok": true,
+   "line": "✔ sales      traductions : état                                       → 403 (attendu refusé)"
+  },
+  {
+   "ok": true,
+   "line": "✔ translator traductions : initialisation                             → 403 (attendu refusé)"
+  },
+  {
+   "ok": true,
+   "line": "✔ translator import : application                                     → 403 (attendu refusé)"
+  },
+  {
+   "ok": true,
+   "line": "✔ analyst    export Excel                                             → 200 (attendu autorisé)"
+  },
+  {
+   "ok": true,
+   "line": "✔ sales      export Excel                                             → 403 (attendu refusé)"
+  },
+  {
+   "ok": true,
+   "line": "✔ translator export des mots-clés                                     → 403 (attendu refusé)"
+  },
+  {
+   "ok": true,
+   "line": "✔ seo        créer un utilisateur                                     → 403 (attendu refusé)"
+  },
+  {
+   "ok": true,
+   "line": "✔ editor     lire la liste des utilisateurs                           → 404 (attendu refusé)"
+  },
+  {
+   "ok": true,
+   "line": "✔ admin      s'attribuer le rôle super-admin                          → 403 (attendu refusé)"
+  },
+  {
+   "ok": true,
+   "line": "✔ admin      Security Center (vue d'ensemble)                         → 403 (attendu refusé)"
+  },
+  {
+   "ok": true,
+   "line": "✔ super      Security Center (vue d'ensemble)                         → 200 (attendu autorisé)"
+  },
+  {
+   "ok": true,
+   "line": "✔ admin      journal de sécurité                                      → 403 (attendu refusé)"
+  },
+  {
+   "ok": true,
+   "line": "✔ super      journal de sécurité                                      → 200 (attendu autorisé)"
+  },
+  {
+   "ok": true,
+   "line": "✔ super      supprimer un événement du journal                        → 403 (attendu refusé)"
+  },
+  {
+   "ok": true,
+   "line": "✔ admin      révoquer les sessions d'un autre compte                  → 403 (attendu refusé)"
+  },
+  {
+   "ok": true,
+   "line": "✔ admin      réinitialiser la 2FA d'un autre compte                   → 403 (attendu refusé)"
+  },
+  {
+   "ok": true,
+   "line": "✔ analyst    journal des automatisations                              → 200 (attendu autorisé)"
+  },
+  {
+   "ok": true,
+   "line": "✔ sales      tâches planifiées                                        → 403 (attendu refusé)"
+  },
+  {
+   "ok": true,
+   "line": "✔ editor     créer une catégorie de services                          → 201 (attendu autorisé)"
+  },
+  {
+   "ok": true,
+   "line": "✔ editor     supprimer une catégorie                                  → 403 (attendu refusé)"
+  },
+  {
+   "ok": true,
+   "line": "✔ admin      supprimer une catégorie                                  → 200 (attendu autorisé)"
+  }
+ ]
+}

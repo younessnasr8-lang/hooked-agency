@@ -1,13 +1,11 @@
 import { expect, test } from '@playwright/test'
+import { uiLogin } from './helpers/auth'
 test('admin : dashboard d’avancement, Keyword Intelligence, import, export, brief', async ({
   page,
 }) => {
   test.setTimeout(240_000)
   await page.setViewportSize({ width: 1440, height: 1000 })
-  await page.goto('/admin/login')
-  await page.fill('input[name=email]', 'qa@hooked.local')
-  await page.fill('input[name=password]', 'QaTest-2026!x')
-  await page.click('button[type=submit]')
+  await uiLogin(page)
   await expect(page.getByText('Avancement avant mise en ligne')).toBeVisible({ timeout: 90_000 })
   await page.screenshot({ path: 'screenshots/admin-dashboard.png', fullPage: true })
   await page.goto('/admin/collections/keywords')

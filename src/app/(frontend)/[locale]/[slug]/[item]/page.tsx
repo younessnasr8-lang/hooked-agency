@@ -85,8 +85,10 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   if (r.kind === 'tool') {
     const L = r.tool.loc[r.locale]
     const short = L.title.split(/ [:：–-] /)[0]
-    const title =
-      `${L.title} | Hooked`.length <= 65 ? `${L.title} | Hooked` : `${short} | Hooked`.slice(0, 65)
+    // Titles d'outils trop courts (< 30 car.) : précision « outil gratuit » (intention de recherche), sinon titre court
+    const free = { fr: 'outil gratuit', en: 'free tool', ar: 'أداة مجانية' }[r.locale]
+    const base = `${L.title} | Hooked`.length <= 65 ? `${L.title} | Hooked` : `${short} | Hooked`.slice(0, 65)
+    const title = base.length < 30 ? `${L.title} (${free}) | Hooked Agency` : base
     const suffix = {
       fr: ' Outil gratuit Hooked Agency, calcul dans votre navigateur.',
       en: ' Free Hooked Agency tool that runs in your browser.',
@@ -110,7 +112,8 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
     description: P.meta(r.service.title),
     path: pricingPath(r.locale, r.service.slug),
     alternates: r.alternates,
-    noindex: preview,
+    // Noindex temporaire décidé page par page dans la fiche service (Tarifs → « Page tarif : ne pas indexer »)
+    noindex: preview || Boolean((r.service as { pricing?: { pageNoindex?: boolean } }).pricing?.pageNoindex),
   })
 }
 

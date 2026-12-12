@@ -14,9 +14,11 @@ export async function GET() {
     return new Response('User-agent: *\nDisallow: /\n', { headers: { 'content-type': 'text/plain; charset=utf-8', ...CACHE } })
   }
   const settings = await getSettings('fr')
-  const allowed = new Set(settings.allowedAiBots ?? [])
+  const allowed = new Set<string>(settings.allowedAiBots ?? [])
   const lines: string[] = ['User-agent: *', 'Allow: /', 'Disallow: /admin', 'Disallow: /api/', '']
+  const LABEL = { search: 'recherche', user: 'récupération à la demande', training: 'entraînement' } as const
   for (const bot of AI_BOTS) {
+    lines.push(`# ${LABEL[bot.category]}`)
     lines.push(`User-agent: ${bot.value}`)
     lines.push(allowed.has(bot.value) ? 'Allow: /\nDisallow: /admin\nDisallow: /api/' : 'Disallow: /')
     lines.push('')

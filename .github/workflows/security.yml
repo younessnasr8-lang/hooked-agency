@@ -1,0 +1,68 @@
+name: Sécurité
+
+# Analyses gratuites : secrets (Gitleaks, tout l'historique), code (Semgrep), dépendances et configuration (Trivy, npm audit).
+# Actions épinglées sur une empreinte de commit (pas sur une étiquette modifiable).
+on:
+  push:
+    branches: [develop, main]
+  pull_request:
+  schedule:
+    - cron: '17 4 * * 1' # chaque lundi
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: security-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  gitleaks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: gitleaks/gitleaks-action@ff98106e4c7b2bc287b24eaf42907196329070c7 # v2.3.9
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITLEAKS_ENABLE_UPLOAD_ARTIFACT: false
+
+  semgrep:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Semgrep (OWASP Top 10, TypeScript, Next.js, secrets)
+        run: |
+          python3 -m pip install --quiet semgrep==1.131.0
+          semgrep scan --config p/owasp-top-ten --config p/typescript --config p/nextjs --config p/secrets \
+            --exclude node_modules --exclude reports --exclude src/payload-types.ts --exclude src/migrations \
+            --severity ERROR --error --metrics off
+
+  dependencies:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - name: npm audit (production, élevée et critique bloquantes)
+        run: npm audit --omit=dev --audit-level=high
+      - name: Trivy (dépendances, secrets, Dockerfile, docker-compose)
+        uses: aquasecurity/trivy-action@b6643a29fecd7f34b3597bc6acb0a98b03d33ff8 # v0.33.1
+        with:
+          scan-type: fs
+          scan-ref: .
+          scanners: vuln,secret,misconfig
+          severity: HIGH,CRITICAL
+          ignore-unfixed: true
+          exit-code: '1'
+          skip-dirs: node_modules,reports

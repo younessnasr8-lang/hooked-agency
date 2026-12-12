@@ -37,6 +37,7 @@ export async function PageTemplate({ locale, page }: { locale: Locale; page: Pag
             description: page.seo?.description,
             path,
             locale,
+            dateModified: (page as { contentReviewedAt?: string | null }).contentReviewedAt,
           }),
           breadcrumbJsonLd(crumbs),
           faqJsonLd(faqs),

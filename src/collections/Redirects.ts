@@ -30,8 +30,19 @@ export const Redirects: CollectionConfig = {
       type: 'text',
       required: true,
       label: 'Nouveau chemin ou URL',
-      validate: (v: unknown) =>
-        typeof v === 'string' && /^(\/|https:\/\/)/.test(v) ? true : 'Commence par / ou https://',
+      // Sécurité SEO : pas de redirection vers un domaine tiers (redirection malveillante, fuite de popularité).
+      validate: (v: unknown) => {
+        if (typeof v !== 'string') return 'Commence par / ou https://'
+        if (/^\/(?!\/)[^\s]*$/.test(v)) return true
+        if (!/^https:\/\//.test(v)) return 'Commence par / ou https://'
+        try {
+          const host = new URL(v).hostname
+          const allowed = [new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://hookeddigitalagency.com').hostname, ...(process.env.REDIRECT_ALLOWED_HOSTS || '').split(',').map((x) => x.trim()).filter(Boolean)]
+          return allowed.some((a) => host === a || host === `www.${a}`) ? true : `Domaine externe non autorisé (${host}). Domaines permis : ${allowed.join(', ')}`
+        } catch {
+          return 'URL invalide'
+        }
+      },
     },
     {
       name: 'type',

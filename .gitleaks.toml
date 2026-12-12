@@ -1,0 +1,11 @@
+# Gitleaks : règles par défaut + exceptions documentées.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Exceptions revues (SECURITY-AUDIT-FINAL.md)"
+# Mot de passe de l'ancien compte de test local, présent dans l'historique (tests E2E jusqu'à v0.15.1) :
+# RÉVOQUÉ le 12/12/2026 (rotation + sessions révoquées, scripts/security/rotate-local-accounts.ts). Inutilisable.
+regexes = ['''QaTest-2026!x''', '''CHANGE_ME''', '''ci-secret-not-used-in-prod''', '''build-only''']
+# Instantanés de schéma générés par Payload (identifiants techniques, pas de secret)
+paths = ['''src/migrations/.*\.json''', '''src/payload-types\.ts''', '''package-lock\.json''']

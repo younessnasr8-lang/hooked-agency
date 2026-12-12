@@ -1,4 +1,14 @@
-# Progression — 12 décembre 2026 (v0.15.1)
+# Progression — 12 décembre 2026 (v0.16.0)
+
+## v0.16.0 — sécurité et finalisation commerciale
+| Élément | Statut |
+| --- | --- |
+| Audit de sécurité outillé + 80 attaques contrôlées | Terminé — 25 vulnérabilités traitées, 80/80 |
+| 2FA, sessions, journal, Security Center | Terminé et testé |
+| Rotation des identifiants exposés | Faite en local ; dépôt GitHub à passer en privé (vous) |
+| Recalcul mots-clés / opportunités, mapping final en brouillon | Terminé |
+| Audit CRO (153 pages), outils, parcours de conversion | Terminé — freins principaux : preuves, prix, promesses |
+| Hébergement, tests de sécurité sur staging | Reporté (dernière étape) |
 
 ## v0.15.1 — audit complet (hébergement reporté à la dernière étape)
 | Élément | Statut |

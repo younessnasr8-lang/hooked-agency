@@ -1,3 +1,4 @@
+import { signWebhook } from '../security/core'
 import type { Payload } from 'payload'
 
 /**
@@ -42,10 +43,11 @@ export async function sendCrmReminders(payload: Payload) {
   ]
   const hook = process.env.LEADS_WEBHOOK_URL
   if (items.length && hook) {
+    const body = JSON.stringify({ type: 'crm-reminders', items })
     await fetch(hook, {
       method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ type: 'crm-reminders', items }),
+      headers: { 'content-type': 'application/json', ...signWebhook(body) },
+      body,
       signal: AbortSignal.timeout(5000),
     }).catch(() => undefined)
   }

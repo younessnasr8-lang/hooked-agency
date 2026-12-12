@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test'
+import { uiLogin } from './helpers/auth'
 const pages = [
   '/fr/agence-de-communication-rabat',
   '/en/seo-agency-tangier',
@@ -6,10 +7,7 @@ const pages = [
 ]
 test('aperçu des brouillons locaux', async ({ page, browser }) => {
   test.setTimeout(300_000)
-  await page.goto('/admin/login')
-  await page.fill('input[name=email]', 'qa@hooked.local')
-  await page.fill('input[name=password]', 'QaTest-2026!x')
-  await page.click('button[type=submit]')
+  await uiLogin(page)
   await page.waitForURL(/\/admin(?!\/login)/)
   for (const u of pages) {
     await page.goto(`/preview?url=${encodeURIComponent(u)}`)

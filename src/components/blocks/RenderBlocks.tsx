@@ -329,7 +329,7 @@ async function Block({
           depth: 1,
           limit: 50,
           sort: 'order',
-          where: { published: { equals: true } },
+          where: process.env.CONTENT_PREVIEW === 'true' ? { published: { equals: true } } : { and: [{ published: { equals: true } }, { consentConfirmed: { equals: true } }] },
         })
       ).docs
       if (!experts.length) return null

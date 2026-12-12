@@ -1,3 +1,4 @@
+import { inspectZip } from '../security/core'
 import ExcelJS from 'exceljs'
 import Papa from 'papaparse'
 
@@ -123,6 +124,7 @@ function rowsFromCsv(buf: Buffer): string[][] {
 
 async function rowsFromXlsx(buf: Buffer): Promise<string[][]> {
   const wb = new ExcelJS.Workbook()
+  inspectZip(buf)
   await wb.xlsx.load(buf as unknown as ArrayBuffer)
   const ws = wb.worksheets[0]
   const rows: string[][] = []

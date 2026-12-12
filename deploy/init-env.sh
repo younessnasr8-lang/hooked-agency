@@ -21,12 +21,16 @@ else
 fi
 read -r -p "Domaine [$DOMAIN_DEFAULT] : " DOMAIN; DOMAIN=${DOMAIN:-$DOMAIN_DEFAULT}
 PG=$(rand 24)
+APPDB=$(rand 24)
 cat > "$FILE" <<EOF
 # Généré le $(date -Is) par deploy/init-env.sh — NE JAMAIS COMMITTER CE FICHIER
 COMPOSE_PROJECT_NAME=hooked-$ENVIRONMENT
 APP_PORT=$PORT
+# Super-utilisateur PostgreSQL (maintenance uniquement) et compte applicatif sans privilège (utilisé par l'application)
 POSTGRES_PASSWORD=$PG
-DATABASE_URL=postgres://hooked:$PG@db:5432/hooked
+APP_DB_PASSWORD=$APPDB
+DATABASE_URL=postgres://hooked_app:$APPDB@db:5432/hooked
+BACKUP_DIR=/srv/hooked-backups/$ENVIRONMENT
 PAYLOAD_SECRET=$(rand 32)
 NEXT_PUBLIC_SITE_URL=https://$DOMAIN
 # Indexation : false partout tant que la mise en production n'est pas validée par écrit
@@ -34,6 +38,15 @@ SITE_INDEXABLE=$INDEX
 CONTENT_PREVIEW=$PREVIEW
 OBSERVATORY_PUBLIC=false
 JOBS_AUTORUN=true
+# Sécurité (voir SECURITY-ARCHITECTURE.md)
+ADMIN_2FA_REQUIRED=true
+LOGIN_FAILS_PER_IP=10
+# ADMIN_ALLOWED_IPS=1.2.3.4,5.6.7.8        # facultatif : IP autorisées sur /admin
+# TRUSTED_IP_HEADER=cf-connecting-ip        # seulement derrière Cloudflare, avec Nginx limité aux IP Cloudflare
+CSP_ENFORCE=false
+WEBHOOK_SIGNING_SECRET=$(rand 32)
+# SECURITY_WEBHOOK_URL=                     # facultatif : alertes de sécurité (n8n, Slack…)
+# TURNSTILE_SECRET_KEY= / NEXT_PUBLIC_TURNSTILE_SITE_KEY=   # facultatif, gratuit (Cloudflare)
 APP_JOBS_AUTORUN=true
 SEO_AUDIT_BLOCKING=on
 LINKS_AUTO_REBUILD=on

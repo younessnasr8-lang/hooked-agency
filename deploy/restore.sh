@@ -24,7 +24,9 @@ read -r -p "Restaurer $(basename "$DUMP") sur $ENVIRONMENT ? Tapez RESTAURER pou
 cd "$APP_DIR"
 DC="docker compose -p $PROJECT --env-file .env.production"
 $DC stop app worker 2>/dev/null || $DC stop app
-$DC exec -T db pg_restore -U hooked -d hooked --clean --if-exists --no-owner < "$DUMP"
+# Objets recréés au nom du compte applicatif (sans privilège de super-utilisateur) s'il existe
+ROLE=$($DC exec -T db psql -U hooked -d hooked -At -c "select 1 from pg_roles where rolname='hooked_app'" | tr -d '[:space:]')
+$DC exec -T db pg_restore -U hooked -d hooked --clean --if-exists --no-owner --no-acl ${ROLE:+--role=hooked_app} < "$DUMP"
 if [ -n "$MEDIA" ]; then docker run --rm -v "${PROJECT}_media:/media" -v "$(dirname "$MEDIA"):/in:ro" alpine sh -c "rm -rf /media/* && tar xzf /in/$(basename "$MEDIA") -C /media"; fi
 LATE=$($DC exec -T db psql -U hooked -d hooked -At -f - < scripts/check-sequences.sql | grep -c . || true)
 [ "$LATE" = 0 ] || echo "⚠ $LATE séquence(s) en retard après restauration : voir scripts/check-sequences.sql"

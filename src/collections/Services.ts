@@ -1,5 +1,5 @@
 import type { CollectionConfig } from 'payload'
-import { canEditContent, canManageContent, publicRead } from '../access/roles'
+import { canEditContent, canManageContent, publicRead, seoFieldAccess } from '../access/roles'
 import { faqField, iconField, reviewField, seoGroup, slugField } from '../fields/common'
 import { revalidateAfterChange, revalidateAfterDelete } from '../lib/revalidate'
 
@@ -244,6 +244,20 @@ export const Services: CollectionConfig = {
                   type: 'checkbox',
                   defaultValue: false,
                   label: 'Fourchettes validées par la direction (sinon jamais affichées)',
+                },
+                {
+                  name: 'pageNoindex',
+                  type: 'checkbox',
+                  defaultValue: false,
+                  label: 'Page tarif : ne pas indexer (temporaire)',
+                  admin: { description: 'Ajoute noindex à la page /tarifs/… (3 langues) et la retire du sitemap. À décider page par page (voir AUDIT-CRO.xlsx).' },
+                  access: { update: seoFieldAccess },
+                },
+                {
+                  name: 'pageNoindexReason',
+                  type: 'text',
+                  label: 'Motif du noindex',
+                  admin: { condition: (_, s) => Boolean(s?.pageNoindex) },
                 },
               ],
             },

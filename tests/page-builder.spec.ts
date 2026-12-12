@@ -1,17 +1,11 @@
 import { expect, test } from '@playwright/test'
+import { apiLogin } from './helpers/auth'
 
 /** Page Builder : création depuis un modèle, duplication, enregistrement comme modèle. Tout est nettoyé. */
 test('Page Builder : modèles et duplication', async ({ request }) => {
   test.setTimeout(180_000)
   const h = { origin: 'http://localhost:3000' }
-  expect(
-    (
-      await request.post('/api/users/login', {
-        data: { email: 'qa@hooked.local', password: 'QaTest-2026!x' },
-        headers: h,
-      })
-    ).ok(),
-  ).toBeTruthy()
+  await apiLogin(request)
   const tpls = await (
     await request.get('/api/page-templates?where[name][equals]=Page secteur', { headers: h })
   ).json()

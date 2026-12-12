@@ -1,5 +1,6 @@
 'use client'
 import Link from 'next/link'
+import { useAuth } from '@payloadcms/ui'
 
 export function IntelligenceNavLink() {
   return (
@@ -40,6 +41,17 @@ export function ContentToolsNavLink() {
   return (
     <Link href="/admin/content-tools" style={{ display: 'block', padding: '8px 0', fontWeight: 600 }}>
       📥 Import / export
+    </Link>
+  )
+}
+
+/** Security Center : visible pour le super-administrateur uniquement. */
+export function SecurityNavLink() {
+  const { user } = useAuth()
+  if (!((user as { roles?: string[] } | null)?.roles ?? []).includes('super-admin')) return null
+  return (
+    <Link href="/admin/security" style={{ display: 'block', padding: '8px 0', fontWeight: 600 }}>
+      🔒 Security Center
     </Link>
   )
 }

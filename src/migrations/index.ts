@@ -13,6 +13,10 @@ import * as migration_20261210_124237_crm_pipeline from './20261210_124237_crm_p
 import * as migration_20261210_185134_media_illustrations from './20261210_185134_media_illustrations';
 import * as migration_20261210_215752_subservice_keyword_intent from './20261210_215752_subservice_keyword_intent';
 import * as migration_20261211_081801_admin_no_code_translation from './20261211_081801_admin_no_code_translation';
+import * as migration_20261212_115056_security_2fa_events from './20261212_115056_security_2fa_events';
+import * as migration_20261212_121904_experts_consent_pricing_noindex from './20261212_121904_experts_consent_pricing_noindex';
+import * as migration_20261212_123528_ai_bots_categories from './20261212_123528_ai_bots_categories';
+import * as migration_20261212_123622_content_reviewed_at from './20261212_123622_content_reviewed_at';
 
 export const migrations = [
   {
@@ -88,6 +92,26 @@ export const migrations = [
   {
     up: migration_20261211_081801_admin_no_code_translation.up,
     down: migration_20261211_081801_admin_no_code_translation.down,
-    name: '20261211_081801_admin_no_code_translation'
+    name: '20261211_081801_admin_no_code_translation',
+  },
+  {
+    up: migration_20261212_115056_security_2fa_events.up,
+    down: migration_20261212_115056_security_2fa_events.down,
+    name: '20261212_115056_security_2fa_events',
+  },
+  {
+    up: migration_20261212_121904_experts_consent_pricing_noindex.up,
+    down: migration_20261212_121904_experts_consent_pricing_noindex.down,
+    name: '20261212_121904_experts_consent_pricing_noindex',
+  },
+  {
+    up: migration_20261212_123528_ai_bots_categories.up,
+    down: migration_20261212_123528_ai_bots_categories.down,
+    name: '20261212_123528_ai_bots_categories',
+  },
+  {
+    up: migration_20261212_123622_content_reviewed_at.up,
+    down: migration_20261212_123622_content_reviewed_at.down,
+    name: '20261212_123622_content_reviewed_at'
   },
 ];

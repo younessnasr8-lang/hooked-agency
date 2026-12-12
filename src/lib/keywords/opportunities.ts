@@ -720,7 +720,11 @@ export async function computeOpportunities(payload: Payload): Promise<Opportunit
  * Enregistre les opportunités dans le CMS. Les opportunités déjà validées, rejetées ou en cours
  * gardent leur statut et leurs modifications : seules les données calculées sont rafraîchies.
  */
-export async function syncOpportunities(payload: Payload) {
+/**
+ * Recalcule et synchronise les opportunités. Propositions devenues sans objet (jamais traitées) : passées en « rejetée »
+ * par défaut (aucune suppression ; réversible). `stale: 'delete'` pour l'ancien comportement.
+ */
+export async function syncOpportunities(payload: Payload, opts: { stale?: 'reject' | 'delete' } = {}) {
   const opps = await computeOpportunities(payload)
   const existing = await payload.find({
     collection: 'seo-opportunities',
@@ -779,7 +783,8 @@ export async function syncOpportunities(payload: Payload) {
   let removed = 0
   for (const ex of byKey.values())
     if (ex.status === 'proposed') {
-      await payload.delete({ collection: 'seo-opportunities', id: ex.id, overrideAccess: true })
+      if (opts.stale === 'delete') await payload.delete({ collection: 'seo-opportunities', id: ex.id, overrideAccess: true })
+      else await payload.update({ collection: 'seo-opportunities', id: ex.id, overrideAccess: true, data: { status: 'rejected', computedAt: new Date().toISOString() } as never })
       removed++
     }
   return { total: opps.length, created, updated, removed }

@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test'
+import { apiLogin, uiLogin } from './helpers/auth'
 
 /** SEO & GEO Intelligence : tableau de bord, import CSV Search Console, synchronisations sans identifiants. */
 test('intelligence : import GSC CSV, synchros journalisées, tableau de bord', async ({
@@ -7,14 +8,7 @@ test('intelligence : import GSC CSV, synchros journalisées, tableau de bord', a
 }) => {
   test.setTimeout(240_000)
   const h = { origin: 'http://localhost:3000' }
-  expect(
-    (
-      await request.post('/api/users/login', {
-        data: { email: 'qa@hooked.local', password: 'QaTest-2026!x' },
-        headers: h,
-      })
-    ).ok(),
-  ).toBeTruthy()
+  await apiLogin(request)
   // Import CSV au format d'export GSC (FR) — données de test « zz », supprimées à la fin
   const csv =
     'Requêtes les plus fréquentes,Clics,Impressions,CTR,Position\nzz test agence seo,3,120,"2,5 %",8.4\nzz test hooked,1,15,"6,67 %",3.1\n'
@@ -45,10 +39,7 @@ test('intelligence : import GSC CSV, synchros journalisées, tableau de bord', a
       expect(s.status).toBe('skipped')
     }
     // Tableau de bord
-    await page.goto('/admin/login')
-    await page.fill('input[name=email]', 'qa@hooked.local')
-    await page.fill('input[name=password]', 'QaTest-2026!x')
-    await page.click('button[type=submit]')
+    await uiLogin(page)
     await page.waitForURL(/\/admin(?!\/login)/)
     await page.goto('/admin/intelligence')
     await expect(page.getByRole('heading', { name: 'SEO & GEO Intelligence' })).toBeVisible({

@@ -19,6 +19,9 @@ concurrency:
   group: deploy-production
   cancel-in-progress: false
 
+permissions:
+  contents: read
+
 jobs:
   deploy:
     if: vars.PROD_DEPLOY_ENABLED == 'true'

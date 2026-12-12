@@ -22,7 +22,10 @@
     "import:keywords": "cross-env NODE_OPTIONS=--no-deprecation tsx scripts/import-keywords.ts",
     "test:publish-guard": "tsx scripts/test-publish-guard.ts",
     "check:published": "tsx scripts/check-published.ts",
-    "test:unit": "tsx --test tests/unit/*.test.ts"
+    "test:unit": "tsx --test tests/unit/*.test.ts",
+    "security:scan": "tsx scripts/security/scan.ts",
+    "security:test": "node scripts/security-tests.mjs && node scripts/security/roles-test.mjs",
+    "security:rotate": "tsx scripts/security/rotate-local-accounts.ts"
   },
   "dependencies": {
     "@fontsource-variable/inter": "5.3.1",
@@ -40,6 +43,7 @@
     "next": "16.5.1",
     "papaparse": "5.7.1",
     "payload": "3.95.0",
+    "qrcode": "1.5.4",
     "react": "19.2.9",
     "react-dom": "19.2.9",
     "sharp": "0.35.6",
@@ -50,6 +54,7 @@
     "@tailwindcss/postcss": "4.3.5",
     "@types/node": "22.19.9",
     "@types/papaparse": "5.5.2",
+    "@types/qrcode": "1.5.6",
     "@types/react": "19.2.14",
     "@types/react-dom": "19.2.3",
     "eslint": "^9.16.0",
@@ -62,5 +67,13 @@
   },
   "engines": {
     "node": "^22.23.5 || ^24.22.3 || >=26.13.1"
+  },
+  "overrides": {
+    "happy-dom": "21.0.4",
+    "exceljs": {
+      "unzipper": "0.12.5",
+      "archiver": "7.0.1",
+      "uuid": "11.1.1"
+    }
   }
 }

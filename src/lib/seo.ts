@@ -181,10 +181,13 @@ export function serviceJsonLd(args: {
   path: string
   areaServed: string[]
   locale: Locale
+  /** Dernière relecture validée (contentReviewedAt) : seulement une vraie mise à jour éditoriale */
+  dateModified?: string | null
 }) {
   return {
     '@context': 'https://schema.org',
     '@type': 'Service',
+    ...(args.dateModified ? { dateModified: args.dateModified } : {}),
     name: args.name,
     description: args.description,
     url: absolute(args.path),
@@ -214,10 +217,12 @@ export function webPageJsonLd(args: {
   description?: string | null
   path: string
   locale: Locale
+  dateModified?: string | null
 }) {
   return {
     '@context': 'https://schema.org',
     '@type': args.type === 'FAQPage' ? 'WebPage' : args.type,
+    ...(args.dateModified ? { dateModified: args.dateModified } : {}),
     name: args.name,
     ...(args.description ? { description: args.description } : {}),
     url: absolute(args.path),

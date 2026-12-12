@@ -1,0 +1,16 @@
+{
+ "date": "2026-12-12T12:10:05.301Z",
+ "analysed": 21471,
+ "changed": 11112,
+ "before": {
+  "missing-page": 11408,
+  "unmapped": 5600,
+  "mapped": 4463
+ },
+ "after": {
+  "mapped": 14950,
+  "unmapped": 5600,
+  "missing-page": 921
+ },
+ "opportunities": 197
+}

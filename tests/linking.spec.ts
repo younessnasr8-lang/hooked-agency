@@ -1,13 +1,10 @@
 import { expect, test } from '@playwright/test'
+import { apiLogin } from './helpers/auth'
 
 /** Internal Linking Engine dans les templates : un lien désactivé disparaît, une ancre manuelle s'affiche. */
 test('maillage : désactivation et ancre manuelle répercutées sur la page', async ({ request }) => {
   test.setTimeout(180_000)
-  const login = await request.post('/api/users/login', {
-    data: { email: 'qa@hooked.local', password: 'QaTest-2026!x' },
-    headers: { origin: 'http://localhost:3000' },
-  })
-  expect(login.ok()).toBeTruthy()
+  await apiLogin(request)
   const h = { origin: 'http://localhost:3000' }
   const page = '/fr/agence-seo-tanger'
   // Liens sortants de la page (source = local-services:19), langue FR

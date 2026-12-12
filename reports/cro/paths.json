@@ -1,0 +1,1073 @@
+[
+ {
+  "path": "/fr",
+  "lang": "fr",
+  "type": "Accueil",
+  "title": "Accueil",
+  "ref": "home"
+ },
+ {
+  "path": "/fr/devis",
+  "lang": "fr",
+  "type": "Page de conversion / hub",
+  "title": "quote",
+  "ref": "system:quote"
+ },
+ {
+  "path": "/fr/services",
+  "lang": "fr",
+  "type": "Page de conversion / hub",
+  "title": "services",
+  "ref": "system:services"
+ },
+ {
+  "path": "/fr/villes",
+  "lang": "fr",
+  "type": "Page de conversion / hub",
+  "title": "cities",
+  "ref": "system:cities"
+ },
+ {
+  "path": "/fr/contact",
+  "lang": "fr",
+  "type": "Page de conversion / hub",
+  "title": "Contact",
+  "ref": "pages:4"
+ },
+ {
+  "path": "/fr/strategie-digitale",
+  "lang": "fr",
+  "type": "Service",
+  "title": "Stratégie digitale",
+  "ref": "services:101"
+ },
+ {
+  "path": "/fr/agence-de-communication",
+  "lang": "fr",
+  "type": "Service",
+  "title": "Agence de communication",
+  "ref": "services:114"
+ },
+ {
+  "path": "/fr/publicite-digitale",
+  "lang": "fr",
+  "type": "Service",
+  "title": "Acquisition & Ads",
+  "ref": "services:102"
+ },
+ {
+  "path": "/fr/agence-google-ads",
+  "lang": "fr",
+  "type": "Service",
+  "title": "Agence Google Ads",
+  "ref": "services:110"
+ },
+ {
+  "path": "/fr/agence-meta-ads",
+  "lang": "fr",
+  "type": "Service",
+  "title": "Agence Meta Ads",
+  "ref": "services:111"
+ },
+ {
+  "path": "/fr/agence-seo",
+  "lang": "fr",
+  "type": "Service",
+  "title": "SEO / GEO",
+  "ref": "services:103"
+ },
+ {
+  "path": "/fr/agence-geo",
+  "lang": "fr",
+  "type": "Service",
+  "title": "Agence GEO (visibilité IA)",
+  "ref": "services:109"
+ },
+ {
+  "path": "/fr/gestion-reseaux-sociaux",
+  "lang": "fr",
+  "type": "Service",
+  "title": "Réseaux sociaux & Contenu",
+  "ref": "services:104"
+ },
+ {
+  "path": "/fr/creation-site-web",
+  "lang": "fr",
+  "type": "Service",
+  "title": "Sites web & E-commerce",
+  "ref": "services:105"
+ },
+ {
+  "path": "/fr/agence-shopify",
+  "lang": "fr",
+  "type": "Service",
+  "title": "Agence Shopify",
+  "ref": "services:112"
+ },
+ {
+  "path": "/fr/agence-e-commerce",
+  "lang": "fr",
+  "type": "Service",
+  "title": "Agence e-commerce",
+  "ref": "services:115"
+ },
+ {
+  "path": "/fr/production-video-ugc",
+  "lang": "fr",
+  "type": "Service",
+  "title": "Vidéo & UGC",
+  "ref": "services:106"
+ },
+ {
+  "path": "/fr/branding-identite-visuelle",
+  "lang": "fr",
+  "type": "Service",
+  "title": "Branding & identité visuelle",
+  "ref": "services:113"
+ },
+ {
+  "path": "/fr/data-analytics-tracking",
+  "lang": "fr",
+  "type": "Service",
+  "title": "Data & Performance",
+  "ref": "services:107"
+ },
+ {
+  "path": "/fr/agence-intelligence-artificielle",
+  "lang": "fr",
+  "type": "Service",
+  "title": "Solutions IA",
+  "ref": "services:108"
+ },
+ {
+  "path": "/fr/agence-marketing-casablanca",
+  "lang": "fr",
+  "type": "Ville",
+  "title": "Casablanca",
+  "ref": "cities:37"
+ },
+ {
+  "path": "/fr/agence-marketing-rabat",
+  "lang": "fr",
+  "type": "Ville",
+  "title": "Rabat",
+  "ref": "cities:38"
+ },
+ {
+  "path": "/fr/agence-marketing-marrakech",
+  "lang": "fr",
+  "type": "Ville",
+  "title": "Marrakech",
+  "ref": "cities:39"
+ },
+ {
+  "path": "/fr/agence-marketing-tanger",
+  "lang": "fr",
+  "type": "Ville",
+  "title": "Tanger",
+  "ref": "cities:40"
+ },
+ {
+  "path": "/fr/agence-marketing-agadir",
+  "lang": "fr",
+  "type": "Ville",
+  "title": "Agadir",
+  "ref": "cities:41"
+ },
+ {
+  "path": "/fr/agence-marketing-dakhla",
+  "lang": "fr",
+  "type": "Ville",
+  "title": "Dakhla",
+  "ref": "cities:42"
+ },
+ {
+  "path": "/fr/agence-de-communication-rabat",
+  "lang": "fr",
+  "type": "Page locale (service × ville)",
+  "title": "Agence de communication à Rabat",
+  "ref": "local-services:25"
+ },
+ {
+  "path": "/fr/agence-de-communication-marrakech",
+  "lang": "fr",
+  "type": "Page locale (service × ville)",
+  "title": "Agence de communication à Marrakech",
+  "ref": "local-services:24"
+ },
+ {
+  "path": "/fr/agence-de-communication-agadir",
+  "lang": "fr",
+  "type": "Page locale (service × ville)",
+  "title": "Agence de communication à Agadir",
+  "ref": "local-services:23"
+ },
+ {
+  "path": "/fr/creation-site-web-marrakech",
+  "lang": "fr",
+  "type": "Page locale (service × ville)",
+  "title": "Création de site web à Marrakech",
+  "ref": "local-services:22"
+ },
+ {
+  "path": "/fr/creation-site-web-rabat",
+  "lang": "fr",
+  "type": "Page locale (service × ville)",
+  "title": "Création de site web à Rabat",
+  "ref": "local-services:21"
+ },
+ {
+  "path": "/fr/agence-seo-rabat",
+  "lang": "fr",
+  "type": "Page locale (service × ville)",
+  "title": "Agence SEO à Rabat",
+  "ref": "local-services:20"
+ },
+ {
+  "path": "/fr/agence-seo-tanger",
+  "lang": "fr",
+  "type": "Page locale (service × ville)",
+  "title": "Agence SEO à Tanger",
+  "ref": "local-services:19"
+ },
+ {
+  "path": "/fr/creation-site-web-casablanca",
+  "lang": "fr",
+  "type": "Page locale (service × ville)",
+  "title": "Création de site web à Casablanca – Sites rapides, référencés et orientés conversion",
+  "ref": "local-services:18"
+ },
+ {
+  "path": "/fr/agence-google-ads-casablanca",
+  "lang": "fr",
+  "type": "Page locale (service × ville)",
+  "title": "Agence Google Ads à Casablanca – Campagnes rentables et leads qualifiés",
+  "ref": "local-services:17"
+ },
+ {
+  "path": "/fr/agence-seo-casablanca",
+  "lang": "fr",
+  "type": "Page locale (service × ville)",
+  "title": "Agence SEO à Casablanca – Référencement naturel & GEO",
+  "ref": "local-services:16"
+ },
+ {
+  "path": "/fr/agence-de-communication-casablanca",
+  "lang": "fr",
+  "type": "Page locale (service × ville)",
+  "title": "Agence de communication à Casablanca",
+  "ref": "local-services:15"
+ },
+ {
+  "path": "/fr/tarifs/strategie-digitale",
+  "lang": "fr",
+  "type": "Page tarif",
+  "title": "Tarifs Stratégie digitale",
+  "ref": "pricing:101"
+ },
+ {
+  "path": "/fr/tarifs/agence-seo",
+  "lang": "fr",
+  "type": "Page tarif",
+  "title": "Tarifs SEO / GEO",
+  "ref": "pricing:103"
+ },
+ {
+  "path": "/fr/tarifs/gestion-reseaux-sociaux",
+  "lang": "fr",
+  "type": "Page tarif",
+  "title": "Tarifs Réseaux sociaux & Contenu",
+  "ref": "pricing:104"
+ },
+ {
+  "path": "/fr/tarifs/creation-site-web",
+  "lang": "fr",
+  "type": "Page tarif",
+  "title": "Tarifs Sites web & E-commerce",
+  "ref": "pricing:105"
+ },
+ {
+  "path": "/fr/tarifs/production-video-ugc",
+  "lang": "fr",
+  "type": "Page tarif",
+  "title": "Tarifs Vidéo & UGC",
+  "ref": "pricing:106"
+ },
+ {
+  "path": "/fr/tarifs/data-analytics-tracking",
+  "lang": "fr",
+  "type": "Page tarif",
+  "title": "Tarifs Data & Performance",
+  "ref": "pricing:107"
+ },
+ {
+  "path": "/fr/tarifs/agence-intelligence-artificielle",
+  "lang": "fr",
+  "type": "Page tarif",
+  "title": "Tarifs Solutions IA",
+  "ref": "pricing:108"
+ },
+ {
+  "path": "/fr/tarifs/agence-geo",
+  "lang": "fr",
+  "type": "Page tarif",
+  "title": "Tarifs Agence GEO (visibilité IA)",
+  "ref": "pricing:109"
+ },
+ {
+  "path": "/fr/tarifs/agence-google-ads",
+  "lang": "fr",
+  "type": "Page tarif",
+  "title": "Tarifs Agence Google Ads",
+  "ref": "pricing:110"
+ },
+ {
+  "path": "/fr/tarifs/agence-meta-ads",
+  "lang": "fr",
+  "type": "Page tarif",
+  "title": "Tarifs Agence Meta Ads",
+  "ref": "pricing:111"
+ },
+ {
+  "path": "/fr/tarifs/agence-shopify",
+  "lang": "fr",
+  "type": "Page tarif",
+  "title": "Tarifs Agence Shopify",
+  "ref": "pricing:112"
+ },
+ {
+  "path": "/fr/tarifs/branding-identite-visuelle",
+  "lang": "fr",
+  "type": "Page tarif",
+  "title": "Tarifs Branding & identité visuelle",
+  "ref": "pricing:113"
+ },
+ {
+  "path": "/fr/tarifs/agence-de-communication",
+  "lang": "fr",
+  "type": "Page tarif",
+  "title": "Tarifs Agence de communication",
+  "ref": "pricing:114"
+ },
+ {
+  "path": "/fr/tarifs/agence-e-commerce",
+  "lang": "fr",
+  "type": "Page tarif",
+  "title": "Tarifs Agence e-commerce",
+  "ref": "pricing:115"
+ },
+ {
+  "path": "/en",
+  "lang": "en",
+  "type": "Accueil",
+  "title": "Accueil",
+  "ref": "home"
+ },
+ {
+  "path": "/en/quote",
+  "lang": "en",
+  "type": "Page de conversion / hub",
+  "title": "quote",
+  "ref": "system:quote"
+ },
+ {
+  "path": "/en/services",
+  "lang": "en",
+  "type": "Page de conversion / hub",
+  "title": "services",
+  "ref": "system:services"
+ },
+ {
+  "path": "/en/cities",
+  "lang": "en",
+  "type": "Page de conversion / hub",
+  "title": "cities",
+  "ref": "system:cities"
+ },
+ {
+  "path": "/en/contact",
+  "lang": "en",
+  "type": "Page de conversion / hub",
+  "title": "Contact",
+  "ref": "pages:4"
+ },
+ {
+  "path": "/en/digital-strategy",
+  "lang": "en",
+  "type": "Service",
+  "title": "Digital strategy",
+  "ref": "services:101"
+ },
+ {
+  "path": "/en/communication-agency",
+  "lang": "en",
+  "type": "Service",
+  "title": "Communication agency",
+  "ref": "services:114"
+ },
+ {
+  "path": "/en/digital-advertising",
+  "lang": "en",
+  "type": "Service",
+  "title": "Acquisition & Ads",
+  "ref": "services:102"
+ },
+ {
+  "path": "/en/google-ads-agency",
+  "lang": "en",
+  "type": "Service",
+  "title": "Google Ads agency",
+  "ref": "services:110"
+ },
+ {
+  "path": "/en/meta-ads-agency",
+  "lang": "en",
+  "type": "Service",
+  "title": "Meta Ads agency",
+  "ref": "services:111"
+ },
+ {
+  "path": "/en/seo-agency",
+  "lang": "en",
+  "type": "Service",
+  "title": "SEO / GEO",
+  "ref": "services:103"
+ },
+ {
+  "path": "/en/geo-agency",
+  "lang": "en",
+  "type": "Service",
+  "title": "GEO agency (AI visibility)",
+  "ref": "services:109"
+ },
+ {
+  "path": "/en/social-media-management",
+  "lang": "en",
+  "type": "Service",
+  "title": "Social media & Content",
+  "ref": "services:104"
+ },
+ {
+  "path": "/en/website-design",
+  "lang": "en",
+  "type": "Service",
+  "title": "Websites & E-commerce",
+  "ref": "services:105"
+ },
+ {
+  "path": "/en/shopify-agency",
+  "lang": "en",
+  "type": "Service",
+  "title": "Shopify agency",
+  "ref": "services:112"
+ },
+ {
+  "path": "/en/ecommerce-agency",
+  "lang": "en",
+  "type": "Service",
+  "title": "E-commerce agency",
+  "ref": "services:115"
+ },
+ {
+  "path": "/en/video-production-ugc",
+  "lang": "en",
+  "type": "Service",
+  "title": "Video & UGC",
+  "ref": "services:106"
+ },
+ {
+  "path": "/en/branding-visual-identity",
+  "lang": "en",
+  "type": "Service",
+  "title": "Branding & visual identity",
+  "ref": "services:113"
+ },
+ {
+  "path": "/en/data-analytics-tracking",
+  "lang": "en",
+  "type": "Service",
+  "title": "Data & Performance",
+  "ref": "services:107"
+ },
+ {
+  "path": "/en/ai-agency",
+  "lang": "en",
+  "type": "Service",
+  "title": "AI solutions",
+  "ref": "services:108"
+ },
+ {
+  "path": "/en/marketing-agency-casablanca",
+  "lang": "en",
+  "type": "Ville",
+  "title": "Casablanca",
+  "ref": "cities:37"
+ },
+ {
+  "path": "/en/marketing-agency-rabat",
+  "lang": "en",
+  "type": "Ville",
+  "title": "Rabat",
+  "ref": "cities:38"
+ },
+ {
+  "path": "/en/marketing-agency-marrakech",
+  "lang": "en",
+  "type": "Ville",
+  "title": "Marrakech",
+  "ref": "cities:39"
+ },
+ {
+  "path": "/en/marketing-agency-tangier",
+  "lang": "en",
+  "type": "Ville",
+  "title": "Tangier",
+  "ref": "cities:40"
+ },
+ {
+  "path": "/en/marketing-agency-agadir",
+  "lang": "en",
+  "type": "Ville",
+  "title": "Agadir",
+  "ref": "cities:41"
+ },
+ {
+  "path": "/en/marketing-agency-dakhla",
+  "lang": "en",
+  "type": "Ville",
+  "title": "Dakhla",
+  "ref": "cities:42"
+ },
+ {
+  "path": "/en/communication-agency-rabat",
+  "lang": "en",
+  "type": "Page locale (service × ville)",
+  "title": "Communication agency in Rabat",
+  "ref": "local-services:25"
+ },
+ {
+  "path": "/en/communication-agency-marrakech",
+  "lang": "en",
+  "type": "Page locale (service × ville)",
+  "title": "Communication agency in Marrakech",
+  "ref": "local-services:24"
+ },
+ {
+  "path": "/en/communication-agency-agadir",
+  "lang": "en",
+  "type": "Page locale (service × ville)",
+  "title": "Communication agency in Agadir",
+  "ref": "local-services:23"
+ },
+ {
+  "path": "/en/web-development-marrakech",
+  "lang": "en",
+  "type": "Page locale (service × ville)",
+  "title": "Website design in Marrakech",
+  "ref": "local-services:22"
+ },
+ {
+  "path": "/en/web-development-rabat",
+  "lang": "en",
+  "type": "Page locale (service × ville)",
+  "title": "Website design in Rabat",
+  "ref": "local-services:21"
+ },
+ {
+  "path": "/en/seo-agency-rabat",
+  "lang": "en",
+  "type": "Page locale (service × ville)",
+  "title": "SEO agency in Rabat",
+  "ref": "local-services:20"
+ },
+ {
+  "path": "/en/seo-agency-tangier",
+  "lang": "en",
+  "type": "Page locale (service × ville)",
+  "title": "SEO agency in Tangier",
+  "ref": "local-services:19"
+ },
+ {
+  "path": "/en/web-development-casablanca",
+  "lang": "en",
+  "type": "Page locale (service × ville)",
+  "title": "Website design in Casablanca – Fast, search-ready, conversion-focused sites",
+  "ref": "local-services:18"
+ },
+ {
+  "path": "/en/google-ads-agency-casablanca",
+  "lang": "en",
+  "type": "Page locale (service × ville)",
+  "title": "Google Ads agency in Casablanca – Profitable campaigns and qualified leads",
+  "ref": "local-services:17"
+ },
+ {
+  "path": "/en/seo-agency-casablanca",
+  "lang": "en",
+  "type": "Page locale (service × ville)",
+  "title": "SEO agency in Casablanca – Organic search & GEO",
+  "ref": "local-services:16"
+ },
+ {
+  "path": "/en/communication-agency-casablanca",
+  "lang": "en",
+  "type": "Page locale (service × ville)",
+  "title": "Communication agency in Casablanca",
+  "ref": "local-services:15"
+ },
+ {
+  "path": "/en/pricing/digital-strategy",
+  "lang": "en",
+  "type": "Page tarif",
+  "title": "Tarifs Digital strategy",
+  "ref": "pricing:101"
+ },
+ {
+  "path": "/en/pricing/seo-agency",
+  "lang": "en",
+  "type": "Page tarif",
+  "title": "Tarifs SEO / GEO",
+  "ref": "pricing:103"
+ },
+ {
+  "path": "/en/pricing/social-media-management",
+  "lang": "en",
+  "type": "Page tarif",
+  "title": "Tarifs Social media & Content",
+  "ref": "pricing:104"
+ },
+ {
+  "path": "/en/pricing/website-design",
+  "lang": "en",
+  "type": "Page tarif",
+  "title": "Tarifs Websites & E-commerce",
+  "ref": "pricing:105"
+ },
+ {
+  "path": "/en/pricing/video-production-ugc",
+  "lang": "en",
+  "type": "Page tarif",
+  "title": "Tarifs Video & UGC",
+  "ref": "pricing:106"
+ },
+ {
+  "path": "/en/pricing/data-analytics-tracking",
+  "lang": "en",
+  "type": "Page tarif",
+  "title": "Tarifs Data & Performance",
+  "ref": "pricing:107"
+ },
+ {
+  "path": "/en/pricing/ai-agency",
+  "lang": "en",
+  "type": "Page tarif",
+  "title": "Tarifs AI solutions",
+  "ref": "pricing:108"
+ },
+ {
+  "path": "/en/pricing/geo-agency",
+  "lang": "en",
+  "type": "Page tarif",
+  "title": "Tarifs GEO agency (AI visibility)",
+  "ref": "pricing:109"
+ },
+ {
+  "path": "/en/pricing/google-ads-agency",
+  "lang": "en",
+  "type": "Page tarif",
+  "title": "Tarifs Google Ads agency",
+  "ref": "pricing:110"
+ },
+ {
+  "path": "/en/pricing/meta-ads-agency",
+  "lang": "en",
+  "type": "Page tarif",
+  "title": "Tarifs Meta Ads agency",
+  "ref": "pricing:111"
+ },
+ {
+  "path": "/en/pricing/shopify-agency",
+  "lang": "en",
+  "type": "Page tarif",
+  "title": "Tarifs Shopify agency",
+  "ref": "pricing:112"
+ },
+ {
+  "path": "/en/pricing/branding-visual-identity",
+  "lang": "en",
+  "type": "Page tarif",
+  "title": "Tarifs Branding & visual identity",
+  "ref": "pricing:113"
+ },
+ {
+  "path": "/en/pricing/communication-agency",
+  "lang": "en",
+  "type": "Page tarif",
+  "title": "Tarifs Communication agency",
+  "ref": "pricing:114"
+ },
+ {
+  "path": "/en/pricing/ecommerce-agency",
+  "lang": "en",
+  "type": "Page tarif",
+  "title": "Tarifs E-commerce agency",
+  "ref": "pricing:115"
+ },
+ {
+  "path": "/ar",
+  "lang": "ar",
+  "type": "Accueil",
+  "title": "Accueil",
+  "ref": "home"
+ },
+ {
+  "path": "/ar/طلب-عرض-سعر",
+  "lang": "ar",
+  "type": "Page de conversion / hub",
+  "title": "quote",
+  "ref": "system:quote"
+ },
+ {
+  "path": "/ar/خدمات",
+  "lang": "ar",
+  "type": "Page de conversion / hub",
+  "title": "services",
+  "ref": "system:services"
+ },
+ {
+  "path": "/ar/المدن",
+  "lang": "ar",
+  "type": "Page de conversion / hub",
+  "title": "cities",
+  "ref": "system:cities"
+ },
+ {
+  "path": "/ar/اتصل-بنا",
+  "lang": "ar",
+  "type": "Page de conversion / hub",
+  "title": "اتصل بنا",
+  "ref": "pages:4"
+ },
+ {
+  "path": "/ar/استراتيجية-رقمية",
+  "lang": "ar",
+  "type": "Service",
+  "title": "الاستراتيجية الرقمية",
+  "ref": "services:101"
+ },
+ {
+  "path": "/ar/وكالة-التواصل",
+  "lang": "ar",
+  "type": "Service",
+  "title": "وكالة التواصل",
+  "ref": "services:114"
+ },
+ {
+  "path": "/ar/الإعلان-الرقمي",
+  "lang": "ar",
+  "type": "Service",
+  "title": "الاستقطاب والإعلانات",
+  "ref": "services:102"
+ },
+ {
+  "path": "/ar/وكالة-إعلانات-جوجل",
+  "lang": "ar",
+  "type": "Service",
+  "title": "وكالة إعلانات Google",
+  "ref": "services:110"
+ },
+ {
+  "path": "/ar/وكالة-إعلانات-ميتا",
+  "lang": "ar",
+  "type": "Service",
+  "title": "وكالة إعلانات Meta",
+  "ref": "services:111"
+ },
+ {
+  "path": "/ar/وكالة-سيو",
+  "lang": "ar",
+  "type": "Service",
+  "title": "السيو والظهور في الذكاء الاصطناعي",
+  "ref": "services:103"
+ },
+ {
+  "path": "/ar/وكالة-الظهور-في-الذكاء-الاصطناعي",
+  "lang": "ar",
+  "type": "Service",
+  "title": "وكالة الظهور في الذكاء الاصطناعي",
+  "ref": "services:109"
+ },
+ {
+  "path": "/ar/إدارة-وسائل-التواصل",
+  "lang": "ar",
+  "type": "Service",
+  "title": "وسائل التواصل والمحتوى",
+  "ref": "services:104"
+ },
+ {
+  "path": "/ar/تصميم-المواقع",
+  "lang": "ar",
+  "type": "Service",
+  "title": "المواقع والتجارة الإلكترونية",
+  "ref": "services:105"
+ },
+ {
+  "path": "/ar/وكالة-شوبيفاي",
+  "lang": "ar",
+  "type": "Service",
+  "title": "وكالة شوبيفاي",
+  "ref": "services:112"
+ },
+ {
+  "path": "/ar/وكالة-التجارة-الإلكترونية",
+  "lang": "ar",
+  "type": "Service",
+  "title": "وكالة التجارة الإلكترونية",
+  "ref": "services:115"
+ },
+ {
+  "path": "/ar/إنتاج-الفيديو",
+  "lang": "ar",
+  "type": "Service",
+  "title": "الفيديو والمحتوى من المستخدمين",
+  "ref": "services:106"
+ },
+ {
+  "path": "/ar/الهوية-البصرية",
+  "lang": "ar",
+  "type": "Service",
+  "title": "الهوية البصرية",
+  "ref": "services:113"
+ },
+ {
+  "path": "/ar/تحليل-البيانات",
+  "lang": "ar",
+  "type": "Service",
+  "title": "البيانات والأداء",
+  "ref": "services:107"
+ },
+ {
+  "path": "/ar/وكالة-الذكاء-الاصطناعي",
+  "lang": "ar",
+  "type": "Service",
+  "title": "حلول الذكاء الاصطناعي",
+  "ref": "services:108"
+ },
+ {
+  "path": "/ar/وكالة-تسويق-الدار-البيضاء",
+  "lang": "ar",
+  "type": "Ville",
+  "title": "الدار البيضاء",
+  "ref": "cities:37"
+ },
+ {
+  "path": "/ar/وكالة-تسويق-الرباط",
+  "lang": "ar",
+  "type": "Ville",
+  "title": "الرباط",
+  "ref": "cities:38"
+ },
+ {
+  "path": "/ar/وكالة-تسويق-مراكش",
+  "lang": "ar",
+  "type": "Ville",
+  "title": "مراكش",
+  "ref": "cities:39"
+ },
+ {
+  "path": "/ar/وكالة-تسويق-طنجة",
+  "lang": "ar",
+  "type": "Ville",
+  "title": "طنجة",
+  "ref": "cities:40"
+ },
+ {
+  "path": "/ar/وكالة-تسويق-أكادير",
+  "lang": "ar",
+  "type": "Ville",
+  "title": "أكادير",
+  "ref": "cities:41"
+ },
+ {
+  "path": "/ar/وكالة-تسويق-الداخلة",
+  "lang": "ar",
+  "type": "Ville",
+  "title": "الداخلة",
+  "ref": "cities:42"
+ },
+ {
+  "path": "/ar/وكالة-التواصل-الرباط",
+  "lang": "ar",
+  "type": "Page locale (service × ville)",
+  "title": "وكالة تواصل في الرباط",
+  "ref": "local-services:25"
+ },
+ {
+  "path": "/ar/وكالة-التواصل-مراكش",
+  "lang": "ar",
+  "type": "Page locale (service × ville)",
+  "title": "وكالة تواصل في مراكش",
+  "ref": "local-services:24"
+ },
+ {
+  "path": "/ar/وكالة-التواصل-أكادير",
+  "lang": "ar",
+  "type": "Page locale (service × ville)",
+  "title": "وكالة تواصل في أكادير",
+  "ref": "local-services:23"
+ },
+ {
+  "path": "/ar/تصميم-المواقع-مراكش",
+  "lang": "ar",
+  "type": "Page locale (service × ville)",
+  "title": "تصميم المواقع الإلكترونية في مراكش",
+  "ref": "local-services:22"
+ },
+ {
+  "path": "/ar/تصميم-المواقع-الرباط",
+  "lang": "ar",
+  "type": "Page locale (service × ville)",
+  "title": "تصميم المواقع الإلكترونية في الرباط",
+  "ref": "local-services:21"
+ },
+ {
+  "path": "/ar/وكالة-سيو-الرباط",
+  "lang": "ar",
+  "type": "Page locale (service × ville)",
+  "title": "وكالة سيو في الرباط",
+  "ref": "local-services:20"
+ },
+ {
+  "path": "/ar/وكالة-سيو-طنجة",
+  "lang": "ar",
+  "type": "Page locale (service × ville)",
+  "title": "وكالة سيو في طنجة",
+  "ref": "local-services:19"
+ },
+ {
+  "path": "/ar/تصميم-المواقع-الدار-البيضاء",
+  "lang": "ar",
+  "type": "Page locale (service × ville)",
+  "title": "تصميم المواقع في الدار البيضاء – مواقع سريعة ومهيأة للبحث وموجهة للتحويل",
+  "ref": "local-services:18"
+ },
+ {
+  "path": "/ar/وكالة-إعلانات-جوجل-الدار-البيضاء",
+  "lang": "ar",
+  "type": "Page locale (service × ville)",
+  "title": "وكالة إعلانات Google في الدار البيضاء – حملات مربحة وعملاء مؤهلون",
+  "ref": "local-services:17"
+ },
+ {
+  "path": "/ar/وكالة-سيو-الدار-البيضاء",
+  "lang": "ar",
+  "type": "Page locale (service × ville)",
+  "title": "وكالة سيو في الدار البيضاء – تحسين محركات البحث والظهور في الذكاء الاصطناعي",
+  "ref": "local-services:16"
+ },
+ {
+  "path": "/ar/وكالة-التواصل-الدار-البيضاء",
+  "lang": "ar",
+  "type": "Page locale (service × ville)",
+  "title": "وكالة التواصل في الدار البيضاء",
+  "ref": "local-services:15"
+ },
+ {
+  "path": "/ar/الاسعار/استراتيجية-رقمية",
+  "lang": "ar",
+  "type": "Page tarif",
+  "title": "Tarifs الاستراتيجية الرقمية",
+  "ref": "pricing:101"
+ },
+ {
+  "path": "/ar/الاسعار/وكالة-سيو",
+  "lang": "ar",
+  "type": "Page tarif",
+  "title": "Tarifs السيو والظهور في الذكاء الاصطناعي",
+  "ref": "pricing:103"
+ },
+ {
+  "path": "/ar/الاسعار/إدارة-وسائل-التواصل",
+  "lang": "ar",
+  "type": "Page tarif",
+  "title": "Tarifs وسائل التواصل والمحتوى",
+  "ref": "pricing:104"
+ },
+ {
+  "path": "/ar/الاسعار/تصميم-المواقع",
+  "lang": "ar",
+  "type": "Page tarif",
+  "title": "Tarifs المواقع والتجارة الإلكترونية",
+  "ref": "pricing:105"
+ },
+ {
+  "path": "/ar/الاسعار/إنتاج-الفيديو",
+  "lang": "ar",
+  "type": "Page tarif",
+  "title": "Tarifs الفيديو والمحتوى من المستخدمين",
+  "ref": "pricing:106"
+ },
+ {
+  "path": "/ar/الاسعار/تحليل-البيانات",
+  "lang": "ar",
+  "type": "Page tarif",
+  "title": "Tarifs البيانات والأداء",
+  "ref": "pricing:107"
+ },
+ {
+  "path": "/ar/الاسعار/وكالة-الذكاء-الاصطناعي",
+  "lang": "ar",
+  "type": "Page tarif",
+  "title": "Tarifs حلول الذكاء الاصطناعي",
+  "ref": "pricing:108"
+ },
+ {
+  "path": "/ar/الاسعار/وكالة-الظهور-في-الذكاء-الاصطناعي",
+  "lang": "ar",
+  "type": "Page tarif",
+  "title": "Tarifs وكالة الظهور في الذكاء الاصطناعي",
+  "ref": "pricing:109"
+ },
+ {
+  "path": "/ar/الاسعار/وكالة-إعلانات-جوجل",
+  "lang": "ar",
+  "type": "Page tarif",
+  "title": "Tarifs وكالة إعلانات Google",
+  "ref": "pricing:110"
+ },
+ {
+  "path": "/ar/الاسعار/وكالة-إعلانات-ميتا",
+  "lang": "ar",
+  "type": "Page tarif",
+  "title": "Tarifs وكالة إعلانات Meta",
+  "ref": "pricing:111"
+ },
+ {
+  "path": "/ar/الاسعار/وكالة-شوبيفاي",
+  "lang": "ar",
+  "type": "Page tarif",
+  "title": "Tarifs وكالة شوبيفاي",
+  "ref": "pricing:112"
+ },
+ {
+  "path": "/ar/الاسعار/الهوية-البصرية",
+  "lang": "ar",
+  "type": "Page tarif",
+  "title": "Tarifs الهوية البصرية",
+  "ref": "pricing:113"
+ },
+ {
+  "path": "/ar/الاسعار/وكالة-التواصل",
+  "lang": "ar",
+  "type": "Page tarif",
+  "title": "Tarifs وكالة التواصل",
+  "ref": "pricing:114"
+ },
+ {
+  "path": "/ar/الاسعار/وكالة-التجارة-الإلكترونية",
+  "lang": "ar",
+  "type": "Page tarif",
+  "title": "Tarifs وكالة التجارة الإلكترونية",
+  "ref": "pricing:115"
+ }
+]

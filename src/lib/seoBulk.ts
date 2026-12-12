@@ -221,7 +221,13 @@ export const bulkEndpoints: Endpoint[] = [
     path: '/seo-bulk/run',
     method: 'post',
     handler: async (req: PayloadRequest) => {
-      const b = ((await req.json?.()) ?? {}) as Record<string, any>
+      if (!req.user) return Response.json({ error: 'Non authentifié' }, { status: 401 })
+      let b: Record<string, any> = {}
+      try {
+        b = ((await req.json?.()) ?? {}) as Record<string, any>
+      } catch {
+        return Response.json({ error: 'Requête invalide' }, { status: 400 })
+      }
       const action = b.action as BulkAction
       if (!BULK_ACTIONS[action]) return Response.json({ error: 'Action inconnue' }, { status: 400 })
       // Simulation et rapports : lecture (SEO, rédaction, analyste) ; application : responsable SEO ou admin

@@ -1,7 +1,7 @@
 {
  "summary": {
   "base": "http://localhost:3000",
-  "checkedAt": "2026-12-12T10:35:23.032Z",
+  "checkedAt": "2026-12-12T15:25:52.220Z",
   "pages": 447,
   "drafts": 219,
   "withIssues": 0,
@@ -1725,7 +1725,7 @@
    ],
    "h1": "Demander un devis",
    "title": "Demander un devis | Hooked Agency",
-   "description": "Décrivez votre projet de marketing digital : réponse sous 24h ouvrées avec une première recommandation.",
+   "description": "Décrivez votre projet de marketing digital en quelques lignes : réponse sous 24 h ouvrées avec une première recommandation, sans engagement.",
    "canonical": "http://localhost:3000/fr/devis",
    "robots": "noindex, follow",
    "hreflang": {
@@ -1749,8 +1749,8 @@
     "contenu court (114 mots)"
    ],
    "h1": "Get a quote",
-   "title": "Get a quote | Hooked Agency",
-   "description": "Describe your digital marketing project: reply within one business day with a first recommendation.",
+   "title": "Get a digital marketing quote | Hooked Agency",
+   "description": "Describe your digital marketing project in a few lines: we reply within one business day with a first recommendation, no commitment.",
    "canonical": "http://localhost:3000/en/quote",
    "robots": "noindex, follow",
    "hreflang": {
@@ -1774,7 +1774,7 @@
     "contenu court (103 mots)"
    ],
    "h1": "اطلب عرض سعر",
-   "title": "اطلب عرض سعر | Hooked Agency",
+   "title": "اطلب عرض سعر للتسويق الرقمي | Hooked Agency",
    "description": "صف مشروعك في التسويق الرقمي في بضعة أسطر: يرد عليك فريق Hooked Agency خلال يوم عمل بتوصية أولى تناسب أهدافك.",
    "canonical": "http://localhost:3000/ar/%D8%B7%D9%84%D8%A8-%D8%B9%D8%B1%D8%B6-%D8%B3%D8%B9%D8%B1",
    "robots": "noindex, follow",
@@ -1800,7 +1800,7 @@
    ],
    "h1": "Nos services de marketing digital",
    "title": "Services de marketing digital au Maroc | Hooked Agency",
-   "description": "SEO & GEO, Google Ads, Meta Ads, réseaux sociaux, sites web, branding et IA : toutes nos expertises.",
+   "description": "SEO & GEO, Google Ads, Meta Ads, réseaux sociaux, sites web, branding et IA : toutes les expertises de Hooked Agency, à Casablanca et partout au Maroc.",
    "canonical": "http://localhost:3000/fr/services",
    "robots": "noindex, follow",
    "hreflang": {
@@ -1825,7 +1825,7 @@
    ],
    "h1": "Our digital marketing services",
    "title": "Digital marketing services in Morocco | Hooked Agency",
-   "description": "SEO & GEO, Google Ads, Meta Ads, social media, websites, branding and AI: all our expertise.",
+   "description": "SEO & GEO, Google Ads, Meta Ads, social media, websites, branding and AI: every Hooked Agency service, from Casablanca across Morocco.",
    "canonical": "http://localhost:3000/en/services",
    "robots": "noindex, follow",
    "hreflang": {
@@ -1850,7 +1850,7 @@
    ],
    "h1": "خدماتنا في التسويق الرقمي",
    "title": "خدمات التسويق الرقمي في المغرب | Hooked Agency",
-   "description": "تحسين محركات البحث، إعلانات Google وMeta، وسائل التواصل، المواقع، الهوية والذكاء الاصطناعي.",
+   "description": "تحسين محركات البحث والظهور في الذكاء الاصطناعي، إعلانات Google وMeta، وسائل التواصل، المواقع، الهوية البصرية: كل خدمات Hooked Agency في المغرب.",
    "canonical": "http://localhost:3000/ar/%D8%AE%D8%AF%D9%85%D8%A7%D8%AA",
    "robots": "noindex, follow",
    "hreflang": {
@@ -1925,7 +1925,7 @@
    ],
    "h1": "مدننا في المغرب",
    "title": "وكالة تسويق رقمي في مدن المغرب | Hooked Agency",
-   "description": "من الدار البيضاء، نرافق الشركات في الرباط ومراكش وطنجة وأكادير وجميع أنحاء المغرب.",
+   "description": "من مقرها في الدار البيضاء، ترافق Hooked Agency الشركات في الرباط ومراكش وطنجة وأكادير والداخلة وجميع أنحاء المغرب.",
    "canonical": "http://localhost:3000/ar/%D8%A7%D9%84%D9%85%D8%AF%D9%86",
    "robots": "noindex, follow",
    "hreflang": {
@@ -2095,7 +2095,7 @@
    "status": 200,
    "issues": [],
    "warnings": [
-    "contenu court (84 mots)"
+    "contenu court (86 mots)"
    ],
    "h1": "Gestion du consentement",
    "title": "Gestion du consentement aux cookies | Hooked Agency",
@@ -2113,7 +2113,7 @@
     "WebPage",
     "BreadcrumbList"
    ],
-   "words": 84
+   "words": 86
   },
   {
    "path": "/en/consent-management",
@@ -2121,7 +2121,7 @@
    "status": 200,
    "issues": [],
    "warnings": [
-    "contenu court (78 mots)"
+    "contenu court (79 mots)"
    ],
    "h1": "Consent management",
    "title": "Cookie consent management | Hooked Agency",
@@ -2139,7 +2139,7 @@
     "WebPage",
     "BreadcrumbList"
    ],
-   "words": 78
+   "words": 79
   },
   {
    "path": "/ar/إدارة-الموافقة",
@@ -2147,7 +2147,7 @@
    "status": 200,
    "issues": [],
    "warnings": [
-    "contenu court (59 mots)"
+    "contenu court (60 mots)"
    ],
    "h1": "إدارة الموافقة",
    "title": "إدارة الموافقة على ملفات الارتباط | Hooked Agency",
@@ -2165,7 +2165,7 @@
     "WebPage",
     "BreadcrumbList"
    ],
-   "words": 59
+   "words": 60
   },
   {
    "path": "/fr/politique-cookies",
@@ -2173,7 +2173,7 @@
    "status": 200,
    "issues": [],
    "warnings": [
-    "contenu court (182 mots)"
+    "contenu court (183 mots)"
    ],
    "h1": "Politique cookies",
    "title": "Politique cookies | Hooked Agency",
@@ -2191,7 +2191,7 @@
     "WebPage",
     "BreadcrumbList"
    ],
-   "words": 182
+   "words": 183
   },
   {
    "path": "/en/cookie-policy",
@@ -2199,7 +2199,7 @@
    "status": 200,
    "issues": [],
    "warnings": [
-    "contenu court (150 mots)"
+    "contenu court (151 mots)"
    ],
    "h1": "Cookie policy",
    "title": "Cookie policy | Hooked Agency",
@@ -2217,7 +2217,7 @@
     "WebPage",
     "BreadcrumbList"
    ],
-   "words": 150
+   "words": 151
   },
   {
    "path": "/ar/سياسة-ملفات-الارتباط",
@@ -2225,7 +2225,7 @@
    "status": 200,
    "issues": [],
    "warnings": [
-    "contenu court (133 mots)"
+    "contenu court (135 mots)"
    ],
    "h1": "سياسة ملفات الارتباط",
    "title": "سياسة ملفات الارتباط | Hooked Agency",
@@ -2243,7 +2243,7 @@
     "WebPage",
     "BreadcrumbList"
    ],
-   "words": 133
+   "words": 135
   },
   {
    "path": "/fr/politique-de-confidentialite",
@@ -2267,7 +2267,7 @@
     "WebPage",
     "BreadcrumbList"
    ],
-   "words": 358
+   "words": 360
   },
   {
    "path": "/en/privacy-policy",
@@ -2291,7 +2291,7 @@
     "WebPage",
     "BreadcrumbList"
    ],
-   "words": 303
+   "words": 304
   },
   {
    "path": "/ar/سياسة-الخصوصية",
@@ -2299,7 +2299,7 @@
    "status": 200,
    "issues": [],
    "warnings": [
-    "contenu court (255 mots)"
+    "contenu court (256 mots)"
    ],
    "h1": "سياسة الخصوصية",
    "title": "سياسة الخصوصية (القانون 09-08) | Hooked Agency",
@@ -2317,7 +2317,7 @@
     "WebPage",
     "BreadcrumbList"
    ],
-   "words": 255
+   "words": 256
   },
   {
    "path": "/fr/mentions-legales",
@@ -2325,7 +2325,7 @@
    "status": 200,
    "issues": [],
    "warnings": [
-    "contenu court (235 mots)"
+    "contenu court (236 mots)"
    ],
    "h1": "Mentions légales",
    "title": "Mentions légales | Hooked Agency",
@@ -2343,7 +2343,7 @@
     "WebPage",
     "BreadcrumbList"
    ],
-   "words": 235
+   "words": 236
   },
   {
    "path": "/en/legal-notice",
@@ -2351,7 +2351,7 @@
    "status": 200,
    "issues": [],
    "warnings": [
-    "contenu court (203 mots)"
+    "contenu court (204 mots)"
    ],
    "h1": "Legal notice",
    "title": "Legal notice | Hooked Agency",
@@ -2369,7 +2369,7 @@
     "WebPage",
     "BreadcrumbList"
    ],
-   "words": 203
+   "words": 204
   },
   {
    "path": "/ar/الإشعار-القانوني",
@@ -2377,7 +2377,7 @@
    "status": 200,
    "issues": [],
    "warnings": [
-    "contenu court (172 mots)"
+    "contenu court (173 mots)"
    ],
    "h1": "الإشعار القانوني",
    "title": "الإشعار القانوني | Hooked Agency",
@@ -2395,7 +2395,7 @@
     "WebPage",
     "BreadcrumbList"
    ],
-   "words": 172
+   "words": 173
   },
   {
    "path": "/fr/contact",
@@ -5376,7 +5376,7 @@
     "contenu court (225 mots)"
    ],
    "h1": "UTM link builder",
-   "title": "UTM link builder | Hooked",
+   "title": "UTM link builder (free tool) | Hooked Agency",
    "description": "Create clean UTM links to track your campaigns in Google Analytics 4 and your CRM. Free Hooked Agency tool that runs in your browser.",
    "canonical": "http://localhost:3000/en/tools/utm-builder",
    "robots": "noindex, follow",
@@ -5403,7 +5403,7 @@
     "contenu court (183 mots)"
    ],
    "h1": "مولد روابط UTM",
-   "title": "مولد روابط UTM | Hooked",
+   "title": "مولد روابط UTM (أداة مجانية) | Hooked Agency",
    "description": "أنشئ روابط UTM نظيفة لتتبع حملاتك في Google Analytics 4 وفي CRM. أداة مجانية من Hooked Agency تعمل في متصفحك دون إرسال بياناتك.",
    "canonical": "http://localhost:3000/ar/%D8%A7%D8%AF%D9%88%D8%A7%D8%AA/%D9%85%D9%88%D9%84%D8%AF-%D8%B1%D9%88%D8%A7%D8%A8%D8%B7-utm",
    "robots": "noindex, follow",
@@ -5559,7 +5559,7 @@
     "contenu court (245 mots)"
    ],
    "h1": "مولد وسوم hreflang",
-   "title": "مولد وسوم hreflang | Hooked",
+   "title": "مولد وسوم hreflang (أداة مجانية) | Hooked Agency",
    "description": "أنشئ وسوم hreflang متبادلة لموقع متعدد اللغات (الفرنسية والعربية والإنجليزية) مع x-default. أداة مجانية من Hooked Agency تعمل في متصفحك دون إرسال بياناتك.",
    "canonical": "http://localhost:3000/ar/%D8%A7%D8%AF%D9%88%D8%A7%D8%AA/%D9%85%D9%88%D9%84%D8%AF-%D9%88%D8%B3%D9%88%D9%85-hreflang",
    "robots": "noindex, follow",
@@ -5798,7 +5798,7 @@
     "contenu court (202 mots)"
    ],
    "h1": "مولد رابط واتساب",
-   "title": "مولد رابط واتساب | Hooked",
+   "title": "مولد رابط واتساب (أداة مجانية) | Hooked Agency",
    "description": "أنشئ رابط wa.me برسالة جاهزة لموقعك وإعلاناتك وشبكاتك. أداة مجانية من Hooked Agency تعمل في متصفحك دون إرسال بياناتك.",
    "canonical": "http://localhost:3000/ar/%D8%A7%D8%AF%D9%88%D8%A7%D8%AA/%D9%85%D9%88%D9%84%D8%AF-%D8%B1%D8%A7%D8%A8%D8%B7-%D9%88%D8%A7%D8%AA%D8%B3%D8%A7%D8%A8",
    "robots": "noindex, follow",
@@ -5879,7 +5879,7 @@
     "contenu court (223 mots)"
    ],
    "h1": "حاسبة معدل التحويل",
-   "title": "حاسبة معدل التحويل | Hooked",
+   "title": "حاسبة معدل التحويل (أداة مجانية) | Hooked Agency",
    "description": "احسب معدل تحويل موقعك وأثر تحسينه على الطلبات أو المبيعات. أداة مجانية من Hooked Agency تعمل في متصفحك دون إرسال بياناتك.",
    "canonical": "http://localhost:3000/ar/%D8%A7%D8%AF%D9%88%D8%A7%D8%AA/%D8%AD%D8%A7%D8%B3%D8%A8%D8%A9-%D9%85%D8%B9%D8%AF%D9%84-%D8%A7%D9%84%D8%AA%D8%AD%D9%88%D9%8A%D9%84",
    "robots": "noindex, follow",
@@ -6001,7 +6001,7 @@
     "BreadcrumbList",
     "FAQPage"
    ],
-   "words": 364
+   "words": 405
   },
   {
    "path": "/en/tools/robots-txt-generator",
@@ -6026,16 +6026,14 @@
     "BreadcrumbList",
     "FAQPage"
    ],
-   "words": 319
+   "words": 356
   },
   {
    "path": "/ar/ادوات/مولد-robots-txt",
    "draft": false,
    "status": 200,
    "issues": [],
-   "warnings": [
-    "contenu court (286 mots)"
-   ],
+   "warnings": [],
    "h1": "مولد ملف robots.txt (محركات البحث والذكاء الاصطناعي)",
    "title": "مولد ملف robots.txt (محركات البحث والذكاء الاصطناعي) | Hooked",
    "description": "أنشئ ملف robots.txt يسمح أو يمنع محركات البحث وروبوتات مساعدي الذكاء الاصطناعي. أداة مجانية من Hooked Agency تعمل في متصفحك دون إرسال بياناتك.",
@@ -6053,7 +6051,7 @@
     "BreadcrumbList",
     "FAQPage"
    ],
-   "words": 286
+   "words": 323
   },
   {
    "path": "/fr/outils/generateur-llms-txt",
@@ -6116,7 +6114,7 @@
     "contenu court (221 mots)"
    ],
    "h1": "مولد ملف llms.txt",
-   "title": "مولد ملف llms.txt | Hooked",
+   "title": "مولد ملف llms.txt (أداة مجانية) | Hooked Agency",
    "description": "أنشئ ملف llms.txt يقدم شركتك وصفحاتك الأساسية لمساعدي الذكاء الاصطناعي. أداة مجانية من Hooked Agency تعمل في متصفحك دون إرسال بياناتك.",
    "canonical": "http://localhost:3000/ar/%D8%A7%D8%AF%D9%88%D8%A7%D8%AA/%D9%85%D9%88%D9%84%D8%AF-%D9%85%D9%84%D9%81-llms-txt",
    "robots": "noindex, follow",
@@ -6195,7 +6193,7 @@
     "contenu court (226 mots)"
    ],
    "h1": "حاسبة معدل التفاعل",
-   "title": "حاسبة معدل التفاعل | Hooked",
+   "title": "حاسبة معدل التفاعل (أداة مجانية) | Hooked Agency",
    "description": "احسب معدل التفاعل لمنشوراتك على إنستغرام وفيسبوك وTikTok وLinkedIn. أداة مجانية من Hooked Agency تعمل في متصفحك دون إرسال بياناتك.",
    "canonical": "http://localhost:3000/ar/%D8%A7%D8%AF%D9%88%D8%A7%D8%AA/%D8%AD%D8%A7%D8%B3%D8%A8%D8%A9-%D9%85%D8%B9%D8%AF%D9%84-%D8%A7%D9%84%D8%AA%D9%81%D8%A7%D8%B9%D9%84",
    "robots": "noindex, follow",
@@ -6299,9 +6297,11 @@
    "draft": false,
    "status": 200,
    "issues": [],
-   "warnings": [],
+   "warnings": [
+    "title long (107)"
+   ],
    "h1": "Auto-diagnostic GEO : votre entreprise est-elle prête pour les moteurs IA ?",
-   "title": "Auto-diagnostic GEO | Hooked",
+   "title": "Auto-diagnostic GEO : votre entreprise est-elle prête pour les moteurs IA ? (outil gratuit) | Hooked Agency",
    "description": "Évaluez en 2 minutes votre préparation à la visibilité dans ChatGPT, Gemini, Perplexity et Copilot. Outil gratuit Hooked Agency, calcul dans votre navigateur.",
    "canonical": "http://localhost:3000/fr/outils/audit-geo-checklist",
    "robots": "noindex, follow",
@@ -7845,7 +7845,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 966
+   "words": 977
   },
   {
    "path": "/fr/agence-referencement-local",
@@ -7995,7 +7995,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 847
+   "words": 872
   },
   {
    "path": "/fr/agence-tiktok-ads",
@@ -8045,7 +8045,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 824
+   "words": 835
   },
   {
    "path": "/fr/agence-publicite-tanger",
@@ -8810,7 +8810,7 @@
     "BreadcrumbList",
     "FAQPage"
    ],
-   "words": 842
+   "words": 840
   },
   {
    "path": "/fr/blog/site-web-immobilier-agences-promoteurs",
@@ -8985,7 +8985,7 @@
     "BreadcrumbList",
     "FAQPage"
    ],
-   "words": 856
+   "words": 854
   },
   {
    "path": "/fr/blog/verifier-backlinks-methode",
@@ -9285,7 +9285,7 @@
     "BreadcrumbList",
     "FAQPage"
    ],
-   "words": 728
+   "words": 726
   },
   {
    "path": "/en/choose-b2b-lead-generation-agency",
@@ -9655,7 +9655,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 824
+   "words": 831
   },
   {
    "path": "/en/local-seo-agency",
@@ -9805,7 +9805,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 775
+   "words": 800
   },
   {
    "path": "/en/tiktok-ads-agency",
@@ -9855,7 +9855,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 733
+   "words": 740
   },
   {
    "path": "/en/advertising-agency-tangier",
@@ -10620,7 +10620,7 @@
     "BreadcrumbList",
     "FAQPage"
    ],
-   "words": 743
+   "words": 741
   },
   {
    "path": "/en/blog/real-estate-website-design-guide",
@@ -10795,7 +10795,7 @@
     "BreadcrumbList",
     "FAQPage"
    ],
-   "words": 678
+   "words": 676
   },
   {
    "path": "/en/blog/how-to-check-backlinks",
@@ -11095,7 +11095,7 @@
     "BreadcrumbList",
     "FAQPage"
    ],
-   "words": 621
+   "words": 619
   },
   {
    "path": "/ar/اختيار-وكالة-توليد-العملاء-b2b",
@@ -11465,7 +11465,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 736
+   "words": 743
   },
   {
    "path": "/ar/وكالة-السيو-المحلي",
@@ -11615,7 +11615,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 696
+   "words": 715
   },
   {
    "path": "/ar/وكالة-إعلانات-تيك-توك",
@@ -11665,7 +11665,7 @@
     "Service",
     "FAQPage"
    ],
-   "words": 647
+   "words": 654
   },
   {
    "path": "/ar/وكالة-اشهار-طنجة",
@@ -12430,7 +12430,7 @@
     "BreadcrumbList",
     "FAQPage"
    ],
-   "words": 641
+   "words": 638
   },
   {
    "path": "/ar/blog/موقع-الكتروني-عقاري",
@@ -12605,7 +12605,7 @@
     "BreadcrumbList",
     "FAQPage"
    ],
-   "words": 621
+   "words": 618
   },
   {
    "path": "/ar/blog/التحقق-من-الروابط-الخلفية",
@@ -12905,7 +12905,7 @@
     "BreadcrumbList",
     "FAQPage"
    ],
-   "words": 563
+   "words": 560
   }
  ]
 }

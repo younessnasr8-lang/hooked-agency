@@ -1,3 +1,4 @@
+import { neutralizeFormula } from '../lib/security/core'
 import type { CollectionConfig, PayloadRequest } from 'payload'
 import { hasRole, type Role } from '../access/roles'
 import { parseKeywordFile, type KeywordSource } from '../lib/keywords/parse'
@@ -302,7 +303,7 @@ export const Keywords: CollectionConfig = {
           'dataStatus',
           'priority',
         ] as const
-        const esc = (v: unknown) => `"${String(v ?? '').replace(/"/g, '""')}"`
+        const esc = (v: unknown) => `"${String(neutralizeFormula(String(v ?? ''))).replace(/"/g, '""')}"`
         const csv = [
           cols.join(','),
           ...rows.map((r) => cols.map((c) => esc((r as Record<string, unknown>)[c])).join(',')),

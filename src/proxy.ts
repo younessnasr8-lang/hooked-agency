@@ -1,13 +1,36 @@
 import { NextResponse, type NextRequest } from 'next/server'
+import { TFA_COOKIE, clientIp, tfaRequiredFor, verifyPayloadToken, verifyTfa } from './lib/security/core'
 
 /**
- * Administration Hooked OS en français par défaut : si aucune langue n'a été choisie (cookie `payload-lng` absent),
- * on pose `fr` au lieu de suivre la langue du navigateur. Le choix fait ensuite dans « Compte » est conservé.
- * Ne concerne que /admin : aucune redirection, et rien sur le site public (pas de détection de langue des visiteurs).
+ * Proxy (runtime Node) — trois rôles :
+ * 1. Double authentification obligatoire pour les comptes administrateurs (et pour tout compte qui l'a activée) :
+ *    tant que le second facteur n'est pas validé pour la session en cours, /admin redirige vers /securite/2fa,
+ *    l'API et l'aperçu des brouillons répondent 401. Le cookie « hooked-2fa » est signé et lié à l'identifiant de
+ *    session Payload (sid) : il ne sert à rien après une déconnexion, une révocation ou sur un autre compte.
+ * 2. Liste d'adresses IP autorisées pour l'administration (ADMIN_ALLOWED_IPS, facultatif).
+ * 3. Administration en français par défaut (cookie `payload-lng`), sans redirection ni effet sur le site public.
  */
-export function proxy(req: NextRequest) {
+const API_OPEN_BEFORE_2FA = [
+  /^\/api\/users\/(login|logout|forgot-password|reset-password|refresh-token)$/,
+  /^\/api\/security\/2fa\/(status|setup|verify|recovery)$/,
+  /^\/api\/security\/csp-report$/,
+]
+const ADMIN_OPEN = [/^\/admin\/(login|logout|forgot|reset)(\/|$)/]
+
+function tokenOf(req: NextRequest): string | undefined {
+  const auth = req.headers.get('authorization') || ''
+  const m = auth.match(/^(?:JWT|Bearer)\s+(.+)$/i)
+  return m?.[1] || req.cookies.get('payload-token')?.value
+}
+
+function adminIpAllowed(req: NextRequest): boolean {
+  const list = (process.env.ADMIN_ALLOWED_IPS || '').split(',').map((x) => x.trim()).filter(Boolean)
+  if (!list.length) return true
+  return list.includes(clientIp((n) => req.headers.get(n)))
+}
+
+function withAdminLanguage(req: NextRequest): NextResponse {
   if (req.cookies.get('payload-lng')) return NextResponse.next()
-  // La requête transmise porte déjà la langue (premier affichage en français), la réponse la mémorise.
   const headers = new Headers(req.headers)
   headers.set('cookie', [req.headers.get('cookie'), 'payload-lng=fr'].filter(Boolean).join('; '))
   const res = NextResponse.next({ request: { headers } })
@@ -15,4 +38,44 @@ export function proxy(req: NextRequest) {
   return res
 }
 
-export const config = { matcher: ['/admin', '/admin/:path*'] }
+export function proxy(req: NextRequest) {
+  const path = req.nextUrl.pathname
+  const isAdmin = path === '/admin' || path.startsWith('/admin/')
+  const isApi = path.startsWith('/api/')
+
+  if ((isAdmin || path === '/api/users/login') && !adminIpAllowed(req))
+    return new NextResponse('Accès à l\'administration non autorisé depuis cette adresse.', { status: 403, headers: { 'cache-control': 'no-store' } })
+
+  // Taille des requêtes API (refus propre 413 avant tout traitement) : médias 16 Mo, imports 8 Mo, le reste 2 Mo.
+  if (isApi && req.method !== 'GET' && req.method !== 'HEAD') {
+    const len = Number(req.headers.get('content-length') || 0)
+    const max = path.startsWith('/api/media') ? 16 * 1024 * 1024 : /\/(import|content\/import)$/.test(path) ? 8 * 1024 * 1024 : 2 * 1024 * 1024
+    if (len > max) return NextResponse.json({ error: `Requête trop volumineuse (${Math.round(max / 1024 / 1024)} Mo maximum).` }, { status: 413 })
+  }
+
+  const claims = verifyPayloadToken(tokenOf(req))
+  if (claims && (claims.collection ?? 'users') === 'users' && tfaRequiredFor(claims)) {
+    const ok = verifyTfa(req.cookies.get(TFA_COOKIE)?.value, claims.id, claims.sid ?? '')
+    if (!ok) {
+      if (isApi && !API_OPEN_BEFORE_2FA.some((r) => r.test(path)))
+        return NextResponse.json({ error: 'Double authentification requise (2FA).' }, { status: 401, headers: { 'cache-control': 'no-store' } })
+      if (isAdmin && !ADMIN_OPEN.some((r) => r.test(path))) {
+        const url = req.nextUrl.clone()
+        url.pathname = '/securite/2fa'
+        url.search = `?next=${encodeURIComponent(path.startsWith('/admin') ? path : '/admin')}`
+        return NextResponse.redirect(url)
+      }
+      if (path.startsWith('/preview'))
+        return new NextResponse('Double authentification requise.', { status: 401, headers: { 'cache-control': 'no-store' } })
+    }
+  }
+  if (isAdmin) {
+    const res = withAdminLanguage(req)
+    res.headers.set('x-robots-tag', 'noindex, nofollow')
+    res.headers.set('cache-control', 'no-store')
+    return res
+  }
+  return NextResponse.next()
+}
+
+export const config = { matcher: ['/admin', '/admin/:path*', '/api/:path*', '/preview', '/preview/:path*'] }

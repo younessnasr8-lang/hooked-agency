@@ -1,17 +1,11 @@
 import { expect, test } from '@playwright/test'
+import { apiLogin, uiLogin } from './helpers/auth'
 
 /** CRM : score automatique, historique d'étapes, horodatages, reporting (conversion, CPL), panneau pipeline. */
 test('CRM : pipeline, score, historique, reporting', async ({ page, request }) => {
   test.setTimeout(240_000)
   const h = { origin: 'http://localhost:3000' }
-  expect(
-    (
-      await request.post('/api/users/login', {
-        data: { email: 'qa@hooked.local', password: 'QaTest-2026!x' },
-        headers: h,
-      })
-    ).ok(),
-  ).toBeTruthy()
+  await apiLogin(request)
   const leads = await (
     await request.get('/api/leads?where[email][equals]=e2e@example.com&limit=1&depth=0', {
       headers: h,
@@ -49,10 +43,7 @@ test('CRM : pipeline, score, historique, reporting', async ({ page, request }) =
     expect(rep.cpl).toBeGreaterThan(0)
     expect(rep.byStage.qualified).toBeGreaterThanOrEqual(1)
     // Panneau CRM dans l'admin
-    await page.goto('/admin/login')
-    await page.fill('input[name=email]', 'qa@hooked.local')
-    await page.fill('input[name=password]', 'QaTest-2026!x')
-    await page.click('button[type=submit]')
+    await uiLogin(page)
     await page.waitForURL(/\/admin(?!\/login)/)
     await page.goto('/admin/collections/leads')
     await expect(page.getByText('CRM — pipeline et indicateurs')).toBeVisible({ timeout: 120_000 })

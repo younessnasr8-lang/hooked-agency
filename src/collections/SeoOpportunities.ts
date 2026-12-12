@@ -1,3 +1,4 @@
+import { neutralizeFormula } from '../lib/security/core'
 import type { CollectionConfig, PayloadRequest } from 'payload'
 import { hasRole, type Role } from '../access/roles'
 import { syncOpportunities } from '../lib/keywords/opportunities'
@@ -428,7 +429,7 @@ export const SeoOpportunities: CollectionConfig = {
           'internalLinks',
           'cannibalisation',
         ] as const
-        const esc = (v: unknown) => `"${String(v ?? '').replace(/"/g, '""')}"`
+        const esc = (v: unknown) => `"${String(neutralizeFormula(String(v ?? ''))).replace(/"/g, '""')}"`
         const val = (d: Record<string, unknown>, c: string) => {
           const v = d[c]
           if (c === 'outline')

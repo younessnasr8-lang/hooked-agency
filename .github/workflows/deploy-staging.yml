@@ -19,6 +19,9 @@ concurrency:
   group: deploy-staging
   cancel-in-progress: false
 
+permissions:
+  contents: read
+
 jobs:
   deploy:
     if: vars.DEPLOY_ENABLED == 'true'

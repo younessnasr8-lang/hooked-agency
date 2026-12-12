@@ -11,11 +11,30 @@ const OUT = 'reports/audit/captures'
 fs.mkdirSync(OUT, { recursive: true })
 const b = await chromium.launch()
 const ctx = await b.newContext({ viewport: { width: 1440, height: 900 }, locale: 'fr-FR' })
-const login = await ctx.request.post(`${B}/api/users/login`, {
-  data: { email: 'qa@hooked.local', password: 'QaTest-2026!x' },
-  headers: { origin: B },
-})
+const sec = Object.fromEntries(
+  (fs.existsSync('.secrets/local-accounts.env') ? fs.readFileSync('.secrets/local-accounts.env', 'utf8') : '').split('\n').map((l) => l.match(/^([A-Z0-9_]+)=(.*)$/)).filter(Boolean).map((m) => [m[1], m[2]]),
+)
+const QA_EMAIL = process.env.QA_EMAIL || sec.QA_EMAIL
+const QA_PASSWORD = process.env.QA_PASSWORD || sec.QA_PASSWORD
+const QA_TOTP = process.env.QA_TOTP_SECRET || sec.QA_TOTP_SECRET
+const login = await ctx.request.post(`${B}/api/users/login`, { data: { email: QA_EMAIL, password: QA_PASSWORD }, headers: { origin: B } })
 if (!login.ok()) throw new Error('login')
+if (QA_TOTP) {
+  const { createHmac } = await import('node:crypto')
+  const code = (() => {
+    const a = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567'
+    let bits = ''
+    for (const c of QA_TOTP) bits += a.indexOf(c).toString(2).padStart(5, '0')
+    const key = Buffer.from(bits.match(/.{8}/g).map((b) => parseInt(b, 2)))
+    const ctr = Buffer.alloc(8)
+    ctr.writeBigUInt64BE(BigInt(Math.floor(Date.now() / 30000)))
+    const h = createHmac('sha1', key).update(ctr).digest()
+    const o = h[h.length - 1] & 0xf
+    return String((h.readUInt32BE(o) & 0x7fffffff) % 1e6).padStart(6, '0')
+  })()
+  const v = await ctx.request.post(`${B}/api/security/2fa/verify`, { data: { code }, headers: { origin: B } })
+  if (!v.ok()) throw new Error('2FA refusée (code déjà utilisé ? relancer dans 30 s)')
+}
 const api = async (p) => (await ctx.request.get(`${B}/api${p}`, { headers: { origin: B } })).json()
 const first = async (col, q = '') => (await api(`/${col}?limit=1&depth=0${q}`)).docs?.[0]?.id
 const page = await ctx.newPage()

@@ -102,6 +102,7 @@ export interface Config {
     glossary: Glossary;
     'translation-memory': TranslationMemory;
     'automation-logs': AutomationLog;
+    'security-events': SecurityEvent;
     'payload-kv': PayloadKv;
     'payload-jobs': PayloadJob;
     'payload-locked-documents': PayloadLockedDocument;
@@ -146,6 +147,7 @@ export interface Config {
     glossary: GlossarySelect<false> | GlossarySelect<true>;
     'translation-memory': TranslationMemorySelect<false> | TranslationMemorySelect<true>;
     'automation-logs': AutomationLogsSelect<false> | AutomationLogsSelect<true>;
+    'security-events': SecurityEventsSelect<false> | SecurityEventsSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-jobs': PayloadJobsSelect<false> | PayloadJobsSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
@@ -605,6 +607,10 @@ export interface Page {
    * Dernier auteur (renseigné automatiquement, visible dans l’historique des versions).
    */
   updatedBy?: (number | null) | User;
+  /**
+   * Posée automatiquement quand la relecture de cette langue passe à « Validé ». Sert de date de mise à jour (données structurées).
+   */
+  contentReviewedAt?: string | null;
   updatedAt: string;
   createdAt: string;
   _status?: ('draft' | 'published') | null;
@@ -723,6 +729,11 @@ export interface Service {
         }[]
       | null;
     rangesValidated?: boolean | null;
+    /**
+     * Ajoute noindex à la page /tarifs/… (3 langues) et la retire du sitemap. À décider page par page (voir AUDIT-CRO.xlsx).
+     */
+    pageNoindex?: boolean | null;
+    pageNoindexReason?: string | null;
   };
   /**
    * Laisser vide si aucune fourchette validée.
@@ -765,6 +776,10 @@ export interface Service {
    * Dernier auteur (renseigné automatiquement, visible dans l’historique des versions).
    */
   updatedBy?: (number | null) | User;
+  /**
+   * Posée automatiquement quand la relecture de cette langue passe à « Validé ». Sert de date de mise à jour (données structurées).
+   */
+  contentReviewedAt?: string | null;
   updatedAt: string;
   createdAt: string;
   _status?: ('draft' | 'published') | null;
@@ -815,6 +830,10 @@ export interface ServiceCategory {
    * Dernier auteur (renseigné automatiquement, visible dans l’historique des versions).
    */
   updatedBy?: (number | null) | User;
+  /**
+   * Posée automatiquement quand la relecture de cette langue passe à « Validé ». Sert de date de mise à jour (données structurées).
+   */
+  contentReviewedAt?: string | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -826,6 +845,22 @@ export interface User {
   id: number;
   name?: string | null;
   roles?: ('super-admin' | 'admin' | 'seo' | 'editor' | 'translator' | 'sales' | 'analyst')[] | null;
+  /**
+   * Activée depuis l'écran de double authentification. Réinitialisation : Security Center (super-admin).
+   */
+  twoFactorEnabled?: boolean | null;
+  twoFactorSecret?: string | null;
+  twoFactorPending?: string | null;
+  twoFactorRecovery?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  twoFactorLastStep?: number | null;
   jobTitle?: string | null;
   bio?: string | null;
   linkedin?: string | null;
@@ -1023,6 +1058,10 @@ export interface City {
    * Dernier auteur (renseigné automatiquement, visible dans l’historique des versions).
    */
   updatedBy?: (number | null) | User;
+  /**
+   * Posée automatiquement quand la relecture de cette langue passe à « Validé ». Sert de date de mise à jour (données structurées).
+   */
+  contentReviewedAt?: string | null;
   updatedAt: string;
   createdAt: string;
   _status?: ('draft' | 'published') | null;
@@ -1108,6 +1147,10 @@ export interface Sector {
    * Dernier auteur (renseigné automatiquement, visible dans l’historique des versions).
    */
   updatedBy?: (number | null) | User;
+  /**
+   * Posée automatiquement quand la relecture de cette langue passe à « Validé ». Sert de date de mise à jour (données structurées).
+   */
+  contentReviewedAt?: string | null;
   updatedAt: string;
   createdAt: string;
   _status?: ('draft' | 'published') | null;
@@ -1208,6 +1251,10 @@ export interface LocalService {
    * Dernier auteur (renseigné automatiquement, visible dans l’historique des versions).
    */
   updatedBy?: (number | null) | User;
+  /**
+   * Posée automatiquement quand la relecture de cette langue passe à « Validé ». Sert de date de mise à jour (données structurées).
+   */
+  contentReviewedAt?: string | null;
   updatedAt: string;
   createdAt: string;
   _status?: ('draft' | 'published') | null;
@@ -1297,6 +1344,10 @@ export interface Post {
    * Dernier auteur (renseigné automatiquement, visible dans l’historique des versions).
    */
   updatedBy?: (number | null) | User;
+  /**
+   * Posée automatiquement quand la relecture de cette langue passe à « Validé ». Sert de date de mise à jour (données structurées).
+   */
+  contentReviewedAt?: string | null;
   updatedAt: string;
   createdAt: string;
   _status?: ('draft' | 'published') | null;
@@ -1311,7 +1362,16 @@ export interface Expert {
    * Prénom uniquement (consigne de la direction).
    */
   name: string;
+  /**
+   * En production, le profil n'apparaît que si l'accord écrit est aussi confirmé.
+   */
   published?: boolean | null;
+  /**
+   * Prénom, fonction, photo et bio : accord écrit reçu et conservé (loi 09-08).
+   */
+  consentConfirmed?: boolean | null;
+  consentDate?: string | null;
+  consentProof?: string | null;
   jobTitle: string;
   photo?: (number | null) | Media;
   bio?: string | null;
@@ -1527,6 +1587,10 @@ export interface Faq {
    * Dernier auteur (renseigné automatiquement, visible dans l’historique des versions).
    */
   updatedBy?: (number | null) | User;
+  /**
+   * Posée automatiquement quand la relecture de cette langue passe à « Validé ». Sert de date de mise à jour (données structurées).
+   */
+  contentReviewedAt?: string | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -2011,6 +2075,10 @@ export interface CaseStudy {
    * Dernier auteur (renseigné automatiquement, visible dans l’historique des versions).
    */
   updatedBy?: (number | null) | User;
+  /**
+   * Posée automatiquement quand la relecture de cette langue passe à « Validé ». Sert de date de mise à jour (données structurées).
+   */
+  contentReviewedAt?: string | null;
   updatedAt: string;
   createdAt: string;
   _status?: ('draft' | 'published') | null;
@@ -2427,6 +2495,59 @@ export interface AutomationLog {
   createdAt: string;
 }
 /**
+ * Journal en ajout seul : aucune modification ni suppression possible depuis l'administration.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "security-events".
+ */
+export interface SecurityEvent {
+  id: number;
+  type:
+    | 'login-success'
+    | 'login-failed'
+    | 'login-locked'
+    | 'login-rate-limited'
+    | 'logout'
+    | '2fa-enrolled'
+    | '2fa-success'
+    | '2fa-failed'
+    | '2fa-recovery-used'
+    | '2fa-reset'
+    | 'session-revoked'
+    | 'role-changed'
+    | 'user-created'
+    | 'user-deleted'
+    | 'password-changed'
+    | 'settings-changed'
+    | 'redirect-changed'
+    | 'export'
+    | 'lead-viewed'
+    | 'lead-changed'
+    | 'bulk-publish'
+    | 'external-links'
+    | 'csp-report'
+    | 'scan'
+    | 'incident'
+    | 'alert';
+  severity?: ('info' | 'warning' | 'critical') | null;
+  summary?: string | null;
+  user?: (number | null) | User;
+  email?: string | null;
+  ip?: string | null;
+  userAgent?: string | null;
+  details?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
@@ -2692,6 +2813,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'automation-logs';
         value: number | AutomationLog;
+      } | null)
+    | ({
+        relationTo: 'security-events';
+        value: number | SecurityEvent;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -3057,6 +3182,7 @@ export interface PagesSelect<T extends boolean = true> {
   schemaType?: T;
   breadcrumbParent?: T;
   updatedBy?: T;
+  contentReviewedAt?: T;
   updatedAt?: T;
   createdAt?: T;
   _status?: T;
@@ -3319,6 +3445,7 @@ export interface FaqsSelect<T extends boolean = true> {
   city?: T;
   sector?: T;
   updatedBy?: T;
+  contentReviewedAt?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -3435,6 +3562,8 @@ export interface ServicesSelect<T extends boolean = true> {
               id?: T;
             };
         rangesValidated?: T;
+        pageNoindex?: T;
+        pageNoindexReason?: T;
       };
   pricingNote?: T;
   faqs?:
@@ -3469,6 +3598,7 @@ export interface ServicesSelect<T extends boolean = true> {
         ogImage?: T;
       };
   updatedBy?: T;
+  contentReviewedAt?: T;
   updatedAt?: T;
   createdAt?: T;
   _status?: T;
@@ -3485,6 +3615,7 @@ export interface ServiceCategoriesSelect<T extends boolean = true> {
   showInMenu?: T;
   icon?: T;
   updatedBy?: T;
+  contentReviewedAt?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -3541,6 +3672,7 @@ export interface CitiesSelect<T extends boolean = true> {
         ogImage?: T;
       };
   updatedBy?: T;
+  contentReviewedAt?: T;
   updatedAt?: T;
   createdAt?: T;
   _status?: T;
@@ -3587,6 +3719,7 @@ export interface SectorsSelect<T extends boolean = true> {
         ogImage?: T;
       };
   updatedBy?: T;
+  contentReviewedAt?: T;
   updatedAt?: T;
   createdAt?: T;
   _status?: T;
@@ -3649,6 +3782,7 @@ export interface LocalServicesSelect<T extends boolean = true> {
       };
   editorialBrief?: T;
   updatedBy?: T;
+  contentReviewedAt?: T;
   updatedAt?: T;
   createdAt?: T;
   _status?: T;
@@ -3688,6 +3822,7 @@ export interface CaseStudiesSelect<T extends boolean = true> {
         ogImage?: T;
       };
   updatedBy?: T;
+  contentReviewedAt?: T;
   updatedAt?: T;
   createdAt?: T;
   _status?: T;
@@ -3732,6 +3867,9 @@ export interface TestimonialsSelect<T extends boolean = true> {
 export interface ExpertsSelect<T extends boolean = true> {
   name?: T;
   published?: T;
+  consentConfirmed?: T;
+  consentDate?: T;
+  consentProof?: T;
   jobTitle?: T;
   photo?: T;
   bio?: T;
@@ -3802,6 +3940,7 @@ export interface PostsSelect<T extends boolean = true> {
         ogImage?: T;
       };
   updatedBy?: T;
+  contentReviewedAt?: T;
   updatedAt?: T;
   createdAt?: T;
   _status?: T;
@@ -4267,6 +4406,11 @@ export interface RedirectsSelect<T extends boolean = true> {
 export interface UsersSelect<T extends boolean = true> {
   name?: T;
   roles?: T;
+  twoFactorEnabled?: T;
+  twoFactorSecret?: T;
+  twoFactorPending?: T;
+  twoFactorRecovery?: T;
+  twoFactorLastStep?: T;
   jobTitle?: T;
   bio?: T;
   linkedin?: T;
@@ -4332,6 +4476,22 @@ export interface AutomationLogsSelect<T extends boolean = true> {
   counts?: T;
   details?: T;
   errors?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "security-events_select".
+ */
+export interface SecurityEventsSelect<T extends boolean = true> {
+  type?: T;
+  severity?: T;
+  summary?: T;
+  user?: T;
+  email?: T;
+  ip?: T;
+  userAgent?: T;
+  details?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -4537,19 +4697,22 @@ export interface SiteSetting {
     maxTitleLength?: number | null;
   };
   /**
-   * Les robots non cochés reçoivent « Disallow: / ». Les robots de recherche (OAI-SearchBot, PerplexityBot, Claude-SearchBot) conditionnent les citations dans les réponses IA.
+   * Les robots non cochés reçoivent « Disallow: / ». Recherche et récupération à la demande conditionnent les citations dans ChatGPT, Claude et Perplexity ; l'entraînement n'apporte aucune citation. Google Search et Bing ne dépendent pas de cette liste.
    */
   allowedAiBots?:
     | (
         | 'OAI-SearchBot'
-        | 'ChatGPT-User'
-        | 'GPTBot'
-        | 'PerplexityBot'
-        | 'Google-Extended'
-        | 'ClaudeBot'
         | 'Claude-SearchBot'
+        | 'PerplexityBot'
+        | 'ChatGPT-User'
+        | 'Claude-User'
+        | 'Perplexity-User'
+        | 'GPTBot'
+        | 'ClaudeBot'
+        | 'Google-Extended'
         | 'Applebot-Extended'
         | 'CCBot'
+        | 'Meta-ExternalAgent'
       )[]
     | null;
   llmsIntro?: string | null;

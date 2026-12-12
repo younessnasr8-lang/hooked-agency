@@ -1,0 +1,114 @@
+[
+ {
+  "key": "ads-budget",
+  "category": "ads",
+  "service": "agence-google-ads",
+  "title": "Calculateur de budget Google Ads",
+  "slug": "calculateur-budget-google-ads"
+ },
+ {
+  "key": "roas",
+  "category": "ads",
+  "service": "publicite-digitale",
+  "title": "Calculateur de ROAS et de ROI publicitaire",
+  "slug": "calculateur-roas-roi"
+ },
+ {
+  "key": "cpa-target",
+  "category": "business",
+  "service": "generation-leads-b2b",
+  "title": "Calculateur de coût par lead acceptable",
+  "slug": "calculateur-cout-par-lead-cible"
+ },
+ {
+  "key": "utm",
+  "category": "ads",
+  "service": "data-analytics-tracking",
+  "title": "Générateur de liens UTM",
+  "slug": "generateur-utm"
+ },
+ {
+  "key": "serp-preview",
+  "category": "seo",
+  "service": "agence-seo",
+  "title": "Simulateur de title et meta description",
+  "slug": "simulateur-title-meta-description"
+ },
+ {
+  "key": "hreflang",
+  "category": "seo",
+  "service": "agence-seo",
+  "title": "Générateur de balises hreflang",
+  "slug": "generateur-hreflang"
+ },
+ {
+  "key": "faq-schema",
+  "category": "geo",
+  "service": "agence-geo",
+  "title": "Générateur de données structurées FAQ (JSON-LD)",
+  "slug": "generateur-schema-faq"
+ },
+ {
+  "key": "local-schema",
+  "category": "seo",
+  "service": "agence-seo",
+  "title": "Générateur de données structurées LocalBusiness",
+  "slug": "generateur-schema-localbusiness"
+ },
+ {
+  "key": "whatsapp-link",
+  "category": "business",
+  "service": "automatisation-marketing",
+  "title": "Générateur de lien WhatsApp",
+  "slug": "generateur-lien-whatsapp"
+ },
+ {
+  "key": "conversion-rate",
+  "category": "business",
+  "service": "creation-site-web",
+  "title": "Calculateur de taux de conversion",
+  "slug": "calculateur-taux-de-conversion"
+ },
+ {
+  "key": "keyword-density",
+  "category": "seo",
+  "service": "agence-seo",
+  "title": "Compteur de mots et densité de mots-clés",
+  "slug": "compteur-mots-densite-mots-cles"
+ },
+ {
+  "key": "robots-txt",
+  "category": "geo",
+  "service": "agence-geo",
+  "title": "Générateur de robots.txt (moteurs de recherche et IA)",
+  "slug": "generateur-robots-txt"
+ },
+ {
+  "key": "llms-txt",
+  "category": "geo",
+  "service": "agence-geo",
+  "title": "Générateur de fichier llms.txt",
+  "slug": "generateur-llms-txt"
+ },
+ {
+  "key": "engagement-rate",
+  "category": "social",
+  "service": "gestion-reseaux-sociaux",
+  "title": "Calculateur de taux d’engagement",
+  "slug": "calculateur-taux-engagement"
+ },
+ {
+  "key": "clv",
+  "category": "business",
+  "service": "agence-e-commerce",
+  "title": "Calculateur de valeur vie client (CLV)",
+  "slug": "calculateur-valeur-vie-client"
+ },
+ {
+  "key": "geo-checklist",
+  "category": "geo",
+  "service": "agence-geo",
+  "title": "Auto-diagnostic GEO : votre entreprise est-elle prête pour les moteurs IA ?",
+  "slug": "audit-geo-checklist"
+ }
+]

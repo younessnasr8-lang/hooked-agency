@@ -1,5 +1,26 @@
 # Changelog
 
+## 0.16.0 — 2026-12-12 (sécurité renforcée + finalisation commerciale)
+- **Sécurité (OWASP Top 10 / API Top 10 / ASVS 2)** : double authentification TOTP obligatoire (admin, super-admin) avec
+  codes de secours et anti-rejeu, contrôle dans `src/proxy.ts` ; limite de connexion par IP ; inactivité 1 h ; révocation
+  des sessions à distance ; journal de sécurité append-only (`security-events`) et alertes signées ; **Security Center**
+  (`/admin/security`, super-admin) ; lecture anonyme des brouillons bloquée ; plafonds REST (DoS 158 s → 194 ms) ;
+  super-admin attribuable par un super-admin seulement ; exports neutralisés (formules) ; imports limités et archives
+  inspectées (bombe zip) ; 413 dès le proxy ; webhooks signés (HMAC + horodatage) ; redirections limitées au site ;
+  Turnstile facultatif ; CSP report-only + COOP + HSTS ; dépendances élevées corrigées (overrides) ; compte PostgreSQL
+  applicatif sans privilège ; Docker durci ; GitHub Actions épinglées + workflow Gitleaks / Semgrep / Trivy ;
+  **rotation des identifiants exposés** (comptes locaux, 33 sessions révoquées, identifiants hors Git).
+- **Protection des données** : accord écrit obligatoire pour afficher un expert ; consultations et modifications de leads
+  journalisées ; scripts de conservation et de droits des personnes (simulation par défaut).
+- **Commercial** : recalcul des 22 954 mots-clés et des opportunités (mapped 4 463 → 15 357) ; mapping final par page
+  enregistré en brouillon (mot-clé, secondaires, intention) ; navigation publiée en local ; réglage noindex individuel des
+  pages tarifs (non appliqué) ; robots IA classés recherche / à la demande / entraînement ; date de mise à jour réelle
+  (relecture validée) dans les données structurées ; 8 meta descriptions en brouillon ; titles des outils et hubs.
+- **Livrables** : SECURITY-AUDIT-FINAL, SECURITY-ARCHITECTURE, SECURITY-TESTS, THREAT-MODEL, INCIDENT-RESPONSE,
+  BACKUP-RESTORE, VPS-HARDENING, DATA-PROTECTION, SECURITY-CHECKLIST.xlsx ; AUDIT-CRO.xlsx, KEYWORD-MAPPING-FINAL.xlsx,
+  PLAN-ACQUISITION-90-JOURS, CHECKLIST-CONVERSION, ROADMAP-COMMERCIALE, MODELES-EEAT.
+- Tests : attaques 80/80, permissions 44/44, E2E 96/96 (2FA), unitaires 12/12. Aucune publication en ligne, aucun déploiement.
+
 ## 0.15.1 — 2026-12-12 (audit complet avant finalisation locale)
 - **Audit** : `AUDIT-COMPLET.md`, `SECURITY-AUDIT.md`, `ROADMAP-FINALISATION.md`, `BLOCKERS.md` (réécrit),
   `reports/audit/INVENTAIRE-FONCTIONNALITES.xlsx` (38 fonctionnalités), `reports/audit/INVENTAIRE-SEO-GEO.xlsx` (528 URL),

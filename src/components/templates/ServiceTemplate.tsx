@@ -211,6 +211,7 @@ export async function ServiceTemplate({
             path,
             areaServed: city ? [city.name] : cities.map((c) => c.name),
             locale,
+            dateModified: ((local?.doc ?? service) as { contentReviewedAt?: string | null }).contentReviewedAt,
           }),
           faqJsonLd(faqs),
         ]}

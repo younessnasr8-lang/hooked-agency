@@ -129,7 +129,8 @@ export async function PostTemplate({ locale, post }: { locale: Locale; post: Pos
     description: post.excerpt || post.seo?.description || undefined,
     inLanguage: locale === 'ar' ? 'ar-MA' : locale === 'en' ? 'en' : 'fr-MA',
     datePublished: post.publishedAt || post.createdAt,
-    dateModified: post.updatedOn || post.updatedAt,
+    // Date de mise à jour ÉDITORIALE uniquement (jamais l'horodatage technique d'enregistrement)
+    dateModified: post.updatedOn || post.publishedAt || post.createdAt,
     mainEntityOfPage: absolute(path),
     author: authors.length
       ? authors.map((a) => ({

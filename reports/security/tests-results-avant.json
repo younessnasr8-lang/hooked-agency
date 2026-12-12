@@ -1,0 +1,635 @@
+{
+ "summary": {
+  "date": "2026-12-12T11:38:19.945Z",
+  "base": "http://localhost:3000",
+  "total": 78,
+  "pass": 66,
+  "fail": 12
+ },
+ "results": [
+  {
+   "id": "A01-anon-leads",
+   "owasp": "A01 / API1",
+   "name": "Lecture anonyme de /api/leads",
+   "result": "PASS",
+   "severityIfFail": "critique",
+   "evidence": "403 {\"errors\":[{\"message\":\"Vous n’êtes pas autorisé à effectuer cette action.\"}]}"
+  },
+  {
+   "id": "A01-anon-users",
+   "owasp": "A01 / API1",
+   "name": "Lecture anonyme de /api/users",
+   "result": "PASS",
+   "severityIfFail": "critique",
+   "evidence": "403 {\"errors\":[{\"message\":\"Vous n’êtes pas autorisé à effectuer cette action.\"}]}"
+  },
+  {
+   "id": "A01-anon-lead-tasks",
+   "owasp": "A01 / API1",
+   "name": "Lecture anonyme de /api/lead-tasks",
+   "result": "PASS",
+   "severityIfFail": "élevée",
+   "evidence": "403 {\"errors\":[{\"message\":\"Vous n’êtes pas autorisé à effectuer cette action.\"}]}"
+  },
+  {
+   "id": "A01-anon-ad-spend",
+   "owasp": "A01 / API1",
+   "name": "Lecture anonyme de /api/ad-spend",
+   "result": "PASS",
+   "severityIfFail": "élevée",
+   "evidence": "403 {\"errors\":[{\"message\":\"Vous n’êtes pas autorisé à effectuer cette action.\"}]}"
+  },
+  {
+   "id": "A01-anon-payload-jobs",
+   "owasp": "A01 / API1",
+   "name": "Lecture anonyme de /api/payload-jobs",
+   "result": "PASS",
+   "severityIfFail": "élevée",
+   "evidence": "403 {\"errors\":[{\"message\":\"Vous n’êtes pas autorisé à effectuer cette action.\"}]}"
+  },
+  {
+   "id": "A01-anon-automation-logs",
+   "owasp": "A01 / API1",
+   "name": "Lecture anonyme de /api/automation-logs",
+   "result": "PASS",
+   "severityIfFail": "élevée",
+   "evidence": "403 {\"errors\":[{\"message\":\"Vous n’êtes pas autorisé à effectuer cette action.\"}]}"
+  },
+  {
+   "id": "A01-anon-translation-memory",
+   "owasp": "A01 / API1",
+   "name": "Lecture anonyme de /api/translation-memory",
+   "result": "PASS",
+   "severityIfFail": "élevée",
+   "evidence": "403 {\"errors\":[{\"message\":\"Vous n’êtes pas autorisé à effectuer cette action.\"}]}"
+  },
+  {
+   "id": "A01-anon-keywords",
+   "owasp": "A01 / API1",
+   "name": "Lecture anonyme de /api/keywords",
+   "result": "PASS",
+   "severityIfFail": "élevée",
+   "evidence": "403 {\"errors\":[{\"message\":\"Vous n’êtes pas autorisé à effectuer cette action.\"}]}"
+  },
+  {
+   "id": "A01-anon-internal-links",
+   "owasp": "A01 / API1",
+   "name": "Lecture anonyme de /api/internal-links",
+   "result": "PASS",
+   "severityIfFail": "élevée",
+   "evidence": "403 {\"errors\":[{\"message\":\"Vous n’êtes pas autorisé à effectuer cette action.\"}]}"
+  },
+  {
+   "id": "A01-anon-seo-opportunities",
+   "owasp": "A01 / API1",
+   "name": "Lecture anonyme de /api/seo-opportunities",
+   "result": "PASS",
+   "severityIfFail": "élevée",
+   "evidence": "403 {\"errors\":[{\"message\":\"Vous n’êtes pas autorisé à effectuer cette action.\"}]}"
+  },
+  {
+   "id": "A01-anon-competitors",
+   "owasp": "A01 / API1",
+   "name": "Lecture anonyme de /api/competitors",
+   "result": "PASS",
+   "severityIfFail": "élevée",
+   "evidence": "403 {\"errors\":[{\"message\":\"Vous n’êtes pas autorisé à effectuer cette action.\"}]}"
+  },
+  {
+   "id": "A01-anon-ai-prompts",
+   "owasp": "A01 / API1",
+   "name": "Lecture anonyme de /api/ai-prompts",
+   "result": "PASS",
+   "severityIfFail": "élevée",
+   "evidence": "403 {\"errors\":[{\"message\":\"Vous n’êtes pas autorisé à effectuer cette action.\"}]}"
+  },
+  {
+   "id": "A01-anon-security-events",
+   "owasp": "A01 / API1",
+   "name": "Lecture anonyme de /api/security-events",
+   "result": "PASS",
+   "severityIfFail": "élevée",
+   "evidence": "404 {\"message\":\"Route not found \\\"/api/security-events\\\"\"}"
+  },
+  {
+   "id": "A01-anon-payload-preferences",
+   "owasp": "A01 / API1",
+   "name": "Lecture anonyme de /api/payload-preferences",
+   "result": "PASS",
+   "severityIfFail": "élevée",
+   "evidence": "403 {\"errors\":[{\"message\":\"Vous n’êtes pas autorisé à effectuer cette action.\"}]}"
+  },
+  {
+   "id": "A01-anon-payload-locked-documents",
+   "owasp": "A01 / API1",
+   "name": "Lecture anonyme de /api/payload-locked-documents",
+   "result": "PASS",
+   "severityIfFail": "élevée",
+   "evidence": "403 {\"errors\":[{\"message\":\"Vous n’êtes pas autorisé à effectuer cette action.\"}]}"
+  },
+  {
+   "id": "A01-anon-glossary",
+   "owasp": "A01 / API1",
+   "name": "Lecture anonyme de /api/glossary",
+   "result": "PASS",
+   "severityIfFail": "élevée",
+   "evidence": "403 {\"errors\":[{\"message\":\"Vous n’êtes pas autorisé à effectuer cette action.\"}]}"
+  },
+  {
+   "id": "A01-anon-redirects",
+   "owasp": "A01 / API1",
+   "name": "Lecture anonyme de /api/redirects",
+   "result": "PASS",
+   "severityIfFail": "élevée",
+   "evidence": "200 {\"docs\":[],\"hasNextPage\":false,\"hasPrevPage\":false,\"limit\":1,\"nextPage\":null,\"page\":1,\"pag"
+  },
+  {
+   "id": "A01-anon-page-templates",
+   "owasp": "A01 / API1",
+   "name": "Lecture anonyme de /api/page-templates",
+   "result": "PASS",
+   "severityIfFail": "élevée",
+   "evidence": "403 {\"errors\":[{\"message\":\"Vous n’êtes pas autorisé à effectuer cette action.\"}]}"
+  },
+  {
+   "id": "A01-anon-lead-id",
+   "owasp": "A01 / API1 BOLA",
+   "name": "Accès anonyme direct à un lead par son id",
+   "result": "PASS",
+   "severityIfFail": "critique",
+   "evidence": "GET /api/leads/13 → 403"
+  },
+  {
+   "id": "A01-translator-lead",
+   "owasp": "A01 / API1 BOLA",
+   "name": "Traducteur : accès direct à un lead par id",
+   "result": "PASS",
+   "severityIfFail": "élevée",
+   "evidence": "GET /api/leads/13 (traducteur) → 403"
+  },
+  {
+   "id": "A01-sales-lead",
+   "owasp": "A01",
+   "name": "Commercial : accès à un lead (attendu autorisé)",
+   "result": "PASS",
+   "severityIfFail": "basse",
+   "evidence": "→ 200"
+  },
+  {
+   "id": "A01-anon-drafts",
+   "owasp": "A01",
+   "name": "Lecture anonyme des brouillons (draft=true)",
+   "result": "FAIL",
+   "severityIfFail": "élevée",
+   "evidence": "200 docs=1"
+  },
+  {
+   "id": "A01-anon-settings",
+   "owasp": "A01 / API3",
+   "name": "Réglages du site : aucun champ secret exposé publiquement",
+   "result": "FAIL",
+   "severityIfFail": "élevée",
+   "evidence": "200 clés=id,brandName,legalName,shareCapital,rc,ice,ifNumber,cnss,legalForm,currentWebsite,founderName,founderTitle,serviceAreas,languages,tagline,ph"
+  },
+  {
+   "id": "A01-mass-assign-roles",
+   "owasp": "A01 / API6 Mass assignment",
+   "name": "Traducteur qui tente de se donner le rôle admin",
+   "result": "PASS",
+   "severityIfFail": "critique",
+   "evidence": "rôles après tentative : [\"translator\"]"
+  },
+  {
+   "id": "A01-anon-create-lead",
+   "owasp": "A01 / API6",
+   "name": "Création anonyme d'un lead via l'API REST (contournement du formulaire)",
+   "result": "PASS",
+   "severityIfFail": "élevée",
+   "evidence": "POST /api/leads → 403"
+  },
+  {
+   "id": "A01-anon-create-user",
+   "owasp": "A01",
+   "name": "Création anonyme d'un compte super-admin",
+   "result": "PASS",
+   "severityIfFail": "critique",
+   "evidence": "POST /api/users → 403"
+  },
+  {
+   "id": "A01-first-register",
+   "owasp": "A01",
+   "name": "« Premier compte » alors que des comptes existent",
+   "result": "PASS",
+   "severityIfFail": "critique",
+   "evidence": "POST /api/users/first-register → 403"
+  },
+  {
+   "id": "API5-anon-GET-/api/content/export",
+   "owasp": "API5 BFLA",
+   "name": "GET /api/content/export sans authentification",
+   "result": "PASS",
+   "severityIfFail": "élevée",
+   "evidence": "403 {\"error\":\"Accès refusé\"}"
+  },
+  {
+   "id": "API5-anon-GET-/api/content/export",
+   "owasp": "API5 BFLA",
+   "name": "GET /api/content/export sans authentification",
+   "result": "PASS",
+   "severityIfFail": "élevée",
+   "evidence": "403 {\"error\":\"Accès refusé\"}"
+  },
+  {
+   "id": "API5-anon-GET-/api/seo-bulk/list",
+   "owasp": "API5 BFLA",
+   "name": "GET /api/seo-bulk/list sans authentification",
+   "result": "PASS",
+   "severityIfFail": "élevée",
+   "evidence": "403 {\"error\":\"Accès refusé pour votre rôle\"}"
+  },
+  {
+   "id": "API5-anon-POST-/api/seo-bulk/run",
+   "owasp": "API5 BFLA",
+   "name": "POST /api/seo-bulk/run sans authentification",
+   "result": "FAIL",
+   "severityIfFail": "élevée",
+   "evidence": "400 {\"error\":\"Action inconnue\"}"
+  },
+  {
+   "id": "API5-anon-GET-/api/translation/status",
+   "owasp": "API5 BFLA",
+   "name": "GET /api/translation/status sans authentification",
+   "result": "PASS",
+   "severityIfFail": "élevée",
+   "evidence": "403 {\"error\":\"Accès refusé pour votre rôle\"}"
+  },
+  {
+   "id": "API5-anon-POST-/api/translation/run",
+   "owasp": "API5 BFLA",
+   "name": "POST /api/translation/run sans authentification",
+   "result": "PASS",
+   "severityIfFail": "élevée",
+   "evidence": "403 {\"error\":\"Accès refusé pour votre rôle\"}"
+  },
+  {
+   "id": "API5-anon-POST-/api/translation/baseline",
+   "owasp": "API5 BFLA",
+   "name": "POST /api/translation/baseline sans authentification",
+   "result": "PASS",
+   "severityIfFail": "élevée",
+   "evidence": "403 {\"error\":\"Accès refusé pour votre rôle\"}"
+  },
+  {
+   "id": "API5-anon-GET-/api/seo/status",
+   "owasp": "API5 BFLA",
+   "name": "GET /api/seo/status sans authentification",
+   "result": "PASS",
+   "severityIfFail": "élevée",
+   "evidence": "403 {\"error\":\"Accès refusé\"}"
+  },
+  {
+   "id": "API5-anon-POST-/api/seo/audit-all",
+   "owasp": "API5 BFLA",
+   "name": "POST /api/seo/audit-all sans authentification",
+   "result": "PASS",
+   "severityIfFail": "élevée",
+   "evidence": "404 {\"message\":\"Route not found \\\"/api/seo/audit-all\\\"\"}"
+  },
+  {
+   "id": "API5-anon-POST-/api/internal-links/rebuild",
+   "owasp": "API5 BFLA",
+   "name": "POST /api/internal-links/rebuild sans authentification",
+   "result": "PASS",
+   "severityIfFail": "élevée",
+   "evidence": "403 {\"error\":\"Accès refusé\"}"
+  },
+  {
+   "id": "API5-anon-GET-/api/keywords/export",
+   "owasp": "API5 BFLA",
+   "name": "GET /api/keywords/export sans authentification",
+   "result": "PASS",
+   "severityIfFail": "élevée",
+   "evidence": "403 Accès refusé"
+  },
+  {
+   "id": "API5-anon-GET-/api/leads/stats",
+   "owasp": "API5 BFLA",
+   "name": "GET /api/leads/stats sans authentification",
+   "result": "PASS",
+   "severityIfFail": "élevée",
+   "evidence": "403 {\"errors\":[{\"message\":\"Vous n’êtes pas autorisé à effectuer cette action.\"}]}"
+  },
+  {
+   "id": "API5-anon-GET-/api/seo-opportunities/export",
+   "owasp": "API5 BFLA",
+   "name": "GET /api/seo-opportunities/export sans authentification",
+   "result": "PASS",
+   "severityIfFail": "élevée",
+   "evidence": "403 Accès refusé"
+  },
+  {
+   "id": "API5-anon-POST-/api/security/sessions/revoke",
+   "owasp": "API5 BFLA",
+   "name": "POST /api/security/sessions/revoke sans authentification",
+   "result": "PASS",
+   "severityIfFail": "élevée",
+   "evidence": "404 {\"message\":\"Route not found \\\"/api/security/sessions/revoke\\\"\"}"
+  },
+  {
+   "id": "API5-translator-export-leads",
+   "owasp": "API5 BFLA",
+   "name": "Traducteur : export des leads",
+   "result": "PASS",
+   "severityIfFail": "critique",
+   "evidence": "→ 400 {\"error\":\"Collection non prise en charge\"}"
+  },
+  {
+   "id": "API5-translator-bulk-apply",
+   "owasp": "API5 BFLA",
+   "name": "Traducteur : application du SEO en masse",
+   "result": "PASS",
+   "severityIfFail": "élevée",
+   "evidence": "→ 403 {\"error\":\"Accès refusé pour votre rôle\"}"
+  },
+  {
+   "id": "API5-translator-settings",
+   "owasp": "API5 BFLA",
+   "name": "Traducteur : modification des réglages du site (robots, tracking)",
+   "result": "PASS",
+   "severityIfFail": "élevée",
+   "evidence": "→ 403"
+  },
+  {
+   "id": "API5-translator-redirect",
+   "owasp": "API5 / SEO",
+   "name": "Traducteur : création d'une redirection",
+   "result": "PASS",
+   "severityIfFail": "élevée",
+   "evidence": "→ 403"
+  },
+  {
+   "id": "A07-bruteforce-lock",
+   "owasp": "A07",
+   "name": "Verrouillage après 5 échecs (bon mot de passe refusé ensuite)",
+   "result": "PASS",
+   "severityIfFail": "élevée",
+   "evidence": "6e échec → 401 ; bon mot de passe → 401 {\"errors\":[{\"message\":\"Cet utilisateur est verrouillé en raison d’un trop grand "
+  },
+  {
+   "id": "A07-credential-stuffing",
+   "owasp": "A07 / API4",
+   "name": "Credential stuffing : 25 comptes différents depuis la même IP → limitation",
+   "result": "FAIL",
+   "severityIfFail": "élevée",
+   "evidence": "statuts : 401"
+  },
+  {
+   "id": "A07-enumeration",
+   "owasp": "A07",
+   "name": "Mot de passe oublié : même réponse pour un compte existant ou non",
+   "result": "PASS",
+   "severityIfFail": "basse",
+   "evidence": "200 « {\"message\":\"Succès\"} » / 200 « {\"message\":\"Succès\"} »"
+  },
+  {
+   "id": "A07-logout-revokes",
+   "owasp": "A07 Session hijacking",
+   "name": "Jeton réutilisé après déconnexion",
+   "result": "PASS",
+   "severityIfFail": "élevée",
+   "evidence": "/api/users/me → 200 user=false"
+  },
+  {
+   "id": "A07-jwt-tamper",
+   "owasp": "A07 / A02",
+   "name": "Jeton JWT modifié (rôle super-admin) sans re-signature",
+   "result": "PASS",
+   "severityIfFail": "critique",
+   "evidence": "→ 200 user=false"
+  },
+  {
+   "id": "A07-jwt-alg-none",
+   "owasp": "A07 / A02",
+   "name": "Jeton JWT « alg: none »",
+   "result": "PASS",
+   "severityIfFail": "critique",
+   "evidence": "→ 200 user=false"
+  },
+  {
+   "id": "A07-cookie-flags",
+   "owasp": "A07 / ASVS 3.4",
+   "name": "Cookie de session HttpOnly et SameSite",
+   "result": "PASS",
+   "severityIfFail": "moyenne",
+   "evidence": "payload-token=…; Expires=Sat, 12 Dec 2026 19:35:31 GMT; Path=/; Secure=true; HttpOnly=true; SameSite=Lax"
+  },
+  {
+   "id": "A07-2fa-enforced",
+   "owasp": "A07 / ASVS 2.7",
+   "name": "Administrateur sans validation du second facteur → API refusée",
+   "result": "FAIL",
+   "severityIfFail": "élevée",
+   "evidence": "/api/users/me (jeton seul) → 200 {\"user\":{\"id\":5,\"name\":\"QA\",\"roles\":[\"admin\"],\"jobTitle\":null,\"bio\":null,\"linked"
+  },
+  {
+   "id": "A07-2fa-admin-ui",
+   "owasp": "A07 / ASVS 2.7",
+   "name": "Administrateur sans second facteur → /admin redirigé vers la vérification",
+   "result": "FAIL",
+   "severityIfFail": "élevée",
+   "evidence": "/admin → 200 "
+  },
+  {
+   "id": "A01-csrf-cookie-foreign-origin",
+   "owasp": "A01 CSRF",
+   "name": "Modification avec le cookie admin depuis une origine étrangère",
+   "result": "PASS",
+   "severityIfFail": "élevée",
+   "evidence": "PATCH depuis https://evil.example → 403 {\"errors\":[{\"message\":\"Vous n’êtes pas autorisé à effectuer cette action.\"}]}"
+  },
+  {
+   "id": "A03-sqli",
+   "owasp": "A03 Injection SQL",
+   "name": "Injection SQL via where/sort/locale (16 variantes)",
+   "result": "PASS",
+   "severityIfFail": "critique",
+   "evidence": "aucune erreur SQL, aucune temporisation, aucune réponse 500"
+  },
+  {
+   "id": "A03-xss-reflected",
+   "owasp": "A03 XSS",
+   "name": "XSS réfléchi (paramètres, chemin, 404, aperçu)",
+   "result": "PASS",
+   "severityIfFail": "élevée",
+   "evidence": "/fr/devis:200 | /fr/blog:200 | /fr/%3Cscript%3Ealert(1)%3C%2Fscript%3E%22%3E%3Cimg%20src%3Dx%20onerror%3Dalert(1)%3E:404 | /fr/outils:200 | /preview:400"
+  },
+  {
+   "id": "A03-prototype-pollution",
+   "owasp": "A03 Prototype pollution",
+   "name": "Prototype pollution (query et JSON) sans effet ni erreur 500",
+   "result": "PASS",
+   "severityIfFail": "élevée",
+   "evidence": "200/200/400, élévation=false"
+  },
+  {
+   "id": "A01-open-redirect",
+   "owasp": "A01 Open redirect",
+   "name": "Redirections ouvertes (aperçu, sortie d'aperçu, chemins)",
+   "result": "PASS",
+   "severityIfFail": "moyenne",
+   "evidence": "/preview?url=//evil.example → 400 | /preview?url=https://evil.example → 400 | /preview/exit?url=https://evil.example → 307 /fr | /preview/exit?redirect=//evil.example → 307 /fr | //evil.example/%2e%2e → 308 / | /fr/%2F%2Fevil.example → 404"
+  },
+  {
+   "id": "A01-path-traversal-sensitive-files",
+   "owasp": "A01 / A05 Path traversal",
+   "name": "Traversée de répertoires et fichiers sensibles (15 chemins)",
+   "result": "PASS",
+   "severityIfFail": "critique",
+   "evidence": "/api/media/file/..%2f..%2f.env:403 /api/media/file/%2e%2e%2f%2e%2e%2fpackage.json:403 /api/media/file/....//....//.env:308 /media/../.env:404 /.env:404 /.env.production:404 /.git/config:404 /package.json:404 /payload.config.ts:404 /src/payload.config.ts:404 /reports/qa-seo.json:404 /staging-data/:308 /_next/static/../../.env:404 /server.js:404 /.next/required-server-files.json:404"
+  },
+  {
+   "id": "A05-graphql-disabled",
+   "owasp": "A05",
+   "name": "GraphQL et introspection désactivés",
+   "result": "PASS",
+   "severityIfFail": "moyenne",
+   "evidence": "→ 404"
+  },
+  {
+   "id": "A05-cache-poisoning",
+   "owasp": "A05 Cache poisoning",
+   "name": "En-têtes X-Forwarded-Host / X-Original-URL non reflétés ni mis en cache",
+   "result": "PASS",
+   "severityIfFail": "élevée",
+   "evidence": "réponse contient evil.example : false ; requête suivante : false"
+  },
+  {
+   "id": "A05-host-header",
+   "owasp": "A05",
+   "name": "En-tête Host falsifié non reflété dans les liens absolus",
+   "result": "PASS",
+   "severityIfFail": "moyenne",
+   "evidence": "→ 200"
+  },
+  {
+   "id": "A04-upload-disguised-html",
+   "owasp": "A04 / File upload",
+   "name": "HTML déguisé en image PNG (type déclaré image/png)",
+   "result": "PASS",
+   "severityIfFail": "élevée",
+   "evidence": "→ 400 {\"errors\":[{\"message\":\"The following field is invalid: file\"}]}"
+  },
+  {
+   "id": "A04-upload-svg",
+   "owasp": "A04 / File upload",
+   "name": "SVG avec script",
+   "result": "PASS",
+   "severityIfFail": "élevée",
+   "evidence": "→ 400 {\"errors\":[{\"message\":\"The following field is invalid: file\"}]}"
+  },
+  {
+   "id": "A04-upload-exe",
+   "owasp": "A04 / File upload",
+   "name": "Exécutable Windows déguisé en JPEG",
+   "result": "PASS",
+   "severityIfFail": "élevée",
+   "evidence": "→ 400 {\"errors\":[{\"message\":\"The following field is invalid: file\"}]}"
+  },
+  {
+   "id": "A04-upload-size",
+   "owasp": "A04 / API4",
+   "name": "Fichier de 30 Mo refusé",
+   "result": "PASS",
+   "severityIfFail": "moyenne",
+   "evidence": "→ 413 {\"errors\":[{\"message\":\"File size limit has been reached\"}]}"
+  },
+  {
+   "id": "A04-import-malformed",
+   "owasp": "A04 / File upload",
+   "name": "Import d'un faux xlsx (archive corrompue) : refus propre, sans erreur 500",
+   "result": "FAIL",
+   "severityIfFail": "moyenne",
+   "evidence": "→ 500 {\"errors\":[{\"message\":\"Something went wrong.\"}]}"
+  },
+  {
+   "id": "A04-import-size",
+   "owasp": "A04 / API4",
+   "name": "Import d'un CSV de 12 Mo refusé (limite de taille)",
+   "result": "FAIL",
+   "severityIfFail": "moyenne",
+   "evidence": "→ 500 {\"errors\":[{\"message\":\"Something went wrong.\"}]}"
+  },
+  {
+   "id": "A03-csv-formula-injection",
+   "owasp": "A03 / CRM",
+   "name": "Injection de formule dans l'export CSV neutralisée",
+   "result": "FAIL",
+   "severityIfFail": "élevée",
+   "evidence": "non,\"=HYPERLINK(\"\"https://evil.examp"
+  },
+  {
+   "id": "API4-depth-limit",
+   "owasp": "API4",
+   "name": "Profondeur et volume des requêtes anonymes bornés",
+   "result": "FAIL",
+   "severityIfFail": "moyenne",
+   "evidence": "limit=0&depth=10 → 500, 0 Ko, 158230 ms"
+  },
+  {
+   "id": "API4-limit-cap",
+   "owasp": "API4",
+   "name": "Plafond du nombre de documents par requête authentifiée",
+   "result": "FAIL",
+   "severityIfFail": "moyenne",
+   "evidence": "limit=100000 → 22954 documents"
+  },
+  {
+   "id": "API4-body-size",
+   "owasp": "API4",
+   "name": "Corps de requête de 6 Mo sur une route publique refusé ou traité sans erreur 500",
+   "result": "PASS",
+   "severityIfFail": "moyenne",
+   "evidence": "→ 401"
+  },
+  {
+   "id": "A05-headers-base",
+   "owasp": "A05 / ASVS 14.4",
+   "name": "nosniff, Referrer-Policy, Permissions-Policy, X-Frame-Options",
+   "result": "PASS",
+   "severityIfFail": "moyenne",
+   "evidence": "nosniff=true referrer=strict-origin-when-cross-origin xfo=SAMEORIGIN"
+  },
+  {
+   "id": "A05-csp",
+   "owasp": "A05 / ASVS 14.4.3",
+   "name": "Content-Security-Policy présente (report-only ou appliquée)",
+   "result": "FAIL",
+   "severityIfFail": "moyenne",
+   "evidence": "absente"
+  },
+  {
+   "id": "A05-frame-ancestors",
+   "owasp": "A05",
+   "name": "frame-ancestors restreint",
+   "result": "PASS",
+   "severityIfFail": "basse",
+   "evidence": "SAMEORIGIN"
+  },
+  {
+   "id": "A05-admin-noindex",
+   "owasp": "A05",
+   "name": "/admin non indexable et non mis en cache",
+   "result": "PASS",
+   "severityIfFail": "basse",
+   "evidence": "x-robots-tag=null cache=private, no-cache, no-store, max-age=0, must-revalidate"
+  },
+  {
+   "id": "SEO-no-cloaking",
+   "owasp": "SEO",
+   "name": "Même contenu pour Googlebot (déclaré) et un navigateur (aucun traitement par agent)",
+   "result": "PASS",
+   "severityIfFail": "moyenne",
+   "evidence": "écart 0 caractères"
+  }
+ ]
+}

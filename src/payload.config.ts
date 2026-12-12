@@ -41,7 +41,9 @@ import { seoEndpoints, withSeoAutomation } from './lib/seoAutomation'
 import { translationEndpoints } from './lib/automationEndpoints'
 import { bulkEndpoints } from './lib/seoBulk'
 import { contentEndpoints } from './lib/contentTools'
-import { withContentOps } from './lib/contentOps'
+import { withContentOps, withGlobalDraftProtection } from './lib/contentOps'
+import { SecurityEvents, withGlobalLogging } from './lib/security/events'
+import { securityEndpoints } from './lib/security/endpoints'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -53,20 +55,25 @@ export default buildConfig({
     meta: { titleSuffix: ' — Hooked OS' },
     components: {
       beforeDashboard: ['@/components/admin/Readiness#Readiness'],
-      beforeNavLinks: ['@/components/admin/IntelligenceNavLink#IntelligenceNavLink', '@/components/admin/IntelligenceNavLink#SeoToolsNavLink', '@/components/admin/IntelligenceNavLink#SeoBulkNavLink', '@/components/admin/IntelligenceNavLink#TranslationsNavLink', '@/components/admin/IntelligenceNavLink#ContentToolsNavLink'],
+      beforeNavLinks: ['@/components/admin/IntelligenceNavLink#IntelligenceNavLink', '@/components/admin/IntelligenceNavLink#SeoToolsNavLink', '@/components/admin/IntelligenceNavLink#SeoBulkNavLink', '@/components/admin/IntelligenceNavLink#TranslationsNavLink', '@/components/admin/IntelligenceNavLink#ContentToolsNavLink', '@/components/admin/IntelligenceNavLink#SecurityNavLink'],
       views: {
         intelligence: { Component: '@/components/admin/IntelligenceView#IntelligenceView', path: '/intelligence' },
         seoTools: { Component: '@/components/admin/SeoToolsView#SeoToolsView', path: '/seo-tools' },
         translations: { Component: '@/components/admin/TranslationsView#TranslationsView', path: '/translations' },
         seoBulk: { Component: '@/components/admin/SeoBulkView#SeoBulkView', path: '/seo-bulk' },
         contentTools: { Component: '@/components/admin/ContentToolsView#ContentToolsView', path: '/content-tools' },
+        securityCenter: { Component: '@/components/admin/SecurityCenterView#SecurityCenterView', path: '/security' },
       },
     },
     importMap: { baseDir: path.resolve(dirname) },
   },
-  collections: withContentOps(withSeoAutomation(withPublishGuard([Pages, PageTemplates, Faqs, PricingOffers, Reviews, Services, ServiceCategories, Cities, Sectors, LocalServices, CaseStudies, Clients, Testimonials, Experts, Posts, PostCategories, Media, Leads, LeadTasks, AdSpend, Keywords, SeoOpportunities, Competitors, CompetitorObservations, InternalLinks, SearchPerformance, PerformanceAudits, IntegrationRuns, AiPrompts, AiObservations, Redirects, Users, Glossary, TranslationMemory, AutomationLogs]))),
-  endpoints: [...seoEndpoints, ...translationEndpoints, ...bulkEndpoints, ...contentEndpoints],
-  globals: [SiteSettings, Navigation, ...UI_TEXT_GLOBALS],
+  collections: withContentOps(withSeoAutomation(withPublishGuard([Pages, PageTemplates, Faqs, PricingOffers, Reviews, Services, ServiceCategories, Cities, Sectors, LocalServices, CaseStudies, Clients, Testimonials, Experts, Posts, PostCategories, Media, Leads, LeadTasks, AdSpend, Keywords, SeoOpportunities, Competitors, CompetitorObservations, InternalLinks, SearchPerformance, PerformanceAudits, IntegrationRuns, AiPrompts, AiObservations, Redirects, Users, Glossary, TranslationMemory, AutomationLogs, SecurityEvents]))),
+  endpoints: [...seoEndpoints, ...translationEndpoints, ...bulkEndpoints, ...contentEndpoints, ...securityEndpoints],
+  globals: withGlobalLogging(withGlobalDraftProtection([SiteSettings, Navigation, ...UI_TEXT_GLOBALS])),
+  // Profondeur maximale des relations chargées (API REST bornée à 3 par withContentOps).
+  maxDepth: 5,
+  // Taille des téléversements (médias, imports) : 15 Mo.
+  upload: { limits: { fileSize: 15 * 1024 * 1024 } },
   // Administration en français par défaut (cookie posé par src/proxy.ts) ; anglais ou arabe au choix dans « Compte ».
   i18n: { supportedLanguages: { fr, en, ar }, fallbackLanguage: 'fr' },
   localization: {

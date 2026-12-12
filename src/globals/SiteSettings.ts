@@ -2,16 +2,27 @@ import type { GlobalConfig } from 'payload'
 import { hasRole, type Role } from '../access/roles'
 import { revalidateGlobal } from '../lib/revalidate'
 
+/**
+ * Robots des moteurs IA, classés par usage (vérifié en décembre 2026 dans la documentation des éditeurs) :
+ * - recherche / indexation : le contenu peut être cité dans les réponses (avec lien) ;
+ * - récupération à la demande : un utilisateur demande à l'assistant de lire une page précise ;
+ * - entraînement : collecte pour entraîner des modèles, sans citation. Google-Extended n'est pas un robot d'exploration
+ *   mais un jeton de contrôle (usage par Gemini / Vertex AI) ; le bloquer n'affecte ni Google Search ni AI Overviews.
+ * Googlebot, Bingbot et Applebot (recherche) relèvent de la règle générale « User-agent: * ».
+ */
 export const AI_BOTS = [
-  { label: 'OAI-SearchBot (ChatGPT Search)', value: 'OAI-SearchBot' },
-  { label: 'ChatGPT-User (navigation ChatGPT)', value: 'ChatGPT-User' },
-  { label: 'GPTBot (entraînement OpenAI)', value: 'GPTBot' },
-  { label: 'PerplexityBot', value: 'PerplexityBot' },
-  { label: 'Google-Extended (Gemini)', value: 'Google-Extended' },
-  { label: 'ClaudeBot (Anthropic)', value: 'ClaudeBot' },
-  { label: 'Claude-SearchBot (Anthropic)', value: 'Claude-SearchBot' },
-  { label: 'Applebot-Extended', value: 'Applebot-Extended' },
-  { label: 'CCBot (Common Crawl)', value: 'CCBot' },
+  { label: 'Recherche — OAI-SearchBot (ChatGPT Search)', value: 'OAI-SearchBot', category: 'search' },
+  { label: 'Recherche — Claude-SearchBot (Anthropic)', value: 'Claude-SearchBot', category: 'search' },
+  { label: 'Recherche — PerplexityBot', value: 'PerplexityBot', category: 'search' },
+  { label: 'À la demande — ChatGPT-User', value: 'ChatGPT-User', category: 'user' },
+  { label: 'À la demande — Claude-User', value: 'Claude-User', category: 'user' },
+  { label: 'À la demande — Perplexity-User', value: 'Perplexity-User', category: 'user' },
+  { label: 'Entraînement — GPTBot (OpenAI)', value: 'GPTBot', category: 'training' },
+  { label: 'Entraînement — ClaudeBot (Anthropic)', value: 'ClaudeBot', category: 'training' },
+  { label: 'Entraînement — Google-Extended (jeton Gemini / Vertex, pas un robot)', value: 'Google-Extended', category: 'training' },
+  { label: 'Entraînement — Applebot-Extended', value: 'Applebot-Extended', category: 'training' },
+  { label: 'Entraînement — CCBot (Common Crawl)', value: 'CCBot', category: 'training' },
+  { label: 'Entraînement — Meta-ExternalAgent', value: 'Meta-ExternalAgent', category: 'training' },
 ] as const
 
 export const SiteSettings: GlobalConfig = {
@@ -343,18 +354,11 @@ export const SiteSettings: GlobalConfig = {
               type: 'select',
               hasMany: true,
               label: 'Robots IA autorisés',
-              defaultValue: [
-                'OAI-SearchBot',
-                'ChatGPT-User',
-                'PerplexityBot',
-                'Google-Extended',
-                'ClaudeBot',
-                'Claude-SearchBot',
-              ],
-              options: [...AI_BOTS],
+              defaultValue: ['OAI-SearchBot', 'Claude-SearchBot', 'PerplexityBot', 'ChatGPT-User', 'Claude-User', 'Perplexity-User'],
+              options: AI_BOTS.map(({ label, value }) => ({ label, value })),
               admin: {
                 description:
-                  'Les robots non cochés reçoivent « Disallow: / ». Les robots de recherche (OAI-SearchBot, PerplexityBot, Claude-SearchBot) conditionnent les citations dans les réponses IA.',
+                  'Les robots non cochés reçoivent « Disallow: / ». Recherche et récupération à la demande conditionnent les citations dans ChatGPT, Claude et Perplexity ; l\'entraînement n\'apporte aucune citation. Google Search et Bing ne dépendent pas de cette liste.',
               },
             },
             {

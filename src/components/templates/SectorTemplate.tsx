@@ -41,6 +41,7 @@ export async function SectorTemplate({ locale, sector }: { locale: Locale; secto
             path,
             areaServed: cities.map((c) => c.name),
             locale,
+            dateModified: (sector as { contentReviewedAt?: string | null }).contentReviewedAt,
           }),
           faqJsonLd(faqs),
         ]}
