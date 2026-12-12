@@ -1,5 +1,9 @@
 # Checklist finale de déploiement — hookeddigitalagency.com
 
+> **12/12/2026 — le VPS est installé avec Coolify : la procédure à suivre est `DEPLOYMENT-COOLIFY.md`.** Elle remplace
+> les sections B à D ci-dessous (`setup-vps.sh`, Nginx, certbot, workflows de déploiement GitHub), qui ne doivent pas être
+> lancées sur un serveur Coolify. Les contrôles bloquants (§1) et vos actions A1 à A9 restent valables.
+
 État au 12/12/2026. Objectif : **staging validé, puis mise en production**, sans dépense, sans API payante,
 sans toucher à hookeddigital.net. Hébergement : VPS Hostinger **KVM 2** (2 vCPU, 8 Go, 100 Go NVMe), Ubuntu 24.04.
 

@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.17.2 — 12/12/2026 — Déploiement Coolify (VPS KVM 2 installé)
+
+- `DEPLOYMENT-COOLIFY.md` : procédure pas à pas (compte et pare-feu Coolify, durcissement, DNS, GitHub App, base et application staging, secrets générés sur le serveur, import, sauvegardes, vérifications, production).
+- `deploy/coolify/bootstrap-host.sh` : SSH par clé (root par clé seulement, exigé par Coolify), Fail2ban, mises à jour automatiques, swap, installation de l'outil `hooked` et des sauvegardes quotidiennes ; refuse de s'exécuter si la clé de l'administrateur est absente.
+- `deploy/coolify/hooked.sh` : configure, init-db (compte `hooked_app`), import, admin-password, backup (+ copie externe chiffrée), restore, restore-test, verify, scan, status. Testé hors serveur : création du compte, import (22 954 mots-clés, tables cédées à `hooked_app`), sauvegarde, restauration de test.
+- `deploy/coolify/ops/set-admin-password.mjs` (inclus dans l'image) : mot de passe défini depuis le conteneur de production, format Payload vérifié par une connexion réelle.
+- `.dockerignore` : secrets, sauvegardes et données exclus du contexte de build.
+
 ## 0.17.1 — 12/12/2026 — Préparation du lancement (aucun nouveau module)
 
 - `DEPLOYMENT-CHECKLIST-FINAL.md` : 11 contrôles bloquants restants, actions détaillées de votre côté (dépôt privé, CNDP, stockage externe gratuit, clé SSH, DNS), VPS, staging, production, J+1 à J+7.

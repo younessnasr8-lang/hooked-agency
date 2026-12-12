@@ -26,6 +26,8 @@ RUN addgroup --system --gid 1001 nodejs && adduser --system --uid 1001 nextjs
 COPY --from=builder /app/public ./public
 COPY --from=builder --chown=nextjs:nodejs /app/.next/standalone ./
 COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static
+# Outils d'exploitation (définition du mot de passe administrateur sur le serveur) : lecture seule
+COPY --from=builder /app/deploy/coolify/ops ./ops
 # Médias uploadés dans le CMS : à monter sur un volume persistant.
 RUN mkdir -p /app/media /app/.next/cache && chown -R nextjs:nodejs /app/media /app/.next
 USER nextjs

@@ -10,3 +10,7 @@ test-results
 playwright-report
 design
 *.log
+.secrets
+backups
+staging-data
+reports/agents
