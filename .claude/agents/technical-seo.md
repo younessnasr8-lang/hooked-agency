@@ -28,6 +28,22 @@ hooks:
 5. VPS KVM 2 (après mise en ligne) : CPU, mémoire, disque, conteneurs — à partir des rapports fournis par
    l'hébergement ou de `/api/healthz`. L'agent n'a **aucun accès SSH**.
 6. Recette après déploiement : liste de contrôle dans `SECURITY-TESTS.md` et `TESTING.md`.
+7. **Indexation Manager** (sous la supervision du Hooked AI Director) — voir `docs/INDEXATION-MANAGER.md`.
+   L'exécution automatisable tourne **sur le serveur, sans Claude Code** : passage quotidien (tâche `indexationDaily`,
+   04:40 UTC) et contrôle rapide après chaque publication (inventaire du sitemap, contrôles canonical / hreflang /
+   robots / noindex / H1 / title / description / maillage / llms-full, IndexNow, sitemap et URL Inspection Search
+   Console dans le quota, file des demandes manuelles). L'agent, lui :
+   - lit `indexation.json` (instantané) : statuts Google observés, anomalies, diagnostics, journal des soumissions ;
+   - **détecte** les anomalies récurrentes (mêmes codes sur plusieurs pages = cause dans un gabarit), **analyse** les
+     pages « découvertes / explorées non indexées » et « inconnues de Google », **recommande** (contenu à enrichir,
+     liens internes à ajouter depuis des pages indexées, doublons à différencier) ;
+   - **corrige** seulement les anomalies techniques autorisées, en préparant le correctif pour le Security & Dev
+     Agent (seul autorisé à modifier le code) : gabarit (canonical, hreflang, H1, title/description par défaut),
+     sitemap, llms-full ; jamais robots.txt, noindex, redirections ou contenu publié sans validation ;
+   - **mesure** : évolution du nombre de pages indexées (historique des passages), délai entre publication et
+     indexation observée (`firstSeenAt` → `indexedConfirmedAt`), pages restées non indexées après 14 jours ;
+   - n'écrit jamais « indexée » sans état Google observé ; aucun service d'indexation artificielle ; l'API Google
+     Indexing n'est jamais utilisée (réservée aux offres d'emploi et vidéos en direct).
 
 ## Toujours soumis à validation
 Modification de robots.txt, du sitemap, des redirections, du cache en production, tout déploiement.

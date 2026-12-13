@@ -40,7 +40,7 @@ export async function createAutoLinker(locale: Locale, selfPaths: string[] = [],
   const used = new Set(selfPaths.map((p) => decodeURI(p)))
   let count = 0
   let seq = 0
-  return (text, perBlock = 2) => {
+  return function linkify(text, perBlock = 2) {
     if (!text || !re || count >= max) return text ?? null
     const out: ReactNode[] = []
     let last = 0

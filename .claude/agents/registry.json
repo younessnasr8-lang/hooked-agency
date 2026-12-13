@@ -660,21 +660,24 @@
     "Erreurs 404 et 500",
     "Images et cache",
     "Ressources du VPS KVM 2",
-    "Tests après déploiement"
+    "Tests après déploiement",
+    "Indexation Manager : détecter, analyser, recommander et faire corriger les anomalies d’indexation (Google, IndexNow), mesurer les pages réellement indexées"
    ],
    "data": [
     "performance-audits.json",
-    "catalog.json"
+    "catalog.json",
+    "indexation.json"
    ],
    "external": [
     "PageSpeed Insights (gratuit)",
-    "/api/healthz"
+    "/api/healthz",
+    "Google Search Console API et IndexNow (exécutés par le serveur, pas par l’agent)"
    ],
-   "frequency": "après chaque déploiement + mensuelle",
-   "trigger": "à la demande / Director",
-   "status": "partiel (code et local ; mesures réelles après staging)",
+   "frequency": "après chaque déploiement + mensuelle ; indexation : passage automatique quotidien sur le serveur, revue hebdomadaire par l’agent",
+   "trigger": "à la demande / Director (supervision de l’Indexation Manager)",
+   "status": "partiel : Indexation Manager prêt (simulation sur le staging) ; soumissions réelles après déploiement validé et accès Google / Bing",
    "blockedBy": [
-    "Staging non créé"
+    "Accès Search Console (compte de service) et clé IndexNow à installer en production"
    ],
    "file": ".claude/agents/technical-seo.md",
    "permissions": {

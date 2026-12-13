@@ -63,7 +63,7 @@ export function KeywordInsights() {
       body: JSON.stringify({ serviceId, cityId }),
     })
     const j = await r.json()
-    if (j.id) window.location.href = `/admin/collections/local-services/${j.id}`
+    if (j.id) window.location.assign(`/admin/collections/local-services/${j.id}`)
     else setMsg(j.error || 'Erreur')
   }
 

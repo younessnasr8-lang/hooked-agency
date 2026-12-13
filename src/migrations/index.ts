@@ -25,6 +25,7 @@ import * as migration_20261213_113154_geo_offensive from './20261213_113154_geo_
 import * as migration_20261213_114519_nav_8_categories from './20261213_114519_nav_8_categories';
 import * as migration_20261213_114520_nav_8_categories_data from './20261213_114520_nav_8_categories_data';
 import * as migration_20261213_115630_ai_traffic_verification from './20261213_115630_ai_traffic_verification';
+import * as migration_20261213_175949_indexation_manager from './20261213_175949_indexation_manager';
 
 export const migrations = [
   {
@@ -160,6 +161,11 @@ export const migrations = [
   {
     up: migration_20261213_115630_ai_traffic_verification.up,
     down: migration_20261213_115630_ai_traffic_verification.down,
-    name: '20261213_115630_ai_traffic_verification'
+    name: '20261213_115630_ai_traffic_verification',
+  },
+  {
+    up: migration_20261213_175949_indexation_manager.up,
+    down: migration_20261213_175949_indexation_manager.down,
+    name: '20261213_175949_indexation_manager'
   },
 ];

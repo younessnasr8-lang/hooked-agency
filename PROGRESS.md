@@ -1,5 +1,9 @@
 # Progression — 13 décembre 2026 (v0.21.0 en production)
 
+## v0.22.0 — Indexation Manager (branche `feature/indexation-manager`, en attente de validation)
+- Fait : code, 8 tests unitaires, typecheck, migration ; contrôle en lecture seule de la production (393 URL, 391 sans anomalie) ; 2 passages en simulation sur une base temporaire (396 URL du staging, 0 soumission, empreinte stable).
+- En attente : accord de déploiement, accès Search Console (compte de service, autorisation Complète), clé IndexNow, Bing Webmaster.
+
 ## Production en ligne (13/12/2026, 11:20) — https://hookeddigitalagency.com
 - 13/12 17:31 : production mise à jour f2c75c4 → d402cab (menu 8 catégories, GEO offensif, robots IA vérifiés par IP) ; `verify-release.sh production` : tous les contrôles passent.
 - Mises à jour de code : `prod-quick.sh update` uniquement (jamais `prepare` ni `sync` après le lancement).

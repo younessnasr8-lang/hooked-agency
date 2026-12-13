@@ -99,6 +99,8 @@ export interface Config {
     'ai-prompts': AiPrompt;
     'ai-observations': AiObservation;
     'ai-traffic': AiTraffic;
+    'index-urls': IndexUrl;
+    'index-submissions': IndexSubmission;
     redirects: Redirect;
     users: User;
     glossary: Glossary;
@@ -146,6 +148,8 @@ export interface Config {
     'ai-prompts': AiPromptsSelect<false> | AiPromptsSelect<true>;
     'ai-observations': AiObservationsSelect<false> | AiObservationsSelect<true>;
     'ai-traffic': AiTrafficSelect<false> | AiTrafficSelect<true>;
+    'index-urls': IndexUrlsSelect<false> | IndexUrlsSelect<true>;
+    'index-submissions': IndexSubmissionsSelect<false> | IndexSubmissionsSelect<true>;
     redirects: RedirectsSelect<false> | RedirectsSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
     glossary: GlossarySelect<false> | GlossarySelect<true>;
@@ -189,6 +193,7 @@ export interface Config {
   jobs: {
     tasks: {
       crmReminders: TaskCrmReminders;
+      indexationDaily: TaskIndexationDaily;
       schedulePublish: TaskSchedulePublish;
       inline: {
         input: unknown;
@@ -2523,6 +2528,94 @@ export interface AiTraffic {
   hits: number;
 }
 /**
+ * Une ligne par URL publique du sitemap, mise à jour automatiquement. Tableau de bord : Hooked OS → Indexation.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "index-urls".
+ */
+export interface IndexUrl {
+  id: number;
+  url: string;
+  path?: string | null;
+  locale?: ('fr' | 'en' | 'ar') | null;
+  section?: string | null;
+  active?: boolean | null;
+  sitemapLastmod?: string | null;
+  contentHash?: string | null;
+  firstSeenAt?: string | null;
+  lastChangedAt?: string | null;
+  removedAt?: string | null;
+  httpStatus?: number | null;
+  checkedAt?: string | null;
+  title?: string | null;
+  titleLength?: number | null;
+  descriptionLength?: number | null;
+  h1Count?: number | null;
+  words?: number | null;
+  canonical?: string | null;
+  internalLinksIn?: number | null;
+  inLlms?: boolean | null;
+  techIssues?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  blockingIssues?: number | null;
+  googleStatus?: ('pending' | 'indexed' | 'discovered' | 'crawled' | 'not-indexed' | 'error') | null;
+  googleVerdict?: string | null;
+  googleCoverage?: string | null;
+  googleIndexingState?: string | null;
+  googlePageFetchState?: string | null;
+  googleRobotsTxtState?: string | null;
+  googleCanonical?: string | null;
+  googleLastCrawl?: string | null;
+  inspectedAt?: string | null;
+  nextInspectionAt?: string | null;
+  inspectionError?: string | null;
+  indexedConfirmedAt?: string | null;
+  diagnosis?: string | null;
+  indexNowAt?: string | null;
+  indexNowStatus?: string | null;
+  indexNowHash?: string | null;
+  manualStatus?: ('none' | 'todo' | 'done') | null;
+  manualPriority?: number | null;
+  manualDoneAt?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Historique des soumissions IndexNow, des sitemaps et des inspections Google, et bilan de chaque passage.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "index-submissions".
+ */
+export interface IndexSubmission {
+  id: number;
+  engine: 'indexnow' | 'google-sitemap' | 'google-inspection' | 'google-manual' | 'bing' | 'run';
+  action?: string | null;
+  urlCount?: number | null;
+  sample?: string | null;
+  httpStatus?: number | null;
+  ok?: boolean | null;
+  simulated?: boolean | null;
+  message?: string | null;
+  summary?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "redirects".
  */
@@ -2738,7 +2831,7 @@ export interface PayloadJob {
     | {
         executedAt: string;
         completedAt: string;
-        taskSlug: 'inline' | 'crmReminders' | 'schedulePublish';
+        taskSlug: 'inline' | 'crmReminders' | 'indexationDaily' | 'schedulePublish';
         taskID: string;
         input?:
           | {
@@ -2771,7 +2864,7 @@ export interface PayloadJob {
         id?: string | null;
       }[]
     | null;
-  taskSlug?: ('inline' | 'crmReminders' | 'schedulePublish') | null;
+  taskSlug?: ('inline' | 'crmReminders' | 'indexationDaily' | 'schedulePublish') | null;
   queue?: string | null;
   waitUntil?: string | null;
   processing?: boolean | null;
@@ -2921,6 +3014,14 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'ai-traffic';
         value: number | AiTraffic;
+      } | null)
+    | ({
+        relationTo: 'index-urls';
+        value: number | IndexUrl;
+      } | null)
+    | ({
+        relationTo: 'index-submissions';
+        value: number | IndexSubmission;
       } | null)
     | ({
         relationTo: 'redirects';
@@ -4605,6 +4706,72 @@ export interface AiTrafficSelect<T extends boolean = true> {
   verification?: T;
   path?: T;
   hits?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "index-urls_select".
+ */
+export interface IndexUrlsSelect<T extends boolean = true> {
+  url?: T;
+  path?: T;
+  locale?: T;
+  section?: T;
+  active?: T;
+  sitemapLastmod?: T;
+  contentHash?: T;
+  firstSeenAt?: T;
+  lastChangedAt?: T;
+  removedAt?: T;
+  httpStatus?: T;
+  checkedAt?: T;
+  title?: T;
+  titleLength?: T;
+  descriptionLength?: T;
+  h1Count?: T;
+  words?: T;
+  canonical?: T;
+  internalLinksIn?: T;
+  inLlms?: T;
+  techIssues?: T;
+  blockingIssues?: T;
+  googleStatus?: T;
+  googleVerdict?: T;
+  googleCoverage?: T;
+  googleIndexingState?: T;
+  googlePageFetchState?: T;
+  googleRobotsTxtState?: T;
+  googleCanonical?: T;
+  googleLastCrawl?: T;
+  inspectedAt?: T;
+  nextInspectionAt?: T;
+  inspectionError?: T;
+  indexedConfirmedAt?: T;
+  diagnosis?: T;
+  indexNowAt?: T;
+  indexNowStatus?: T;
+  indexNowHash?: T;
+  manualStatus?: T;
+  manualPriority?: T;
+  manualDoneAt?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "index-submissions_select".
+ */
+export interface IndexSubmissionsSelect<T extends boolean = true> {
+  engine?: T;
+  action?: T;
+  urlCount?: T;
+  sample?: T;
+  httpStatus?: T;
+  ok?: T;
+  simulated?: T;
+  message?: T;
+  summary?: T;
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -6366,6 +6533,14 @@ export interface CollectionsWidget {
  * via the `definition` "TaskCrmReminders".
  */
 export interface TaskCrmReminders {
+  input?: unknown;
+  output?: unknown;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "TaskIndexationDaily".
+ */
+export interface TaskIndexationDaily {
   input?: unknown;
   output?: unknown;
 }
