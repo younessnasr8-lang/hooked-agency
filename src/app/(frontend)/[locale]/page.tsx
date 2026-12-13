@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { GoogleReviews } from '@/components/sections/GoogleReviews'
 import { loadSiteConfig } from '@/lib/siteConfig'
 import { notFound } from 'next/navigation'
 import { isLocale, type Locale } from '@/i18n/config'
@@ -204,6 +205,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         observatoryName={t.observatory.name}
         insightsName={t.blog.name}
       />
+      <GoogleReviews locale={locale} settings={settings} />
       <FAQ locale={locale} faqs={h.faqs} />
       <CTABand locale={locale} />
     </PageShell>

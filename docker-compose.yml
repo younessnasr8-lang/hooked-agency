@@ -111,7 +111,7 @@ services:
       DATABASE_URL: postgres://hooked_app:${APP_DB_PASSWORD}@db:5432/hooked
     # default : accès sortant (lecture d'images publiques de l'ancien site) ; backend : base de données
     networks: [default, backend]
-    command: ['sh', '-c', 'npx tsx scripts/apply-services-v2.ts && npx tsx scripts/apply-lot1.ts']
+    command: ['sh', '-c', 'npx tsx scripts/apply-services-v2.ts && npx tsx scripts/apply-lot1.ts && npx tsx scripts/apply-lot2.ts']
     depends_on:
       db:
         condition: service_healthy

@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.19.1 — 13/12/2026 — Préparation du lancement, avis Google, lot 2
+
+- Production : `deploy/prod-quick.sh` (prepare, sync « COPIER », check, go-live « METTRE EN PRODUCTION », rollback, status) ; base copiée sans leads, sessions ni journaux de sécurité ; refus de toute URL de staging.
+- Exploitation : `staging-quick.sh ops` (fail2ban, mises à jour de sécurité, sauvegarde quotidienne, supervision toutes les 5 min, test de restauration hebdomadaire), `offsite` (Google Drive chiffré via rclone, portée `drive.file`), `restore-test [--offsite]`.
+- En-têtes : HSTS sans `includeSubDomains` ; CSP appliquée selon `CSP_ENFORCE` (argument de build).
+- Avis Google : note, nombre, date du relevé et lien « laisser un avis » dans les Réglages du site ; section d'accueil masquée tant qu'aucune donnée réelle n'est saisie ; avis Hooked Digital (même société) acceptés avec mention. Migration `google_reviews` (inclut aussi les colonnes des textes d'interface des études de cas, absentes de la migration précédente).
+- `scripts/apply-lot2.ts` : lien de la fiche Google, publication des pages publicité Casablanca, Marrakech et Tanger (demande mesurée, contenu FR/EN/AR complet), contenus des 8 secteurs ajoutés (4 enjeux, 5 FAQ et 4–6 services par secteur, FR/EN/AR ; restent en brouillon jusqu’à relecture).
+- Rapports : `reports/GO-NO-GO-2026-12-13.md`, `reports/CHECKLIST-DIRECTION-2026-12-13.md`.
+
 ## 0.19.0 — 13/12/2026 — Lot 1 : maillage contextuel, couverture, études de cas authentiques
 
 - Maillage contextuel (`src/lib/autolink.tsx`) : les « Ancres de maillage » saisies dans le CMS (services, secteurs) deviennent des liens dans les textes (réponses directes, contenus locaux, prestations, problématiques, méthode, FAQ, secteurs, villes, articles). Une fois par page et par cible, jamais vers soi, 2 par bloc, 12 par page, pages publiées seulement. Crawl local : liens dans les paragraphes 228 → 787.

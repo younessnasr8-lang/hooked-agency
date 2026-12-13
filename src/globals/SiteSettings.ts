@@ -149,6 +149,15 @@ export const SiteSettings: GlobalConfig = {
             { name: 'latitude', type: 'number', label: 'Latitude du bureau' },
             { name: 'longitude', type: 'number', label: 'Longitude du bureau' },
             { name: 'googleMapsUrl', type: 'text', label: 'Lien de la fiche Google Maps' },
+            {
+              type: 'row',
+              fields: [
+                { name: 'googleRating', type: 'number', min: 1, max: 5, label: 'Note Google (relevée sur la fiche)', admin: { width: '25%', step: 0.1 } },
+                { name: 'googleReviewCount', type: 'number', min: 0, label: 'Nombre d’avis Google', admin: { width: '25%' } },
+                { name: 'googleReviewsCheckedAt', type: 'date', label: 'Relevé le', admin: { width: '25%', description: 'Affiché à côté de la note.' } },
+                { name: 'googleWriteReviewUrl', type: 'text', label: 'Lien « laisser un avis »', admin: { width: '25%' } },
+              ],
+            },
             { name: 'foundingYear', type: 'number' },
             {
               name: 'openingHours',

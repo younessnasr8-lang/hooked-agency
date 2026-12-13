@@ -1,4 +1,9 @@
-# Progression — 13 décembre 2026 (v0.19.0)
+# Progression — 13 décembre 2026 (v0.19.1)
+
+## v0.19.1 — préparation du lancement
+- Fait : scripts de production et de retour arrière, sauvegardes externes Google Drive, supervision, avis Google, pages publicité à demande confirmée, secteurs complétés, rapport GO/NO-GO.
+- Verdict : NO-GO tant que B1–B5 du rapport ne sont pas faits (actions de la direction uniquement).
+- Restant (plusieurs semaines, après lancement) : refonte Hooked OS, CRM, méga-menu 8 catégories, agents, Observatoire, Académie, backlinks.
 
 ## v0.19.0 — lot 1 du cahier des charges global (P0)
 - Fait : maillage contextuel, matrice de couverture, module études de cas + Galaxy Voyage, 11 brouillons locaux, traductions secteurs, nettoyage des chiffres non vérifiés, crawl d'audit.

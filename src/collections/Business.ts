@@ -260,7 +260,7 @@ export const Reviews: CollectionConfig = {
       options: [
         { label: 'Hooked Agency', value: 'hooked-agency' },
         {
-          label: 'Hooked Digital (ancienne marque, non affiché sur ce site)',
+          label: 'Hooked Digital (même société, HOOKED DIGITAL SARL — mention affichée)',
           value: 'hooked-digital',
         },
       ],
@@ -289,15 +289,16 @@ export const Reviews: CollectionConfig = {
       label: 'Afficher sur le site',
       admin: {
         position: 'sidebar',
-        description: 'Uniquement les avis Hooked Agency, avec lien source vérifié.',
+        description: 'Avis authentiques uniquement, avec lien source vérifié. Les avis Hooked Digital (même société) portent la mention de l’ancienne marque.',
       },
     },
   ],
   hooks: {
     beforeChange: [
       ({ data }) => {
-        if (data?.published && data?.brand !== 'hooked-agency')
-          throw new Error('Seuls les avis laissés pour Hooked Agency peuvent être affichés.')
+        // Hooked Agency et Hooked Digital sont la même entité juridique (HOOKED DIGITAL SARL) : les deux marques sont
+        // publiables, la seconde avec une mention. Un avis publié doit toujours avoir sa source publique.
+        if (data?.published && !data?.sourceUrl) throw new Error('Un avis publié doit avoir son lien source public.')
         return data
       },
     ],

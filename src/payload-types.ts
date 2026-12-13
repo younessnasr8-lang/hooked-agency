@@ -2009,7 +2009,7 @@ export interface Review {
   reply?: string | null;
   repliedAt?: string | null;
   /**
-   * Uniquement les avis Hooked Agency, avec lien source vérifié.
+   * Avis authentiques uniquement, avec lien source vérifié. Les avis Hooked Digital (même société) portent la mention de l’ancienne marque.
    */
   published?: boolean | null;
   updatedAt: string;
@@ -4826,6 +4826,13 @@ export interface SiteSetting {
   latitude?: number | null;
   longitude?: number | null;
   googleMapsUrl?: string | null;
+  googleRating?: number | null;
+  googleReviewCount?: number | null;
+  /**
+   * Affiché à côté de la note.
+   */
+  googleReviewsCheckedAt?: string | null;
+  googleWriteReviewUrl?: string | null;
   foundingYear?: number | null;
   openingHours?: string | null;
   socials?:
@@ -5652,6 +5659,10 @@ export interface SiteSettingsSelect<T extends boolean = true> {
   latitude?: T;
   longitude?: T;
   googleMapsUrl?: T;
+  googleRating?: T;
+  googleReviewCount?: T;
+  googleReviewsCheckedAt?: T;
+  googleWriteReviewUrl?: T;
   foundingYear?: T;
   openingHours?: T;
   socials?:

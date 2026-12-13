@@ -398,7 +398,7 @@ async function Block({
           depth: 0,
           limit: 12,
           sort: '-reviewedAt',
-          where: { and: [{ published: { equals: true } }, { brand: { equals: 'hooked-agency' } }] },
+          where: { published: { equals: true } },
         })
       ).docs as Review[]
       if (!reviews.length && !b.emptyText) return null

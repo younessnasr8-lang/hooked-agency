@@ -20,6 +20,7 @@ import * as migration_20261212_123622_content_reviewed_at from './20261212_12362
 import * as migration_20261212_231424_services_intelligence from './20261212_231424_services_intelligence';
 import * as migration_20261213_011322_link_anchors from './20261213_011322_link_anchors';
 import * as migration_20261213_011452_case_studies_proofs from './20261213_011452_case_studies_proofs';
+import * as migration_20261213_021249_google_reviews from './20261213_021249_google_reviews';
 
 export const migrations = [
   {
@@ -130,6 +131,11 @@ export const migrations = [
   {
     up: migration_20261213_011452_case_studies_proofs.up,
     down: migration_20261213_011452_case_studies_proofs.down,
-    name: '20261213_011452_case_studies_proofs'
+    name: '20261213_011452_case_studies_proofs',
+  },
+  {
+    up: migration_20261213_021249_google_reviews.up,
+    down: migration_20261213_021249_google_reviews.down,
+    name: '20261213_021249_google_reviews'
   },
 ];
