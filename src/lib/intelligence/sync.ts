@@ -24,7 +24,7 @@ async function log(
 }
 
 /** Jeton OAuth2 d'un compte de service Google (JWT RS256), sans dépendance externe. */
-async function googleToken(scope: string) {
+export async function googleToken(scope: string) {
   const sa = JSON.parse(process.env.GSC_SERVICE_ACCOUNT_JSON ?? '{}') as {
     client_email?: string
     private_key?: string
