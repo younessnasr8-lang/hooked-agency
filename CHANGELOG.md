@@ -1,5 +1,44 @@
 # Changelog
 
+## 0.24.0 — 13/12/2026 — Hooked OS sur os.hookeddigitalagency.com + correctif 2FA de production
+
+### Correctif critique : code 2FA refusé en production
+- **Cause.** Le secret TOTP du super-administrateur avait été chiffré, en AES-256-GCM, avec la clé du staging, car
+  les comptes ont été copiés par `prod-quick.sh sync` avant le lancement. Or `PAYLOAD_SECRET` diffère entre staging et
+  production : le secret était donc indéchiffrable et tout code était refusé.
+  - Horloges vérifiées : NTP synchronisé, conteneurs à l'heure.
+  - Isolation staging / production confirmée : clés distinctes, cookies propres à chaque hôte.
+- **Correction (13/12 21:35).** Sauvegarde des tables `users*`
+  (`avant-2fa-rechiffrement-20261213-2135.dump`), puis rechiffrement du secret avec la clé de production. Aucun
+  secret n'a été affiché. Même application d'authentification, aucun réenrôlement, 2FA jamais désactivée.
+- **Prévention.**
+  - Un secret présent mais illisible est désormais signalé : message explicite et événement de sécurité critique.
+  - Les codes de secours copiés étaient hachés avec la clé du staging, donc inutilisables. Nouveau parcours
+    `/securite/2fa?action=codes-secours` (session validée + code de l'application ; anciens codes invalidés), avec un
+    lien depuis le Security Center.
+
+### Hooked OS sur son sous-domaine
+- `https://os.hookeddigitalagency.com` : « / » = tableau de bord, « /login » = connexion. `/admin/*`, `/api/*`,
+  `/securite/*` et `/preview` sont servis sur ce même hôte, et le cookie de session reste propre à cet hôte.
+- **Isolation.**
+  - Les pages publiques renvoient vers le site (308), sauf en aperçu de brouillon.
+  - robots.txt `Disallow: /` et `X-Robots-Tag: noindex` sur tout l'hôte.
+  - CSP d'administration sans aucun domaine de balise, donc aucun tracking.
+  - API privées : 401 ou 403.
+- **Payload.**
+  - `serverURL` relatif : l'API est appelée sur l'hôte courant ; les médias publics passent par `mediaPath()`.
+  - Liste CSRF explicite : site, www et os.
+  - Aperçu en direct et `RefreshRouteOnSave` servis par l'hôte de l'administration.
+- **Anciennes URL.** `/admin`, `/admin/login`, `/admin/*`, `/securite/*` et `/preview` du domaine public sont redirigés
+  (307, réversible) vers le sous-domaine avec `ADMIN_REDIRECT=true`, activé seulement après validation. Les accès
+  internes par 127.0.0.1 ne sont pas redirigés.
+- **Exploitation.** `prod-quick.sh admin-domain` (routeur HTTPS Traefik + certificat Let's Encrypt, sans
+  reconstruction, retour automatique des étiquettes en cas d'échec) et `prod-quick.sh admin-redirect on|off`.
+- **Tests.**
+  - 4 tests unitaires (hôtes, routage, anciennes URL, origines CSRF) : 34/34 au total.
+  - E2E du sous-domaine : connexion avec code 2FA réel sur un compte temporaire de staging supprimé ensuite, modules,
+    API, isolation, en desktop et en mobile.
+
 ## 0.23.0 — 13/12/2026 — Marketing, Tracking & Scripts (+ mise en production de 0.22.0)
 
 ### Nouveau module Hooked OS « Marketing, Tracking & Scripts » (`/admin/tracking`)

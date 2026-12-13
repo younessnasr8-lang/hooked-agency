@@ -1,3 +1,4 @@
+import { sql } from '@payloadcms/db-postgres'
 import type { Payload } from 'payload'
 
 /**
@@ -29,13 +30,18 @@ export type Coverage = Awaited<ReturnType<typeof coverageMatrix>>
 const relId = (x: unknown) => (x && typeof x === 'object' ? (x as { id: number }).id : (x as number | null | undefined))
 
 export async function coverageMatrix(payload: Payload) {
+  // Mémoire : seulement les champs utilisés (et non les documents complets dans les 3 langues) ; les 23 000 mots-clés
+  // sont agrégés par PostgreSQL (charger chaque document saturait le tas de Node : crash du serveur sur /admin/coverage).
   const all = { overrideAccess: true, depth: 0, pagination: false, limit: 100000, locale: 'all' as never } as const
   const [svcRes, cityRes, localRes, sectorRes, kwRes] = await Promise.all([
-    payload.find({ collection: 'services', ...all, draft: true, sort: 'order' }),
-    payload.find({ collection: 'cities', ...all, sort: 'order' }),
-    payload.find({ collection: 'local-services', ...all, draft: true }),
-    payload.find({ collection: 'sectors', ...all, draft: true, sort: 'order' }),
-    payload.find({ collection: 'keywords', overrideAccess: true, depth: 0, pagination: false, limit: 100000, select: { service: true, city: true, volumeRange: true, volume: true } as never }),
+    payload.find({ collection: 'services', ...all, draft: true, sort: 'order', select: { title: true, slug: true, _status: true, subServices: { page: true }, sectors: true } as never }),
+    payload.find({ collection: 'cities', ...all, sort: 'order', select: { name: true, slug: true, _status: true } as never }),
+    payload.find({ collection: 'local-services', ...all, draft: true, select: { service: true, city: true, slug: true, _status: true, qualityChecked: true, review: true, editorialBrief: true } as never }),
+    payload.find({ collection: 'sectors', ...all, draft: true, sort: 'order', select: { name: true, _status: true, pageEnabled: true, recommendedServices: true } as never }),
+    payload.db.drizzle.execute(sql`
+      select service_id, coalesce(city_id, 0) as city_id, count(*)::int as n,
+        count(*) filter (where coalesce(volume, 0) > 0 or volume_range in (${sql.join([...MEASURED].map((m) => sql`${m}`), sql`, `)}))::int as measured
+      from keywords where service_id is not null group by 1, 2`),
   ])
   type S = { id: number; title: L3; slug: L3; _status?: string; subServices?: Record<Loc, { page?: unknown }[]>; sectors?: unknown[] }
   const services = (svcRes.docs as unknown as S[]).map((s) => ({
@@ -54,17 +60,11 @@ export async function coverageMatrix(payload: Payload) {
     slug: c.slug?.fr ?? '',
     published: c._status === 'published',
   }))
-  // mots-clés par service × ville
+  // mots-clés par service × ville (agrégés en SQL)
   const kw = new Map<string, { n: number; measured: number }>()
-  for (const k of kwRes.docs as unknown as { service?: unknown; city?: unknown; volumeRange?: string; volume?: number }[]) {
-    const s = relId(k.service)
-    if (!s) continue
-    const key = `${s}:${relId(k.city) ?? 0}`
-    const e = kw.get(key) ?? { n: 0, measured: 0 }
-    e.n++
-    if ((k.volume ?? 0) > 0 || MEASURED.has(k.volumeRange ?? '')) e.measured++
-    kw.set(key, e)
-  }
+  type KwRow = { service_id: number; city_id: number; n: number; measured: number }
+  for (const r of ((kwRes as unknown as { rows?: KwRow[] }).rows ?? (kwRes as unknown as KwRow[])) as KwRow[])
+    kw.set(`${r.service_id}:${r.city_id}`, { n: Number(r.n), measured: Number(r.measured) })
   type LS = { id: number; service?: unknown; city?: unknown; slug: L3; _status?: string; qualityChecked?: boolean; review?: L3; editorialBrief?: string }
   const locals = new Map<string, LS[]>()
   for (const l of localRes.docs as unknown as LS[]) {
