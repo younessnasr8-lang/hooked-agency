@@ -3,10 +3,26 @@
 import { cookies, headers } from 'next/headers'
 import { readConsent } from '@/lib/tracking/consent'
 import { sendMetaLead } from '@/lib/tracking/meta-capi'
+import { logLeadConversion } from '@/lib/tracking/server-events'
+import { effectiveEvents, loadTrackingState } from '@/lib/tracking/config'
 import { z } from 'zod'
 import { getPayloadClient } from '@/lib/payload'
 import { rateLimit } from '@/lib/rateLimit'
 import { clientIp, signWebhook } from '@/lib/security/core'
+
+/** Premier contact (JSON du navigateur) : champs connus seulement, valeurs courtes. */
+function parseTouch(raw: string): Record<string, string> | null {
+  if (!raw) return null
+  try {
+    const j = JSON.parse(raw) as Record<string, unknown>
+    const keys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid', 'gbraid', 'wbraid', 'fbclid', 'ttclid', 'msclkid', 'li_fat_id', 'source', 'landing', 'referrer', 'lang', 'at']
+    const out: Record<string, string> = {}
+    for (const k of keys) if (typeof j[k] === 'string') out[k] = (j[k] as string).slice(0, 300)
+    return Object.keys(out).length ? out : null
+  } catch {
+    return null
+  }
+}
 
 export type QuoteState = {
   status: 'idle' | 'success' | 'error' | 'rate-limited'
@@ -44,6 +60,14 @@ const schema = z.object({
   gclid: optional,
   utmContent: optional,
   fbclid: optional,
+  gbraid: optional,
+  wbraid: optional,
+  ttclid: optional,
+  msclkid: optional,
+  liFatId: optional,
+  landingPage: optional,
+  trafficSource: optional,
+  firstTouch: z.string().trim().max(1500).optional().default(''),
   eventId: z.string().trim().max(64).optional().default(''),
   // Anti-spam
   website: z.string().max(0).optional().default(''), // honeypot : doit rester vide
@@ -118,13 +142,28 @@ export async function submitQuote(_prev: QuoteState, formData: FormData): Promis
           utmContent: d.utmContent,
           fbclid: d.fbclid,
           eventId: d.eventId,
+          gbraid: d.gbraid,
+          wbraid: d.wbraid,
+          ttclid: d.ttclid,
+          msclkid: d.msclkid,
+          liFatId: d.liFatId,
+          landingPage: d.landingPage,
+          trafficSource: d.trafficSource,
+          firstTouch: parseTouch(d.firstTouch),
+          consentAnalytics: consent.analytics,
+          consentMarketing: consent.marketing,
         },
       },
     })
-    // Meta Conversions API : uniquement avec le consentement publicitaire et si le jeton est configuré.
-    if (consent.marketing) {
-      const capi = await sendMetaLead({
-        eventId: d.eventId || String(lead.id),
+    // Meta Conversions API : uniquement avec le consentement publicitaire, si l'événement « Lead » de la bibliothèque
+    // est actif avec une correspondance Meta, et si le jeton est configuré (même event_id que le Pixel : déduplication).
+    const eventId = d.eventId || `lead-${lead.id}`
+    let capi: string | null = null
+    const leadDef = effectiveEvents(await loadTrackingState(payload)).find((e) => e.key === 'lead')
+    if (consent.marketing && leadDef?.enabled && leadDef.meta) {
+      capi = await sendMetaLead({
+        eventId,
+        eventName: leadDef.meta,
         email: d.email,
         phone: d.phone,
         sourceUrl: h.get('referer') || '',
@@ -140,6 +179,7 @@ export async function submitQuote(_prev: QuoteState, formData: FormData): Promis
         data: { attribution: { ...lead.attribution, capiStatus: capi } },
       })
     }
+    await logLeadConversion(payload, { leadId: lead.id, eventId, requestQuote: d.pageType === 'quote', consentMarketing: consent.marketing, capi })
     const hook = process.env.LEADS_WEBHOOK_URL
     if (hook) {
       // Notification (ex. n8n → WhatsApp / email). Échec silencieux : le lead est déjà enregistré.

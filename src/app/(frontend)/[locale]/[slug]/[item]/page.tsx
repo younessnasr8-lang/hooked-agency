@@ -148,13 +148,13 @@ export default async function SectionItemPage({ params }: { params: Params }) {
   if (!r) notFound()
   if (r.kind === 'tool')
     return (
-      <PageShell locale={r.locale} alternates={r.alternates}>
+      <PageShell locale={r.locale} alternates={r.alternates} pageType="tools">
         <ToolTemplate locale={r.locale} tool={r.tool} />
       </PageShell>
     )
   if (r.kind === 'case')
     return (
-      <PageShell locale={r.locale} alternates={r.alternates}>
+      <PageShell locale={r.locale} alternates={r.alternates} pageType="case-study">
         <CaseStudyTemplate locale={r.locale} study={r.study} />
       </PageShell>
     )
@@ -171,7 +171,7 @@ export default async function SectionItemPage({ params }: { params: Params }) {
   }[r.locale]
   const costArticlePublished = Boolean(costSlug && (await getPost(r.locale, costSlug, false)))
   return (
-    <PageShell locale={r.locale} alternates={r.alternates}>
+    <PageShell locale={r.locale} alternates={r.alternates} pageType="system">
       <PricingTemplate
         locale={r.locale}
         service={r.service}

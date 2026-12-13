@@ -1,6 +1,6 @@
 'use client'
 
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import {
   CONSENT_COOKIE,
   CONSENT_MAX_AGE,
@@ -8,14 +8,11 @@ import {
   readConsent,
   serializeConsent,
 } from '@/lib/tracking/consent'
-import { trackEvent } from '@/lib/tracking/client'
+import { setConsentState, setTrackingConfig, trackEvent } from '@/lib/tracking/client'
+import { applyTracking } from '@/lib/tracking/loader'
+import { captureAttribution } from '@/lib/tracking/attribution'
+import type { PublicTracking } from '@/lib/tracking/config'
 
-type Ids = {
-  gtmId?: string | null
-  ga4Id?: string | null
-  googleAdsId?: string | null
-  metaPixelId?: string | null
-}
 type T = {
   title: string
   text: string
@@ -28,38 +25,24 @@ type T = {
   marketing: string
   policy: string
 }
-type W = Window & {
-  dataLayer?: unknown[]
-  gtag?: (...a: unknown[]) => void
-  fbq?: ((...a: unknown[]) => void) & { loaded?: boolean }
-}
-
-const ID_RE = /^[A-Z0-9-]{4,30}$/i
-const loaded = new Set<string>()
-function inject(id: string, src: string) {
-  if (loaded.has(id) || document.getElementById(id)) return
-  loaded.add(id)
-  const s = document.createElement('script')
-  s.id = id
-  s.async = true
-  s.src = src
-  document.head.appendChild(s)
-}
+type W = Window & { gtag?: (...a: unknown[]) => void }
 
 /**
- * Bandeau de consentement + chargement des balises (mode « basique » du Consent Mode v2) :
- * - par défaut tout est refusé (script inline dans <TrackingHead>), aucune balise Google ni Meta n'est chargée ;
- * - GTM (ou GA4 / Google Ads en direct) n'est chargé qu'après accord mesure ou publicité ;
- * - le Pixel Meta n'est chargé qu'après accord publicité ;
- * - les clics téléphone / WhatsApp / e-mail ([data-track], tel:, mailto:, wa.me) alimentent le dataLayer.
+ * Bandeau de consentement + Marketing, Tracking & Scripts (Hooked OS) :
+ * - par défaut tout est refusé (Consent Mode v2 inline dans <TrackingHead>), aucune balise chargée ;
+ * - balises et scripts chargés selon la catégorie de consentement (src/lib/tracking/loader.ts), GTM point central ;
+ * - déclencheurs de la bibliothèque d'événements : types de pages, clics sur liens (tel:, mailto:, WhatsApp…),
+ *   sélecteurs CSS, début de formulaire ; les conversions de formulaire sont envoyées par le formulaire après
+ *   l'enregistrement par le serveur uniquement ;
+ * - attribution (UTM, identifiants de clic) : src/lib/tracking/attribution.ts.
  */
 export function ConsentManager({
-  ids,
+  config,
   t,
   policyHref,
   enabled,
 }: {
-  ids: Ids
+  config: PublicTracking
   t: T
   policyHref?: string
   enabled: boolean
@@ -68,48 +51,18 @@ export function ConsentManager({
   const [custom, setCustom] = useState(false)
   const [analytics, setAnalytics] = useState(false)
   const [marketing, setMarketing] = useState(false)
+  const viewed = useRef(false)
 
   const apply = useCallback(
     (c: { analytics: boolean; marketing: boolean }) => {
       const w = window as W
       w.gtag?.('consent', 'update', consentSignals(c))
+      setConsentState(c)
+      captureAttribution(c.analytics, config.attributionDays)
       if (!enabled) return
-      if (c.analytics || c.marketing) {
-        if (ids.gtmId && ID_RE.test(ids.gtmId)) {
-          w.dataLayer?.push({ 'gtm.start': Date.now(), event: 'gtm.js' })
-          inject(
-            'gtm',
-            `https://www.googletagmanager.com/gtm.js?id=${encodeURIComponent(ids.gtmId)}`,
-          )
-        } else {
-          const first = [ids.ga4Id, ids.googleAdsId].find((x) => x && ID_RE.test(x))
-          if (first) {
-            inject(
-              'gtag',
-              `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(first)}`,
-            )
-            w.gtag?.('js', new Date())
-            if (ids.ga4Id && c.analytics) w.gtag?.('config', ids.ga4Id)
-            if (ids.googleAdsId && c.marketing) w.gtag?.('config', ids.googleAdsId)
-          }
-        }
-      }
-      if (c.marketing && ids.metaPixelId && /^\d{6,20}$/.test(ids.metaPixelId) && !w.fbq) {
-        const q: unknown[] = []
-        const fbq = Object.assign((...a: unknown[]) => q.push(a), {
-          queue: q,
-          loaded: true,
-          version: '2.0',
-          push: (...a: unknown[]) => q.push(a),
-        })
-        ;(w as unknown as Record<string, unknown>).fbq = fbq
-        ;(w as unknown as Record<string, unknown>)._fbq = fbq
-        inject('fbpixel', 'https://connect.facebook.net/en_US/fbevents.js')
-        fbq('init', ids.metaPixelId)
-        fbq('track', 'PageView')
-      }
+      applyTracking(config, c)
     },
-    [ids, enabled],
+    [config, enabled],
   )
 
   const save = useCallback(
@@ -126,15 +79,47 @@ export function ConsentManager({
   )
 
   useEffect(() => {
+    setTrackingConfig(config)
     const m = document.cookie.match(new RegExp(`(?:^|; )${CONSENT_COOKIE}=([^;]*)`))
     const c = readConsent(m?.[1])
     setAnalytics(c.analytics)
     setMarketing(c.marketing)
     if (c.decided) apply(c)
-    else if (enabled) setOpen(true)
+    else {
+      // Pas encore de choix : rien n'est chargé ; dernier contact de la session seulement (formulaire → CRM)
+      setConsentState({ analytics: false, marketing: false })
+      captureAttribution(false, config.attributionDays)
+      if (enabled) setOpen(true)
+    }
 
+    // Événements « type de page » (consultation d'un service, d'un contenu) : une fois par affichage
+    if (!viewed.current) {
+      viewed.current = true
+      for (const ev of config.events)
+        if (ev.enabled && ev.trigger === 'page_type' && (ev.value ?? '').split(',').map((x) => x.trim()).includes(config.pageType))
+          trackEvent(ev.key, { page_path: location.pathname })
+    }
+
+    const linkRules = config.events.filter((e) => e.enabled && e.trigger === 'link_click' && e.value)
+    const cssRules = config.events.filter((e) => e.enabled && e.trigger === 'css_click' && e.value)
+    const re = (v: string) => {
+      try {
+        return new RegExp(v, 'i')
+      } catch {
+        return null
+      }
+    }
     const onClick = (e: MouseEvent) => {
-      const el = (e.target as HTMLElement | null)?.closest?.('a,button') as HTMLAnchorElement | null
+      const target = e.target as HTMLElement | null
+      const el = target?.closest?.('a,button') as HTMLAnchorElement | null
+      for (const r of cssRules) {
+        try {
+          const hit = target?.closest?.(r.value as string)
+          if (hit) trackEvent(r.key, { page_path: location.pathname }, hit)
+        } catch {
+          /* sélecteur invalide : ignoré */
+        }
+      }
       if (!el) return
       const href = el.getAttribute('href') || ''
       if (el.hasAttribute('data-consent-open') || href.endsWith('#cookies-preferences')) {
@@ -144,22 +129,41 @@ export function ConsentManager({
         return
       }
       const named = el.getAttribute('data-track')
+      const rule = linkRules.find((r) => re(r.value as string)?.test(href))
       const ev =
         named ||
-        (href.startsWith('tel:')
-          ? 'phone_click'
-          : href.startsWith('mailto:')
-            ? 'email_click'
-            : /wa\.me|whatsapp\.com/.test(href)
-              ? 'whatsapp_click'
-              : href.match(/\.(pdf|zip|xlsx?|docx?)$/i)
-                ? 'file_download'
+        rule?.key ||
+        (config.events.length
+          ? href.match(/\.(pdf|zip|xlsx?|docx?)$/i)
+            ? 'file_download'
+            : ''
+          : href.startsWith('tel:')
+            ? 'phone_click'
+            : href.startsWith('mailto:')
+              ? 'email_click'
+              : /wa\.me|whatsapp\.com/.test(href)
+                ? 'whatsapp_click'
                 : '')
-      if (ev) trackEvent(ev, { link_url: href.slice(0, 200), page_path: location.pathname })
+      // Lien de contact : jamais de données personnelles (numéro, adresse) dans le dataLayer
+      if (ev) trackEvent(ev, { link_type: href.split(':')[0].slice(0, 10), page_path: location.pathname }, el)
+    }
+    // Début de formulaire : une fois par formulaire et par page
+    const started = new Set<string>()
+    const onFocus = (e: FocusEvent) => {
+      const form = (e.target as HTMLElement | null)?.closest?.('form')
+      if (!form) return
+      const id = form.getAttribute('data-form') || form.id || form.getAttribute('name') || 'form'
+      if (started.has(id)) return
+      started.add(id)
+      trackEvent('form_start', { form_id: id.slice(0, 40), page_path: location.pathname })
     }
     document.addEventListener('click', onClick, { capture: true })
-    return () => document.removeEventListener('click', onClick, { capture: true })
-  }, [apply, enabled])
+    document.addEventListener('focusin', onFocus)
+    return () => {
+      document.removeEventListener('click', onClick, { capture: true })
+      document.removeEventListener('focusin', onFocus)
+    }
+  }, [apply, enabled, config])
 
   if (!open) return null
   const btn =

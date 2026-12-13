@@ -29,6 +29,8 @@ import { CompetitorObservations, Competitors } from './collections/Competitors'
 import { AiObservations, AiPrompts } from './collections/AiVisibility'
 import { AiTraffic } from './collections/AiTraffic'
 import { IndexSubmissions, IndexUrls } from './collections/Indexation'
+import { TrackingEvents, TrackingIntegrations, TrackingLogs, TrackingScripts } from './collections/Tracking'
+import { TrackingControl } from './globals/TrackingControl'
 import { withIndexation } from './lib/indexation/hooks'
 import { runIndexation } from './lib/indexation/run'
 import { SiteSettings } from './globals/SiteSettings'
@@ -60,7 +62,7 @@ export default buildConfig({
     meta: { titleSuffix: ' — Hooked OS' },
     components: {
       beforeDashboard: ['@/components/admin/Readiness#Readiness'],
-      beforeNavLinks: ['@/components/admin/IntelligenceNavLink#IntelligenceNavLink', '@/components/admin/IntelligenceNavLink#CoverageNavLink', '@/components/admin/IntelligenceNavLink#GeoNavLink', '@/components/admin/IntelligenceNavLink#IndexationNavLink', '@/components/admin/IntelligenceNavLink#SeoToolsNavLink', '@/components/admin/IntelligenceNavLink#SeoBulkNavLink', '@/components/admin/IntelligenceNavLink#TranslationsNavLink', '@/components/admin/IntelligenceNavLink#ContentToolsNavLink', '@/components/admin/IntelligenceNavLink#SecurityNavLink'],
+      beforeNavLinks: ['@/components/admin/IntelligenceNavLink#IntelligenceNavLink', '@/components/admin/IntelligenceNavLink#CoverageNavLink', '@/components/admin/IntelligenceNavLink#GeoNavLink', '@/components/admin/IntelligenceNavLink#IndexationNavLink', '@/components/admin/IntelligenceNavLink#TrackingNavLink', '@/components/admin/IntelligenceNavLink#SeoToolsNavLink', '@/components/admin/IntelligenceNavLink#SeoBulkNavLink', '@/components/admin/IntelligenceNavLink#TranslationsNavLink', '@/components/admin/IntelligenceNavLink#ContentToolsNavLink', '@/components/admin/IntelligenceNavLink#SecurityNavLink'],
       views: {
         intelligence: { Component: '@/components/admin/IntelligenceView#IntelligenceView', path: '/intelligence' },
         seoTools: { Component: '@/components/admin/SeoToolsView#SeoToolsView', path: '/seo-tools' },
@@ -71,13 +73,14 @@ export default buildConfig({
         coverage: { Component: '@/components/admin/CoverageView#CoverageView', path: '/coverage' },
         geo: { Component: '@/components/admin/GeoMonitoringView#GeoMonitoringView', path: '/geo' },
         indexation: { Component: '@/components/admin/IndexationView#IndexationView', path: '/indexation' },
+        tracking: { Component: '@/components/admin/TrackingView#TrackingView', path: '/tracking' },
       },
     },
     importMap: { baseDir: path.resolve(dirname) },
   },
-  collections: withIndexation(withContentOps(withSeoAutomation(withPublishGuard([Pages, PageTemplates, Faqs, PricingOffers, Reviews, Services, ServiceCategories, Cities, Sectors, LocalServices, CaseStudies, ProofFiles, Clients, Testimonials, Experts, Posts, PostCategories, Media, Leads, LeadTasks, AdSpend, Keywords, SeoOpportunities, Competitors, CompetitorObservations, InternalLinks, SearchPerformance, PerformanceAudits, IntegrationRuns, AiPrompts, AiObservations, AiTraffic, IndexUrls, IndexSubmissions, Redirects, Users, Glossary, TranslationMemory, AutomationLogs, SecurityEvents])))),
+  collections: withIndexation(withContentOps(withSeoAutomation(withPublishGuard([Pages, PageTemplates, Faqs, PricingOffers, Reviews, Services, ServiceCategories, Cities, Sectors, LocalServices, CaseStudies, ProofFiles, Clients, Testimonials, Experts, Posts, PostCategories, Media, Leads, LeadTasks, AdSpend, Keywords, SeoOpportunities, Competitors, CompetitorObservations, InternalLinks, SearchPerformance, PerformanceAudits, IntegrationRuns, AiPrompts, AiObservations, AiTraffic, IndexUrls, IndexSubmissions, TrackingIntegrations, TrackingScripts, TrackingEvents, TrackingLogs, Redirects, Users, Glossary, TranslationMemory, AutomationLogs, SecurityEvents])))),
   endpoints: [coverageEndpoint, ...seoEndpoints, ...translationEndpoints, ...bulkEndpoints, ...contentEndpoints, ...securityEndpoints],
-  globals: withGlobalLogging(withGlobalDraftProtection([SiteSettings, Navigation, ...UI_TEXT_GLOBALS])),
+  globals: withGlobalLogging(withGlobalDraftProtection([SiteSettings, TrackingControl, Navigation, ...UI_TEXT_GLOBALS])),
   // Profondeur maximale des relations chargées (API REST bornée à 3 par withContentOps).
   maxDepth: 5,
   // Taille des téléversements (médias, imports) : 15 Mo.

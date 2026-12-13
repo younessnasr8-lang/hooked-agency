@@ -2,22 +2,26 @@ import { withPayload } from '@payloadcms/next/withPayload'
 import type { NextConfig } from 'next'
 import path from 'path'
 import { fileURLToPath } from 'url'
+import { allowedScriptDomains } from './src/lib/tracking/catalog'
 
 const __filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(__filename)
 
 /**
  * Content-Security-Policy : d'abord en « report-only » (rapports → /api/security/csp-report → journal de sécurité),
- * puis appliquée avec CSP_ENFORCE=true une fois les rapports vides. Domaines autorisés : GTM, GA4, Google Ads, Meta Pixel,
- * Cloudflare Turnstile, Monaco (éditeur de code de l'admin Payload, jsDelivr).
+ * puis appliquée avec CSP_ENFORCE=true une fois les rapports vides. Domaines autorisés : ceux des intégrations du
+ * module Marketing, Tracking & Scripts (src/lib/tracking/catalog.ts : GTM, GA4, Google Ads, Meta, TikTok, LinkedIn,
+ * Microsoft UET, Clarity), Cloudflare Turnstile et Monaco (éditeur de code de l'admin Payload, jsDelivr).
+ * Un script personnalisé ne peut charger qu'un domaine de cette liste (contrôle à la validation).
  */
+const TAG_HOSTS = allowedScriptDomains().map((d) => `https://${d}`).join(' ')
 const CSP = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://connect.facebook.net https://challenges.cloudflare.com https://cdn.jsdelivr.net",
+  `script-src 'self' 'unsafe-inline' ${TAG_HOSTS}`,
   "style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net",
-  "img-src 'self' data: blob: https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://googleads.g.doubleclick.net https://www.google.com https://www.google.co.ma https://www.facebook.com",
+  `img-src 'self' data: blob: ${TAG_HOSTS} https://www.google.co.ma`,
   "font-src 'self' data: https://cdn.jsdelivr.net",
-  "connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://googleads.g.doubleclick.net https://www.google.com https://connect.facebook.net https://www.facebook.com https://challenges.cloudflare.com https://cdn.jsdelivr.net",
+  `connect-src 'self' ${TAG_HOSTS}`,
   "frame-src https://challenges.cloudflare.com https://www.googletagmanager.com https://td.doubleclick.net https://www.facebook.com",
   "worker-src 'self' blob:",
   "object-src 'none'",
@@ -26,6 +30,10 @@ const CSP = [
   "frame-ancestors 'self'",
   'report-uri /api/security/csp-report',
 ].join('; ')
+// Hooked OS (/admin) : aucun domaine de balise marketing autorisé (aucun script de tracking sur les pages privées)
+const ADMIN_CSP = CSP.replace(`script-src 'self' 'unsafe-inline' ${TAG_HOSTS}`, "script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://challenges.cloudflare.com")
+  .replace(`connect-src 'self' ${TAG_HOSTS}`, "connect-src 'self' https://cdn.jsdelivr.net")
+const CSP_KEY = process.env.CSP_ENFORCE === 'true' ? 'Content-Security-Policy' : 'Content-Security-Policy-Report-Only'
 const https = (process.env.NEXT_PUBLIC_SITE_URL || '').startsWith('https://')
 
 const securityHeaders = [
@@ -34,7 +42,7 @@ const securityHeaders = [
   { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
   { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()' },
   { key: 'Cross-Origin-Opener-Policy', value: 'same-origin' },
-  { key: process.env.CSP_ENFORCE === 'true' ? 'Content-Security-Policy' : 'Content-Security-Policy-Report-Only', value: CSP },
+  { key: CSP_KEY, value: CSP },
   // HSTS : seulement en HTTPS. Sans includeSubDomains : d'autres sous-domaines du domaine (messagerie,
   // sites tiers) ne doivent pas être forcés en HTTPS par le site principal.
   ...(https ? [{ key: 'Strict-Transport-Security', value: 'max-age=31536000' }] : []),
@@ -57,7 +65,11 @@ const nextConfig: NextConfig = {
     return [{ source: '/', destination: '/fr', permanent: true }]
   },
   async headers() {
-    return [{ source: '/:path*', headers: securityHeaders }]
+    return [
+      { source: '/:path*', headers: securityHeaders },
+      { source: '/admin/:path*', headers: [{ key: CSP_KEY, value: ADMIN_CSP }] },
+      { source: '/admin', headers: [{ key: CSP_KEY, value: ADMIN_CSP }] },
+    ]
   },
   webpack: (webpackConfig) => {
     webpackConfig.resolve.extensionAlias = {

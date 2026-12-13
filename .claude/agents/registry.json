@@ -555,6 +555,7 @@
    "name": "CRO & Client Acquisition Agent",
    "role": "agent",
    "missions": [
+    "Marketing & Tracking : vérifier que les événements de conversion (Lead, RequestQuote, FormStart, clics de contact) couvrent les parcours prioritaires (tracking.json), sans compter un clic WhatsApp comme lead",
     "Freins à l'achat",
     "27 pages CRO prioritaires",
     "CTA et formulaires",
@@ -565,6 +566,7 @@
     "Recommandations d'acquisition"
    ],
    "data": [
+    "tracking.json",
     "crm-aggregate.json",
     "catalog.json",
     "proof.json"
@@ -602,6 +604,7 @@
    "name": "Analytics & Business Intelligence Agent",
    "role": "agent",
    "missions": [
+    "Marketing & Tracking : vérifier les intégrations (GA4, GTM, Ads, pixels), les événements reçus, les doublons et la cohérence conversions ↔ étapes CRM (tracking.json), signaler les anomalies",
     "Search Console",
     "GA4",
     "Bing Webmaster Tools",
@@ -613,6 +616,7 @@
     "Rapports hebdomadaires et mensuels"
    ],
    "data": [
+    "tracking.json",
     "search-performance.json",
     "integrations.json",
     "crm-aggregate.json",
@@ -653,6 +657,7 @@
    "name": "Technical SEO & Performance Agent",
    "role": "agent",
    "missions": [
+    "Marketing & Tracking : vérifier qu'aucune balise n'est installée en double, l'impact des scripts sur les performances et les balises de vérification (tracking.json)",
     "Core Web Vitals",
     "Vitesse",
     "Sitemap et robots.txt",
@@ -664,6 +669,7 @@
     "Indexation Manager : détecter, analyser, recommander et faire corriger les anomalies d’indexation (Google, IndexNow), mesurer les pages réellement indexées"
    ],
    "data": [
+    "tracking.json",
     "performance-audits.json",
     "catalog.json",
     "indexation.json"
@@ -703,6 +709,7 @@
    "name": "Security & Developer Agent",
    "role": "agent",
    "missions": [
+    "Marketing & Tracking : contrôler les scripts personnalisés (validation, code libre réservé, domaines CSP), la coupure d'urgence et l'absence de secret ou de donnée personnelle envoyée (tracking.json)",
     "Audit des vulnérabilités",
     "Protection du dashboard et des API",
     "Données CRM",
@@ -715,6 +722,7 @@
     "Accès et permissions"
    ],
    "data": [
+    "tracking.json",
     "security-aggregate.json",
     "code du dépôt"
    ],

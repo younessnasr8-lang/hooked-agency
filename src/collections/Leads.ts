@@ -2,6 +2,7 @@ import type { CollectionConfig } from 'payload'
 import { canReadLeads, canUpdateLeads, isAdmin } from '../access/roles'
 import { leadAfterCreate, leadBeforeChange } from '../lib/crm/hooks'
 import { PIPELINE } from '../lib/crm/pipeline'
+import { leadStageTracking } from '../lib/tracking/server-events'
 
 /**
  * Prospects. Création uniquement côté serveur (Server Action validée + anti-spam),
@@ -24,7 +25,7 @@ export const Leads: CollectionConfig = {
     ],
     components: { beforeListTable: ['@/components/admin/CrmPanel#CrmPanel'] },
   },
-  hooks: { beforeChange: [leadBeforeChange], afterChange: [leadAfterCreate] },
+  hooks: { beforeChange: [leadBeforeChange], afterChange: [leadAfterCreate, leadStageTracking] },
   access: { create: () => false, read: canReadLeads, update: canUpdateLeads, delete: isAdmin },
   timestamps: true,
   fields: [
@@ -130,6 +131,16 @@ export const Leads: CollectionConfig = {
         { name: 'utmContent', type: 'text' },
         { name: 'fbclid', type: 'text' },
         { name: 'eventId', type: 'text', label: 'ID d’événement (déduplication Pixel / CAPI)' },
+        { name: 'gbraid', type: 'text' },
+        { name: 'wbraid', type: 'text' },
+        { name: 'ttclid', type: 'text' },
+        { name: 'msclkid', type: 'text' },
+        { name: 'liFatId', type: 'text', label: 'li_fat_id (LinkedIn)' },
+        { name: 'landingPage', type: 'text', label: 'Page d’arrivée (dernier contact)' },
+        { name: 'trafficSource', type: 'text', label: 'Source (dernier contact)' },
+        { name: 'firstTouch', type: 'json', label: 'Premier contact (si accord mesure)' },
+        { name: 'consentAnalytics', type: 'checkbox', label: 'Accord mesure au moment de la demande' },
+        { name: 'consentMarketing', type: 'checkbox', label: 'Accord publicité au moment de la demande (envoi aux plateformes autorisé)' },
         { name: 'capiStatus', type: 'text', label: 'Meta Conversions API' },
       ],
     },

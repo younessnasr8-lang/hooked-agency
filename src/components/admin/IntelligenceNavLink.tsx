@@ -1,6 +1,6 @@
 'use client'
 import Link from 'next/link'
-import { FileSearch, Grid3x3, Radar } from 'lucide-react'
+import { Activity, FileSearch, Grid3x3, Radar } from 'lucide-react'
 import { useAuth } from '@payloadcms/ui'
 
 export function IntelligenceNavLink() {
@@ -77,6 +77,14 @@ export function IndexationNavLink() {
   return (
     <Link href="/admin/indexation" style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '8px 0', fontWeight: 600 }}>
       <FileSearch size={16} aria-hidden="true" /> Indexation
+    </Link>
+  )
+}
+
+export function TrackingNavLink() {
+  return (
+    <Link href="/admin/tracking" style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '8px 0', fontWeight: 600 }}>
+      <Activity size={16} aria-hidden="true" /> Marketing & Tracking
     </Link>
   )
 }

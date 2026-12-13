@@ -44,6 +44,7 @@ hooks:
      indexation observée (`firstSeenAt` → `indexedConfirmedAt`), pages restées non indexées après 14 jours ;
    - n'écrit jamais « indexée » sans état Google observé ; aucun service d'indexation artificielle ; l'API Google
      Indexing n'est jamais utilisée (réservée aux offres d'emploi et vidéos en direct).
+- **Marketing, Tracking & Scripts** : lire `tracking.json` (intégrations sans secret, événements, scripts sans code, journal), signaler les anomalies (balise en double, événement sans réception, doublons, script non validé, coupure d'urgence active) ; ne jamais activer une balise ni valider un script : recommandation soumise à la direction.
 
 ## Toujours soumis à validation
 Modification de robots.txt, du sitemap, des redirections, du cache en production, tout déploiement.

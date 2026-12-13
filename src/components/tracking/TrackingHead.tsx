@@ -1,23 +1,17 @@
 /**
- * Consent Mode v2 : état par défaut « refusé » posé avant toute balise, + vérifications Search Console / Bing.
- * Script inline sans donnée utilisateur (aucune injection possible : contenu statique).
+ * Consent Mode v2 : état par défaut « refusé » posé avant toute balise, puis balises meta de vérification
+ * (Search Console, Bing, Meta, Pinterest…) et balises meta validées du gestionnaire de scripts.
+ * Script inline sans donnée utilisateur (contenu statique) ; valeurs des meta vérifiées côté serveur
+ * (src/lib/tracking/config.ts → serverMetas) et échappées par React.
  */
-export function TrackingHead({
-  googleSiteVerification,
-  bingVerification,
-}: {
-  googleSiteVerification?: string | null
-  bingVerification?: string | null
-}) {
+export function TrackingHead({ metas }: { metas: { name: string; content: string }[] }) {
   const init = `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}window.gtag=gtag;gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',functionality_storage:'granted',security_storage:'granted',wait_for_update:500});gtag('set','ads_data_redaction',true);gtag('set','url_passthrough',true);`
-  const safe = (v?: string | null) => (v && /^[A-Za-z0-9_-]{6,100}$/.test(v) ? v : undefined)
   return (
     <>
       <script dangerouslySetInnerHTML={{ __html: init }} />
-      {safe(googleSiteVerification) && (
-        <meta name="google-site-verification" content={safe(googleSiteVerification)} />
-      )}
-      {safe(bingVerification) && <meta name="msvalidate.01" content={safe(bingVerification)} />}
+      {metas.map((m) => (
+        <meta key={`${m.name}:${m.content}`} name={m.name} content={m.content} />
+      ))}
     </>
   )
 }
