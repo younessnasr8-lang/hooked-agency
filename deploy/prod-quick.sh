@@ -162,7 +162,9 @@ cmd_golive() {
   setenv SITE_INDEXABLE true
   dc up -d app
   for i in $(seq 1 60); do health && break; sleep 5; done
-  curl -fsS "https://$DOMAIN/robots.txt" | head -5
+  # Le proxy peut répondre 503 quelques secondes après le redémarrage : on réessaie au lieu d'interrompre go-live
+  for i in $(seq 1 24); do curl -fsS -o /dev/null "https://$DOMAIN/robots.txt" 2>/dev/null && break; sleep 5; done
+  curl -fsS "https://$DOMAIN/robots.txt" | head -5 || echo "   ⚠ robots.txt pas encore joignable via HTTPS : vérifier avec bash $0 check"
   sed -e "s/staging/production/g" -e "s/^15 3 /25 3 /" -e "s/^45 3 /55 3 /" -e "s/^30 4 /0 5 /" /etc/cron.d/hooked-staging > /etc/cron.d/hooked-production 2>/dev/null && chmod 644 /etc/cron.d/hooked-production || true
   echo "✔ Production en ligne et indexable. Sauvegardes et surveillance de production planifiées."
 }

@@ -19,10 +19,13 @@ Aucun secret n'est recopié ici.
 | 9 | `prod-quick.sh check` | ✅ | Tous les contrôles OK ; sitemaps 393 URL ; Galaxy Voyage absent en prod |
 | 10 | Rapport GO/NO-GO + enregistrements DNS exacts | ✅ | `reports/GO-NO-GO-2026-12-13.md` |
 | 11 | Récupération des clés offsite | ✅ | Clés notées par la direction, fichier serveur supprimé (shred) |
-| 11b | Relecture du staging | ⏳ direction | |
-| 12 | DNS + « METTRE EN PRODUCTION » → `go-live` + Search Console | ⏳ accord direction | |
+| 11b | Relecture du staging | ✅ direction | Bascule décidée par la direction |
+| 12 | DNS + « METTRE EN PRODUCTION » → `go-live` | ✅ 13/12 11:01 | DNS modifié par la direction (A `@` et `www` → 189.105.62.228, vérifié sur ns1/ns2.dns-parking.com, 8.8.8.8, 9.9.9.9 ; pas d’AAAA ; MX/SPF intacts). Sauvegarde avant-go-live-20261213-1101. Certificat Let’s Encrypt (→ 13/03/2027). Indexable : robots `Allow: /`, meta `index, follow`, pas de X-Robots-Tag. Cron production installé, 1re sauvegarde + copie externe OK |
+| 13 | Search Console (propriété Domaine + sitemap) | ⏳ direction | Vérification par TXT DNS = accord direction |
 
 ## Journal
+
+- 13/12 11:01 — `go-live` interrompu après le certificat et l’activation de l’indexation : 503 transitoire du proxy sur `robots.txt` juste après le redémarrage (`set -e`). Le site était sain (0 redémarrage). Étape restante (cron de production) faite à la main avec la commande exacte du script ; script corrigé (nouvelles tentatives).
 
 - 13/12 10:12 — L’ancien jeton Drive restait valide malgré la révocation dans le compte Google et donnait accès à tout le Drive ; révoqué via l’API Google (HTTP 200), refus confirmé (`invalid_grant`).
 - 13/12 — `rclone authorize` récent affiche un bloc base64 : script de rotation adapté (analyseur testé sur jetons fictifs).

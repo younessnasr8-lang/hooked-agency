@@ -18,6 +18,12 @@
 - `prod-quick.sh update` (déploiement de code après lancement, retour automatique) ; `prepare` refusé et `sync` protégé une fois la production en ligne.
 - Rapport : `reports/GEO-OFFENSIF-2026-12-13.md`.
 
+## 0.19.1 (mise en production) — 13/12/2026
+
+- **hookeddigitalagency.com en production** (11:01 UTC) : DNS A `@`/`www` → VPS, certificat Let's Encrypt, indexation activée, cron de production (sauvegarde, copie externe, surveillance, test de restauration).
+- Sauvegarde Google Drive : rotation complète (ancien jeton révoqué via l'API Google, anciennes sauvegardes purgées, nouveau jeton `drive.file`, nouvelles clés), restore-test --offsite OK.
+- `deploy/prod-quick.sh go-live` : nouvelles tentatives sur `robots.txt` après le redémarrage (un 503 transitoire du proxy interrompait le script).
+
 ## 0.19.1 (suite) — 13/12/2026 — Production préparée sur le VPS
 
 - Staging : historique shell nettoyé, sauvegardes externes chiffrées actives (`hooked-offsite`), restauration depuis Google Drive testée (125 s, comptages identiques), formulaire de devis + CRM testés (Playwright).

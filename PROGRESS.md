@@ -11,7 +11,9 @@
 ## v0.19.1 — préparation du lancement
 - Fait : scripts de production et de retour arrière, sauvegardes externes Google Drive, supervision, avis Google, pages publicité à demande confirmée, secteurs complétés, rapport GO/NO-GO.
 - 13/12 (session locale) : offsite chiffré + restore-test --offsite OK (125 s), test formulaire + CRM OK sur le staging, production préparée, copiée et contrôlée (`prepare`, `sync`, `check` OK) sur le VPS, invisible tant que le DNS n’est pas modifié. Suivi : `reports/SUIVI-TACHES.md`.
-- Verdict : GO technique ; restent à la direction : récupérer les clés de chiffrement, relire le staging, DNS (2 enregistrements), « METTRE EN PRODUCTION ».
+- 13/12 : rotation complète de la sauvegarde Google Drive (ancien jeton révoqué, nouveau jeton `drive.file`, nouvelles clés, restore-test --offsite OK en 68 s).
+- **13/12 11:01 UTC : site EN PRODUCTION** sur https://hookeddigitalagency.com (DNS A → 189.105.62.228, HTTPS Let's Encrypt, indexable, sauvegardes et surveillance de production planifiées).
+- Prochaines actions direction : Search Console + sitemap, Bing Webmaster Tools, fiche Google Business Profile.
 - Restant (plusieurs semaines, après lancement) : refonte Hooked OS, CRM, méga-menu 8 catégories, agents, Observatoire, Académie, backlinks.
 
 ## v0.19.0 — lot 1 du cahier des charges global (P0)
