@@ -1,6 +1,10 @@
 # Changelog
 
-## 0.22.0 (branche feature/indexation-manager, non déployée) — 13/12/2026 — Indexation Manager
+## 0.22.0 (develop, staging en simulation) — 13/12/2026 — Indexation Manager
+
+- Fusionné dans develop et déployé sur le staging (simulation : aucune soumission réelle). Production non modifiée.
+- ESLint : configurations flat natives d'eslint-config-next 16 (l'ancien `FlatCompat` plantait) ; 0 erreur.
+- Compte Google principal unique : guide des autorisations ; `restore-test.sh` accepte `OFFSITE_REMOTE` ; procédure de migration du Drive (BACKUP-RESTORE.md §7).
 
 - Registre des URL publiques (`index-urls`) et journal (`index-submissions`), migration `indexation_manager` (ajout de tables uniquement).
 - Contrôles par URL : HTTP, canonical, hreflang, robots.txt, noindex, H1, title, description, contenu, maillage entrant, présence dans llms-full.txt.
