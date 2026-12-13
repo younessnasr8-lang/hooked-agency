@@ -89,7 +89,7 @@ export function Header({
       }))
   const byCat = cats
     .filter((c) => c.showInMenu !== false)
-    .map((c) => ({ ...c, items: services.filter((s) => categoryOf(s, cats)?.key === c.key) }))
+    .map((c) => ({ ...c, items: services.filter((s) => (s as { showInMenu?: boolean | null }).showInMenu !== false && categoryOf(s, cats)?.key === c.key) }))
     .filter((c) => c.items.length)
   const items = headerItems(nav)
   const ctaLink = resolveLink(nav?.header?.cta, locale) ?? {
@@ -182,7 +182,7 @@ export function Header({
                     />
                   </button>
                   <div className="invisible absolute start-1/2 top-full z-50 w-[min(92vw,880px)] -translate-x-1/2 pt-4 opacity-0 transition duration-200 group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100 rtl:translate-x-1/2">
-                    <div className="grid grid-cols-3 gap-6 rounded-3xl border border-line bg-white p-6 shadow-2xl">
+                    <div className="grid max-h-[calc(100vh-7rem)] grid-cols-3 gap-6 overflow-y-auto overscroll-contain rounded-3xl border border-line bg-white p-6 shadow-2xl">
                       {byCat.map((cat) => (
                         <div key={cat.key}>
                           <p className="mb-2 text-xs font-semibold tracking-wide text-violet uppercase rtl:tracking-normal">

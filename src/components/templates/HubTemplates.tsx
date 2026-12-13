@@ -139,7 +139,7 @@ export async function AcademyTemplate({ locale }: { locale: Locale }) {
 const CITY_LABELS: Record<string, Record<Locale, string>> = {
   casablanca: { fr: 'Casablanca', en: 'Casablanca', ar: 'الدار البيضاء' },
   rabat: { fr: 'Rabat', en: 'Rabat', ar: 'الرباط' },
-  marrakech: { fr: 'Marrakech', en: 'Marrakesh', ar: 'مراكش' },
+  marrakech: { fr: 'Marrakech', en: 'Marrakech', ar: 'مراكش' },
   tanger: { fr: 'Tanger', en: 'Tangier', ar: 'طنجة' },
   agadir: { fr: 'Agadir', en: 'Agadir', ar: 'أكادير' },
   fes: { fr: 'Fès', en: 'Fez', ar: 'فاس' },

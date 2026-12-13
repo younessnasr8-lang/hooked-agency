@@ -6,6 +6,8 @@ import {
   guessLanguage,
   isBucketed,
   normalizeKw,
+  rulesFromTerms,
+  type DynamicRule,
 } from './classify'
 import type { ParsedKeyword } from './parse'
 
@@ -83,9 +85,12 @@ export async function loadMappingContext(payload: Payload) {
   ])
   const live = new Set(liveServices.docs.map((d) => d.id))
   const svc = services.docs.map((d) => {
-    const x = d as unknown as { id: number; slug: L3; _status?: string }
-    return { id: x.id, slug: x.slug, published: live.has(x.id) }
+    const x = d as unknown as { id: number; slug: L3; title?: L3; searchLabel?: L3; classifierTerms?: string | null }
+    return { id: x.id, slug: x.slug, published: live.has(x.id), title: x.title ?? {}, label: x.searchLabel ?? {}, terms: x.classifierTerms ?? null }
   })
+  const rules = svc
+    .map((s) => (s.slug.fr ? rulesFromTerms(s.slug.fr, s.terms) : null))
+    .filter((r): r is DynamicRule => Boolean(r))
   const city = cities.docs.map((d) => {
     const x = d as unknown as { id: number; slug: L3; name: L3 }
     const names = Object.values(x.name || {})
@@ -103,7 +108,7 @@ export async function loadMappingContext(payload: Payload) {
   const sector = new Map(
     sectors.docs.map((d) => [String((d as unknown as { slug: string }).slug), d.id as number]),
   )
-  return { svc, city, local, sector }
+  return { svc, city, local, sector, rules }
 }
 
 /** Classement complet d'un mot-clé : service, ville, secteur, intention, pertinence, URL cible, priorité. */
@@ -114,7 +119,7 @@ export function classifyRow(
   volume: number | null | undefined,
 ) {
   const cityId = detectCity(ctx, keyword)
-  const cls = classifyKeyword(keyword, Boolean(cityId))
+  const cls = classifyKeyword(keyword, Boolean(cityId), ctx.rules)
   const serviceId = cls.service ? ctx.svc.find((s) => s.slug.fr === cls.service)?.id : undefined
   const sectorSlug = detectSector(keyword)
   const sectorId = sectorSlug ? ctx.sector.get(sectorSlug) : undefined

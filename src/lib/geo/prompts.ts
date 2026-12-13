@@ -309,7 +309,23 @@ const COMPARISONS: Record<Loc, [string, string, string][]> = {
 
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1)
 
-export function generateGeoPrompts(): GeoPrompt[] {
+export type GeoExtra = {
+  /** services saisis dans le CMS (slug FR → [singulier, pluriel] par langue), ajoutés s'ils ne sont pas dans la table interne */
+  services?: Record<string, Partial<Record<Loc, [string, string]>>>
+  /** villes du CMS (slug FR → nom par langue), ajoutées si elles ne sont pas dans la table interne */
+  cities?: Record<string, Partial<Record<Loc, string>>>
+}
+
+export function generateGeoPrompts(extra: GeoExtra = {}): GeoPrompt[] {
+  const services: Record<string, Partial<Record<Loc, [string, string]>>> = { ...extra.services, ...SERVICES }
+  const places: Record<string, Partial<Record<Loc, string>>> = { ...PLACES }
+  for (const [slug, names] of Object.entries(extra.cities ?? {}))
+    if (!places[slug])
+      places[slug] = {
+        fr: names.fr ? `à ${names.fr}` : undefined,
+        en: names.en ? `in ${names.en}` : undefined,
+        ar: names.ar ? `في ${names.ar}` : undefined,
+      }
   const out: GeoPrompt[] = []
   const push = (p: GeoPrompt) =>
     out.push({
@@ -325,11 +341,13 @@ export function generateGeoPrompts(): GeoPrompt[] {
     'agence-marketing-marrakech',
   ]
 
-  for (const [svc, forms] of Object.entries(SERVICES))
-    for (const [place, pl] of Object.entries(PLACES))
+  for (const [svc, forms] of Object.entries(services))
+    for (const [place, pl] of Object.entries(places))
       for (const l of langs) {
-        const [s, sp] = forms[l]
+        const f = forms[l]
         const p = pl[l]
+        if (!f || !f[0] || !p) continue
+        const [s, sp] = [f[0], f[1] || f[0]]
         const base = { language: l, service: svc, city: place }
         // Best / Recommended / Top : toutes les combinaisons
         push({

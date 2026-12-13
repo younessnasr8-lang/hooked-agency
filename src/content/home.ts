@@ -350,7 +350,7 @@ export const HOME: Record<Locale, HomeContent> = {
       {
         question: 'Where is Hooked Agency located, and do you work outside Casablanca?',
         answer:
-          'Hooked Agency has a single office at Technopark Casablanca. We support businesses across Morocco — Rabat, Marrakesh, Tangier, Agadir, Fez and elsewhere — remotely and through planned visits.',
+          'Hooked Agency has a single office at Technopark Casablanca. We support businesses across Morocco — Rabat, Marrakech, Tangier, Agadir, Fez and elsewhere — remotely and through planned visits.',
       },
       {
         question: 'How much does a digital marketing agency cost in Morocco?',

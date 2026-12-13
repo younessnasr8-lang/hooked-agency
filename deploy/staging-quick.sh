@@ -129,7 +129,11 @@ cmd_content() {
   local F; F="$BK/avant-contenus-$(date +%Y%m%d-%H%M).dump"
   dc exec -T db pg_dump -U hooked -d hooked -Fc > "$F" && chmod 600 "$F"
   echo "   $F ($(du -h "$F" | cut -f1))"
-  echo "== 3/4 Préparation de l'outil (quelques minutes)"
+  echo "== 3/4 Application (reconstruction, migrations au démarrage) et outil de publication"
+  dc up -d --build app
+  for i in $(seq 1 60); do health && break; sleep 5; done
+  health || { echo "✘ /healthz ne répond pas"; dc logs --tail=60 app; exit 1; }
+  echo "   ✔ application à jour"
   dc --profile tools build -q content
   echo "== 4/4 Publication des contenus"
   dc --profile tools run --rm content

@@ -665,6 +665,10 @@ export interface Service {
     | null;
   order?: number | null;
   featured?: boolean | null;
+  /**
+   * Décocher pour une spécialisation (la page reste en ligne et dans le sitemap).
+   */
+  showInMenu?: boolean | null;
   cardDescription: string;
   h1?: string | null;
   /**
@@ -772,6 +776,18 @@ export interface Service {
     noindex?: boolean | null;
     ogImage?: (number | null) | Media;
   };
+  /**
+   * Forme féminine utilisée dans les prompts GEO et les opportunités : « agence de media buying », « société de production audiovisuelle ».
+   */
+  searchLabel?: string | null;
+  /**
+   * Ex. « agences de media buying ».
+   */
+  searchLabelPlural?: string | null;
+  /**
+   * Un terme par ligne (FR, EN ou AR, sans accents nécessaires). Un mot-clé importé qui contient l’un de ces termes est rattaché à ce service, avant les règles par défaut.
+   */
+  classifierTerms?: string | null;
   /**
    * Dernier auteur (renseigné automatiquement, visible dans l’historique des versions).
    */
@@ -3511,6 +3527,7 @@ export interface ServicesSelect<T extends boolean = true> {
   icon?: T;
   order?: T;
   featured?: T;
+  showInMenu?: T;
   cardDescription?: T;
   h1?: T;
   heroImage?: T;
@@ -3597,6 +3614,9 @@ export interface ServicesSelect<T extends boolean = true> {
         noindex?: T;
         ogImage?: T;
       };
+  searchLabel?: T;
+  searchLabelPlural?: T;
+  classifierTerms?: T;
   updatedBy?: T;
   contentReviewedAt?: T;
   updatedAt?: T;

@@ -9,7 +9,23 @@ import config from '../src/payload.config'
 import { generateGeoPrompts } from '../src/lib/geo/prompts'
 
 async function main() {
-  const all = generateGeoPrompts()
+  const payload = await getPayload({ config })
+  // Services et villes ajoutés depuis le dashboard (onglet « Intelligence » des services, noms des villes)
+  const [cmsSvc, cmsCities] = await Promise.all([
+    payload.find({ collection: 'services', locale: 'all', limit: 500, depth: 0, overrideAccess: true, pagination: false, where: { _status: { equals: 'published' } } }),
+    payload.find({ collection: 'cities', locale: 'all', limit: 200, depth: 0, overrideAccess: true, pagination: false, where: { _status: { equals: 'published' } } }),
+  ])
+  type L3 = Partial<Record<'fr' | 'en' | 'ar', string>>
+  const services: Record<string, Partial<Record<'fr' | 'en' | 'ar', [string, string]>>> = {}
+  for (const d of cmsSvc.docs as unknown as { slug: L3; searchLabel?: L3; searchLabelPlural?: L3 }[]) {
+    if (!d.slug?.fr || !d.searchLabel) continue
+    const f: Partial<Record<'fr' | 'en' | 'ar', [string, string]>> = {}
+    for (const l of ['fr', 'en', 'ar'] as const) if (d.searchLabel[l]) f[l] = [d.searchLabel[l]!, d.searchLabelPlural?.[l] || d.searchLabel[l]!]
+    services[d.slug.fr] = f
+  }
+  const cmsCityNames: Record<string, L3> = {}
+  for (const c of cmsCities.docs as unknown as { slug: L3; name: L3 }[]) if (c.slug?.fr) cmsCityNames[c.slug.fr] = c.name ?? {}
+  const all = generateGeoPrompts({ services, cities: cmsCityNames })
   const by = (k: 'language' | 'intentType') =>
     all.reduce<Record<string, number>>((m, p) => ((m[p[k]] = (m[p[k]] ?? 0) + 1), m), {})
   console.log('générés', all.length, by('language'), by('intentType'))
@@ -22,7 +38,6 @@ async function main() {
     )
     process.exit(0)
   }
-  const payload = await getPayload({ config })
   const [svcs, cities, sectors, existing] = await Promise.all([
     payload.find({
       collection: 'services',

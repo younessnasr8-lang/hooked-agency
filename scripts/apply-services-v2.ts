@@ -17,6 +17,8 @@ import config from '../src/payload.config'
 import { checkService } from './content-services-v2/check'
 import type { Loc, ServiceV2 } from './content-services-v2/types'
 import type { LocalePage } from './content-local-pages/types'
+import { INTEL } from './content-services-v2/intel'
+import { generateGeoPrompts } from '../src/lib/geo/prompts'
 
 const DIR = join(dirname(fileURLToPath(import.meta.url)), 'content-services-v2')
 const LOCS: Loc[] = ['fr', 'en', 'ar']
@@ -24,13 +26,29 @@ const DRAFT_IDS = [116, 117, 118, 119, 120, 121, 122, 123, 124]
 /** sous-services de pages existantes qui renvoient désormais vers une page dédiée (titre FR exact → clé v2 ou id) */
 const EXISTING_LINKS: Record<number, Record<string, string | number>> = {
   101: { 'Plan média': 'agence-media-buying' },
+  102: { 'Google Ads': 110, 'Meta Ads': 111, 'TikTok Ads': 117, 'LinkedIn Ads': 118 },
+  104: { 'Community management': 119, Influence: 120 },
+  105: { 'Agence Shopify': 112 },
+  106: { 'Vidéo corporate': 'production-audiovisuelle', 'Motion design': 'production-audiovisuelle', 'Photo produit et corporate': 'production-audiovisuelle' },
+  111: { 'Publicités Click-to-WhatsApp': 'agence-whatsapp-marketing' },
   108: { 'Chatbot WhatsApp': 'creation-chatbot-ia', 'Agents IA': 'agence-agents-ia', 'CRM et intégrations': 'integration-crm', 'Automatisation marketing': 122 },
   124: { 'E-réputation locale': 'agence-e-reputation' },
   123: { 'Optimisation des conversions (CRO)': 'optimisation-conversions-cro' },
 }
+/** expertises de la page d'accueil (6 premières par ordre) et colonne « Services » du pied de page (8) */
+const FEATURED = ['agence-generation-leads', 'publicite-digitale', 'agence-performance-marketing', 'agence-seo', 'gestion-reseaux-sociaux', 'creation-site-web', 'production-audiovisuelle', 'agence-intelligence-artificielle']
+/** pages de spécialisation : en ligne, hors méga-menu */
+const NOT_IN_MENU = ['generation-leads-b2b']
+/** exemples de réalisations fictives (non vérifiées) à supprimer */
+const FICTIVE_CASES = ['leads-casablanca', 'hotel-marrakech', 'restaurant-premium']
 /** services complémentaires ajoutés aux pages existantes (maillage dans les deux sens) */
 const EXISTING_RELATED: Record<number, (string | number)[]> = {
   102: ['agence-performance-marketing', 'agence-media-buying'],
+  103: ['agence-inbound-marketing'],
+  104: ['agence-e-reputation', 'agence-whatsapp-marketing', 'agence-inbound-marketing'],
+  107: ['optimisation-conversions-cro', 'agence-performance-marketing'],
+  110: ['agence-performance-marketing', 'agence-media-buying'],
+  111: ['agence-whatsapp-marketing', 'agence-media-buying'],
   105: ['developpement-web-sur-mesure', 'optimisation-conversions-cro'],
   106: ['production-audiovisuelle'],
   108: ['creation-chatbot-ia', 'agence-agents-ia'],
@@ -91,17 +109,27 @@ const svcData = (d: ServiceV2['fr']) => ({
   seo: { title: d.seo.title, description: d.seo.description, primaryKeyword: d.seo.primaryKeyword, secondaryKeywords: d.seo.secondaryKeywords },
 })
 
+const intelData = (key: string, loc: Loc) => {
+  const i = INTEL[key]
+  return i ? { searchLabel: i[loc][0], searchLabelPlural: i[loc][1] } : {}
+}
+
 /** Données d'un document relu en brouillon, prêtes à être réécrites (sans champs système). */
 function strip(doc: Record<string, unknown>) {
   const { id: _i, createdAt: _c, updatedAt: _u, _status: _s, ...rest } = doc
   return rest
 }
+const norm = (x: unknown): unknown => {
+  if (Array.isArray(x)) return x.map(norm)
+  if (x && typeof x === 'object') {
+    const o: Record<string, unknown> = {}
+    for (const [k, v] of Object.entries(x)) if (!['id', 'updatedAt', 'createdAt', '_status', 'updatedBy'].includes(k)) o[k] = norm(v)
+    return o
+  }
+  return x
+}
 const relId = (x: unknown) => (x && typeof x === 'object' ? (x as { id: number }).id : (x as number | undefined))
 
-async function lastVersionStatus(payload: Payload, collection: 'services' | 'local-services', id: number) {
-  const v = await payload.findVersions({ collection, where: { parent: { equals: id } }, sort: '-updatedAt', limit: 1, depth: 0, overrideAccess: true })
-  return (v.docs[0] as { version?: { _status?: string } } | undefined)?.version?._status
-}
 
 async function main() {
   const { services, locals } = await loadDefs()
@@ -132,14 +160,15 @@ async function main() {
   const ids = new Map<string, number>()
   for (const s of services) {
     const found = await payload.find({ collection: 'services', where: { slug: { equals: s.fr.slug } }, locale: 'fr', draft: true, limit: 1, ...opts })
-    const base = { serviceCategory: catId.get(s.category), icon: s.icon, order: s.order, review: 'to-review', sections: { problems: true, deliverables: true, methodology: true, cities: true, related: true, faq: true, form: true } }
+    const intel = INTEL[s.key]
+    const base = { serviceCategory: catId.get(s.category), icon: s.icon, order: s.order, review: 'to-review', classifierTerms: intel?.terms.join('\n'), sections: { problems: true, deliverables: true, methodology: true, cities: true, related: true, faq: true, form: true } }
     let id = found.docs[0]?.id as number | undefined
     if (!id) {
       id = (await payload.create({ collection: 'services', locale: 'fr', draft: true, ...opts, data: { ...base, ...svcData(s.fr), _status: 'draft' } as never })).id as number
       console.log(`+ créé services/${id} ${s.key}`)
     }
     ids.set(s.key, id)
-    for (const loc of LOCS) await payload.update({ collection: 'services', id, locale: loc, draft: true, ...opts, data: { ...base, ...svcData(s[loc]), _status: 'draft' } as never })
+    for (const loc of LOCS) await payload.update({ collection: 'services', id, locale: loc, draft: true, ...opts, data: { ...base, ...svcData(s[loc]), ...intelData(s.key, loc), _status: 'draft' } as never })
   }
   const resolve = (x: string | number) => (typeof x === 'number' ? x : ids.get(x))
 
@@ -153,45 +182,73 @@ async function main() {
         const p = s.subServicePages?.[i]
         return p === undefined ? x : { ...x, page: resolve(p) }
       })
-      await payload.update({ collection: 'services', id, locale: loc, ...opts, draft: false, data: { ...svcData(s[loc]), subServices: sub, relatedServices: related, sectors, _status: 'published' } as never })
+      await payload.update({ collection: 'services', id, locale: loc, ...opts, draft: false, data: { ...svcData(s[loc]), ...intelData(s.key, loc), subServices: sub, relatedServices: related, sectors, _status: 'published' } as never })
     }
     console.log(`✔ publié ${s.key} → /fr/${s.fr.slug} · /en/${s.en.slug} · /ar/${s.ar.slug}`)
   }
 
-  // 3. services en brouillon : publication de leur dernière version, avec maillage v2
-  for (const id of DRAFT_IDS) {
+  // 3. services : publication de la dernière version (brouillons existants et traductions en attente) avec maillage v2,
+  //    expertises de l'accueil, méga-menu
+  const v2 = new Set(ids.values())
+  const allSvc = await payload.find({ collection: 'services', limit: 500, draft: true, locale: 'fr', ...opts })
+  for (const doc of allSvc.docs as Record<string, any>[]) {
+    const id = doc.id as number
+    if (v2.has(id)) continue
     const extra = (EXISTING_RELATED[id] ?? []).map(resolve).filter((x): x is number => typeof x === 'number')
     const links = EXISTING_LINKS[id] ?? {}
+    const fr = doc
+    const featured = FEATURED.includes(fr.slug)
+    const showInMenu = !NOT_IN_MENU.includes(fr.slug)
     for (const loc of LOCS) {
       const cur = (await payload.findByID({ collection: 'services', id, locale: loc, draft: true, fallbackLocale: false as never, ...opts })) as Record<string, any>
       if (!cur.slug || !cur.title) { console.warn(`! services/${id} ${loc} : contenu absent, non publié`); continue }
-      const fr = loc === 'fr' ? cur : ((await payload.findByID({ collection: 'services', id, locale: 'fr', draft: true, ...opts })) as Record<string, any>)
       const subServices = (cur.subServices ?? []).map((x: any, i: number) => {
         const target = links[fr.subServices?.[i]?.title]
         return { ...x, image: relId(x.image), page: target !== undefined ? resolve(target) : relId(x.page) }
       })
       const related = [...new Set([...(cur.relatedServices ?? []).map(relId), ...extra])].filter((x) => x && x !== id)
-      await payload.update({ collection: 'services', id, locale: loc, ...opts, draft: false, data: { ...strip(cur), subServices, relatedServices: related, heroImage: relId(cur.heroImage), serviceCategory: relId(cur.serviceCategory), sectors: (cur.sectors ?? []).map(relId), seo: { ...cur.seo, ogImage: relId(cur.seo?.ogImage) }, _status: 'published' } as never })
+      await payload.update({ collection: 'services', id, locale: loc, ...opts, draft: false, data: { ...strip(cur), subServices, relatedServices: related, featured, showInMenu, heroImage: relId(cur.heroImage), serviceCategory: relId(cur.serviceCategory), sectors: (cur.sectors ?? []).map(relId), seo: { ...cur.seo, ogImage: relId(cur.seo?.ogImage) }, _status: 'published' } as never })
     }
-    console.log(`✔ publié services/${id} (brouillon existant)`)
+    console.log(`✔ publié services/${id} ${fr.slug}${featured ? ' (accueil)' : ''}`)
+  }
+  for (const key of FEATURED) {
+    const id = ids.get(key)
+    if (id) await payload.update({ collection: 'services', id, ...opts, data: { featured: true } as never })
   }
 
-  // 4. pages déjà publiées : liens vers les nouvelles pages (uniquement si aucune modification en attente)
-  for (const id of [101, 102, 105, 106, 108]) {
-    if ((await lastVersionStatus(payload, 'services', id)) !== 'published') { console.warn(`! services/${id} : brouillon en attente, maillage non modifié`); continue }
-    const extra = (EXISTING_RELATED[id] ?? []).map(resolve).filter((x): x is number => typeof x === 'number')
-    const links = EXISTING_LINKS[id] ?? {}
-    const fr = (await payload.findByID({ collection: 'services', id, locale: 'fr', ...opts })) as Record<string, any>
-    for (const loc of LOCS) {
-      const cur = (await payload.findByID({ collection: 'services', id, locale: loc, fallbackLocale: false as never, ...opts })) as Record<string, any>
-      const subServices = (cur.subServices ?? []).map((x: any, i: number) => {
-        const target = links[fr.subServices?.[i]?.title]
-        return { ...x, image: relId(x.image), page: target !== undefined ? resolve(target) : relId(x.page) }
-      })
-      const related = [...new Set([...(cur.relatedServices ?? []).map(relId), ...extra])].filter((x) => x && x !== id)
-      await payload.update({ collection: 'services', id, locale: loc, ...opts, data: { subServices, relatedServices: related } as never })
+  // 4. villes, secteurs et pages locales publiés : publication des versions en attente (images, SEO, traductions)
+  for (const collection of ['cities', 'sectors', 'local-services'] as const) {
+    const docs = await payload.find({ collection, limit: 500, ...opts, where: { _status: { equals: 'published' } } })
+    let n = 0
+    for (const d of docs.docs) {
+      let pending = false
+      for (const loc of LOCS) {
+        const pub = await payload.findByID({ collection, id: d.id, locale: loc, depth: 0, overrideAccess: true, fallbackLocale: false as never })
+        const dr = await payload.findByID({ collection, id: d.id, locale: loc, depth: 0, draft: true, overrideAccess: true, fallbackLocale: false as never })
+        if (JSON.stringify(norm(pub)) !== JSON.stringify(norm(dr))) pending = true
+      }
+      if (!pending) continue
+      for (const loc of LOCS) {
+        const cur = (await payload.findByID({ collection, id: d.id, locale: loc, draft: true, fallbackLocale: false as never, depth: 0, overrideAccess: true })) as Record<string, any>
+        if (!cur.slug) continue
+        const clean = JSON.parse(JSON.stringify(strip(cur)), (_k, val) => (val && typeof val === 'object' && 'id' in val && 'filename' in val ? val.id : val))
+        await payload.update({ collection, id: d.id, locale: loc, ...opts, draft: false, data: { ...clean, _status: 'published' } as never })
+      }
+      n++
     }
-    console.log(`✔ maillage services/${id}`)
+    console.log(`✔ ${collection} : ${n} version(s) en attente publiée(s)`)
+  }
+
+  // 4 bis. orthographe anglaise unique « Marrakech » (URL et textes des brouillons)
+  for (const collection of ['local-services', 'posts'] as const) {
+    const docs = await payload.find({ collection, limit: 1000, draft: true, locale: 'en', ...opts })
+    for (const d of docs.docs as Record<string, any>[]) {
+      if (!/marrakesh/i.test(JSON.stringify(d))) continue
+      const fixed = JSON.parse(JSON.stringify(strip(d)).replace(/Marrakesh/g, 'Marrakech').replace(/marrakesh/g, 'marrakech'))
+      // correction enregistrée en brouillon : rien n'est publié par cette étape
+      await payload.update({ collection, id: d.id, locale: 'en', ...opts, draft: true, data: { ...fixed, _status: 'draft' } as never })
+      console.log(`✔ Marrakech (EN) : ${collection}/${d.id} → /en/${fixed.slug ?? ''}`)
+    }
   }
 
   // 5. pages Casablanca
@@ -209,6 +266,15 @@ async function main() {
     console.log(`✔ publié local-services/${id} ${set.fr.slug}`)
   }
 
+  // 5 bis. suppression des exemples de réalisations fictives (jamais vérifiés)
+  for (const slug of FICTIVE_CASES) {
+    const found = await payload.find({ collection: 'case-studies', where: { and: [{ slug: { equals: slug } }, { verified: { not_equals: true } }] }, locale: 'fr', draft: true, limit: 1, ...opts })
+    for (const c of found.docs) {
+      await payload.delete({ collection: 'case-studies', id: c.id, overrideAccess: true })
+      console.log(`✔ réalisation fictive supprimée : ${slug}`)
+    }
+  }
+
   // 6. registre des mots-clés (dashboard SEO) : rattachement à la nouvelle page
   let mapped = 0
   for (const s of services) {
@@ -217,11 +283,50 @@ async function main() {
     const kws = await payload.find({ collection: 'keywords', where: { keyword: { in: s.keywordsFromBase } }, limit: 500, ...opts })
     for (const k of kws.docs as { id: number; language?: Loc }[]) {
       const lang: Loc = k.language === 'en' || k.language === 'ar' ? k.language : 'fr'
-      await payload.update({ collection: 'keywords', id: k.id, ...opts, data: { service: id, targetUrl: `/${lang}/${s[lang].slug}`, mapping: 'mapped' } as never })
+      await payload.update({ collection: 'keywords', id: k.id, ...opts, data: { service: id, targetUrl: `/${lang}/${s[lang].slug}`, mapping: 'mapped', relevance: 'target', notes: `Rattaché à « ${s.fr.title} » (services v2, 12/12/2026)` } as never })
       mapped++
     }
   }
   console.log(`✔ ${mapped} mots-clés rattachés aux nouvelles pages`)
+  // variantes à mesurer : ajoutées au registre (sans volume) pour apparaître dans Hooked OS et l'export Keyword Planner
+  let toMeasure = 0
+  for (const s of services) {
+    const id = ids.get(s.key)!
+    for (const kw of s.keywordsToMeasure) {
+      const exists = await payload.find({ collection: 'keywords', where: { keyword: { equals: kw } }, limit: 1, ...opts })
+      if (exists.docs.length) continue
+      const lang: Loc = /[\u0600-\u06FF]/.test(kw) ? 'ar' : /\b(agency|company|companies|services?|development|management|morocco|best|marketing agency)\b/i.test(kw) && !/[éèàçù]|\bagence\b|\bmaroc\b/i.test(kw) ? 'en' : 'fr'
+      await payload.create({ collection: 'keywords', ...opts, data: { keyword: kw, language: lang, country: 'MA', service: id, intent: 'commercial', relevance: 'target', source: 'manual', targetUrl: `/${lang}/${s[lang].slug}`, mapping: 'mapped', priority: '2', notes: 'À mesurer dans Google Keyword Planner (services v2)' } as never })
+      toMeasure++
+    }
+  }
+  console.log(`✔ ${toMeasure} variantes à mesurer ajoutées au registre`)
+
+  // 7. prompts GEO des nouveaux services (suggestions, fréquence inconnue)
+  const cityDocs = await payload.find({ collection: 'cities', locale: 'all', limit: 200, ...opts, pagination: false })
+  const cityNames: Record<string, Partial<Record<Loc, string>>> = {}
+  for (const c of cityDocs.docs as unknown as { slug: Record<Loc, string>; name: Record<Loc, string> }[]) if (c.slug?.fr) cityNames[c.slug.fr] = c.name
+  const geoServices = Object.fromEntries(services.map((s) => [s.key, { fr: INTEL[s.key].fr, en: INTEL[s.key].en, ar: INTEL[s.key].ar }]))
+  const prompts = generateGeoPrompts({ services: geoServices, cities: cityNames }).filter((p) => p.service && ids.has(p.service))
+  const have = new Set((await payload.find({ collection: 'ai-prompts', limit: 100000, pagination: false, ...opts, select: { prompt: true } as never })).docs.map((d) => String((d as { prompt?: string }).prompt).trim()))
+  const cityId = new Map(cityDocs.docs.map((c) => [(c as unknown as { slug: Record<Loc, string> }).slug?.fr, c.id as number]))
+  let geo = 0
+  for (const p of prompts) {
+    if (have.has(p.prompt)) continue
+    await payload.create({ collection: 'ai-prompts', ...opts, data: { prompt: p.prompt, language: p.language, intentType: p.intentType, service: ids.get(p.service!), city: p.city ? cityId.get(p.city) : undefined, origin: 'suggested', active: p.intentType === 'best' || p.intentType === 'recommended' } as never })
+    geo++
+  }
+  console.log(`✔ ${geo} prompts GEO ajoutés pour les nouveaux services`)
+
+  // 8. concurrents : couverture observée le 12/12/2026 (pages publiques)
+  const GAP = 'Observé le 12/12/2026 sur son site : aucune page dédiée au media buying, à l’e-réputation, au WhatsApp marketing, aux chatbots ni aux agents IA. Hooked couvre ces services (pages v2).'
+  const mm = await payload.find({ collection: 'competitors', where: { name: { equals: 'Market Media' } }, limit: 1, ...opts })
+  if (mm.docs[0] && !String((mm.docs[0] as { differentiation?: string }).differentiation ?? '').includes('12/12/2026'))
+    await payload.update({ collection: 'competitors', id: mm.docs[0].id, ...opts, data: { differentiation: [String((mm.docs[0] as { differentiation?: string }).differentiation ?? ''), GAP].filter(Boolean).join('\n') } as never })
+  const rh = await payload.find({ collection: 'competitors', where: { domain: { contains: 'rhillane' } }, limit: 1, ...opts })
+  if (!rh.docs.length)
+    await payload.create({ collection: 'competitors', ...opts, data: { name: 'Rhillane Marketing Digital', domain: 'rhillane.com', kind: 'agency', strengths: 'Pages services et pages villes (Casablanca, Rabat, Marrakech, Tanger, Fès, Agadir) ; présence sur Clutch, Sortlist et Trustpilot.', differentiation: GAP } as never })
+  console.log('✔ concurrents mis à jour (Market Media, Rhillane)')
 
   console.log('\nURL publiées :')
   for (const s of services) console.log(`  ${s.fr.title} : /fr/${s.fr.slug} · /en/${s.en.slug} · /ar/${s.ar.slug}`)

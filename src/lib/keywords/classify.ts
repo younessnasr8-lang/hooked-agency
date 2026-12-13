@@ -239,9 +239,22 @@ const MARKET = /\b(maroc|morocco|moroccan|marocaine?s?)\b|المغرب|مغرب�
 /**
  * @param hasCity un nom de ville marocaine a été détecté dans le mot-clé
  */
-export function classifyKeyword(keyword: string, hasCity: boolean): Classification {
+export type DynamicRule = { service: string; cluster: string; re: RegExp }
+
+/** Règles saisies dans le CMS (onglet « Intelligence » d'un service) : un terme par ligne, normalisé. */
+export function rulesFromTerms(service: string, terms: string | null | undefined): DynamicRule | null {
+  const list = (terms ?? '')
+    .split(/\r?\n|,/)
+    .map((t) => normalizeKw(t))
+    .filter((t) => t.length >= 2)
+  if (!list.length) return null
+  const esc = list.map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))
+  return { service, cluster: service, re: new RegExp(`(^|[^\\p{L}\\p{N}])(${esc.join('|')})($|[^\\p{L}\\p{N}])`, 'u') }
+}
+
+export function classifyKeyword(keyword: string, hasCity: boolean, dynamic: DynamicRule[] = []): Classification {
   const k = normalizeKw(keyword)
-  const rule = SERVICE_RULES.find((r) => r.re.test(k))
+  const rule = dynamic.find((r) => r.re.test(k)) ?? SERVICE_RULES.find((r) => r.re.test(k))
   const service = rule ? rule.service : null
   const cluster = rule ? rule.cluster : 'marketing-digital'
   const off = OFF_TARGET.find((o) => o.re.test(k))

@@ -17,6 +17,7 @@ import * as migration_20261212_115056_security_2fa_events from './20261212_11505
 import * as migration_20261212_121904_experts_consent_pricing_noindex from './20261212_121904_experts_consent_pricing_noindex';
 import * as migration_20261212_123528_ai_bots_categories from './20261212_123528_ai_bots_categories';
 import * as migration_20261212_123622_content_reviewed_at from './20261212_123622_content_reviewed_at';
+import * as migration_20261212_231424_services_intelligence from './20261212_231424_services_intelligence';
 
 export const migrations = [
   {
@@ -112,6 +113,11 @@ export const migrations = [
   {
     up: migration_20261212_123622_content_reviewed_at.up,
     down: migration_20261212_123622_content_reviewed_at.down,
-    name: '20261212_123622_content_reviewed_at'
+    name: '20261212_123622_content_reviewed_at',
+  },
+  {
+    up: migration_20261212_231424_services_intelligence.up,
+    down: migration_20261212_231424_services_intelligence.down,
+    name: '20261212_231424_services_intelligence'
   },
 ];

@@ -79,6 +79,13 @@ export const Services: CollectionConfig = {
       admin: { position: 'sidebar' },
     },
     {
+      name: 'showInMenu',
+      type: 'checkbox',
+      label: 'Afficher dans le méga-menu',
+      defaultValue: true,
+      admin: { position: 'sidebar', description: 'Décocher pour une spécialisation (la page reste en ligne et dans le sitemap).' },
+    },
+    {
       type: 'tabs',
       tabs: [
         {
@@ -331,6 +338,35 @@ export const Services: CollectionConfig = {
           ],
         },
         { label: 'SEO', fields: [seoGroup] },
+        {
+          label: 'Intelligence',
+          description: 'Rend le service exploitable par Hooked OS sans développement : prompts GEO, opportunités SEO, classement des mots-clés.',
+          fields: [
+            {
+              name: 'searchLabel',
+              type: 'text',
+              localized: true,
+              label: 'Nom générique recherché (singulier)',
+              admin: { description: 'Forme féminine utilisée dans les prompts GEO et les opportunités : « agence de media buying », « société de production audiovisuelle ».' },
+            },
+            {
+              name: 'searchLabelPlural',
+              type: 'text',
+              localized: true,
+              label: 'Nom générique (pluriel)',
+              admin: { description: 'Ex. « agences de media buying ».' },
+            },
+            {
+              name: 'classifierTerms',
+              type: 'textarea',
+              label: 'Termes de classement des mots-clés',
+              admin: {
+                description:
+                  'Un terme par ligne (FR, EN ou AR, sans accents nécessaires). Un mot-clé importé qui contient l’un de ces termes est rattaché à ce service, avant les règles par défaut.',
+              },
+            },
+          ],
+        },
       ],
     },
   ],

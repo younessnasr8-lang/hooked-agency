@@ -242,7 +242,7 @@ export function linkRecommendations(
   const links: Opportunity['internalLinks'] = []
   const s = serviceId ? ctx.svc.find((x) => x.id === serviceId) : undefined
   const c = cityId ? ctx.city.find((x) => x.id === cityId) : undefined
-  const label = (svcSlug?: string) => LABELS[svcSlug ?? '_general']?.[lang] ?? ''
+  const label = (svcSlug?: string) => svcLabel(ctx, svcSlug, lang)
   const cityName = (id: number) => ctx.cityNames.get(id)?.[lang] ?? ''
   const push = (url: string | undefined, anchor: string, reason: string, exists = true) => {
     if (!url || url === self || links.some((l) => l.url === url)) return
@@ -343,6 +343,14 @@ async function loadContext(payload: Payload) {
   return { ...base, cityNames, subServices, related }
 }
 type Ctx = Awaited<ReturnType<typeof loadContext>>
+
+/** Libellé orienté recherche : table interne, sinon « Nom générique » saisi dans le CMS, sinon titre du service. */
+function svcLabel(ctx: Pick<Ctx, 'svc'>, slug: string | undefined, lang: Loc): string {
+  const fixed = LABELS[slug ?? '_general']?.[lang]
+  if (fixed) return fixed
+  const s = slug ? ctx.svc.find((x) => x.slug.fr === slug) : undefined
+  return s?.label?.[lang] || s?.title?.[lang] || ''
+}
 export async function computeOpportunities(payload: Payload): Promise<Opportunity[]> {
   const ctx = await loadContext(payload)
   const res = await payload.find({
@@ -417,7 +425,7 @@ export async function computeOpportunities(payload: Payload): Promise<Opportunit
     if (demand === 0) continue // aucune donnée mesurée : rien à prioriser
     const measured = g.filter((k) => typeof k.volume === 'number').length
     const s = serviceId ? ctx.svc.find((x) => x.id === serviceId) : undefined
-    const label = LABELS[s?.slug.fr ?? '_general']?.[lang] ?? LABELS._general[lang]
+    const label = svcLabel(ctx, s?.slug.fr, lang) || LABELS._general[lang]
     const cityName = city ? (ctx.cityNames.get(city)?.[lang] ?? '') : undefined
     // Mot-clé principal : volume × adéquation au libellé du service (+ terme « agence »), jamais « freelance / gratuit »
     const head = normalizeKw(label)
