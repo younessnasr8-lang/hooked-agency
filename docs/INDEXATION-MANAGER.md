@@ -53,42 +53,67 @@ Données : collections `index-urls` (une ligne par URL) et `index-submissions` (
 - Aucune modification automatique de contenu, de robots.txt, de noindex ou de redirection : ces corrections sont
   recommandées par le Technical SEO Agent et validées par la direction.
 
-## Répartition des comptes Google (décision de la direction, 13/12/2026)
+## Compte Google principal (décision de la direction, 13/12/2026, remplace la répartition en deux comptes)
 
-| Compte | Rôle | Services |
+Toutes les intégrations de Hooked Agency et de Hooked OS sont centralisées sur **un seul compte Google principal**
+(adresse connue de la direction, volontairement absente de ce dépôt public) : Google Cloud et ses API, Search Console,
+Google Drive (sauvegardes chiffrées), Bing Webmaster Tools, GA4, GTM, Google Business Profile, Google Ads.
+
+| Service | Situation | Méthode, sans perte de données ni d'historique |
 |---|---|---|
-| Compte « marketing » (propriétaire actuel) | Propriétaire, inchangé | Search Console (propriété existante), Google Ads, Keyword Planner, Bing Webmaster Tools |
-| Compte « technique » | Infrastructure | Projet Google Cloud, compte de service Indexation Manager, GA4, GTM |
+| Search Console (propriété existante, ancien compte) | Conservée | L'ancien compte ajoute le compte principal comme **propriétaire** ; la propriété n'est ni recréée ni supprimée |
+| Google Cloud (projet, API Search Console, compte de service) | Nouveau, sur le compte principal | Projet gratuit, sans facturation |
+| Bing Webmaster Tools | Nouveau, sur le compte principal | Import depuis Search Console (après l'étape précédente) |
+| Sauvegardes Google Drive (rclone) | Migration de l'ancien Drive vers celui du compte principal | Mêmes clés de chiffrement ; nouvelle copie restaurée et validée **avant** la bascule ; ancien Drive conservé jusqu'à validation |
+| Google Business Profile, Google Ads, GA4, GTM (s'ils existent sur l'ancien compte) | Conservés | Ajout du compte principal comme propriétaire / administrateur |
 
-Le pont entre les deux est le **compte de service** : il appartient au projet Cloud du compte technique et reçoit
-l'autorisation « Complète » sur la propriété Search Console du compte marketing. Aucune propriété n'est recréée, aucune
-propriété ne change de propriétaire, les sauvegardes Google Drive (rclone `hooked-offsite`) ne sont pas touchées.
+Règles : aucune propriété recréée ; aucun ancien accès retiré avant que le nouveau soit validé ; aucune dépense ; aucune
+clé ni aucun jeton dans une conversation, un e-mail ou Git (dépôt sur le serveur par `scp` ou saisie masquée).
 
-## Autorisations à fournir
+## Autorisations à fournir (toutes sur le compte principal)
 
-### Google Search Console (obligatoire pour l'inspection et la soumission du sitemap)
+### 1. Search Console : donner la propriété au compte principal (depuis l'ancien compte)
 
-1. **Projet Google Cloud** (gratuit, sans facturation) : console.cloud.google.com → Nouveau projet « hooked-indexation ».
-2. **Activer l'API** : API et services → Bibliothèque → « Google Search Console API » → Activer.
+Search Console → propriété hookeddigitalagency.com → Paramètres → Utilisateurs et autorisations → Ajouter un
+utilisateur → adresse du compte principal → autorisation **Propriétaire**. Les données et l'historique restent attachés
+à la propriété, pas à l'utilisateur. Pour une propriété totalement indépendante de l'ancien compte, le compte principal
+peut ensuite devenir propriétaire validé (enregistrement TXT DNS : accord de la direction requis).
+
+### 2. Google Cloud et compte de service (connecté au compte principal)
+
+1. **Projet** (gratuit, sans facturation) : console.cloud.google.com → Nouveau projet « hooked-indexation ».
+2. **API** : API et services → Bibliothèque → « Google Search Console API » → Activer.
 3. **Compte de service** : IAM et administration → Comptes de service → Créer (nom « hooked-indexation », aucun rôle
-   de projet nécessaire) → onglet Clés → Ajouter une clé → JSON. Le fichier téléchargé est un secret.
-4. **Accès à la propriété** : Search Console → propriété hookeddigitalagency.com → Paramètres → Utilisateurs et
-   autorisations → Ajouter un utilisateur → adresse du compte de service (`…@….iam.gserviceaccount.com`) →
-   autorisation **Complète** (nécessaire pour soumettre le sitemap ; « Restreinte » ne permet que l'inspection).
-5. **Type de propriété** : propriété de domaine → `GSC_SITE_URL=sc-domain:hookeddigitalagency.com` ; propriété
-   préfixe d'URL → `GSC_SITE_URL=https://hookeddigitalagency.com/`.
-6. **Dépôt de la clé** : `GSC_SERVICE_ACCOUNT_JSON` (contenu du JSON sur une ligne) dans
-   `/srv/hooked-prod/.env.production`, par la direction ou par copie directe du fichier sur le serveur (jamais par
-   e-mail ni dans une conversation).
+   de projet) → onglet Clés → Ajouter une clé → JSON. Le fichier téléchargé est un secret.
+4. **Dépôt de la clé** sur le serveur, depuis le PC, sans l'ouvrir :
+   `scp <fichier>.json root@189.105.62.228:/root/secrets/gsc-service-account.json` (puis `chmod 600`).
+   Elle n'est copiée dans `/srv/hooked-prod/.env.production` (`GSC_SERVICE_ACCOUNT_JSON`) qu'à l'activation en
+   production, validée par la direction.
+5. **Accès à la propriété** : Search Console → Utilisateurs et autorisations → Ajouter un utilisateur → adresse du
+   compte de service (`…@….iam.gserviceaccount.com`) → **Complète** (nécessaire pour soumettre le sitemap).
+6. **Type de propriété** : domaine → `GSC_SITE_URL=sc-domain:hookeddigitalagency.com` ; préfixe d'URL →
+   `GSC_SITE_URL=https://hookeddigitalagency.com/`.
 
-### Bing Webmaster Tools et IndexNow
+### 3. Bing Webmaster Tools et IndexNow
 
-1. **IndexNow** (aucun compte) : une clé publique est générée sur le serveur (`INDEXNOW_KEY`, 32 caractères
-   hexadécimaux) et servie sur `https://hookeddigitalagency.com/indexnow-key.txt`.
-2. **Bing Webmaster Tools** (recommandé pour suivre l'indexation Bing / Copilot) : bing.com/webmasters → Ajouter un
-   site → « Importer depuis Google Search Console » (vérification automatique) → l'onglet IndexNow montre les URL reçues.
-3. **Clé API Bing** (facultative : déclaration du sitemap et statistiques) : Paramètres → Accès à l'API → Clé API →
-   `BING_WEBMASTER_API_KEY` et `BING_SITE_URL=https://hookeddigitalagency.com/`.
+1. **Bing Webmaster Tools** : bing.com/webmasters, connexion avec le compte principal → Ajouter un site → « Importer
+   depuis Google Search Console » (vérification automatique, possible une fois l'étape 1 faite).
+2. **Clé API Bing** (facultative) : Paramètres → Accès à l'API → Clé API → saisie masquée sur le serveur
+   (`/root/secrets/bing-api-key`), puis `BING_WEBMASTER_API_KEY` et `BING_SITE_URL=https://hookeddigitalagency.com/`
+   à l'activation en production.
+3. **IndexNow** (aucun compte) : clé publique générée sur le serveur (`INDEXNOW_KEY`, 32 caractères hexadécimaux),
+   servie sur `https://hookeddigitalagency.com/indexnow-key.txt` une fois la production activée.
+
+### 4. Sauvegardes Google Drive (voir BACKUP-RESTORE.md, « Changement de compte Google »)
+
+Restauration de l'existant vérifiée d'abord ; nouveau Drive connecté sous un remote temporaire avec les **mêmes clés
+de chiffrement** ; copie complète puis restauration testée depuis le nouveau Drive ; bascule ; l'ancien Drive reste
+intact jusqu'à la validation de la direction, qui révoque ensuite l'accès rclone de l'ancien compte.
+
+### Retrait des anciens accès (seulement après validation)
+
+Quand le compte principal est propriétaire partout et que chaque connexion est verte : l'ancien compte peut être retiré
+de Search Console, Business Profile, Ads, etc., et l'accès rclone de l'ancien compte révoqué. Jamais avant.
 
 ## Activation en production (après validation du déploiement)
 

@@ -52,3 +52,22 @@ Ne jamais restaurer une sauvegarde postérieure à la compromission sans l'avoir
 - [ ] Cron quotidien (installé par `setup-vps.sh`) et copie externe.
 - [ ] Test de restauration complet sur le staging, chronométré, pour valider le RTO : `bash deploy/restore-test.sh staging` puis `--offsite` (résultat dans `restore-test.json`, contrôlé par `deploy/verify-server.sh`).
 - [ ] Monter `status.json` dans le conteneur (`BACKUP_DIR`).
+
+## 7. Changement de compte Google (Drive des sauvegardes externes)
+
+Décision du 13/12/2026 : les sauvegardes externes passent sur le Drive du compte Google principal. Procédure sans perte
+et sans interruption (script `/root/offsite-migration.sh` sur le serveur, lancé par la direction pour la saisie du jeton) :
+
+1. **Avant toute modification** : `bash deploy/restore-test.sh staging --offsite` et `production --offsite` depuis le
+   Drive actuel (doivent réussir).
+2. Copie de sécurité de `/root/.config/rclone/rclone.conf` (600).
+3. Nouveau jeton `rclone authorize "drive" "eyJzY29wZSI6ImRyaXZlLmZpbGUifQ"` (portée `drive.file`) avec le compte
+   principal, collé sans écho dans le script → remotes temporaires `hooked-raw-new` et `hooked-offsite-new`.
+   Le remote crypt reprend **les mêmes clés de chiffrement** (valeurs masquées recopiées de la configuration, jamais
+   affichées) : les clés déjà notées par la direction restent valables.
+4. Copie complète `hooked-offsite:` → `hooked-offsite-new:` (historique inclus), comparaison des listes de fichiers.
+5. `OFFSITE_REMOTE=hooked-offsite-new bash deploy/restore-test.sh staging --offsite` et `production --offsite`.
+6. Bascule seulement si tout réussit : les remotes actuels deviennent `hooked-*-old`, les nouveaux `hooked-*`.
+   Les sauvegardes planifiées utilisent alors le nouveau Drive.
+7. Après validation par la direction : révocation de l'accès rclone de l'ancien compte, suppression des remotes `-old`.
+   Les fichiers de l'ancien Drive restent en place tant que la direction ne demande pas leur suppression.

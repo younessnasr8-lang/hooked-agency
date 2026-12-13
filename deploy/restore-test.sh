@@ -14,12 +14,13 @@ dc() { (cd "$APP_DIR" && docker compose -p "$PROJECT" --env-file .env.production
 psqlq() { dc exec -T db psql -U hooked -v ON_ERROR_STOP=1 -tA "$@"; }
 T0=$(date +%s)
 
+REMOTE=${OFFSITE_REMOTE:-hooked-offsite}   # remote rclone crypt (autre nom : test d'un nouveau Drive avant bascule)
 if [ "${2:-}" = --offsite ]; then
   # Récupération depuis la copie externe chiffrée : prouve que le mot de passe rclone crypt et la copie sont utilisables
-  NAME=$(rclone lsf "hooked-offsite:$ENVIRONMENT" --files-only --include 'db-*.dump' | sort | tail -1)
-  [ -n "$NAME" ] || { echo "Aucune sauvegarde sur hooked-offsite:$ENVIRONMENT"; exit 1; }
+  NAME=$(rclone lsf "$REMOTE:$ENVIRONMENT" --files-only --include 'db-*.dump' | sort | tail -1)
+  [ -n "$NAME" ] || { echo "Aucune sauvegarde sur $REMOTE:$ENVIRONMENT"; exit 1; }
   STAMP=${NAME#db-}; STAMP=${STAMP%.dump}
-  rclone copy "hooked-offsite:$ENVIRONMENT/$NAME" "$TMP/" && rclone copy "hooked-offsite:$ENVIRONMENT/SHA256SUMS-$STAMP" "$TMP/"
+  rclone copy "$REMOTE:$ENVIRONMENT/$NAME" "$TMP/" && rclone copy "$REMOTE:$ENVIRONMENT/SHA256SUMS-$STAMP" "$TMP/"
   DUMP=$TMP/$NAME; SRC=offsite
 else
   DUMP=$(ls -1t "$BK"/db-*.dump | head -1); STAMP=$(basename "$DUMP" .dump | sed 's/^db-//'); SRC=local
