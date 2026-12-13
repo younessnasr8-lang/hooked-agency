@@ -169,6 +169,7 @@ export function ConsentManager({
       role="dialog"
       aria-modal="false"
       aria-labelledby="consent-title"
+      data-consent-banner
       className="fixed inset-x-3 bottom-3 z-[70] mx-auto max-w-2xl rounded-2xl border border-line bg-white p-5 text-ink shadow-2xl sm:inset-x-6"
     >
       <p id="consent-title" className="text-base font-bold">

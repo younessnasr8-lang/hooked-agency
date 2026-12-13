@@ -187,3 +187,9 @@
     transform: scaleX(-1);
   }
 }
+
+/* Menu mobile ouvert : pas de bouton WhatsApp flottant par-dessus le panneau (MobileMenu pose html[data-menu-open]). */
+html[data-menu-open] [data-floating-whatsapp],
+html[data-menu-open] [data-consent-banner] {
+  display: none;
+}

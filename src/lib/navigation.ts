@@ -46,7 +46,7 @@ export function categoryOf<T extends { serviceCategory?: unknown; category?: str
 }
 
 export type NavItem = {
-  kind: 'home' | 'services' | 'cities' | 'sectors' | 'link' | 'submenu'
+  kind: 'home' | 'services' | 'cities' | 'sectors' | 'cases' | 'resources' | 'about' | 'link' | 'submenu'
   label?: string | null
   hidden?: boolean | null
   link?: CmsLink | null
@@ -66,10 +66,12 @@ export type NavConfig = {
 
 /** Structure par défaut = site actuel (utilisée tant que rien n'est publié dans « Menus et pied de page »). */
 export const DEFAULT_HEADER: NavItem[] = [
-  { kind: 'home' },
   { kind: 'services', showAllLink: true },
-  { kind: 'cities', showAllLink: true },
   { kind: 'sectors' },
+  { kind: 'cities', showAllLink: true },
+  { kind: 'cases' },
+  { kind: 'resources' },
+  { kind: 'about' },
 ]
 export const DEFAULT_FOOTER: FooterColumn[] = [{ kind: 'services', limit: 8 }, { kind: 'cities' }, { kind: 'agency-contact' }]
 

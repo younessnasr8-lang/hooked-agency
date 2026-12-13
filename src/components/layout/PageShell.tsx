@@ -1,6 +1,6 @@
 import type { Locale } from '@/i18n/config'
 import { getDictionary } from '@/i18n/dictionaries'
-import { getCities, getNavigation, getSectors, getServiceCategories, getServices, getSettings, getSystemPageLinks } from '@/lib/data'
+import { getCaseStudyList, getCities, getNavigation, getPosts, getSectors, getServiceCategories, getServices, getSettings, getSystemPageLinks } from '@/lib/data'
 import { loadSiteConfig } from '@/lib/siteConfig'
 import { setSystemLabels } from '@/lib/navigation'
 import { ConsentManager } from '../tracking/ConsentManager'
@@ -23,7 +23,7 @@ export async function PageShell({
   children: React.ReactNode
 }) {
   await loadSiteConfig(locale)
-  const [settings, services, cities, sectors, pageLinks, nav, categories] = await Promise.all([
+  const [settings, services, cities, sectors, pageLinks, nav, categories, cases, posts] = await Promise.all([
     getSettings(locale),
     getServices(locale),
     getCities(locale),
@@ -31,6 +31,8 @@ export async function PageShell({
     getSystemPageLinks(locale),
     getNavigation(locale),
     getServiceCategories(locale),
+    getCaseStudyList(locale),
+    getPosts(locale, 1),
   ])
   const t = getDictionary(locale)
   setSystemLabels(locale, { home: t.nav.home, quote: t.nav.quote, services: t.nav.allServices, cities: t.nav.allCities, tools: t.tools.name, academy: t.academy.name, observatory: t.observatory.name, pricing: t.pricingPage.navLabel, blog: t.blog.name })
@@ -56,6 +58,10 @@ export async function PageShell({
           active={active}
           nav={nav}
           categories={categories}
+          caseCount={cases.length}
+          postCount={posts.length}
+          aboutPath={pageLinks.about?.path}
+          whatsapp={settings.whatsapp}
         />
         <main id="contenu">{children}</main>
       </div>

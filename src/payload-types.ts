@@ -4960,7 +4960,7 @@ export interface Navigation {
   header?: {
     items?:
       | {
-          kind: 'home' | 'services' | 'cities' | 'sectors' | 'link' | 'submenu';
+          kind: 'home' | 'services' | 'cities' | 'sectors' | 'cases' | 'resources' | 'about' | 'link' | 'submenu';
           /**
            * Vide = libellé par défaut (Textes du site), traduit automatiquement dans chaque langue.
            */

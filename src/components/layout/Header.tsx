@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { ChevronDown, Globe, Menu } from 'lucide-react'
+import { ChevronDown, Globe } from 'lucide-react'
 import { localeMeta, locales, type Locale } from '@/i18n/config'
 import { getDictionary } from '@/i18n/dictionaries'
 import type { City, Sector, Service } from '@/payload-types'
@@ -16,6 +16,8 @@ import { homePath, pagePath, systemPath } from '@/lib/urls'
 import { Logo } from '../brand/Brand'
 import { Icon } from '../ui/Icon'
 import { Button } from '../ui/Button'
+import { MobileMenu, type MenuGroup, type MenuLink, type MobileMenuData } from './MobileMenu'
+import { systemPages } from '@/i18n/config'
 
 const CATEGORY_LABELS: Record<Locale, Record<string, string>> = {
   fr: Object.fromEntries(SERVICE_CATEGORIES.map((c) => [c.value, c.label])),
@@ -50,7 +52,20 @@ type Props = {
   /** Menus publiés depuis le dashboard (vide = structure par défaut) */
   nav?: NavConfig
   categories?: ServiceCategory[]
+  /** Études de cas visibles (production : vérifiées) — rubrique affichée seulement s'il y en a. */
+  caseCount?: number
+  /** Articles publiés — Insights affiché seulement s'il y en a. */
+  postCount?: number
+  /** Page « À propos » publiée (Page Builder, rôle about). */
+  aboutPath?: string
+  whatsapp?: string | null
 }
+
+const UI = {
+  fr: { close: 'Fermer le menu', open: 'Menu principal', sectorsAll: 'Tous les secteurs', explore: 'Explorer', company: 'Agence' },
+  en: { close: 'Close menu', open: 'Main menu', sectorsAll: 'All sectors', explore: 'Explore', company: 'Agency' },
+  ar: { close: 'إغلاق القائمة', open: 'القائمة الرئيسية', sectorsAll: 'كل القطاعات', explore: 'استكشف', company: 'الوكالة' },
+} as const
 
 function NavTrigger({ label, active }: { label: string; active?: boolean }) {
   return (
@@ -75,7 +90,12 @@ export function Header({
   active,
   nav,
   categories = [],
+  caseCount = 0,
+  postCount = 0,
+  aboutPath,
+  whatsapp,
 }: Props) {
+  const ui = UI[locale]
   const t = getDictionary(locale)
   // Catégories gérées dans le dashboard ; repli sur les anciennes catégories fixes si la collection est vide
   const cats: ServiceCategory[] = categories.length
@@ -100,20 +120,75 @@ export function Header({
   const ctaHref = ctaLink.href
   const labelOf = (i: NavItem, def: string) => i.label || def
 
+  // Ressources : seulement ce qui est publié (Insights dépend des articles publiés).
+  const resources: MenuLink[] = [
+    { href: systemPath(locale, 'observatory'), label: t.observatory.name },
+    { href: systemPath(locale, 'academy'), label: t.academy.name },
+    ...(postCount > 0 ? [{ href: `/${locale}/blog`, label: t.blog.name }] : []),
+    { href: systemPath(locale, 'tools'), label: t.tools.name },
+  ]
+  const casesHref = `/${locale}/${systemPages.caseStudies[locale]}`
+  const sectorLinks: MenuLink[] = sectors.filter((x) => x.pageEnabled).map((x) => ({ href: pagePath(locale, x.slug), label: x.name }))
+
+  // Menu mobile : même architecture que le desktop, catégories au premier niveau.
+  const entries: MobileMenuData['entries'] = []
+  for (const item of items) {
+    if (item.kind === 'services') {
+      entries.push({ type: 'heading', label: labelOf(item, t.nav.services) })
+      for (const c of byCat)
+        entries.push({
+          type: 'group',
+          group: { key: `cat-${c.key}`, label: c.name, links: c.items.map((x) => ({ href: pagePath(locale, x.slug), label: x.title })) },
+        })
+      if (item.showAllLink !== false) entries.push({ type: 'link', link: { href: systemPath(locale, 'services'), label: t.nav.allServices } })
+      entries.push({ type: 'heading', label: ui.explore })
+    } else if (item.kind === 'sectors' && sectorLinks.length) {
+      entries.push({ type: 'group', group: { key: 'sectors', label: labelOf(item, t.nav.sectors), links: sectorLinks } })
+    } else if (item.kind === 'cities' && cities.length) {
+      const g: MenuGroup = { key: 'cities', label: labelOf(item, t.nav.cities), links: cities.map((c) => ({ href: pagePath(locale, c.slug), label: c.name })) }
+      if (item.showAllLink !== false) g.footer = { href: systemPath(locale, 'cities'), label: t.nav.allCities }
+      entries.push({ type: 'group', group: g })
+    } else if (item.kind === 'cases' && caseCount > 0) {
+      entries.push({ type: 'link', link: { href: casesHref, label: labelOf(item, t.nav.cases) } })
+    } else if (item.kind === 'resources') {
+      entries.push({ type: 'group', group: { key: 'resources', label: labelOf(item, t.nav.resources), links: resources } })
+    } else if (item.kind === 'about' && aboutPath) {
+      entries.push({ type: 'link', link: { href: aboutPath, label: labelOf(item, t.nav.about) } })
+    } else if (item.kind === 'home') {
+      entries.push({ type: 'link', link: { href: homePath(locale), label: labelOf(item, t.nav.home) } })
+    } else if (item.kind === 'link') {
+      const l = resolveLink(item.link, locale, item.label ?? '')
+      if (l) entries.push({ type: 'link', link: { href: l.href, label: labelOf(item, l.label), newTab: l.newTab } })
+    } else if (item.kind === 'submenu') {
+      const links = (item.children ?? []).map((c) => resolveLink(c, locale, c.label ?? '')).filter(Boolean) as { href: string; label: string; newTab: boolean }[]
+      if (links.length) entries.push({ type: 'group', group: { key: `sub-${item.label}`, label: item.label || '', links } })
+    }
+  }
+  const mobile: MobileMenuData = {
+    locale,
+    home: homePath(locale),
+    entries,
+    languages: locales.map((l) => ({ code: l, label: localeMeta[l].label, href: alternates[l] ?? homePath(l), hreflang: localeMeta[l].hreflang, current: l === locale })),
+    cta: { href: ctaHref, label: ctaLabel },
+    whatsapp,
+    labels: { open: ui.open, close: ui.close, language: t.nav.language, whatsapp: t.cookieBanner.whatsapp },
+  }
+  const dropdown = 'invisible absolute top-full z-50 pt-4 opacity-0 transition duration-200 group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100'
+
   return (
-    <header className="absolute inset-x-0 top-0 z-50">
+    <header className="absolute inset-x-0 top-0 z-[80]">
       <a
         href="#contenu"
         className="sr-only focus:not-sr-only focus:absolute focus:start-4 focus:top-4 focus:rounded-full focus:bg-white focus:px-4 focus:py-2 focus:text-ink"
       >
         {t.nav.skip}
       </a>
-      <div className="container-x flex h-[76px] items-center gap-6">
+      <div className="container-x relative flex h-[76px] items-center gap-6">
         <Logo href={homePath(locale)} />
 
         <nav
           aria-label="Navigation principale"
-          className="ms-auto hidden items-center gap-7 lg:flex"
+          className="ms-auto hidden items-center gap-5 whitespace-nowrap lg:flex xl:gap-7"
         >
           {items.map((item, idx) => {
             if (item.kind === 'home')
@@ -173,16 +248,16 @@ export function Header({
             }
             if (item.kind === 'services')
               return (
-                /* Méga-menu Services : vrais liens HTML, ouverts au survol et au clavier (focus-within) */
-                <div key={idx} className="group relative">
+                /* Méga-menu Services : vrais liens HTML, ouverts au survol et au clavier (focus-within), centré sur l'en-tête ; la zone de survol couvre toute la hauteur de l'en-tête */
+                <div key={idx} className="group flex h-[76px] items-center">
                   <button type="button" className="cursor-default" aria-haspopup="true">
                     <NavTrigger
                       label={labelOf(item, t.nav.services)}
                       active={active === 'services'}
                     />
                   </button>
-                  <div className="invisible absolute start-1/2 top-full z-50 w-[min(92vw,880px)] -translate-x-1/2 pt-4 opacity-0 transition duration-200 group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100 rtl:translate-x-1/2">
-                    <div className="grid max-h-[calc(100vh-7rem)] grid-cols-3 gap-6 overflow-y-auto overscroll-contain rounded-3xl border border-line bg-white p-6 shadow-2xl">
+                  <div className="invisible absolute inset-x-0 top-full z-50 mx-auto w-[min(94vw,1080px)] pt-1 opacity-0 transition duration-200 group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
+                    <div className="grid max-h-[calc(100vh-7rem)] grid-cols-4 gap-x-6 gap-y-5 overflow-y-auto whitespace-normal overscroll-contain rounded-3xl border border-line bg-white p-6 shadow-2xl">
                       {byCat.map((cat) => (
                         <div key={cat.key}>
                           <p className="mb-2 text-xs font-semibold tracking-wide text-violet uppercase rtl:tracking-normal">
@@ -193,9 +268,11 @@ export function Header({
                               <li key={s.id}>
                                 <Link
                                   href={pagePath(locale, s.slug)}
-                                  className="flex items-center gap-2 rounded-lg px-2 py-1.5 text-sm text-ink hover:bg-lavande"
+                                  className="flex items-start gap-2 rounded-lg px-2 py-1.5 text-sm leading-snug text-ink hover:bg-lavande"
                                 >
-                                  <Icon name={s.icon} className="size-4 text-violet" />
+                                  <span className="mt-0.5 grid size-4 shrink-0 place-items-center" aria-hidden="true">
+                                    <Icon name={s.icon || 'sparkles'} className="size-4 text-violet" />
+                                  </span>
                                   {s.title}
                                 </Link>
                               </li>
@@ -204,7 +281,7 @@ export function Header({
                         </div>
                       ))}
                       {item.showAllLink !== false && (
-                        <div className="col-span-3 flex items-center justify-between rounded-2xl bg-ice px-4 py-3">
+                        <div className="col-span-4 flex items-center justify-between rounded-2xl bg-ice px-4 py-3">
                           <Link
                             href={systemPath(locale, 'services')}
                             className="text-sm font-semibold text-hooked hover:underline"
@@ -285,19 +362,50 @@ export function Header({
                   </div>
                 </div>
               )
+            if (item.kind === 'cases' && caseCount > 0)
+              return (
+                <Link key={idx} href={casesHref} className="relative py-2 text-[14px] font-medium text-white/80 hover:text-white">
+                  {labelOf(item, t.nav.cases)}
+                </Link>
+              )
+            if (item.kind === 'about' && aboutPath)
+              return (
+                <Link key={idx} href={aboutPath} className="relative py-2 text-[14px] font-medium text-white/80 hover:text-white">
+                  {labelOf(item, t.nav.about)}
+                </Link>
+              )
+            if (item.kind === 'resources')
+              return (
+                <div key={idx} className="group relative">
+                  <button type="button" className="cursor-default" aria-haspopup="true">
+                    <NavTrigger label={labelOf(item, t.nav.resources)} />
+                  </button>
+                  <div className={`${dropdown} end-0 w-64 whitespace-normal`}>
+                    <ul className="rounded-2xl border border-line bg-white p-3 shadow-2xl">
+                      {resources.map((l) => (
+                        <li key={l.href}>
+                          <Link href={l.href} className="block rounded-lg px-3 py-2 text-sm text-ink hover:bg-lavande">
+                            {l.label}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              )
             return null
           })}
         </nav>
 
         <div className="ms-auto flex items-center gap-3 lg:ms-0">
-          <span className="hidden sm:block">
+          <span className="hidden sm:block lg:hidden xl:block">
             <Button href={ctaHref} variant="outline-light" size="sm">
               {ctaLabel}
             </Button>
           </span>
 
           {/* Sélecteur de langue : lien vers la version traduite de la page courante (pas de redirection auto). */}
-          <div className="group relative">
+          <div className="group relative hidden lg:block">
             <button
               type="button"
               className="flex items-center gap-1 rounded-full px-2 py-2 text-sm font-semibold text-white"
@@ -325,58 +433,8 @@ export function Header({
             </ul>
           </div>
 
-          {/* Menu mobile sans JavaScript */}
-          <details className="group/m relative lg:hidden">
-            <summary className="grid size-10 cursor-pointer list-none place-items-center rounded-full border border-white/20 text-white [&::-webkit-details-marker]:hidden">
-              <Menu className="size-5" aria-hidden="true" />
-              <span className="sr-only">{t.nav.menu}</span>
-            </summary>
-            <div className="fixed inset-x-3 top-[84px] z-50 max-h-[80vh] overflow-y-auto rounded-3xl bg-white p-5 shadow-2xl">
-              <Link href={homePath(locale)} className="block py-2 font-semibold">
-                {t.nav.home}
-              </Link>
-              <p className="mt-3 text-xs font-semibold text-violet uppercase">{t.nav.services}</p>
-              <ul className="mt-1 grid grid-cols-1 gap-1 sm:grid-cols-2">
-                {services.map((s) => (
-                  <li key={s.id}>
-                    <Link href={pagePath(locale, s.slug)} className="block py-1.5 text-sm">
-                      {s.title}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-              <p className="mt-3 text-xs font-semibold text-violet uppercase">{t.nav.cities}</p>
-              <ul className="mt-1 grid grid-cols-2 gap-1">
-                {cities.map((c) => (
-                  <li key={c.id}>
-                    <Link href={pagePath(locale, c.slug)} className="block py-1.5 text-sm">
-                      {c.name}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-              {items
-                .filter((i) => i.kind === 'link' || i.kind === 'submenu')
-                .flatMap((i) =>
-                  i.kind === 'link'
-                    ? [resolveLink(i.link, locale, i.label ?? '')]
-                    : (i.children ?? []).map((c) => resolveLink(c, locale, c.label ?? '')),
-                )
-                .filter(Boolean)
-                .map((l) => (
-                  <Link
-                    key={l!.href}
-                    href={l!.href}
-                    className="mt-2 block py-1.5 text-sm font-semibold"
-                  >
-                    {l!.label}
-                  </Link>
-                ))}
-              <Button href={ctaHref} className="mt-5 w-full">
-                {ctaLabel}
-              </Button>
-            </div>
-          </details>
+          {/* Menu mobile : panneau en accordéons (liens présents dans le HTML même fermé) */}
+          <MobileMenu data={mobile} logo={<Logo href={homePath(locale)} variant="dark" />} />
         </div>
       </div>
     </header>
