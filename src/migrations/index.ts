@@ -26,6 +26,7 @@ import * as migration_20261213_114519_nav_8_categories from './20261213_114519_n
 import * as migration_20261213_114520_nav_8_categories_data from './20261213_114520_nav_8_categories_data';
 import * as migration_20261213_115630_ai_traffic_verification from './20261213_115630_ai_traffic_verification';
 import * as migration_20261213_175949_indexation_manager from './20261213_175949_indexation_manager';
+import * as migration_20261213_204629_marketing_tracking from './20261213_204629_marketing_tracking';
 
 export const migrations = [
   {
@@ -166,6 +167,11 @@ export const migrations = [
   {
     up: migration_20261213_175949_indexation_manager.up,
     down: migration_20261213_175949_indexation_manager.down,
-    name: '20261213_175949_indexation_manager'
+    name: '20261213_175949_indexation_manager',
+  },
+  {
+    up: migration_20261213_204629_marketing_tracking.up,
+    down: migration_20261213_204629_marketing_tracking.down,
+    name: '20261213_204629_marketing_tracking'
   },
 ];

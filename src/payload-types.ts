@@ -101,6 +101,10 @@ export interface Config {
     'ai-traffic': AiTraffic;
     'index-urls': IndexUrl;
     'index-submissions': IndexSubmission;
+    'tracking-integrations': TrackingIntegration;
+    'tracking-scripts': TrackingScript;
+    'tracking-events': TrackingEvent;
+    'tracking-logs': TrackingLog;
     redirects: Redirect;
     users: User;
     glossary: Glossary;
@@ -150,6 +154,10 @@ export interface Config {
     'ai-traffic': AiTrafficSelect<false> | AiTrafficSelect<true>;
     'index-urls': IndexUrlsSelect<false> | IndexUrlsSelect<true>;
     'index-submissions': IndexSubmissionsSelect<false> | IndexSubmissionsSelect<true>;
+    'tracking-integrations': TrackingIntegrationsSelect<false> | TrackingIntegrationsSelect<true>;
+    'tracking-scripts': TrackingScriptsSelect<false> | TrackingScriptsSelect<true>;
+    'tracking-events': TrackingEventsSelect<false> | TrackingEventsSelect<true>;
+    'tracking-logs': TrackingLogsSelect<false> | TrackingLogsSelect<true>;
     redirects: RedirectsSelect<false> | RedirectsSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
     glossary: GlossarySelect<false> | GlossarySelect<true>;
@@ -169,6 +177,7 @@ export interface Config {
   fallbackLocale: ('false' | 'none' | 'null') | false | null | ('fr' | 'en' | 'ar') | ('fr' | 'en' | 'ar')[];
   globals: {
     'site-settings': SiteSetting;
+    'tracking-control': TrackingControl;
     navigation: Navigation;
     'ui-texts': UiText;
     'ui-texts-pages': UiTextsPage;
@@ -178,6 +187,7 @@ export interface Config {
   };
   globalsSelect: {
     'site-settings': SiteSettingsSelect<false> | SiteSettingsSelect<true>;
+    'tracking-control': TrackingControlSelect<false> | TrackingControlSelect<true>;
     navigation: NavigationSelect<false> | NavigationSelect<true>;
     'ui-texts': UiTextsSelect<false> | UiTextsSelect<true>;
     'ui-texts-pages': UiTextsPagesSelect<false> | UiTextsPagesSelect<true>;
@@ -2281,6 +2291,24 @@ export interface Lead {
     utmContent?: string | null;
     fbclid?: string | null;
     eventId?: string | null;
+    gbraid?: string | null;
+    wbraid?: string | null;
+    ttclid?: string | null;
+    msclkid?: string | null;
+    liFatId?: string | null;
+    landingPage?: string | null;
+    trafficSource?: string | null;
+    firstTouch?:
+      | {
+          [k: string]: unknown;
+        }
+      | unknown[]
+      | string
+      | number
+      | boolean
+      | null;
+    consentAnalytics?: boolean | null;
+    consentMarketing?: boolean | null;
     capiStatus?: string | null;
   };
   activity?:
@@ -2604,6 +2632,222 @@ export interface IndexSubmission {
   simulated?: boolean | null;
   message?: string | null;
   summary?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Identifiants publics uniquement. Les secrets (jetons Conversions API, clés API) restent dans les variables d’environnement du serveur. Tableau de bord : Hooked OS → Marketing & Tracking.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "tracking-integrations".
+ */
+export interface TrackingIntegration {
+  id: number;
+  key:
+    | 'gtm'
+    | 'ga4'
+    | 'google-ads'
+    | 'search-console'
+    | 'meta'
+    | 'tiktok'
+    | 'linkedin'
+    | 'microsoft-uet'
+    | 'bing-indexnow'
+    | 'clarity'
+    | 'custom-scripts'
+    | 'domain-verification'
+    | 'consent-mode';
+  label?: string | null;
+  /**
+   * Désactivée : rien n’est chargé ni envoyé pour cette intégration.
+   */
+  enabled?: boolean | null;
+  /**
+   * Chargé seulement sur hookeddigitalagency.com.
+   */
+  productionId?: string | null;
+  /**
+   * Propriété ou conteneur de test isolé. Vide : rien n’est chargé sur le staging.
+   */
+  stagingId?: string | null;
+  /**
+   * Via GTM : le site ne pousse que le dataLayer, la balise est configurée dans GTM (pas de double installation).
+   */
+  loadVia?: ('gtm' | 'direct') | null;
+  settings?: {
+    adsLeadLabel?: string | null;
+    /**
+     * GTM → Administration → Environnements → Staging → Obtenir l’extrait.
+     */
+    gtmAuth?: string | null;
+    gtmPreview?: string | null;
+    clarityMask?: boolean | null;
+  };
+  verifications?:
+    | {
+        name:
+          | 'google-site-verification'
+          | 'msvalidate.01'
+          | 'facebook-domain-verification'
+          | 'p:domain_verify'
+          | 'yandex-verification'
+          | 'ahrefs-site-verification'
+          | 'tiktok-developers-site-verification';
+        content: string;
+        id?: string | null;
+      }[]
+    | null;
+  notes?: string | null;
+  status?: ('unknown' | 'ok' | 'warning' | 'error' | 'not-configured') | null;
+  lastCheckAt?: string | null;
+  lastCheckMessage?: string | null;
+  checks?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Préférez une intégration native ou un modèle (balise meta, script externe d’un domaine autorisé, JSON-LD). Toute modification du code impose une nouvelle validation avant chargement. Aucun script n’est jamais chargé dans Hooked OS (/admin) ni sur les pages privées.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "tracking-scripts".
+ */
+export interface TrackingScript {
+  id: number;
+  name: string;
+  description?: string | null;
+  kind: 'meta-tag' | 'external-script' | 'json-ld' | 'inline-js' | 'html';
+  metaName?: string | null;
+  metaContent?: string | null;
+  src?: string | null;
+  code?: string | null;
+  position?: ('head' | 'body-start' | 'body-end') | null;
+  consentCategory?: ('necessary' | 'functional' | 'analytics' | 'marketing') | null;
+  priority?: number | null;
+  environments?: ('staging' | 'production')[] | null;
+  locales?: ('fr' | 'en' | 'ar')[] | null;
+  pageTypes?:
+    | (
+        | 'home'
+        | 'service'
+        | 'local-service'
+        | 'city'
+        | 'sector'
+        | 'page'
+        | 'post'
+        | 'blog'
+        | 'case-study'
+        | 'quote'
+        | 'tools'
+        | 'system'
+      )[]
+    | null;
+  pathInclude?: string | null;
+  pathExclude?: string | null;
+  /**
+   * Un script actif n’est chargé qu’une fois validé (et revalidé après chaque modification du code).
+   */
+  active?: boolean | null;
+  reviewStatus?: ('pending' | 'validated' | 'blocked') | null;
+  fingerprint?: string | null;
+  validatedFingerprint?: string | null;
+  validatedBy?: (number | null) | User;
+  validatedAt?: string | null;
+  validationReport?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Bibliothèque d’événements : déclencheurs, paramètres et destinations. Un clic WhatsApp n’est jamais un lead qualifié ; un formulaire en échec ne déclenche aucune conversion.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "tracking-events".
+ */
+export interface TrackingEvent {
+  id: number;
+  key: string;
+  label: string;
+  description?: string | null;
+  enabled?: boolean | null;
+  isConversion?: boolean | null;
+  countsAsLead?: boolean | null;
+  builtin?: boolean | null;
+  source?: ('browser' | 'server' | 'crm') | null;
+  trigger?:
+    | ('page_load' | 'page_type' | 'link_click' | 'css_click' | 'form_start' | 'form_success' | 'custom' | 'crm_stage')
+    | null;
+  /**
+   * Motif de lien, sélecteur CSS, types de pages séparés par des virgules ou étape CRM (qualified, meeting, proposal, won…).
+   */
+  triggerValue?: string | null;
+  destinations?: {
+    ga4?: string | null;
+    adsLabel?: string | null;
+    meta?: string | null;
+    tiktok?: string | null;
+    linkedin?: string | null;
+    uet?: string | null;
+    server?: boolean | null;
+  };
+  /**
+   * Ajoutés au dataLayer. Jamais de nom, e-mail, téléphone ni message (données personnelles).
+   */
+  params?:
+    | {
+        name: string;
+        source?: ('static' | 'page' | 'element') | null;
+        value?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Tests de connexion, événements serveur (dédupliqués), session de test du navigateur, modifications de configuration, coupures d’urgence et validations. Aucune donnée personnelle de prospect.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "tracking-logs".
+ */
+export interface TrackingLog {
+  id: number;
+  kind: 'test' | 'server-event' | 'browser-debug' | 'config-change' | 'validation' | 'kill-switch';
+  provider?: string | null;
+  eventKey?: string | null;
+  dedupKey?: string | null;
+  eventId?: string | null;
+  ok?: boolean | null;
+  simulated?: boolean | null;
+  duplicate?: boolean | null;
+  env?: string | null;
+  path?: string | null;
+  lead?: number | null;
+  user?: (number | null) | User;
+  message?: string | null;
+  detail?:
     | {
         [k: string]: unknown;
       }
@@ -3022,6 +3266,22 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'index-submissions';
         value: number | IndexSubmission;
+      } | null)
+    | ({
+        relationTo: 'tracking-integrations';
+        value: number | TrackingIntegration;
+      } | null)
+    | ({
+        relationTo: 'tracking-scripts';
+        value: number | TrackingScript;
+      } | null)
+    | ({
+        relationTo: 'tracking-events';
+        value: number | TrackingEvent;
+      } | null)
+    | ({
+        relationTo: 'tracking-logs';
+        value: number | TrackingLog;
       } | null)
     | ({
         relationTo: 'redirects';
@@ -4399,6 +4659,16 @@ export interface LeadsSelect<T extends boolean = true> {
         utmContent?: T;
         fbclid?: T;
         eventId?: T;
+        gbraid?: T;
+        wbraid?: T;
+        ttclid?: T;
+        msclkid?: T;
+        liFatId?: T;
+        landingPage?: T;
+        trafficSource?: T;
+        firstTouch?: T;
+        consentAnalytics?: T;
+        consentMarketing?: T;
         capiStatus?: T;
       };
   activity?:
@@ -4775,6 +5045,129 @@ export interface IndexSubmissionsSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "tracking-integrations_select".
+ */
+export interface TrackingIntegrationsSelect<T extends boolean = true> {
+  key?: T;
+  label?: T;
+  enabled?: T;
+  productionId?: T;
+  stagingId?: T;
+  loadVia?: T;
+  settings?:
+    | T
+    | {
+        adsLeadLabel?: T;
+        gtmAuth?: T;
+        gtmPreview?: T;
+        clarityMask?: T;
+      };
+  verifications?:
+    | T
+    | {
+        name?: T;
+        content?: T;
+        id?: T;
+      };
+  notes?: T;
+  status?: T;
+  lastCheckAt?: T;
+  lastCheckMessage?: T;
+  checks?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "tracking-scripts_select".
+ */
+export interface TrackingScriptsSelect<T extends boolean = true> {
+  name?: T;
+  description?: T;
+  kind?: T;
+  metaName?: T;
+  metaContent?: T;
+  src?: T;
+  code?: T;
+  position?: T;
+  consentCategory?: T;
+  priority?: T;
+  environments?: T;
+  locales?: T;
+  pageTypes?: T;
+  pathInclude?: T;
+  pathExclude?: T;
+  active?: T;
+  reviewStatus?: T;
+  fingerprint?: T;
+  validatedFingerprint?: T;
+  validatedBy?: T;
+  validatedAt?: T;
+  validationReport?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "tracking-events_select".
+ */
+export interface TrackingEventsSelect<T extends boolean = true> {
+  key?: T;
+  label?: T;
+  description?: T;
+  enabled?: T;
+  isConversion?: T;
+  countsAsLead?: T;
+  builtin?: T;
+  source?: T;
+  trigger?: T;
+  triggerValue?: T;
+  destinations?:
+    | T
+    | {
+        ga4?: T;
+        adsLabel?: T;
+        meta?: T;
+        tiktok?: T;
+        linkedin?: T;
+        uet?: T;
+        server?: T;
+      };
+  params?:
+    | T
+    | {
+        name?: T;
+        source?: T;
+        value?: T;
+        id?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "tracking-logs_select".
+ */
+export interface TrackingLogsSelect<T extends boolean = true> {
+  kind?: T;
+  provider?: T;
+  eventKey?: T;
+  dedupKey?: T;
+  eventId?: T;
+  ok?: T;
+  simulated?: T;
+  duplicate?: T;
+  env?: T;
+  path?: T;
+  lead?: T;
+  user?: T;
+  message?: T;
+  detail?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "redirects_select".
  */
 export interface RedirectsSelect<T extends boolean = true> {
@@ -5115,6 +5508,32 @@ export interface SiteSetting {
       )[]
     | null;
   llmsIntro?: string | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Coupure d’urgence, attribution et mode test. Tableau de bord : Hooked OS → Marketing & Tracking.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "tracking-control".
+ */
+export interface TrackingControl {
+  id: number;
+  /**
+   * Effet immédiat sur toutes les pages publiques (30 secondes au plus). Préférez le bouton du tableau de bord, qui journalise la raison.
+   */
+  killSwitch?: boolean | null;
+  killSwitchReason?: string | null;
+  killSwitchAt?: string | null;
+  /**
+   * Si GTM est actif, GA4, Google Ads et les pixels configurés « via GTM » ne sont pas chargés une seconde fois par le site.
+   */
+  gtmCentral?: boolean | null;
+  /**
+   * Conservée dans le navigateur seulement avec l’accord « mesure ».
+   */
+  attributionDays?: number | null;
+  clickIdDays?: number | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -5917,6 +6336,21 @@ export interface SiteSettingsSelect<T extends boolean = true> {
       };
   allowedAiBots?: T;
   llmsIntro?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "tracking-control_select".
+ */
+export interface TrackingControlSelect<T extends boolean = true> {
+  killSwitch?: T;
+  killSwitchReason?: T;
+  killSwitchAt?: T;
+  gtmCentral?: T;
+  attributionDays?: T;
+  clickIdDays?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

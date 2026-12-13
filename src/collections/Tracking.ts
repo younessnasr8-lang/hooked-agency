@@ -11,7 +11,7 @@ import {
   type ScriptKind,
 } from '../lib/tracking/catalog'
 import { invalidateTrackingCache } from '../lib/tracking/cache'
-import { canEditTracking, canReadTracking, strongAdmin, strongSuperAdmin, userOf } from '../lib/tracking/guard'
+import { canEditTracking, canReadTracking, strongSuperAdmin, userOf } from '../lib/tracking/guard'
 import { logTracking } from '../lib/tracking/log'
 import { trackingEndpoints } from '../lib/tracking/endpoints'
 import { logSecurityEvent } from '../lib/security/events'
