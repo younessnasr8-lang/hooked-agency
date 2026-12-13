@@ -119,7 +119,7 @@ save('indexation.json', {
     gtmCentral: (control as Doc | null)?.gtmCentral ?? true,
     integrations: ints.map((d) => ({ ...pick(d, ['key', 'label', 'enabled', 'productionId', 'stagingId', 'loadVia', 'status', 'lastCheckAt', 'lastCheckMessage']), serverEnv: (PROVIDERS.find((p) => p.key === d.key)?.serverEnv ?? []).map((k) => ({ key: k, present: Boolean(process.env[k]) })) })),
     events: evs.map((d) => pick(d, ['key', 'label', 'enabled', 'source', 'trigger', 'triggerValue', 'isConversion', 'countsAsLead', 'destinations'])),
-    scripts: scr.map((d) => ({ ...pick(d, ['id', 'name', 'kind', 'position', 'consentCategory', 'environments', 'locales', 'pageTypes', 'active', 'reviewStatus', 'validatedAt', 'updatedAt']), validated: Boolean(d.fingerprint && d.fingerprint === d.validatedFingerprint), codeLength: String(d.code ?? '').length })),
+    scripts: scr.map((d) => ({ ...pick(d, ['id', 'name', 'kind', 'position', 'consentCategory', 'environments', 'languages', 'pageTypes', 'active', 'reviewStatus', 'validatedAt', 'updatedAt']), validated: Boolean(d.fingerprint && d.fingerprint === d.validatedFingerprint), codeLength: String(d.code ?? '').length })),
     logs: logs.slice(0, 200).map((d) => pick(d, ['createdAt', 'kind', 'provider', 'eventKey', 'ok', 'simulated', 'duplicate', 'env', 'message'])),
   })
 }

@@ -76,7 +76,8 @@ type ScriptDoc = {
   consentCategory?: ConsentCategory | null
   priority?: number | null
   environments?: string[] | null
-  locales?: string[] | null
+  /** Langues ciblées (champ « languages » : « locales » est un nom de table réservé par Payload). */
+  languages?: string[] | null
   pageTypes?: string[] | null
   pathInclude?: string | null
   pathExclude?: string | null
@@ -224,7 +225,7 @@ export function servedScripts(s: TrackingState, ctx: { locale: string; pageType:
     .filter((x) => x.active && x.fingerprint && x.fingerprint === x.validatedFingerprint)
     .filter((x) => (x.environments ?? []).includes(s.env === 'production' ? 'production' : 'staging'))
     // Chemins : filtrés dans le navigateur (le gabarit commun ne connaît pas le chemin)
-    .filter((x) => scriptMatches({ ...x, pathInclude: null, pathExclude: null }, { locale: ctx.locale, pageType: ctx.pageType, path: '' }))
+    .filter((x) => scriptMatches({ locales: x.languages, pageTypes: x.pageTypes }, { locale: ctx.locale, pageType: ctx.pageType, path: '' }))
     .sort((a, b) => (a.priority ?? 100) - (b.priority ?? 100))
 }
 

@@ -272,7 +272,7 @@ export const TrackingScripts: CollectionConfig = {
       type: 'row',
       fields: [
         { name: 'environments', type: 'select', hasMany: true, defaultValue: ['staging'], options: ENVS, label: 'Environnements' },
-        { name: 'locales', type: 'select', hasMany: true, options: ['fr', 'en', 'ar'], label: 'Langues (vide = toutes)' },
+        { name: 'languages', type: 'select', hasMany: true, options: ['fr', 'en', 'ar'], label: 'Langues (vide = toutes)' },
         { name: 'pageTypes', type: 'select', hasMany: true, options: PAGE_TYPES, label: 'Types de pages (vide = tous)' },
       ],
     },
