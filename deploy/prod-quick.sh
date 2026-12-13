@@ -27,6 +27,41 @@ port() { grep -E '^APP_PORT=' "$APP/.env.production" | cut -d= -f2; }
 health() { curl -fs "http://127.0.0.1:$(port)/healthz" >/dev/null; }
 setenv() { if grep -q "^$1=" "$APP/.env.production"; then sed -i "s#^$1=.*#$1=$2#" "$APP/.env.production"; else echo "$1=$2" >> "$APP/.env.production"; fi; }
 
+write_ovr() {
+  local TLS=$1
+  cat > "$OVR" <<YML
+# Généré par deploy/prod-quick.sh — hors Git
+services:
+  app:
+    networks: [default, backend, coolify]
+    labels:
+      - traefik.enable=true
+      - traefik.docker.network=coolify
+      - traefik.http.routers.$P.rule=Host(\`$DOMAIN\`)
+      - traefik.http.routers.$P.entrypoints=https
+      - traefik.http.routers.$P.tls=true
+${TLS:+      - traefik.http.routers.$P.tls.certresolver=letsencrypt
+}      - traefik.http.routers.$P-www.rule=Host(\`www.$DOMAIN\`)
+      - traefik.http.routers.$P-www.entrypoints=https
+      - traefik.http.routers.$P-www.tls=true
+${TLS:+      - traefik.http.routers.$P-www.tls.certresolver=letsencrypt
+}      - traefik.http.routers.$P-www.middlewares=$P-apex
+      - traefik.http.routers.$P-http.rule=Host(\`$DOMAIN\`) || Host(\`www.$DOMAIN\`)
+      - traefik.http.routers.$P-http.entrypoints=http
+      - traefik.http.routers.$P-http.middlewares=$P-https
+      - traefik.http.middlewares.$P-https.redirectscheme.scheme=https
+      - traefik.http.middlewares.$P-https.redirectscheme.permanent=true
+      - traefik.http.middlewares.$P-apex.redirectregex.regex=^https://www\\.$DOMAIN/(.*)
+      - traefik.http.middlewares.$P-apex.redirectregex.replacement=https://$DOMAIN/\$\${1}
+      - traefik.http.middlewares.$P-apex.redirectregex.permanent=true
+      - traefik.http.services.$P.loadbalancer.server.port=3000
+networks:
+  coolify:
+    external: true
+YML
+  sed -i '/^$/d' "$OVR"; chmod 600 "$OVR"
+}
+
 cmd_prepare() {
   [ -d "$STG/.git" ] || { echo "✘ staging absent : la production part du commit validé en staging"; exit 1; }
   local REV; REV=$(git -C "$STG" rev-parse HEAD)
@@ -44,37 +79,7 @@ cmd_prepare() {
   [ -f "$BK/status.json" ] || { echo '{"status":"none"}' > "$BK/status.json"; chmod 644 "$BK/status.json"; }
   echo "== 3/4 Routage HTTPS (Traefik de Coolify) : $DOMAIN et www.$DOMAIN → $DOMAIN"
   docker network inspect coolify >/dev/null 2>&1 || { echo "✘ réseau Docker « coolify » absent"; exit 1; }
-  cat > "$OVR" <<YML
-# Généré par deploy/prod-quick.sh — hors Git
-services:
-  app:
-    networks: [default, backend, coolify]
-    labels:
-      - traefik.enable=true
-      - traefik.docker.network=coolify
-      - traefik.http.routers.$P.rule=Host(\`$DOMAIN\`)
-      - traefik.http.routers.$P.entrypoints=https
-      - traefik.http.routers.$P.tls=true
-      - traefik.http.routers.$P.tls.certresolver=letsencrypt
-      - traefik.http.routers.$P-www.rule=Host(\`www.$DOMAIN\`)
-      - traefik.http.routers.$P-www.entrypoints=https
-      - traefik.http.routers.$P-www.tls=true
-      - traefik.http.routers.$P-www.tls.certresolver=letsencrypt
-      - traefik.http.routers.$P-www.middlewares=$P-apex
-      - traefik.http.routers.$P-http.rule=Host(\`$DOMAIN\`) || Host(\`www.$DOMAIN\`)
-      - traefik.http.routers.$P-http.entrypoints=http
-      - traefik.http.routers.$P-http.middlewares=$P-https
-      - traefik.http.middlewares.$P-https.redirectscheme.scheme=https
-      - traefik.http.middlewares.$P-https.redirectscheme.permanent=true
-      - traefik.http.middlewares.$P-apex.redirectregex.regex=^https://www\\.$DOMAIN/(.*)
-      - traefik.http.middlewares.$P-apex.redirectregex.replacement=https://$DOMAIN/\$\${1}
-      - traefik.http.middlewares.$P-apex.redirectregex.permanent=true
-      - traefik.http.services.$P.loadbalancer.server.port=3000
-networks:
-  coolify:
-    external: true
-YML
-  chmod 600 "$OVR"
+  write_ovr ""
   echo "== 4/4 Construction et démarrage (sans exposition : le DNS pointe encore ailleurs)"
   dc up -d --build
   for i in $(seq 1 60); do health && break; sleep 5; done
@@ -139,11 +144,16 @@ cmd_golive() {
   read -r -p "Tapez METTRE EN PRODUCTION pour confirmer : " ok; [ "$ok" = "METTRE EN PRODUCTION" ] || exit 1
   [ "$(getent ahostsv4 "$DOMAIN" | awk 'NR==1{print $1}')" = "$(curl -s -4 -m 5 https://api.ipify.org)" ] || { echo "✘ le DNS de $DOMAIN ne pointe pas encore vers ce serveur"; exit 1; }
   dc exec -T db pg_dump -U hooked -d hooked -Fc > "$BK/avant-go-live-$(date +%Y%m%d-%H%M).dump"
+  echo "== Certificat HTTPS Let's Encrypt (demandé maintenant que le DNS pointe vers ce serveur)"
+  write_ovr yes; dc up -d app
+  for i in $(seq 1 36); do curl -fsS -o /dev/null "https://$DOMAIN/fr" && curl -fsS -o /dev/null "https://www.$DOMAIN/fr" && break; sleep 5; done
+  curl -fsS -o /dev/null "https://$DOMAIN/fr" || { echo "✘ certificat pas encore délivré : relancez go-live dans quelques minutes (indexation non activée)"; exit 1; }
+  echo "   ✔ certificat valide pour $DOMAIN et www.$DOMAIN"
   setenv SITE_INDEXABLE true
   dc up -d app
   for i in $(seq 1 60); do health && break; sleep 5; done
   curl -fsS "https://$DOMAIN/robots.txt" | head -5
-  sed "s/staging/production/g" /etc/cron.d/hooked-staging > /etc/cron.d/hooked-production 2>/dev/null && chmod 644 /etc/cron.d/hooked-production || true
+  sed -e "s/staging/production/g" -e "s/^15 3 /25 3 /" -e "s/^45 3 /55 3 /" -e "s/^30 4 /0 5 /" /etc/cron.d/hooked-staging > /etc/cron.d/hooked-production 2>/dev/null && chmod 644 /etc/cron.d/hooked-production || true
   echo "✔ Production en ligne et indexable. Sauvegardes et surveillance de production planifiées."
 }
 
