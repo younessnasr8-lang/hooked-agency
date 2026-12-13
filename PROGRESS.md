@@ -1,4 +1,12 @@
-# Progression — 13 décembre 2026 (v0.19.1)
+# Progression — 13 décembre 2026 (v0.20.0)
+
+## Production en ligne (13/12/2026, 11:20) — https://hookeddigitalagency.com
+- Mises à jour de code : `prod-quick.sh update` uniquement (jamais `prepare` ni `sync` après le lancement).
+
+## v0.20.0 — GEO offensif, lot 1
+- Fait : robots IA ouverts, llms-full.txt, Schema.org enrichi, suivi robots/visites/leads IA, tableau de bord /admin/geo, déploiement sûr.
+- À déployer : staging (`content`), puis production (`update`) après accord.
+- Suivant : profils sameAs, relevés GEO hebdomadaires, Observatory, études de cas vérifiées, contenus réponses, citations externes.
 
 ## v0.19.1 — préparation du lancement
 - Fait : scripts de production et de retour arrière, sauvegardes externes Google Drive, supervision, avis Google, pages publicité à demande confirmée, secteurs complétés, rapport GO/NO-GO.

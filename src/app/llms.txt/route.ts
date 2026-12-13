@@ -39,5 +39,8 @@ export async function GET() {
   out.push(`- [Demander un devis](${absolute(systemPath(locale, 'quote'))})`)
   out.push(`- [English version](${absolute(homePath('en'))})`)
   out.push(`- [النسخة العربية](${absolute(homePath('ar'))})`)
+  out.push('')
+  out.push('## Version détaillée')
+  out.push(`- [llms-full.txt](${absolute('/llms-full.txt')}) : services en FR/EN/AR, FAQ, villes, études de cas vérifiées`)
   return new Response(out.join('\n') + '\n', { headers: { 'content-type': 'text/plain; charset=utf-8', ...CACHE } })
 }

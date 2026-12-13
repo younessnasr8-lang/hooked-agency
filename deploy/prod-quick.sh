@@ -7,6 +7,9 @@
 #                                   la production n'affiche que les contenus vérifiés ; leads de test non copiés
 #   bash prod-quick.sh check        contrôles avant bascule DNS (via 127.0.0.1, sans dépendre du DNS)
 #   bash prod-quick.sh go-live      APRÈS bascule DNS et accord écrit « METTRE EN PRODUCTION » : indexation activée
+#   bash prod-quick.sh update       APRÈS le lancement : déploie le code validé en staging (sauvegarde, build, migrations,
+#                                   contrôle de santé, retour automatique à la version précédente en cas d'échec). Ne touche ni
+#                                   aux contenus ni aux leads de production.
 #   bash prod-quick.sh rollback     revient à l'image précédente (les données ne sont pas touchées)
 #   bash prod-quick.sh status
 #
@@ -25,6 +28,7 @@ dc() { (cd "$APP" && docker compose -p "$P" -f docker-compose.yml -f "$OVR" --en
 sdc() { (cd "$STG" && docker compose -p hooked-staging --env-file .env.production "$@"); }
 port() { grep -E '^APP_PORT=' "$APP/.env.production" | cut -d= -f2; }
 health() { curl -fs "http://127.0.0.1:$(port)/healthz" >/dev/null; }
+live() { grep -q '^SITE_INDEXABLE=true' "$APP/.env.production" 2>/dev/null; }
 setenv() { if grep -q "^$1=" "$APP/.env.production"; then sed -i "s#^$1=.*#$1=$2#" "$APP/.env.production"; else echo "$1=$2" >> "$APP/.env.production"; fi; }
 
 write_ovr() {
@@ -63,6 +67,7 @@ YML
 }
 
 cmd_prepare() {
+  live && { echo "✘ la production est en ligne : « prepare » la rendrait non indexable. Utilisez : bash $0 update"; exit 1; }
   [ -d "$STG/.git" ] || { echo "✘ staging absent : la production part du commit validé en staging"; exit 1; }
   local REV; REV=$(git -C "$STG" rev-parse HEAD)
   echo "== 1/4 Code : commit validé en staging $(git -C "$STG" rev-parse --short HEAD)"
@@ -88,6 +93,11 @@ cmd_prepare() {
 
 cmd_sync() {
   [ -f "$APP/.env.production" ] || { echo "✘ lancez d'abord : bash $0 prepare"; exit 1; }
+  if live; then
+    echo "⚠ La production est EN LIGNE. « sync » remplacerait ses contenus par ceux du staging et EFFACERAIT ses leads réels."
+    echo "  Pour déployer du code : bash $0 update. Pour publier des contenus : passez par Hooked OS de production."
+    read -r -p "Pour continuer malgré tout, tapez ECRASER LA PRODUCTION : " ok; [ "$ok" = "ECRASER LA PRODUCTION" ] || exit 1
+  fi
   echo "Les contenus du staging vont REMPLACER ceux de la production (base, médias, preuves)."
   echo "Ne copiez qu'une version validée. Les leads de test et les sessions ne sont pas copiés."
   read -r -p "Tapez COPIER pour confirmer : " ok; [ "$ok" = COPIER ] || exit 1
@@ -157,6 +167,28 @@ cmd_golive() {
   echo "✔ Production en ligne et indexable. Sauvegardes et surveillance de production planifiées."
 }
 
+cmd_update() {
+  [ -f "$APP/.env.production" ] || { echo "✘ production absente : bash $0 prepare"; exit 1; }
+  local REV PREV NEW; REV=$(git -C "$STG" rev-parse HEAD); PREV=$(grep -E '^APP_VERSION=' "$APP/.env.production" | cut -d= -f2)
+  NEW=$(git -C "$STG" rev-parse --short HEAD)
+  [ "$NEW" = "$PREV" ] && { echo "= déjà en version $NEW"; exit 0; }
+  echo "== 1/4 Sauvegarde de la base de production"
+  dc exec -T db pg_dump -U hooked -d hooked -Fc > "$BK/avant-update-$NEW-$(date +%Y%m%d-%H%M).dump"
+  echo "== 2/4 Code : $PREV → $NEW (commit validé en staging)"
+  git -C "$APP" fetch -q origin && git -C "$APP" checkout -q "$REV"
+  setenv APP_VERSION "$NEW"
+  echo "== 3/4 Construction et redémarrage (migrations appliquées au démarrage)"
+  if ! dc up -d --build app; then echo "✘ build en échec : retour à $PREV"; setenv APP_VERSION "$PREV"; git -C "$APP" checkout -q "$PREV"; dc up -d --no-build app; exit 1; fi
+  for i in $(seq 1 60); do health && break; sleep 5; done
+  if ! health; then
+    echo "✘ l'application ne répond pas : retour automatique à $PREV"; dc logs --tail=40 app
+    setenv APP_VERSION "$PREV"; git -C "$APP" checkout -q "$PREV"; dc up -d --no-build app; exit 1
+  fi
+  echo "== 4/4 Contrôles publics"
+  for u in / /fr /en /ar /robots.txt /llms.txt /sitemap.xml; do printf '   %s %s\n' "$(curl -s -o /dev/null -w '%{http_code}' "https://$DOMAIN$u")" "$u"; done
+  echo "✔ Production à jour : $NEW (retour arrière : bash $0 rollback)"
+}
+
 cmd_rollback() {
   local CUR PREV; CUR=$(grep -E '^APP_VERSION=' "$APP/.env.production" | cut -d= -f2)
   PREV=$(docker images "hooked-production-app" --format '{{.Tag}}' | grep -v "^$CUR$" | grep -v latest | head -1)
@@ -168,4 +200,4 @@ cmd_rollback() {
 
 cmd_status() { dc ps; echo "version : $(grep -E '^APP_VERSION=' "$APP/.env.production" | cut -d= -f2) · indexable : $(grep -E '^SITE_INDEXABLE=' "$APP/.env.production" | cut -d= -f2)"; }
 
-case "${1:-}" in prepare) cmd_prepare ;; sync) cmd_sync ;; check) cmd_check ;; go-live) cmd_golive ;; rollback) cmd_rollback ;; status) cmd_status ;; *) sed -n 2,16p "$0" | sed 's/^# \{0,1\}//'; exit 1 ;; esac
+case "${1:-}" in prepare) cmd_prepare ;; sync) cmd_sync ;; check) cmd_check ;; go-live) cmd_golive ;; update) cmd_update ;; rollback) cmd_rollback ;; status) cmd_status ;; *) sed -n 2,19p "$0" | sed 's/^# \{0,1\}//'; exit 1 ;; esac

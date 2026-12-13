@@ -1,29 +1,10 @@
 import type { GlobalConfig } from 'payload'
 import { hasRole, type Role } from '../access/roles'
 import { revalidateGlobal } from '../lib/revalidate'
+import { AI_AGENTS, ALL_AI_TOKENS, aiAgentLabel } from '../lib/geo/agents'
 
-/**
- * Robots des moteurs IA, classés par usage (vérifié en décembre 2026 dans la documentation des éditeurs) :
- * - recherche / indexation : le contenu peut être cité dans les réponses (avec lien) ;
- * - récupération à la demande : un utilisateur demande à l'assistant de lire une page précise ;
- * - entraînement : collecte pour entraîner des modèles, sans citation. Google-Extended n'est pas un robot d'exploration
- *   mais un jeton de contrôle (usage par Gemini / Vertex AI) ; le bloquer n'affecte ni Google Search ni AI Overviews.
- * Googlebot, Bingbot et Applebot (recherche) relèvent de la règle générale « User-agent: * ».
- */
-export const AI_BOTS = [
-  { label: 'Recherche — OAI-SearchBot (ChatGPT Search)', value: 'OAI-SearchBot', category: 'search' },
-  { label: 'Recherche — Claude-SearchBot (Anthropic)', value: 'Claude-SearchBot', category: 'search' },
-  { label: 'Recherche — PerplexityBot', value: 'PerplexityBot', category: 'search' },
-  { label: 'À la demande — ChatGPT-User', value: 'ChatGPT-User', category: 'user' },
-  { label: 'À la demande — Claude-User', value: 'Claude-User', category: 'user' },
-  { label: 'À la demande — Perplexity-User', value: 'Perplexity-User', category: 'user' },
-  { label: 'Entraînement — GPTBot (OpenAI)', value: 'GPTBot', category: 'training' },
-  { label: 'Entraînement — ClaudeBot (Anthropic)', value: 'ClaudeBot', category: 'training' },
-  { label: 'Entraînement — Google-Extended (jeton Gemini / Vertex, pas un robot)', value: 'Google-Extended', category: 'training' },
-  { label: 'Entraînement — Applebot-Extended', value: 'Applebot-Extended', category: 'training' },
-  { label: 'Entraînement — CCBot (Common Crawl)', value: 'CCBot', category: 'training' },
-  { label: 'Entraînement — Meta-ExternalAgent', value: 'Meta-ExternalAgent', category: 'training' },
-] as const
+/** Robots IA (référentiel commun : src/lib/geo/agents.ts). Stratégie GEO validée le 13/12/2026 : tous autorisés par défaut. */
+export const AI_BOTS = AI_AGENTS.map((a) => ({ label: aiAgentLabel(a), value: a.token, category: a.category }))
 
 export const SiteSettings: GlobalConfig = {
   slug: 'site-settings',
@@ -363,11 +344,11 @@ export const SiteSettings: GlobalConfig = {
               type: 'select',
               hasMany: true,
               label: 'Robots IA autorisés',
-              defaultValue: ['OAI-SearchBot', 'Claude-SearchBot', 'PerplexityBot', 'ChatGPT-User', 'Claude-User', 'Perplexity-User'],
+              defaultValue: ALL_AI_TOKENS,
               options: AI_BOTS.map(({ label, value }) => ({ label, value })),
               admin: {
                 description:
-                  'Les robots non cochés reçoivent « Disallow: / ». Recherche et récupération à la demande conditionnent les citations dans ChatGPT, Claude et Perplexity ; l\'entraînement n\'apporte aucune citation. Google Search et Bing ne dépendent pas de cette liste.',
+                  'Les robots non cochés reçoivent « Disallow: / ». Recherche et récupération à la demande conditionnent les citations (ChatGPT, Claude, Perplexity, Le Chat…) ; l\'entraînement fait connaître l\'entité aux modèles. Les cochés n\'accèdent jamais à /admin ni /api. Google Search et Bing ne dépendent pas de cette liste.',
               },
             },
             {

@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.20.0 — 13/12/2026 — Stratégie GEO offensive (lot 1)
+
+- robots.txt : 19 robots IA officiels autorisés (recherche, consultation, entraînement, dont Mistral AI) ; zones privées interdites (/admin, /api/, /preview, /securite). Migration `geo_offensive` (réglage CMS mis à jour, idempotent).
+- `llms-full.txt` (services FR/EN/AR, FAQ, villes, études de cas vérifiées), lié depuis llms.txt.
+- Schema.org : alternateName (Hooked Digital), description, knowsAbout, hasOfferCatalog.
+- Suivi GEO : robots IA et visites depuis les plateformes IA comptés par jour et par page (collection `ai-traffic`, appel interne signé, sans donnée personnelle) ; canal « ai » des leads étendu (utm_source, Mistral, Meta AI, DeepSeek, Grok).
+- Hooked OS → Visibilité IA (`/admin/geo`) : robots, visites, leads, mentions ≠ citations par moteur, langue, service, ville ; concurrents ; sources ; évolution hebdomadaire.
+- `prod-quick.sh update` (déploiement de code après lancement, retour automatique) ; `prepare` refusé et `sync` protégé une fois la production en ligne.
+- Rapport : `reports/GEO-OFFENSIF-2026-12-13.md`.
+
 ## 0.19.1 — 13/12/2026 — Préparation du lancement, avis Google, lot 2
 
 - Production : `deploy/prod-quick.sh` (prepare, sync « COPIER », check, go-live « METTRE EN PRODUCTION », rollback, status) ; base copiée sans leads, sessions ni journaux de sécurité ; refus de toute URL de staging.

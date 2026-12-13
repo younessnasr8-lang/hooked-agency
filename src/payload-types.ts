@@ -98,6 +98,7 @@ export interface Config {
     'integration-runs': IntegrationRun;
     'ai-prompts': AiPrompt;
     'ai-observations': AiObservation;
+    'ai-traffic': AiTraffic;
     redirects: Redirect;
     users: User;
     glossary: Glossary;
@@ -144,6 +145,7 @@ export interface Config {
     'integration-runs': IntegrationRunsSelect<false> | IntegrationRunsSelect<true>;
     'ai-prompts': AiPromptsSelect<false> | AiPromptsSelect<true>;
     'ai-observations': AiObservationsSelect<false> | AiObservationsSelect<true>;
+    'ai-traffic': AiTrafficSelect<false> | AiTrafficSelect<true>;
     redirects: RedirectsSelect<false> | RedirectsSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
     glossary: GlossarySelect<false> | GlossarySelect<true>;
@@ -2478,7 +2480,7 @@ export interface AiPrompt {
   sector?: (number | null) | Sector;
   origin: 'suggested' | 'observed';
   evidence?: string | null;
-  engines?: ('chatgpt' | 'gemini' | 'perplexity' | 'claude' | 'copilot' | 'google-ai')[] | null;
+  engines?: ('chatgpt' | 'gemini' | 'perplexity' | 'claude' | 'copilot' | 'google-ai' | 'mistral')[] | null;
   active?: boolean | null;
   updatedAt: string;
   createdAt: string;
@@ -2490,7 +2492,7 @@ export interface AiPrompt {
 export interface AiObservation {
   id: number;
   prompt: number | AiPrompt;
-  engine: 'chatgpt' | 'gemini' | 'perplexity' | 'claude' | 'copilot' | 'google-ai' | 'google-ai-mode';
+  engine: 'chatgpt' | 'gemini' | 'perplexity' | 'claude' | 'copilot' | 'google-ai' | 'google-ai-mode' | 'mistral';
   observedAt: string;
   method: 'manual-ui' | 'api';
   model?: string | null;
@@ -2503,6 +2505,21 @@ export interface AiObservation {
   sources?: string[] | null;
   updatedAt: string;
   createdAt: string;
+}
+/**
+ * Visites des robots IA et visiteurs venus des plateformes IA, relevées automatiquement. Tableau de bord : Hooked OS → Visibilité IA.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ai-traffic".
+ */
+export interface AiTraffic {
+  id: number;
+  day: string;
+  kind: 'bot' | 'referral';
+  agent: string;
+  category?: string | null;
+  path: string;
+  hits: number;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -2899,6 +2916,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'ai-observations';
         value: number | AiObservation;
+      } | null)
+    | ({
+        relationTo: 'ai-traffic';
+        value: number | AiTraffic;
       } | null)
     | ({
         relationTo: 'redirects';
@@ -4573,6 +4594,18 @@ export interface AiObservationsSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ai-traffic_select".
+ */
+export interface AiTrafficSelect<T extends boolean = true> {
+  day?: T;
+  kind?: T;
+  agent?: T;
+  category?: T;
+  path?: T;
+  hits?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "redirects_select".
  */
 export interface RedirectsSelect<T extends boolean = true> {
@@ -4887,22 +4920,29 @@ export interface SiteSetting {
     maxTitleLength?: number | null;
   };
   /**
-   * Les robots non cochés reçoivent « Disallow: / ». Recherche et récupération à la demande conditionnent les citations dans ChatGPT, Claude et Perplexity ; l'entraînement n'apporte aucune citation. Google Search et Bing ne dépendent pas de cette liste.
+   * Les robots non cochés reçoivent « Disallow: / ». Recherche et récupération à la demande conditionnent les citations (ChatGPT, Claude, Perplexity, Le Chat…) ; l'entraînement fait connaître l'entité aux modèles. Les cochés n'accèdent jamais à /admin ni /api. Google Search et Bing ne dépendent pas de cette liste.
    */
   allowedAiBots?:
     | (
         | 'OAI-SearchBot'
         | 'Claude-SearchBot'
         | 'PerplexityBot'
+        | 'MistralAI-Index'
+        | 'DuckAssistBot'
+        | 'Meta-WebIndexer'
         | 'ChatGPT-User'
         | 'Claude-User'
         | 'Perplexity-User'
+        | 'MistralAI-User'
+        | 'Meta-ExternalFetcher'
         | 'GPTBot'
         | 'ClaudeBot'
         | 'Google-Extended'
         | 'Applebot-Extended'
-        | 'CCBot'
+        | 'MistralAI-Training'
         | 'Meta-ExternalAgent'
+        | 'CCBot'
+        | 'Amazonbot'
       )[]
     | null;
   llmsIntro?: string | null;

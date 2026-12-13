@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { defaultLocale, localeMeta, type Locale } from '@/i18n/config'
 import type { Media, SiteSetting } from '@/payload-types'
 import { SITE_INDEXABLE, SITE_URL } from './payload'
-import { absolute, homePath, mediaPath } from './urls'
+import { absolute, homePath, mediaPath, pagePath } from './urls'
 
 /** Paramètres SEO globaux (Paramètres du site → SEO global), chargés par loadSiteConfig. */
 type SeoDefaults = { systemPages?: { page?: string | null; title?: string | null; description?: string | null }[] | null; siteName?: string | null; titleSuffix?: string | null; defaultDescription?: string | null; defaultOgImage?: Media | number | null; twitterHandle?: string | null }
@@ -75,7 +75,12 @@ export function buildMetadata({
 
 const ORG_ID = `${SITE_URL}/#organization`
 
-export function organizationJsonLd(settings: SiteSetting, locale: Locale) {
+/**
+ * Entité Hooked Agency (Organization + ProfessionalService). Signaux d'entité pour les moteurs et les IA :
+ * ancien nom commercial (Hooked Digital, même société), description, domaines d'expertise et catalogue de services
+ * publiés, profils officiels (sameAs). Uniquement des faits du CMS, jamais de note ni d'avis non vérifié.
+ */
+export function organizationJsonLd(settings: SiteSetting, locale: Locale, services: { title: string; slug: string; cardDescription?: string | null }[] = []) {
   const a = settings.address
   const sameAs = (settings.socials || []).map((s) => s.url).filter(Boolean)
   return {
@@ -83,8 +88,23 @@ export function organizationJsonLd(settings: SiteSetting, locale: Locale) {
     '@type': ['Organization', 'ProfessionalService'],
     '@id': ORG_ID,
     name: settings.brandName,
+    alternateName: ['Hooked Digital', 'Hooked Digital Agency'],
     legalName: settings.legalName,
     url: absolute(homePath(locale)),
+    ...(settings.llmsIntro ? { description: settings.llmsIntro } : {}),
+    ...(services.length
+      ? {
+          knowsAbout: services.map((s) => s.title),
+          hasOfferCatalog: {
+            '@type': 'OfferCatalog',
+            name: locale === 'ar' ? 'الخدمات' : locale === 'en' ? 'Services' : 'Services',
+            itemListElement: services.map((s) => ({
+              '@type': 'Offer',
+              itemOffered: { '@type': 'Service', name: s.title, url: absolute(pagePath(locale, s.slug)), ...(s.cardDescription ? { description: s.cardDescription } : {}) },
+            })),
+          },
+        }
+      : {}),
     logo: `${SITE_URL}/brand/hooked-logo-dark.png`,
     ...(settings.email ? { email: settings.email } : {}),
     ...(settings.phone ? { telephone: settings.phone } : {}),

@@ -90,6 +90,7 @@ export const AiPrompts: CollectionConfig = {
         { label: 'Claude', value: 'claude' },
         { label: 'Copilot', value: 'copilot' },
         { label: 'Google AI Overviews / AI Mode', value: 'google-ai' },
+        { label: 'Le Chat (Mistral)', value: 'mistral' },
       ],
     },
     { name: 'active', type: 'checkbox', defaultValue: true, label: 'Suivi actif' },
@@ -115,7 +116,7 @@ export const AiObservations: CollectionConfig = {
           name: 'engine',
           type: 'select',
           required: true,
-          options: ['chatgpt', 'gemini', 'perplexity', 'claude', 'copilot', 'google-ai', 'google-ai-mode'].map(
+          options: ['chatgpt', 'gemini', 'perplexity', 'claude', 'copilot', 'google-ai', 'google-ai-mode', 'mistral'].map(
             (v) => ({ label: v, value: v }),
           ),
           admin: { width: '33%' },

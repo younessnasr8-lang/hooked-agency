@@ -27,6 +27,7 @@ import { InternalLinks } from './collections/InternalLinks'
 import { Faqs, PricingOffers, Reviews } from './collections/Business'
 import { CompetitorObservations, Competitors } from './collections/Competitors'
 import { AiObservations, AiPrompts } from './collections/AiVisibility'
+import { AiTraffic } from './collections/AiTraffic'
 import { SiteSettings } from './globals/SiteSettings'
 import { Navigation } from './globals/Navigation'
 import { UI_TEXT_GLOBALS } from './globals/UiTexts'
@@ -56,7 +57,7 @@ export default buildConfig({
     meta: { titleSuffix: ' — Hooked OS' },
     components: {
       beforeDashboard: ['@/components/admin/Readiness#Readiness'],
-      beforeNavLinks: ['@/components/admin/IntelligenceNavLink#IntelligenceNavLink', '@/components/admin/IntelligenceNavLink#CoverageNavLink', '@/components/admin/IntelligenceNavLink#SeoToolsNavLink', '@/components/admin/IntelligenceNavLink#SeoBulkNavLink', '@/components/admin/IntelligenceNavLink#TranslationsNavLink', '@/components/admin/IntelligenceNavLink#ContentToolsNavLink', '@/components/admin/IntelligenceNavLink#SecurityNavLink'],
+      beforeNavLinks: ['@/components/admin/IntelligenceNavLink#IntelligenceNavLink', '@/components/admin/IntelligenceNavLink#CoverageNavLink', '@/components/admin/IntelligenceNavLink#GeoNavLink', '@/components/admin/IntelligenceNavLink#SeoToolsNavLink', '@/components/admin/IntelligenceNavLink#SeoBulkNavLink', '@/components/admin/IntelligenceNavLink#TranslationsNavLink', '@/components/admin/IntelligenceNavLink#ContentToolsNavLink', '@/components/admin/IntelligenceNavLink#SecurityNavLink'],
       views: {
         intelligence: { Component: '@/components/admin/IntelligenceView#IntelligenceView', path: '/intelligence' },
         seoTools: { Component: '@/components/admin/SeoToolsView#SeoToolsView', path: '/seo-tools' },
@@ -65,11 +66,12 @@ export default buildConfig({
         contentTools: { Component: '@/components/admin/ContentToolsView#ContentToolsView', path: '/content-tools' },
         securityCenter: { Component: '@/components/admin/SecurityCenterView#SecurityCenterView', path: '/security' },
         coverage: { Component: '@/components/admin/CoverageView#CoverageView', path: '/coverage' },
+        geo: { Component: '@/components/admin/GeoMonitoringView#GeoMonitoringView', path: '/geo' },
       },
     },
     importMap: { baseDir: path.resolve(dirname) },
   },
-  collections: withContentOps(withSeoAutomation(withPublishGuard([Pages, PageTemplates, Faqs, PricingOffers, Reviews, Services, ServiceCategories, Cities, Sectors, LocalServices, CaseStudies, ProofFiles, Clients, Testimonials, Experts, Posts, PostCategories, Media, Leads, LeadTasks, AdSpend, Keywords, SeoOpportunities, Competitors, CompetitorObservations, InternalLinks, SearchPerformance, PerformanceAudits, IntegrationRuns, AiPrompts, AiObservations, Redirects, Users, Glossary, TranslationMemory, AutomationLogs, SecurityEvents]))),
+  collections: withContentOps(withSeoAutomation(withPublishGuard([Pages, PageTemplates, Faqs, PricingOffers, Reviews, Services, ServiceCategories, Cities, Sectors, LocalServices, CaseStudies, ProofFiles, Clients, Testimonials, Experts, Posts, PostCategories, Media, Leads, LeadTasks, AdSpend, Keywords, SeoOpportunities, Competitors, CompetitorObservations, InternalLinks, SearchPerformance, PerformanceAudits, IntegrationRuns, AiPrompts, AiObservations, AiTraffic, Redirects, Users, Glossary, TranslationMemory, AutomationLogs, SecurityEvents]))),
   endpoints: [coverageEndpoint, ...seoEndpoints, ...translationEndpoints, ...bulkEndpoints, ...contentEndpoints, ...securityEndpoints],
   globals: withGlobalLogging(withGlobalDraftProtection([SiteSettings, Navigation, ...UI_TEXT_GLOBALS])),
   // Profondeur maximale des relations chargées (API REST bornée à 3 par withContentOps).

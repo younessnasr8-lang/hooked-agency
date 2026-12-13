@@ -1,5 +1,7 @@
 import { NextResponse, type NextRequest } from 'next/server'
 import { TFA_COOKIE, clientIp, tfaRequiredFor, verifyPayloadToken, verifyTfa } from './lib/security/core'
+import { detectAiBot, detectAiPlatform } from './lib/geo/agents'
+import { aiTrafficSecret } from './lib/geo/traffic'
 
 /**
  * Proxy (runtime Node) — trois rôles :
@@ -9,6 +11,8 @@ import { TFA_COOKIE, clientIp, tfaRequiredFor, verifyPayloadToken, verifyTfa } f
  *    session Payload (sid) : il ne sert à rien après une déconnexion, une révocation ou sur un autre compte.
  * 2. Liste d'adresses IP autorisées pour l'administration (ADMIN_ALLOWED_IPS, facultatif).
  * 3. Administration en français par défaut (cookie `payload-lng`), sans redirection ni effet sur le site public.
+ * 4. Suivi GEO du site public : robots IA (user-agent) et visiteurs venus d'une plateforme IA (referrer, utm_source),
+ *    comptés par jour et par page via un appel interne signé, sans bloquer ni ralentir la réponse.
  */
 const API_OPEN_BEFORE_2FA = [
   /^\/api\/users\/(login|logout|forgot-password|reset-password|refresh-token)$/,
@@ -38,10 +42,35 @@ function withAdminLanguage(req: NextRequest): NextResponse {
   return res
 }
 
+function trackAiTraffic(req: NextRequest, path: string) {
+  if (req.method !== 'GET' && req.method !== 'HEAD') return
+  const ua = req.headers.get('user-agent')
+  const bot = detectAiBot(ua)
+  let hit: { kind: 'bot' | 'referral'; agent: string; category: string } | null = null
+  if (bot) hit = { kind: 'bot', agent: bot.token, category: bot.category }
+  else if (req.headers.get('sec-fetch-dest') === 'document' || !req.headers.get('sec-fetch-dest')) {
+    const platform = detectAiPlatform(req.headers.get('referer'), req.nextUrl.searchParams.get('utm_source'))
+    if (platform) hit = { kind: 'referral', agent: platform, category: 'ai-platform' }
+  }
+  if (!hit) return
+  const port = process.env.PORT || '3000'
+  // Sans attendre : la page n'est jamais retardée ; une erreur d'enregistrement est ignorée.
+  void fetch(`http://127.0.0.1:${port}/api/ai-traffic/hit`, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', 'x-hooked-internal': aiTrafficSecret() },
+    body: JSON.stringify({ ...hit, path }),
+    signal: AbortSignal.timeout(5000),
+  }).catch(() => undefined)
+}
+
 export function proxy(req: NextRequest) {
   const path = req.nextUrl.pathname
   const isAdmin = path === '/admin' || path.startsWith('/admin/')
   const isApi = path.startsWith('/api/')
+  if (!isAdmin && !isApi && !path.startsWith('/preview')) {
+    trackAiTraffic(req, path)
+    return NextResponse.next()
+  }
 
   if ((isAdmin || path === '/api/users/login') && !adminIpAllowed(req))
     return new NextResponse('Accès à l\'administration non autorisé depuis cette adresse.', { status: 403, headers: { 'cache-control': 'no-store' } })
@@ -78,4 +107,7 @@ export function proxy(req: NextRequest) {
   return NextResponse.next()
 }
 
-export const config = { matcher: ['/admin', '/admin/:path*', '/api/:path*', '/preview', '/preview/:path*'] }
+// Toutes les routes sauf les fichiers statiques de Next et les médias (les pages, robots.txt, llms.txt et sitemaps comptent).
+export const config = {
+  matcher: ['/((?!_next/|media/|favicon|.*\\.(?:png|jpe?g|webp|avif|gif|svg|ico|css|js|mjs|map|woff2?|ttf|mp4|webm|pdf)$).*)'],
+}

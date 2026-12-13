@@ -1,3 +1,4 @@
+import { detectAiPlatform } from '../geo/agents'
 /**
  * Score de lead transparent (0–100) : chaque critère est affiché dans le détail du score.
  * Pas d'IA ni de donnée externe : uniquement ce que le prospect a déclaré et la source de la visite.
@@ -11,6 +12,7 @@ export type LeadLike = {
   city?: string | null
   attribution?: {
     utmMedium?: string | null
+    utmSource?: string | null
     gclid?: string | null
     fbclid?: string | null
     referrer?: string | null
@@ -41,7 +43,7 @@ export function channelOf(
       : 'paid-search'
   if (a.fbclid || /paid_social|social/.test(a.utmMedium ?? '')) return 'paid-social'
   const r = a.referrer ?? ''
-  if (/chatgpt|openai|perplexity|gemini|copilot|claude/.test(r)) return 'ai'
+  if (detectAiPlatform(r, a.utmSource)) return 'ai'
   if (/google\.|bing\.|duckduckgo|yahoo/.test(r)) return 'organic'
   if (r) return 'referral'
   return 'direct'

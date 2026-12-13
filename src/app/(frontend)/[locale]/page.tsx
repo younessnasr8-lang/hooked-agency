@@ -102,7 +102,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   return (
     <PageShell locale={locale} alternates={alternatesForHome()} active="home">
       <JsonLd
-        data={[organizationJsonLd(settings, locale), websiteJsonLd(locale), faqJsonLd(h.faqs)]}
+        data={[organizationJsonLd(settings, locale, allServices), websiteJsonLd(locale), faqJsonLd(h.faqs)]}
       />
       <Hero
         eyebrow={t.home.eyebrow}
