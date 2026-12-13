@@ -23,6 +23,7 @@
     "test:publish-guard": "tsx scripts/test-publish-guard.ts",
     "check:published": "tsx scripts/check-published.ts",
     "test:unit": "tsx --test tests/unit/*.test.ts",
+    "tracking": "tsx scripts/tracking.ts",
     "indexation:check": "tsx scripts/indexation-check.ts",
     "indexation:run": "cross-env NODE_OPTIONS=--no-deprecation tsx scripts/indexation-run.ts",
     "security:scan": "tsx scripts/security/scan.ts",

@@ -3,7 +3,8 @@ import type { Endpoint, PayloadRequest } from 'payload'
 import { rateLimit } from '../rateLimit'
 import { clientIp, neutralizeFormula } from '../security/core'
 import { logSecurityEvent } from '../security/events'
-import { DEFAULT_EVENTS, DEFAULT_EVENT_DOCS, FREE_CODE_KINDS, PROVIDERS, provider, scriptFingerprint, validId, validateScript, type ProviderKey, type ScriptKind } from './catalog'
+import { FREE_CODE_KINDS, provider, scriptFingerprint, validateScript, type ProviderKey, type ScriptKind } from './catalog'
+import { seedEvents, seedIntegrations } from './seed'
 import { invalidateTrackingCache } from './cache'
 import { runAll, runAndStore } from './checks'
 import { trackingDashboard } from './dashboard'
@@ -34,29 +35,8 @@ const integrations: Endpoint[] = [
     method: 'post',
     handler: async (req) => {
       if (!canEditTracking(req)) return deny()
-      const existing = await req.payload.find({ collection: 'tracking-integrations' as never, limit: 100, depth: 0, overrideAccess: true, pagination: false })
-      const have = new Set((existing.docs as unknown as { key: string }[]).map((d) => d.key))
-      const l = (await req.payload.findGlobal({ slug: 'site-settings', depth: 0, overrideAccess: true })) as unknown as Record<string, string | null | undefined>
-      const legacy: Partial<Record<ProviderKey, string | null>> = { gtm: validId('gtm', l.gtmId), ga4: validId('ga4', l.ga4Id), 'google-ads': validId('google-ads', l.googleAdsId), meta: validId('meta', l.metaPixelId) }
-      const legacyTagsActive = Object.values(legacy).some(Boolean)
-      let created = 0
-      for (const p of PROVIDERS) {
-        if (have.has(p.key)) continue
-        const id = legacy[p.key] ?? null
-        const data: Record<string, unknown> = { key: p.key, enabled: Boolean(id), productionId: id, loadVia: legacy.gtm ? 'gtm' : 'direct' }
-        // Conteneur GTM de Hooked : renseigné, désactivé tant que la direction ne l'active pas
-        if (p.key === 'gtm' && !id) data.productionId = 'GTM-PQ3D5HD2'
-        if (p.key === 'meta' || p.key === 'ga4' || p.key === 'google-ads') data.loadVia = legacy.gtm ? 'gtm' : 'direct'
-        if (p.key === 'google-ads' && l.googleAdsLeadLabel) data.settings = { adsLeadLabel: l.googleAdsLeadLabel }
-        if (p.key === 'search-console' && l.googleSiteVerification) data.verifications = [{ name: 'google-site-verification', content: l.googleSiteVerification }]
-        if (p.key === 'bing-indexnow' && l.bingVerification) data.verifications = [{ name: 'msvalidate.01', content: l.bingVerification }]
-        // Intégrations système : actives par défaut (Consent Mode, scripts personnalisés soumis à validation, vérifications)
-        if (['consent-mode', 'custom-scripts', 'domain-verification', 'search-console', 'bing-indexnow'].includes(p.key)) data.enabled = true
-        await req.payload.create({ collection: 'tracking-integrations' as never, data: data as never, req, overrideAccess: true })
-        created++
-      }
-      invalidateTrackingCache()
-      return Response.json({ ok: true, created, message: `${created} fiche(s) créée(s).${legacyTagsActive ? ' Identifiants existants des Paramètres du site repris à l’identique.' : ''}` })
+      const r = await seedIntegrations(req.payload, req)
+      return Response.json({ ok: true, created: r.created.length, message: `${r.created.length} fiche(s) créée(s).${r.legacy.length ? ` Identifiants existants des Paramètres du site repris à l’identique (${r.legacy.join(', ')}).` : ''} Intégrations sans identifiant : désactivées.` })
     },
   },
   {
@@ -136,16 +116,8 @@ const events: Endpoint[] = [
     method: 'post',
     handler: async (req) => {
       if (!canEditTracking(req)) return deny()
-      const existing = await req.payload.find({ collection: 'tracking-events' as never, limit: 300, depth: 0, overrideAccess: true, pagination: false })
-      const have = new Set((existing.docs as unknown as { key: string }[]).map((d) => d.key))
-      let created = 0
-      for (const e of DEFAULT_EVENT_DOCS) {
-        if (have.has(e.key)) continue
-        await req.payload.create({ collection: 'tracking-events' as never, data: e as never, req, overrideAccess: true })
-        created++
-      }
-      invalidateTrackingCache()
-      return Response.json({ ok: true, created, total: DEFAULT_EVENTS.length })
+      const r = await seedEvents(req.payload, req)
+      return Response.json({ ok: true, created: r.created.length, total: r.total })
     },
   },
 ]
