@@ -10,18 +10,23 @@ Aucun secret n'est recopié ici.
 |---|-------|------|---------------------|
 | 1 | Vider l'historique shell du VPS (jeton collé par erreur) | ✅ | `history -c` + `tmux clear-history` dans les sessions `hooked` et `hooked-final` ; `/root/.bash_history` : 0 ligne ressemblant à un jeton |
 | 2 | Mettre le staging à jour sur develop (≥ 345151e) | ✅ | `/srv/hooked-staging` sur f2c75c4 |
-| 3 | `staging-quick.sh offsite` (remote chiffré `hooked-offsite`) | ✅ | Drive déjà autorisé, remote chiffré créé, 1re copie externe OK. Clés **non affichées** : `/root/CLES-OFFSITE-A-RECUPERER.txt` (root, 600) |
+| 3 | `staging-quick.sh offsite` (remote chiffré `hooked-offsite`) | ✅ | 1re mise en place 09:44, remplacée par la rotation (tâche 5) |
 | 4 | `staging-quick.sh restore-test --offsite` | ✅ | 125 s, comptages identiques, 0 écart de séquence |
-| 5 | Révoquer les 2 jetons Drive exposés + refaire `offsite` | ⏳ direction | Non bloquant ; suppression de `hooked-raw` et nouveau jeton = accord/saisie direction |
+| 5 | Rotation complète de la sauvegarde Drive (accord direction 13/12) | ✅ | 10:37–10:48 : nouveau jeton collé par la direction (portée `drive.file` vérifiée : seul `hooked-backups` visible), nouvelles clés générées, toutes les sauvegardes recopiées chiffrées. Clés notées par la direction puis fichier supprimé (`shred`). 10:56 : nouvelle sauvegarde db-2026-12-13-1049 + `restore-test --offsite` OK (68 s, comptages identiques, 0 écart de séquence). Historique : révocation faite par la direction mais **ancien jeton encore accepté** (test 10:12, copie détruite). Ancien jeton = accès à **tout** le Drive (autres dossiers visibles), pas seulement `drive.file`. Ancien dossier : 25 objets, 135 Mo. Script `/root/offsite-rotation.sh` prêt (jeton saisi sans écho, purge définitive, nouvelles clés → fichier 600). 10:17 : anciennes sauvegardes purgées définitivement (25 objets) ; ancien jeton révoqué via l'API Google (HTTP 200), refus vérifié (`invalid_grant`) ; remotes `hooked-raw` et `hooked-offsite` supprimés. Script adapté au format base64 de rclone récent (analyseur testé sur jetons fictifs) + contrôle de portée. |
 | 6 | Test formulaire + CRM sur le staging | ✅ | Playwright 2/2 (conteneur jetable sur le VPS). Lead n° 14 : UTM, page source, consentement, score 23 / C |
 | 7 | `prod-quick.sh prepare` | ✅ | Sauvegarde staging préalable db-2026-12-13-0950.dump. `/srv/hooked-prod`, port 3020, non indexable, CSP appliquée |
 | 8 | `prod-quick.sh sync` (copie) | ✅ | 0 erreur pg_restore ; contenus = staging ; 0 lead / 0 session ; 1 253 médias ; 0 URL de staging. Sauvegarde avant copie : avant-sync-20261213-0952.dump |
 | 9 | `prod-quick.sh check` | ✅ | Tous les contrôles OK ; sitemaps 393 URL ; Galaxy Voyage absent en prod |
 | 10 | Rapport GO/NO-GO + enregistrements DNS exacts | ✅ | `reports/GO-NO-GO-2026-12-13.md` |
-| 11 | Récupération des clés offsite + relecture staging | ⏳ direction | |
+| 11 | Récupération des clés offsite | ✅ | Clés notées par la direction, fichier serveur supprimé (shred) |
+| 11b | Relecture du staging | ⏳ direction | |
 | 12 | DNS + « METTRE EN PRODUCTION » → `go-live` + Search Console | ⏳ accord direction | |
 
 ## Journal
+
+- 13/12 10:12 — L’ancien jeton Drive restait valide malgré la révocation dans le compte Google et donnait accès à tout le Drive ; révoqué via l’API Google (HTTP 200), refus confirmé (`invalid_grant`).
+- 13/12 — `rclone authorize` récent affiche un bloc base64 : script de rotation adapté (analyseur testé sur jetons fictifs).
+- 13/12 10:48 — Fichier des clés écrit seulement à la fin du script (après ~10 min de copie) : un premier `cat` trop tôt montrait l’ancien contenu. Fichier réécrit avec les 2 clés seules, vérifiées identiques à la config, puis supprimé après notation.
 
 - 13/12 — Connexion SSH refusée : clé chiffrée, agent Windows désactivé (droits admin requis). La direction a retiré la phrase de passe → connexion OK à 09:38.
 - 13/12 — 1er lancement d'`offsite` interrompu par une erreur de filtre de ma part (sed), sans effet : rien n'avait été créé. 2e lancement OK.
