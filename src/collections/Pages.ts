@@ -1,6 +1,6 @@
 import { APIError, type CollectionConfig, type Field } from 'payload'
 import { createPageFromTemplate, savePageAsTemplate } from '../lib/pageTemplates'
-import { canEditContent, canManageContent, publicRead } from '../access/roles'
+import { canEditContent, canManageContent, publicPublished } from '../access/roles'
 import { PAGE_BLOCKS } from '../blocks'
 import { reviewField, seoGroup, slugField } from '../fields/common'
 import { revalidateAfterChange, revalidateAfterDelete } from '../lib/revalidate'
@@ -73,7 +73,7 @@ export const Pages: CollectionConfig = {
   ],
   versions: { drafts: { autosave: { interval: 1500 }, schedulePublish: true }, maxPerDoc: 50 },
   access: {
-    read: publicRead,
+    read: publicPublished,
     create: canManageContent,
     update: canEditContent,
     delete: canManageContent,

@@ -34,6 +34,15 @@
   internes par 127.0.0.1 ne sont pas redirigés.
 - **Exploitation.** `prod-quick.sh admin-domain` (routeur HTTPS Traefik + certificat Let's Encrypt, sans
   reconstruction, retour automatique des étiquettes en cas d'échec) et `prod-quick.sh admin-redirect on|off`.
+### Stabilité de Hooked OS : redémarrages du serveur par saturation mémoire (défaut existant, révélé par les tests)
+- Deux pages provoquaient un `JavaScript heap out of memory`, donc un redémarrage du serveur et des erreurs 502 pour
+  tous les utilisateurs, site public compris :
+  - « Couverture Service × Ville » chargeait les 23 154 mots-clés et les services complets dans les 3 langues ;
+  - « Mots-clés & prompts » chargeait 20 000 documents par `payload.find` pour l'analyse, ce qui tronquait aussi en
+    silence le registre (23 154 mots-clés).
+- **Correction.** Agrégation et lecture en SQL, champs sélectionnés. Matrice identique à l'ancien calcul
+  (228 cellules, 0 différence) en 127 ms ; l'analyse porte désormais sur tout le registre.
+
 - **Tests.**
   - 4 tests unitaires (hôtes, routage, anciennes URL, origines CSRF) : 34/34 au total.
   - E2E du sous-domaine : connexion avec code 2FA réel sur un compte temporaire de staging supprimé ensuite, modules,

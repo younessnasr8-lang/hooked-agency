@@ -1,6 +1,6 @@
 import path from 'node:path'
 import type { CollectionConfig } from 'payload'
-import { canEditContent, canManageContent, publicRead } from '../access/roles'
+import { canEditContent, canManageContent, publicPublished, publicRead, publicVerified } from '../access/roles'
 import { faqField, reviewField, seoGroup, slugField, verifiedField } from '../fields/common'
 import { revalidateAfterChange, revalidateAfterDelete } from '../lib/revalidate'
 
@@ -65,7 +65,7 @@ export const CaseStudies: CollectionConfig = {
     defaultColumns: ['title', 'client', 'verified', '_status'],
   },
   versions: { drafts: true, maxPerDoc: 30 },
-  access,
+  access: { ...access, read: publicVerified({ drafts: true }) },
   hooks,
   fields: [
     { name: 'title', type: 'text', required: true, localized: true },
@@ -208,7 +208,7 @@ export const Clients: CollectionConfig = {
     description:
       'Afficher un logo uniquement avec l’accord du client. Importer le fichier officiel du logo.',
   },
-  access,
+  access: { ...access, read: publicVerified({ permission: true }) },
   hooks,
   defaultSort: 'order',
   fields: [
@@ -255,7 +255,7 @@ export const Testimonials: CollectionConfig = {
     group: 'Preuves',
     defaultColumns: ['author', 'company', 'source', 'verified'],
   },
-  access,
+  access: { ...access, read: publicVerified({ drafts: true }) },
   hooks,
   fields: [
     { name: 'author', type: 'text', required: true },
@@ -288,7 +288,7 @@ export const Posts: CollectionConfig = {
     preview: (doc, { locale }) => `/preview?url=${encodeURIComponent(`/${locale || 'fr'}/blog/${String((doc as { slug?: string }).slug ?? '')}`)}`,
   },
   versions: { drafts: { schedulePublish: true }, maxPerDoc: 30 },
-  access,
+  access: { ...access, read: publicPublished },
   hooks,
   defaultSort: '-publishedAt',
   fields: [

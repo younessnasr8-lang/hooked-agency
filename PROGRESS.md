@@ -1,4 +1,21 @@
-# Progression — 13 décembre 2026 (v0.21.0 en production)
+# Progression — 13 décembre 2026
+
+## 13/12 soir — mise en production v0.22 + v0.23 + v0.24, Hooked OS sur os.hookeddigitalagency.com
+- **2FA de production réparée (21:35).**
+  - Cause : secret TOTP chiffré avec la clé du staging (copie `sync` d'avant le lancement).
+  - Correction : rechiffrement avec la clé de production après sauvegarde. Même application d'authentification,
+    sans réenrôlement.
+  - Les anciens codes de secours sont inutilisables : en générer de nouveaux via Security Center →
+    « Générer de nouveaux codes de secours ».
+- **Sous-domaine Hooked OS.**
+  - Code (routage par hôte, CSRF, aperçu, noindex, Traefik) validé en staging, avec un E2E réel : mot de passe + 2FA,
+    modules, API, isolation, en desktop et en mobile.
+  - Redirection des anciennes URL /admin activée après les contrôles de production.
+- **Stabilité.** Deux saturations mémoire existantes corrigées : couverture et mots-clés.
+- **Marketing, Tracking & Scripts (v0.23).** 39/39 contrôles du selftest staging ; E2E publics desktop et mobile OK.
+- **Ensuite.** Refonte de l'interface Hooked OS (navigation, design, animations, tableau de bord exécutif) sur le
+  staging, puis demande d'accord avant la production.
+
 
 ## v0.22.0 — Indexation Manager (sur develop et sur le staging en simulation ; production en attente de validation)
 - 13/12 18:52 : fusion dans develop (73bab00), staging déployé, données conservées, verify-release OK, passage complet en simulation (396 URL, 0 soumission). ESLint réparé (0 erreur).

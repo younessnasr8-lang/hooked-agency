@@ -1,4 +1,4 @@
-import type { Access, FieldAccess, PayloadRequest } from 'payload'
+import type { Access, FieldAccess, PayloadRequest, Where } from 'payload'
 
 export const ROLES = [
   { label: 'Super administrateur', value: 'super-admin' },
@@ -21,6 +21,22 @@ const userOf = (req: PayloadRequest) => req.user as MaybeUser
 
 /** Contenu public (lecture ouverte : le front filtre les brouillons). */
 export const publicRead: Access = () => true
+
+/**
+ * API publique (REST/GraphQL) : l'équipe connectée voit tout ; un visiteur anonyme ne voit que le publié (et, pour les
+ * preuves, le vérifié et autorisé). Le site lui-même lit par l'API locale (non concernée) ; ces règles empêchent de
+ * lister des brouillons ou des références non vérifiées par /api/… (?draft=true compris).
+ */
+export const publicPublished: Access = ({ req }) => (userOf(req) ? true : { _status: { equals: 'published' } })
+export const publicVerified =
+  (opts: { drafts?: boolean; permission?: boolean } = {}): Access =>
+  ({ req }) => {
+    if (userOf(req)) return true
+    const and: Where[] = [{ verified: { equals: true } }]
+    if (opts.drafts) and.push({ _status: { equals: 'published' } })
+    if (opts.permission) and.push({ permission: { equals: 'granted' } })
+    return { and }
+  }
 
 export const isAdmin: Access = ({ req }) => hasRole(userOf(req), 'admin')
 

@@ -1,5 +1,5 @@
 import type { CollectionConfig } from 'payload'
-import { canEditContent, canManageContent, publicRead, seoFieldAccess } from '../access/roles'
+import { canEditContent, canManageContent, publicPublished, seoFieldAccess } from '../access/roles'
 import { faqField, iconField, reviewField, seoGroup, slugField } from '../fields/common'
 import { revalidateAfterChange, revalidateAfterDelete } from '../lib/revalidate'
 
@@ -25,7 +25,7 @@ export const Services: CollectionConfig = {
   },
   versions: { drafts: true, maxPerDoc: 30 },
   access: {
-    read: publicRead,
+    read: publicPublished,
     create: canManageContent,
     update: canEditContent,
     delete: canManageContent,

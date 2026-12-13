@@ -1,5 +1,5 @@
 import type { CollectionConfig } from 'payload'
-import { canEditContent, canManageContent, publicRead } from '../access/roles'
+import { canEditContent, canManageContent, publicPublished } from '../access/roles'
 import { faqField, iconField, seoGroup, slugField } from '../fields/common'
 import { revalidateAfterChange, revalidateAfterDelete } from '../lib/revalidate'
 
@@ -9,7 +9,7 @@ export const Sectors: CollectionConfig = {
   admin: { useAsTitle: 'name', group: 'Pages commerciales', defaultColumns: ['name', '_status'] },
   versions: { drafts: true, maxPerDoc: 30 },
   access: {
-    read: publicRead,
+    read: publicPublished,
     create: canManageContent,
     update: canEditContent,
     delete: canManageContent,
