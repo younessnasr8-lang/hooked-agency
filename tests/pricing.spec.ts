@@ -18,8 +18,8 @@ test('tarifs : hub, pages service, aucun prix publié', async ({ request }) => {
     expect(html, l).toContain('"FAQPage"')
     expect(html, l).toContain('hrefLang="ar-MA"')
   }
-  // service en brouillon et offre parapluie sans page tarifs
-  expect((await request.get('/fr/tarifs/agence-tiktok-ads')).status()).toBe(404)
+  // offre parapluie sans page tarifs
+  // (agence-tiktok-ads publié depuis v0.18 « services v2 » : sa page tarifs existe, attendu retiré)
   expect((await request.get('/fr/tarifs/publicite-digitale')).status()).toBe(404)
   const sm = await (await request.get('/sitemaps/pricing.xml')).text()
   expect(sm.match(/<url>/g)?.length).toBe(links.length * 3)

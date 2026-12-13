@@ -1,5 +1,53 @@
 # Changelog
 
+## 0.23.0 — 13/12/2026 — Marketing, Tracking & Scripts (+ mise en production de 0.22.0)
+
+### Nouveau module Hooked OS « Marketing, Tracking & Scripts » (`/admin/tracking`)
+- **Intégrations par identifiant.** Collection `tracking-integrations` : GTM (point central, `GTM-PQ3D5HD2`), GA4,
+  Google Ads, Search Console, Meta Pixel + CAPI, TikTok Pixel + Events API, LinkedIn Insight + CAPI, Microsoft UET,
+  Bing + IndexNow, Clarity, scripts personnalisés, vérification des domaines, Consent Mode v2.
+  - Chaque fiche a : activation, identifiant de production et identifiant de test (staging isolé), chargement via GTM
+    ou direct, configuration, test de connexion, dernier test, erreurs, et 50 versions restaurables.
+- **Gestionnaire de scripts** (`tracking-scripts`) :
+  - modèles validés (balise meta, script externe d'un domaine autorisé, JSON-LD) ;
+  - JS / HTML libre réservé au super-admin avec 2FA validée ;
+  - réglages par script : position head / début / fin du body, consentement, langues, types de pages, chemins,
+    environnements, priorité ;
+  - validation obligatoire, refaite après chaque modification grâce à une empreinte ; la duplication n'est jamais
+    validée d'office ;
+  - contrôles bloquants : eval, document.write, `on…=`, iframe, domaines hors CSP, HTTP.
+- **Bibliothèque d'événements** (`tracking-events`, 16 événements standard) : correspondances GA4, Google Ads, Meta,
+  TikTok, LinkedIn et UET ; déclencheurs configurables (type de page, lien, sélecteur CSS, début de formulaire, succès
+  serveur, code, étape CRM) ; paramètres.
+  - Règles bloquantes : un clic WhatsApp, téléphone ou e-mail n'est jamais un lead ni une conversion ; QualifiedLead
+    et ConvertedLead ne viennent que du CRM.
+- **dataLayer central.** `hooked_event`, `event_id`, `page_type`, `page_locale` ; aucune donnée personnelle.
+  Conversion « Lead » uniquement après l'enregistrement par le serveur.
+- **Attribution.** UTM, GCLID, GBRAID, WBRAID, FBCLID, TTCLID, MSCLKID, li_fat_id, source et page d'arrivée.
+  - Dernier contact : par session.
+  - Premier contact : seulement avec l'accord « mesure ».
+  - Accords enregistrés sur le lead : 10 champs ajoutés, migration additive.
+- **CRM → conversions.** Qualifié, Rendez-vous, Proposition et Gagné déclenchent les événements correspondants.
+  - Dédupliqués : une fois par lead.
+  - Meta CAPI seulement avec l'accord publicité.
+  - Export CSV Google Ads hors ligne : gratuit.
+- **Sécurité.**
+  - Aucun secret en base ni dans le navigateur : seule la présence des variables est affichée.
+  - Aucun script dans Hooked OS : CSP `/admin` sans domaine de balise.
+  - CSP publique générée depuis le catalogue.
+  - Coupure d'urgence : bouton avec admin + 2FA et raison obligatoire, ou `TRACKING_KILL_SWITCH=true`.
+  - Journal tracking et journal de sécurité.
+- **Diagnostic.** Tests de connexion sans aucun envoi aux plateformes. Session de test du navigateur (2 h, cookie
+  signé) pour voir les événements reçus et les doublons. Liens vers Tag Assistant, DebugView, Meta et TikTok.
+- **Agents.** `tracking.json` dans l'instantané, missions ajoutées à Analytics & BI, Technical SEO, CRO et
+  Security & Developer.
+- **Exploitation.** `npm run tracking -- seed | check | status | selftest`. Le selftest est refusé en production.
+  Documentation : `docs/MARKETING-TRACKING.md`.
+
+### Correctifs
+- Champ « languages » des scripts : « locales » entrait en collision avec la table réservée par Payload. Migration
+  corrective `tracking_script_languages`. Bug détecté par le selftest du staging, avant la production.
+
 ## 0.22.0 (develop, staging en simulation) — 13/12/2026 — Indexation Manager
 
 - Fusionné dans develop et déployé sur le staging (simulation : aucune soumission réelle). Production non modifiée.

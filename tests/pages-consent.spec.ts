@@ -21,7 +21,7 @@ const DRAFTS = [
   '/fr/equipe',
   '/fr/references',
   '/fr/realisations',
-  '/fr/etudes-de-cas',
+  // '/fr/etudes-de-cas' : publiée depuis la vérification de l'étude de cas Galaxy Voyage (v0.19)
   '/fr/grille-tarifaire',
 ]
 
@@ -95,7 +95,7 @@ test('suivi des clics WhatsApp / téléphone dans le dataLayer', async ({ page, 
     {
       name: 'hooked_consent',
       value: encodeURIComponent(JSON.stringify({ v: 1, a: false, m: false, t: Date.now() })),
-      url: 'http://localhost:3000',
+      url: test.info().project.use.baseURL ?? 'http://localhost:3000',
     },
   ])
   await page.goto('/fr/contact')

@@ -20,7 +20,7 @@ test('Consent Mode v2 : « refusé » par défaut, aucune balise marketing avant
   await page.goto('/fr')
   await expect(page.locator('[data-consent-banner]')).toBeVisible()
   const first = (await dataLayer(page))[0] as { args?: unknown[] }
-  expect(JSON.stringify(first)).toContain('"consent","default"')
+  expect(JSON.stringify(first)).toContain('"0":"consent","1":"default"')
   expect(JSON.stringify(first)).toContain('"ad_storage":"denied"')
   expect(await page.locator('script[src*="googletagmanager.com/gtm.js"], script[src*="fbevents"], script[src*="analytics.tiktok"], script[src*="snap.licdn"], script[src*="clarity.ms"], script[src*="bat.bing"]').count()).toBe(0)
   // Refus : toujours aucune balise
@@ -46,7 +46,7 @@ test('clic WhatsApp : événement de contact, jamais une conversion ni un lead',
   await page.goto('/fr/contact')
   await hydrated(page)
   await page.route('https://wa.me/**', (r) => r.abort())
-  const wa = page.locator('a[href*="wa.me"]').first()
+  const wa = page.locator('a[href*="wa.me"]:visible').first()
   await wa.evaluate((a) => {
     a.removeAttribute('target')
     a.addEventListener('click', (e) => e.preventDefault())
