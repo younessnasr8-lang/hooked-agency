@@ -207,7 +207,10 @@ Sur votre PC Windows, dans une NOUVELLE fenêtre PowerShell :
 Revenez ici et collez-le. Il ne s'affiche pas et n'est jamais envoyé ailleurs que dans la configuration du serveur.
 TXT
   local TOKEN P1 P2
-  read -rsp "Jeton Google Drive : " TOKEN; echo
+  # Collage tolérant : lignes vides, retours à la ligne ajoutés par le terminal, espaces ; lu jusqu'à la « } » finale
+  TOKEN=""; printf "Jeton Google Drive (collez puis Entrée) : "
+  while IFS= read -rs line; do TOKEN+="$line"; case "$TOKEN" in *'"expires_in"'*\}*|*'"expiry"'*\}) break;; esac; done; echo
+  TOKEN=$(printf %s "$TOKEN" | tr -d '\r\n\t ' | sed 's/^[^{]*//; s/}[^}]*$/}/')
   case "$TOKEN" in \{*access_token*\}) ;; *) echo "✘ jeton invalide (il commence par { et contient access_token)"; exit 1;; esac
   rclone config delete hooked-raw >/dev/null 2>&1 || true
   rclone config create hooked-raw drive scope drive.file token "$TOKEN" --non-interactive >/dev/null
