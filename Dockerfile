@@ -16,6 +16,9 @@ ENV NEXT_TELEMETRY_DISABLED=1
 # Le build n’a pas besoin de la base : toutes les pages sont rendues à la demande (ISR).
 ARG NEXT_PUBLIC_SITE_URL=https://hookeddigitalagency.com
 ENV NEXT_PUBLIC_SITE_URL=$NEXT_PUBLIC_SITE_URL
+# Les en-têtes de sécurité sont figés au build : la CSP appliquée (ou en rapport seul) se choisit ici.
+ARG CSP_ENFORCE=false
+ENV CSP_ENFORCE=$CSP_ENFORCE
 RUN DATABASE_URL=postgres://build:build@127.0.0.1:5432/build PAYLOAD_SECRET=build-only npm run build
 
 FROM base AS runner

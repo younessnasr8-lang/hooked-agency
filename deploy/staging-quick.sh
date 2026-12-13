@@ -8,6 +8,10 @@
 #   bash staging-quick.sh import   charge db.dump + media.tgz + SHA256SUMS depuis /srv/hooked-backups/staging/initial
 #   bash staging-quick.sh admin    définit le mot de passe d'un compte Hooked OS (saisie masquée, 2FA à réenrôler)
 #   bash staging-quick.sh content  met à jour le code et publie les contenus préparés (sauvegarde de la base avant)
+#   bash staging-quick.sh ops      Fail2ban, mises à jour de sécurité, sauvegarde quotidienne, surveillance, test de
+#                                   restauration hebdomadaire (n'intervient PAS sur la configuration SSH)
+#   bash staging-quick.sh offsite  connecte Google Drive (copie chiffrée des sauvegardes) — guidé, jeton non affiché
+#   bash staging-quick.sh restore-test [--offsite]  restaure la dernière sauvegarde dans une base temporaire et compare
 #   bash staging-quick.sh access   change le mot de passe d'accès au staging (utilisateur hooked, saisie masquée)
 #   bash staging-quick.sh status   état des conteneurs, /healthz et certificat
 set -euo pipefail
@@ -142,6 +146,95 @@ cmd_content() {
   echo "  Sauvegarde d'avant la publication : $F"
 }
 
+cmd_ops() {
+  echo "== 1/4 Paquets : fail2ban, mises à jour de sécurité automatiques, rclone"
+  DEBIAN_FRONTEND=noninteractive apt-get update -qq
+  DEBIAN_FRONTEND=noninteractive apt-get install -y -qq fail2ban unattended-upgrades rclone jq >/dev/null
+  printf 'APT::Periodic::Update-Package-Lists "1";\nAPT::Periodic::Unattended-Upgrade "1";\n' > /etc/apt/apt.conf.d/20auto-upgrades
+  echo "== 2/4 Fail2ban (SSH) — réseaux Docker et local jamais bannis"
+  cat > /etc/fail2ban/jail.d/hooked-sshd.conf <<'F2B'
+[DEFAULT]
+ignoreip = 127.0.0.1/8 ::1 10.0.0.0/8 172.16.0.0/12 192.168.0.0/16
+[sshd]
+enabled = true
+backend = systemd
+maxretry = 5
+findtime = 10m
+bantime = 1h
+F2B
+  systemctl enable --now fail2ban >/dev/null 2>&1 || true
+  systemctl restart fail2ban
+  sleep 2; fail2ban-client status sshd | sed -n '1,4p'
+  echo "== 3/4 Outils et tâches planifiées"
+  install -m 755 "$APP/deploy/backup.sh" /usr/local/bin/hooked-backup
+  install -m 755 "$APP/deploy/backup-offsite.sh" /usr/local/bin/hooked-backup-offsite
+  install -m 755 "$APP/deploy/monitor.sh" /usr/local/bin/hooked-monitor
+  install -m 755 "$APP/deploy/restore-test.sh" /usr/local/bin/hooked-restore-test
+  cat > /etc/cron.d/hooked-staging <<'CRON'
+# Hooked staging : sauvegarde 03:15, copie externe chiffrée 03:45, surveillance toutes les 5 min, test de restauration le dimanche
+15 3 * * * root /usr/local/bin/hooked-backup staging >> /var/log/hooked-backup.log 2>&1
+45 3 * * * root /usr/local/bin/hooked-backup-offsite staging >> /var/log/hooked-backup.log 2>&1
+*/5 * * * * root /usr/local/bin/hooked-monitor staging >> /var/log/hooked-monitor.log 2>&1
+30 4 * * 0 root /usr/local/bin/hooked-restore-test staging >> /var/log/hooked-restore-test.log 2>&1
+CRON
+  chmod 644 /etc/cron.d/hooked-staging
+  cat > /etc/logrotate.d/hooked <<'LR'
+/var/log/hooked-*.log {
+  weekly
+  rotate 8
+  compress
+  missingok
+  notifempty
+}
+LR
+  echo "== 4/4 Première sauvegarde et test de restauration"
+  /usr/local/bin/hooked-backup staging
+  /usr/local/bin/hooked-restore-test staging | tail -2
+  echo
+  echo "✔ Serveur outillé. Copie externe : bash $0 offsite (Google Drive)."
+}
+
+cmd_offsite() {
+  command -v rclone >/dev/null || { echo "✘ lancez d'abord : bash $0 ops"; exit 1; }
+  cat <<'TXT'
+Connexion de Google Drive (copie CHIFFRÉE : Google ne voit que des fichiers illisibles).
+Autorisation limitée aux fichiers créés par cet outil (scope drive.file).
+
+Sur votre PC Windows, dans une NOUVELLE fenêtre PowerShell :
+  1. winget install Rclone.Rclone        (une seule fois, puis fermez et rouvrez PowerShell)
+  2. rclone authorize "drive"            (le navigateur s'ouvre : choisissez le compte Google et acceptez)
+  3. copiez tout le jeton affiché entre les flèches, de { jusqu'à } inclus
+Revenez ici et collez-le. Il ne s'affiche pas et n'est jamais envoyé ailleurs que dans la configuration du serveur.
+TXT
+  local TOKEN P1 P2
+  read -rsp "Jeton Google Drive : " TOKEN; echo
+  case "$TOKEN" in \{*access_token*\}) ;; *) echo "✘ jeton invalide (il commence par { et contient access_token)"; exit 1;; esac
+  rclone config delete hooked-raw >/dev/null 2>&1 || true
+  rclone config create hooked-raw drive scope drive.file token "$TOKEN" --non-interactive >/dev/null
+  unset TOKEN
+  rclone mkdir hooked-raw:hooked-backups
+  if ! rclone listremotes | grep -q '^hooked-offsite:'; then
+    P1=$(openssl rand -base64 30 | tr -d '\n/+=' | cut -c1-32)
+    P2=$(openssl rand -base64 30 | tr -d '\n/+=' | cut -c1-32)
+    rclone config create hooked-offsite crypt remote hooked-raw:hooked-backups password "$(rclone obscure "$P1")" password2 "$(rclone obscure "$P2")" --non-interactive >/dev/null
+    echo
+    echo "┌──────────────────────────────────────────────────────────────────────┐"
+    echo "│ CLÉS DE CHIFFREMENT DES SAUVEGARDES — affichées UNE SEULE FOIS         │"
+    echo "│ Enregistrez-les dans votre gestionnaire de mots de passe :            │"
+    echo "│ sans elles, aucune restauration n'est possible hors de ce serveur.   │"
+    echo "│ Mot de passe : $P1"
+    echo "│ Sel          : $P2"
+    echo "└──────────────────────────────────────────────────────────────────────┘"
+    unset P1 P2
+  fi
+  chmod 600 /root/.config/rclone/rclone.conf
+  echo "test $(date -Is)" | rclone rcat hooked-offsite:connexion-test.txt && rclone cat hooked-offsite:connexion-test.txt >/dev/null && rclone deletefile hooked-offsite:connexion-test.txt
+  echo "✔ Google Drive connecté (chiffré). Première copie externe :"
+  /usr/local/bin/hooked-backup-offsite staging
+}
+
+cmd_restoretest() { /usr/local/bin/hooked-restore-test staging "${1:-}"; }
+
 cmd_access() {
   [ -f "$OVR" ] || { echo "✘ staging non installé : lancez d'abord « up »"; exit 1; }
   local A B
@@ -163,4 +256,4 @@ cmd_status() {
   echo | openssl s_client -servername "$DOMAIN" -connect "$DOMAIN:443" 2>/dev/null | openssl x509 -noout -issuer -enddate 2>/dev/null || echo "certificat : pas encore délivré"
 }
 
-case "${1:-}" in up) cmd_up ;; import) cmd_import ;; admin) cmd_admin ;; access) cmd_access ;; content) cmd_content ;; status) cmd_status ;; *) sed -n 2,13p "$0" | sed 's/^# \{0,1\}//'; exit 1 ;; esac
+case "${1:-}" in up) cmd_up ;; import) cmd_import ;; admin) cmd_admin ;; access) cmd_access ;; ops) cmd_ops ;; offsite) cmd_offsite ;; restore-test) shift; cmd_restoretest "$@" ;; content) cmd_content ;; status) cmd_status ;; *) sed -n 2,17p "$0" | sed 's/^# \{0,1\}//'; exit 1 ;; esac

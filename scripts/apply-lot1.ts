@@ -145,7 +145,14 @@ async function upsertCase(slug: string, data: Record<Loc, Record<string, unknown
   if (ex?.verified) { console.log(`= étude de cas ${slug} déjà vérifiée : inchangée`); return }
   let id = ex?.id
   if (!id) id = (await payload.create({ collection: 'case-studies', locale: 'fr', draft: true, ...opts, data: { ...shared, ...data.fr, slug, verified: false, _status: 'draft' } as never })).id as number
-  for (const loc of LOCS) await payload.update({ collection: 'case-studies', id, locale: loc, draft: false, ...opts, data: { ...shared, ...data[loc], slug, verified: false, _status: 'published' } as never })
+  // Les tableaux (KPI) ne sont pas localisés : lignes écrites une fois en FR, puis libellés EN/AR sur les mêmes lignes.
+  await payload.update({ collection: 'case-studies', id, locale: 'fr', draft: false, ...opts, data: { ...shared, ...data.fr, slug, verified: false, _status: 'published' } as never })
+  const rows = ((await payload.findByID({ collection: 'case-studies', id, locale: 'fr', ...opts })) as { kpis?: { id: string }[] }).kpis ?? []
+  for (const loc of ['en', 'ar'] as const) {
+    const d = { ...data[loc] } as Record<string, unknown> & { kpis?: Record<string, unknown>[] }
+    if (d.kpis) d.kpis = d.kpis.map((k, i) => ({ ...(data.fr.kpis as Record<string, unknown>[])[i], id: rows[i]?.id, label: k.label, period: k.period }))
+    await payload.update({ collection: 'case-studies', id, locale: loc, draft: false, ...opts, data: { ...shared, ...d, slug, verified: false, _status: 'published' } as never })
+  }
   console.log(`✔ étude de cas (non vérifiée, staging uniquement) : ${slug}`)
 }
 
@@ -157,7 +164,7 @@ async function upsertCase(slug: string, data: Record<Loc, Record<string, unknown
       label: loc === 'fr' ? label : galaxy[loc].labels[i],
       after,
       source,
-      sourceDetail: { fr: 'capture publiée en octobre 2026, période à préciser', en: 'screenshot published in October 2026, period to confirm', ar: 'لقطة منشورة في أكتوبر 2026، الفترة تحتاج إلى تحديد' }[loc],
+      period: { fr: 'capture publiée en octobre 2026, période à préciser', en: 'screenshot published in October 2026, period to confirm', ar: 'لقطة منشورة في أكتوبر 2026، الفترة تحتاج إلى تحديد' }[loc],
       verified: false,
     }))
   await upsertCase(

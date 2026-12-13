@@ -14,10 +14,12 @@ docker compose -p "$PROJECT" --env-file .env.production exec -T db pg_dump -U ho
 docker run --rm -v "${PROJECT}_media:/media:ro" -v "$DEST:/out" alpine tar czf "/out/media-$STAMP.tgz" -C /media .
 # Preuves privées des études de cas (volume distinct)
 docker volume inspect "${PROJECT}_proofs" >/dev/null 2>&1 && docker run --rm -v "${PROJECT}_proofs:/proofs:ro" -v "$DEST:/out" alpine tar czf "/out/proofs-$STAMP.tgz" -C /proofs .
+# Configuration nécessaire à la reconstruction (secrets : fichier root 600, copie externe chiffrée)
+tar czf "$DEST/config-$STAMP.tgz" -C "$APP_DIR" .env.production $( [ -f "$APP_DIR/docker-compose.traefik.local.yml" ] && echo docker-compose.traefik.local.yml ) 2>/dev/null && chmod 600 "$DEST/config-$STAMP.tgz"
 # Vérification minimale : le dump est lisible
 docker compose -p "$PROJECT" --env-file .env.production exec -T db pg_restore --list < "$DEST/db-$STAMP.dump" >/dev/null
 find "$DEST" -type f -mtime +14 -delete
-( cd "$DEST" && sha256sum "db-$STAMP.dump" "media-$STAMP.tgz" $( [ -f "proofs-$STAMP.tgz" ] && echo "proofs-$STAMP.tgz" ) > "SHA256SUMS-$STAMP" )
+( cd "$DEST" && sha256sum "db-$STAMP.dump" "media-$STAMP.tgz" $( [ -f "proofs-$STAMP.tgz" ] && echo "proofs-$STAMP.tgz" ) $( [ -f "config-$STAMP.tgz" ] && echo "config-$STAMP.tgz" ) > "SHA256SUMS-$STAMP" )
 # État lu par le Security Center (aucune donnée sensible)
 OFFSITE='non configuré'
 command -v rclone >/dev/null && rclone listremotes 2>/dev/null | grep -q "^${OFFSITE_REMOTE:-hooked-offsite}:" && OFFSITE=configuré

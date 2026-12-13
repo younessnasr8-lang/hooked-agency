@@ -35,8 +35,9 @@ const securityHeaders = [
   { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()' },
   { key: 'Cross-Origin-Opener-Policy', value: 'same-origin' },
   { key: process.env.CSP_ENFORCE === 'true' ? 'Content-Security-Policy' : 'Content-Security-Policy-Report-Only', value: CSP },
-  // HSTS : seulement quand le site est servi en HTTPS (Nginx le pose aussi ; doublon sans effet).
-  ...(https ? [{ key: 'Strict-Transport-Security', value: 'max-age=31536000; includeSubDomains' }] : []),
+  // HSTS : seulement en HTTPS. Sans includeSubDomains : d'autres sous-domaines du domaine (messagerie,
+  // sites tiers) ne doivent pas être forcés en HTTPS par le site principal.
+  ...(https ? [{ key: 'Strict-Transport-Security', value: 'max-age=31536000' }] : []),
 ]
 
 const nextConfig: NextConfig = {

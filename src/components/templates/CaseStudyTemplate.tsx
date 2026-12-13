@@ -59,11 +59,6 @@ export async function CaseStudyTemplate({ locale, study }: { locale: Locale; stu
   return (
     <>
       <JsonLd data={breadcrumbJsonLd(crumbs)} />
-      {!study.verified && (
-        <div role="status" className="bg-amber-100 px-4 py-2 text-center text-sm font-medium text-ink">
-          {L.unverified}
-        </div>
-      )}
       <Hero
         breadcrumbs={<Breadcrumbs items={crumbs.map((c, i) => ({ name: c.name, href: i < crumbs.length - 1 ? c.path : undefined }))} />}
         eyebrow={[t.common.caseStudy, sector?.name].filter(Boolean).join(' · ')}
@@ -104,6 +99,7 @@ export async function CaseStudyTemplate({ locale, study }: { locale: Locale; stu
               </tbody>
             </table>
           </div>
+          {!study.verified && <p className="mt-3 text-sm text-muted">{L.unverified}</p>}
         </section>
       )}
 

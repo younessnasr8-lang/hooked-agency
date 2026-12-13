@@ -8,6 +8,7 @@ services:
       context: .
       args:
         NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL}
+        CSP_ENFORCE: ${CSP_ENFORCE:-false}
         APP_VERSION: ${APP_VERSION:-dev}
     # Image étiquetée par commit : le rollback relance l'image précédente sans rebuild.
     image: ${IMAGE_NAME:-hooked-app}:${APP_VERSION:-latest}
