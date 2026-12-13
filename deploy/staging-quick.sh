@@ -202,7 +202,7 @@ Autorisation limitée aux fichiers créés par cet outil (scope drive.file).
 
 Sur votre PC Windows, dans une NOUVELLE fenêtre PowerShell :
   1. winget install Rclone.Rclone        (une seule fois, puis fermez et rouvrez PowerShell)
-  2. rclone authorize "drive"            (le navigateur s'ouvre : choisissez le compte Google et acceptez)
+  2. rclone authorize "drive" "eyJzY29wZSI6ImRyaXZlLmZpbGUifQ"   (accès limité aux fichiers créés par rclone ; choisissez le compte Google et acceptez)
   3. copiez tout le jeton affiché entre les flèches, de { jusqu'à } inclus
 Revenez ici et collez-le. Il ne s'affiche pas et n'est jamais envoyé ailleurs que dans la configuration du serveur.
 TXT
