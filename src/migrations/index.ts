@@ -24,6 +24,7 @@ import * as migration_20261213_021249_google_reviews from './20261213_021249_goo
 import * as migration_20261213_113154_geo_offensive from './20261213_113154_geo_offensive';
 import * as migration_20261213_114519_nav_8_categories from './20261213_114519_nav_8_categories';
 import * as migration_20261213_114520_nav_8_categories_data from './20261213_114520_nav_8_categories_data';
+import * as migration_20261213_115630_ai_traffic_verification from './20261213_115630_ai_traffic_verification';
 
 export const migrations = [
   {
@@ -149,11 +150,16 @@ export const migrations = [
   {
     up: migration_20261213_114519_nav_8_categories.up,
     down: migration_20261213_114519_nav_8_categories.down,
-    name: '20261213_114519_nav_8_categories'
+    name: '20261213_114519_nav_8_categories',
   },
   {
     up: migration_20261213_114520_nav_8_categories_data.up,
     down: migration_20261213_114520_nav_8_categories_data.down,
     name: '20261213_114520_nav_8_categories_data',
+  },
+  {
+    up: migration_20261213_115630_ai_traffic_verification.up,
+    down: migration_20261213_115630_ai_traffic_verification.down,
+    name: '20261213_115630_ai_traffic_verification'
   },
 ];

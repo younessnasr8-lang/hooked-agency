@@ -58,7 +58,7 @@ function trackAiTraffic(req: NextRequest, path: string) {
   void fetch(`http://127.0.0.1:${port}/api/ai-traffic/hit`, {
     method: 'POST',
     headers: { 'content-type': 'application/json', 'x-hooked-internal': aiTrafficSecret() },
-    body: JSON.stringify({ ...hit, path }),
+    body: JSON.stringify({ ...hit, path, ip: hit.kind === 'bot' ? clientIp((n) => req.headers.get(n)) : undefined }),
     signal: AbortSignal.timeout(5000),
   }).catch(() => undefined)
 }

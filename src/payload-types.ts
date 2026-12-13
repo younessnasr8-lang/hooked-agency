@@ -2518,6 +2518,7 @@ export interface AiTraffic {
   kind: 'bot' | 'referral';
   agent: string;
   category?: string | null;
+  verification?: ('verified' | 'spoofed' | 'unverifiable') | null;
   path: string;
   hits: number;
 }
@@ -4601,6 +4602,7 @@ export interface AiTrafficSelect<T extends boolean = true> {
   kind?: T;
   agent?: T;
   category?: T;
+  verification?: T;
   path?: T;
   hits?: T;
 }

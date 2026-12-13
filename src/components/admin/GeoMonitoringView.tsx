@@ -107,13 +107,13 @@ export async function GeoMonitoringView({ initPageResult, params, searchParams }
           <>
             <p style={{ opacity: 0.75, marginTop: 0, maxWidth: 980 }}>
               Données réellement observées, jamais estimées, sur les 12 dernières semaines (totaux : 30 derniers jours). Quatre mesures distinctes :
-              <strong> robots IA</strong> (requêtes déclarées par user-agent, falsifiable), <strong>visites</strong> de personnes venant d’une plateforme IA,
+              <strong> robots IA</strong> (user-agent déclaré, puis vérifié par IP quand l’éditeur publie sa liste : ✓ vérifié, ✗ usurpé, ? non vérifiable), <strong>visites</strong> de personnes venant d’une plateforme IA,
               <strong> leads</strong> attribués à une IA, et réponses des moteurs : <strong>mention</strong> (Hooked nommée) ≠ <strong>citation</strong> (page Hooked donnée en source).
               Relevés : <a href="/admin/collections/ai-observations">Observations IA</a> · prompts : <a href="/admin/collections/ai-prompts">Prompts IA</a> · données brutes : <a href="/admin/collections/ai-traffic">Trafic IA</a>.
             </p>
 
             <div style={grid(170)}>
-              <Kpi label="Requêtes de robots IA (30 j)" value={d.bots.total30} />
+              <Kpi label="Requêtes de robots IA (30 j)" value={d.bots.total30} hint={`${d.bots.verified30} vérifiées par IP · ${d.bots.spoofed30} usurpées`} />
               <Kpi label="Visites depuis une IA (30 j)" value={d.referrals.total30} />
               <Kpi label="Leads venus d’une IA (12 sem.)" value={d.leads.total} hint={`sur ${d.leads.allLeads} leads`} />
               <Kpi label="Relevés de réponses IA" value={d.answers.observations} hint={`${d.answers.manual} manuels · ${d.answers.api} API`} />
@@ -127,7 +127,15 @@ export async function GeoMonitoringView({ initPageResult, params, searchParams }
                 <h3 style={{ margin: 0 }}>Requêtes par semaine</h3>
                 <Weekly data={d.bots.weekly} />
               </div>
-              <List title="Par robot (30 j)" rows={d.bots.byAgent} empty="Aucune visite de robot IA enregistrée pour l’instant." extra={(r) => CAT[(r as { category?: string }).category ?? ''] ?? ''} />
+              <List
+                title="Par robot (30 j)"
+                rows={d.bots.byAgent}
+                empty="Aucune visite de robot IA enregistrée pour l’instant."
+                extra={(r) => {
+                  const x = r as { category?: string; verified?: number; spoofed?: number; unverifiable?: number }
+                  return `${CAT[x.category ?? ''] ?? ''} · ✓ ${x.verified ?? 0} · ✗ ${x.spoofed ?? 0} · ? ${x.unverifiable ?? 0}`
+                }}
+              />
               <List title="Pages les plus lues par les robots (30 j)" rows={d.bots.topPages} empty="—" />
             </div>
             {d.bots.neverSeen.length > 0 && (

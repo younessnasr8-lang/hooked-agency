@@ -9,15 +9,16 @@ export const aiTrafficSecret = () =>
 const today = () => new Date().toISOString().slice(0, 10)
 
 /** Incrémente le compteur jour × type × agent × page (agrégé : aucune donnée personnelle). */
-export async function recordAiTraffic(payload: Payload, h: { kind: 'bot' | 'referral'; agent: string; category: string; path: string }) {
+export async function recordAiTraffic(payload: Payload, h: { kind: 'bot' | 'referral'; agent: string; category: string; path: string; verification?: 'verified' | 'spoofed' | 'unverifiable' }) {
+  const verification = h.verification ?? 'unverifiable'
   const day = today()
   const path = h.path.slice(0, 300)
   const agent = h.agent.slice(0, 60)
-  const where: Where = { and: [{ day: { equals: day } }, { kind: { equals: h.kind } }, { agent: { equals: agent } }, { path: { equals: path } }] }
+  const where: Where = { and: [{ day: { equals: day } }, { kind: { equals: h.kind } }, { agent: { equals: agent } }, { path: { equals: path } }, { verification: { equals: verification } }] }
   const found = await payload.find({ collection: 'ai-traffic', where, limit: 1, depth: 0, overrideAccess: true })
   const doc = found.docs[0] as { id: number; hits?: number } | undefined
   if (doc) await payload.update({ collection: 'ai-traffic', id: doc.id, data: { hits: (doc.hits ?? 0) + 1 }, overrideAccess: true, depth: 0 })
-  else await payload.create({ collection: 'ai-traffic', data: { day, kind: h.kind, agent, category: h.category.slice(0, 30), path, hits: 1 }, overrideAccess: true, depth: 0 })
+  else await payload.create({ collection: 'ai-traffic', data: { day, kind: h.kind, agent, category: h.category.slice(0, 30), path, verification, hits: 1 }, overrideAccess: true, depth: 0 })
 }
 
 // ---------- Tableau de bord ----------
@@ -50,7 +51,7 @@ const domainOf = (u: string) => {
   }
 }
 
-type TrafficRow = { day: string; kind: 'bot' | 'referral'; agent: string; category?: string; path: string; hits: number }
+type TrafficRow = { day: string; kind: 'bot' | 'referral'; agent: string; category?: string; path: string; hits: number; verification?: 'verified' | 'spoofed' | 'unverifiable' }
 type LeadRow = { createdAt: string; channel?: string; attribution?: { referrer?: string; utmSource?: string; sourcePage?: string; locale?: string } }
 type ObsRow = {
   observedAt: string
@@ -83,11 +84,15 @@ export async function geoDashboard(payload: Payload, weeks = 12) {
   const botPages = new Map<string, number>()
   const botWeekly = new Map<string, number>()
   const seenTokens = new Set<string>()
+  const verif = new Map<string, { verified: number; spoofed: number; unverifiable: number }>()
   for (const r of botRows) {
     botWeekly.set(weekOf(r.day), (botWeekly.get(weekOf(r.day)) ?? 0) + r.hits)
     seenTokens.add(r.agent)
     if (r.day < since30) continue
     inc(botsByAgent, r.agent, r.hits)
+    const v = verif.get(r.agent) ?? { verified: 0, spoofed: 0, unverifiable: 0 }
+    v[r.verification ?? 'unverifiable'] += r.hits
+    verif.set(r.agent, v)
     inc(botsByCategory, r.category || agentInfo.get(r.agent)?.category || 'autre', r.hits)
     inc(botPages, r.path, r.hits)
   }
@@ -160,7 +165,9 @@ export async function geoDashboard(payload: Payload, weeks = 12) {
     period: { weeks: series, last30Since: since30 },
     bots: {
       total30: [...botsByAgent.values()].reduce((s, n) => s + n, 0),
-      byAgent: top(botsByAgent, 25).map((r) => ({ ...r, category: agentInfo.get(r.name)?.category ?? 'search-engine', vendor: agentInfo.get(r.name)?.vendor ?? '' })),
+      byAgent: top(botsByAgent, 25).map((r) => ({ ...r, category: agentInfo.get(r.name)?.category ?? 'search-engine', vendor: agentInfo.get(r.name)?.vendor ?? '', ...(verif.get(r.name) ?? { verified: 0, spoofed: 0, unverifiable: 0 }) })),
+      verified30: [...verif.values()].reduce((s, v) => s + v.verified, 0),
+      spoofed30: [...verif.values()].reduce((s, v) => s + v.spoofed, 0),
       byCategory: top(botsByCategory),
       topPages: top(botPages, 15),
       weekly: series.map((w) => ({ week: w, value: botWeekly.get(w) ?? 0 })),

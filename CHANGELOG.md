@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.21.0 — 13/12/2026 — Menu premium (8 catégories) et vérification des robots IA
+
+- Menu mobile refait : panneau plein écran, catégories en accordéons (un seul ouvert), Secteurs, Villes, Études de cas, Ressources, À propos, langues, bouton « Demander un devis » et WhatsApp fixes. Défilement de la page bloqué, zones de sécurité iPhone, Échap, focus piégé et rendu, fermeture après navigation, bouton WhatsApp flottant et bannière cookies masqués pendant l'ouverture, animations désactivées si « réduire les animations ». Tous les liens restent dans le HTML.
+- Méga-menu desktop : 8 catégories sur 4 colonnes, centré sur l'en-tête ; Ressources (Observatory, Academy, Insights si articles publiés, Outils) ; Études de cas (si au moins une est vérifiée) ; À propos.
+- 8 catégories administrables (migrations `nav_8_categories` + `_data`, idempotentes) : Stratégie & Conseil, Acquisition & Publicité, SEO & Visibilité IA, Social Media & Influence, Web & E-commerce, Branding & Production, CRM & Automatisation (nouvelle), Intelligence artificielle & Data, en FR/EN/AR ; 7 services réaffectés.
+- Robots IA vérifiés par IP (listes officielles OpenAI, Perplexity, Google, Bing, Apple, DuckDuckGo) : vérifié / usurpé / non vérifiable, visible dans /admin/geo ; aucune IP stockée (migration `ai_traffic_verification`).
+- Suivi : `reports/SUIVI-GLOBAL.md`.
+
 ## 0.20.0 — 13/12/2026 — Stratégie GEO offensive (lot 1)
 
 - robots.txt : 19 robots IA officiels autorisés (recherche, consultation, entraînement, dont Mistral AI) ; zones privées interdites (/admin, /api/, /preview, /securite). Migration `geo_offensive` (réglage CMS mis à jour, idempotent).
