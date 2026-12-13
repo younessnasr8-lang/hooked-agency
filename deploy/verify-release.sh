@@ -51,7 +51,8 @@ if [ "$ENV" = production ]; then
 else
   grep -q '^Disallow: /$' <<<"$ROB" && ok "staging : robots.txt bloque tout (normal)" || ko "staging : robots.txt devrait bloquer tout"
 fi
-curl -s "$L/llms-full.txt" | grep -q 'HOOKED DIGITAL SARL' && ok "llms-full.txt : entité Hooked Agency / HOOKED DIGITAL SARL" || ko "llms-full.txt incomplet"
+# Pas de « curl | grep -q » : avec pipefail, grep -q s'arrête au 1er résultat et curl (SIGPIPE, code 23) fait échouer le contrôle
+grep -q 'HOOKED DIGITAL SARL' <<<"$(curl -s "$L/llms-full.txt")" && ok "llms-full.txt : entité Hooked Agency / HOOKED DIGITAL SARL" || ko "llms-full.txt incomplet"
 HOME_HTML=$(curl -s "$L/fr")
 grep -q '"alternateName"' <<<"$HOME_HTML" && grep -q '"hasOfferCatalog"' <<<"$HOME_HTML" && ok "Schema.org : alternateName et hasOfferCatalog" || ko "Schema.org incomplet"
 grep -q 'CRM &amp; Automatisation\|CRM & Automatisation' <<<"$HOME_HTML" && ok "menu : catégorie CRM & Automatisation présente" || ko "menu : nouvelles catégories absentes"
