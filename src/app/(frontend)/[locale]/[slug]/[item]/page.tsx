@@ -93,11 +93,14 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   if (!r) return {}
   if (r.kind === 'tool') {
     const L = r.tool.loc[r.locale]
-    const short = L.title.split(/ [:：–-] /)[0]
+    const short = L.title.split(/\s*[:：]\s+|\s[–-]\s/)[0]
     // Titles d'outils trop courts (< 30 car.) : précision « outil gratuit » (intention de recherche), sinon titre court
     const free = { fr: 'outil gratuit', en: 'free tool', ar: 'أداة مجانية' }[r.locale]
-    const base = `${L.title} | Hooked`.length <= 65 ? `${L.title} | Hooked` : `${short} | Hooked`.slice(0, 65)
-    const title = base.length < 30 ? `${L.title} (${free}) | Hooked Agency` : base
+    // Jamais de coupure au milieu d'un mot : titre complet, sinon version courte, sinon version courte sans la marque.
+    const base = [`${L.title} | Hooked`, `${short} | Hooked`, short].find((t) => t.length <= 65) ?? short.slice(0, 65).replace(/\s+\S*$/, '')
+    // Trop court : on précise « outil gratuit » sur la version courte (jamais au-delà de 65 caractères).
+    const withFree = [`${short} (${free}) | Hooked Agency`, `${short} (${free}) | Hooked`].find((t) => t.length <= 65)
+    const title = base.length < 30 ? (withFree ?? base) : base
     const suffix = {
       fr: ' Outil gratuit Hooked Agency, calcul dans votre navigateur.',
       en: ' Free Hooked Agency tool that runs in your browser.',
