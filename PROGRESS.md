@@ -1,11 +1,12 @@
-# Progression — 13 décembre 2026 (v0.20.0)
+# Progression — 13 décembre 2026 (v0.21.0 en production)
 
 ## Production en ligne (13/12/2026, 11:20) — https://hookeddigitalagency.com
+- 13/12 17:31 : production mise à jour f2c75c4 → d402cab (menu 8 catégories, GEO offensif, robots IA vérifiés par IP) ; `verify-release.sh production` : tous les contrôles passent.
 - Mises à jour de code : `prod-quick.sh update` uniquement (jamais `prepare` ni `sync` après le lancement).
 
 ## v0.20.0 — GEO offensif, lot 1
 - Fait : robots IA ouverts, llms-full.txt, Schema.org enrichi, suivi robots/visites/leads IA, tableau de bord /admin/geo, déploiement sûr.
-- À déployer : staging (`content`), puis production (`update`) après accord.
+- Déployé : staging (`content`) puis production (`update`) le 13/12 à 17:31 (d402cab, v0.20.0 + v0.21.0), contrôles `verify-release` staging et production OK, leads et CRM conservés.
 - Suivant : profils sameAs, relevés GEO hebdomadaires, Observatory, études de cas vérifiées, contenus réponses, citations externes.
 
 ## v0.19.1 — préparation du lancement

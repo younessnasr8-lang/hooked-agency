@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.21.1 — 13/12/2026 — Mise en production de 0.20.0 et 0.21.0
+
+- Production : `prod-quick.sh update` f2c75c4 → d402cab (sauvegarde avant mise à jour, 4 migrations au démarrage) ; `verify-release.sh` staging et production : tous les contrôles passent ; leads et CRM identiques avant/après.
+- `deploy/verify-release.sh` : faux échec du contrôle llms-full.txt corrigé (`curl | grep -q` avec `pipefail` → SIGPIPE, code 23).
+
 ## 0.21.0 — 13/12/2026 — Menu premium (8 catégories) et vérification des robots IA
 
 - Menu mobile refait : panneau plein écran, catégories en accordéons (un seul ouvert), Secteurs, Villes, Études de cas, Ressources, À propos, langues, bouton « Demander un devis » et WhatsApp fixes. Défilement de la page bloqué, zones de sécurité iPhone, Échap, focus piégé et rendu, fermeture après navigation, bouton WhatsApp flottant et bannière cookies masqués pendant l'ouverture, animations désactivées si « réduire les animations ». Tous les liens restent dans le HTML.
