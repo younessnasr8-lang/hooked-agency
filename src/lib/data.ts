@@ -319,3 +319,33 @@ export const getSystemPageLinks = cache(async (locale: Locale): Promise<SystemPa
     if (d.systemKey && d.slug) out[d.systemKey] = { path: `/${locale}/${d.slug}`, title: d.title }
   return out
 })
+
+/** Études de cas : liste (production : vérifiées seulement) et fiche par slug, avec ses slugs dans chaque langue. */
+export const getCaseStudyList = cache(async (locale: Locale, preview = false): Promise<CaseStudy[]> => {
+  const payload = await getPayloadClient()
+  const res = await payload.find({
+    collection: 'case-studies',
+    locale,
+    depth: 1,
+    limit: 100,
+    draft: preview,
+    where: preview ? verifiedOnly() : and(published, verifiedOnly()),
+  })
+  return res.docs
+})
+
+export const getCaseStudy = cache(async (locale: Locale, slug: string, preview = false) => {
+  const payload = await getPayloadClient()
+  const res = await payload.find({
+    collection: 'case-studies',
+    locale,
+    depth: 2,
+    limit: 1,
+    draft: preview,
+    where: and({ slug: { equals: slug } }, preview ? undefined : published, verifiedOnly()),
+  })
+  const doc = res.docs[0]
+  if (!doc) return null
+  const all = await payload.findByID({ collection: 'case-studies', id: doc.id, locale: 'all' as never, depth: 0, draft: preview, select: { slug: true } as never })
+  return { doc, slugs: (all as unknown as { slug?: Partial<Record<Locale, string>> }).slug ?? {} }
+})

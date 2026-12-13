@@ -78,6 +78,7 @@ export interface Config {
     sectors: Sector;
     'local-services': LocalService;
     'case-studies': CaseStudy;
+    'proof-files': ProofFile;
     clients: Client;
     testimonials: Testimonial;
     experts: Expert;
@@ -123,6 +124,7 @@ export interface Config {
     sectors: SectorsSelect<false> | SectorsSelect<true>;
     'local-services': LocalServicesSelect<false> | LocalServicesSelect<true>;
     'case-studies': CaseStudiesSelect<false> | CaseStudiesSelect<true>;
+    'proof-files': ProofFilesSelect<false> | ProofFilesSelect<true>;
     clients: ClientsSelect<false> | ClientsSelect<true>;
     testimonials: TestimonialsSelect<false> | TestimonialsSelect<true>;
     experts: ExpertsSelect<false> | ExpertsSelect<true>;
@@ -785,6 +787,10 @@ export interface Service {
    */
   searchLabelPlural?: string | null;
   /**
+   * Une expression par ligne. Quand elle apparaît dans un texte du site (introductions, prestations, FAQ, villes, secteurs), elle renvoie vers ce service : une fois par page, jamais vers la page elle-même.
+   */
+  linkAnchors?: string | null;
+  /**
    * Un terme par ligne (FR, EN ou AR, sans accents nécessaires). Un mot-clé importé qui contient l’un de ces termes est rattaché à ce service, avant les règles par défaut.
    */
   classifierTerms?: string | null;
@@ -1122,6 +1128,10 @@ export interface Sector {
   order?: number | null;
   image?: (number | null) | Media;
   description?: string | null;
+  /**
+   * Une expression par ligne : renvoie vers la page du secteur quand elle apparaît dans un texte du site (si la page secteur est en ligne).
+   */
+  linkAnchors?: string | null;
   /**
    * La page publique /<langue>/<slug> n’existe que si cette case est cochée et le secteur publié. Aperçu possible avant.
    */
@@ -2072,6 +2082,58 @@ export interface CaseStudy {
     };
     [k: string]: unknown;
   } | null;
+  clientRef?: (number | null) | Client;
+  clientPresentation?: string | null;
+  context?: string | null;
+  objectives?: string | null;
+  strategy?: string | null;
+  methodology?: string | null;
+  /**
+   * Un KPI n’est affiché publiquement que s’il est coché « vérifié » et que l’étude de cas est vérifiée.
+   */
+  kpis?:
+    | {
+        label: string;
+        before?: string | null;
+        after?: string | null;
+        change?: string | null;
+        verified?: boolean | null;
+        period?: string | null;
+        source?: ('gsc' | 'ga4' | 'gbp' | 'google-ads' | 'meta-ads' | 'crm' | 'client') | null;
+        sourceDetail?: string | null;
+        proof?: (number | null) | ProofFile;
+        id?: string | null;
+      }[]
+    | null;
+  gallery?:
+    | {
+        image: number | Media;
+        caption?: string | null;
+        kind?: ('capture' | 'creation' | 'photo' | 'illustration') | null;
+        id?: string | null;
+      }[]
+    | null;
+  videos?:
+    | {
+        url: string;
+        title?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  testimonial?: (number | null) | Testimonial;
+  /**
+   * Sans autorisation, l’étude reste anonymisée et non publiée en production.
+   */
+  authorization?: {
+    granted?: boolean | null;
+    date?: string | null;
+    scope?: ('name' | 'logo' | 'results' | 'screenshots' | 'testimonial')[] | null;
+    document?: (number | null) | ProofFile;
+  };
+  cta?: {
+    title?: string | null;
+    text?: string | null;
+  };
   /**
    * Laisser vide pour utiliser les valeurs générées automatiquement.
    */
@@ -2098,6 +2160,30 @@ export interface CaseStudy {
   updatedAt: string;
   createdAt: string;
   _status?: ('draft' | 'published') | null;
+}
+/**
+ * Documents justificatifs : visibles uniquement par l’équipe connectée, jamais sur le site.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "proof-files".
+ */
+export interface ProofFile {
+  id: number;
+  title: string;
+  kind?: ('gsc' | 'gbp' | 'ga4' | 'ads' | 'crm' | 'authorization' | 'other') | null;
+  capturedAt?: string | null;
+  notes?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -2733,6 +2819,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'case-studies';
         value: number | CaseStudy;
+      } | null)
+    | ({
+        relationTo: 'proof-files';
+        value: number | ProofFile;
       } | null)
     | ({
         relationTo: 'clients';
@@ -3616,6 +3706,7 @@ export interface ServicesSelect<T extends boolean = true> {
       };
   searchLabel?: T;
   searchLabelPlural?: T;
+  linkAnchors?: T;
   classifierTerms?: T;
   updatedBy?: T;
   contentReviewedAt?: T;
@@ -3708,6 +3799,7 @@ export interface SectorsSelect<T extends boolean = true> {
   order?: T;
   image?: T;
   description?: T;
+  linkAnchors?: T;
   pageEnabled?: T;
   h1?: T;
   intro?: T;
@@ -3830,6 +3922,56 @@ export interface CaseStudiesSelect<T extends boolean = true> {
   cities?: T;
   services?: T;
   body?: T;
+  clientRef?: T;
+  clientPresentation?: T;
+  context?: T;
+  objectives?: T;
+  strategy?: T;
+  methodology?: T;
+  kpis?:
+    | T
+    | {
+        label?: T;
+        before?: T;
+        after?: T;
+        change?: T;
+        verified?: T;
+        period?: T;
+        source?: T;
+        sourceDetail?: T;
+        proof?: T;
+        id?: T;
+      };
+  gallery?:
+    | T
+    | {
+        image?: T;
+        caption?: T;
+        kind?: T;
+        id?: T;
+      };
+  videos?:
+    | T
+    | {
+        url?: T;
+        title?: T;
+        id?: T;
+      };
+  testimonial?: T;
+  authorization?:
+    | T
+    | {
+        granted?: T;
+        date?: T;
+        scope?: T;
+        document?: T;
+      };
+  cta?:
+    | T
+    | {
+        title?: T;
+        text?: T;
+      };
   seo?:
     | T
     | {
@@ -3846,6 +3988,27 @@ export interface CaseStudiesSelect<T extends boolean = true> {
   updatedAt?: T;
   createdAt?: T;
   _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "proof-files_select".
+ */
+export interface ProofFilesSelect<T extends boolean = true> {
+  title?: T;
+  kind?: T;
+  capturedAt?: T;
+  notes?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  url?: T;
+  thumbnailURL?: T;
+  filename?: T;
+  mimeType?: T;
+  filesize?: T;
+  width?: T;
+  height?: T;
+  focalX?: T;
+  focalY?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -5398,6 +5561,41 @@ export interface UiTextsResource {
     source?: string | null;
     guides?: string | null;
   };
+  caseStudyPage?: {
+    indexTitle?: string | null;
+    indexLead?: string | null;
+    empty?: string | null;
+    client?: string | null;
+    context?: string | null;
+    objectives?: string | null;
+    strategy?: string | null;
+    methodology?: string | null;
+    services?: string | null;
+    results?: string | null;
+    indicator?: string | null;
+    before?: string | null;
+    after?: string | null;
+    change?: string | null;
+    period?: string | null;
+    source?: string | null;
+    gallery?: string | null;
+    videos?: string | null;
+    testimonial?: string | null;
+    unverified?: string | null;
+    pending?: string | null;
+    illustration?: string | null;
+    ctaTitle?: string | null;
+    ctaText?: string | null;
+    sources?: {
+      gsc?: string | null;
+      ga4?: string | null;
+      gbp?: string | null;
+      'google-ads'?: string | null;
+      'meta-ads'?: string | null;
+      crm?: string | null;
+      client?: string | null;
+    };
+  };
   _status?: ('draft' | 'published') | null;
   updatedAt?: string | null;
   createdAt?: string | null;
@@ -6045,6 +6243,45 @@ export interface UiTextsResourcesSelect<T extends boolean = true> {
         searches?: T;
         source?: T;
         guides?: T;
+      };
+  caseStudyPage?:
+    | T
+    | {
+        indexTitle?: T;
+        indexLead?: T;
+        empty?: T;
+        client?: T;
+        context?: T;
+        objectives?: T;
+        strategy?: T;
+        methodology?: T;
+        services?: T;
+        results?: T;
+        indicator?: T;
+        before?: T;
+        after?: T;
+        change?: T;
+        period?: T;
+        source?: T;
+        gallery?: T;
+        videos?: T;
+        testimonial?: T;
+        unverified?: T;
+        pending?: T;
+        illustration?: T;
+        ctaTitle?: T;
+        ctaText?: T;
+        sources?:
+          | T
+          | {
+              gsc?: T;
+              ga4?: T;
+              gbp?: T;
+              'google-ads'?: T;
+              'meta-ads'?: T;
+              crm?: T;
+              client?: T;
+            };
       };
   _status?: T;
   updatedAt?: T;

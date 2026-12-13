@@ -11,7 +11,7 @@ import { Services } from './collections/Services'
 import { Cities } from './collections/Cities'
 import { Sectors } from './collections/Sectors'
 import { LocalServices } from './collections/LocalServices'
-import { CaseStudies, Clients, PostCategories, Posts, Testimonials } from './collections/Proof'
+import { CaseStudies, Clients, PostCategories, Posts, ProofFiles, Testimonials } from './collections/Proof'
 import { Leads } from './collections/Leads'
 import { Experts } from './collections/Experts'
 import { Redirects } from './collections/Redirects'
@@ -44,6 +44,7 @@ import { contentEndpoints } from './lib/contentTools'
 import { withContentOps, withGlobalDraftProtection } from './lib/contentOps'
 import { SecurityEvents, withGlobalLogging } from './lib/security/events'
 import { securityEndpoints } from './lib/security/endpoints'
+import { coverageEndpoint } from './lib/coverageEndpoint'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -55,7 +56,7 @@ export default buildConfig({
     meta: { titleSuffix: ' — Hooked OS' },
     components: {
       beforeDashboard: ['@/components/admin/Readiness#Readiness'],
-      beforeNavLinks: ['@/components/admin/IntelligenceNavLink#IntelligenceNavLink', '@/components/admin/IntelligenceNavLink#SeoToolsNavLink', '@/components/admin/IntelligenceNavLink#SeoBulkNavLink', '@/components/admin/IntelligenceNavLink#TranslationsNavLink', '@/components/admin/IntelligenceNavLink#ContentToolsNavLink', '@/components/admin/IntelligenceNavLink#SecurityNavLink'],
+      beforeNavLinks: ['@/components/admin/IntelligenceNavLink#IntelligenceNavLink', '@/components/admin/IntelligenceNavLink#CoverageNavLink', '@/components/admin/IntelligenceNavLink#SeoToolsNavLink', '@/components/admin/IntelligenceNavLink#SeoBulkNavLink', '@/components/admin/IntelligenceNavLink#TranslationsNavLink', '@/components/admin/IntelligenceNavLink#ContentToolsNavLink', '@/components/admin/IntelligenceNavLink#SecurityNavLink'],
       views: {
         intelligence: { Component: '@/components/admin/IntelligenceView#IntelligenceView', path: '/intelligence' },
         seoTools: { Component: '@/components/admin/SeoToolsView#SeoToolsView', path: '/seo-tools' },
@@ -63,12 +64,13 @@ export default buildConfig({
         seoBulk: { Component: '@/components/admin/SeoBulkView#SeoBulkView', path: '/seo-bulk' },
         contentTools: { Component: '@/components/admin/ContentToolsView#ContentToolsView', path: '/content-tools' },
         securityCenter: { Component: '@/components/admin/SecurityCenterView#SecurityCenterView', path: '/security' },
+        coverage: { Component: '@/components/admin/CoverageView#CoverageView', path: '/coverage' },
       },
     },
     importMap: { baseDir: path.resolve(dirname) },
   },
-  collections: withContentOps(withSeoAutomation(withPublishGuard([Pages, PageTemplates, Faqs, PricingOffers, Reviews, Services, ServiceCategories, Cities, Sectors, LocalServices, CaseStudies, Clients, Testimonials, Experts, Posts, PostCategories, Media, Leads, LeadTasks, AdSpend, Keywords, SeoOpportunities, Competitors, CompetitorObservations, InternalLinks, SearchPerformance, PerformanceAudits, IntegrationRuns, AiPrompts, AiObservations, Redirects, Users, Glossary, TranslationMemory, AutomationLogs, SecurityEvents]))),
-  endpoints: [...seoEndpoints, ...translationEndpoints, ...bulkEndpoints, ...contentEndpoints, ...securityEndpoints],
+  collections: withContentOps(withSeoAutomation(withPublishGuard([Pages, PageTemplates, Faqs, PricingOffers, Reviews, Services, ServiceCategories, Cities, Sectors, LocalServices, CaseStudies, ProofFiles, Clients, Testimonials, Experts, Posts, PostCategories, Media, Leads, LeadTasks, AdSpend, Keywords, SeoOpportunities, Competitors, CompetitorObservations, InternalLinks, SearchPerformance, PerformanceAudits, IntegrationRuns, AiPrompts, AiObservations, Redirects, Users, Glossary, TranslationMemory, AutomationLogs, SecurityEvents]))),
+  endpoints: [coverageEndpoint, ...seoEndpoints, ...translationEndpoints, ...bulkEndpoints, ...contentEndpoints, ...securityEndpoints],
   globals: withGlobalLogging(withGlobalDraftProtection([SiteSettings, Navigation, ...UI_TEXT_GLOBALS])),
   // Profondeur maximale des relations chargées (API REST bornée à 3 par withContentOps).
   maxDepth: 5,

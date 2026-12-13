@@ -1,4 +1,9 @@
-# Progression — 12 décembre 2026 (v0.18.0)
+# Progression — 13 décembre 2026 (v0.19.0)
+
+## v0.19.0 — lot 1 du cahier des charges global (P0)
+- Fait : maillage contextuel, matrice de couverture, module études de cas + Galaxy Voyage, 11 brouillons locaux, traductions secteurs, nettoyage des chiffres non vérifiés, crawl d'audit.
+- Lots suivants : P0 restants (SEO technique détaillé, sécurité), puis P1 (design Hooked OS, homepage, méga-menu par 8 catégories, images, avis Google, CRO, agents, analytics), puis P2.
+- Attendu de la direction : preuves et autorisations clients, note et lien de la fiche Google, photos du bureau, accès GSC/GA4, mesure des 549 mots-clés.
 
 ## v0.18.0 — offre élargie (staging)
 - 38 services publiés sur le staging (15 + 9 brouillons + 14 nouveaux), 5 pages Casablanca ; testés en local : 200, un H1, hreflang FR/EN/AR, RTL, sitemap.

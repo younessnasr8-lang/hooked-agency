@@ -29,6 +29,13 @@ export const Sectors: CollectionConfig = {
     },
     { name: 'description', type: 'textarea', localized: true },
     {
+      name: 'linkAnchors',
+      type: 'textarea',
+      localized: true,
+      label: 'Ancres de maillage contextuel',
+      admin: { description: 'Une expression par ligne : renvoie vers la page du secteur quand elle apparaît dans un texte du site (si la page secteur est en ligne).' },
+    },
+    {
       name: 'pageEnabled',
       type: 'checkbox',
       defaultValue: false,

@@ -1,3 +1,4 @@
+import path from 'node:path'
 import type { CollectionConfig } from 'payload'
 import { canEditContent, canManageContent, publicRead } from '../access/roles'
 import { faqField, reviewField, seoGroup, slugField, verifiedField } from '../fields/common'
@@ -10,6 +11,50 @@ const access = {
   update: canEditContent,
   delete: canManageContent,
 }
+
+/**
+ * Preuves privées (captures Search Console, exports, autorisations signées) : jamais servies publiquement.
+ * Lecture réservée à l'équipe connectée ; fichiers stockés hors du volume « media ».
+ */
+export const ProofFiles: CollectionConfig = {
+  slug: 'proof-files',
+  labels: { singular: 'Preuve (privée)', plural: 'Preuves (privées)' },
+  admin: { group: 'Preuves', useAsTitle: 'title', defaultColumns: ['title', 'filename', 'kind', 'updatedAt'], description: 'Documents justificatifs : visibles uniquement par l’équipe connectée, jamais sur le site.' },
+  access: { read: canEditContent, create: canEditContent, update: canEditContent, delete: canManageContent },
+  upload: {
+    staticDir: path.resolve(process.cwd(), 'private-proofs'),
+    mimeTypes: ['image/png', 'image/jpeg', 'image/webp', 'application/pdf', 'text/csv'],
+  },
+  fields: [
+    { name: 'title', type: 'text', required: true, label: 'Intitulé' },
+    {
+      name: 'kind',
+      type: 'select',
+      label: 'Type',
+      options: [
+        { label: 'Capture Google Search Console', value: 'gsc' },
+        { label: 'Capture Google Business Profile', value: 'gbp' },
+        { label: 'Capture Google Analytics', value: 'ga4' },
+        { label: 'Capture régie publicitaire', value: 'ads' },
+        { label: 'Export CRM ou ventes', value: 'crm' },
+        { label: 'Autorisation client signée', value: 'authorization' },
+        { label: 'Autre', value: 'other' },
+      ],
+    },
+    { name: 'capturedAt', type: 'date', label: 'Date de la capture ou du document' },
+    { name: 'notes', type: 'textarea', label: 'Notes internes' },
+  ],
+}
+
+const KPI_SOURCES = [
+  { label: 'Google Search Console', value: 'gsc' },
+  { label: 'Google Analytics 4', value: 'ga4' },
+  { label: 'Google Business Profile', value: 'gbp' },
+  { label: 'Google Ads', value: 'google-ads' },
+  { label: 'Meta Ads', value: 'meta-ads' },
+  { label: 'CRM du client', value: 'crm' },
+  { label: 'Données du client (autre)', value: 'client' },
+]
 
 export const CaseStudies: CollectionConfig = {
   slug: 'case-studies',
@@ -45,6 +90,110 @@ export const CaseStudies: CollectionConfig = {
     { name: 'cities', type: 'relationship', relationTo: 'cities', hasMany: true },
     { name: 'services', type: 'relationship', relationTo: 'services', hasMany: true },
     { name: 'body', type: 'richText', localized: true },
+    {
+      type: 'collapsible',
+      label: 'Récit de l’étude de cas',
+      admin: { initCollapsed: false },
+      fields: [
+        { name: 'clientRef', type: 'relationship', relationTo: 'clients', label: 'Fiche client (logo, site, autorisation)' },
+        { name: 'clientPresentation', type: 'textarea', localized: true, label: 'Présentation du client' },
+        { name: 'context', type: 'textarea', localized: true, label: 'Contexte' },
+        { name: 'objectives', type: 'textarea', localized: true, label: 'Objectifs' },
+        { name: 'strategy', type: 'textarea', localized: true, label: 'Stratégie' },
+        { name: 'methodology', type: 'textarea', localized: true, label: 'Méthodologie' },
+      ],
+    },
+    {
+      name: 'kpis',
+      type: 'array',
+      label: 'KPI et preuves',
+      admin: { description: 'Un KPI n’est affiché publiquement que s’il est coché « vérifié » et que l’étude de cas est vérifiée.' },
+      fields: [
+        { name: 'label', type: 'text', required: true, localized: true, label: 'Indicateur (ex. clics organiques)' },
+        {
+          type: 'row',
+          fields: [
+            { name: 'before', type: 'text', label: 'Avant', admin: { width: '25%' } },
+            { name: 'after', type: 'text', label: 'Après', admin: { width: '25%' } },
+            { name: 'change', type: 'text', label: 'Évolution (ex. +46 %)', admin: { width: '25%' } },
+            { name: 'verified', type: 'checkbox', label: 'Vérifié', defaultValue: false, admin: { width: '25%' } },
+          ],
+        },
+        { name: 'period', type: 'text', localized: true, label: 'Période de mesure (dates exactes)' },
+        {
+          type: 'row',
+          fields: [
+            { name: 'source', type: 'select', options: KPI_SOURCES, label: 'Source', admin: { width: '40%' } },
+            { name: 'sourceDetail', type: 'text', label: 'Précision sur la source', admin: { width: '60%' } },
+          ],
+        },
+        { name: 'proof', type: 'upload', relationTo: 'proof-files', label: 'Preuve originale (privée)' },
+      ],
+    },
+    {
+      name: 'gallery',
+      type: 'array',
+      label: 'Galerie (images publiques)',
+      fields: [
+        { name: 'image', type: 'upload', relationTo: 'media', required: true },
+        { name: 'caption', type: 'text', localized: true, label: 'Légende' },
+        {
+          name: 'kind',
+          type: 'select',
+          label: 'Nature',
+          defaultValue: 'capture',
+          options: [
+            { label: 'Capture authentique', value: 'capture' },
+            { label: 'Création réalisée pour le client', value: 'creation' },
+            { label: 'Photo du projet', value: 'photo' },
+            { label: 'Illustration (non contractuelle)', value: 'illustration' },
+          ],
+        },
+      ],
+    },
+    {
+      name: 'videos',
+      type: 'array',
+      label: 'Vidéos',
+      fields: [
+        { name: 'url', type: 'text', required: true, label: 'Lien (YouTube, Vimeo ou fichier)' },
+        { name: 'title', type: 'text', localized: true },
+      ],
+    },
+    { name: 'testimonial', type: 'relationship', relationTo: 'testimonials', label: 'Témoignage' },
+    {
+      name: 'authorization',
+      type: 'group',
+      label: 'Autorisation du client',
+      admin: { description: 'Sans autorisation, l’étude reste anonymisée et non publiée en production.' },
+      fields: [
+        { name: 'granted', type: 'checkbox', label: 'Le client autorise la publication', defaultValue: false },
+        { name: 'date', type: 'date', label: 'Date de l’autorisation' },
+        {
+          name: 'scope',
+          type: 'select',
+          hasMany: true,
+          label: 'Éléments autorisés',
+          options: [
+            { label: 'Nom', value: 'name' },
+            { label: 'Logo', value: 'logo' },
+            { label: 'Résultats chiffrés', value: 'results' },
+            { label: 'Captures', value: 'screenshots' },
+            { label: 'Témoignage', value: 'testimonial' },
+          ],
+        },
+        { name: 'document', type: 'upload', relationTo: 'proof-files', label: 'Document d’autorisation (privé)' },
+      ],
+    },
+    {
+      name: 'cta',
+      type: 'group',
+      label: 'Appel à l’action',
+      fields: [
+        { name: 'title', type: 'text', localized: true },
+        { name: 'text', type: 'textarea', localized: true },
+      ],
+    },
     seoGroup,
   ],
 }

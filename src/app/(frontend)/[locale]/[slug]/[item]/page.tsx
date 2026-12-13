@@ -2,11 +2,12 @@ import { loadSiteConfig } from '@/lib/siteConfig'
 import type { Metadata } from 'next'
 import { draftMode } from 'next/headers'
 import { notFound } from 'next/navigation'
-import { isLocale, locales, type Locale } from '@/i18n/config'
+import { isLocale, locales, systemPages, type Locale } from '@/i18n/config'
 import { getDictionary } from '@/i18n/dictionaries'
-import type { Service } from '@/payload-types'
+import type { CaseStudy, Service } from '@/payload-types'
 import { buildMetadata } from '@/lib/seo'
-import { getAllSlugs, getServices, resolveSlug } from '@/lib/data'
+import { getAllSlugs, getCaseStudy, getServices, resolveSlug } from '@/lib/data'
+import { CaseStudyTemplate, casePath } from '@/components/templates/CaseStudyTemplate'
 import { getPost } from '@/lib/blog'
 import { slugFor } from '@/lib/urls'
 import { TOOLS_SECTION, toolBySlug, toolPath, type ToolDef } from '@/lib/tools/registry'
@@ -38,6 +39,7 @@ const dec = (s: string) => {
 
 type Resolved =
   | { kind: 'tool'; locale: Locale; tool: ToolDef; alternates: Record<Locale, string> }
+  | { kind: 'case'; locale: Locale; study: CaseStudy; alternates: Partial<Record<Locale, string>> }
   | {
       kind: 'pricing'
       locale: Locale
@@ -62,6 +64,13 @@ async function resolve(
       string
     >
     return { kind: 'tool', locale, tool, alternates }
+  }
+  if (section === systemPages.caseStudies[locale]) {
+    const r = await getCaseStudy(locale, dec(item), preview)
+    if (!r) return null
+    const alternates: Partial<Record<Locale, string>> = {}
+    for (const l of locales) if (r.slugs[l]) alternates[l] = casePath(l, r.slugs[l]!)
+    return { kind: 'case', locale, study: r.doc, alternates }
   }
   if (section === PRICING_SECTION[locale]) {
     const r = await resolveSlug(locale, dec(item), preview)
@@ -104,6 +113,18 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
       alternates: r.alternates,
     })
   }
+  if (r.kind === 'case') {
+    const st = r.study
+    return buildMetadata({
+      locale: r.locale,
+      title: st.seo?.title || `${st.title} | Hooked Agency`.slice(0, 65),
+      description: st.seo?.description || st.summary || '',
+      path: casePath(r.locale, st.slug as string),
+      alternates: r.alternates,
+      noindex: preview || !st.verified,
+      image: st.seo?.ogImage || st.image,
+    })
+  }
   const P = getDictionary(r.locale).pricingPage
   const full = `${P.title(r.service.title)} | Hooked`
   return buildMetadata({
@@ -126,6 +147,12 @@ export default async function SectionItemPage({ params }: { params: Params }) {
     return (
       <PageShell locale={r.locale} alternates={r.alternates}>
         <ToolTemplate locale={r.locale} tool={r.tool} />
+      </PageShell>
+    )
+  if (r.kind === 'case')
+    return (
+      <PageShell locale={r.locale} alternates={r.alternates}>
+        <CaseStudyTemplate locale={r.locale} study={r.study} />
       </PageShell>
     )
   const services = await getServices(r.locale)

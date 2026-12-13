@@ -1,3 +1,4 @@
+import { createAutoLinker } from '@/lib/autolink'
 import { linkPolicy } from '@/lib/linking'
 import { centralFaqs, mergeFaqs } from '@/lib/faq'
 import { getPostsForService } from '@/lib/blog'
@@ -95,6 +96,7 @@ export async function ServiceTemplate({
   const intro = local?.doc.intro ?? service.intro ?? service.cardDescription
   const directAnswer = local?.doc.directAnswer || service.directAnswer
   const path = pagePath(locale, local?.doc.slug ?? service.slug)
+  const linkify = await createAutoLinker(locale, [path])
   const servicesById = new Map(allServices.map((s) => [s.id, s]))
 
   // Page nationale du service : liée seulement si elle est publiée (jamais de lien vers un brouillon).
@@ -255,7 +257,7 @@ export async function ServiceTemplate({
             <h2 className="text-sm font-bold tracking-wide text-violet uppercase rtl:tracking-normal">
               {t.page.inBrief}
             </h2>
-            <p className="mt-2 text-[17px] leading-relaxed text-ink">{directAnswer}</p>
+            <p className="mt-2 text-[17px] leading-relaxed text-ink">{linkify(directAnswer)}</p>
           </div>
         </section>
       )}
@@ -265,7 +267,7 @@ export async function ServiceTemplate({
         <section className="container-x pt-12">
           <h2 className="text-2xl font-bold text-ink">{t.page.aboutTitle}</h2>
           <p className="mt-3 max-w-3xl text-[16px] leading-relaxed whitespace-pre-line text-ink/85">
-            {local.doc.aboutHooked}
+            {linkify(local.doc.aboutHooked)}
           </p>
         </section>
       )}
@@ -279,7 +281,7 @@ export async function ServiceTemplate({
                 {t.page.localTitle(serviceName, local.city.name)}
               </h2>
               <p className="mt-4 text-[16px] leading-relaxed whitespace-pre-line text-ink/85">
-                {local.doc.localContent}
+                {linkify(local.doc.localContent, 3)}
               </p>
               <p className="mt-4 text-sm text-muted">
                 {local.city.isHeadquarters ? t.city.basedIn : t.city.servesFrom(local.city.name)}
@@ -322,7 +324,7 @@ export async function ServiceTemplate({
                     <Icon name={service.icon} className="size-7 text-violet" />
                   )}
                   <h3 className="mt-3 font-bold text-ink">{ss.title}</h3>
-                  {ss.text && <p className="mt-1 text-sm text-muted">{ss.text}</p>}
+                  {ss.text && <p className="mt-1 text-sm text-muted">{ss.href ? ss.text : linkify(ss.text, 1)}</p>}
                   {ss.href && (
                     <ArrowRight className="flip-rtl mt-3 size-4 text-violet" aria-hidden="true" />
                   )}
@@ -352,7 +354,7 @@ export async function ServiceTemplate({
             {localSectors.map((x) => (
               <li key={x.id ?? x.title} className="card p-6">
                 <h3 className="font-bold text-ink">{x.title}</h3>
-                {x.text && <p className="mt-2 text-sm leading-relaxed text-muted">{x.text}</p>}
+                {x.text && <p className="mt-2 text-sm leading-relaxed text-muted">{linkify(x.text, 1)}</p>}
               </li>
             ))}
           </ul>
@@ -379,7 +381,7 @@ export async function ServiceTemplate({
                 <li key={p.id ?? p.title} className="card p-6">
                   <Icon name={service.icon} className="size-7 text-violet" />
                   <h3 className="mt-3 font-bold text-ink">{p.title}</h3>
-                  {p.text && <p className="mt-1 text-sm text-muted">{p.text}</p>}
+                  {p.text && <p className="mt-1 text-sm text-muted">{linkify(p.text, 1)}</p>}
                 </li>
               ))}
             </ul>
@@ -399,7 +401,7 @@ export async function ServiceTemplate({
                 <span>
                   <span className="block font-bold text-ink">{x.title}</span>
                   {x.text && (
-                    <span className="mt-1 block text-sm leading-relaxed text-muted">{x.text}</span>
+                    <span className="mt-1 block text-sm leading-relaxed text-muted">{linkify(x.text, 1)}</span>
                   )}
                 </span>
               </li>
@@ -424,7 +426,7 @@ export async function ServiceTemplate({
                   </span>
                   <span>
                     <span className="block font-semibold text-ink">{m.title}</span>
-                    {m.text && <span className="text-sm text-muted">{m.text}</span>}
+                    {m.text && <span className="text-sm text-muted">{linkify(m.text, 1)}</span>}
                   </span>
                 </li>
               ))}
@@ -711,7 +713,7 @@ export async function ServiceTemplate({
       <RelatedLinks title={t.common.alsoExplore} links={extraLinks} />
 
       {/* Bloc 22 — FAQ */}
-      {show('faq') && <FAQ locale={locale} faqs={faqs} />}
+      {show('faq') && <FAQ locale={locale} faqs={faqs.map((f) => ({ ...f, answer: linkify(f.answer, 1) }))} />}
 
       {/* Bloc 23 — Formulaire */}
       {show('form') && (

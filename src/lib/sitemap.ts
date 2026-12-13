@@ -11,6 +11,7 @@ import { PRICING, PRICING_SECTION } from '@/content/pricing'
 import { TOOLS, toolPath } from './tools/registry'
 import { OBSERVATORY_PUBLIC } from './observatory'
 import { ACADEMY_MIN_GUIDES } from './academy'
+import { getCaseStudyList } from './data'
 import { publishedGuideCount } from '@/components/templates/HubTemplates'
 import { absolute, alternatesForHome, alternatesForSystem, alternatesFromSlugs } from './urls'
 
@@ -115,6 +116,7 @@ export async function buildSegment(segment: SitemapSegment): Promise<string> {
     const hidden = new Set<SystemPageKey>()
     if (!OBSERVATORY_PUBLIC) hidden.add('observatory')
     if ((await publishedGuideCount('fr')) < ACADEMY_MIN_GUIDES) hidden.add('academy')
+    if ((await getCaseStudyList('fr')).length === 0) hidden.add('caseStudies')
     const sys = (Object.keys(systemPages) as SystemPageKey[])
       .filter((k) => !hidden.has(k))
       .map((k) => ({

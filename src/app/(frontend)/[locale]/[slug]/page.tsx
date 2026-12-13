@@ -8,6 +8,8 @@ import type { City, Service } from '@/payload-types'
 import { findRedirect, getAllSlugs, getServices, resolveSlug } from '@/lib/data'
 import { PricingHub } from '@/components/templates/PricingTemplate'
 import { buildMetadata, systemMeta } from '@/lib/seo'
+import { getCaseStudyList } from '@/lib/data'
+import { CaseStudiesIndexTemplate } from '@/components/templates/CaseStudyTemplate'
 import { alternatesForSystem, alternatesFromSlugs, pagePath } from '@/lib/urls'
 import { PageShell } from '@/components/layout/PageShell'
 import { CityTemplate } from '@/components/templates/CityTemplate'
@@ -52,6 +54,20 @@ function systemKey(locale: Locale, slug: string): SystemPageKey | undefined {
 }
 
 const SYSTEM_META: Record<SystemPageKey, Record<Locale, { title: string; description: string }>> = {
+  caseStudies: {
+    fr: {
+      title: 'Études de cas marketing digital au Maroc | Hooked Agency',
+      description: 'Projets SEO, GEO, publicité et web menés par Hooked Agency : contexte, stratégie, résultats mesurés, périodes et sources de chaque indicateur.',
+    },
+    en: {
+      title: 'Digital marketing case studies in Morocco | Hooked Agency',
+      description: 'SEO, GEO, advertising and web projects delivered by Hooked Agency: context, strategy, measured results, periods and the source of every metric.',
+    },
+    ar: {
+      title: 'دراسات حالة في التسويق الرقمي بالمغرب | Hooked Agency',
+      description: 'مشاريع السيو والظهور في الذكاء الاصطناعي والإعلانات والمواقع من Hooked Agency: السياق والاستراتيجية والنتائج المقاسة وفتراتها ومصادر كل مؤشر.',
+    },
+  },
   pricing: {
     fr: {
       title: 'Tarifs marketing digital au Maroc : prix sur devis | Hooked',
@@ -183,7 +199,8 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
     // Academy : noindex tant que trop peu de guides publiés ; Observatory : noindex avant validation
     const noindex =
       (sys === 'academy' && (await publishedGuideCount(locale)) < ACADEMY_MIN_GUIDES) ||
-      (sys === 'observatory' && !OBSERVATORY_PUBLIC)
+      (sys === 'observatory' && !OBSERVATORY_PUBLIC) ||
+      (sys === 'caseStudies' && (await getCaseStudyList(locale)).length === 0)
     return buildMetadata({
       locale,
       ...systemMeta(locale, sys, SYSTEM_META[sys][locale]),
@@ -283,6 +300,7 @@ export default async function SlugPage({ params }: { params: Params }) {
         {sys === 'pricing' && <PricingHub locale={locale} services={await getServices(locale)} />}
         {sys === 'academy' && <AcademyTemplate locale={locale} />}
         {sys === 'observatory' && <ObservatoryTemplate locale={locale} />}
+        {sys === 'caseStudies' && <CaseStudiesIndexTemplate locale={locale} cases={await getCaseStudyList(locale, (await draftMode()).isEnabled)} />}
       </PageShell>
     )
   }

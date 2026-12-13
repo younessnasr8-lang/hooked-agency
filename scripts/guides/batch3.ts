@@ -176,7 +176,7 @@ Cut weak creatives, duplicate winning angles and test one variable at a time.
 
 ## Practical example
 
-A gym in Marrakesh wants trial sign-ups. Tracking: pixel and Conversions API on the trial form. Objective: leads. Audience: a few-kilometre radius, ages 20–45, plus site visitors. Creatives: a video tour, a real member testimonial filmed with consent, a free-trial offer. Managed on cost per booked trial and attendance rate.
+A gym in Marrakech wants trial sign-ups. Tracking: pixel and Conversions API on the trial form. Objective: leads. Audience: a few-kilometre radius, ages 20–45, plus site visitors. Creatives: a video tour, a real member testimonial filmed with consent, a free-trial offer. Managed on cost per booked trial and attendance rate.
 
 ## Common mistakes
 
@@ -735,7 +735,7 @@ Find links pointing to deleted pages (404) and redirect those URLs to the closes
 
 ## Practical example
 
-A travel agency in Marrakesh exports its links from Search Console: many directories with no traffic, two travel-blog articles and a link from a tourism office. Decisions: disavow nothing, redirect three deleted offer pages, offer the bloggers an update for their article, and publish a desert-tour guide with verified practical information to pitch to specialised media.
+A travel agency in Marrakech exports its links from Search Console: many directories with no traffic, two travel-blog articles and a link from a tourism office. Decisions: disavow nothing, redirect three deleted offer pages, offer the bloggers an update for their article, and publish a desert-tour guide with verified practical information to pitch to specialised media.
 
 ## Common mistakes
 

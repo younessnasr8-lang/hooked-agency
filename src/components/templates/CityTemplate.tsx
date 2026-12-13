@@ -16,6 +16,7 @@ import {
   getSettings,
 } from '@/lib/data'
 import { breadcrumbJsonLd, faqJsonLd, organizationJsonLd } from '@/lib/seo'
+import { createAutoLinker } from '@/lib/autolink'
 import { homePath, pagePath, systemPath } from '@/lib/urls'
 import { Hero } from '../sections/Hero'
 import {
@@ -68,6 +69,7 @@ export async function CityTemplate({ locale, city }: { locale: Locale; city: Cit
     return local ? { ...s, slug: local.slug } : s
   })
   const path = pagePath(locale, city.slug)
+  const linkify = await createAutoLinker(locale, [path])
   const crumbs = [
     { name: t.common.breadcrumbHome, path: homePath(locale) },
     { name: t.nav.cities, path: systemPath(locale, 'cities') },
@@ -133,7 +135,7 @@ export async function CityTemplate({ locale, city }: { locale: Locale; city: Cit
           <div>
             <p className="eyebrow">{t.city.eyebrow(city.name)}</p>
             <p className="mt-4 text-[17px] leading-relaxed whitespace-pre-line text-ink/85">
-              {city.localContext}
+              {linkify(city.localContext, 4)}
             </p>
             <p className="mt-4 text-sm text-muted">
               {city.isHeadquarters ? t.city.basedIn : t.city.servesFrom(city.name)}
@@ -177,7 +179,7 @@ export async function CityTemplate({ locale, city }: { locale: Locale; city: Cit
             {city.challenges!.map((c) => (
               <li key={c.id ?? c.title} className="card p-6">
                 <h3 className="font-semibold text-ink">{c.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted">{c.text}</p>
+                <p className="mt-2 text-sm leading-relaxed text-muted">{linkify(c.text, 1)}</p>
               </li>
             ))}
           </ul>
@@ -196,7 +198,7 @@ export async function CityTemplate({ locale, city }: { locale: Locale; city: Cit
                   className="rounded-[var(--radius-card)] border border-line bg-white p-6"
                 >
                   <h3 className="font-semibold text-hooked">{c.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-ink/80">{c.text}</p>
+                  <p className="mt-2 text-sm leading-relaxed text-ink/80">{linkify(c.text, 1)}</p>
                 </li>
               ))}
             </ul>
@@ -208,7 +210,7 @@ export async function CityTemplate({ locale, city }: { locale: Locale; city: Cit
           <h2 id="city-how" className="text-2xl font-bold text-ink">
             {t.city.howWeWorkTitle(city.name)}
           </h2>
-          <p className="mt-4 max-w-3xl text-[17px] leading-relaxed text-ink/85">{city.howWeWork}</p>
+          <p className="mt-4 max-w-3xl text-[17px] leading-relaxed text-ink/85">{linkify(city.howWeWork, 3)}</p>
         </section>
       )}
       <SectorsBand locale={locale} sectors={sectors} eyebrow={t.city.sectorsEyebrow(city.name)} />
@@ -221,7 +223,7 @@ export async function CityTemplate({ locale, city }: { locale: Locale; city: Cit
         currentCityId={city.id}
       />
       <RelatedLinks title={t.common.alsoExplore} links={extraLinks} />
-      <FAQ locale={locale} faqs={faqs} />
+      <FAQ locale={locale} faqs={faqs?.map((f) => ({ ...f, answer: linkify(f.answer, 1) }))} />
 
       <section
         id="devis"

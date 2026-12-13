@@ -14,6 +14,7 @@ import { CATEGORY_THEME, trackForCategory } from '@/lib/ecosystem'
 import { Breadcrumbs, FAQ } from '../sections/Sections'
 import { Button } from '../ui/Button'
 import { PostBody } from './PostBody'
+import { createAutoLinker } from '@/lib/autolink'
 
 const fmt = (locale: Locale, d?: string | null) =>
   d
@@ -107,6 +108,7 @@ export async function PostTemplate({ locale, post }: { locale: Locale; post: Pos
   const d = getDictionary(locale)
   const t = d.blog
   const path = `/${locale}/blog/${post.slug}`
+  const linkify = await createAutoLinker(locale, [path], 8)
   const { toc, minutes } = tocAndReading(post.body)
   const authors = ((post.authors ?? []).filter((a) => typeof a === 'object') as Expert[]).filter(
     (a) => a.published,
@@ -197,7 +199,7 @@ export async function PostTemplate({ locale, post }: { locale: Locale; post: Pos
           <div />
         )}
         <article>
-          <PostBody data={post.body} />
+          <PostBody data={post.body} linkify={linkify} />
           {(post.sources?.length ?? 0) > 0 && (
             <section className="mt-10 border-t border-line pt-6">
               <h2 className="text-lg font-bold text-ink">{t.sources}</h2>

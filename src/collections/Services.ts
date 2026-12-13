@@ -357,6 +357,16 @@ export const Services: CollectionConfig = {
               admin: { description: 'Ex. « agences de media buying ».' },
             },
             {
+              name: 'linkAnchors',
+              type: 'textarea',
+              localized: true,
+              label: 'Ancres de maillage contextuel',
+              admin: {
+                description:
+                  'Une expression par ligne. Quand elle apparaît dans un texte du site (introductions, prestations, FAQ, villes, secteurs), elle renvoie vers ce service : une fois par page, jamais vers la page elle-même.',
+              },
+            },
+            {
               name: 'classifierTerms',
               type: 'textarea',
               label: 'Termes de classement des mots-clés',

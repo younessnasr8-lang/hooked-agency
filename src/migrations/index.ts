@@ -18,6 +18,8 @@ import * as migration_20261212_121904_experts_consent_pricing_noindex from './20
 import * as migration_20261212_123528_ai_bots_categories from './20261212_123528_ai_bots_categories';
 import * as migration_20261212_123622_content_reviewed_at from './20261212_123622_content_reviewed_at';
 import * as migration_20261212_231424_services_intelligence from './20261212_231424_services_intelligence';
+import * as migration_20261213_011322_link_anchors from './20261213_011322_link_anchors';
+import * as migration_20261213_011452_case_studies_proofs from './20261213_011452_case_studies_proofs';
 
 export const migrations = [
   {
@@ -118,6 +120,16 @@ export const migrations = [
   {
     up: migration_20261212_231424_services_intelligence.up,
     down: migration_20261212_231424_services_intelligence.down,
-    name: '20261212_231424_services_intelligence'
+    name: '20261212_231424_services_intelligence',
+  },
+  {
+    up: migration_20261213_011322_link_anchors.up,
+    down: migration_20261213_011322_link_anchors.down,
+    name: '20261213_011322_link_anchors',
+  },
+  {
+    up: migration_20261213_011452_case_studies_proofs.up,
+    down: migration_20261213_011452_case_studies_proofs.down,
+    name: '20261213_011452_case_studies_proofs'
   },
 ];

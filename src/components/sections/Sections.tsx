@@ -1,6 +1,7 @@
 import Link from 'next/link'
+import type React from 'react'
 import { ArrowRight, ArrowUpRight, Check, ChevronDown, Home, MapPin } from 'lucide-react'
-import type { Locale } from '@/i18n/config'
+import { systemPages, type Locale } from '@/i18n/config'
 import { getDictionary } from '@/i18n/dictionaries'
 import type { CaseStudy, City, Client, Post, Sector, Service, SiteSetting } from '@/payload-types'
 import { CONTENT_PREVIEW } from '@/lib/payload'
@@ -235,7 +236,10 @@ export function CaseStudyCards({ locale, cases }: { locale: Locale; cases: CaseS
       {cases.map((c, i) => {
         const sector = typeof c.sector === 'object' ? c.sector : null
         return (
-          <li key={c.id} className="card card-hover overflow-hidden">
+          <li key={c.id} className="card card-hover relative overflow-hidden">
+            {c.slug && (
+              <Link href={`/${locale}/${systemPages.caseStudies[locale]}/${c.slug}`} className="absolute inset-0 z-10" aria-label={c.title} />
+            )}
             <MediaTile
               image={c.image}
               alt={c.title}
@@ -437,7 +441,7 @@ export function FAQ({
   faqs,
 }: {
   locale: Locale
-  faqs?: { question: string; answer: string; id?: string | null }[] | null
+  faqs?: { question: string; answer: string | React.ReactNode; id?: string | null }[] | null
 }) {
   if (!faqs?.length) return null
   const t = getDictionary(locale)

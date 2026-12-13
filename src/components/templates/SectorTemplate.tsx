@@ -5,6 +5,7 @@ import { getCities } from '@/lib/data'
 import { linkPolicy } from '@/lib/linking'
 import { centralFaqs, mergeFaqs } from '@/lib/faq'
 import { breadcrumbJsonLd, faqJsonLd, serviceJsonLd } from '@/lib/seo'
+import { createAutoLinker } from '@/lib/autolink'
 import { homePath, pagePath, systemPath } from '@/lib/urls'
 import { QuoteForm } from '../forms/QuoteForm'
 import { JsonLd } from '../JsonLd'
@@ -18,6 +19,7 @@ export async function SectorTemplate({ locale, sector }: { locale: Locale; secto
   const t = getDictionary(locale)
   const cities = await getCities(locale)
   const path = pagePath(locale, sector.slug)
+  const linkify = await createAutoLinker(locale, [path])
   const h1 = sector.h1 || sector.name
   const services = (
     (sector.recommendedServices ?? []).filter((s) => typeof s === 'object') as Service[]
@@ -68,7 +70,7 @@ export async function SectorTemplate({ locale, sector }: { locale: Locale; secto
             {sector.challenges!.map((c) => (
               <li key={c.id ?? c.title} className="card p-6">
                 <h3 className="font-semibold text-ink">{c.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted">{c.text}</p>
+                <p className="mt-2 text-sm leading-relaxed text-muted">{linkify(c.text, 1)}</p>
               </li>
             ))}
           </ul>
@@ -80,7 +82,7 @@ export async function SectorTemplate({ locale, sector }: { locale: Locale; secto
             {t.sector.approachTitle}
           </h2>
           <p className="mt-4 max-w-3xl text-[17px] leading-relaxed whitespace-pre-line text-ink/85">
-            {sector.approach}
+            {linkify(sector.approach, 4)}
           </p>
         </section>
       )}
@@ -96,7 +98,7 @@ export async function SectorTemplate({ locale, sector }: { locale: Locale; secto
       )}
       <MethodSteps locale={locale} />
       <RelatedLinks title={t.common.alsoExplore} links={extra} />
-      <FAQ locale={locale} faqs={faqs} />
+      <FAQ locale={locale} faqs={faqs?.map((f) => ({ ...f, answer: linkify(f.answer, 1) }))} />
       <section id="devis" className="container-x scroll-mt-24 py-14">
         <QuoteForm
           locale={locale}

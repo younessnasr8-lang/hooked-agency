@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.19.0 — 13/12/2026 — Lot 1 : maillage contextuel, couverture, études de cas authentiques
+
+- Maillage contextuel (`src/lib/autolink.tsx`) : les « Ancres de maillage » saisies dans le CMS (services, secteurs) deviennent des liens dans les textes (réponses directes, contenus locaux, prestations, problématiques, méthode, FAQ, secteurs, villes, articles). Une fois par page et par cible, jamais vers soi, 2 par bloc, 12 par page, pages publiées seulement. Crawl local : liens dans les paragraphes 228 → 787.
+- Couverture Service × Ville × Langue (`/admin/coverage`, export `/api/coverage-csv`) : calculée à la volée (pages, langues, demande mesurée, à traduire, à optimiser, cannibalisation, secteurs, sous-services).
+- Études de cas : récit (client, contexte, objectifs, stratégie, méthodologie), KPI avant/après/période/source avec preuve privée, galerie, vidéos, témoignage, autorisation client, CTA ; collection privée `proof-files` (volume `proofs`, sauvegardé) ; pages `/fr/etudes-de-cas/<slug>` (+ EN/AR), index noindex et hors sitemap tant qu'aucune étude n'est vérifiée. Galaxy Voyage (données de hookeddigital.net, lecture seule) et 8 fiches clients à documenter, non vérifiées (staging uniquement).
+- 11 pages locales en brouillon justifié (Rabat, Marrakech, Tanger, Agadir) ; traductions EN/AR des 8 secteurs ajoutés ; chiffres clés non vérifiés retirés ; orthographe anglaise « Marrakech » unifiée ; 549 mots-clés à mesurer exportés (`reports/keywords`).
+- Outil d'audit `scripts/crawl-audit.mjs` (crawl HTML réel : liens contextuels et dans le texte, orphelines, hreflang réciproques, H1, canonical, sitemap).
+
 ## 0.18.0 — 12/12/2026 — 14 nouveaux services, 9 brouillons publiés, pages Casablanca (staging)
 
 - 14 services FR/EN/AR (`scripts/content-services-v2/svc-*.ts`) : génération de leads B2B & B2C, performance marketing, media buying, WhatsApp marketing, e-réputation, production audiovisuelle, développement web sur mesure, chatbots IA, agents IA, inbound marketing, email marketing, intégration CRM, CRO, applications mobiles. Périmètres distincts des pages existantes (Vidéo & UGC, Sites web, Acquisition & Ads, Solutions IA) ; aucun chiffre, client, tarif ou partenariat.

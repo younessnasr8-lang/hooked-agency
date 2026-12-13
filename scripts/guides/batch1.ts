@@ -461,7 +461,7 @@ The logo and name can be registered as a trademark with OMPIC, in the classes co
 
 ## Practical example
 
-A travel agency in Marrakesh is called “Atlas Horizons”. The brief targets European tourists and Moroccan customers. Choices: a wordmark legible in Latin script with a balanced Arabic version, and a simple horizon-line symbol usable alone as an avatar. Tests: favicon, vehicle sticker, quote header, Instagram story. OMPIC filing in the travel-services class after a prior-rights search.
+A travel agency in Marrakech is called “Atlas Horizons”. The brief targets European tourists and Moroccan customers. Choices: a wordmark legible in Latin script with a balanced Arabic version, and a simple horizon-line symbol usable alone as an avatar. Tests: favicon, vehicle sticker, quote header, Instagram story. OMPIC filing in the travel-services class after a prior-rights search.
 
 ## Pitfalls
 

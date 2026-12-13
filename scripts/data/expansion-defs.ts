@@ -69,7 +69,7 @@ export const PROPOSED_SUBSERVICES: SubDef[] = [
 export const CITIES6 = [
   { key: 'casablanca', id: 37, name: 'Casablanca', re: /casablanca|\bcasa\b|الدار البيضاء|كازا/i, weight: 3, profile: 'Capitale économique ; sièges, industrie, services, e-commerce ; siège de Hooked (Technopark)' },
   { key: 'rabat', id: 38, name: 'Rabat', re: /rabat|r[ée]bat|الرباط/i, weight: 3, profile: 'Capitale administrative ; institutions, ambassades, services, enseignement supérieur, santé privée' },
-  { key: 'marrakech', id: 39, name: 'Marrakech', re: /marrakech|marrakesh|مراكش/i, weight: 2, profile: 'Tourisme, hôtellerie de luxe, riads, immobilier résidentiel, événementiel ; clientèle internationale' },
+  { key: 'marrakech', id: 39, name: 'Marrakech', re: /marrakech|marrakech|مراكش/i, weight: 2, profile: 'Tourisme, hôtellerie de luxe, riads, immobilier résidentiel, événementiel ; clientèle internationale' },
   { key: 'tanger', id: 40, name: 'Tanger', re: /tanger|tangier|طنجة/i, weight: 2, profile: 'Port Tanger Med, zones franches, automobile, logistique, industrie exportatrice' },
   { key: 'agadir', id: 41, name: 'Agadir', re: /agadir|أكادير|اكادير/i, weight: 2, profile: 'Tourisme balnéaire, agro-industrie export, pêche, immobilier' },
   { key: 'dakhla', id: 42, name: 'Dakhla', re: /dakhla|الداخلة/i, weight: 1, profile: 'Tourisme (kitesurf), pêche, grands projets (port Dakhla Atlantique) ; marché encore restreint' },

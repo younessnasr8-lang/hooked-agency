@@ -29,7 +29,7 @@ COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static
 # Outils d'exploitation (définition du mot de passe administrateur sur le serveur) : lecture seule
 COPY --from=builder /app/deploy/coolify/ops ./ops
 # Médias uploadés dans le CMS : à monter sur un volume persistant.
-RUN mkdir -p /app/media /app/.next/cache && chown -R nextjs:nodejs /app/media /app/.next
+RUN mkdir -p /app/media /app/private-proofs /app/.next/cache && chown -R nextjs:nodejs /app/media /app/private-proofs /app/.next
 USER nextjs
 EXPOSE 3000
 HEALTHCHECK --interval=30s --timeout=5s --start-period=40s --retries=3 \

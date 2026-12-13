@@ -202,18 +202,18 @@ export const P2_EN: Record<string, LocalePage> = {
     },
   },
   '103-39': {
-    slug: 'seo-agency-marrakesh',
-    h1: 'SEO agency in Marrakesh',
+    slug: 'seo-agency-marrakech',
+    h1: 'SEO agency in Marrakech',
     intro:
-      'Search engine optimisation, local SEO and AI-engine visibility for hotels, riads, travel agencies, restaurants and businesses in Marrakesh.',
+      'Search engine optimisation, local SEO and AI-engine visibility for hotels, riads, travel agencies, restaurants and businesses in Marrakech.',
     directAnswer:
-      'Hooked Agency supports Marrakesh businesses with SEO: technical audit, content in French, English and Arabic, optimisation of booking and offer pages, local SEO on Google Maps and optimisation for AI assistants. The goal is to generate direct bookings and enquiries, reducing reliance on intermediary platforms.',
+      'Hooked Agency supports Marrakech businesses with SEO: technical audit, content in French, English and Arabic, optimisation of booking and offer pages, local SEO on Google Maps and optimisation for AI assistants. The goal is to generate direct bookings and enquiries, reducing reliance on intermediary platforms.',
     aboutHooked: about(
-      'Marrakesh',
+      'Marrakech',
       'search engine optimisation (SEO), local SEO and AI-engine visibility',
     ),
     localContent:
-      'In Marrakesh, much of the demand comes from abroad and starts weeks before the trip, often in English or French: “riad with pool medina”, “desert trip from Marrakesh”, “rooftop restaurant Gueliz”. Accommodation and activities are also heavily listed on booking platforms and comparison sites that take a commission on every sale. SEO captures part of these searches directly on your own site, with pages that precisely answer travellers’ questions: location, access, season, indicative prices, conditions. Beyond tourism, the city has a growing base of clinics, schools, real-estate agencies and service companies for whom visibility on Google Maps in areas such as Gueliz, Hivernage or the Ourika road is decisive.',
+      'In Marrakech, much of the demand comes from abroad and starts weeks before the trip, often in English or French: “riad with pool medina”, “desert trip from Marrakech”, “rooftop restaurant Gueliz”. Accommodation and activities are also heavily listed on booking platforms and comparison sites that take a commission on every sale. SEO captures part of these searches directly on your own site, with pages that precisely answer travellers’ questions: location, access, season, indicative prices, conditions. Beyond tourism, the city has a growing base of clinics, schools, real-estate agencies and service companies for whom visibility on Google Maps in areas such as Gueliz, Hivernage or the Ourika road is decisive.',
     localSectors: [
       {
         title: 'Riads and hotels',
@@ -268,7 +268,7 @@ export const P2_EN: Record<string, LocalePage> = {
       ...commonFaqs('en', {
         service: 'Search engine optimisation',
         serviceShort: 'SEO',
-        city: 'Marrakesh',
+        city: 'Marrakech',
         proof:
           'it handles technical SEO, multilingual traveller content, local SEO on Google Maps and GEO in one team, aiming for direct bookings and enquiries.',
       }),
@@ -283,27 +283,27 @@ export const P2_EN: Record<string, LocalePage> = {
           'Useful practical guides (access, seasons, itineraries, neighbourhoods) attract travellers while they plan and strengthen credibility, as long as they are accurate and kept up to date.',
       },
       {
-        question: 'How long until SEO works in Marrakesh?',
+        question: 'How long until SEO works in Marrakech?',
         answer:
           'Technical fixes and the Google profile can show effects within weeks; rankings on competitive tourism searches build over several months.',
       },
     ],
     seo: {
-      title: 'SEO agency in Marrakesh | Hooked Agency',
+      title: 'SEO agency in Marrakech | Hooked Agency',
       description:
-        'SEO agency in Marrakesh: local SEO, FR/EN/AR content and AI visibility for riads, hotels, travel agencies and businesses. Based in Casablanca. Quote on request.',
+        'SEO agency in Marrakech: local SEO, FR/EN/AR content and AI visibility for riads, hotels, travel agencies and businesses. Based in Casablanca. Quote on request.',
     },
   },
   '102-39': {
-    slug: 'advertising-agency-marrakesh',
-    h1: 'Advertising agency in Marrakesh',
+    slug: 'advertising-agency-marrakech',
+    h1: 'Advertising agency in Marrakech',
     intro:
-      'Google, Meta, TikTok and YouTube campaigns to fill rooms, tables and calendars for Marrakesh businesses, season after season.',
+      'Google, Meta, TikTok and YouTube campaigns to fill rooms, tables and calendars for Marrakech businesses, season after season.',
     directAnswer:
-      'Hooked Agency designs and runs digital advertising campaigns for Marrakesh businesses: Google Ads to capture searches for stays and activities, Meta and TikTok to inspire with real videos, remarketing to convert hesitant visitors. Campaigns follow tourism seasonality and source markets, and are measured in bookings and enquiries.',
-    aboutHooked: about('Marrakesh', 'digital advertising, ad creative and acquisition'),
+      'Hooked Agency designs and runs digital advertising campaigns for Marrakech businesses: Google Ads to capture searches for stays and activities, Meta and TikTok to inspire with real videos, remarketing to convert hesitant visitors. Campaigns follow tourism seasonality and source markets, and are measured in bookings and enquiries.',
+    aboutHooked: about('Marrakech', 'digital advertising, ad creative and acquisition'),
     localContent:
-      'Advertising in Marrakesh follows a particular calendar: European school holidays, the festive season, Ramadan, events and conferences shape demand, and travellers book from several countries in several languages. An effective campaign therefore targets source markets at the right time, before booking, then follows the traveller to payment. Marrakesh’s strength is visual: patios, rooftops, souks, desert and Atlas suit short video formats, as long as you show your real venue rather than generic imagery. For local businesses outside tourism — clinics, schools, real estate, shops in Gueliz or M’hamid — geo-targeted ads on the city and surroundings reach residents without wasting budget on passing visitors.',
+      'Advertising in Marrakech follows a particular calendar: European school holidays, the festive season, Ramadan, events and conferences shape demand, and travellers book from several countries in several languages. An effective campaign therefore targets source markets at the right time, before booking, then follows the traveller to payment. Marrakech’s strength is visual: patios, rooftops, souks, desert and Atlas suit short video formats, as long as you show your real venue rather than generic imagery. For local businesses outside tourism — clinics, schools, real estate, shops in Gueliz or M’hamid — geo-targeted ads on the city and surroundings reach residents without wasting budget on passing visitors.',
     localSectors: [
       {
         title: 'Hotels and riads',
@@ -358,7 +358,7 @@ export const P2_EN: Record<string, LocalePage> = {
       ...commonFaqs('en', {
         service: 'Digital advertising',
         serviceShort: 'advertising',
-        city: 'Marrakesh',
+        city: 'Marrakech',
         proof:
           'it films real videos at venues, runs Google Ads, Meta and TikTok around tourism seasonality and measures cost per booking.',
       }),
@@ -379,9 +379,9 @@ export const P2_EN: Record<string, LocalePage> = {
       },
     ],
     seo: {
-      title: 'Advertising agency in Marrakesh | Hooked Agency',
+      title: 'Advertising agency in Marrakech | Hooked Agency',
       description:
-        'Digital advertising agency in Marrakesh: Google Ads, Meta, TikTok and on-site video for hospitality, activities and local businesses. Request a quote.',
+        'Digital advertising agency in Marrakech: Google Ads, Meta, TikTok and on-site video for hospitality, activities and local businesses. Request a quote.',
     },
   },
   '102-40': {

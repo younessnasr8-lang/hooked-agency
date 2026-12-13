@@ -30,6 +30,8 @@ services:
       - '127.0.0.1:${APP_PORT:-3000}:3000'
     volumes:
       - media:/app/media
+      # Preuves privées des études de cas (jamais servies publiquement)
+      - proofs:/app/private-proofs
       # État de la dernière sauvegarde (lecture seule, affiché dans le Security Center)
       - ${BACKUP_DIR:-/srv/hooked-backups/staging}/status.json:/backups/status.json:ro
     networks: [default, backend]
@@ -106,8 +108,9 @@ services:
     environment:
       NODE_ENV: production
       DATABASE_URL: postgres://hooked_app:${APP_DB_PASSWORD}@db:5432/hooked
-    networks: [backend]
-    command: ['npx', 'tsx', 'scripts/apply-services-v2.ts']
+    # default : accès sortant (lecture d'images publiques de l'ancien site) ; backend : base de données
+    networks: [default, backend]
+    command: ['sh', '-c', 'npx tsx scripts/apply-services-v2.ts && npx tsx scripts/apply-lot1.ts']
     depends_on:
       db:
         condition: service_healthy
@@ -154,3 +157,4 @@ networks:
 volumes:
   pgdata:
   media:
+  proofs:
