@@ -1,3 +1,4 @@
+import { sql } from '@payloadcms/db-postgres'
 import type { Payload } from 'payload'
 
 type K = {
@@ -20,34 +21,23 @@ type K = {
   cpc?: number | null
 }
 
-export async function loadKeywords(payload: Payload, where?: object): Promise<K[]> {
-  const res = await payload.find({
-    collection: 'keywords',
-    depth: 0,
-    limit: 20000,
-    overrideAccess: true,
-    pagination: false,
-    where: where as never,
-    select: {
-      keyword: true,
-      language: true,
-      service: true,
-      city: true,
-      cluster: true,
-      intent: true,
-      volume: true,
-      position: true,
-      targetUrl: true,
-      mapping: true,
-      dataStatus: true,
-      priority: true,
-      competitorUrls: true,
-      relevance: true,
-      volumeRange: true,
-      cpc: true,
-    },
-  })
-  return res.docs as unknown as K[]
+/**
+ * Tous les mots-clés (champs utiles à l'analyse), lus directement en SQL. Passer par payload.find chargeait
+ * 23 000 documents complets : le tas de Node saturait et le serveur redémarrait (et la limite de 20 000 tronquait
+ * silencieusement le registre).
+ */
+export async function loadKeywords(payload: Payload, filter?: { language?: string; cluster?: string }): Promise<K[]> {
+  const cond = [sql`true`]
+  if (filter?.language) cond.push(sql`k.language = ${filter.language}`)
+  if (filter?.cluster) cond.push(sql`k.cluster = ${filter.cluster}`)
+  const res = await payload.db.drizzle.execute(sql`
+    select k.id, k.keyword, k.language::text as language, k.service_id as service, k.city_id as city, k.cluster,
+      k.intent::text as intent, k.volume::float8 as volume, k.position::float8 as position, k.target_url as "targetUrl",
+      k.mapping::text as mapping, k.data_status::text as "dataStatus", k.priority::text as priority,
+      k.relevance::text as relevance, k.volume_range as "volumeRange", k.cpc::float8 as cpc,
+      (select array_agg(t.text order by t."order") from keywords_texts t where t.parent_id = k.id and t.path = 'competitorUrls') as "competitorUrls"
+    from keywords k where ${sql.join(cond, sql` and `)} order by k.id`)
+  return ((res as unknown as { rows?: K[] }).rows ?? (res as unknown as K[])) as K[]
 }
 
 /** Opportunités, pages manquantes et cannibalisation, calculées uniquement sur les données présentes. */
@@ -222,9 +212,7 @@ export async function buildBrief(
   cluster: string,
 ): Promise<string> {
   const kws = (
-    await loadKeywords(payload, {
-      and: [{ language: { equals: language } }, { cluster: { equals: cluster } }],
-    })
+    await loadKeywords(payload, { language, cluster })
   ).sort((a, b) => (b.volume ?? -1) - (a.volume ?? -1))
   if (!kws.length)
     return `# Brief SEO\n\nAucun mot-clé pour le cluster « ${cluster} » (${language}).\n`
