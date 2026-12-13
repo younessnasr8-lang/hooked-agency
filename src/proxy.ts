@@ -2,6 +2,7 @@ import { NextResponse, type NextRequest } from 'next/server'
 import { TFA_COOKIE, clientIp, tfaRequiredFor, verifyPayloadToken, verifyTfa } from './lib/security/core'
 import { detectAiBot, detectAiPlatform } from './lib/geo/agents'
 import { aiTrafficSecret } from './lib/geo/traffic'
+import { ADMIN_HOSTS, adminHostRoute, hostOf, isAdminHost, legacyAdminTarget } from './lib/admin-host'
 
 /**
  * Proxy (runtime Node) — trois rôles :
@@ -11,7 +12,9 @@ import { aiTrafficSecret } from './lib/geo/traffic'
  *    session Payload (sid) : il ne sert à rien après une déconnexion, une révocation ou sur un autre compte.
  * 2. Liste d'adresses IP autorisées pour l'administration (ADMIN_ALLOWED_IPS, facultatif).
  * 3. Administration en français par défaut (cookie `payload-lng`), sans redirection ni effet sur le site public.
- * 4. Suivi GEO du site public : robots IA (user-agent) et visiteurs venus d'une plateforme IA (referrer, utm_source),
+ * 4. Hooked OS sur os.hookeddigitalagency.com (voir lib/admin-host.ts) : « / » et « /login » réécrits vers /admin,
+ *    pages publiques renvoyées vers le site, noindex partout ; ADMIN_REDIRECT=true redirige les anciennes URL /admin.
+ * 5. Suivi GEO du site public : robots IA (user-agent) et visiteurs venus d'une plateforme IA (referrer, utm_source),
  *    comptés par jour et par page via un appel interne signé, sans bloquer ni ralentir la réponse.
  */
 const API_OPEN_BEFORE_2FA = [
@@ -33,12 +36,34 @@ function adminIpAllowed(req: NextRequest): boolean {
   return list.includes(clientIp((n) => req.headers.get(n)))
 }
 
-function withAdminLanguage(req: NextRequest): NextResponse {
-  if (req.cookies.get('payload-lng')) return NextResponse.next()
+const NOINDEX = { 'x-robots-tag': 'noindex, nofollow, noarchive' }
+function withNoindex(res: NextResponse): NextResponse {
+  res.headers.set('x-robots-tag', NOINDEX['x-robots-tag'])
+  return res
+}
+const SITE_ORIGIN = (() => {
+  try {
+    return new URL(process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000').origin
+  } catch {
+    return 'http://localhost:3000'
+  }
+})()
+const SITE_HOST = new URL(SITE_ORIGIN).hostname
+const ADMIN_HOST = process.env.ADMIN_HOST || ADMIN_HOSTS[0]
+
+/** Administration en français par défaut ; `rewriteTo` : chemin interne quand l'URL publique diffère (os.… → /admin). */
+function withAdminLanguage(req: NextRequest, rewriteTo: string | null): NextResponse {
+  const hasLng = Boolean(req.cookies.get('payload-lng'))
   const headers = new Headers(req.headers)
-  headers.set('cookie', [req.headers.get('cookie'), 'payload-lng=fr'].filter(Boolean).join('; '))
-  const res = NextResponse.next({ request: { headers } })
-  res.cookies.set('payload-lng', 'fr', { path: '/', sameSite: 'lax', maxAge: 60 * 60 * 24 * 365 })
+  if (!hasLng) headers.set('cookie', [req.headers.get('cookie'), 'payload-lng=fr'].filter(Boolean).join('; '))
+  const init = { request: { headers } }
+  let res: NextResponse
+  if (rewriteTo) {
+    const url = req.nextUrl.clone()
+    url.pathname = rewriteTo
+    res = NextResponse.rewrite(url, init)
+  } else res = hasLng ? NextResponse.next() : NextResponse.next(init)
+  if (!hasLng) res.cookies.set('payload-lng', 'fr', { path: '/', sameSite: 'lax', maxAge: 60 * 60 * 24 * 365 })
   return res
 }
 
@@ -64,10 +89,28 @@ function trackAiTraffic(req: NextRequest, path: string) {
 }
 
 export function proxy(req: NextRequest) {
-  const path = req.nextUrl.pathname
+  const hostHeader = req.headers.get('host')
+  const onAdminHost = isAdminHost(hostHeader)
+  const rawPath = req.nextUrl.pathname
+  let path = rawPath
+
+  if (onAdminHost) {
+    // Hooked OS (os.hookeddigitalagency.com) : jamais indexé, jamais de pages publiques hors aperçu de brouillon.
+    if (rawPath === '/robots.txt')
+      return new NextResponse('User-agent: *\nDisallow: /\n', { headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store', ...NOINDEX } })
+    const internal = adminHostRoute(rawPath, Boolean(req.cookies.get('__prerender_bypass')))
+    if (!internal) return NextResponse.redirect(new URL(`${rawPath}${req.nextUrl.search}`, SITE_ORIGIN), 308)
+    path = internal
+  } else if (process.env.ADMIN_REDIRECT === 'true' && hostOf(hostHeader) === SITE_HOST) {
+    // Anciennes URL d'administration du site public → sous-domaine (redirection temporaire : réversible).
+    const target = legacyAdminTarget(rawPath)
+    if (target) return NextResponse.redirect(new URL(`${target}${req.nextUrl.search}`, `https://${ADMIN_HOST}`), 307)
+  }
+
   const isAdmin = path === '/admin' || path.startsWith('/admin/')
   const isApi = path.startsWith('/api/')
   if (!isAdmin && !isApi && !path.startsWith('/preview')) {
+    if (onAdminHost) return withNoindex(NextResponse.next())
     trackAiTraffic(req, path)
     return NextResponse.next()
   }
@@ -99,12 +142,12 @@ export function proxy(req: NextRequest) {
     }
   }
   if (isAdmin) {
-    const res = withAdminLanguage(req)
+    const res = withAdminLanguage(req, path !== rawPath ? path : null)
     res.headers.set('x-robots-tag', 'noindex, nofollow')
     res.headers.set('cache-control', 'no-store')
     return res
   }
-  return NextResponse.next()
+  return onAdminHost ? withNoindex(NextResponse.next()) : NextResponse.next()
 }
 
 // Toutes les routes sauf les fichiers statiques de Next et les médias (les pages, robots.txt, llms.txt et sitemaps comptent).

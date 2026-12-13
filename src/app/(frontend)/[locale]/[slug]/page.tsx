@@ -17,7 +17,6 @@ import { ServiceTemplate } from '@/components/templates/ServiceTemplate'
 import { PageTemplate } from '@/components/templates/PageTemplate'
 import { SectorTemplate } from '@/components/templates/SectorTemplate'
 import { LivePreviewRefresh } from '@/components/preview/LivePreviewRefresh'
-import { SITE_URL } from '@/lib/payload'
 import {
   CitiesIndexTemplate,
   QuoteTemplate,
@@ -394,7 +393,7 @@ export default async function SlugPage({ params }: { params: Params }) {
       >
         {preview && (
           <>
-            <LivePreviewRefresh serverURL={SITE_URL} />
+            <LivePreviewRefresh />
             <div
               role="status"
               className="sticky top-0 z-50 bg-violet px-4 py-2 text-center text-sm font-medium text-white"

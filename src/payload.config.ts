@@ -1,3 +1,4 @@
+import { trustedOrigins } from './lib/admin-host'
 import { postgresAdapter } from '@payloadcms/db-postgres'
 import { lexicalEditor } from '@payloadcms/richtext-lexical'
 import path from 'path'
@@ -56,7 +57,11 @@ const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
 
 export default buildConfig({
-  serverURL: process.env.NEXT_PUBLIC_SITE_URL || '',
+  // URL relatives : l'administration fonctionne sur os.hookeddigitalagency.com comme sur le domaine public (l'API est
+  // appelée sur l'hôte courant, où se trouve le cookie de session). Les médias publics passent par mediaPath().
+  serverURL: '',
+  // Authentification par cookie acceptée seulement depuis le site et le sous-domaine Hooked OS (contrôle CSRF).
+  csrf: trustedOrigins(process.env.NEXT_PUBLIC_SITE_URL),
   admin: {
     user: Users.slug,
     meta: { titleSuffix: ' — Hooked OS' },

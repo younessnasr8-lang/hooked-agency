@@ -3,6 +3,7 @@ import type { NextConfig } from 'next'
 import path from 'path'
 import { fileURLToPath } from 'url'
 import { allowedScriptDomains } from './src/lib/tracking/catalog'
+import { ADMIN_HOST_PATTERN } from './src/lib/admin-host'
 
 const __filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(__filename)
@@ -62,13 +63,23 @@ const nextConfig: NextConfig = {
   async redirects() {
     // La racine sert la version française (langue par défaut). Pas de redirection par IP/langue
     // du navigateur : Googlebot doit pouvoir explorer toutes les versions.
-    return [{ source: '/', destination: '/fr', permanent: true }]
+    // Hooked OS (os.…) : « / » est le tableau de bord, pas la version française.
+    return [{ source: '/', destination: '/fr', permanent: true, missing: [{ type: 'host', value: ADMIN_HOST_PATTERN }] }]
   },
   async headers() {
     return [
       { source: '/:path*', headers: securityHeaders },
       { source: '/admin/:path*', headers: [{ key: CSP_KEY, value: ADMIN_CSP }] },
       { source: '/admin', headers: [{ key: CSP_KEY, value: ADMIN_CSP }] },
+      // Sous-domaine Hooked OS : CSP d'administration (aucun domaine de balise) et noindex sur tout l'hôte.
+      {
+        source: '/:path*',
+        has: [{ type: 'host', value: ADMIN_HOST_PATTERN }],
+        headers: [
+          { key: CSP_KEY, value: ADMIN_CSP },
+          { key: 'X-Robots-Tag', value: 'noindex, nofollow, noarchive' },
+        ],
+      },
     ]
   },
   webpack: (webpackConfig) => {

@@ -131,7 +131,15 @@ export const securityEndpoints: Endpoint[] = [
       const f = await full(req.payload, u.id)
       const blob = f.twoFactorSecret || f.twoFactorPending
       const secret = blob ? decryptSecret(blob) : null
-      if (!secret) return json({ error: 'Aucune double authentification en cours de configuration.' }, 400)
+      if (!secret) {
+        if (blob) {
+          // Secret présent mais indéchiffrable : clé de chiffrement (PAYLOAD_SECRET) différente de celle de l'enrôlement
+          // (ex. base copiée depuis un autre environnement). Aucun code ne peut passer : signaler clairement.
+          await logSecurityEvent(req.payload, { type: '2fa-failed', severity: 'critical', summary: `Secret 2FA illisible pour ${u.email} (clé de chiffrement différente de celle de l'enrôlement)`, user: u.id, email: u.email, req })
+          return json({ error: 'Votre configuration de double authentification est illisible sur ce serveur. Contactez le super-administrateur (aucun code ne peut être accepté).' }, 409)
+        }
+        return json({ error: 'Aucune double authentification en cours de configuration.' }, 400)
+      }
       const step = verifyTotp(secret, String(b.code ?? ''))
       if (step === null || (f.twoFactorLastStep && step <= f.twoFactorLastStep)) {
         hit(key, 15 * 60_000)
@@ -149,6 +157,33 @@ export const securityEndpoints: Endpoint[] = [
       }
       reset(key)
       return json({ ok: true, recoveryCodes, note: recoveryCodes ? 'Conservez ces codes de secours hors ligne : ils ne seront plus affichés.' : undefined }, 200, { 'set-cookie': tfaCookie(req, u) })
+    },
+  },
+  {
+    // Nouveaux codes de secours : session déjà validée par le second facteur (proxy) ET code TOTP courant exigé.
+    // Les anciens codes sont tous invalidés. Les codes en clair ne sont affichés qu'une fois.
+    path: '/security/2fa/recovery-codes',
+    method: 'post',
+    handler: async (req) => {
+      const u = userOf(req)
+      if (!u) return json({ error: 'Non authentifié' }, 401)
+      if (!u.twoFactorEnabled || !tfaVerified(req, u)) return json({ error: 'Second facteur non validé pour cette session.' }, 403)
+      const key = `2fa-fail:${u.id}`
+      if (count(key, 15 * 60_000) >= 10) return json({ error: 'Trop d\'essais. Réessayez dans 15 minutes.' }, 429)
+      const b = await readBody(req)
+      const f = await full(req.payload, u.id)
+      const secret = f.twoFactorSecret ? decryptSecret(f.twoFactorSecret) : null
+      const step = secret ? verifyTotp(secret, String(b.code ?? '')) : null
+      if (step === null || (f.twoFactorLastStep && step <= f.twoFactorLastStep)) {
+        hit(key, 15 * 60_000)
+        await logSecurityEvent(req.payload, { type: '2fa-failed', severity: 'warning', summary: `Code refusé lors de la régénération des codes de secours pour ${u.email}`, user: u.id, email: u.email, req })
+        return json({ error: 'Code invalide ou déjà utilisé.' }, 401)
+      }
+      const recoveryCodes = newRecoveryCodes()
+      await setUser(req.payload, u.id, { twoFactorRecovery: recoveryCodes.map(hashRecovery), twoFactorLastStep: step })
+      await logSecurityEvent(req.payload, { type: '2fa-enrolled', severity: 'warning', summary: `Codes de secours régénérés par ${u.email} (anciens codes invalidés)`, user: u.id, email: u.email, req })
+      reset(key)
+      return json({ ok: true, recoveryCodes })
     },
   },
   {

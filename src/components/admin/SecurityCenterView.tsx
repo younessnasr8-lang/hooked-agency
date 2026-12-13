@@ -16,6 +16,9 @@ export async function SecurityCenterView({ initPageResult, params, searchParams 
         <p style={{ color: 'var(--theme-elevation-600)', marginTop: 0 }}>
           État de sécurité réel de Hooked OS : configuration, comptes, sessions, journal des événements, dernière analyse. Aucun indicateur estimé.
         </p>
+        <p>
+          <a href="/securite/2fa?action=codes-secours">Générer de nouveaux codes de secours pour mon compte</a> (code de l&apos;application requis ; les anciens codes sont invalidés).
+        </p>
         {isSuper ? <SecurityCenterPanel /> : <p>Réservé au super-administrateur.</p>}
       </Gutter>
     </DefaultTemplate>

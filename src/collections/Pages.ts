@@ -4,6 +4,7 @@ import { canEditContent, canManageContent, publicRead } from '../access/roles'
 import { PAGE_BLOCKS } from '../blocks'
 import { reviewField, seoGroup, slugField } from '../fields/common'
 import { revalidateAfterChange, revalidateAfterDelete } from '../lib/revalidate'
+import { knownOrigin } from '../lib/admin-host'
 
 const SITE = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'
 const previewPath = (doc: { slug?: string }, locale?: string) =>
@@ -23,7 +24,9 @@ export const Pages: CollectionConfig = {
     group: 'Contenu',
     defaultColumns: ['title', 'slug', 'pageType', 'review', '_status', 'updatedAt'],
     livePreview: {
-      url: ({ data, locale }) => `${SITE}${previewPath(data as { slug?: string }, locale?.code)}`,
+      // Aperçu servi par l'hôte où se trouve l'administration (os.… ou domaine public) : le cookie de session y est.
+      url: ({ data, locale, req }) =>
+        `${knownOrigin(req?.headers?.get('host'), SITE) ?? SITE}${previewPath(data as { slug?: string }, locale?.code)}`,
       breakpoints: [
         { label: 'Mobile', name: 'mobile', width: 390, height: 844 },
         { label: 'Tablette', name: 'tablet', width: 820, height: 1180 },

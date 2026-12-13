@@ -13,6 +13,9 @@ const safeNext = () => {
   return /^\/admin(\/[\w\-./%]*)?$/.test(n) ? n : '/admin'
 }
 
+/** Mode « nouveaux codes de secours » (?action=codes-secours) : session déjà validée + code de l'application. */
+const regenMode = () => new URLSearchParams(window.location.search).get('action') === 'codes-secours'
+
 export function TwoFactorForm() {
   const [st, setSt] = useState<Status | null>(null)
   const [setup, setSetup] = useState<{ secret: string; qr: string } | null>(null)
@@ -27,7 +30,7 @@ export function TwoFactorForm() {
       .then((r) => r.json())
       .then((s: Status) => {
         setSt(s)
-        if (s.authenticated && s.verified) window.location.replace(safeNext())
+        if (s.authenticated && s.verified && !regenMode()) window.location.replace(safeNext())
       })
       .catch(() => setSt({ authenticated: false }))
   }, [])
@@ -46,7 +49,7 @@ export function TwoFactorForm() {
     e.preventDefault()
     setBusy(true)
     setMsg('')
-    const url = recoveryMode ? '/api/security/2fa/recovery' : '/api/security/2fa/verify'
+    const url = st?.verified && regenMode() ? '/api/security/2fa/recovery-codes' : recoveryMode ? '/api/security/2fa/recovery' : '/api/security/2fa/verify'
     const r = await fetch(url, { method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ code }) })
     const j = await r.json().catch(() => ({}))
     setBusy(false)
@@ -66,17 +69,19 @@ export function TwoFactorForm() {
   if (codes)
     return (
       <div style={card}>
-        <h2 style={{ fontSize: 19, marginTop: 0 }}>Double authentification activée</h2>
+        <h2 style={{ fontSize: 19, marginTop: 0 }}>{regenMode() ? 'Nouveaux codes de secours' : 'Double authentification activée'}</h2>
         <p>Conservez ces <strong>8 codes de secours</strong> hors ligne (gestionnaire de mots de passe). Chacun ne sert qu&apos;une fois et ils ne seront plus affichés.</p>
         <pre style={{ background: '#EDE9FF', padding: 14, borderRadius: 10, fontSize: 16, lineHeight: 1.7 }}>{codes.join('\n')}</pre>
         <button style={btn} onClick={() => window.location.replace(safeNext())}>J&apos;ai enregistré mes codes — continuer</button>
       </div>
     )
 
+  const regen = Boolean(st.verified && st.enabled && regenMode())
   const needsEnrollment = !st.enabled && !setup
   return (
     <div style={card}>
       <p style={{ marginTop: 0, color: '#4A4E6A' }}>Compte : <strong>{st.email}</strong></p>
+      {regen && <p>Nouveaux codes de secours : saisissez le code actuel de votre application. Les anciens codes seront tous invalidés.</p>}
       {needsEnrollment ? (
         <>
           <p>La double authentification est obligatoire pour votre compte. Installez une application d&apos;authentification (Google Authenticator, Microsoft Authenticator, 1Password, Bitwarden…), puis :</p>
@@ -96,7 +101,7 @@ export function TwoFactorForm() {
           <input id="code" style={input} inputMode={recoveryMode ? 'text' : 'numeric'} autoComplete="one-time-code" autoFocus value={code} onChange={(e) => setCode(e.target.value)} maxLength={recoveryMode ? 11 : 6} required />
           <div style={{ display: 'flex', gap: 12, alignItems: 'center', marginTop: 16, flexWrap: 'wrap' }}>
             <button style={btn} type="submit" disabled={busy}>Valider</button>
-            {st.enabled && (
+            {st.enabled && !regen && (
               <button type="button" onClick={() => { setRecoveryMode(!recoveryMode); setCode(''); setMsg('') }} style={{ background: 'none', border: 0, color: '#333498', textDecoration: 'underline', cursor: 'pointer', fontSize: 15, minHeight: 44 }}>
                 {recoveryMode ? 'Utiliser l\'application' : 'Utiliser un code de secours'}
               </button>

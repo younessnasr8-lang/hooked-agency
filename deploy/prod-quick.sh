@@ -12,6 +12,8 @@
 #                                   aux contenus ni aux leads de production.
 #   bash prod-quick.sh rollback     revient à l'image précédente (les données ne sont pas touchées)
 #   bash prod-quick.sh status
+#   bash prod-quick.sh admin-domain        Hooked OS sur os.$DOMAIN (routeur HTTPS Traefik + certificat, sans reconstruction)
+#   bash prod-quick.sh admin-redirect on   anciennes URL /admin du domaine public → os.$DOMAIN (off pour annuler)
 #
 # Le domaine actuel (@ et www) pointe vers un autre site : rien n'est visible tant que le DNS n'est pas modifié.
 # Les enregistrements e-mail (MX, SPF, DKIM, DMARC, autodiscover) ne sont JAMAIS modifiés par ce script.
@@ -50,7 +52,11 @@ ${TLS:+      - traefik.http.routers.$P.tls.certresolver=letsencrypt
       - traefik.http.routers.$P-www.tls=true
 ${TLS:+      - traefik.http.routers.$P-www.tls.certresolver=letsencrypt
 }      - traefik.http.routers.$P-www.middlewares=$P-apex
-      - traefik.http.routers.$P-http.rule=Host(\`$DOMAIN\`) || Host(\`www.$DOMAIN\`)
+      - traefik.http.routers.$P-os.rule=Host(\`os.$DOMAIN\`)
+      - traefik.http.routers.$P-os.entrypoints=https
+      - traefik.http.routers.$P-os.tls=true
+${TLS:+      - traefik.http.routers.$P-os.tls.certresolver=letsencrypt
+}      - traefik.http.routers.$P-http.rule=Host(\`$DOMAIN\`) || Host(\`www.$DOMAIN\`) || Host(\`os.$DOMAIN\`)
       - traefik.http.routers.$P-http.entrypoints=http
       - traefik.http.routers.$P-http.middlewares=$P-https
       - traefik.http.middlewares.$P-https.redirectscheme.scheme=https
@@ -200,6 +206,26 @@ cmd_rollback() {
   for i in $(seq 1 60); do health && break; sleep 5; done; health && echo "✔ rollback effectué"
 }
 
+
+# Hooked OS sur os.$DOMAIN : routeur HTTPS (certificat Let's Encrypt) ajouté aux étiquettes Traefik, sans reconstruction.
+cmd_admin_domain() {
+  live || { echo "✘ site pas encore en ligne : le routeur os.$DOMAIN est créé par go-live"; exit 1; }
+  getent hosts "os.$DOMAIN" >/dev/null || { echo "✘ os.$DOMAIN ne résout pas (enregistrement DNS A manquant)"; exit 1; }
+  cp "$OVR" "$OVR.avant-admin-domain"
+  write_ovr yes; setenv ADMIN_HOST "os.$DOMAIN"; dc up -d --no-build app
+  for i in $(seq 1 60); do health && break; sleep 5; done
+  health || { echo "✘ application injoignable : étiquettes précédentes restaurées"; cp "$OVR.avant-admin-domain" "$OVR"; dc up -d --no-build app; exit 1; }
+  for i in $(seq 1 24); do curl -fsS -o /dev/null "https://os.$DOMAIN/login" && break; sleep 5; done
+  printf '   %s https://os.%s/login\n' "$(curl -s -o /dev/null -w '%{http_code}' "https://os.$DOMAIN/login")" "$DOMAIN"
+}
+
+# Anciennes URL /admin du domaine public → os.$DOMAIN (on | off). Redirection temporaire (307) : réversible.
+cmd_admin_redirect() {
+  case "${1:-}" in on) setenv ADMIN_REDIRECT true ;; off) setenv ADMIN_REDIRECT false ;; *) echo "usage : $0 admin-redirect on|off"; exit 1 ;; esac
+  dc up -d --no-build app
+  for i in $(seq 1 60); do health && break; sleep 5; done
+  printf '   %s https://%s/admin → %s\n' "$(curl -s -o /dev/null -w '%{http_code}' "https://$DOMAIN/admin")" "$DOMAIN" "$(curl -s -o /dev/null -w '%{redirect_url}' "https://$DOMAIN/admin")"
+}
 cmd_status() { dc ps; echo "version : $(grep -E '^APP_VERSION=' "$APP/.env.production" | cut -d= -f2) · indexable : $(grep -E '^SITE_INDEXABLE=' "$APP/.env.production" | cut -d= -f2)"; }
 
-case "${1:-}" in prepare) cmd_prepare ;; sync) cmd_sync ;; check) cmd_check ;; go-live) cmd_golive ;; update) cmd_update ;; rollback) cmd_rollback ;; status) cmd_status ;; *) sed -n 2,19p "$0" | sed 's/^# \{0,1\}//'; exit 1 ;; esac
+case "${1:-}" in prepare) cmd_prepare ;; sync) cmd_sync ;; check) cmd_check ;; go-live) cmd_golive ;; update) cmd_update ;; rollback) cmd_rollback ;; status) cmd_status ;; admin-domain) cmd_admin_domain ;; admin-redirect) cmd_admin_redirect "${2:-}" ;; *) sed -n 2,19p "$0" | sed 's/^# \{0,1\}//'; exit 1 ;; esac
