@@ -2740,7 +2740,7 @@ export interface TrackingScript {
   consentCategory?: ('necessary' | 'functional' | 'analytics' | 'marketing') | null;
   priority?: number | null;
   environments?: ('staging' | 'production')[] | null;
-  locales?: ('fr' | 'en' | 'ar')[] | null;
+  languages?: ('fr' | 'en' | 'ar')[] | null;
   pageTypes?:
     | (
         | 'home'
@@ -5093,7 +5093,7 @@ export interface TrackingScriptsSelect<T extends boolean = true> {
   consentCategory?: T;
   priority?: T;
   environments?: T;
-  locales?: T;
+  languages?: T;
   pageTypes?: T;
   pathInclude?: T;
   pathExclude?: T;
