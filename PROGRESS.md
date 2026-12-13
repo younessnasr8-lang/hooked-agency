@@ -10,7 +10,8 @@
 
 ## v0.19.1 — préparation du lancement
 - Fait : scripts de production et de retour arrière, sauvegardes externes Google Drive, supervision, avis Google, pages publicité à demande confirmée, secteurs complétés, rapport GO/NO-GO.
-- Verdict : NO-GO tant que B1–B5 du rapport ne sont pas faits (actions de la direction uniquement).
+- 13/12 (session locale) : offsite chiffré + restore-test --offsite OK (125 s), test formulaire + CRM OK sur le staging, production préparée, copiée et contrôlée (`prepare`, `sync`, `check` OK) sur le VPS, invisible tant que le DNS n’est pas modifié. Suivi : `reports/SUIVI-TACHES.md`.
+- Verdict : GO technique ; restent à la direction : récupérer les clés de chiffrement, relire le staging, DNS (2 enregistrements), « METTRE EN PRODUCTION ».
 - Restant (plusieurs semaines, après lancement) : refonte Hooked OS, CRM, méga-menu 8 catégories, agents, Observatoire, Académie, backlinks.
 
 ## v0.19.0 — lot 1 du cahier des charges global (P0)

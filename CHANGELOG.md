@@ -18,6 +18,12 @@
 - `prod-quick.sh update` (déploiement de code après lancement, retour automatique) ; `prepare` refusé et `sync` protégé une fois la production en ligne.
 - Rapport : `reports/GEO-OFFENSIF-2026-12-13.md`.
 
+## 0.19.1 (suite) — 13/12/2026 — Production préparée sur le VPS
+
+- Staging : historique shell nettoyé, sauvegardes externes chiffrées actives (`hooked-offsite`), restauration depuis Google Drive testée (125 s, comptages identiques), formulaire de devis + CRM testés (Playwright).
+- Production : `prepare`, `sync`, `check` exécutés (non indexable, CSP appliquée, 0 lead copié, 0 URL de staging, 393 URL dans les sitemaps). DNS non modifié.
+- Rapports : `reports/GO-NO-GO-2026-12-13.md` mis à jour (GO technique, enregistrements DNS exacts), `reports/SUIVI-TACHES.md`.
+
 ## 0.19.1 — 13/12/2026 — Préparation du lancement, avis Google, lot 2
 
 - Production : `deploy/prod-quick.sh` (prepare, sync « COPIER », check, go-live « METTRE EN PRODUCTION », rollback, status) ; base copiée sans leads, sessions ni journaux de sécurité ; refus de toute URL de staging.
