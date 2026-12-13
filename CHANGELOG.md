@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.22.0 (branche feature/indexation-manager, non déployée) — 13/12/2026 — Indexation Manager
+
+- Registre des URL publiques (`index-urls`) et journal (`index-submissions`), migration `indexation_manager` (ajout de tables uniquement).
+- Contrôles par URL : HTTP, canonical, hreflang, robots.txt, noindex, H1, title, description, contenu, maillage entrant, présence dans llms-full.txt.
+- IndexNow (clé servie sur `/indexnow-key.txt`, pas de soumission répétée), Search Console API (sitemap, URL Inspection dans un quota de 300/jour), Bing Webmaster (sitemap) ; API Google Indexing non utilisée.
+- Passage quotidien sur le serveur (tâche `indexationDaily`, 04:40 UTC) et contrôle rapide après publication ; simulation hors production (garde-fou : `INDEXATION_ENABLED` + `SITE_INDEXABLE` + domaine de production).
+- Hooked OS → Indexation : indicateurs, historique, soumissions, anomalies, inspection et soumission à la demande, file des demandes manuelles. Technical SEO Agent : mission et instantané `indexation.json`.
+- Documentation et autorisations : `docs/INDEXATION-MANAGER.md`.
+
 ## 0.21.1 — 13/12/2026 — Mise en production de 0.20.0 et 0.21.0
 
 - Production : `prod-quick.sh update` f2c75c4 → d402cab (sauvegarde avant mise à jour, 4 migrations au démarrage) ; `verify-release.sh` staging et production : tous les contrôles passent ; leads et CRM identiques avant/après.

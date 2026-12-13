@@ -100,6 +100,11 @@ save('ai-observations.json', (await all('ai-observations')).map((d) => pick(d, [
 // ---------- Mesures (Search Console, Bing, PageSpeed) et intégrations ----------
 save('search-performance.json', (await all('search-performance')).map((d) => pick(d, ['source', 'method', 'periodStart', 'periodEnd', 'query', 'page', 'clicks', 'impressions', 'ctr', 'position', 'country', 'device'])))
 save('performance-audits.json', (await all('performance-audits')).map((d) => pick(d, ['url', 'strategy', 'score', 'lcpMs', 'cls', 'tbtMs', 'inpMs', 'fieldLcpMs', 'passes', 'createdAt'])))
+// Indexation Manager (Technical SEO Agent) : état observé par URL + 30 derniers passages et soumissions
+save('indexation.json', {
+  urls: (await all('index-urls')).map((d) => pick(d, ['url', 'path', 'locale', 'section', 'active', 'httpStatus', 'googleStatus', 'googleCoverage', 'googleLastCrawl', 'inspectedAt', 'indexedConfirmedAt', 'indexNowAt', 'indexNowStatus', 'internalLinksIn', 'inLlms', 'techIssues', 'diagnosis', 'manualStatus', 'manualPriority', 'firstSeenAt', 'lastChangedAt'])),
+  submissions: (await all('index-submissions')).sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt))).slice(0, 60).map((d) => pick(d, ['createdAt', 'engine', 'action', 'urlCount', 'httpStatus', 'ok', 'simulated', 'message', 'summary'])),
+})
 const runs = (await all('integration-runs')).sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)))
 save('integrations.json', {
   // Seulement la présence des variables, jamais leur valeur
