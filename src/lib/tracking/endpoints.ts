@@ -36,7 +36,7 @@ const integrations: Endpoint[] = [
       if (!canEditTracking(req)) return deny()
       const existing = await req.payload.find({ collection: 'tracking-integrations' as never, limit: 100, depth: 0, overrideAccess: true, pagination: false })
       const have = new Set((existing.docs as unknown as { key: string }[]).map((d) => d.key))
-      const l = (await req.payload.findGlobal({ slug: 'site-settings', depth: 0, overrideAccess: true })) as Record<string, string | null | undefined>
+      const l = (await req.payload.findGlobal({ slug: 'site-settings', depth: 0, overrideAccess: true })) as unknown as Record<string, string | null | undefined>
       const legacy: Partial<Record<ProviderKey, string | null>> = { gtm: validId('gtm', l.gtmId), ga4: validId('ga4', l.ga4Id), 'google-ads': validId('google-ads', l.googleAdsId), meta: validId('meta', l.metaPixelId) }
       const legacyTagsActive = Object.values(legacy).some(Boolean)
       let created = 0
