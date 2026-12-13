@@ -13,6 +13,7 @@ import path from 'node:path'
 import { getPayload } from 'payload'
 import config from '../../src/payload.config'
 import { INTEGRATIONS, staticStatus } from '../../src/lib/intelligence/registry'
+import { PROVIDERS } from '../../src/lib/tracking/catalog'
 
 const OUT = path.resolve('reports/agents/data')
 const LABEL = process.env.AGENTS_DATA_LABEL || 'local-dev'
@@ -105,6 +106,23 @@ save('indexation.json', {
   urls: (await all('index-urls')).map((d) => pick(d, ['url', 'path', 'locale', 'section', 'active', 'httpStatus', 'googleStatus', 'googleCoverage', 'googleLastCrawl', 'inspectedAt', 'indexedConfirmedAt', 'indexNowAt', 'indexNowStatus', 'internalLinksIn', 'inLlms', 'techIssues', 'diagnosis', 'manualStatus', 'manualPriority', 'firstSeenAt', 'lastChangedAt'])),
   submissions: (await all('index-submissions')).sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt))).slice(0, 60).map((d) => pick(d, ['createdAt', 'engine', 'action', 'urlCount', 'httpStatus', 'ok', 'simulated', 'message', 'summary'])),
 })
+// Marketing, Tracking & Scripts (Analytics & BI, Technical SEO, CRO, Security & Developer) : configuration sans secret
+// (présence des variables seulement), scripts sans leur code, événements et journal sans donnée personnelle.
+{
+  const ints = await all('tracking-integrations')
+  const evs = await all('tracking-events')
+  const scr = await all('tracking-scripts')
+  const logs = (await all('tracking-logs')).sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)))
+  const control = await payload.findGlobal({ slug: 'tracking-control' as never, depth: 0, overrideAccess: true }).catch(() => null)
+  save('tracking.json', {
+    killSwitch: (control as Doc | null)?.killSwitch ?? false,
+    gtmCentral: (control as Doc | null)?.gtmCentral ?? true,
+    integrations: ints.map((d) => ({ ...pick(d, ['key', 'label', 'enabled', 'productionId', 'stagingId', 'loadVia', 'status', 'lastCheckAt', 'lastCheckMessage']), serverEnv: (PROVIDERS.find((p) => p.key === d.key)?.serverEnv ?? []).map((k) => ({ key: k, present: Boolean(process.env[k]) })) })),
+    events: evs.map((d) => pick(d, ['key', 'label', 'enabled', 'source', 'trigger', 'triggerValue', 'isConversion', 'countsAsLead', 'destinations'])),
+    scripts: scr.map((d) => ({ ...pick(d, ['id', 'name', 'kind', 'position', 'consentCategory', 'environments', 'locales', 'pageTypes', 'active', 'reviewStatus', 'validatedAt', 'updatedAt']), validated: Boolean(d.fingerprint && d.fingerprint === d.validatedFingerprint), codeLength: String(d.code ?? '').length })),
+    logs: logs.slice(0, 200).map((d) => pick(d, ['createdAt', 'kind', 'provider', 'eventKey', 'ok', 'simulated', 'duplicate', 'env', 'message'])),
+  })
+}
 const runs = (await all('integration-runs')).sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)))
 save('integrations.json', {
   // Seulement la présence des variables, jamais leur valeur

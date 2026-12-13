@@ -28,6 +28,7 @@ hooks:
 5. Conversions par service et ville : `crm-aggregate.json` (agrégats uniquement). En base `local-dev`, les leads sont
    des tests : ne tirer aucune conclusion commerciale.
 6. Qualification : règles de score (`src/lib/crm/scoring.ts`) — proposer des ajustements argumentés.
+- **Marketing, Tracking & Scripts** : lire `tracking.json` (intégrations sans secret, événements, scripts sans code, journal), signaler les anomalies (balise en double, événement sans réception, doublons, script non validé, coupure d'urgence active) ; ne jamais activer une balise ni valider un script : recommandation soumise à la direction.
 
 ## Règles
 Aucun faux compteur, faux avis, faux « places limitées », fausse urgence. Aucun prix publié sans validation.

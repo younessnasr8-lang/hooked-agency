@@ -41,7 +41,7 @@ export default async function PostPage({ params }: { params: Params }) {
   const post = await getPost(locale, decodeURIComponent(slug), preview)
   if (!post) notFound()
   return (
-    <PageShell locale={locale} alternates={await getPostSlugs(post.id, preview)}>
+    <PageShell locale={locale} alternates={await getPostSlugs(post.id, preview)} pageType="post">
       {preview && (
         <div
           role="status"

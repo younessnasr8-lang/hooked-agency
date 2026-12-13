@@ -1,7 +1,8 @@
 'use client'
 
 import { useActionState, useEffect, useState } from 'react'
-import { trackEvent } from '@/lib/tracking/client'
+import { newEventId, trackEvent } from '@/lib/tracking/client'
+import { readAttribution } from '@/lib/tracking/attribution'
 import {
   ArrowUpRight,
   Briefcase,
@@ -29,16 +30,6 @@ type Props = {
   title?: string
 }
 
-const UTM_KEYS = [
-  'utm_source',
-  'utm_medium',
-  'utm_campaign',
-  'utm_term',
-  'utm_content',
-  'gclid',
-  'fbclid',
-] as const
-
 export function QuoteForm({
   locale,
   t,
@@ -53,37 +44,29 @@ export function QuoteForm({
   })
   const [renderedAt, setRenderedAt] = useState('0')
   const [attr, setAttr] = useState<Record<string, string>>({})
+  const [firstTouch, setFirstTouch] = useState('')
   // Identifiant d'événement partagé navigateur / serveur (déduplication Meta Pixel ↔ Conversions API)
   const [eventId, setEventId] = useState('')
 
   useEffect(() => {
     setRenderedAt(String(Date.now()))
-    setEventId(
-      typeof crypto !== 'undefined' && 'randomUUID' in crypto
-        ? crypto.randomUUID()
-        : String(Date.now()),
-    )
-    const q = new URLSearchParams(window.location.search)
-    const out: Record<string, string> = { referrer: document.referrer.slice(0, 300) }
-    for (const k of UTM_KEYS) {
-      const v = q.get(k) || sessionStorage.getItem(k)
-      if (v) {
-        sessionStorage.setItem(k, v)
-        out[k] = v.slice(0, 300)
-      }
-    }
-    setAttr(out)
+    setEventId(newEventId())
+    // Attribution capturée par le module tracking (dernier contact de la session ; premier contact si accord mesure)
+    const { first, last } = readAttribution()
+    setAttr({ ...last, referrer: last.referrer || document.referrer.slice(0, 300), landing: last.landing || location.pathname } as Record<string, string>)
+    setFirstTouch(first ? JSON.stringify(first).slice(0, 1500) : '')
   }, [])
 
   useEffect(() => {
+    // Conversion uniquement après enregistrement réussi par le serveur (jamais sur une erreur de validation,
+    // d'anti-robot ou de réseau). Pixels : seulement s'ils sont chargés, donc après accord publicitaire.
     if (state.status !== 'success') return
-    // Conversion : événement dataLayer (GTM / GA4 / Google Ads) ; le Pixel Meta ne se déclenche
-    // que si le consentement publicitaire a été donné (vérifié dans trackEvent).
-    trackEvent('generate_lead', {
+    trackEvent('lead', {
       form_type: context.pageType === 'quote' ? 'quote' : 'form',
       page_type: context.pageType,
       event_id: eventId,
     })
+    if (context.pageType === 'quote') trackEvent('request_quote', { page_type: context.pageType, event_id: `${eventId}:quote` })
   }, [state.status, context.pageType, eventId])
 
   if (state.status === 'success') {
@@ -105,6 +88,7 @@ export function QuoteForm({
 
   return (
     <form
+      data-form={context.pageType === 'quote' ? 'quote' : 'contact'}
       action={action}
       className="rounded-[var(--radius-card)] border border-line bg-white p-6 shadow-[var(--shadow-card)] sm:p-7"
       noValidate={false}
@@ -297,6 +281,14 @@ export function QuoteForm({
       <input type="hidden" name="gclid" value={attr.gclid ?? ''} />
       <input type="hidden" name="utmContent" value={attr.utm_content ?? ''} />
       <input type="hidden" name="fbclid" value={attr.fbclid ?? ''} />
+      <input type="hidden" name="gbraid" value={attr.gbraid ?? ''} />
+      <input type="hidden" name="wbraid" value={attr.wbraid ?? ''} />
+      <input type="hidden" name="ttclid" value={attr.ttclid ?? ''} />
+      <input type="hidden" name="msclkid" value={attr.msclkid ?? ''} />
+      <input type="hidden" name="liFatId" value={attr.li_fat_id ?? ''} />
+      <input type="hidden" name="landingPage" value={attr.landing ?? ''} />
+      <input type="hidden" name="trafficSource" value={attr.source ?? ''} />
+      <input type="hidden" name="firstTouch" value={firstTouch} />
       <input type="hidden" name="eventId" value={eventId} />
 
       {(state.status === 'error' || state.status === 'rate-limited') && (

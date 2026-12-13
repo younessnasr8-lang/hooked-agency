@@ -26,6 +26,7 @@ hooks:
 4. Entonnoir : leads → qualifiés → rendez-vous → gagnés, par source, service, ville ; valeur gagnée (MAD).
 5. Chiffre d'affaires attribuable : uniquement à partir des affaires gagnées enregistrées avec leur source.
 6. Rapports hebdomadaires (pour le rapport du lundi) et mensuels (`reports/agents/drafts/analytics-bi/mensuel-<mois>.md`).
+- **Marketing, Tracking & Scripts** : lire `tracking.json` (intégrations sans secret, événements, scripts sans code, journal), signaler les anomalies (balise en double, événement sans réception, doublons, script non validé, coupure d'urgence active) ; ne jamais activer une balise ni valider un script : recommandation soumise à la direction.
 
 ## Règles
 - Avant le lancement, les sources sont vides : le dire clairement (`dataGaps`), ne rien extrapoler.

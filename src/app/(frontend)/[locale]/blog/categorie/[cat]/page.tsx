@@ -64,7 +64,7 @@ export default async function CategoryPage({ params }: { params: Params }) {
   if (!r) notFound()
   const posts = await getPostList(locale, r.current.id)
   return (
-    <PageShell locale={locale} alternates={r.alternates}>
+    <PageShell locale={locale} alternates={r.alternates} pageType="blog">
       <BlogIndex locale={locale} posts={posts} categories={r.cats} current={r.current} />
     </PageShell>
   )

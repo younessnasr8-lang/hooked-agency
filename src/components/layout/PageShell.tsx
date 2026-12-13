@@ -6,7 +6,8 @@ import { setSystemLabels } from '@/lib/navigation'
 import { ConsentManager } from '../tracking/ConsentManager'
 import { FloatingWhatsApp } from '../tracking/FloatingWhatsApp'
 import { TrackingHead } from '../tracking/TrackingHead'
-import { CONTENT_PREVIEW } from '@/lib/payload'
+import { CONTENT_PREVIEW, getPayloadClient } from '@/lib/payload'
+import { publicTracking } from '@/lib/tracking/config'
 import { Header } from './Header'
 import { Footer } from './Footer'
 
@@ -15,11 +16,14 @@ export async function PageShell({
   locale,
   alternates,
   active,
+  pageType,
   children,
 }: {
   locale: Locale
   alternates: Partial<Record<Locale, string>>
   active?: 'home' | 'services' | 'cities' | 'sectors'
+  /** Type de page pour le ciblage des scripts et les événements (consultation d'un service…). */
+  pageType?: string
   children: React.ReactNode
 }) {
   await loadSiteConfig(locale)
@@ -36,13 +40,14 @@ export async function PageShell({
   ])
   const t = getDictionary(locale)
   setSystemLabels(locale, { home: t.nav.home, quote: t.nav.quote, services: t.nav.allServices, cities: t.nav.allCities, tools: t.tools.name, academy: t.academy.name, observatory: t.observatory.name, pricing: t.pricingPage.navLabel, blog: t.blog.name })
-  const s = settings as typeof settings & Record<string, string | boolean | null | undefined>
+  // Marketing, Tracking & Scripts : configuration publique (identifiants et règles, aucun secret), cache 30 s
+  const tracking = await publicTracking(await getPayloadClient(), {
+    locale,
+    pageType: pageType ?? (active === 'home' ? 'home' : active === 'services' ? 'service' : active === 'cities' ? 'city' : active === 'sectors' ? 'sector' : 'system'),
+  })
   return (
     <>
-      <TrackingHead
-        googleSiteVerification={s.googleSiteVerification as string}
-        bingVerification={s.bingVerification as string}
-      />
+      <TrackingHead metas={tracking.metas} />
       {CONTENT_PREVIEW && (
         <div className="relative z-[60] bg-amber-300 px-4 py-1.5 text-center text-xs font-medium text-ink">
           {t.common.previewBanner}
@@ -75,13 +80,8 @@ export async function PageShell({
       />
       <FloatingWhatsApp number={settings.whatsapp} label={t.cookieBanner.whatsapp} />
       <ConsentManager
-        enabled={s.consentEnabled !== false}
-        ids={{
-          gtmId: s.gtmId as string,
-          ga4Id: s.ga4Id as string,
-          googleAdsId: s.googleAdsId as string,
-          metaPixelId: s.metaPixelId as string,
-        }}
+        enabled={tracking.consentEnabled}
+        config={tracking.config}
         t={t.cookieBanner}
         policyHref={pageLinks.cookies?.path}
       />

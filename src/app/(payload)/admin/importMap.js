@@ -45,6 +45,7 @@ import { IntelligenceNavLink as IntelligenceNavLink_af8f1e1e764358f9062ccd5c5ef4
 import { CoverageNavLink as CoverageNavLink_af8f1e1e764358f9062ccd5c5ef461f7 } from '@/components/admin/IntelligenceNavLink'
 import { GeoNavLink as GeoNavLink_af8f1e1e764358f9062ccd5c5ef461f7 } from '@/components/admin/IntelligenceNavLink'
 import { IndexationNavLink as IndexationNavLink_af8f1e1e764358f9062ccd5c5ef461f7 } from '@/components/admin/IntelligenceNavLink'
+import { TrackingNavLink as TrackingNavLink_af8f1e1e764358f9062ccd5c5ef461f7 } from '@/components/admin/IntelligenceNavLink'
 import { SeoToolsNavLink as SeoToolsNavLink_af8f1e1e764358f9062ccd5c5ef461f7 } from '@/components/admin/IntelligenceNavLink'
 import { SeoBulkNavLink as SeoBulkNavLink_af8f1e1e764358f9062ccd5c5ef461f7 } from '@/components/admin/IntelligenceNavLink'
 import { TranslationsNavLink as TranslationsNavLink_af8f1e1e764358f9062ccd5c5ef461f7 } from '@/components/admin/IntelligenceNavLink'
@@ -59,6 +60,7 @@ import { SecurityCenterView as SecurityCenterView_dac54ba0b572260fedbad2aac5c2eb
 import { CoverageView as CoverageView_0cfd09068bc845a7ec86d28193c27632 } from '@/components/admin/CoverageView'
 import { GeoMonitoringView as GeoMonitoringView_4e25524b2bf79aedfd7cf3652f8933c0 } from '@/components/admin/GeoMonitoringView'
 import { IndexationView as IndexationView_1c13f431baecfc37ecc4b051ba018f2b } from '@/components/admin/IndexationView'
+import { TrackingView as TrackingView_611e098375f2909569eb54b18856d9cc } from '@/components/admin/TrackingView'
 import { CollectionCards as CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1 } from '@payloadcms/next/rsc'
 
 /** @type import('payload').ImportMap */
@@ -110,6 +112,7 @@ export const importMap = {
   "@/components/admin/IntelligenceNavLink#CoverageNavLink": CoverageNavLink_af8f1e1e764358f9062ccd5c5ef461f7,
   "@/components/admin/IntelligenceNavLink#GeoNavLink": GeoNavLink_af8f1e1e764358f9062ccd5c5ef461f7,
   "@/components/admin/IntelligenceNavLink#IndexationNavLink": IndexationNavLink_af8f1e1e764358f9062ccd5c5ef461f7,
+  "@/components/admin/IntelligenceNavLink#TrackingNavLink": TrackingNavLink_af8f1e1e764358f9062ccd5c5ef461f7,
   "@/components/admin/IntelligenceNavLink#SeoToolsNavLink": SeoToolsNavLink_af8f1e1e764358f9062ccd5c5ef461f7,
   "@/components/admin/IntelligenceNavLink#SeoBulkNavLink": SeoBulkNavLink_af8f1e1e764358f9062ccd5c5ef461f7,
   "@/components/admin/IntelligenceNavLink#TranslationsNavLink": TranslationsNavLink_af8f1e1e764358f9062ccd5c5ef461f7,
@@ -124,5 +127,6 @@ export const importMap = {
   "@/components/admin/CoverageView#CoverageView": CoverageView_0cfd09068bc845a7ec86d28193c27632,
   "@/components/admin/GeoMonitoringView#GeoMonitoringView": GeoMonitoringView_4e25524b2bf79aedfd7cf3652f8933c0,
   "@/components/admin/IndexationView#IndexationView": IndexationView_1c13f431baecfc37ecc4b051ba018f2b,
+  "@/components/admin/TrackingView#TrackingView": TrackingView_611e098375f2909569eb54b18856d9cc,
   "@payloadcms/next/rsc#CollectionCards": CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1
 }

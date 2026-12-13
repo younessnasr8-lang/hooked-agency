@@ -292,6 +292,7 @@ export default async function SlugPage({ params }: { params: Params }) {
         locale={locale}
         alternates={alternatesForSystem(sys)}
         active={sys === 'cities' ? 'cities' : sys === 'services' ? 'services' : undefined}
+        pageType={sys === 'quote' ? 'quote' : sys === 'tools' ? 'tools' : 'system'}
       >
         {sys === 'quote' && <QuoteTemplate locale={locale} />}
         {sys === 'services' && <ServicesIndexTemplate locale={locale} />}
@@ -320,6 +321,7 @@ export default async function SlugPage({ params }: { params: Params }) {
         locale={locale}
         alternates={alternatesFromSlugs(await getAllSlugs('cities', r.doc.id, preview))}
         active="cities"
+        pageType="city"
       >
         {preview && (
           <div
@@ -342,6 +344,7 @@ export default async function SlugPage({ params }: { params: Params }) {
         locale={locale}
         alternates={alternatesFromSlugs(await getAllSlugs('services', r.doc.id, preview))}
         active="services"
+        pageType="service"
       >
         {preview && (
           <div
@@ -364,6 +367,7 @@ export default async function SlugPage({ params }: { params: Params }) {
         locale={locale}
         alternates={alternatesFromSlugs(await getAllSlugs('sectors', r.doc.id, preview))}
         active="sectors"
+        pageType="sector"
       >
         {preview && (
           <div
@@ -386,6 +390,7 @@ export default async function SlugPage({ params }: { params: Params }) {
       <PageShell
         locale={locale}
         alternates={alternatesFromSlugs(await getAllSlugs('pages', p.id, preview))}
+        pageType="page"
       >
         {preview && (
           <>
@@ -414,6 +419,7 @@ export default async function SlugPage({ params }: { params: Params }) {
       locale={locale}
       alternates={alternatesFromSlugs(await getAllSlugs('local-services', l.id, preview))}
       active="services"
+      pageType="local-service"
     >
       {preview && (
         <div

@@ -28,6 +28,7 @@ hooks:
 5. Bugs et non-régression : `npm run typecheck`, tests unitaires, `npm run test:e2e`.
 6. Déploiement continu : workflows `.github/workflows/` (actions épinglées, permissions minimales).
 7. Agents : maintenir `.claude/hooks/agent-guard.mjs` et `.claude/settings.json` ; tester les nouveaux contournements.
+- **Marketing, Tracking & Scripts** : lire `tracking.json` (intégrations sans secret, événements, scripts sans code, journal), signaler les anomalies (balise en double, événement sans réception, doublons, script non validé, coupure d'urgence active) ; ne jamais activer une balise ni valider un script : recommandation soumise à la direction.
 
 ## Règles de travail sur le code
 - Travailler sur une branche dédiée ; **commits locaux uniquement**, jamais de push, de merge ni de déploiement

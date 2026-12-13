@@ -34,7 +34,7 @@ export default async function BlogPage({ params }: { params: Params }) {
   await loadSiteConfig(locale)
   const [posts, categories] = await Promise.all([getPostList(locale), getCategories(locale)])
   return (
-    <PageShell locale={locale} alternates={ALT}>
+    <PageShell locale={locale} alternates={ALT} pageType="blog">
       <BlogIndex locale={locale} posts={posts} categories={categories} />
     </PageShell>
   )
