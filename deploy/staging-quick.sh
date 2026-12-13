@@ -207,6 +207,9 @@ Sur votre PC Windows, dans une NOUVELLE fenêtre PowerShell :
 Revenez ici et collez-le. Il ne s'affiche pas et n'est jamais envoyé ailleurs que dans la configuration du serveur.
 TXT
   local TOKEN P1 P2
+  if rclone listremotes 2>/dev/null | grep -q '^hooked-raw:' && rclone lsd hooked-raw: >/dev/null 2>&1; then
+    echo "✔ Google Drive déjà autorisé sur ce serveur : pas de nouveau jeton à coller."
+  else
   # Collage tolérant : lignes vides, retours à la ligne ajoutés par le terminal, espaces ; lu jusqu'à la « } » finale
   TOKEN=""; printf "Jeton Google Drive (collez puis Entrée) : "
   while IFS= read -rs line; do TOKEN+="$line"; case "$TOKEN" in *'"expires_in"'*\}*|*'"expiry"'*\}) break;; esac; done; echo
@@ -215,11 +218,12 @@ TXT
   rclone config delete hooked-raw >/dev/null 2>&1 || true
   rclone config create hooked-raw drive scope drive.file token "$TOKEN" --non-interactive >/dev/null
   unset TOKEN
+  fi
   rclone mkdir hooked-raw:hooked-backups
   if ! rclone listremotes | grep -q '^hooked-offsite:'; then
     P1=$(openssl rand -base64 30 | tr -d '\n/+=' | cut -c1-32)
     P2=$(openssl rand -base64 30 | tr -d '\n/+=' | cut -c1-32)
-    rclone config create hooked-offsite crypt remote hooked-raw:hooked-backups password "$(rclone obscure "$P1")" password2 "$(rclone obscure "$P2")" --non-interactive >/dev/null
+    rclone config create hooked-offsite crypt remote hooked-raw:hooked-backups "password=$P1" "password2=$P2" --obscure --non-interactive >/dev/null
     echo
     echo "┌──────────────────────────────────────────────────────────────────────┐"
     echo "│ CLÉS DE CHIFFREMENT DES SAUVEGARDES — affichées UNE SEULE FOIS         │"
