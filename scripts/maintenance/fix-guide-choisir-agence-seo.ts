@@ -3,7 +3,7 @@
  * publié « Accompagnement marketing digital 360° » (id 116) et déclare les services liés Agence SEO (103)
  * et Agence GEO (109), pour que le moteur de maillage lie ces services au guide. Simulation sauf APPLY=1.
  */
-import { getPayload } from 'payload'
+import { getPayload, type Where } from 'payload'
 import config from '../../src/payload.config'
 import { rebuildLinks } from '../../src/lib/linking'
 
@@ -65,7 +65,7 @@ if (APPLY && process.env.FULL_REBUILD === "1") {
   let created = 0
   for (const sid of RELATED)
     for (const locale of ["fr", "en", "ar"] as const) {
-      const where = { and: [{ sourceKey: { equals: `services:${sid}` } }, { targetKey: { equals: `pages:${PAGE}` } }, { language: { equals: locale } }] }
+      const where: Where = { and: [{ sourceKey: { equals: `services:${sid}` } }, { targetKey: { equals: `pages:${PAGE}` } }, { language: { equals: locale } }] }
       if ((await payload.count({ collection: "internal-links", where, overrideAccess: true })).totalDocs) continue
       const s = (await payload.findByID({ collection: "services", id: sid, locale, depth: 0, overrideAccess: true, select: { title: true } as never })) as { title?: string }
       const p = (await payload.findByID({ collection: "pages", id: PAGE, locale, depth: 0, overrideAccess: true, select: { title: true } as never })) as { title?: string }
