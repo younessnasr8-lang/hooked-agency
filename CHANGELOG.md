@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.25.0 — 14/12/2026 — Audit du maillage interne (phase 1) et liens vers des pages non publiées (staging)
+
+- **Audit réel de la production.** 459 URL, 18 122 liens contextuels, 68 497 liens de gabarit, profondeur de clic,
+  orphelines, liens vers 404 ou noindex. Rapport : `reports/AUDIT-MAILLAGE-2026-12-14.md` ; données :
+  `reports/audit/crawl-prod-2026-12-14.json`.
+- **Crawl d'audit enrichi** (`scripts/crawl-audit.mjs`) : profondeur depuis l'accueil de chaque langue, liens
+  entrants (tous et contextuels), liens vers redirections, erreurs ou noindex, liens contextuels entre langues,
+  section de sitemap.
+- **Correctif (staging, en attente d'accord de production).** Les liens vers l'Observatory (404 en production), vers
+  l'Academy (noindex sous 3 guides) et vers Insights (aucun article publié) ne sont rendus que si la destination est
+  publiée et indexable : en-tête, pied de page, accueil et bloc écosystème. 1 371 liens concernés en production.
+
 ## 0.24.0 — 13/12/2026 — Hooked OS sur os.hookeddigitalagency.com + correctif 2FA de production
 
 ### Correctif critique : code 2FA refusé en production

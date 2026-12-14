@@ -1,4 +1,14 @@
-# Progression — 13 décembre 2026
+# Progression — 14 décembre 2026
+
+## 14/12 — audit du maillage interne (phase 1)
+- **Crawl réel de la production.** 453 pages, 0 page à plus de 2 clics, 0 orpheline, 0 erreur hreflang.
+- **Défauts relevés.**
+  - 453 liens vers l'Observatory (404).
+  - 2 052 liens vers Insights et l'Academy (noindex).
+  - 1 guide inatteignable depuis l'accueil, avec un lien vers un article non publié.
+- Rapport : `reports/AUDIT-MAILLAGE-2026-12-14.md`.
+- Le correctif des liens vers les hubs non publiés est validé sur le staging ; production sur accord.
+- **À arbitrer.** Liste des 77 familles (37 ou 43 au menu), villes Mohammedia et Fès, publication des 27 articles.
 
 ## 13/12 soir — mise en production v0.22 + v0.23 + v0.24, Hooked OS sur os.hookeddigitalagency.com
 - **2FA de production réparée (21:35).**
