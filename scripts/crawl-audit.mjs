@@ -20,9 +20,11 @@ async function sitemapPaths() {
   const idx = await (await get(`${BASE}/sitemap.xml`, 'follow')).text()
   const maps = [...idx.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1])
   const out = []
+  globalThis.SECTION = new Map()
   for (const m of maps) {
     const xml = await (await get(m.replace(/^https?:\/\/[^/]+/, BASE), 'follow')).text()
-    for (const u of xml.matchAll(/<loc>([^<]+)<\/loc>/g)) out.push(norm(new URL(u[1]).pathname))
+    const sec = (m.match(/sitemaps\/([a-z-]+)\.xml/) || [])[1] || "autre"
+    for (const u of xml.matchAll(/<loc>([^<]+)<\/loc>/g)) { const p = norm(new URL(u[1]).pathname); out.push(p); SECTION.set(p, sec) }
   }
   return out
 }
@@ -69,6 +71,7 @@ while (queue.length) {
   page.hreflang = [...html.matchAll(/<link rel="alternate" hrefLang="([^"]+)" href="([^"]+)"/gi)].map((m) => [m[1], norm(new URL(m[2]).pathname)])
   page.contextual = []
   page.template = 0
+  page.out = []
   const ctxSet = new Set(linksIn(mainNoNav).map((l) => l.href))
   // liens dans le texte : à l'intérieur d'un paragraphe (<p>) du contenu principal
   page.inText = []
@@ -80,6 +83,7 @@ while (queue.length) {
   for (const l of linksIn(html)) {
     const t = toInternal(l.href)
     if (!t || SKIP.test(t)) continue
+    page.out.push({ to: t, kind: ctxSet.has(l.href) ? "contextual" : "template", anchor: l.anchor.slice(0, 80) })
     if (ctxSet.has(l.href)) page.contextual.push({ to: t, anchor: l.anchor.slice(0, 80) })
     else page.template++
     if (!pages.has(t)) queue.push(t)
@@ -126,5 +130,62 @@ const summary = {
   brokenContextual: broken,
   hreflangIssues,
 }
-console.error(JSON.stringify({ ...summary, orphansContextual: summary.orphansContextual.length, weakInbound: summary.weakInbound.length, notInSitemap: summary.notInSitemap.length, duplicateTitles: summary.duplicateTitles.length, hreflangIssues: hreflangIssues.length, brokenContextual: broken.length }, null, 1))
-console.log(JSON.stringify({ summary, pages: Object.fromEntries(pages), inbound: Object.fromEntries([...inbound].map(([k, v]) => [k, [...v]])) }))
+
+// ---------- Graphe complet (audit du maillage) ----------
+const sectionOf = (p) => SECTION.get(p) ?? (/^\/(fr|en|ar)$/.test(p) ? 'accueil' : 'hors-sitemap')
+const langOf = (p) => (p.match(/^\/(fr|en|ar)(\/|$)/) || [])[1]
+// Profondeur de clic depuis l'accueil de chaque langue (tous liens HTML, gabarit compris)
+const depth = new Map()
+for (const root of ['/fr', '/en', '/ar']) {
+  const q = [[root, 0]]
+  while (q.length) {
+    const [p, d] = q.shift()
+    if (depth.has(p) && depth.get(p) <= d) continue
+    depth.set(p, d)
+    for (const l of pages.get(p)?.out ?? []) if (pages.get(l.to)?.status === 200 && (!depth.has(l.to) || depth.get(l.to) > d + 1)) q.push([l.to, d + 1])
+  }
+}
+const inboundAll = new Map()
+for (const [p, d] of pages) for (const l of d.out ?? []) if (l.to !== p) (inboundAll.get(l.to) ?? inboundAll.set(l.to, new Set()).get(l.to)).add(p)
+const linkIssues = { toRedirect: [], toError: [], toNoindex: [], crossLanguage: [] }
+for (const [p, d] of ok)
+  for (const l of d.out) {
+    const t = pages.get(l.to)
+    if (!t) continue
+    if (t.status >= 300 && t.status < 400) linkIssues.toRedirect.push({ from: p, to: l.to, kind: l.kind, location: t.location, anchor: l.anchor })
+    else if (t.status !== 200) linkIssues.toError.push({ from: p, to: l.to, kind: l.kind, status: t.status, anchor: l.anchor })
+    else if (t.robots?.includes('noindex')) linkIssues.toNoindex.push({ from: p, to: l.to, kind: l.kind })
+    if (l.kind === 'contextual' && langOf(p) && langOf(l.to) && langOf(p) !== langOf(l.to)) linkIssues.crossLanguage.push({ from: p, to: l.to, anchor: l.anchor })
+  }
+const graph = ok.map(([p, d]) => ({
+  path: p,
+  lang: langOf(p),
+  section: sectionOf(p),
+  inSitemap: inSitemap.has(p),
+  indexable: !d.robots?.includes('noindex'),
+  depth: depth.get(p) ?? null,
+  inboundAll: inboundAll.get(p)?.size ?? 0,
+  inboundContextual: inbound.get(p)?.size ?? 0,
+  outContextual: new Set(d.contextual.map((l) => l.to)).size,
+  outInText: d.inText.length,
+  outTemplate: d.template,
+  title: d.title,
+}))
+const dedupe = (a) => [...new Map(a.map((x) => [`${x.from}|${x.to}`, x])).values()]
+summary.graph = {
+  depthDistribution: graph.reduce((a, g) => ((a[g.depth ?? 'inatteignable'] = (a[g.depth ?? 'inatteignable'] ?? 0) + 1), a), {}),
+  unreachableFromHome: graph.filter((g) => g.depth === null).map((g) => g.path),
+  deeperThan3: graph.filter((g) => (g.depth ?? 0) > 3).map((g) => [g.path, g.depth]),
+  trueOrphans: graph.filter((g) => !/^\/(fr|en|ar)$/.test(g.path) && g.inboundAll === 0).map((g) => g.path),
+  bySection: Object.fromEntries([...new Set(graph.map((g) => g.section))].map((s) => {
+    const gs = graph.filter((g) => g.section === s)
+    const avg = (k) => Math.round((gs.reduce((n, g) => n + g[k], 0) / gs.length) * 10) / 10
+    return [s, { pages: gs.length, avgInboundContextual: avg('inboundContextual'), avgOutContextual: avg('outContextual'), avgOutInText: avg('outInText'), noContextualInbound: gs.filter((g) => !g.inboundContextual).length, maxDepth: Math.max(...gs.map((g) => g.depth ?? 99)) }]
+  })),
+  linksToRedirects: dedupe(linkIssues.toRedirect),
+  linksToErrors: dedupe(linkIssues.toError),
+  linksToNoindex: dedupe(linkIssues.toNoindex),
+  crossLanguageContextual: dedupe(linkIssues.crossLanguage),
+}
+console.error(JSON.stringify({ ...summary, orphansContextual: summary.orphansContextual.length, weakInbound: summary.weakInbound.length, notInSitemap: summary.notInSitemap.length, duplicateTitles: summary.duplicateTitles.length, hreflangIssues: hreflangIssues.length, brokenContextual: broken.length, graph: { ...summary.graph, unreachableFromHome: summary.graph.unreachableFromHome.length, deeperThan3: summary.graph.deeperThan3.length, trueOrphans: summary.graph.trueOrphans.length, linksToRedirects: summary.graph.linksToRedirects.length, linksToErrors: summary.graph.linksToErrors.length, linksToNoindex: summary.graph.linksToNoindex.length, crossLanguageContextual: summary.graph.crossLanguageContextual.length } }, null, 1))
+console.log(JSON.stringify({ summary, graph, pages: Object.fromEntries(pages), inbound: Object.fromEntries([...inbound].map(([k, v]) => [k, [...v]])) }))
