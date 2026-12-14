@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.25.1 — 14/12/2026 — Outils toujours liés depuis l'accueil (staging, en attente d'accord de production)
+## 0.25.1 — 14/12/2026 — Outils toujours liés depuis l'accueil (en production) et graphe de maillage recalculé
 
 - **Régression de 0.25.0 corrigée.** Quand aucune ressource (Academy, Observatory, Insights) n'est publiée,
   la section « écosystème » de l'accueil était masquée en entier, bloc des outils compris :
@@ -12,7 +12,28 @@
   des données absents.
 - **Tests E2E adaptés à l'environnement** (`home.spec`, `hubs.spec`). En production, ils vérifient l'absence de
   lien vers l'Observatory (404) et l'Academy (noindex) ; en staging (`CONTENT_PREVIEW`), leur présence.
-
+- **Mise en production de `a476971` (19:39 UTC).**
+  - Production précédente : `a1a64f8`, ancêtre de `a476971` ; aucune migration.
+  - Sauvegarde complète, puis archives des volumes media et proofs.
+  - Données identiques (19 tables) ; `verify-release` passe.
+  - Tests publics : 71 réussis sur desktop, 39 sur mobile, aucun échec (test Observatory ignoré en production).
+  - 0 lead créé.
+  - Bloc des outils présent sur l'accueil FR, EN et AR : lien vers le hub et 8 outils.
+- **Graphe de maillage de production recalculé (23:04 UTC), avec contrôle complet** (`scripts/maintenance/graph-diff.ts`).
+  - Répétition sur une copie jetable, puis application : 636 liens ajoutés, 12 retirés (2 718 → 3 342). Différences
+    identiques ligne à ligne entre la répétition et la production.
+  - Contrôles :
+    - les 636 URL source et cible répondent 200 et sont indexables dans le crawl de production ;
+    - 0 cible non publiée, désactivée ou noindex ; 0 doublon ; 0 lien vers soi-même ; 0 incohérence de langue ;
+    - relations ville et service vérifiées pour les règles `same-city`, `same-service` et `child` ;
+    - 0 nouvelle orpheline ; aucun lien manuel ou désactivé en production (rien à préserver, rien modifié).
+  - Les 12 retraits suivent les « services recommandés » des secteurs 63, 64 et 66, modifiés le 13/12.
+  - Seule la table `internal_links` a changé : dates de modification des contenus antérieures à l'opération, aucune
+    nouvelle version de page.
+  - Sauvegarde : `internal-links-avant-recalcul-20261214-2304.dump`.
+  - Rapport complet : `reports/audit/graph-diff-prod-2026-12-14.csv`.
+- **Dossiers de relecture des 2 articles commerciaux** : `reports/editorial/article-1.md` et `article-2.md`
+  (FR, EN, AR). Ils restent en brouillon.
 ## 0.25.0 — 14/12/2026 — Audit du maillage interne (phase 1) et liens vers des pages non publiées (en production)
 
 - **Mise en production de `a1a64f8`.**

@@ -122,3 +122,41 @@ Données : `reports/audit/crawl-prod-apres-2026-12-14.json`.
   - retraits : liens secteur ↔ service des secteurs 63, 64 et 66 (modifiés à 08:29).
 
   Elle se déclenchera à la prochaine publication depuis Hooked OS. Accord requis pour la lancer volontairement.
+
+## 8. Après 0.25.1 et recalcul du graphe (crawl final de 23:10 UTC)
+
+Données : `reports/audit/crawl-prod-final-2026-12-14.json` ; différences du graphe :
+`reports/audit/graph-diff-prod-2026-12-14.csv`.
+
+| Indicateur | Après 0.25.0 | Final |
+|---|---|---|
+| Pages explorées (toutes en 200) | 393 | 393 |
+| Liens contextuels | 17 944 | **18 417** |
+| Pages à 1 clic de l'accueil | 228 | **243** |
+| Pages à 2 clics | 162 | 147 |
+| Pages sans lien contextuel entrant | 12 | **9** (mentions légales, expertises, notre agence) |
+| Pages indexables < 3 liens contextuels | 53 | 55 (hubs Outils passés de 0 à 1 lien ; secteur tourisme sorti) |
+| Liens vers une 404, une page noindex ou une redirection ; liens cassés ; pages inatteignables | 0 | 0 |
+| Orphelines, hreflang, H1, canonical, titres en double, liens inter-langues | 0 | 0 |
+
+**Graphe.** +636 liens, −12 liens.
+
+| Règle | Ajouts |
+|---|---|
+| Secteurs frères (`sibling-city`) | 260 |
+| Déclinaisons (`child`) | 115 |
+| Services associés (`related-service`) | 111 |
+| Même ville | 72 |
+| Confiance | 21 |
+| Conversion | 21 |
+| Même service | 18 |
+| Parent | 9 |
+| Hub ville | 9 |
+
+Les retraits (9 « service associé » et 3 « déclinaison ») suivent les services recommandés des secteurs 63, 64 et 66.
+
+**Points restant faibles.**
+- Hubs Villes, Outils et Tarifs, et 15 pages tarifs : 1 ou 2 liens contextuels.
+- « Expertises » et « Notre agence » : aucun lien contextuel.
+
+Ce sont les premières cibles de la phase 2.

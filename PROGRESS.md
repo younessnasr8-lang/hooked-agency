@@ -1,5 +1,24 @@
 # Progression — 14 décembre 2026
 
+## 14/12 nuit — 0.25.1 en production (a476971), graphe de maillage recalculé
+- **Mise en production de `a476971`.**
+  - Ancêtre vérifié (`a1a64f8`), sauvegarde complète, données identiques ; `verify-release` passe.
+  - Tests publics : 71 sur desktop et 39 sur mobile, aucun échec ; 0 lead créé.
+  - Outils de nouveau liés depuis l'accueil FR, EN et AR.
+- **Graphe recalculé.** +636 / −12 liens (2 718 → 3 342).
+  - Répété et validé sur une copie, puis appliqué, avec des différences identiques.
+  - 0 problème : URL valides et indexables, langues cohérentes, 0 doublon, 0 nouvelle orpheline.
+  - Seule `internal_links` a changé.
+  - Sauvegarde `internal-links-avant-recalcul-20261214-2304.dump`.
+- **Crawl final.**
+  - 393 pages, 0 lien vers une 404 ou une page noindex, 0 lien cassé, 0 page inatteignable, profondeur ≤ 2.
+  - Liens contextuels : 17 944 → 18 417 ; pages à 1 clic : 228 → 243.
+- **Articles.**
+  - Correction : les 27 brouillons sont rédigés en FR, EN et AR dans leur dernière version. Seule la table
+    principale contenait les plans d'origine.
+  - Dossiers de relecture préparés pour les 2 articles commerciaux. Rien n'est publié.
+- **En attente.** Plan maître client en 37 sections avant la phase 2.
+
 ## 14/12 soir — production a1a64f8 (maillage), guide corrigé, architecture validée
 - **Mise en production de `a1a64f8`.**
   - Production `2e85395` → `a1a64f8` : ancêtre vérifié, aucune migration, sauvegarde complète.

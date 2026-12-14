@@ -1,0 +1,31 @@
+{
+ "mode": "apply",
+ "result": {
+  "created": 636,
+  "updated": 0,
+  "removed": 12
+ },
+ "before": 2718,
+ "after": 3342,
+ "added": 636,
+ "removed": 12,
+ "changed": 0,
+ "counts": {
+  "ajout:sibling-city": 260,
+  "ajout:institutional": 21,
+  "ajout:conversion": 21,
+  "ajout:child": 115,
+  "ajout:related-service": 111,
+  "ajout:same-city": 72,
+  "ajout:same-service": 18,
+  "ajout:city-hub": 9,
+  "ajout:parent": 9,
+  "retrait:related-service": 9,
+  "retrait:child": 3
+ },
+ "manualOrDisabledBefore": 0,
+ "manualOrDisabledPreserved": true,
+ "duplicates": 0,
+ "newOrphansInGraph": [],
+ "problems": []
+}
