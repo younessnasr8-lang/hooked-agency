@@ -7,6 +7,7 @@
     sans réenrôlement.
   - Les anciens codes de secours sont inutilisables : en générer de nouveaux via Security Center →
     « Générer de nouveaux codes de secours ».
+- **14/12 14:17 — production en 2e85395** (v0.22 + v0.23 + v0.24), données identiques, verify-release OK.
 - **Sous-domaine Hooked OS.**
   - Code (routage par hôte, CSRF, aperçu, noindex, Traefik) validé en staging, avec un E2E réel : mot de passe + 2FA,
     modules, API, isolation, en desktop et en mobile.
