@@ -32,8 +32,22 @@ const CSP = [
   'report-uri /api/security/csp-report',
 ].join('; ')
 // Hooked OS (/admin) : aucun domaine de balise marketing autorisé (aucun script de tracking sur les pages privées)
-const ADMIN_CSP = CSP.replace(`script-src 'self' 'unsafe-inline' ${TAG_HOSTS}`, "script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://challenges.cloudflare.com")
-  .replace(`connect-src 'self' ${TAG_HOSTS}`, "connect-src 'self' https://cdn.jsdelivr.net")
+const ADMIN_CSP = [
+  "default-src 'self'",
+  "script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://challenges.cloudflare.com",
+  "style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net",
+  "img-src 'self' data: blob:",
+  "font-src 'self' data: https://cdn.jsdelivr.net",
+  "connect-src 'self' https://cdn.jsdelivr.net",
+  // 'self' : aperçu en direct du Page Builder (iframe sur le même hôte)
+  "frame-src 'self' https://challenges.cloudflare.com",
+  "worker-src 'self' blob:",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "frame-ancestors 'self'",
+  'report-uri /api/security/csp-report',
+].join('; ')
 const CSP_KEY = process.env.CSP_ENFORCE === 'true' ? 'Content-Security-Policy' : 'Content-Security-Policy-Report-Only'
 const https = (process.env.NEXT_PUBLIC_SITE_URL || '').startsWith('https://')
 
