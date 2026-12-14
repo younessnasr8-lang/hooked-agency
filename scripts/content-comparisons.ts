@@ -142,7 +142,7 @@ export const COMPARISONS: ComparisonDef[] = [
           },
           {
             h: 'Agence spécialisée ou agence 360° ?',
-            md: `Une agence spécialisée en SEO peut aller très loin techniquement. Une agence qui couvre aussi la publicité, le contenu et le site coordonne mieux l’ensemble, utile si votre site doit être refait ou si vous combinez SEO et Google Ads. L’essentiel est que l’équipe SEO soit réellement compétente et que la méthode soit claire. Pour une vue d’ensemble, lisez aussi [notre guide pour choisir une agence marketing digital](/fr/blog/comment-choisir-agence-marketing-digital-maroc).`,
+            md: `Une agence spécialisée en SEO peut aller très loin techniquement. Une agence qui couvre aussi la publicité, le contenu et le site coordonne mieux l’ensemble, utile si votre site doit être refait ou si vous combinez SEO et Google Ads. L’essentiel est que l’équipe SEO soit réellement compétente et que la méthode soit claire. Pour une vue d’ensemble, voyez aussi [notre accompagnement marketing digital 360°](/fr/accompagnement-marketing-360).`,
           },
         ],
         faqs: [
@@ -224,7 +224,7 @@ export const COMPARISONS: ComparisonDef[] = [
           },
           {
             h: 'Specialist or full-service agency?',
-            md: `A specialist SEO agency can go very deep technically. An agency that also covers ads, content and the website coordinates everything better — useful if your site needs rebuilding or you combine SEO and Google Ads. What matters is a genuinely skilled SEO team and a clear method. For the bigger picture, also read [our guide to choosing a digital marketing agency](/en/blog/how-to-choose-digital-marketing-agency-morocco).`,
+            md: `A specialist SEO agency can go very deep technically. An agency that also covers ads, content and the website coordinates everything better — useful if your site needs rebuilding or you combine SEO and Google Ads. What matters is a genuinely skilled SEO team and a clear method. For the bigger picture, see also [our full-service digital marketing support](/en/full-service-digital-marketing).`,
           },
         ],
         faqs: [
@@ -306,7 +306,7 @@ export const COMPARISONS: ComparisonDef[] = [
           },
           {
             h: 'وكالة متخصصة أم وكالة شاملة؟',
-            md: `يمكن للوكالة المتخصصة في السيو أن تتعمق تقنيا، بينما تنسق الوكالة التي تغطي أيضا الإعلانات والمحتوى والموقع بين كل العناصر، وهذا مفيد إذا كان موقعك يحتاج إلى إعادة بناء أو إذا كنت تجمع بين SEO وإعلانات Google. الأهم أن يكون فريق السيو كفؤا فعلا وأن تكون المنهجية واضحة. وللصورة الكاملة، اقرأ أيضا [دليلنا لاختيار وكالة تسويق رقمي](/ar/blog/كيف-تختار-وكالة-تسويق-رقمي-في-المغرب).`,
+            md: `يمكن للوكالة المتخصصة في السيو أن تتعمق تقنيا، بينما تنسق الوكالة التي تغطي أيضا الإعلانات والمحتوى والموقع بين كل العناصر، وهذا مفيد إذا كان موقعك يحتاج إلى إعادة بناء أو إذا كنت تجمع بين SEO وإعلانات Google. الأهم أن يكون فريق السيو كفؤا فعلا وأن تكون المنهجية واضحة. وللصورة الكاملة، اطلع أيضا على [مرافقتنا التسويقية الشاملة](/ar/مرافقة-تسويقية-شاملة).`,
           },
         ],
         faqs: [

@@ -247,13 +247,13 @@ export function HomeEcosystem({
     ...(visible.observatory ? [{ href: systemPath(locale, 'observatory'), title: observatoryName, text: c.observatoryText, icon: 'bar-chart' }] : []),
     ...(visible.blog ? [{ href: `/${locale}/blog`, title: insightsName, text: c.insightsText, icon: 'search' }] : []),
   ]
-  if (!cards.length) return null
   return (
     <section className="bg-soft py-16" aria-labelledby="home-eco">
       <div className="container-x">
-        <SectionHeading id="home-eco" eyebrow={c.eyebrow} titleA={c.title} />
-        <p className="mx-auto mt-3 max-w-2xl text-center text-muted">{c.text}</p>
-        <div className="mt-10 grid gap-6 lg:grid-cols-[1.3fr_1fr]">
+        <SectionHeading id="home-eco" eyebrow={c.eyebrow} titleA={cards.length ? c.title : c.titleToolsOnly} />
+        <p className="mx-auto mt-3 max-w-2xl text-center text-muted">{cards.length ? c.text : c.textToolsOnly}</p>
+        {/* Les outils sont publiés et indexables : toujours liés. Les ressources, seulement si publiées. */}
+        <div className={`mt-10 grid gap-6 ${cards.length ? "lg:grid-cols-[1.3fr_1fr]" : ""}`}>
           <div className="card p-6">
             <h3 className="text-xl font-bold text-ink">
               <Link href={systemPath(locale, 'tools')} className="hover:text-violet">
@@ -278,6 +278,7 @@ export function HomeEcosystem({
               })}
             </ul>
           </div>
+          {cards.length > 0 && (
           <div className="grid gap-4">
             {cards.map((x) => (
               <Link key={x.href} href={x.href} className="card card-hover flex gap-4 p-5">
@@ -289,6 +290,7 @@ export function HomeEcosystem({
               </Link>
             ))}
           </div>
+          )}
         </div>
       </div>
     </section>

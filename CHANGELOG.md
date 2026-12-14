@@ -1,16 +1,55 @@
 # Changelog
 
-## 0.25.0 — 14/12/2026 — Audit du maillage interne (phase 1) et liens vers des pages non publiées (staging)
+## 0.25.1 — 14/12/2026 — Outils toujours liés depuis l'accueil (staging, en attente d'accord de production)
 
-- **Audit réel de la production.** 459 URL, 18 122 liens contextuels, 68 497 liens de gabarit, profondeur de clic,
-  orphelines, liens vers 404 ou noindex. Rapport : `reports/AUDIT-MAILLAGE-2026-12-14.md` ; données :
-  `reports/audit/crawl-prod-2026-12-14.json`.
-- **Crawl d'audit enrichi** (`scripts/crawl-audit.mjs`) : profondeur depuis l'accueil de chaque langue, liens
-  entrants (tous et contextuels), liens vers redirections, erreurs ou noindex, liens contextuels entre langues,
-  section de sitemap.
-- **Correctif (staging, en attente d'accord de production).** Les liens vers l'Observatory (404 en production), vers
-  l'Academy (noindex sous 3 guides) et vers Insights (aucun article publié) ne sont rendus que si la destination est
-  publiée et indexable : en-tête, pied de page, accueil et bloc écosystème. 1 371 liens concernés en production.
+- **Régression de 0.25.0 corrigée.** Quand aucune ressource (Academy, Observatory, Insights) n'est publiée,
+  la section « écosystème » de l'accueil était masquée en entier, bloc des outils compris :
+  - 12 pages d'outils passaient de 1 à 2 clics de l'accueil ;
+  - le hub Outils perdait son seul lien contextuel.
+
+  Désormais, les outils restent toujours affichés ; les cartes de ressources n'apparaissent que si elles sont
+  publiées. Un titre et un texte propres au cas « outils seuls » (FR, EN, AR) évitent d'annoncer des guides ou
+  des données absents.
+- **Tests E2E adaptés à l'environnement** (`home.spec`, `hubs.spec`). En production, ils vérifient l'absence de
+  lien vers l'Observatory (404) et l'Academy (noindex) ; en staging (`CONTENT_PREVIEW`), leur présence.
+
+## 0.25.0 — 14/12/2026 — Audit du maillage interne (phase 1) et liens vers des pages non publiées (en production)
+
+- **Mise en production de `a1a64f8`.**
+  - Production précédente : `2e85395`, ancêtre de `a1a64f8`, donc aucun correctif perdu ; aucune migration.
+  - Sauvegarde complète (360 tables), puis archives des volumes media et proofs.
+  - Données identiques avant et après le déploiement (19 tables comptées).
+  - `verify-release production` passe.
+- **Guide « Choisir une agence SEO » (FR, EN, AR).**
+  - Le lien vers l'article non publié (404) est remplacé par le service publié « Accompagnement marketing digital
+    360° ».
+  - Agence SEO et Agence GEO sont déclarées comme services liés : le moteur de maillage crée 6 liens (2 services ×
+    3 langues). Le guide passe d'inatteignable à 2 clics de l'accueil.
+  - Script : `scripts/maintenance/fix-guide-choisir-agence-seo.ts`. Il a d'abord été répété sur une copie jetable
+    de la production, puis appliqué en mode ciblé, sans reconstruction complète du graphe.
+  - La source `scripts/content-comparisons.ts` est alignée.
+- **Graphe de maillage de production en retard (constaté, non modifié).** Une reconstruction complète ajouterait
+  642 liens et en retirerait 12 :
+  - 3 pages locales publiées le 13/12 à 02:33 et 3 secteurs modifiés à 08:29, après la dernière reconstruction ;
+  - la prochaine publication depuis Hooked OS la déclenchera automatiquement.
+
+  Accord requis avant la reconstruction.
+- **Audit réel de la production** (avant et après) :
+  - 459 URL, 18 122 liens contextuels, 68 497 liens de gabarit, profondeur de clic ;
+  - orphelines, liens vers une 404 ou une page noindex.
+
+  Rapport : `reports/AUDIT-MAILLAGE-2026-12-14.md` ; données : `reports/audit/`.
+- **Audit des 27 articles en brouillon** : `reports/AUDIT-ARTICLES-2026-12-14.md`.
+- **Crawl d'audit enrichi** (`scripts/crawl-audit.mjs`) :
+  - profondeur depuis l'accueil de chaque langue ;
+  - liens entrants (tous et contextuels) ;
+  - liens vers une redirection, une erreur ou une page noindex ;
+  - liens contextuels entre langues ;
+  - section de sitemap.
+- **Correctif.** Les liens vers l'Observatory (404 en production), vers l'Academy (noindex sous 3 guides) et vers
+  Insights (aucun article publié) ne sont rendus que si la destination est publiée et indexable : en-tête, pied de
+  page, accueil et bloc écosystème. Après déploiement : 0 lien vers une 404 (456 avant), 0 vers une page noindex
+  (2 052 avant).
 
 ## 0.24.0 — 13/12/2026 — Hooked OS sur os.hookeddigitalagency.com + correctif 2FA de production
 

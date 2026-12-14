@@ -14,15 +14,14 @@ for (const l of ['fr', 'en', 'ar']) {
     const h1 = html.match(/<h1[\s\S]*?<\/h1>/g) ?? []
     expect(h1.length).toBe(1)
     expect(h1[0]!.replace(/<[^>]+>/g, '')).toMatch(H1[l])
-    for (const id of [
-      'home-intro',
-      'home-leads',
-      'home-seogeo',
-      'home-sectors',
-      'home-tech',
-      'home-eco',
-    ])
+    for (const id of ['home-intro', 'home-leads', 'home-seogeo', 'home-sectors', 'home-tech', 'home-eco'])
       expect(html, id).toContain(`id="${id}"`)
+    // Section écosystème : les outils (publiés) sont toujours liés ; Academy, Observatory et Insights seulement
+    // s'ils sont publiés et indexables. En production l'Observatory répond 404 : aucun lien vers lui.
+    const tools = { fr: '/fr/outils', en: '/en/tools', ar: '/ar/ادوات' }[l]!
+    expect(html).toContain(`href="${tools}"`)
+    if ((await request.get('/fr/observatoire')).status() === 404)
+      expect(html).not.toMatch(/href="\/(fr\/observatoire|en\/observatory|ar\/(المرصد|%D8%A7%D9%84%D9%85%D8%B1%D8%B5%D8%AF))"/)
     expect(html.match(/"@type":"Question"/g)?.length).toBe(6)
     expect(html).toContain('"Organization"')
     expect(html).toContain('Technopark')

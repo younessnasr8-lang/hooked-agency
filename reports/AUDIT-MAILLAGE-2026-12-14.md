@@ -88,3 +88,37 @@ la première cible des liens contextuels inter-clusters, par exemple :
   - graphe, profondeur, orphelines, liens vers 404 ou noindex ;
   - recommandations avec statut d'approbation ;
   - export CSV/XLSX.
+
+## 7. Après mise en production de `a1a64f8` et correction du guide (crawl de 18:49 UTC)
+
+Données : `reports/audit/crawl-prod-apres-2026-12-14.json`.
+
+| Indicateur | Avant | Après |
+|---|---|---|
+| URL explorées | 459 | 393 (les 60 pages noindex et les 6 URL en 404 ne sont plus liées) |
+| URL en erreur (404) découvertes | 6 | **0** |
+| Liens vers une 404 | 456 | **0** |
+| Liens vers une page noindex | 2 052 | **0** |
+| Liens contextuels cassés | 3 | **0** |
+| Pages inatteignables depuis l'accueil | 3 | **0** |
+| Titres en double | 7 | **0** (seulement sur les pages noindex, plus liées) |
+| Liens de gabarit | 68 497 | 54 716 |
+| Liens contextuels | 18 122 | 17 944 |
+| Orphelines, redirections, hreflang, H1, canonical, liens inter-langues | 0 | 0 |
+| Pages à plus de 3 clics | 0 | 0 |
+
+- **Guide FR, EN et AR.** Il passe d'inatteignable à 2 clics, avec 2 liens contextuels entrants (Agence SEO et
+  Agence GEO). En AR, le second lien est apparu après expiration du cache, une fois le crawl lancé.
+- **Agence SEO.** Son bloc « À découvrir aussi » (6 liens par score) remplace l'industrie par le guide. La page
+  industrie passe de 10 à 9 liens entrants et reste à 1 clic.
+- **Régression constatée.**
+  - Sans ressource publiée, la section écosystème de l'accueil était masquée avec son bloc Outils.
+  - Conséquences : 12 pages d'outils passent de 1 à 2 clics, et le hub Outils n'a plus de lien contextuel. Il reste
+    lié par l'en-tête et le pied de page.
+  - Corrigée en 0.25.1 (staging), production sur accord.
+- **Graphe de production non reconstruit depuis le 13/12 01:48.** La répétition sur une copie jetable montre
+  qu'une reconstruction ajouterait 642 liens et en retirerait 12 :
+  - ajouts : pages locales 52, 55 et 56 (publiées le 13/12 à 02:33) et leurs liens ;
+  - retraits : liens secteur ↔ service des secteurs 63, 64 et 66 (modifiés à 08:29).
+
+  Elle se déclenchera à la prochaine publication depuis Hooked OS. Accord requis pour la lancer volontairement.

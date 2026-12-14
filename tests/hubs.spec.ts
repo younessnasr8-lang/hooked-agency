@@ -22,7 +22,9 @@ test('observatory : agrégats Keyword Planner, méthodologie, hors sitemap avant
   request,
 }) => {
   const res = await request.get('/fr/observatoire')
-  expect(res.status()).toBe(200) // staging : CONTENT_PREVIEW=true
+  // Production : Observatory non validé (404) ; staging : CONTENT_PREVIEW=true (200)
+  test.skip(res.status() === 404, 'Observatory non publié dans cet environnement')
+  expect(res.status()).toBe(200)
   const html = await res.text()
   expect(html.match(/<h1[\s>]/g)?.length).toBe(1)
   expect(html).toContain('Méthodologie')
@@ -40,7 +42,14 @@ test('écosystème : une page outil relie Observatory (staging) et parcours Acad
   request,
 }) => {
   const html = await (await request.get('/fr/outils/calculateur-budget-google-ads')).text()
-  expect(html).toContain('id="eco-block"')
-  expect(html).toContain('href="/fr/academie#publicite"')
-  expect(html).toContain('href="/fr/observatoire"')
+  const preview = (await request.get('/fr/observatoire')).status() === 200
+  if (preview) {
+    expect(html).toContain('id="eco-block"')
+    expect(html).toContain('href="/fr/academie#publicite"')
+    expect(html).toContain('href="/fr/observatoire"')
+  } else {
+    // Production : Observatory en 404, Academy en noindex sous le seuil de guides : aucun lien vers eux
+    expect(html).not.toContain('href="/fr/observatoire"')
+    expect(html).not.toContain('href="/fr/academie')
+  }
 })

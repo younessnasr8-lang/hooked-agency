@@ -29,6 +29,9 @@ export type HomeContent = {
     eyebrow: string
     title: string
     text: string
+    /** Titre et texte quand seuls les outils sont publiés (Academy, Observatory et Insights non publiés) */
+    titleToolsOnly: string
+    textToolsOnly: string
     toolsTitle: string
     toolsText: string
     academyText: string
@@ -164,6 +167,8 @@ export const HOME: Record<Locale, HomeContent> = {
       eyebrow: 'Ressources gratuites',
       title: 'L’écosystème Hooked : outils, guides et données pour décider',
       text: 'Avant même de nous contacter, vous pouvez calculer vos budgets, vérifier vos bases SEO et GEO, et comprendre la demande sur votre marché.',
+      titleToolsOnly: 'Des outils gratuits pour décider',
+      textToolsOnly: 'Avant même de nous contacter, vous pouvez calculer vos budgets et vérifier vos bases SEO et GEO.',
       toolsTitle: 'Outils gratuits',
       toolsText:
         '16 calculateurs et générateurs : budget Google Ads, ROAS, coût par lead, UTM, robots.txt, llms.txt…',
@@ -331,6 +336,8 @@ export const HOME: Record<Locale, HomeContent> = {
       eyebrow: 'Free resources',
       title: 'The Hooked ecosystem: tools, guides and data to decide',
       text: 'Before contacting us, you can calculate budgets, check your SEO and GEO basics and understand demand in your market.',
+      titleToolsOnly: 'Free tools to help you decide',
+      textToolsOnly: 'Before contacting us, you can calculate budgets and check your SEO and GEO basics.',
       toolsTitle: 'Free tools',
       toolsText:
         '16 calculators and generators: Google Ads budget, ROAS, cost per lead, UTM, robots.txt, llms.txt…',
@@ -497,6 +504,8 @@ export const HOME: Record<Locale, HomeContent> = {
       eyebrow: 'موارد مجانية',
       title: 'منظومة Hooked: أدوات وأدلة وبيانات لاتخاذ القرار',
       text: 'قبل التواصل معنا، يمكنك حساب ميزانياتك والتحقق من أسس SEO وGEO وفهم الطلب في سوقك.',
+      titleToolsOnly: 'أدوات مجانية تساعدك على اتخاذ القرار',
+      textToolsOnly: 'قبل التواصل معنا، يمكنك حساب ميزانياتك والتحقق من أسس SEO وGEO.',
       toolsTitle: 'أدوات مجانية',
       toolsText:
         '16 حاسبة ومولدا: ميزانية Google Ads وROAS وتكلفة العميل المحتمل وUTM وrobots.txt وllms.txt…',

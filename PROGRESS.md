@@ -1,5 +1,26 @@
 # Progression — 14 décembre 2026
 
+## 14/12 soir — production a1a64f8 (maillage), guide corrigé, architecture validée
+- **Mise en production de `a1a64f8`.**
+  - Production `2e85395` → `a1a64f8` : ancêtre vérifié, aucune migration, sauvegarde complète.
+  - Données identiques (19 tables) ; `verify-release` passe.
+  - 2FA lisible, `os.` fonctionnel, API privées en 403, tracking inchangé, 0 lead créé.
+- **Crawl avant / après.** 0 lien vers une 404 (456 avant), 0 vers une page noindex (2 052 avant), 0 lien cassé,
+  0 page inatteignable.
+- **Guide « Choisir une agence SEO ».** Lien vers l'article non publié remplacé par le service 360° ; lié depuis
+  Agence SEO et Agence GEO (6 liens ciblés).
+- **0.25.1 sur develop, production sur accord.** Correctif de régression : les outils restent liés depuis
+  l'accueil.
+- **À décider.** Reconstruction du graphe de production (+642 / −12 liens, mesuré sur une copie).
+- **Articles.** 2 articles rédigés à relire ; 25 guides ne sont que des plans (`reports/AUDIT-ARTICLES-2026-12-14.md`).
+- **Architecture validée par le client.**
+  - 77 familles commerciales : 43 au méga-menu, 34 hors menu. La répartition 37 / 40 est obsolète.
+  - 8 catégories, 18 secteurs, FR / EN / AR.
+  - 8 marchés prioritaires (Maroc, Casablanca, Rabat, Marrakech, Tanger, Agadir, Mohammedia, Fès), plus Dakhla
+    conservée.
+  - Mohammedia et Fès sont approuvées : villes à créer dans le CMS, sans page publiée avant contenu réel.
+  - Plan maître détaillé (37 sections) à recevoir après validation de cette version.
+
 ## 14/12 — audit du maillage interne (phase 1)
 - **Crawl réel de la production.** 453 pages, 0 page à plus de 2 clics, 0 orpheline, 0 erreur hreflang.
 - **Défauts relevés.**
