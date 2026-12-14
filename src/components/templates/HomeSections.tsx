@@ -1,3 +1,4 @@
+import type { ResourceVisibility } from '@/lib/resources'
 import Link from 'next/link'
 import { ArrowRight, Check } from 'lucide-react'
 import type { Locale } from '@/i18n/config'
@@ -5,7 +6,6 @@ import type { HomeContent } from '@/content/home'
 import { serviceLinkMap } from '@/lib/serviceLinks'
 import { systemPath, pagePath } from '@/lib/urls'
 import { TOOLS, toolPath } from '@/lib/tools/registry'
-import { observatoryVisible } from '@/lib/observatory'
 import { SectionHeading } from '../ui/Button'
 import { Icon } from '../ui/Icon'
 
@@ -232,32 +232,22 @@ export function HomeEcosystem({
   academyName,
   observatoryName,
   insightsName,
+  visible = { observatory: false, academy: false, blog: false },
 }: {
   locale: Locale
   c: HomeContent['ecosystem']
   academyName: string
   observatoryName: string
   insightsName: string
+  visible?: ResourceVisibility
 }) {
+  // Seulement les ressources publiées et indexables (jamais de lien vers une 404 ou une page noindex).
   const cards = [
-    {
-      href: systemPath(locale, 'academy'),
-      title: academyName,
-      text: c.academyText,
-      icon: 'sparkles',
-    },
-    ...(observatoryVisible()
-      ? [
-          {
-            href: systemPath(locale, 'observatory'),
-            title: observatoryName,
-            text: c.observatoryText,
-            icon: 'bar-chart',
-          },
-        ]
-      : []),
-    { href: `/${locale}/blog`, title: insightsName, text: c.insightsText, icon: 'search' },
+    ...(visible.academy ? [{ href: systemPath(locale, 'academy'), title: academyName, text: c.academyText, icon: 'sparkles' }] : []),
+    ...(visible.observatory ? [{ href: systemPath(locale, 'observatory'), title: observatoryName, text: c.observatoryText, icon: 'bar-chart' }] : []),
+    ...(visible.blog ? [{ href: `/${locale}/blog`, title: insightsName, text: c.insightsText, icon: 'search' }] : []),
   ]
+  if (!cards.length) return null
   return (
     <section className="bg-soft py-16" aria-labelledby="home-eco">
       <div className="container-x">

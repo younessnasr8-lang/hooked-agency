@@ -1,3 +1,4 @@
+import type { ResourceVisibility } from '@/lib/resources'
 import Link from 'next/link'
 import { ChevronDown, Globe } from 'lucide-react'
 import { localeMeta, locales, type Locale } from '@/i18n/config'
@@ -56,6 +57,7 @@ type Props = {
   caseCount?: number
   /** Articles publiés — Insights affiché seulement s'il y en a. */
   postCount?: number
+  resources?: ResourceVisibility
   /** Page « À propos » publiée (Page Builder, rôle about). */
   aboutPath?: string
   whatsapp?: string | null
@@ -92,6 +94,7 @@ export function Header({
   categories = [],
   caseCount = 0,
   postCount = 0,
+  resources: rv = { observatory: false, academy: false, blog: false },
   aboutPath,
   whatsapp,
 }: Props) {
@@ -122,9 +125,9 @@ export function Header({
 
   // Ressources : seulement ce qui est publié (Insights dépend des articles publiés).
   const resources: MenuLink[] = [
-    { href: systemPath(locale, 'observatory'), label: t.observatory.name },
-    { href: systemPath(locale, 'academy'), label: t.academy.name },
-    ...(postCount > 0 ? [{ href: `/${locale}/blog`, label: t.blog.name }] : []),
+    ...(rv.observatory ? [{ href: systemPath(locale, 'observatory'), label: t.observatory.name }] : []),
+    ...(rv.academy ? [{ href: systemPath(locale, 'academy'), label: t.academy.name }] : []),
+    ...(postCount > 0 && rv.blog ? [{ href: `/${locale}/blog`, label: t.blog.name }] : []),
     { href: systemPath(locale, 'tools'), label: t.tools.name },
   ]
   const casesHref = `/${locale}/${systemPages.caseStudies[locale]}`

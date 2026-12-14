@@ -1,3 +1,4 @@
+import { resourceVisibility } from '@/lib/resources'
 import type { Metadata } from 'next'
 import { GoogleReviews } from '@/components/sections/GoogleReviews'
 import { loadSiteConfig } from '@/lib/siteConfig'
@@ -204,6 +205,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         academyName={t.academy.name}
         observatoryName={t.observatory.name}
         insightsName={t.blog.name}
+        visible={await resourceVisibility(locale)}
       />
       <GoogleReviews locale={locale} settings={settings} />
       <FAQ locale={locale} faqs={h.faqs} />

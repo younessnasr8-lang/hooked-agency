@@ -1,6 +1,7 @@
 import type { Locale } from '@/i18n/config'
 import { getDictionary } from '@/i18n/dictionaries'
 import { getCaseStudyList, getCities, getNavigation, getPosts, getSectors, getServiceCategories, getServices, getSettings, getSystemPageLinks } from '@/lib/data'
+import { resourceVisibility } from '@/lib/resources'
 import { loadSiteConfig } from '@/lib/siteConfig'
 import { setSystemLabels } from '@/lib/navigation'
 import { ConsentManager } from '../tracking/ConsentManager'
@@ -27,7 +28,7 @@ export async function PageShell({
   children: React.ReactNode
 }) {
   await loadSiteConfig(locale)
-  const [settings, services, cities, sectors, pageLinks, nav, categories, cases, posts] = await Promise.all([
+  const [settings, services, cities, sectors, pageLinks, nav, categories, cases, posts, resources] = await Promise.all([
     getSettings(locale),
     getServices(locale),
     getCities(locale),
@@ -37,6 +38,7 @@ export async function PageShell({
     getServiceCategories(locale),
     getCaseStudyList(locale),
     getPosts(locale, 1),
+    resourceVisibility(locale),
   ])
   const t = getDictionary(locale)
   setSystemLabels(locale, { home: t.nav.home, quote: t.nav.quote, services: t.nav.allServices, cities: t.nav.allCities, tools: t.tools.name, academy: t.academy.name, observatory: t.observatory.name, pricing: t.pricingPage.navLabel, blog: t.blog.name })
@@ -65,12 +67,14 @@ export async function PageShell({
           categories={categories}
           caseCount={cases.length}
           postCount={posts.length}
+          resources={resources}
           aboutPath={pageLinks.about?.path}
           whatsapp={settings.whatsapp}
         />
         <main id="contenu">{children}</main>
       </div>
       <Footer
+        resources={resources}
         locale={locale}
         settings={settings}
         services={services}

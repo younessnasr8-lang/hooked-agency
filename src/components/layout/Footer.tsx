@@ -1,3 +1,4 @@
+import type { ResourceVisibility } from '@/lib/resources'
 import Link from 'next/link'
 import { Mail, MapPin, Phone } from 'lucide-react'
 import type { Locale } from '@/i18n/config'
@@ -34,6 +35,7 @@ export function Footer({
   cities,
   pageLinks = {},
   nav,
+  resources = { observatory: false, academy: false, blog: false },
 }: {
   locale: Locale
   settings: SiteSetting
@@ -41,6 +43,7 @@ export function Footer({
   cities: City[]
   pageLinks?: SystemPageLinks
   nav?: NavConfig
+  resources?: ResourceVisibility
 }) {
   const t = getDictionary(locale)
   const a = settings.address
@@ -68,11 +71,13 @@ export function Footer({
                   </li>
                 ) : null,
             )}
+            {resources.blog && (
             <li>
               <Link href={`/${locale}/blog`} className="hover:text-white">
                 {t.blog.name}
               </Link>
             </li>
+            )}
             <li>
               <Link href={systemPath(locale, 'tools')} className="hover:text-white">
                 {t.tools.name}
@@ -83,11 +88,13 @@ export function Footer({
                 {t.pricingPage.navLabel}
               </Link>
             </li>
+            {resources.academy && (
             <li>
               <Link href={systemPath(locale, 'academy')} className="hover:text-white">
                 {t.academy.name}
               </Link>
             </li>
+            )}
             {extraLinks(col).map((l) => (
               <li key={l.href}>
                 <Link

@@ -4,6 +4,7 @@ import { getDictionary } from '@/i18n/dictionaries'
 import { systemPath } from '@/lib/urls'
 import { THEME_LABELS, topSearchesForTheme } from '@/lib/observatory'
 import type { Track } from '@/lib/academy'
+import { resourceVisibility } from '@/lib/resources'
 
 /**
  * Bloc « écosystème » : recherches réelles du thème (Observatory, si validé), guides liés et parcours Academy.
@@ -21,7 +22,9 @@ export async function EcosystemBlock({
   track?: Track
 }) {
   const t = getDictionary(locale)
-  const searches = theme ? await topSearchesForTheme(theme) : []
+  const rv = await resourceVisibility(locale)
+  const searches = theme && rv.observatory ? await topSearchesForTheme(theme) : []
+  if (!rv.academy) track = undefined
   if (!searches.length && !guides.length && !track) return null
   const E = t.ecosystem
   return (
