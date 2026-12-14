@@ -34,6 +34,7 @@ import { TrackingEvents, TrackingIntegrations, TrackingLogs, TrackingScripts } f
 import { TrackingControl } from './globals/TrackingControl'
 import { withIndexation } from './lib/indexation/hooks'
 import { runIndexation } from './lib/indexation/run'
+import { releaseStaleJobs } from './lib/jobs/recover'
 import { SiteSettings } from './globals/SiteSettings'
 import { Navigation } from './globals/Navigation'
 import { UI_TEXT_GLOBALS } from './globals/UiTexts'
@@ -114,6 +115,11 @@ export default buildConfig({
   graphQL: { disable: true },
   // File de tâches (publication programmée des pages, futures synchronisations API).
   // Exécutée par le serveur Node toutes les minutes ; désactivée pendant le build.
+  // Tâches restées « en cours » après un arrêt brutal : libérées au démarrage (sinon la planification s'arrête)
+  onInit: async (payload) => {
+    if (process.env.NEXT_PHASE === 'phase-production-build' || process.env.JOBS_AUTORUN === 'false') return
+    await releaseStaleJobs(payload).catch((e) => payload.logger.error(`Libération des tâches interrompues impossible : ${(e as Error).message}`))
+  },
   jobs: {
     tasks: [
       {
