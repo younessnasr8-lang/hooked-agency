@@ -44,7 +44,7 @@ export async function ContentToolsView({ initPageResult, params, searchParams }:
           </ul>
         </div>
         <div style={box}>
-          <h3 style={{ marginTop: 0 }}>Rôles et permissions</h3>
+          <h3 id="roles" style={{ marginTop: 0 }}>Rôles et permissions</h3>
           <table style={{ width: '100%', borderCollapse: 'collapse' }}>
             <thead><tr>{['Domaine', 'Administrateur', 'Responsable SEO', 'Rédacteur', 'Traducteur', 'Commercial', 'Analyste'].map((h) => <th key={h} style={th}>{h}</th>)}</tr></thead>
             <tbody>{MATRIX.map((r) => <tr key={r[0]}>{r.map((c, i) => <td key={i} style={{ ...td, fontWeight: i === 0 ? 600 : 400 }}>{c}</td>)}</tr>)}</tbody>

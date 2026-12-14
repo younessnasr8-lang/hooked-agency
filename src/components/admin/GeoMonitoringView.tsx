@@ -157,7 +157,7 @@ export async function GeoMonitoringView({ initPageResult, params, searchParams }
               <List title="Leads par plateforme (12 sem.)" rows={d.leads.byPlatform} empty="Aucun lead attribué à une IA." />
             </div>
 
-            <h2>Réponses des moteurs IA : mentions et citations</h2>
+            <h2 id="mentions">Réponses des moteurs IA : mentions et citations</h2>
             <div style={grid(420)}>
               <Share title="Par moteur" rows={d.answers.byEngine} />
               <Share title="Par langue" rows={d.answers.byLanguage} />

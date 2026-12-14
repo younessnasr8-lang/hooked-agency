@@ -40,17 +40,11 @@ import { QueryPresetsGroupByCell as QueryPresetsGroupByCell_2b8867833a34864a02dd
 import { QueryPresetsGroupByField as QueryPresetsGroupByField_2b8867833a34864a02ddf429b0728a40 } from '@payloadcms/next/client'
 import { NavRowLabel as NavRowLabel_6535ab09692407578b8f91182877791f } from '@/components/admin/NavRowLabel'
 import { UiTextDefault as UiTextDefault_026c362ddc8dd9f63b9d0da06631e0b8 } from '@/components/admin/UiTextDefault'
-import { Readiness as Readiness_20f2a1150c1bef3739f043ac9a328357 } from '@/components/admin/Readiness'
-import { IntelligenceNavLink as IntelligenceNavLink_af8f1e1e764358f9062ccd5c5ef461f7 } from '@/components/admin/IntelligenceNavLink'
-import { CoverageNavLink as CoverageNavLink_af8f1e1e764358f9062ccd5c5ef461f7 } from '@/components/admin/IntelligenceNavLink'
-import { GeoNavLink as GeoNavLink_af8f1e1e764358f9062ccd5c5ef461f7 } from '@/components/admin/IntelligenceNavLink'
-import { IndexationNavLink as IndexationNavLink_af8f1e1e764358f9062ccd5c5ef461f7 } from '@/components/admin/IntelligenceNavLink'
-import { TrackingNavLink as TrackingNavLink_af8f1e1e764358f9062ccd5c5ef461f7 } from '@/components/admin/IntelligenceNavLink'
-import { SeoToolsNavLink as SeoToolsNavLink_af8f1e1e764358f9062ccd5c5ef461f7 } from '@/components/admin/IntelligenceNavLink'
-import { SeoBulkNavLink as SeoBulkNavLink_af8f1e1e764358f9062ccd5c5ef461f7 } from '@/components/admin/IntelligenceNavLink'
-import { TranslationsNavLink as TranslationsNavLink_af8f1e1e764358f9062ccd5c5ef461f7 } from '@/components/admin/IntelligenceNavLink'
-import { ContentToolsNavLink as ContentToolsNavLink_af8f1e1e764358f9062ccd5c5ef461f7 } from '@/components/admin/IntelligenceNavLink'
-import { SecurityNavLink as SecurityNavLink_af8f1e1e764358f9062ccd5c5ef461f7 } from '@/components/admin/IntelligenceNavLink'
+import { OsNav as OsNav_05e7c44f9c5156e8c49ca8cf592bed8e } from '@/components/admin/os/OsNav'
+import { BrandIcon as BrandIcon_9cee7becf9b2d193713ae647d1d544d9 } from '@/components/admin/os/Brand'
+import { LoginLogo as LoginLogo_9cee7becf9b2d193713ae647d1d544d9 } from '@/components/admin/os/Brand'
+import { OsActions as OsActions_49b70e285d903fc16a09f9b5c70de512 } from '@/components/admin/os/OsActions'
+import { PasswordToggle as PasswordToggle_bf2d873b4cc53dd6f0179041d8dab4f4 } from '@/components/admin/os/PasswordToggle'
 import { IntelligenceView as IntelligenceView_966c5cbc986e6c594e97c73d3eabdbf4 } from '@/components/admin/IntelligenceView'
 import { SeoToolsView as SeoToolsView_40e84dc3270132cf033bc60ffacdc759 } from '@/components/admin/SeoToolsView'
 import { TranslationsView as TranslationsView_b7445b4658b400362b05f11e5334161d } from '@/components/admin/TranslationsView'
@@ -61,6 +55,14 @@ import { CoverageView as CoverageView_0cfd09068bc845a7ec86d28193c27632 } from '@
 import { GeoMonitoringView as GeoMonitoringView_4e25524b2bf79aedfd7cf3652f8933c0 } from '@/components/admin/GeoMonitoringView'
 import { IndexationView as IndexationView_1c13f431baecfc37ecc4b051ba018f2b } from '@/components/admin/IndexationView'
 import { TrackingView as TrackingView_611e098375f2909569eb54b18856d9cc } from '@/components/admin/TrackingView'
+import { ExecutiveDashboard as ExecutiveDashboard_8d321c574cab29a90920429a588d43a3 } from '@/components/admin/os/ExecutiveDashboard'
+import { SystemView as SystemView_79cc2c4d1c531af0efe60abde1fb2d1d } from '@/components/admin/os/views/SystemView'
+import { ActionsView as ActionsView_f86e7cfbbf67b35d4d9db08e5f02cfeb } from '@/components/admin/os/views/ActionsView'
+import { ActivityView as ActivityView_97d967e3af480a22818ff3fb3532e145 } from '@/components/admin/os/views/ActivityView'
+import { PipelineView as PipelineView_5befaec7a3df4f04f3bf39348d87c1cd } from '@/components/admin/os/views/CrmViews'
+import { AttributionView as AttributionView_5befaec7a3df4f04f3bf39348d87c1cd } from '@/components/admin/os/views/CrmViews'
+import { LinkingView as LinkingView_45493283a2da7047faed4c55b2198359 } from '@/components/admin/os/views/LinkingView'
+import { AgentsView as AgentsView_018e775aae797920f40019bcd5d490c6 } from '@/components/admin/os/views/AgentsView'
 import { CollectionCards as CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1 } from '@payloadcms/next/rsc'
 
 /** @type import('payload').ImportMap */
@@ -107,17 +109,11 @@ export const importMap = {
   "@payloadcms/next/client#QueryPresetsGroupByField": QueryPresetsGroupByField_2b8867833a34864a02ddf429b0728a40,
   "@/components/admin/NavRowLabel#NavRowLabel": NavRowLabel_6535ab09692407578b8f91182877791f,
   "@/components/admin/UiTextDefault#UiTextDefault": UiTextDefault_026c362ddc8dd9f63b9d0da06631e0b8,
-  "@/components/admin/Readiness#Readiness": Readiness_20f2a1150c1bef3739f043ac9a328357,
-  "@/components/admin/IntelligenceNavLink#IntelligenceNavLink": IntelligenceNavLink_af8f1e1e764358f9062ccd5c5ef461f7,
-  "@/components/admin/IntelligenceNavLink#CoverageNavLink": CoverageNavLink_af8f1e1e764358f9062ccd5c5ef461f7,
-  "@/components/admin/IntelligenceNavLink#GeoNavLink": GeoNavLink_af8f1e1e764358f9062ccd5c5ef461f7,
-  "@/components/admin/IntelligenceNavLink#IndexationNavLink": IndexationNavLink_af8f1e1e764358f9062ccd5c5ef461f7,
-  "@/components/admin/IntelligenceNavLink#TrackingNavLink": TrackingNavLink_af8f1e1e764358f9062ccd5c5ef461f7,
-  "@/components/admin/IntelligenceNavLink#SeoToolsNavLink": SeoToolsNavLink_af8f1e1e764358f9062ccd5c5ef461f7,
-  "@/components/admin/IntelligenceNavLink#SeoBulkNavLink": SeoBulkNavLink_af8f1e1e764358f9062ccd5c5ef461f7,
-  "@/components/admin/IntelligenceNavLink#TranslationsNavLink": TranslationsNavLink_af8f1e1e764358f9062ccd5c5ef461f7,
-  "@/components/admin/IntelligenceNavLink#ContentToolsNavLink": ContentToolsNavLink_af8f1e1e764358f9062ccd5c5ef461f7,
-  "@/components/admin/IntelligenceNavLink#SecurityNavLink": SecurityNavLink_af8f1e1e764358f9062ccd5c5ef461f7,
+  "@/components/admin/os/OsNav#OsNav": OsNav_05e7c44f9c5156e8c49ca8cf592bed8e,
+  "@/components/admin/os/Brand#BrandIcon": BrandIcon_9cee7becf9b2d193713ae647d1d544d9,
+  "@/components/admin/os/Brand#LoginLogo": LoginLogo_9cee7becf9b2d193713ae647d1d544d9,
+  "@/components/admin/os/OsActions#OsActions": OsActions_49b70e285d903fc16a09f9b5c70de512,
+  "@/components/admin/os/PasswordToggle#PasswordToggle": PasswordToggle_bf2d873b4cc53dd6f0179041d8dab4f4,
   "@/components/admin/IntelligenceView#IntelligenceView": IntelligenceView_966c5cbc986e6c594e97c73d3eabdbf4,
   "@/components/admin/SeoToolsView#SeoToolsView": SeoToolsView_40e84dc3270132cf033bc60ffacdc759,
   "@/components/admin/TranslationsView#TranslationsView": TranslationsView_b7445b4658b400362b05f11e5334161d,
@@ -128,5 +124,13 @@ export const importMap = {
   "@/components/admin/GeoMonitoringView#GeoMonitoringView": GeoMonitoringView_4e25524b2bf79aedfd7cf3652f8933c0,
   "@/components/admin/IndexationView#IndexationView": IndexationView_1c13f431baecfc37ecc4b051ba018f2b,
   "@/components/admin/TrackingView#TrackingView": TrackingView_611e098375f2909569eb54b18856d9cc,
+  "@/components/admin/os/ExecutiveDashboard#ExecutiveDashboard": ExecutiveDashboard_8d321c574cab29a90920429a588d43a3,
+  "@/components/admin/os/views/SystemView#SystemView": SystemView_79cc2c4d1c531af0efe60abde1fb2d1d,
+  "@/components/admin/os/views/ActionsView#ActionsView": ActionsView_f86e7cfbbf67b35d4d9db08e5f02cfeb,
+  "@/components/admin/os/views/ActivityView#ActivityView": ActivityView_97d967e3af480a22818ff3fb3532e145,
+  "@/components/admin/os/views/CrmViews#PipelineView": PipelineView_5befaec7a3df4f04f3bf39348d87c1cd,
+  "@/components/admin/os/views/CrmViews#AttributionView": AttributionView_5befaec7a3df4f04f3bf39348d87c1cd,
+  "@/components/admin/os/views/LinkingView#LinkingView": LinkingView_45493283a2da7047faed4c55b2198359,
+  "@/components/admin/os/views/AgentsView#AgentsView": AgentsView_018e775aae797920f40019bcd5d490c6,
   "@payloadcms/next/rsc#CollectionCards": CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1
 }
