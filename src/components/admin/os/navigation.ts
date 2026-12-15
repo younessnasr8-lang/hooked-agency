@@ -158,7 +158,7 @@ export const NAV: NavGroup[] = [
       { id: 'faqs', label: 'FAQ', icon: 'CircleHelp', href: c('faqs'), access: { collection: 'faqs' } },
       { id: 'pricing-offers', label: 'Tarifs et offres', icon: 'BadgeDollarSign', href: c('pricing-offers'), access: { collection: 'pricing-offers' } },
       { id: 'navigation', label: 'Navigation et méga-menu', icon: 'Menu', href: g('navigation'), access: { global: 'navigation' }, legacy: 'Réglages du site → Menus et pied de page' },
-      { id: 'footer', label: 'Pied de page', icon: 'PanelBottom', href: `${g('navigation')}#footer`, access: { global: 'navigation' } },
+      { id: 'footer', label: 'Pied de page', icon: 'PanelBottom', href: g('navigation'), note: 'Onglet « Pied de page » de Navigation et méga-menu', access: { global: 'navigation' } },
       { id: 'ui-texts', label: 'Textes — accueil, menus, CTA', icon: 'Type', href: g('ui-texts'), access: { global: 'ui-texts' } },
       { id: 'ui-texts-pages', label: 'Textes — services, villes, secteurs', icon: 'Type', href: g('ui-texts-pages'), access: { global: 'ui-texts-pages' } },
       { id: 'ui-texts-forms', label: 'Textes — formulaires et tarifs', icon: 'Type', href: g('ui-texts-forms'), access: { global: 'ui-texts-forms' } },

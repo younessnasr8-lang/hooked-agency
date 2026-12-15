@@ -58,7 +58,7 @@ enregistrées, gérées depuis chaque liste), `payload-jobs-stats` : tables inte
 | Leads | `/admin/collections/leads` | En place | CRM → Leads |
 | Pipeline commercial | `/admin/pipeline` | En place | Panneau CRM en tête de la liste des leads |
 | Tâches commerciales | `/admin/collections/lead-tasks` | En place | CRM → Tâches |
-| Relances à faire | `/admin/collections/lead-tasks + filtre` | En place | Groupe « ? » () |
+| Relances à faire | `/admin/collections/lead-tasks + filtre` | En place | CRM → Tâches commerciales |
 | Attribution des conversions | `/admin/attribution` | En place | Nouvelle vue (0.26) |
 | Reporting commercial | `/admin/attribution#reporting` | En place | Nouvelle vue (0.26) |
 
@@ -68,16 +68,16 @@ enregistrées, gérées depuis chaque liste), `payload-jobs-stats` : tables inte
 |---|---|---|---|
 | Tableau de bord SEO | `/admin/intelligence` | En place | Lien « SEO & GEO Intelligence » |
 | Mots-clés | `/admin/collections/keywords` | En place | Intelligence SEO / GEO → Mots-clés |
-| Opportunités SEO | `/admin/collections/seo-opportunities` | En place | Groupe « ? » () |
-| Concurrents | `/admin/collections/competitors` | En place | Groupe « ? » () |
-| Relevés concurrents | `/admin/collections/competitor-observations` | En place | Groupe « ? » () |
-| Performances Google Search Console | `/admin/collections/search-performance + filtre` | En place, accès externe requis | Groupe « ? » () |
-| Performances Bing | `/admin/collections/search-performance + filtre` | En place, accès externe requis | Groupe « ? » () |
+| Opportunités SEO | `/admin/collections/seo-opportunities` | En place | Intelligence SEO / GEO → Opportunités SEO / GEO |
+| Concurrents | `/admin/collections/competitors` | En place | Intelligence SEO / GEO → Concurrents |
+| Relevés concurrents | `/admin/collections/competitor-observations` | En place | Intelligence SEO / GEO → Observations concurrentielles |
+| Performances Google Search Console | `/admin/collections/search-performance + filtre` | En place, accès externe requis | Intelligence SEO / GEO → Performances Google / Bing |
+| Performances Bing | `/admin/collections/search-performance + filtre` | En place, accès externe requis | Intelligence SEO / GEO → Performances Google / Bing |
 | Couverture services × villes | `/admin/coverage` | En place | Lien « Couverture » |
 | Maillage interne | `/admin/linking` | En place | Nouvelle vue (0.26) |
-| Registre des liens internes | `/admin/collections/internal-links` | En place | Groupe « ? » () |
+| Registre des liens internes | `/admin/collections/internal-links` | En place | Intelligence SEO / GEO → Maillage interne |
 | SEO technique et automatisations | `/admin/seo-tools` | En place | Lien « Automatisations SEO / GEO » |
-| Audits PageSpeed | `/admin/collections/performance-audits` | En place, accès externe requis | Groupe « ? » () |
+| Audits PageSpeed | `/admin/collections/performance-audits` | En place, accès externe requis | Intelligence SEO / GEO → Performance (PageSpeed) |
 | Éditeur SEO en masse | `/admin/seo-bulk` | En place | Lien « SEO en masse » |
 | Redirections | `/admin/collections/redirects` | En place | Administration → Redirections |
 
@@ -86,10 +86,10 @@ enregistrées, gérées depuis chaque liste), `payload-jobs-stats` : tables inte
 | Entrée | Route (inchangée ou nouvelle) | Statut | Ancien emplacement |
 |---|---|---|---|
 | Visibilité dans les IA | `/admin/geo` | En place | Lien « GEO » |
-| Prompts IA | `/admin/collections/ai-prompts` | En place | Groupe « ? » () |
-| Relevés des moteurs IA | `/admin/collections/ai-observations` | En place | Groupe « ? » () |
-| Citations et mentions | `/admin/collections/ai-observations + filtre` | En place | Groupe « ? » () |
-| Trafic depuis les IA | `/admin/collections/ai-traffic + filtre` | En place | Groupe « ? » () |
+| Prompts IA | `/admin/collections/ai-prompts` | En place | Intelligence SEO / GEO → Prompts IA (GEO) |
+| Relevés des moteurs IA | `/admin/collections/ai-observations` | En place | Intelligence SEO / GEO → Observations IA |
+| Citations et mentions | `/admin/collections/ai-observations + filtre` | En place | Intelligence SEO / GEO → Observations IA |
+| Trafic depuis les IA | `/admin/collections/ai-traffic + filtre` | En place | Intelligence → Trafic IA |
 | Robots IA | `/admin/collections/ai-traffic + filtre` | En place | Intelligence → Trafic IA |
 | Opportunités GEO | `/admin/geo#mentions` | En place | — |
 
@@ -98,63 +98,63 @@ enregistrées, gérées depuis chaque liste), `payload-jobs-stats` : tables inte
 | Entrée | Route (inchangée ou nouvelle) | Statut | Ancien emplacement |
 |---|---|---|---|
 | Tableau de bord d'indexation | `/admin/indexation` | En place | Lien « Indexation » |
-| Inventaire des URL | `/admin/collections/index-urls` | En place | Groupe « ? » () |
-| Surveillance des sitemaps | `/admin/collections/index-urls + filtre` | En place | Groupe « ? » () |
-| Statut d'indexation Google | `/admin/collections/index-urls + filtre` | En place, accès externe requis | Groupe « ? » () |
-| Soumissions IndexNow | `/admin/collections/index-submissions + filtre` | En place | Groupe « ? » () |
-| Historique des soumissions | `/admin/collections/index-submissions` | En place | Groupe « ? » () |
-| Erreurs d'indexation | `/admin/collections/index-urls + filtre` | En place | Groupe « ? » () |
+| Inventaire des URL | `/admin/collections/index-urls` | En place | Intelligence → Indexation : URL |
+| Surveillance des sitemaps | `/admin/collections/index-urls + filtre` | En place | Intelligence → Indexation : URL |
+| Statut d'indexation Google | `/admin/collections/index-urls + filtre` | En place, accès externe requis | Intelligence → Indexation : URL |
+| Soumissions IndexNow | `/admin/collections/index-submissions + filtre` | En place | Intelligence → Indexation : journal |
+| Historique des soumissions | `/admin/collections/index-submissions` | En place | Intelligence → Indexation : journal |
+| Erreurs d'indexation | `/admin/collections/index-urls + filtre` | En place | Intelligence → Indexation : URL |
 
 ### 06 · Marketing & Tracking
 
 | Entrée | Route (inchangée ou nouvelle) | Statut | Ancien emplacement |
 |---|---|---|---|
 | Tableau de bord marketing | `/admin/tracking` | En place | Lien « Marketing & Tracking » |
-| Intégrations | `/admin/collections/tracking-integrations` | En place | Groupe « ? » () |
-| Google Tag Manager | `/admin/collections/tracking-integrations + filtre` | En place | Groupe « ? » () |
-| GA4 | `/admin/collections/tracking-integrations + filtre` | En place, accès externe requis | Groupe « ? » () |
-| Google Ads | `/admin/collections/tracking-integrations + filtre` | En place, accès externe requis | Groupe « ? » () |
-| Meta Ads et CAPI | `/admin/collections/tracking-integrations + filtre` | En place, accès externe requis | Groupe « ? » () |
-| TikTok Ads | `/admin/collections/tracking-integrations + filtre` | En place, accès externe requis | Groupe « ? » () |
-| LinkedIn Ads | `/admin/collections/tracking-integrations + filtre` | En place, accès externe requis | Groupe « ? » () |
-| Scripts de suivi | `/admin/collections/tracking-scripts` | En place | Groupe « ? » () |
-| Événements de conversion | `/admin/collections/tracking-events` | En place | Groupe « ? » () |
+| Intégrations | `/admin/collections/tracking-integrations` | En place | Marketing & Tracking → Tracking : intégrations |
+| Google Tag Manager | `/admin/collections/tracking-integrations + filtre` | En place | Marketing & Tracking → Tracking : intégrations |
+| GA4 | `/admin/collections/tracking-integrations + filtre` | En place, accès externe requis | Marketing & Tracking → Tracking : intégrations |
+| Google Ads | `/admin/collections/tracking-integrations + filtre` | En place, accès externe requis | Marketing & Tracking → Tracking : intégrations |
+| Meta Ads et CAPI | `/admin/collections/tracking-integrations + filtre` | En place, accès externe requis | Marketing & Tracking → Tracking : intégrations |
+| TikTok Ads | `/admin/collections/tracking-integrations + filtre` | En place, accès externe requis | Marketing & Tracking → Tracking : intégrations |
+| LinkedIn Ads | `/admin/collections/tracking-integrations + filtre` | En place, accès externe requis | Marketing & Tracking → Tracking : intégrations |
+| Scripts de suivi | `/admin/collections/tracking-scripts` | En place | Marketing & Tracking → Tracking : scripts |
+| Événements de conversion | `/admin/collections/tracking-events` | En place | Marketing & Tracking → Tracking : événements |
 | Dépenses publicitaires | `/admin/collections/ad-spend` | En place | CRM → Dépenses publicitaires |
-| Consentement et coupure d’urgence | `/admin/globals/tracking-control` | En place | Groupe « ? » () |
-| Journal du tracking | `/admin/collections/tracking-logs` | En place | Groupe « ? » () |
+| Consentement et coupure d’urgence | `/admin/globals/tracking-control` | En place | Marketing & Tracking → Tracking : réglages généraux |
+| Journal du tracking | `/admin/collections/tracking-logs` | En place | Marketing & Tracking → Tracking : journal |
 
 ### 07 · Site & Page Builder
 
 | Entrée | Route (inchangée ou nouvelle) | Statut | Ancien emplacement |
 |---|---|---|---|
 | Pages | `/admin/collections/pages` | En place | Contenu → Pages |
-| Modèles de page | `/admin/collections/page-templates` | En place | Groupe « ? » () |
+| Modèles de page | `/admin/collections/page-templates` | En place | Contenu → Modèles de pages |
 | Services | `/admin/collections/services` | En place | Pages commerciales → Services |
-| Catégories de services | `/admin/collections/service-categories` | En place | Groupe « ? » () |
-| Villes | `/admin/collections/cities` | En place | Groupe « ? » () |
-| Secteurs | `/admin/collections/sectors` | En place | Groupe « ? » () |
-| Pages service × ville | `/admin/collections/local-services` | En place | Groupe « ? » () |
-| FAQ | `/admin/collections/faqs` | En place | Groupe « ? » () |
-| Tarifs et offres | `/admin/collections/pricing-offers` | En place | Groupe « ? » () |
+| Catégories de services | `/admin/collections/service-categories` | En place | Contenu → Catégories de services |
+| Villes | `/admin/collections/cities` | En place | Pages commerciales → Villes |
+| Secteurs | `/admin/collections/sectors` | En place | Pages commerciales → Secteurs |
+| Pages service × ville | `/admin/collections/local-services` | En place | Pages commerciales → Services × villes |
+| FAQ | `/admin/collections/faqs` | En place | Contenu → FAQ Intelligence |
+| Tarifs et offres | `/admin/collections/pricing-offers` | En place | Contenu → Tarifs & offres |
 | Navigation et méga-menu | `/admin/globals/navigation` | En place | Réglages du site → Menus et pied de page |
-| Pied de page | `/admin/globals/navigation#footer` | En place | Groupe « ? » () |
-| Textes — accueil, menus, CTA | `/admin/globals/ui-texts` | En place | Groupe « ? » () |
-| Textes — services, villes, secteurs | `/admin/globals/ui-texts-pages` | En place | Groupe « ? » () |
-| Textes — formulaires et tarifs | `/admin/globals/ui-texts-forms` | En place | Groupe « ? » () |
-| Textes — blog, outils, ressources | `/admin/globals/ui-texts-resources` | En place | Groupe « ? » () |
+| Pied de page | `/admin/globals/navigation` (onglet « Pied de page ») | En place | Réglages du site → Menus et pied de page |
+| Textes — accueil, menus, CTA | `/admin/globals/ui-texts` | En place | Textes du site → Textes — Accueil, menus, CTA et pied de page |
+| Textes — services, villes, secteurs | `/admin/globals/ui-texts-pages` | En place | Textes du site → Textes — Pages services, villes et secteurs |
+| Textes — formulaires et tarifs | `/admin/globals/ui-texts-forms` | En place | Textes du site → Textes — Formulaires, devis et tarifs |
+| Textes — blog, outils, ressources | `/admin/globals/ui-texts-resources` | En place | Textes du site → Textes — Blog, outils et ressources |
 
 ### 08 · Content Studio
 
 | Entrée | Route (inchangée ou nouvelle) | Statut | Ancien emplacement |
 |---|---|---|---|
 | Articles | `/admin/collections/posts` | En place | Contenus → Articles |
-| Catégories d'articles | `/admin/collections/post-categories` | En place | Groupe « ? » () |
-| Calendrier éditorial | `/admin/collections/payload-jobs + filtre` | En place | Groupe « ? » () |
-| Brouillons et relectures | `/admin/collections/posts + filtre` | En place | Groupe « ? » () |
-| Médiathèque | `/admin/collections/media` | En place | Groupe « ? » () |
+| Catégories d'articles | `/admin/collections/post-categories` | En place | Contenus → Catégories d’articles |
+| Calendrier éditorial | `/admin/collections/payload-jobs + filtre` | En place | Hooked OS → Tâches planifiées |
+| Brouillons et relectures | `/admin/collections/posts + filtre` | En place | Contenus → Articles |
+| Médiathèque | `/admin/collections/media` | En place | Contenus → Médias |
 | Traductions | `/admin/translations` | En place | Lien « Traductions » |
-| Glossaire | `/admin/collections/glossary` | En place | Groupe « ? » () |
-| Mémoire de traduction | `/admin/collections/translation-memory` | En place | Groupe « ? » () |
+| Glossaire | `/admin/collections/glossary` | En place | Traduction → Glossaire de la marque |
+| Mémoire de traduction | `/admin/collections/translation-memory` | En place | Traduction → Mémoire de traduction |
 | Import et export | `/admin/content-tools` | En place | Lien « Outils de contenu » |
 
 ### 09 · Autorité & Réputation
@@ -162,12 +162,12 @@ enregistrées, gérées depuis chaque liste), `payload-jobs-stats` : tables inte
 | Entrée | Route (inchangée ou nouvelle) | Statut | Ancien emplacement |
 |---|---|---|---|
 | Études de cas | `/admin/collections/case-studies` | En place | Preuves → Études de cas |
-| Références clients | `/admin/collections/clients` | En place | Groupe « ? » () |
-| Logos clients | `/admin/collections/clients + filtre` | En place | Groupe « ? » () |
-| Témoignages | `/admin/collections/testimonials` | En place | Groupe « ? » () |
+| Références clients | `/admin/collections/clients` | En place | Preuves → Clients (logos) |
+| Logos clients | `/admin/collections/clients + filtre` | En place | Preuves → Clients (logos) |
+| Témoignages | `/admin/collections/testimonials` | En place | Preuves → Témoignages |
 | Avis Google | `/admin/collections/reviews` | En place | Preuves & réputation → Avis |
-| Experts | `/admin/collections/experts` | En place | Groupe « ? » () |
-| Fichiers de preuve | `/admin/collections/proof-files` | En place | Groupe « ? » () |
+| Experts | `/admin/collections/experts` | En place | Preuves → Experts |
+| Fichiers de preuve | `/admin/collections/proof-files` | En place | Preuves → Preuves (privées) |
 | Réputation de la marque | `—` | Prévu (non cliquable) | — |
 
 ### 10 · Agents IA & Automatisations
@@ -180,7 +180,7 @@ enregistrées, gérées depuis chaque liste), `payload-jobs-stats` : tables inte
 | Historique d'exécution | `/admin/collections/automation-logs` | En place | Hooked OS → Journal |
 | Recommandations | `/admin/actions#recommandations` | En place | Nouvelle vue (0.26) |
 | Centre d'approbation | `/admin/actions#approbations` | En place | Nouvelle vue (0.26) |
-| Exécutions d'intégrations | `/admin/collections/integration-runs` | En place | Groupe « ? » () |
+| Exécutions d'intégrations | `/admin/collections/integration-runs` | En place | Intelligence SEO / GEO → Intégrations — journal |
 | Supervision et alertes | `/admin/system#alertes` | En place | Nouvelle vue (0.26) |
 
 ### 11 · Security Center
@@ -192,8 +192,8 @@ enregistrées, gérées depuis chaque liste), `payload-jobs-stats` : tables inte
 | Rôles et permissions | `/admin/content-tools#roles` | En place | — |
 | Double authentification | `/securite/2fa` | En place | — |
 | Codes de secours | `/securite/2fa?action=codes-secours` | En place | — |
-| Événements de sécurité | `/admin/collections/security-events` | En place | Groupe « ? » () |
-| Journal d'authentification | `/admin/collections/security-events + filtre` | En place | Groupe « ? » () |
+| Événements de sécurité | `/admin/collections/security-events` | En place | (masquée) Administration → Journal de sécurité |
+| Journal d'authentification | `/admin/collections/security-events + filtre` | En place | (masquée) Administration → Journal de sécurité |
 | État des sauvegardes | `/admin/system#sauvegardes` | En place | Nouvelle vue (0.26) |
 
 ### 12 · Paramètres
