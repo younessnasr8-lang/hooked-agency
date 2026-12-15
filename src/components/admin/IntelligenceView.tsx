@@ -62,6 +62,7 @@ export async function IntelligenceView({
       locale={locale}
       params={params}
       payload={req.payload}
+      viewActions={req.payload.config.admin?.components?.actions}
       permissions={permissions}
       searchParams={searchParams}
       user={req.user ?? undefined}

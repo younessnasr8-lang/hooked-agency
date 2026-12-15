@@ -1378,3 +1378,18 @@ html[data-theme='dark'] .hk-login-logo__img--dark {
     font-size: var(--hk-text-2xl);
   }
 }
+
+a.hk-badge {
+  text-decoration: none;
+}
+a.hk-badge:hover {
+  background: var(--hk-accent-soft);
+  color: var(--hk-accent-soft-text);
+}
+.hk-palette__input input:focus-visible,
+.hk-nav__filter input:focus-visible {
+  box-shadow: none;
+}
+.hk-nav__filter input:focus-visible {
+  border-color: rgb(168 129 255 / 70%);
+}

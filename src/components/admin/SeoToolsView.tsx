@@ -35,7 +35,7 @@ export async function SeoToolsView({ initPageResult, params, searchParams }: Adm
     ['Audit SEO / GEO avant publication', ok(s.blocking, 'Opérationnel (bloquant)', 'Opérationnel (non bloquant)'), 'Assistant → « Audit avant publication » ; contrôle automatique à la publication', 'Bloque : titre ou alias manquant, collision d’URL. Signale : longueurs, mot-clé, réponse directe, FAQ, image, langues'],
   ]
   return (
-    <DefaultTemplate i18n={req.i18n} locale={locale} params={params} payload={req.payload} permissions={permissions} searchParams={searchParams} user={req.user ?? undefined} visibleEntities={visibleEntities}>
+    <DefaultTemplate i18n={req.i18n} locale={locale} params={params} payload={req.payload} viewActions={req.payload.config.admin?.components?.actions} permissions={permissions} searchParams={searchParams} user={req.user ?? undefined} visibleEntities={visibleEntities}>
       <Gutter>
         <h1 style={{ margin: '24px 0 4px' }}>Automatisations SEO / GEO</h1>
         <p style={{ opacity: 0.7, marginTop: 0 }}>Fonctionnalités natives de Hooked OS, sans API payante. Les propositions ne publient jamais rien.</p>

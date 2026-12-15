@@ -44,7 +44,7 @@ export function OsPage({
   const { req, permissions, locale, visibleEntities } = initPageResult
   if (!req.user) redirect('/admin/login')
   return (
-    <DefaultTemplate i18n={req.i18n} locale={locale} params={params} payload={req.payload} permissions={permissions} searchParams={searchParams} user={req.user ?? undefined} visibleEntities={visibleEntities}>
+    <DefaultTemplate i18n={req.i18n} locale={locale} params={params} payload={req.payload} viewActions={req.payload.config.admin?.components?.actions} permissions={permissions} searchParams={searchParams} user={req.user ?? undefined} visibleEntities={visibleEntities}>
       <Crumbs itemId={itemId} />
       <div className="hk-page">
         <PageHead eyebrow={eyebrow} title={title} lead={lead} actions={actions} />

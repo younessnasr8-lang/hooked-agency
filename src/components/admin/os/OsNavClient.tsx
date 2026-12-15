@@ -4,7 +4,7 @@ import { useNav } from '@payloadcms/ui'
 import { ChevronRight, ExternalLink, LogOut, PanelLeftClose, PanelLeftOpen, Search, Star, X } from 'lucide-react'
 import Link from 'next/link'
 import { usePathname, useSearchParams } from 'next/navigation'
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { ENV_LABEL, type OsEnv } from './env'
 import { OsIcon } from './icons'
 import { matchRoute, type NavGroup, type NavItem } from './navigation'
@@ -70,6 +70,19 @@ export function OsNavClient({ groups, user, env, site }: { groups: NavGroup[]; u
     setRail(r)
     document.documentElement.dataset.hkNav = r ? 'rail' : 'full'
   }, [])
+  // Ordinateur et portable : menu ouvert par défaut (Payload le ferme sous 1440 px), sauf si l'utilisateur l'a fermé.
+  const navReady = useRef(false)
+  useEffect(() => {
+    if (window.matchMedia('(min-width: 1025px)').matches && !readPref<boolean>('nav-closed', false)) setNavOpen(true)
+  }, []) // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => {
+    if (!hydrated) return
+    if (!navReady.current) {
+      navReady.current = true
+      return
+    }
+    if (window.matchMedia('(min-width: 1025px)').matches) writePref('nav-closed', !navOpen)
+  }, [navOpen, hydrated])
   useEffect(() => {
     if (current?.item.href) setRecents(addRecent(current.item.id))
   }, [current?.item.id]) // eslint-disable-line react-hooks/exhaustive-deps

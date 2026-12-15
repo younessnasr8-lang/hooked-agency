@@ -10,7 +10,7 @@ export async function SecurityCenterView({ initPageResult, params, searchParams 
   if (!req.user) redirect('/admin/login')
   const isSuper = ((req.user as { roles?: string[] }).roles ?? []).includes('super-admin')
   return (
-    <DefaultTemplate i18n={req.i18n} locale={locale} params={params} payload={req.payload} permissions={permissions} searchParams={searchParams} user={req.user ?? undefined} visibleEntities={visibleEntities}>
+    <DefaultTemplate i18n={req.i18n} locale={locale} params={params} payload={req.payload} viewActions={req.payload.config.admin?.components?.actions} permissions={permissions} searchParams={searchParams} user={req.user ?? undefined} visibleEntities={visibleEntities}>
       <Gutter>
         <h1 style={{ margin: '24px 0 4px' }}>Security Center</h1>
         <p style={{ color: 'var(--theme-elevation-600)', marginTop: 0 }}>

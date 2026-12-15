@@ -53,7 +53,7 @@ export async function CoverageView({ initPageResult, params, searchParams }: Adm
     ['Sous-services', t.subServices],
   ]
   return (
-    <DefaultTemplate i18n={req.i18n} locale={locale} params={params} payload={req.payload} permissions={permissions} searchParams={searchParams} user={req.user ?? undefined} visibleEntities={visibleEntities}>
+    <DefaultTemplate i18n={req.i18n} locale={locale} params={params} payload={req.payload} viewActions={req.payload.config.admin?.components?.actions} permissions={permissions} searchParams={searchParams} user={req.user ?? undefined} visibleEntities={visibleEntities}>
       <Gutter>
         <h1 style={{ margin: '24px 0 4px' }}>Couverture Service × Ville × Langue</h1>
         <p style={{ opacity: 0.7, marginTop: 0, maxWidth: 900 }}>
