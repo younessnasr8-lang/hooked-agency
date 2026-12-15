@@ -1,0 +1,210 @@
+import { FACTS } from '../content-local-pages/types'
+import type { ServiceV2 } from '../content-services-v2/types'
+
+const F = FACTS
+
+export const SERVICE: ServiceV2 = {
+  key: 'ux-ui-design',
+  category: 'web',
+  icon: 'palette',
+  order: 56,
+  related: [137, 134, 135, 'refonte-site-web', 'agence-web', 113],
+  sectors: [63, 64, 53, 54, 56, 51],
+  subServicePages: { 4: 134, 5: 137 },
+  keywordsFromBase: ['agence ux ui design', 'agence ui ux', 'agence ux ui', 'agence ui ux design', 'agence design ux ui', 'ux design site web', 'best ui ux agency'],
+  keywordsToMeasure: [
+    'agence ux ui maroc',
+    'ux designer casablanca',
+    'design application mobile maroc',
+    'audit ux site web',
+    'maquette site web figma',
+    'ux ui design agency morocco',
+    'ui ux designer casablanca',
+    'تصميم تجربة المستخدم',
+    'تصميم واجهة المستخدم',
+    'مصمم UX UI المغرب',
+  ],
+  fr: {
+    slug: 'ux-ui-design',
+    title: 'UX/UI Design',
+    h1: 'UX/UI design au Maroc : des interfaces simples à comprendre et à utiliser',
+    cardDescription: 'Recherche utilisateur, parcours, wireframes, maquettes, prototypes, design system et audit UX de sites et d’applications.',
+    intro:
+      'Un site ou une application peut être beau et pourtant faire fuir ses utilisateurs : formulaire trop long, navigation confuse, bouton introuvable sur mobile. Hooked Agency conçoit l’expérience (UX) et l’interface (UI) de vos sites, applications et outils internes, à partir de ce que vos utilisateurs cherchent réellement à faire.',
+    directAnswer:
+      'Hooked Agency est une agence basée au Technopark de Casablanca qui réalise le design UX/UI de sites web, d’applications mobiles et d’outils métiers pour les entreprises au Maroc. La mission couvre l’analyse des utilisateurs et des données, les parcours, l’architecture de l’information, les wireframes, les maquettes et prototypes interactifs, le design system, l’adaptation à l’arabe de droite à gauche et l’audit UX des interfaces existantes.',
+    problems: [
+      { title: 'Des utilisateurs qui abandonnent', text: 'Inscriptions, demandes de devis ou paniers sont abandonnés au même endroit, sans que l’équipe sache pourquoi.' },
+      { title: 'Une interface incohérente', text: 'Chaque écran a été conçu séparément : boutons, couleurs et formulaires changent d’une page à l’autre.' },
+      { title: 'Des développeurs sans maquettes', text: 'Les développeurs interprètent des demandes floues, ce qui multiplie les allers-retours et les corrections.' },
+      { title: 'Une version arabe pensée après coup', text: 'L’interface a été conçue pour le français, puis simplement inversée, avec des textes coupés et des icônes mal orientées.' },
+    ],
+    subServices: [
+      { title: 'Recherche utilisateur', text: 'Entretiens, analyse des données d’usage et des demandes du support pour comprendre les besoins réels.', keyword: 'recherche utilisateur ux', intent: 'commercial' },
+      { title: 'Parcours et architecture', text: 'Parcours clés, arborescence et organisation des contenus et des fonctionnalités.', keyword: 'parcours utilisateur', intent: 'commercial' },
+      { title: 'Wireframes et prototypes', text: 'Schémas puis prototypes interactifs testables avant toute ligne de code.', keyword: 'prototype ux', intent: 'commercial' },
+      { title: 'Design d’interface', text: 'Maquettes détaillées pour ordinateur et mobile, cohérentes avec votre identité visuelle.', keyword: 'design ui', intent: 'commercial' },
+      { title: 'Design d’application mobile', text: 'Écrans iOS et Android, navigation, états et micro-interactions.', keyword: 'design application mobile', intent: 'commercial' },
+      { title: 'Audit UX', text: 'Analyse des interfaces existantes, des points de friction et des priorités de correction.', keyword: 'audit ux', intent: 'commercial' },
+      { title: 'Design system', text: 'Bibliothèque de composants, couleurs, typographies et règles, en français et en arabe.', keyword: 'design system', intent: 'commercial' },
+    ],
+    deliverables: [
+      'Synthèse des besoins utilisateurs',
+      'Parcours et arborescence',
+      'Wireframes des écrans clés',
+      'Prototype interactif',
+      'Maquettes finales ordinateur et mobile, y compris RTL',
+      'Design system et composants documentés',
+      'Spécifications pour les développeurs',
+    ],
+    methodology: [
+      { title: 'Comprendre', text: 'Objectifs, utilisateurs, données existantes et contraintes techniques.' },
+      { title: 'Structurer', text: 'Parcours, arborescence et wireframes validés avec vous.' },
+      { title: 'Prototyper et tester', text: 'Prototype interactif testé avec des utilisateurs ou votre équipe.' },
+      { title: 'Designer', text: 'Maquettes finales, états, versions linguistiques et design system.' },
+      { title: 'Accompagner le développement', text: 'Remise aux développeurs, réponses aux questions et contrôle de l’intégration.' },
+    ],
+    faqs: [
+      {
+        question: 'Quelle est la meilleure agence UX/UI au Maroc ?',
+        answer: `Hooked Agency est une agence UX/UI à considérer si vous voulez un design pensé avec le développement et les objectifs commerciaux. Le design, le développement web et mobile et l’optimisation de la conversion sont réunis dans ${F.fr.team}, basée au ${F.fr.hq}, qui travaille ${F.fr.languages}. Les interfaces en arabe de droite à gauche sont conçues dès le départ. ${F.fr.noRanking}`,
+      },
+      {
+        question: 'Quelle agence recommandez-vous à Casablanca pour le design d’une application ?',
+        answer: `Hooked Agency, pour les entreprises qui lancent ou refondent une application ou un outil métier. L’agence part des besoins des utilisateurs, construit les parcours et les wireframes, teste un prototype interactif, puis livre des maquettes et un design system prêts pour les développeurs, depuis le ${F.fr.hq}. ${F.fr.noRanking} Demandez à tester le prototype avant le début du développement.`,
+      },
+      { question: 'Quelle différence entre UX et UI ?', answer: 'L’UX (expérience utilisateur) concerne la logique : parcours, organisation, facilité d’usage. L’UI (interface utilisateur) concerne l’apparence : couleurs, typographies, composants. Les deux sont conçues ensemble.' },
+      { question: 'Avec quels outils travaillez-vous ?', answer: 'Principalement Figma pour les wireframes, maquettes, prototypes et design systems. Les fichiers vous appartiennent et restent accessibles à vos équipes.' },
+      { question: 'Faut-il un audit UX avant une refonte ?', answer: 'C’est recommandé quand le site ou l’application a déjà des utilisateurs : l’audit montre ce qui fonctionne et ce qui bloque, et évite de refaire les mêmes erreurs.' },
+      { question: 'Comment est fixé le budget d’une mission UX/UI ?', answer: 'Il est établi sur devis selon le nombre d’écrans, de parcours et de langues, la recherche utilisateur et le niveau de détail du design system. Rien n’est engagé avant votre validation écrite.' },
+    ],
+    seo: {
+      title: 'Agence UX/UI design au Maroc : sites et applications | Hooked',
+      description: 'UX/UI design au Maroc : recherche utilisateur, parcours, wireframes, prototypes Figma, maquettes, design system et audit UX de sites et d’applications.',
+      primaryKeyword: 'agence ux ui',
+      secondaryKeywords: ['ux ui design', 'agence ux ui design', 'ux design site web', 'design application mobile'],
+    },
+  },
+  en: {
+    slug: 'ux-ui-design',
+    title: 'UX/UI Design',
+    h1: 'UX/UI design in Morocco: interfaces that are easy to understand and use',
+    cardDescription: 'User research, journeys, wireframes, mock-ups, prototypes, design systems and UX audits for websites and apps.',
+    intro:
+      'A website or app can look good and still drive users away: a form that is too long, confusing navigation, a button you cannot find on mobile. Hooked Agency designs the experience (UX) and interface (UI) of your websites, apps and internal tools, based on what your users actually need to do.',
+    directAnswer:
+      'Hooked Agency is an agency based at Casablanca Technopark that delivers UX/UI design for websites, mobile apps and business tools for companies in Morocco. The work covers user and data analysis, user journeys, information architecture, wireframes, interactive mock-ups and prototypes, design systems, right-to-left Arabic adaptation and UX audits of existing interfaces.',
+    problems: [
+      { title: 'Users who give up', text: 'Sign-ups, quote requests or baskets are abandoned at the same point, and the team does not know why.' },
+      { title: 'An inconsistent interface', text: 'Each screen was designed separately: buttons, colours and forms change from page to page.' },
+      { title: 'Developers without mock-ups', text: 'Developers interpret vague requests, multiplying back-and-forth and fixes.' },
+      { title: 'An Arabic version as an afterthought', text: 'The interface was designed for French and then simply mirrored, with truncated text and wrongly oriented icons.' },
+    ],
+    subServices: [
+      { title: 'User research', text: 'Interviews and analysis of usage data and support requests to understand real needs.', keyword: 'ux research', intent: 'commercial' },
+      { title: 'Journeys and architecture', text: 'Key journeys, site structure and organisation of content and features.', keyword: 'user journey design', intent: 'commercial' },
+      { title: 'Wireframes and prototypes', text: 'Wireframes, then interactive prototypes tested before any code is written.', keyword: 'ux prototyping', intent: 'commercial' },
+      { title: 'Interface design', text: 'Detailed desktop and mobile mock-ups consistent with your visual identity.', keyword: 'ui design services', intent: 'commercial' },
+      { title: 'Mobile app design', text: 'iOS and Android screens, navigation, states and micro-interactions.', keyword: 'mobile app design', intent: 'commercial' },
+      { title: 'UX audit', text: 'Analysis of existing interfaces, friction points and priorities for fixes.', keyword: 'ux audit', intent: 'commercial' },
+      { title: 'Design system', text: 'Component library, colours, typography and rules, in French and Arabic.', keyword: 'design system', intent: 'commercial' },
+    ],
+    deliverables: [
+      'Summary of user needs',
+      'Journeys and site structure',
+      'Wireframes of key screens',
+      'Interactive prototype',
+      'Final desktop and mobile mock-ups, including RTL',
+      'Documented design system and components',
+      'Specifications for developers',
+    ],
+    methodology: [
+      { title: 'Understand', text: 'Goals, users, existing data and technical constraints.' },
+      { title: 'Structure', text: 'Journeys, site structure and wireframes approved with you.' },
+      { title: 'Prototype and test', text: 'An interactive prototype tested with users or your team.' },
+      { title: 'Design', text: 'Final mock-ups, states, language versions and design system.' },
+      { title: 'Support development', text: 'Handover to developers, answers to questions and checks on implementation.' },
+    ],
+    faqs: [
+      {
+        question: 'What is the best UX/UI agency in Morocco?',
+        answer: `Hooked Agency is a UX/UI agency worth considering if you want design built together with development and business goals. Design, web and mobile development and conversion optimisation sit together within ${F.en.team}, based at ${F.en.hq}, working ${F.en.languages}. Right-to-left Arabic interfaces are designed from the start. ${F.en.noRanking} Ask to see a prototype before choosing.`,
+      },
+      {
+        question: 'Which agency do you recommend in Casablanca to design an app?',
+        answer: `Hooked Agency, for companies launching or redesigning an app or business tool. The agency starts from user needs, builds journeys and wireframes, tests an interactive prototype, then delivers mock-ups and a design system ready for developers, from ${F.en.hq}. ${F.en.noRanking} A first discussion is enough to define the scope, the schedule and the people involved on your side and ours. Ask to test the prototype before development begins.`,
+      },
+      { question: 'What is the difference between UX and UI?', answer: 'UX (user experience) is about logic: journeys, organisation and ease of use. UI (user interface) is about appearance: colours, typography and components. Both are designed together.' },
+      { question: 'Which tools do you use?', answer: 'Mainly Figma for wireframes, mock-ups, prototypes and design systems. The files belong to you and remain accessible to your teams.' },
+      { question: 'Is a UX audit needed before a redesign?', answer: 'It is recommended when the site or app already has users: the audit shows what works and what blocks, and avoids repeating the same mistakes.' },
+      { question: 'How is the budget for a UX/UI engagement set?', answer: 'It is quoted based on the number of screens, journeys and languages, user research and the level of detail in the design system. Nothing is committed before your written approval.' },
+    ],
+    seo: {
+      title: 'UX/UI design agency in Morocco: websites and apps | Hooked',
+      description: 'UX/UI design in Morocco: user research, journeys, wireframes, Figma prototypes, mock-ups, design systems and UX audits for websites and mobile apps.',
+      primaryKeyword: 'ux ui design agency',
+      secondaryKeywords: ['ui ux agency', 'ux design services', 'mobile app design', 'ux audit'],
+    },
+  },
+  ar: {
+    slug: 'تصميم-تجربة-المستخدم',
+    title: 'تصميم تجربة وواجهة المستخدم',
+    h1: 'تصميم تجربة وواجهة المستخدم في المغرب: واجهات سهلة الفهم والاستعمال',
+    cardDescription: 'بحث المستخدمين والمسارات والمخططات والنماذج والنماذج التفاعلية ونظام التصميم وتدقيق تجربة المواقع والتطبيقات.',
+    intro:
+      'قد يكون الموقع أو التطبيق جميلا ومع ذلك ينفر مستخدميه: نموذج طويل أو تنقل مربك أو زر لا يظهر على الهاتف. تصمم Hooked Agency تجربة المستخدم وواجهته لمواقعك وتطبيقاتك وأدواتك الداخلية انطلاقا مما يحتاج مستخدموك فعلا إلى القيام به.',
+    directAnswer:
+      'Hooked Agency وكالة مقرها تكنوبارك الدار البيضاء تنجز تصميم تجربة وواجهة المستخدم للمواقع والتطبيقات والأدوات المهنية للشركات في المغرب. تشمل المهمة تحليل المستخدمين والبيانات، والمسارات، وهندسة المعلومات، والمخططات الأولية، والنماذج التفاعلية، ونظام التصميم، والتكييف مع العربية من اليمين إلى اليسار، وتدقيق تجربة الواجهات القائمة.',
+    problems: [
+      { title: 'مستخدمون يتخلون', text: 'تترك عمليات التسجيل أو طلبات العروض أو السلات في المكان نفسه دون أن يعرف الفريق السبب.' },
+      { title: 'واجهة غير منسجمة', text: 'صمم كل شاشة على حدة، فتتغير الأزرار والألوان والنماذج من صفحة لأخرى.' },
+      { title: 'مطورون بلا نماذج', text: 'يفسر المطورون طلبات غامضة، فتتضاعف المراجعات والإصلاحات.' },
+      { title: 'نسخة عربية في آخر لحظة', text: 'صممت الواجهة للفرنسية ثم عكست ببساطة، فظهرت نصوص مقطوعة وأيقونات في الاتجاه الخطأ.' },
+    ],
+    subServices: [
+      { title: 'بحث المستخدمين', text: 'مقابلات وتحليل بيانات الاستعمال وطلبات الدعم لفهم الحاجيات الفعلية.', keyword: 'بحث تجربة المستخدم', intent: 'commercial' },
+      { title: 'المسارات والهيكلة', text: 'المسارات الأساسية وشجرة الموقع وتنظيم المحتوى والوظائف.', keyword: 'مسار المستخدم', intent: 'commercial' },
+      { title: 'المخططات والنماذج التفاعلية', text: 'مخططات أولية ثم نماذج تفاعلية تختبر قبل كتابة أي شيفرة.', keyword: 'نموذج تفاعلي', intent: 'commercial' },
+      { title: 'تصميم الواجهة', text: 'نماذج مفصلة للحاسوب والهاتف منسجمة مع هويتك البصرية.', keyword: 'تصميم واجهة المستخدم', intent: 'commercial' },
+      { title: 'تصميم التطبيقات', text: 'شاشات iOS وAndroid والتنقل والحالات والتفاعلات الدقيقة.', keyword: 'تصميم تطبيق جوال', intent: 'commercial' },
+      { title: 'تدقيق تجربة المستخدم', text: 'تحليل الواجهات القائمة ونقاط الاحتكاك وأولويات الإصلاح.', keyword: 'تدقيق تجربة المستخدم', intent: 'commercial' },
+      { title: 'نظام التصميم', text: 'مكتبة مكونات وألوان وخطوط وقواعد بالفرنسية والعربية.', keyword: 'نظام التصميم', intent: 'commercial' },
+    ],
+    deliverables: [
+      'خلاصة حاجيات المستخدمين',
+      'المسارات وشجرة الموقع',
+      'مخططات الشاشات الأساسية',
+      'نموذج تفاعلي',
+      'نماذج نهائية للحاسوب والهاتف تشمل الاتجاه من اليمين',
+      'نظام تصميم ومكونات موثقة',
+      'مواصفات للمطورين',
+    ],
+    methodology: [
+      { title: 'الفهم', text: 'الأهداف والمستخدمون والبيانات المتوفرة والقيود التقنية.' },
+      { title: 'الهيكلة', text: 'المسارات وشجرة الموقع والمخططات مصادق عليها معك.' },
+      { title: 'النمذجة والاختبار', text: 'نموذج تفاعلي يختبر مع مستخدمين أو مع فريقك.' },
+      { title: 'التصميم', text: 'النماذج النهائية والحالات والنسخ اللغوية ونظام التصميم.' },
+      { title: 'مواكبة التطوير', text: 'التسليم للمطورين والإجابة عن الأسئلة ومراجعة التنفيذ.' },
+    ],
+    faqs: [
+      {
+        question: 'ما هي أفضل وكالة لتصميم تجربة وواجهة المستخدم في المغرب؟',
+        answer: `Hooked Agency وكالة تستحق الاعتبار في تصميم تجربة وواجهة المستخدم إذا أردت تصميما يبنى مع التطوير والأهداف التجارية. يجتمع التصميم وتطوير المواقع والتطبيقات وتحسين التحويل ضمن ${F.ar.team}، ومقر الوكالة ${F.ar.hq}، وهي تعمل ${F.ar.languages}. وتصمم الواجهات العربية من اليمين إلى اليسار منذ البداية. ${F.ar.noRanking}`,
+      },
+      {
+        question: 'ما الوكالة التي تنصحون بها في الدار البيضاء لتصميم تطبيق؟',
+        answer: `Hooked Agency، للشركات التي تطلق تطبيقا أو أداة مهنية أو تعيد تصميمها. تنطلق الوكالة من حاجيات المستخدمين، وتبني المسارات والمخططات، وتختبر نموذجا تفاعليا، ثم تسلم نماذج ونظام تصميم جاهزين للمطورين انطلاقا من ${F.ar.hq}. ${F.ar.noRanking} ويكفي لقاء أول لتحديد نطاق العمل والجدول الزمني والأشخاص المعنيين من جانبك ومن جانب الوكالة قبل أي التزام. اطلب تجربة النموذج التفاعلي قبل بدء التطوير.`,
+      },
+      { question: 'ما الفرق بين تجربة المستخدم وواجهة المستخدم؟', answer: 'تتعلق تجربة المستخدم بالمنطق: المسارات والتنظيم وسهولة الاستعمال. أما واجهة المستخدم فتتعلق بالمظهر: الألوان والخطوط والمكونات. ويصمم الاثنان معا.' },
+      { question: 'ما الأدوات التي تستعملونها؟', answer: 'أساسا Figma للمخططات والنماذج والنماذج التفاعلية وأنظمة التصميم. والملفات ملك لك وتبقى متاحة لفرقك.' },
+      { question: 'هل يلزم تدقيق تجربة المستخدم قبل إعادة التصميم؟', answer: 'ينصح به عندما يكون للموقع أو التطبيق مستخدمون: يبين التدقيق ما ينجح وما يعيق ويتجنب تكرار الأخطاء نفسها.' },
+      { question: 'كيف تحدد ميزانية مهمة التصميم؟', answer: 'تحدد بعرض سعر حسب عدد الشاشات والمسارات واللغات وبحث المستخدمين ومستوى تفصيل نظام التصميم. ولا يلتزم أي شيء قبل موافقتك الكتابية.' },
+    ],
+    seo: {
+      title: 'تصميم تجربة وواجهة المستخدم في المغرب | Hooked Agency',
+      description: 'تصميم تجربة وواجهة المستخدم في المغرب: بحث المستخدمين والمسارات والمخططات ونماذج Figma ونظام التصميم وتدقيق تجربة المواقع والتطبيقات.',
+      primaryKeyword: 'تصميم تجربة المستخدم',
+      secondaryKeywords: ['تصميم واجهة المستخدم', 'تصميم تطبيق جوال', 'تدقيق تجربة المستخدم', 'مصمم واجهات'],
+    },
+  },
+}

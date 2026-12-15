@@ -82,4 +82,40 @@ export const INTEL77: Record<string, L & { terms: string[] }> = {
     ar: ['وكالة بناء الروابط', 'وكالات بناء الروابط'],
     terms: ['netlinking', 'backlink', 'backlinks', 'link building', 'linkbuilding', 'الروابط الخلفية'],
   },
+  'agence-wordpress': {
+    fr: ['agence WordPress', 'agences WordPress'],
+    en: ['WordPress agency', 'WordPress agencies'],
+    ar: ['وكالة ووردبريس', 'وكالات ووردبريس'],
+    terms: ['wordpress', 'woocommerce', 'ووردبريس'],
+  },
+  'creation-site-vitrine': {
+    fr: ['agence de création de site vitrine', 'agences de création de site vitrine'],
+    en: ['showcase website agency', 'showcase website agencies'],
+    ar: ['وكالة إنشاء المواقع التعريفية', 'وكالات إنشاء المواقع التعريفية'],
+    terms: ['site vitrine', 'showcase website', 'business website', 'موقع تعريفي'],
+  },
+  'refonte-site-web': {
+    fr: ['agence de refonte de site web', 'agences de refonte de site web'],
+    en: ['website redesign agency', 'website redesign agencies'],
+    ar: ['وكالة إعادة تصميم المواقع', 'وكالات إعادة تصميم المواقع'],
+    terms: ['refonte', 'website redesign', 'redesign', 'إعادة تصميم'],
+  },
+  'maintenance-site-web': {
+    fr: ['agence de maintenance de site web', 'agences de maintenance de site web'],
+    en: ['website maintenance agency', 'website maintenance agencies'],
+    ar: ['وكالة صيانة المواقع', 'وكالات صيانة المواقع'],
+    terms: ['maintenance site', 'maintenance wordpress', 'website maintenance', 'صيانة المواقع', 'صيانة موقع'],
+  },
+  'creation-landing-page': {
+    fr: ['agence de création de landing page', 'agences de création de landing page'],
+    en: ['landing page agency', 'landing page agencies'],
+    ar: ['وكالة تصميم صفحات الهبوط', 'وكالات تصميم صفحات الهبوط'],
+    terms: ['landing page', 'page d atterrissage', 'page de vente', 'صفحة هبوط'],
+  },
+  'ux-ui-design': {
+    fr: ['agence UX/UI', 'agences UX/UI'],
+    en: ['UX/UI design agency', 'UX/UI design agencies'],
+    ar: ['وكالة تصميم تجربة المستخدم', 'وكالات تصميم تجربة المستخدم'],
+    terms: ['ux', 'ui design', 'ui ux', 'ux ui', 'ux design', 'تجربة المستخدم', 'واجهة المستخدم'],
+  },
 }
