@@ -83,6 +83,7 @@ export const NAV: NavGroup[] = [
       { id: 'gsc', label: 'Performances Google Search Console', icon: 'Globe', href: c('search-performance', where('source', 'equals', 'gsc')), status: 'credentials', note: 'Compte de service Search Console non configuré ; import CSV possible', access: { collection: 'search-performance' } },
       { id: 'bing', label: 'Performances Bing', icon: 'Globe', href: c('search-performance', where('source', 'equals', 'bing')), status: 'credentials', note: 'Clé API Bing Webmaster non configurée ; import CSV possible', access: { collection: 'search-performance' } },
       { id: 'coverage', label: 'Couverture services × villes', icon: 'Map', href: '/admin/coverage', legacy: 'Lien « Couverture »' },
+      { id: 'coverage-decisions', label: 'Décisions de couverture', icon: 'ListChecks', href: c('coverage-decisions'), access: { collection: 'coverage-decisions' }, note: 'Motif de chaque combinaison différée ou consolidée' },
       { id: 'linking', label: 'Maillage interne', icon: 'Network', href: '/admin/linking', access: { roles: SEO } },
       { id: 'internal-links', label: 'Registre des liens internes', icon: 'Link2', href: c('internal-links'), access: { collection: 'internal-links' } },
       { id: 'technical-seo', label: 'SEO technique et automatisations', icon: 'Wrench', href: '/admin/seo-tools', legacy: 'Lien « Automatisations SEO / GEO »' },

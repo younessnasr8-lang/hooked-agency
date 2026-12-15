@@ -9,6 +9,18 @@ const th: React.CSSProperties = { textAlign: 'start', padding: '6px 8px', border
 const td: React.CSSProperties = { padding: '5px 8px', borderBottom: '1px solid var(--theme-elevation-100)', verticalAlign: 'top', whiteSpace: 'nowrap' }
 const COLORS = { published: '#16a34a', draft: '#d97706', missing: 'var(--theme-elevation-400)' }
 const LABEL = { published: 'Publiée', draft: 'Brouillon', missing: 'Manquante' }
+const DECISION: Record<string, { label: string; mark: string; color: string }> = {
+  'in-progress': { label: 'En préparation', mark: 'P', color: '#d97706' },
+  consolidated: { label: 'Consolidée', mark: 'C', color: '#2563eb' },
+  deferred: { label: 'Différée', mark: 'R', color: '#64748b' },
+}
+const decisionText = (d?: Cell['decision']) =>
+  d ? `${DECISION[d.kind]?.label ?? d.kind} : ${d.reason}${d.into ? ` → ${d.into}` : ''}${d.reviewAt ? ` (réexamen ${d.reviewAt})` : ''}` : ''
+/** Décision documentée (P, C, R) ou « ! » rouge : combinaison sans page ni décision. */
+function DecisionMark({ d, undocumented }: { d?: Cell['decision']; undocumented: boolean }) {
+  if (d) return <span style={{ fontSize: 10, fontWeight: 700, color: DECISION[d.kind]?.color }}>{DECISION[d.kind]?.mark ?? '?'}</span>
+  return undocumented ? <span style={{ fontSize: 10, fontWeight: 700, color: '#dc2626' }}>!</span> : null
+}
 const DEMAND = { confirmed: 'Demande confirmée', unmeasured: 'Demande non mesurée', none: 'Aucune donnée' }
 
 function CellView({ c }: { c: Cell }) {
@@ -20,6 +32,8 @@ function CellView({ c }: { c: Cell }) {
     c.toOptimize ? 'À optimiser (contrôle qualité ou relecture)' : '',
     c.cannibal ? 'Risque de cannibalisation : plusieurs pages' : '',
     c.note ?? '',
+    decisionText(c.decision),
+    c.undocumented ? 'Non documentée : décision et motif à saisir' : '',
   ].filter(Boolean).join('\n')
   const body = (
     <span title={title} style={{ display: 'inline-flex', gap: 4, alignItems: 'center' }}>
@@ -27,6 +41,7 @@ function CellView({ c }: { c: Cell }) {
       {c.status !== 'missing' && <span style={{ fontSize: 11, opacity: 0.8 }}>{(['fr', 'en', 'ar'] as const).map((l) => (c.langs[l] ? l.toUpperCase() : '··')).join(' ')}</span>}
       {c.demand === 'confirmed' && <span style={{ fontSize: 10, color: '#6236F5', fontWeight: 700 }}>D</span>}
       {c.cannibal && <span style={{ fontSize: 10, color: '#dc2626', fontWeight: 700 }}>×2</span>}
+      <DecisionMark d={c.decision} undocumented={c.undocumented} />
     </span>
   )
   return c.ids[0] ? <a href={`/admin/collections/local-services/${c.ids[0]}`} style={{ textDecoration: 'none' }}>{body}</a> : body
@@ -51,6 +66,11 @@ export async function CoverageView({ initPageResult, params, searchParams }: Adm
     ['Demande non mesurée', t.unmeasured],
     ['Cannibalisation', t.cannibal],
     ['Sous-services', t.subServices],
+    ['Combinaisons (national + villes)', `${t.allCombinations} · ${t.potentialUrls} URL`],
+    ['En préparation', t.inProgress],
+    ['Consolidées', t.consolidated],
+    ['Différées', t.deferred],
+    ['Non documentées', t.undocumented],
   ]
   return (
     <DefaultTemplate i18n={req.i18n} locale={locale} params={params} payload={req.payload} viewActions={req.payload.config.admin?.components?.actions} permissions={permissions} searchParams={searchParams} user={req.user ?? undefined} visibleEntities={visibleEntities}>
@@ -85,10 +105,11 @@ export async function CoverageView({ initPageResult, params, searchParams }: Adm
                     <a href={`/admin/collections/services/${r.service.id}`}>{r.service.title}</a>
                     {r.service.status !== 'published' && <span style={{ color: COLORS.draft }}> · brouillon</span>}
                   </td>
-                  <td style={td} title={`${DEMAND[r.national.demand]} · ${r.national.keywords} mots-clés`}>
+                  <td style={td} title={[`${DEMAND[r.national.demand]} · ${r.national.keywords} mots-clés`, decisionText(r.national.decision), r.national.undocumented ? 'Non documentée' : ''].filter(Boolean).join('\n')}>
                     <span style={{ width: 10, height: 10, borderRadius: 99, background: COLORS[r.service.status as 'published' | 'draft'], display: 'inline-block', marginInlineEnd: 4 }} />
                     <span style={{ fontSize: 11 }}>{(['fr', 'en', 'ar'] as const).map((l) => (r.service.langs[l] ? l.toUpperCase() : '··')).join(' ')}</span>
-                    {r.national.demand === 'confirmed' && <span style={{ fontSize: 10, color: '#6236F5', fontWeight: 700 }}> D</span>}
+                    {r.national.demand === 'confirmed' && <span style={{ fontSize: 10, color: '#6236F5', fontWeight: 700 }}> D</span>}{' '}
+                    <DecisionMark d={r.national.decision} undocumented={r.national.undocumented} />
                   </td>
                   {c.cities.map((city) => <td key={city.id} style={td}><CellView c={r.cells[city.id]} /></td>)}
                   <td style={td}>{r.service.subServices} ({r.service.subServicesLinked})</td>

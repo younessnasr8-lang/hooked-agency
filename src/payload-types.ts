@@ -90,6 +90,7 @@ export interface Config {
     'ad-spend': AdSpend;
     keywords: Keyword;
     'seo-opportunities': SeoOpportunity;
+    'coverage-decisions': CoverageDecision;
     competitors: Competitor;
     'competitor-observations': CompetitorObservation;
     'internal-links': InternalLink;
@@ -143,6 +144,7 @@ export interface Config {
     'ad-spend': AdSpendSelect<false> | AdSpendSelect<true>;
     keywords: KeywordsSelect<false> | KeywordsSelect<true>;
     'seo-opportunities': SeoOpportunitiesSelect<false> | SeoOpportunitiesSelect<true>;
+    'coverage-decisions': CoverageDecisionsSelect<false> | CoverageDecisionsSelect<true>;
     competitors: CompetitorsSelect<false> | CompetitorsSelect<true>;
     'competitor-observations': CompetitorObservationsSelect<false> | CompetitorObservationsSelect<true>;
     'internal-links': InternalLinksSelect<false> | InternalLinksSelect<true>;
@@ -2363,6 +2365,45 @@ export interface AdSpend {
   createdAt: string;
 }
 /**
+ * Une ligne par combinaison service × ville sans page publiée (ville vide = couverture nationale). Motif obligatoire ; une consolidation nomme la page qui couvre l’intention.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "coverage-decisions".
+ */
+export interface CoverageDecision {
+  id: number;
+  /**
+   * Calculé : service × ville.
+   */
+  label?: string | null;
+  service: number | Service;
+  /**
+   * Vide = couverture nationale (page service).
+   */
+  city?: (number | null) | City;
+  decision: 'in-progress' | 'consolidated' | 'deferred';
+  /**
+   * Données réelles uniquement : demande mesurée ou non, contenu local disponible ou non, doublon évité.
+   */
+  reason: string;
+  consolidatedInto?:
+    | ({
+        relationTo: 'services';
+        value: number | Service;
+      } | null)
+    | ({
+        relationTo: 'cities';
+        value: number | City;
+      } | null)
+    | ({
+        relationTo: 'local-services';
+        value: number | LocalService;
+      } | null);
+  reviewAt?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * Concurrents identifiés sur Google, Google Maps, les moteurs IA ou par la direction. Chaque donnée vient d’une observation datée.
  *
  * This interface was referenced by `Config`'s JSON-Schema
@@ -3224,6 +3265,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'seo-opportunities';
         value: number | SeoOpportunity;
+      } | null)
+    | ({
+        relationTo: 'coverage-decisions';
+        value: number | CoverageDecision;
       } | null)
     | ({
         relationTo: 'competitors';
@@ -4814,6 +4859,21 @@ export interface SeoOpportunitiesSelect<T extends boolean = true> {
   onPageAudit?: T;
   strategicRationale?: T;
   notes?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "coverage-decisions_select".
+ */
+export interface CoverageDecisionsSelect<T extends boolean = true> {
+  label?: T;
+  service?: T;
+  city?: T;
+  decision?: T;
+  reason?: T;
+  consolidatedInto?: T;
+  reviewAt?: T;
   updatedAt?: T;
   createdAt?: T;
 }

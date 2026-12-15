@@ -24,6 +24,10 @@ export type Cell = {
   ids: number[]
   slug?: string
   note?: string
+  /** Décision documentée (combinaisons sans page publiée) : en préparation, consolidée, différée. */
+  decision?: { kind: string; reason: string; into?: string; reviewAt?: string }
+  /** Ni page ni décision : exclusion silencieuse à documenter. */
+  undocumented: boolean
 }
 export type Coverage = Awaited<ReturnType<typeof coverageMatrix>>
 
@@ -33,7 +37,7 @@ export async function coverageMatrix(payload: Payload) {
   // Mémoire : seulement les champs utilisés (et non les documents complets dans les 3 langues) ; les 23 000 mots-clés
   // sont agrégés par PostgreSQL (charger chaque document saturait le tas de Node : crash du serveur sur /admin/coverage).
   const all = { overrideAccess: true, depth: 0, pagination: false, limit: 100000, locale: 'all' as never } as const
-  const [svcRes, cityRes, localRes, sectorRes, kwRes] = await Promise.all([
+  const [svcRes, cityRes, localRes, sectorRes, kwRes, decRes] = await Promise.all([
     payload.find({ collection: 'services', ...all, draft: true, sort: 'order', select: { title: true, slug: true, _status: true, subServices: { page: true }, sectors: true } as never }),
     payload.find({ collection: 'cities', ...all, sort: 'order', select: { name: true, slug: true, _status: true } as never }),
     payload.find({ collection: 'local-services', ...all, draft: true, select: { service: true, city: true, slug: true, _status: true, qualityChecked: true, review: true, editorialBrief: true } as never }),
@@ -42,6 +46,7 @@ export async function coverageMatrix(payload: Payload) {
       select service_id, coalesce(city_id, 0) as city_id, count(*)::int as n,
         count(*) filter (where coalesce(volume, 0) > 0 or volume_range in (${sql.join([...MEASURED].map((m) => sql`${m}`), sql`, `)}))::int as measured
       from keywords where service_id is not null group by 1, 2`),
+    payload.find({ collection: 'coverage-decisions', overrideAccess: true, depth: 0, pagination: false, limit: 100000, locale: 'fr', select: { service: true, city: true, decision: true, reason: true, consolidatedInto: true, reviewAt: true } as never }),
   ])
   type S = { id: number; title: L3; slug: L3; _status?: string; subServices?: Record<Loc, { page?: unknown }[]>; sectors?: unknown[] }
   const services = (svcRes.docs as unknown as S[]).map((s) => ({
@@ -71,6 +76,26 @@ export async function coverageMatrix(payload: Payload) {
     const key = `${relId(l.service)}:${relId(l.city)}`
     locals.set(key, [...(locals.get(key) ?? []), l])
   }
+  // Décisions documentées (clé service:ville, ville 0 = national) ; libellé de la page de consolidation
+  type Dec = { service?: unknown; city?: unknown; decision: string; reason: string; reviewAt?: string | null; consolidatedInto?: { relationTo: string; value: unknown } | null }
+  const svcTitle = new Map(services.map((s) => [s.id, s.title]))
+  const cityName = new Map(cities.map((c) => [c.id, c.name]))
+  const localSlug = new Map((localRes.docs as unknown as LS[]).map((l) => [l.id, l.slug?.fr ?? `#${l.id}`]))
+  const intoLabel = (x: Dec['consolidatedInto']) => {
+    const id = relId(x?.value)
+    if (!x || !id) return undefined
+    if (x.relationTo === 'services') return `service « ${svcTitle.get(id) ?? id} »`
+    if (x.relationTo === 'cities') return `ville « ${cityName.get(id) ?? id} »`
+    return `page locale /${localSlug.get(id) ?? id}`
+  }
+  const decisions = new Map<string, Cell['decision']>()
+  for (const d of decRes.docs as unknown as Dec[])
+    decisions.set(`${relId(d.service)}:${relId(d.city) ?? 0}`, {
+      kind: d.decision,
+      reason: d.reason,
+      into: intoLabel(d.consolidatedInto),
+      reviewAt: d.reviewAt ? String(d.reviewAt).slice(0, 10) : undefined,
+    })
   const cell = (serviceId: number, cityId: number): Cell => {
     const pages = locals.get(`${serviceId}:${cityId}`) ?? []
     const k = kw.get(`${serviceId}:${cityId}`) ?? { n: 0, measured: 0 }
@@ -78,7 +103,10 @@ export async function coverageMatrix(payload: Payload) {
     const live = pages.find((p) => p._status === 'published')
     const p = live ?? pages[0]
     const langs = Object.fromEntries(LOCS.map((l) => [l, Boolean(p?.slug?.[l])])) as Record<Loc, boolean>
+    const decision = live ? undefined : decisions.get(`${serviceId}:${cityId}`)
     return {
+      decision,
+      undocumented: !live && !pages.length && !decision,
       status: live ? 'published' : pages.length ? 'draft' : 'missing',
       langs,
       toTranslate: Boolean(p) && LOCS.some((l) => !langs[l]),
@@ -94,7 +122,13 @@ export async function coverageMatrix(payload: Payload) {
   }
   const rows = services.map((s) => ({
     service: s,
-    national: { demand: (kw.get(`${s.id}:0`)?.measured ?? 0) > 0 ? 'confirmed' : (kw.get(`${s.id}:0`)?.n ?? 0) > 0 ? 'unmeasured' : 'none', keywords: kw.get(`${s.id}:0`)?.n ?? 0 } as { demand: Demand; keywords: number },
+    national: {
+      demand: (kw.get(`${s.id}:0`)?.measured ?? 0) > 0 ? 'confirmed' : (kw.get(`${s.id}:0`)?.n ?? 0) > 0 ? 'unmeasured' : 'none',
+      keywords: kw.get(`${s.id}:0`)?.n ?? 0,
+      published: s.status === 'published',
+      decision: s.status === 'published' ? undefined : decisions.get(`${s.id}:0`),
+      undocumented: s.status !== 'published' && !decisions.get(`${s.id}:0`),
+    } as { demand: Demand; keywords: number; published: boolean; decision?: Cell['decision']; undocumented: boolean },
     cells: Object.fromEntries(cities.map((c) => [c.id, cell(s.id, c.id)])) as Record<number, Cell>,
   }))
   const sectors = (sectorRes.docs as unknown as { id: number; name: L3; _status?: string; pageEnabled?: boolean; recommendedServices?: unknown[] }[]).map((x) => ({
@@ -119,6 +153,13 @@ export async function coverageMatrix(payload: Payload) {
     confirmed: flat.filter((c) => c.demand === 'confirmed').length,
     unmeasured: flat.filter((c) => c.demand === 'unmeasured').length,
     cannibal: flat.filter((c) => c.cannibal).length,
+    // Cible du plan : services × (villes + national), et 3 URL par combinaison
+    allCombinations: flat.length + rows.length,
+    potentialUrls: (flat.length + rows.length) * LOCS.length,
+    consolidated: flat.filter((c) => c.decision?.kind === 'consolidated').length,
+    deferred: flat.filter((c) => c.decision?.kind === 'deferred').length,
+    inProgress: flat.filter((c) => c.status === 'draft' || c.decision?.kind === 'in-progress').length,
+    undocumented: flat.filter((c) => c.undocumented).length + rows.filter((r) => r.national.undocumented).length,
     subServices: services.reduce((n, s) => n + s.subServices, 0),
   }
   return { services, cities, rows, sectors, totals }
@@ -126,13 +167,16 @@ export async function coverageMatrix(payload: Payload) {
 
 /** Export CSV (une ligne par service × ville). */
 export function coverageCsv(c: Coverage) {
-  const head = ['service', 'ville', 'statut', 'fr', 'en', 'ar', 'a_traduire', 'a_optimiser', 'demande', 'mots_cles', 'mots_cles_mesures', 'cannibalisation', 'slug_fr', 'justification']
+  const head = ['service', 'ville', 'statut', 'fr', 'en', 'ar', 'a_traduire', 'a_optimiser', 'demande', 'mots_cles', 'mots_cles_mesures', 'cannibalisation', 'slug_fr', 'justification', 'decision', 'motif', 'consolidee_dans', 'reexamen', 'non_documentee']
   const esc = (v: unknown) => `"${String(v ?? '').replace(/"/g, '""')}"`
   const lines = [head.join(',')]
-  for (const r of c.rows)
+  for (const r of c.rows) {
+    const n = r.national
+    lines.push([r.service.title, 'Maroc (national)', n.published ? 'published' : r.service.status, '', '', '', '', '', n.demand, n.keywords, '', '', r.service.slug, '', n.decision?.kind, n.decision?.reason, n.decision?.into, n.decision?.reviewAt, n.undocumented].map(esc).join(','))
     for (const city of c.cities) {
       const x = r.cells[city.id]
-      lines.push([r.service.title, city.name, x.status, x.langs.fr, x.langs.en, x.langs.ar, x.toTranslate, x.toOptimize, x.demand, x.keywords, x.measured, x.cannibal, x.slug, x.note].map(esc).join(','))
+      lines.push([r.service.title, city.name, x.status, x.langs.fr, x.langs.en, x.langs.ar, x.toTranslate, x.toOptimize, x.demand, x.keywords, x.measured, x.cannibal, x.slug, x.note, x.decision?.kind, x.decision?.reason, x.decision?.into, x.decision?.reviewAt, x.undocumented].map(esc).join(','))
     }
+  }
   return '﻿' + lines.join('\n')
 }

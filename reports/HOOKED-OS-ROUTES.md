@@ -74,6 +74,7 @@ enregistrées, gérées depuis chaque liste), `payload-jobs-stats` : tables inte
 | Performances Google Search Console | `/admin/collections/search-performance + filtre` | En place, accès externe requis | Intelligence SEO / GEO → Performances Google / Bing |
 | Performances Bing | `/admin/collections/search-performance + filtre` | En place, accès externe requis | Intelligence SEO / GEO → Performances Google / Bing |
 | Couverture services × villes | `/admin/coverage` | En place | Lien « Couverture » |
+| Décisions de couverture | `/admin/collections/coverage-decisions` | Nouveau (phase 2) | — |
 | Maillage interne | `/admin/linking` | En place | Nouvelle vue (0.26) |
 | Registre des liens internes | `/admin/collections/internal-links` | En place | Intelligence SEO / GEO → Maillage interne |
 | SEO technique et automatisations | `/admin/seo-tools` | En place | Lien « Automatisations SEO / GEO » |
