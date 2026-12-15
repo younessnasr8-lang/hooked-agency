@@ -12,6 +12,14 @@
   - tsc, 42/42 tests unitaires, lint.
   - E2E Hooked OS 6/6 ; E2E publics 77/77 et 42/42 ; `verify-release`.
   - 60 captures.
+- **Dernière passe (`879e381`, staging).**
+  - Formulaire « Textes — blog, outils, ressources » réparé : limite PostgreSQL, migration `ui_texts_cases`.
+  - Menu transmis une seule fois ; tableau de bord en parallèle ; corrections mobiles.
+  - Validation : E2E Hooked OS 6/6 ; publics 77/77 et 42/42 ; `verify-release` ; 105/105 routes.
+  - Rapport : `reports/HOOKED-OS-0.26-RAPPORT-FINAL.md`.
+- **Audit staging ↔ production en lecture seule** (`reports/AUDIT-CONTENU-STAGING-PRODUCTION-2026-12-15.md`).
+  - 7 services reclassés seulement sur le staging ; le reste est identique.
+  - 237 URL publiques en 200 ; 17 URL non publiques en 404.
 - **En attente.** Accord de mise en production de 0.26 ; confirmation de la connexion 2FA sur `os.` ; plan maître
   en 37 sections (phase 2).
 

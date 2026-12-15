@@ -18,8 +18,18 @@
     Attribution et reporting, Maillage interne (export CSV), AI Director et agents.
   - Correspondance complète des routes : `reports/HOOKED-OS-ROUTES.md`.
   - Un test unitaire vérifie que chaque collection, global et vue reste atteignable.
+- **Dernière passe (`879e381`).**
+  - « Textes — blog, outils, ressources » lisible : la limite PostgreSQL de 100 arguments était dépassée. Le groupe
+    « Études de cas » passe dans `ui-texts-cases` (migration protégée, formulaire vide dans les deux
+    environnements).
+  - Entrée « Pied de page » corrigée.
+  - Menu transmis une seule fois (−7 Ko par page).
+  - Tableau de bord : requêtes en parallèle.
+  - Corrections mobiles.
+  - 105/105 routes d'administration.
+  - Rapport : `reports/HOOKED-OS-0.26-RAPPORT-FINAL.md`.
 - **Validation staging.**
-  - tsc 0 erreur, 42/42 tests unitaires, lint propre.
+  - tsc 0 erreur, 44/44 tests unitaires, lint propre.
   - E2E Hooked OS 6/6 (ordinateur et mobile, 2FA réelle).
   - E2E publics 77/77 et 42/42 ; `verify-release` passe.
   - 60 captures.
