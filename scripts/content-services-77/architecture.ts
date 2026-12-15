@@ -62,9 +62,10 @@ export const NEW_SERVICES: NewService[] = [
   { key: 'conseil-intelligence-artificielle', name: 'Conseil en intelligence artificielle', category: 'ai', menu: false, slugs: { en: 'ai-consulting', ar: 'استشارات-الذكاء-الاصطناعي' } },
 ]
 
-/** Services existants qui restent publiés mais sortent (ou restent hors) du méga-menu. */
-export const EXISTING_OFF_MENU = ['publicite-digitale', 'generation-leads-b2b']
+/** Hors menu, toujours publiés et indexables. 360° sort du menu le 15/12/2026 pour tenir la cible exacte 43 / 34
+ * redemandée par le client (offre globale déjà portée au menu par « Agence digitale » ; réversible). */
+export const EXISTING_OFF_MENU = ['publicite-digitale', 'generation-leads-b2b', 'accompagnement-marketing-360']
 
-/** Existants : 38 ; au menu après approbation : 38 − 2 = 36 (+ 8 nouveaux = 44, cible annoncée 43 : écart signalé). */
+/** Existants : 38 ; au menu : 38 − 3 = 35, + 8 nouveaux = 43 ; hors menu : 3 + 31 = 34. */
 export const EXISTING_COUNT = 38
 export const TARGET = { total: 77, menu: 43, offMenu: 34 }

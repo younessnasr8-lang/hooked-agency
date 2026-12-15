@@ -6,7 +6,9 @@ test('architecture approuvée : 39 services à créer, 77 au total, 8 au menu', 
   assert.equal(NEW_SERVICES.length, 39)
   assert.equal(EXISTING_COUNT + NEW_SERVICES.length, TARGET.total)
   assert.equal(NEW_SERVICES.filter((s) => s.menu).length, 8)
-  assert.deepEqual(EXISTING_OFF_MENU.sort(), ['generation-leads-b2b', 'publicite-digitale'])
+  assert.deepEqual([...EXISTING_OFF_MENU].sort(), ['accompagnement-marketing-360', 'generation-leads-b2b', 'publicite-digitale'])
+  assert.equal(EXISTING_COUNT - EXISTING_OFF_MENU.length + NEW_SERVICES.filter((s) => s.menu).length, TARGET.menu)
+  assert.equal(EXISTING_OFF_MENU.length + NEW_SERVICES.filter((s) => !s.menu).length, TARGET.offMenu)
 })
 
 test('architecture : 8 catégories, clés et slugs uniques et valides', () => {
