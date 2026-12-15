@@ -1436,3 +1436,11 @@ a.hk-badge:hover {
     display: none;
   }
 }
+
+/* Mobile : le tiroir couvre tout l'écran (comme Payload), au lieu de pousser le contenu */
+@media (max-width: 768px) {
+  :root,
+  html[data-hk-nav='rail'] {
+    --nav-width: 100vw;
+  }
+}

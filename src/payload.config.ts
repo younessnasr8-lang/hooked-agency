@@ -131,6 +131,8 @@ export default buildConfig({
   onInit: async (payload) => {
     if (process.env.NEXT_PHASE === 'phase-production-build' || process.env.JOBS_AUTORUN === 'false') return
     await releaseStaleJobs(payload).catch((e) => payload.logger.error(`Libération des tâches interrompues impossible : ${(e as Error).message}`))
+    // Contrôle périodique : une tâche interrompue sans redémarrage ultérieur est aussi libérée (seuil de 2 h).
+    setInterval(() => void releaseStaleJobs(payload).catch(() => undefined), 30 * 60_000).unref()
   },
   jobs: {
     tasks: [

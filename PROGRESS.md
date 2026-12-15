@@ -1,5 +1,20 @@
 # Progression — 14 décembre 2026
 
+## 15/12 — Hooked OS 0.26 sur staging (finalisation et nouvelle interface)
+- **Finalisation.** Inventaire complet. Les tâches planifiées interrompues sont libérées : `indexationDaily` #63,
+  bloquée depuis le 14/12, a été relancée sur staging.
+- **Nouvelle interface, backend inchangé.**
+  - Système de design clair et sombre ; barre latérale en 12 groupes selon les droits ; Ctrl+K ; notifications.
+  - Tableau de bord exécutif sur données réelles.
+  - 7 nouvelles vues : système, actions et approbations, activité, pipeline, attribution, maillage interne, agents.
+  - Aucune URL ni donnée modifiée ; correspondance des routes testée.
+- **Validation staging.**
+  - tsc, 42/42 tests unitaires, lint.
+  - E2E Hooked OS 6/6 ; E2E publics 77/77 et 42/42 ; `verify-release`.
+  - 60 captures.
+- **En attente.** Accord de mise en production de 0.26 ; confirmation de la connexion 2FA sur `os.` ; plan maître
+  en 37 sections (phase 2).
+
 ## 14/12 nuit — 0.25.1 en production (a476971), graphe de maillage recalculé
 - **Mise en production de `a476971`.**
   - Ancêtre vérifié (`a1a64f8`), sauvegarde complète, données identiques ; `verify-release` passe.

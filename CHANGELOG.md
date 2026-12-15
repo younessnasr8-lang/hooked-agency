@@ -1,5 +1,30 @@
 # Changelog
 
+## 0.26.0 — 15/12/2026 — Hooked OS : finalisation et nouvelle interface (staging, en attente d'accord de production)
+
+- **Finalisation.**
+  - Les tâches planifiées interrompues sont libérées au démarrage et toutes les 30 minutes (seuil 2 h).
+  - Cause : `indexationDaily` restait bloquée en staging depuis le 14/12.
+  - Inventaire complet : `reports/HOOKED-OS-INVENTAIRE-2026-12-14.md`.
+- **Nouvelle interface Hooked OS (aucun changement du backend, des données ni des URL).**
+  - Système de design (#7A3CFF, navy, lavande ; clair et sombre ; animations CSS de 150 à 300 ms ; mouvement
+    réduit respecté) : `reports/HOOKED-OS-DESIGN-SYSTEM.md`.
+  - Barre latérale en 12 groupes filtrée par les droits : favoris, récents, filtre, mode rail, tiroir sur mobile.
+  - En-tête : environnement, recherche Ctrl+K, notifications, thème.
+  - Connexion : logo animé, afficher ou masquer le mot de passe.
+  - Tableau de bord exécutif sur données réelles : mesuré, pas encore de données ou source non connectée ; source
+    indiquée ; périodes de 7, 30 et 90 jours avec comparaison.
+  - 7 nouvelles vues : Santé du système, Centre d'actions (approbations, recommandations), Activité, Pipeline,
+    Attribution et reporting, Maillage interne (export CSV), AI Director et agents.
+  - Correspondance complète des routes : `reports/HOOKED-OS-ROUTES.md`.
+  - Un test unitaire vérifie que chaque collection, global et vue reste atteignable.
+- **Validation staging.**
+  - tsc 0 erreur, 42/42 tests unitaires, lint propre.
+  - E2E Hooked OS 6/6 (ordinateur et mobile, 2FA réelle).
+  - E2E publics 77/77 et 42/42 ; `verify-release` passe.
+  - 60 captures.
+  - Rapport : `reports/HOOKED-OS-REFONTE-0.26.md`.
+
 ## 0.25.1 — 14/12/2026 — Outils toujours liés depuis l'accueil (en production) et graphe de maillage recalculé
 
 - **Régression de 0.25.0 corrigée.** Quand aucune ressource (Academy, Observatory, Insights) n'est publiée,
