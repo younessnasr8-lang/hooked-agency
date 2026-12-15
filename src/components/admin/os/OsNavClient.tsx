@@ -4,7 +4,7 @@ import { useNav } from '@payloadcms/ui'
 import { ChevronRight, ExternalLink, LogOut, PanelLeftClose, PanelLeftOpen, Search, Star, X } from 'lucide-react'
 import Link from 'next/link'
 import { usePathname, useSearchParams } from 'next/navigation'
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { ENV_LABEL, type OsEnv } from './env'
 import { OsIcon } from './icons'
 import { matchRoute, type NavGroup, type NavItem } from './navigation'
@@ -70,24 +70,16 @@ export function OsNavClient({ groups, user, env, site }: { groups: NavGroup[]; u
     setRail(r)
     document.documentElement.dataset.hkNav = r ? 'rail' : 'full'
   }, [])
-  // Ordinateur et portable : menu ouvert par défaut (Payload le ferme sous 1440 px), sauf si l'utilisateur l'a fermé.
-  const navReady = useRef(false)
-  // Payload ferme le menu sous 1440 px dans l'effet qui marque la page « hydratée » : on le rouvre juste après.
+  // Ordinateur (> 1024 px) : barre latérale toujours affichée (le repli se fait en mode rail, icônes seules) ;
+  // en dessous, tiroir de Payload (bouton hamburger).
+  const [desktop, setDesktop] = useState(false)
   useEffect(() => {
-    if (!hydrated) return
-    const t = setTimeout(() => {
-      if (window.matchMedia('(min-width: 1025px)').matches && !readPref<boolean>('nav-closed', false)) setNavOpen(true)
-    }, 0)
-    return () => clearTimeout(t)
-  }, [hydrated]) // eslint-disable-line react-hooks/exhaustive-deps
-  useEffect(() => {
-    if (!hydrated) return
-    if (!navReady.current) {
-      navReady.current = true
-      return
-    }
-    if (window.matchMedia('(min-width: 1025px)').matches) writePref('nav-closed', !navOpen)
-  }, [navOpen, hydrated])
+    const mq = window.matchMedia('(min-width: 1025px)')
+    const on = () => setDesktop(mq.matches)
+    on()
+    mq.addEventListener('change', on)
+    return () => mq.removeEventListener('change', on)
+  }, [])
   useEffect(() => {
     if (current?.item.href) setRecents(addRecent(current.item.id))
   }, [current?.item.id]) // eslint-disable-line react-hooks/exhaustive-deps
@@ -113,9 +105,10 @@ export function OsNavClient({ groups, user, env, site }: { groups: NavGroup[]; u
     .slice(0, 2)
     .toUpperCase()
 
-  const classes = ['nav', 'hk-nav', navOpen && 'nav--nav-open', hydrated && 'nav--nav-hydrated'].filter(Boolean).join(' ')
+  const visible = navOpen || desktop
+  const classes = ['nav', 'hk-nav', visible && 'nav--nav-open', hydrated && 'nav--nav-hydrated'].filter(Boolean).join(' ')
   return (
-    <aside className={classes} inert={!navOpen ? true : undefined} aria-label="Navigation de Hooked OS">
+    <aside className={classes} inert={!visible ? true : undefined} aria-label="Navigation de Hooked OS">
       <div className="nav__scroll" ref={navRef}>
         <div className="hk-nav__top">
           <Link href="/admin" className="hk-nav__brand" aria-label="Hooked OS — tableau de bord" prefetch={false}>
