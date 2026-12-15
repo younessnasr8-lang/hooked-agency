@@ -165,7 +165,7 @@ for (const [frSlug, fix] of Object.entries(LOCAL)) {
   const pub = await payload.findByID({ collection: 'local-services', id: doc.id, locale: 'fr', depth: 0, overrideAccess: true })
   if ((pub as { _status?: string })._status === 'published' && (pub as { qualityChecked?: boolean }).qualityChecked) { log(`= ${target} déjà publiée`); continue }
   for (const loc of LOCS) {
-    const cur = (await payload.findByID({ collection: 'local-services', id: doc.id, locale: loc, draft: true, ...o })) as Record<string, unknown>
+    const cur = (await payload.findByID({ collection: 'local-services', id: doc.id, locale: loc, draft: true, ...o })) as unknown as Record<string, unknown>
     if (!cur.slug || !cur.h1 || !cur.localContent) { console.error(`✘ ${frSlug} (${loc}) incomplet`); process.exit(1) }
     let data = strip(cur)
     if (loc === 'fr') data = deep(data, elide) as Record<string, unknown>
@@ -199,7 +199,7 @@ else {
   const recommendedServices = (await Promise.all(['creation-site-web', 'agence-seo', 'agence-linkedin-ads', 'production-video-ugc'].map(svc))).filter(Boolean)
   if (recommendedServices.length !== 4) { console.error('✘ services recommandés introuvables'); process.exit(1) }
   for (const loc of LOCS) {
-    const cur = (await payload.findByID({ collection: 'sectors', id: btp.id, locale: loc, draft: true, ...o })) as Record<string, unknown>
+    const cur = (await payload.findByID({ collection: 'sectors', id: btp.id, locale: loc, draft: true, ...o })) as unknown as Record<string, unknown>
     const { seoPrimaryKeyword, ...content } = BTP[loc]
     const seo = { ...(cur.seo as object), ...(seoPrimaryKeyword ? { primaryKeyword: seoPrimaryKeyword } : {}) }
     const data = { ...strip(cur), ...content, seo, recommendedServices, pageEnabled: true, _status: 'published' }
