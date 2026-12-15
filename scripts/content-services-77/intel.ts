@@ -118,4 +118,58 @@ export const INTEL77: Record<string, L & { terms: string[] }> = {
     ar: ['وكالة تصميم تجربة المستخدم', 'وكالات تصميم تجربة المستخدم'],
     terms: ['ux', 'ui design', 'ui ux', 'ux ui', 'ux design', 'تجربة المستخدم', 'واجهة المستخدم'],
   },
+  'creation-logo': {
+    fr: ['agence de création de logo', 'agences de création de logo'],
+    en: ['logo design agency', 'logo design agencies'],
+    ar: ['وكالة تصميم الشعارات', 'وكالات تصميم الشعارات'],
+    terms: ['logo', 'creation logo', 'logo design', 'شعار', 'لوجو'],
+  },
+  'creation-charte-graphique': {
+    fr: ['agence de charte graphique', 'agences de charte graphique'],
+    en: ['brand guidelines agency', 'brand guidelines agencies'],
+    ar: ['وكالة دليل الهوية البصرية', 'وكالات دليل الهوية البصرية'],
+    terms: ['charte graphique', 'brand guidelines', 'guide de marque', 'brand book', 'دليل الهوية'],
+  },
+  'design-graphique': {
+    fr: ['agence de design graphique', 'agences de design graphique'],
+    en: ['graphic design agency', 'graphic design agencies'],
+    ar: ['وكالة التصميم الجرافيكي', 'وكالات التصميم الجرافيكي'],
+    terms: ['design graphique', 'graphiste', 'graphic design', 'infographiste', 'تصميم جرافيكي', 'مصمم جرافيك'],
+  },
+  'film-institutionnel': {
+    fr: ['agence de film institutionnel', 'agences de film institutionnel'],
+    en: ['corporate film production company', 'corporate film production companies'],
+    ar: ['شركة إنتاج الأفلام المؤسساتية', 'شركات إنتاج الأفلام المؤسساتية'],
+    terms: ['film institutionnel', 'video institutionnelle', 'film corporate', 'corporate film', 'corporate video', 'فيلم مؤسساتي'],
+  },
+  'spot-publicitaire': {
+    fr: ['agence de spot publicitaire', 'agences de spot publicitaire'],
+    en: ['commercial production company', 'commercial production companies'],
+    ar: ['شركة إنتاج الإعلانات المصورة', 'شركات إنتاج الإعلانات المصورة'],
+    terms: ['spot publicitaire', 'film publicitaire', 'tv commercial', 'production publicitaire', 'إعلان مصور'],
+  },
+  'photographie-produit-packshot': {
+    fr: ['studio de photographie produit', 'studios de photographie produit'],
+    en: ['product photography studio', 'product photography studios'],
+    ar: ['استوديو تصوير المنتجات', 'استوديوهات تصوير المنتجات'],
+    terms: ['packshot', 'photo produit', 'photographie produit', 'product photography', 'تصوير المنتجات'],
+  },
+  'creation-de-contenu': {
+    fr: ['agence de création de contenu', 'agences de création de contenu'],
+    en: ['content creation agency', 'content creation agencies'],
+    ar: ['وكالة صناعة المحتوى', 'وكالات صناعة المحتوى'],
+    terms: ['creation de contenu', 'création de contenu', 'content creation', 'createur de contenu', 'صناعة المحتوى'],
+  },
+  'redaction-web-copywriting': {
+    fr: ['agence de rédaction web', 'agences de rédaction web'],
+    en: ['copywriting agency', 'copywriting agencies'],
+    ar: ['وكالة كتابة المحتوى', 'وكالات كتابة المحتوى'],
+    terms: ['redaction web', 'rédaction web', 'copywriting', 'copywriter', 'redacteur web', 'كتابة المحتوى'],
+  },
+  'social-listening-veille-digitale': {
+    fr: ['agence de social listening', 'agences de social listening'],
+    en: ['social listening agency', 'social listening agencies'],
+    ar: ['وكالة الرصد الرقمي', 'وكالات الرصد الرقمي'],
+    terms: ['social listening', 'veille digitale', 'veille concurrentielle', 'media monitoring', 'social media monitoring', 'الرصد الرقمي'],
+  },
 }

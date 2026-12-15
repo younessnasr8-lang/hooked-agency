@@ -129,6 +129,14 @@ for (const s of defs) {
   }
   if (!INTEL77[s.key]) issues.push(`${s.key} : intelligence (intel.ts) manquante`)
 }
+// un mot-clé de la base ne peut cibler qu'un service (sinon il change de page à chaque passage)
+const kwOwner = new Map<string, string>()
+for (const s of defs)
+  for (const k of s.keywordsFromBase) {
+    const prev = kwOwner.get(k)
+    if (prev && prev !== s.key) issues.push(`mot-clé « ${k} » rattaché à ${prev} et à ${s.key}`)
+    kwOwner.set(k, s.key)
+  }
 if (issues.length) {
   console.error('✘ contrôle qualité :\n  - ' + issues.join('\n  - '))
   process.exit(1)

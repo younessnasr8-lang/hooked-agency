@@ -13,7 +13,7 @@ export const SERVICE: ServiceV2 = {
   subServicePages: { 2: 'redaction-web-copywriting', 4: 124, 5: 'maintenance-site-web' },
   keywordsFromBase: [
     'créer un site vitrine', 'création site vitrine', 'faire un site vitrine', 'creation site vitrine', 'création de site vitrine',
-    'site vitrine wordpress', 'site vitrine et e commerce', 'site vitrine et site marchand',
+    'site vitrine wordpress', 'site vitrine et e commerce',
   ],
   keywordsToMeasure: [
     'création site vitrine maroc',
