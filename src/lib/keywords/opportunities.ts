@@ -1,6 +1,7 @@
 import type { Payload } from 'payload'
 import { systemPages } from '../../i18n/config'
 import { normalizeKw } from './classify'
+import { deVille } from '../../i18n/elision'
 import { loadMappingContext, resolveTarget } from './importer'
 
 /**
@@ -148,7 +149,7 @@ const T = {
     method: 'Notre méthode en 4 étapes',
     pricing: 'Tarifs et facteurs de prix',
     faq: 'Questions fréquentes',
-    local: (c: string) => `Le marché de ${c} : contexte et secteurs`,
+    local: (c: string) => `Le marché ${deVille(c)} : contexte et secteurs`,
     meta: (l: string, c?: string) =>
       `${l} ${c ? `à ${c}` : 'au Maroc'} : stratégie, exécution et résultats mesurés. Hooked, basée à Casablanca, accompagne tout le Maroc. Demandez un devis.`,
     guide: (l: string) => `Guide : ${l.toLowerCase()}`,

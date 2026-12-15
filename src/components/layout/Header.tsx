@@ -259,32 +259,36 @@ export function Header({
                       active={active === 'services'}
                     />
                   </button>
-                  <div className="invisible absolute inset-x-0 top-full z-50 mx-auto w-[min(94vw,1080px)] pt-1 opacity-0 transition duration-200 group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
-                    <div className="grid max-h-[calc(100vh-7rem)] grid-cols-4 gap-x-6 gap-y-5 overflow-y-auto whitespace-normal overscroll-contain rounded-3xl border border-line bg-white p-6 shadow-2xl">
-                      {byCat.map((cat) => (
-                        <div key={cat.key}>
-                          <p className="mb-2 text-xs font-semibold tracking-wide text-violet uppercase rtl:tracking-normal">
-                            {cat.name}
-                          </p>
-                          <ul className="space-y-1">
-                            {cat.items.map((s) => (
-                              <li key={s.id}>
-                                <Link
-                                  href={pagePath(locale, s.slug)}
-                                  className="flex items-start gap-2 rounded-lg px-2 py-1.5 text-sm leading-snug text-ink hover:bg-lavande"
-                                >
-                                  <span className="mt-0.5 grid size-4 shrink-0 place-items-center" aria-hidden="true">
-                                    <Icon name={s.icon || 'sparkles'} className="size-4 text-violet" />
-                                  </span>
-                                  {s.title}
-                                </Link>
-                              </li>
-                            ))}
-                          </ul>
-                        </div>
-                      ))}
+                  <div className="invisible absolute inset-x-0 top-full z-50 mx-auto w-[min(96vw,1180px)] pt-1 opacity-0 transition duration-200 group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
+                    {/* Catégories empilées en colonnes (CSS columns) : pas de rangées alignées sur la plus longue catégorie,
+                        donc pas d'espaces vides ; lignes compactes pour tenir sans défilement sur un écran portable. */}
+                    <div className="max-h-[calc(100vh-6rem)] overflow-y-auto whitespace-normal overscroll-contain rounded-3xl border border-line bg-white p-5 shadow-2xl">
+                      <div className="columns-3 gap-x-5 xl:columns-4">
+                        {byCat.map((cat) => (
+                          <div key={cat.key} className="mb-4 break-inside-avoid">
+                            <p className="mb-1 px-2 text-[11px] font-semibold tracking-wide text-violet uppercase rtl:tracking-normal">
+                              {cat.name}
+                            </p>
+                            <ul>
+                              {cat.items.map((s) => (
+                                <li key={s.id}>
+                                  <Link
+                                    href={pagePath(locale, s.slug)}
+                                    className="flex items-start gap-2 rounded-lg px-2 py-1 text-[13px] leading-snug text-ink hover:bg-lavande"
+                                  >
+                                    <span className="mt-0.5 grid size-3.5 shrink-0 place-items-center" aria-hidden="true">
+                                      <Icon name={s.icon || 'sparkles'} className="size-3.5 text-violet" />
+                                    </span>
+                                    {s.title}
+                                  </Link>
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+                        ))}
+                      </div>
                       {item.showAllLink !== false && (
-                        <div className="col-span-4 flex items-center justify-between rounded-2xl bg-ice px-4 py-3">
+                        <div className="mt-1 flex items-center justify-between rounded-2xl bg-ice px-4 py-2.5">
                           <Link
                             href={systemPath(locale, 'services')}
                             className="text-sm font-semibold text-hooked hover:underline"
@@ -332,7 +336,7 @@ export function Header({
                   </div>
                 </div>
               )
-            if (item.kind === 'sectors' && sectors.length > 0)
+            if (item.kind === 'sectors' && sectorLinks.length > 0)
               return (
                 <div key={idx} className="group relative">
                   <button type="button" className="cursor-default" aria-haspopup="true">
@@ -341,24 +345,18 @@ export function Header({
                       active={active === 'sectors'}
                     />
                   </button>
-                  <div className="invisible absolute start-0 top-full z-50 w-60 pt-4 opacity-0 transition duration-200 group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
-                    <ul className="rounded-2xl border border-line bg-white p-3 shadow-2xl">
-                      {sectors.map((s) => (
+                  {/* Secteurs : deux colonnes compactes, seulement les pages publiées (comme le menu mobile). */}
+                  <div className="invisible absolute start-0 top-full z-50 w-[min(92vw,34rem)] pt-4 opacity-0 transition duration-200 group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
+                    <ul className="grid max-h-[calc(100vh-7rem)] grid-cols-2 gap-x-2 overflow-y-auto whitespace-normal rounded-2xl border border-line bg-white p-3 shadow-2xl">
+                      {sectors.filter((s) => s.pageEnabled).map((s) => (
                         <li key={s.id}>
-                          {s.pageEnabled ? (
-                            <Link
-                              href={pagePath(locale, s.slug)}
-                              className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-ink hover:bg-lavande"
-                            >
-                              <Icon name={s.icon} className="size-4 text-violet" />
-                              {s.name}
-                            </Link>
-                          ) : (
-                            <span className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-ink">
-                              <Icon name={s.icon} className="size-4 text-violet" />
-                              {s.name}
-                            </span>
-                          )}
+                          <Link
+                            href={pagePath(locale, s.slug)}
+                            className="flex items-start gap-2 rounded-lg px-2.5 py-1.5 text-[13px] leading-snug text-ink hover:bg-lavande"
+                          >
+                            <Icon name={s.icon} className="mt-0.5 size-3.5 shrink-0 text-violet" />
+                            {s.name}
+                          </Link>
                         </li>
                       ))}
                     </ul>

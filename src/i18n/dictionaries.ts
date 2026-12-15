@@ -1,5 +1,6 @@
 import type { Locale } from './config'
 import { getUiOverrides } from '../lib/uiTexts'
+import { deVille } from './elision'
 
 const fr = {
   nav: {
@@ -92,7 +93,7 @@ const fr = {
     servicesTitleA: 'Une expertise 360° en marketing digital au service des entreprises de',
     challengesTitle: (c: string) => `Les enjeux digitaux à ${c}`,
     playbooksTitle: (c: string) => `Notre approche par secteur à ${c}`,
-    howWeWorkTitle: (c: string) => `Comment nous accompagnons les entreprises de ${c}`,
+    howWeWorkTitle: (c: string) => `Comment nous accompagnons les entreprises ${deVille(c)}`,
     sectorsEyebrow: (c: string) => `Secteurs accompagnés à ${c}`,
     sectorsTitle: 'Nous accompagnons les leaders de tous les secteurs',
     sectorsText:
@@ -112,7 +113,7 @@ const fr = {
     basedIn:
       'Basée à Casablanca, Hooked Agency accompagne les entreprises de toute la ville et du reste du Maroc.',
     servesFrom: (c: string) =>
-      `Hooked Agency est basée à Casablanca et accompagne les entreprises de ${c} à distance et lors de rendez-vous sur place.`,
+      `Hooked Agency est basée à Casablanca et accompagne les entreprises ${deVille(c)} à distance et lors de rendez-vous sur place.`,
   },
   service: {
     eyebrow: 'Expertise',
@@ -417,7 +418,7 @@ const fr = {
     testimonialsTitle: 'Ils en parlent',
     sameCityTitle: (c: string) => `Nos autres services à ${c}`,
     aboutTitle: 'Hooked Agency, en bref',
-    sectorsLocalTitle: (c: string) => `Expertise sectorielle : le tissu économique de ${c}`,
+    sectorsLocalTitle: (c: string) => `Expertise sectorielle : le tissu économique ${deVille(c)}`,
     sectorsLocalNote:
       'Secteurs du marché local que nous accompagnons. Les références clients publiées sont uniquement des collaborations vérifiées.',
     problemsLocalTitle: (c: string) => `Les défis des entreprises à ${c}`,

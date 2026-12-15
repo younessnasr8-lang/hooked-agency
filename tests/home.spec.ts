@@ -33,3 +33,31 @@ for (const l of ['fr', 'en', 'ar']) {
     )
   })
 }
+
+/** Méga-menu : sur un écran portable (1366 × 768), Services et Secteurs s'ouvrent sans défilement interne, en vrais liens. */
+for (const l of ['fr', 'ar']) {
+  test(`méga-menu ${l} : sans défilement sur 1366 × 768`, async ({ page, isMobile }) => {
+    test.skip(isMobile, 'menu de bureau')
+    await page.setViewportSize({ width: 1366, height: 768 })
+    await page.goto(`/${l}`)
+    const nav = page.getByRole('navigation', { name: 'Navigation principale' })
+    const triggers = nav.locator('button[aria-haspopup="true"]')
+    const n = await triggers.count()
+    expect(n).toBeGreaterThan(1)
+    for (let i = 0; i < n; i++) {
+      const group = triggers.nth(i).locator('xpath=..')
+      await triggers.nth(i).hover()
+      const panel = group.locator(':scope > div').last()
+      await expect(panel).toBeVisible()
+      const m = await panel.evaluate((e) => {
+        const all = [e, ...Array.from(e.querySelectorAll('*'))] as HTMLElement[]
+        const overflow = Math.max(0, ...all.filter((x) => getComputedStyle(x).overflowY === 'auto').map((x) => x.scrollHeight - x.clientHeight))
+        return { overflow, bottom: e.getBoundingClientRect().bottom }
+      })
+      expect(m.overflow, `menu ${i} : ${m.overflow}px masqués`).toBeLessThanOrEqual(1)
+      expect(m.bottom).toBeLessThanOrEqual(768)
+      expect(await panel.locator('li > span').count(), 'aucune entrée sans lien').toBe(0)
+      await page.mouse.move(5, 700)
+    }
+  })
+}
