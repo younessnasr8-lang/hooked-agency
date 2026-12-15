@@ -37,7 +37,22 @@
     124 consolidées, 69 différées) ; 0 non documentée.
   - Sauvegarde `avant-phase2-lot2-20261215-1130.dump`.
   - E2E 73/73 et 39/39 ; 0 lead créé.
-- **Suite.** Plan maître commercial en 37 sections, à recevoir ; il inclura :
+- **Phase 2, lot 3 : maillage par les modèles, en production (`3ed8bbe`, 15/12 14:46).**
+  - Sont maintenant des liens : les cartes secteurs des pages villes, le badge et le fil d’Ariane des pages
+    locales (ville), les secteurs locaux homonymes d’un secteur publié et le service des pages tarifs.
+  - Les « autres tarifs » tournent, en commençant par la même catégorie. Le secteur BTP est rattaché à 4 services.
+  - Crawl de production (435 pages, toutes en 200) :
+    - liens contextuels : 20 890 → 21 490 ;
+    - liens dans le texte : 1 329 → 1 392 ;
+    - pages faibles : 69 → 36, dont tarifs 33 → 0 ;
+    - 0 orpheline, profondeur 2 au plus.
+  - Sauvegarde `avant-phase2-lot3-20261215-1446.dump`. verify-release ; E2E 73/73 et 39/39 ; 0 lead créé.
+- **Architecture de référence** : `reports/ARCHITECTURE-77-SERVICES.md`.
+  - Contenu : 8 catégories, 8 marchés, 18 secteurs, 38 services existants et 13 services manquants nommés par
+    le client, avec la source de chacun.
+  - Restent à recevoir : 26 noms, et la place au menu des 39 services manquants.
+  - Feuille de route unique : `reports/PHASE2-FEUILLE-DE-ROUTE.md`. Lot 4 = création des 13 services nommés.
+- **Ancien point de suite** (plan maître commercial en 37 sections, à recevoir). Il inclura :
   - les 13 brouillons de pages locales et le secteur BTP ;
   - la revue de la page e-commerce désactivée ;
   - la classification finale des 77 services. Les 7 reclassements temporaires du staging ne sont pas reportés.

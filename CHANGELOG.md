@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.27.1 — 15/12/2026 — Phase 2, lot 3 : maillage par les modèles (en production, `3ed8bbe`)
+
+- **Nouveaux liens.**
+  - Pages villes : les cartes secteurs mènent aux pages secteurs.
+  - Pages locales : la ville est un lien dans le badge et dans le fil d’Ariane (Accueil > Service > Ville > page).
+  - Pages locales : les secteurs homonymes d’un secteur publié sont des liens.
+  - Pages tarifs : le service est un lien dans le fil d’Ariane et dans l’encadré.
+- **Autres tarifs.** Rotation par page, en commençant par la même catégorie (auparavant, toujours les 8 premiers).
+- **Accueil.** Les secteurs sans page ne sont plus affichés.
+- **Secteur BTP.** Rattaché à « Création de site web », « SEO / GEO », « LinkedIn Ads » et « Vidéo & UGC » par
+  `scripts/apply-phase2-lot3.ts` (idempotent, ajout seul).
+- **Mesure.**
+  - Liens contextuels : +600.
+  - Pages faibles : 69 → 36.
+  - Mentions non liées : 591 → 144 (le reste n’est pas éligible).
+- **Références.** `reports/ARCHITECTURE-77-SERVICES.md` et `reports/PHASE2-FEUILLE-DE-ROUTE.md`.
+
 ## 0.27.0 — 15/12/2026 — Phase 2 : lot 1 publié, registre de couverture
 
 - **Lot 1 (en production, `87a87eb`).**
