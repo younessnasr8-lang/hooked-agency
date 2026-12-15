@@ -1,7 +1,8 @@
 import type { Locale } from '@/i18n/config'
+import { PRICING_77 } from './pricing-77'
 
 /**
- * Pages tarifs par service (21, dont Growth marketing et Community management en brouillon). Aucun montant : « Sur devis » tant que la grille n'est pas validée
+ * Pages tarifs par service (21 d’origine + 8 du méga-menu de l’architecture 77, voir pricing-77.ts). Aucun montant : « Sur devis » tant que la grille n'est pas validée
  * (champ services.pricing.rangesValidated). Contenu : prestations incluses, facteurs de budget,
  * formats d'accompagnement, exclusions, FAQ propres à la page (distinctes de la FAQ « prix » de la page service).
  * `factors` / `included` absents = valeurs déjà saisies dans le service (CMS).
@@ -13,7 +14,8 @@ type L = {
   excluded: string[]
   faqs: { question: string; answer: string }[]
 }
-export type PricingDef = { service: number; formats: Format[]; loc: Record<Locale, L> }
+/** `service` : slug FR du service (identifiant stable, indépendant des identifiants numériques de chaque base). */
+export type PricingDef = { service: string; formats: Format[]; loc: Record<Locale, L> }
 
 export const PRICING_SECTION: Record<Locale, string> = {
   fr: 'tarifs',
@@ -89,9 +91,9 @@ const THIRD = {
   ar: 'التراخيص والاشتراكات والأدوات الخارجية (تُفوتر باسمك)',
 }
 
-export const PRICING: PricingDef[] = [
+const PRICING_BASE: PricingDef[] = [
   {
-    service: 101,
+    service: 'strategie-digitale',
     formats: ['audit', 'project', 'monthly'],
     loc: {
       fr: {
@@ -186,7 +188,7 @@ export const PRICING: PricingDef[] = [
     },
   },
   {
-    service: 103,
+    service: 'agence-seo',
     formats: ['audit', 'monthly', 'training'],
     loc: {
       fr: {
@@ -237,7 +239,7 @@ export const PRICING: PricingDef[] = [
     },
   },
   {
-    service: 104,
+    service: 'gestion-reseaux-sociaux',
     formats: ['monthly', 'project', 'training'],
     loc: {
       fr: {
@@ -330,7 +332,7 @@ export const PRICING: PricingDef[] = [
     },
   },
   {
-    service: 105,
+    service: 'creation-site-web',
     formats: ['project', 'monthly', 'training'],
     loc: {
       fr: {
@@ -380,7 +382,7 @@ export const PRICING: PricingDef[] = [
     },
   },
   {
-    service: 106,
+    service: 'production-video-ugc',
     formats: ['project', 'monthly'],
     loc: {
       fr: {
@@ -473,7 +475,7 @@ export const PRICING: PricingDef[] = [
     },
   },
   {
-    service: 107,
+    service: 'data-analytics-tracking',
     formats: ['audit', 'project', 'monthly'],
     loc: {
       fr: {
@@ -566,7 +568,7 @@ export const PRICING: PricingDef[] = [
     },
   },
   {
-    service: 108,
+    service: 'agence-intelligence-artificielle',
     formats: ['audit', 'project', 'monthly'],
     loc: {
       fr: {
@@ -620,7 +622,7 @@ export const PRICING: PricingDef[] = [
     },
   },
   {
-    service: 109,
+    service: 'agence-geo',
     formats: ['audit', 'monthly'],
     loc: {
       fr: {
@@ -713,7 +715,7 @@ export const PRICING: PricingDef[] = [
     },
   },
   {
-    service: 110,
+    service: 'agence-google-ads',
     formats: ['audit', 'monthly'],
     loc: {
       fr: {
@@ -764,7 +766,7 @@ export const PRICING: PricingDef[] = [
     },
   },
   {
-    service: 111,
+    service: 'agence-meta-ads',
     formats: ['audit', 'monthly'],
     loc: {
       fr: {
@@ -857,7 +859,7 @@ export const PRICING: PricingDef[] = [
     },
   },
   {
-    service: 112,
+    service: 'agence-shopify',
     formats: ['project', 'monthly', 'training'],
     loc: {
       fr: {
@@ -950,7 +952,7 @@ export const PRICING: PricingDef[] = [
     },
   },
   {
-    service: 113,
+    service: 'branding-identite-visuelle',
     formats: ['project', 'audit'],
     loc: {
       fr: {
@@ -1042,7 +1044,7 @@ export const PRICING: PricingDef[] = [
     },
   },
   {
-    service: 114,
+    service: 'agence-de-communication',
     formats: ['project', 'monthly'],
     loc: {
       fr: {
@@ -1134,7 +1136,7 @@ export const PRICING: PricingDef[] = [
     },
   },
   {
-    service: 115,
+    service: 'agence-e-commerce',
     formats: ['project', 'monthly', 'audit'],
     loc: {
       fr: {
@@ -1188,7 +1190,7 @@ export const PRICING: PricingDef[] = [
     },
   },
   {
-    service: 117,
+    service: 'agence-tiktok-ads',
     formats: ['audit', 'monthly', 'project'],
     loc: {
       fr: {
@@ -1281,7 +1283,7 @@ export const PRICING: PricingDef[] = [
     },
   },
   {
-    service: 118,
+    service: 'agence-linkedin-ads',
     formats: ['audit', 'monthly'],
     loc: {
       fr: {
@@ -1374,7 +1376,7 @@ export const PRICING: PricingDef[] = [
     },
   },
   {
-    service: 120,
+    service: 'marketing-influence',
     formats: ['project', 'monthly'],
     loc: {
       fr: {
@@ -1467,7 +1469,7 @@ export const PRICING: PricingDef[] = [
     },
   },
   {
-    service: 121,
+    service: 'generation-leads-b2b',
     formats: ['audit', 'monthly'],
     loc: {
       fr: {
@@ -1560,7 +1562,7 @@ export const PRICING: PricingDef[] = [
     },
   },
   {
-    service: 122,
+    service: 'automatisation-marketing',
     formats: ['audit', 'project', 'monthly'],
     loc: {
       fr: {
@@ -1662,7 +1664,7 @@ export const PRICING: PricingDef[] = [
     },
   },
   {
-    service: 123,
+    service: 'agence-growth-marketing',
     formats: ['audit', 'monthly'],
     loc: {
       fr: {
@@ -1755,7 +1757,7 @@ export const PRICING: PricingDef[] = [
     },
   },
   {
-    service: 119,
+    service: 'community-management',
     formats: ['monthly', 'training'],
     loc: {
       fr: {
@@ -1849,4 +1851,7 @@ export const PRICING: PricingDef[] = [
   },
 ]
 
-export const pricingFor = (serviceId: number) => PRICING.find((p) => p.service === serviceId)
+/** Toutes les pages tarifs : services d'origine et services du méga-menu de l'architecture 77. */
+export const PRICING: PricingDef[] = [...PRICING_BASE, ...PRICING_77]
+
+export const pricingForSlug = (frSlug: string | null | undefined) => (frSlug ? PRICING.find((p) => p.service === frSlug) : undefined)

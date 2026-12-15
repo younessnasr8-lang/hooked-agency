@@ -185,7 +185,7 @@ const OFF_TARGET: { re: RegExp; reason: string }[] = [
     reason: 'Autre pays ou autre langue',
   },
   {
-    re: /\b(oujda|fes|fez|meknes|tetouan|kenitra|el jadida|safi|nador|beni mellal|laayoune|mohammedia|sale|temara|khouribga|settat|errachidia|ouarzazate|essaouira|ifrane|berrechid|taza|guelmim|al hoceima|larache)\b/,
+    re: /\b(oujda|meknes|tetouan|kenitra|el jadida|safi|nador|beni mellal|laayoune|sale|temara|khouribga|settat|errachidia|ouarzazate|essaouira|ifrane|berrechid|taza|guelmim|al hoceima|larache)\b/,
     reason: 'Ville marocaine hors architecture actuelle (à réévaluer)',
   },
   {

@@ -11,7 +11,8 @@ import { CaseStudyTemplate, casePath } from '@/components/templates/CaseStudyTem
 import { getPost } from '@/lib/blog'
 import { slugFor } from '@/lib/urls'
 import { TOOLS_SECTION, toolBySlug, toolPath, type ToolDef } from '@/lib/tools/registry'
-import { PRICING, PRICING_SECTION, pricingFor } from '@/content/pricing'
+import { PRICING_SECTION } from '@/content/pricing'
+import { getPricingIndex, pricingForService } from '@/lib/pricing'
 import { PageShell } from '@/components/layout/PageShell'
 import { ToolTemplate } from '@/components/templates/ToolTemplate'
 import { PricingTemplate, pricingPath } from '@/components/templates/PricingTemplate'
@@ -74,7 +75,7 @@ async function resolve(
   }
   if (section === PRICING_SECTION[locale]) {
     const r = await resolveSlug(locale, dec(item), preview)
-    if (!r || r.type !== 'service' || !pricingFor(r.doc.id)) return null
+    if (!r || r.type !== 'service' || !(await pricingForService(r.doc.id, preview))) return null
     const slugs = await getAllSlugs('services', r.doc.id, preview)
     const alternates: Partial<Record<Locale, string>> = {}
     for (const l of locales) {
@@ -165,7 +166,8 @@ export default async function SectionItemPage({ params }: { params: Params }) {
     const c = s?.serviceCategory
     return c && typeof c === 'object' ? (c as { id: number }).id : (c as number | undefined)
   }
-  const priced = PRICING.map((x) => services.find((s) => s.id === x.service)).filter(Boolean) as typeof services
+  const pricing = await getPricingIndex()
+  const priced = [...pricing.keys()].map((id) => services.find((s) => s.id === id)).filter(Boolean) as typeof services
   const at = priced.findIndex((s) => s.id === r.service.id)
   const rotated = [...priced.slice(at + 1), ...priced.slice(0, Math.max(at, 0))].filter((s) => s.id !== r.service.id)
   const cat = catOf(r.service)
@@ -183,7 +185,7 @@ export default async function SectionItemPage({ params }: { params: Params }) {
       <PricingTemplate
         locale={r.locale}
         service={r.service}
-        def={pricingFor(r.service.id)!}
+        def={(await pricingForService(r.service.id, preview))!}
         others={others}
         costArticlePublished={costArticlePublished}
       />

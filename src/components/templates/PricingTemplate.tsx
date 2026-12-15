@@ -6,7 +6,7 @@ import type { Service } from '@/payload-types'
 import { breadcrumbJsonLd, faqJsonLd } from '@/lib/seo'
 import { homePath, pagePath, systemPath } from '@/lib/urls'
 import { SITE_URL } from '@/lib/payload'
-import { FORMAT_TEXT, PRICING, PRICING_SECTION, type PricingDef } from '@/content/pricing'
+import { FORMAT_TEXT, PRICING_SECTION, type PricingDef } from '@/content/pricing'
 import { Hero } from '../sections/Hero'
 import { Breadcrumbs, CTABand, FAQ } from '../sections/Sections'
 import { RelatedLinks } from '../sections/RelatedLinks'
@@ -192,10 +192,10 @@ export function PricingTemplate({
 }
 
 /** Hub /tarifs : liste des pages tarifs des services publiés. */
-export function PricingHub({ locale, services }: { locale: Locale; services: Service[] }) {
+export function PricingHub({ locale, services, pricedIds }: { locale: Locale; services: Service[]; pricedIds: number[] }) {
   const t = getDictionary(locale)
   const P = t.pricingPage
-  const list = PRICING.map((p) => services.find((s) => s.id === p.service)).filter(
+  const list = pricedIds.map((id) => services.find((s) => s.id === id)).filter(
     Boolean,
   ) as Service[]
   const crumbs = [

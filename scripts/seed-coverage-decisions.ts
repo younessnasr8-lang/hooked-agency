@@ -16,6 +16,7 @@ import 'dotenv/config'
 import { getPayload } from 'payload'
 import config from '../src/payload.config'
 import { coverageMatrix } from '../src/lib/coverage'
+import { REMOTE } from './coverage-rules'
 
 const APPLY = process.argv.includes('--apply')
 const site = process.env.NEXT_PUBLIC_SITE_URL ?? ''
@@ -24,23 +25,6 @@ if (APPLY && !/staging\.|localhost|127\.0\.0\.1/.test(site) && process.env.PHASE
   process.exit(1)
 }
 
-/** Services dont la prestation est identique quelle que soit la ville (pilotage et livraison à distance). */
-const REMOTE = new Set([
-  'agence-google-ads', 'agence-meta-ads', 'agence-tiktok-ads', 'agence-linkedin-ads', 'generation-leads-b2b',
-  'agence-inbound-marketing', 'data-analytics-tracking', 'agence-intelligence-artificielle', 'agence-agents-ia',
-  'creation-chatbot-ia', 'automatisation-marketing', 'agence-email-marketing', 'agence-whatsapp-marketing',
-  'integration-crm', 'agence-geo', 'agence-shopify', 'agence-e-commerce', 'developpement-application-mobile',
-  'optimisation-conversions-cro', 'accompagnement-marketing-360', 'agence-growth-marketing',
-  // architecture 77 (15/12/2026) : prestations livrées à distance ; tournages, photo, contenus et ateliers restent
-  // hors de cette liste (rendus en partie sur place)
-  'agence-digitale', 'audit-marketing-digital', 'agence-youtube-ads', 'remarketing-retargeting', 'audit-seo', 'seo-technique',
-  'seo-e-commerce', 'referencement-international', 'netlinking-backlinks', 'redaction-web-copywriting',
-  'social-listening-veille-digitale', 'agence-web', 'agence-wordpress', 'creation-site-e-commerce', 'creation-site-vitrine',
-  'refonte-site-web', 'maintenance-site-web', 'creation-landing-page', 'ux-ui-design', 'creation-logo',
-  'creation-charte-graphique', 'design-graphique', 'motion-design', 'sms-marketing', 'automatisation-commerciale',
-  'automatisation-n8n', 'integration-api', 'ai-community-manager', 'automatisation-ia', 'business-intelligence',
-  'tracking-server-side',
-])
 const REVIEW = new Date(Date.now() + 90 * 86400000).toISOString().slice(0, 10)
 
 const payload = await getPayload({ config })

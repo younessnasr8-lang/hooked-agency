@@ -109,6 +109,8 @@ const PLACES: Record<string, Record<Loc, string>> = {
   'agence-marketing-tanger': { fr: 'à Tanger', en: 'in Tangier', ar: 'في طنجة' },
   'agence-marketing-agadir': { fr: 'à Agadir', en: 'in Agadir', ar: 'في أكادير' },
   'agence-marketing-dakhla': { fr: 'à Dakhla', en: 'in Dakhla', ar: 'في الداخلة' },
+  'agence-marketing-mohammedia': { fr: 'à Mohammedia', en: 'in Mohammedia', ar: 'في المحمدية' },
+  'agence-marketing-fes': { fr: 'à Fès', en: 'in Fez', ar: 'في فاس' },
 }
 
 /** Tissu économique local (direction) : [activité au singulier possessif, pluriel], secteur CMS le plus proche. */
@@ -285,6 +287,51 @@ const SECTORS: Record<string, S[]> = {
       fr: ['mon entreprise de pêche', 'les entreprises de la pêche'],
       en: ['my fishing business', 'fishing businesses'],
       ar: ['شركتي في الصيد البحري', 'شركات الصيد البحري'],
+    },
+  ],
+  'agence-marketing-mohammedia': [
+    {
+      cms: 'industrie',
+      fr: ['mon entreprise industrielle', 'les entreprises industrielles'],
+      en: ['my manufacturing company', 'manufacturing companies'],
+      ar: ['شركتي الصناعية', 'الشركات الصناعية'],
+    },
+    {
+      cms: 'logistique',
+      fr: ['mon entreprise de logistique', 'les entreprises de logistique'],
+      en: ['my logistics company', 'logistics companies'],
+      ar: ['شركتي اللوجستية', 'الشركات اللوجستية'],
+    },
+    {
+      cms: 'btp-immobilier',
+      fr: ['mon projet immobilier', 'les promoteurs immobiliers'],
+      en: ['my real estate project', 'real estate developers'],
+      ar: ['مشروعي العقاري', 'المنعشين العقاريين'],
+    },
+  ],
+  'agence-marketing-fes': [
+    {
+      cms: 'hotellerie-tourisme',
+      fr: ['mon riad', 'les riads et maisons d’hôtes'],
+      en: ['my riad', 'riads and guesthouses'],
+      ar: ['رياضي', 'الرياضات ودور الضيافة'],
+    },
+    {
+      fr: ['mon activité artisanale', 'les artisans'],
+      en: ['my craft business', 'artisans'],
+      ar: ['نشاطي الحرفي', 'الحرفيين'],
+    },
+    {
+      cms: 'education-formation',
+      fr: ['mon école', 'les écoles et instituts'],
+      en: ['my school', 'schools and institutes'],
+      ar: ['مدرستي', 'المدارس والمعاهد'],
+    },
+    {
+      cms: 'sante-beaute',
+      fr: ['ma clinique', 'les cliniques'],
+      en: ['my clinic', 'clinics'],
+      ar: ['مصحتي', 'المصحات'],
     },
   ],
 }

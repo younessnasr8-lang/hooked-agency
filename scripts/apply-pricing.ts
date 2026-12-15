@@ -13,9 +13,16 @@ async function main() {
   const payload = await getPayload({ config })
   for (const p of PRICING) {
     if (!p.loc.fr.factors) continue
+    // définitions indexées par slug FR : identifiant de la base courante
+    const found = await payload.find({ collection: 'services', where: { slug: { equals: p.service } }, locale: 'fr', draft: true, limit: 1, overrideAccess: true, depth: 0 })
+    const id = found.docs[0]?.id
+    if (!id) {
+      console.log(`– ${p.service} : service absent`)
+      continue
+    }
     const versions = await payload.findVersions({
       collection: 'services',
-      where: { parent: { equals: p.service }, 'version._status': { equals: 'published' } },
+      where: { parent: { equals: id }, 'version._status': { equals: 'published' } },
       limit: 1,
       overrideAccess: true,
       depth: 0,
@@ -24,7 +31,7 @@ async function main() {
     for (const l of ['fr', 'en', 'ar'] as const) {
       const cur = (await payload.findByID({
         collection: 'services',
-        id: p.service,
+        id,
         locale: l,
         fallbackLocale: false,
         draft: isDraft,
@@ -33,7 +40,7 @@ async function main() {
       })) as { pricing?: Record<string, unknown> }
       await payload.update({
         collection: 'services',
-        id: p.service,
+        id,
         locale: l,
         draft: isDraft,
         overrideAccess: true,
@@ -47,7 +54,7 @@ async function main() {
         } as never,
       })
     }
-    console.log(`✔ service ${p.service} ${isDraft ? '(brouillon)' : '(publié)'}`)
+    console.log(`✔ service ${p.service} (${id}) ${isDraft ? '(brouillon)' : '(publié)'}`)
   }
   process.exit(0)
 }

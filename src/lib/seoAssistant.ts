@@ -40,7 +40,7 @@ const cut = (s: string, max: number) => {
 }
 export function suggestMeta(d: { title?: string; h1?: string; intro?: string; directAnswer?: string; description?: string; keyword?: string; city?: string }, locale: Locale) {
   const base = (d.h1 || d.title || '').replace(/\s+/g, ' ').trim()
-  const CITY = /casablanca|rabat|marrakech|tanger|tangier|agadir|dakhla|fès|fes|maroc|morocco|المغرب|الدار البيضاء|الرباط|مراكش|طنجة|أكادير|الداخلة/i
+  const CITY = /casablanca|rabat|marrakech|tanger|tangier|agadir|dakhla|mohammedia|fès|fes|fez|maroc|morocco|المغرب|الدار البيضاء|الرباط|مراكش|طنجة|أكادير|الداخلة|المحمدية|فاس/i
   const geo = d.city || CITY.test(base) ? '' : ` ${MA[locale]}`
   let title = `${base}${geo}`
   if ((title + SUFFIX).length <= 65) title += SUFFIX

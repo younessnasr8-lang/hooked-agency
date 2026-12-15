@@ -139,7 +139,7 @@ fs.writeFileSync(
         methodology: arr(s.methodology).length,
         faqs: arr(s.faqs).length,
         relatedServices: s.relatedServices ?? [],
-        hasPricingPage: PRICING.some((p) => p.service === s.id),
+        hasPricingPage: PRICING.some((p) => p.service === v(s.slug, 'fr')),
       })),
       cities: cities.map((c) => ({ id: c.id, status: c._status, slug: v(c.slug, 'fr'), name: v(c.name, 'fr'), hq: c.isHeadquarters, priority: c.priority })),
       locals: locals.map((x) => ({ id: x.id, status: x._status, qualityChecked: x.qualityChecked, service: x.service, city: x.city, slug: v(x.slug, 'fr') })),

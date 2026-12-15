@@ -21,7 +21,7 @@ export type LeadLike = {
 }
 
 const SERVED =
-  /casablanca|rabat|marrakech|tanger|tangier|agadir|dakhla|الدار البيضاء|الرباط|مراكش|طنجة|أكادير|الداخلة/i
+  /casablanca|rabat|marrakech|tanger|tangier|agadir|dakhla|mohammedia|fès|fes|fez|الدار البيضاء|الرباط|مراكش|طنجة|أكادير|الداخلة|المحمدية|فاس/i
 
 export function budgetTier(b?: string | null): 0 | 1 | 2 | 3 | 4 {
   if (!b) return 0

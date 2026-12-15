@@ -7,7 +7,8 @@ import {
   type SystemPageKey,
 } from '@/i18n/config'
 import { getAllRoutableDocs, getAllSlugs, getServices } from './data'
-import { PRICING, PRICING_SECTION } from '@/content/pricing'
+import { PRICING_SECTION } from '@/content/pricing'
+import { getPricingIndex } from '@/lib/pricing'
 import { TOOLS, toolPath } from './tools/registry'
 import { OBSERVATORY_PUBLIC } from './observatory'
 import { ACADEMY_MIN_GUIDES } from './academy'
@@ -90,12 +91,12 @@ export async function buildSegment(segment: SitemapSegment): Promise<string> {
   if (segment === 'blog') return render(await blogEntries())
   if (segment === 'pricing') {
     const svcs = await getServices('fr')
-    const published = new Set(svcs.map((x) => x.id))
     const noindex = new Set(svcs.filter((x) => (x as { pricing?: { pageNoindex?: boolean } }).pricing?.pageNoindex).map((x) => x.id))
     const entries: Entry[] = []
-    for (const p of PRICING) {
-      if (!published.has(p.service) || noindex.has(p.service)) continue
-      const slugs = await getAllSlugs('services', p.service)
+    // services publiés ayant une page tarifs (correspondance par slug FR)
+    for (const id of (await getPricingIndex()).keys()) {
+      if (noindex.has(id)) continue
+      const slugs = await getAllSlugs('services', id)
       const alternates: Partial<Record<Locale, string>> = {}
       for (const l of locales) {
         const sl = typeof slugs === 'object' && slugs ? slugs[l] : null

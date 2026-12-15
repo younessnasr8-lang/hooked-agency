@@ -7,6 +7,7 @@ import { getDictionary } from '@/i18n/dictionaries'
 import type { City, Service } from '@/payload-types'
 import { findRedirect, getAllSlugs, getServices, resolveSlug } from '@/lib/data'
 import { PricingHub } from '@/components/templates/PricingTemplate'
+import { getPricingIndex } from '@/lib/pricing'
 import { buildMetadata, systemMeta } from '@/lib/seo'
 import { getCaseStudyList } from '@/lib/data'
 import { CaseStudiesIndexTemplate } from '@/components/templates/CaseStudyTemplate'
@@ -297,7 +298,7 @@ export default async function SlugPage({ params }: { params: Params }) {
         {sys === 'services' && <ServicesIndexTemplate locale={locale} />}
         {sys === 'cities' && <CitiesIndexTemplate locale={locale} />}
         {sys === 'tools' && <ToolsIndexTemplate locale={locale} />}
-        {sys === 'pricing' && <PricingHub locale={locale} services={await getServices(locale)} />}
+        {sys === 'pricing' && <PricingHub locale={locale} services={await getServices(locale)} pricedIds={[...(await getPricingIndex()).keys()]} />}
         {sys === 'academy' && <AcademyTemplate locale={locale} />}
         {sys === 'observatory' && <ObservatoryTemplate locale={locale} />}
         {sys === 'caseStudies' && <CaseStudiesIndexTemplate locale={locale} cases={await getCaseStudyList(locale, (await draftMode()).isEnabled)} />}

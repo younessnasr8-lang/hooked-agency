@@ -4,7 +4,7 @@ import { centralFaqs, mergeFaqs } from '@/lib/faq'
 import { getPostsForService } from '@/lib/blog'
 import { RelatedLinks } from '../sections/RelatedLinks'
 import { TOOLS, toolPath } from '@/lib/tools/registry'
-import { pricingFor } from '@/content/pricing'
+import { getPricingIndex } from '@/lib/pricing'
 import { pricingPath } from './PricingTemplate'
 import Link from 'next/link'
 import { ArrowRight, CheckCircle2, ExternalLink, MapPin, Quote } from 'lucide-react'
@@ -167,6 +167,8 @@ export async function ServiceTemplate({
   ]
   // Outils gratuits liés à ce service (registre indexé par slug FR)
   const frSlug = (await getServices('fr')).find((x) => x.id === service.id)?.slug
+  // Page tarifs : services publiés ayant une définition (sinon la page tarifs renvoie 404)
+  const hasPricing = service._status === 'published' && (await getPricingIndex()).has(service.id)
   const toolLinks = TOOLS.filter((x) => x.service && x.service === frSlug).map((x) => ({
     href: toolPath(locale, x),
     label: x.loc[locale].title,
@@ -520,7 +522,7 @@ export async function ServiceTemplate({
                 {t.page.pricingCta}
               </Button>
               {/* Lien vers la page tarif seulement si le service est publié : sinon la page tarif renvoie 404 */}
-              {pricingFor(service.id) && service._status === 'published' && (
+              {hasPricing && (
                 <p className="mt-4 text-sm">
                   <Link
                     href={pricingPath(locale, service.slug)}

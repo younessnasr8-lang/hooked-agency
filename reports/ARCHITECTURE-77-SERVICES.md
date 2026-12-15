@@ -130,10 +130,13 @@ FR/EN/AR), contrôlées par `tests/unit/architecture.test.ts`.
 **Méga-menu.**
 - Cible annoncée : 43 au menu et 34 hors menu.
 - Publicité digitale et Génération de leads B2B restent publiées, hors menu.
-- Calcul sur la base de production du 15/12 : 37 services au menu − Publicité digitale + 8 nouveaux = 44 au menu
-  et 33 hors menu.
-- L'approbation est appliquée telle quelle (44). Atteindre 43 demande qu'un autre service existant sorte du menu,
-  sans suppression ; il est à désigner par le client.
+- Base de production du 15/12 : 37 services au menu. Avec Publicité digitale hors menu et les 8 nouveaux au menu, on
+  obtenait 44.
+- Le client a redemandé exactement 43 / 34. « Accompagnement marketing 360° » sort donc du menu (lot 4e, `46959c6`) :
+  l’offre globale y est déjà portée par « Agence digitale ». La page reste publiée, indexable et dans le sitemap.
+  Le choix est réversible : il suffit de retirer le slug de `EXISTING_OFF_MENU`.
+- Résultat : 35 services existants + 8 nouveaux = 43 au menu ; 3 existants + 31 nouveaux = 34 hors menu (test
+  `tests/unit/architecture.test.ts`).
 
 **Vidéo & UGC (106) et Production vidéo.**
 - Ce sont deux services distincts (décision du client).
