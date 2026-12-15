@@ -22,7 +22,7 @@ export type ServiceLocV2 = {
   faqs: Faq[]
   seo: { title: string; description: string; primaryKeyword: string; secondaryKeywords: string[] }
 }
-export type CategoryKey = 'strategy' | 'seo' | 'ads' | 'social' | 'web' | 'brand' | 'ai'
+export type CategoryKey = 'strategy' | 'seo' | 'ads' | 'social' | 'web' | 'brand' | 'crm' | 'ai'
 export type ServiceV2 = {
   /** slug FR, identifiant stable du service */
   key: string

@@ -80,35 +80,76 @@ Hooked est basée à Casablanca. Aucune page ville ne revendique de bureau local
 | brand | production-video-ugc, branding-identite-visuelle, production-audiovisuelle |
 | ai | data-analytics-tracking, agence-intelligence-artificielle, automatisation-marketing, agence-agents-ia, creation-chatbot-ia, integration-crm |
 
-## 6. Services manquants : 39 au total
+## 6. Les 39 services à créer (approbation finale du client, 15/12/2026)
 
-**Répartition visée.** Il faut 6 services de plus au menu (37 → 43) et 33 de plus hors menu (1 → 34).
+Données exploitables par les scripts : `scripts/content-services-77/architecture.ts` (clé, catégorie, menu, slugs
+FR/EN/AR), contrôlées par `tests/unit/architecture.test.ts`.
 
-**Nommés par le client (13).** Ces services apparaissent dans les chaînes du plan (§3 et §6) et n'existent pas en
-production. La catégorie indiquée est celle du groupe du plan où ils figurent.
+| Catégorie | Service | Menu | Slug FR |
+|---|---|---|---|
+| Stratégie & Conseil | Agence digitale | ✅ | agence-digitale |
+| Stratégie & Conseil | Audit marketing digital | — | audit-marketing-digital |
+| Stratégie & Conseil | Transformation digitale | — | transformation-digitale |
+| Acquisition & Publicité | YouTube Ads | ✅ | agence-youtube-ads |
+| Acquisition & Publicité | Remarketing & Retargeting | — | remarketing-retargeting |
+| SEO & GEO | Audit SEO | — | audit-seo |
+| SEO & GEO | SEO technique | — | seo-technique |
+| SEO & GEO | SEO e-commerce | — | seo-e-commerce |
+| SEO & GEO | Référencement international | — | referencement-international |
+| SEO & GEO | Netlinking & Backlinks | — | netlinking-backlinks |
+| Social Media & Influence | Création de contenu | — | creation-de-contenu |
+| Social Media & Influence | Rédaction web & Copywriting | — | redaction-web-copywriting |
+| Social Media & Influence | Social Listening & Veille digitale | — | social-listening-veille-digitale |
+| Web & E-commerce | Agence web | ✅ | agence-web |
+| Web & E-commerce | WordPress | — | agence-wordpress |
+| Web & E-commerce | Création de site e-commerce | ✅ | creation-site-e-commerce |
+| Web & E-commerce | Création de site vitrine | — | creation-site-vitrine |
+| Web & E-commerce | Refonte de site web | — | refonte-site-web |
+| Web & E-commerce | Maintenance de site web | — | maintenance-site-web |
+| Web & E-commerce | Création de landing page | — | creation-landing-page |
+| Web & E-commerce | UX/UI Design | — | ux-ui-design |
+| Branding & Production | Création de logo | — | creation-logo |
+| Branding & Production | Création de charte graphique | — | creation-charte-graphique |
+| Branding & Production | Design graphique | — | design-graphique |
+| Branding & Production | Production vidéo | ✅ | production-video |
+| Branding & Production | Film institutionnel | — | film-institutionnel |
+| Branding & Production | Spot publicitaire | — | spot-publicitaire |
+| Branding & Production | Motion Design | ✅ | motion-design |
+| Branding & Production | Photographie professionnelle | ✅ | photographie-professionnelle |
+| Branding & Production | Photographie produit & Packshot | — | photographie-produit-packshot |
+| CRM & Automatisation | SMS Marketing | ✅ | sms-marketing |
+| CRM & Automatisation | Automatisation commerciale | — | automatisation-commerciale |
+| CRM & Automatisation | Automatisation n8n | — | automatisation-n8n |
+| CRM & Automatisation | Intégration API | — | integration-api |
+| Intelligence artificielle & Data | AI Community Manager | — | ai-community-manager |
+| Intelligence artificielle & Data | Automatisation IA | — | automatisation-ia |
+| Intelligence artificielle & Data | Business Intelligence | — | business-intelligence |
+| Intelligence artificielle & Data | Tracking server-side | — | tracking-server-side |
+| Intelligence artificielle & Data | Conseil en intelligence artificielle | — | conseil-intelligence-artificielle |
 
-| Service | Catégorie | Source |
-|---|---|---|
-| Création de landing page | web | §3 « Google Ads → Landing page → CRO → Tracking → CRM » |
-| SEO e-commerce | seo | §3 « Shopify → SEO e-commerce → … » |
-| Audit SEO | seo | §3 « SEO → GEO → Audit SEO → SEO technique → Netlinking » |
-| SEO technique | seo | idem |
-| Netlinking | seo | idem |
-| Automatisation n8n | crm | §3 « Chatbots IA → WhatsApp Marketing → CRM → n8n → Agents IA » |
-| Création de logo | brand | §3 « Branding → Logo → Charte graphique → Design graphique » |
-| Charte graphique | brand | idem |
-| Design graphique | brand | idem |
-| Motion design | brand | §3 « Production audiovisuelle → Production vidéo → Motion Design → YouTube Ads » |
-| YouTube Ads | ads | idem |
-| Photographie professionnelle | brand | §6 « Hospitality → …, photography » |
-| Film institutionnel | brand | §6 « Industrial companies → …, corporate films » |
+**Méga-menu.**
+- Cible annoncée : 43 au menu et 34 hors menu.
+- Publicité digitale et Génération de leads B2B restent publiées, hors menu.
+- Calcul sur la base de production du 15/12 : 37 services au menu − Publicité digitale + 8 nouveaux = 44 au menu
+  et 33 hors menu.
+- L'approbation est appliquée telle quelle (44). Atteindre 43 demande qu'un autre service existant sorte du menu,
+  sans suppression ; il est à désigner par le client.
 
-**À confirmer : « Production vidéo ».** Elle est citée au §3. Il faut savoir si c'est une page distincte de
-« Vidéo & UGC » (`production-video-ugc`).
-
-**Non nommés : 26.** Ils ne figurent dans aucun message ni document reçu. On ne les invente pas. La place au menu
-(6 au menu, 33 hors menu) n'est pas non plus précisée pour les 13 services nommés. Par défaut, ils sont créés hors
-menu, ce qui reste sans effet sur l'indexation.
+**Vidéo & UGC (106) et Production vidéo.**
+- Ce sont deux services distincts (décision du client).
+- Constat du 15/12 : 106 visait « production vidéo maroc » dans les trois langues, alors que son contenu porte sur
+  les Reels, TikTok et UGC.
+- Le titre, le H1, le résumé et le SEO de 106 sont recentrés sur la création de contenu UGC. Son URL, son id et son
+  contenu restent inchangés (`scripts/content-services-77/reposition.ts`).
+- La requête « production vidéo » passe à la nouvelle page.
+- Slug AR de la nouvelle page : `إنتاج-الفيديو-الاحترافي`, car `إنتاج-الفيديو` reste l’URL de 106.
+- Périmètres sans cannibalisation :
+  - Production audiovisuelle : page pilier, toutes les productions ;
+  - Production vidéo : vidéos de marque et d’entreprise, interviews, tournage et montage ;
+  - Film institutionnel : format long et scénarisé ;
+  - Spot publicitaire : télévision, cinéma, affichage digital ;
+  - Motion design : animation ;
+  - UGC : créateurs, format authentique pour les réseaux et la publicité.
 
 ## 7. Relations validées par le client (plan §3 et §6)
 
