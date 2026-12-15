@@ -26,6 +26,17 @@
   - Migration `ui_texts_cases` appliquée : 73 colonnes, 6 formulaires en 200.
   - Comptages identiques ; 2FA lisible ; `verify-release` ; E2E en lecture seule 71/71 et 39/39 ; 0 lead créé.
   - Retour arrière : image `a476971` conservée.
+- **Phase 2, lot 1 en production (`87a87eb`, 15/12).**
+  - 13 pages locales et secteur BTP publiés (42 URL conformes).
+  - Méga-menu refait.
+  - Sauvegarde `avant-phase2-lot1-20261215-1040.dump`.
+  - E2E 73/73 et 39/39 ; 0 lead créé.
+  - 1 redirection 301 créée automatiquement (ancien slug AR d’un brouillon jamais publié).
+- **Registre de couverture** (`coverage-decisions`, plan `reports/PHASE2-COUVERTURE-SERVICE-VILLE.md`).
+  - En production (`ea6847f`, 15/12, migration additive) : 196 combinaisons documentées (3 en préparation,
+    124 consolidées, 69 différées) ; 0 non documentée.
+  - Sauvegarde `avant-phase2-lot2-20261215-1130.dump`.
+  - E2E 73/73 et 39/39 ; 0 lead créé.
 - **Suite.** Plan maître commercial en 37 sections, à recevoir ; il inclura :
   - les 13 brouillons de pages locales et le secteur BTP ;
   - la revue de la page e-commerce désactivée ;

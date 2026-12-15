@@ -1,5 +1,26 @@
 # Changelog
 
+## 0.27.0 — 15/12/2026 — Phase 2 : lot 1 publié, registre de couverture
+
+- **Lot 1 (en production, `87a87eb`).**
+  - 13 pages service × ville relues et publiées en FR, EN et AR (42 URL en 200, un seul H1, sans noindex,
+    dans le sitemap).
+  - Secteur BTP réécrit (entreprises de construction, bureaux d’études ; différencié de « Immobilier & BTP ») et
+    publié.
+  - Secteur e-commerce laissé désactivé : doublon de « Retail & e-commerce ».
+  - Méga-menu sans espaces vides ni défilement :
+    - catégories en colonnes ;
+    - secteurs sur deux colonnes ;
+    - liens uniquement ;
+    - test E2E à 1366 × 768.
+  - Élision « d’Agadir » dans les modèles et un texte alternatif.
+  - Mots-clés principaux EN corrigés (11 pages).
+- **Registre des décisions de couverture.**
+  - Collection `coverage-decisions` : en préparation, consolidée, différée. Motif obligatoire, page de
+    consolidation, date de réexamen.
+  - Lu par la matrice de couverture : combinaisons non documentées, ligne nationale, export CSV complet.
+  - Script `seed-coverage-decisions.ts` : motifs chiffrés depuis le registre de mots-clés.
+
 ## 0.26.0 — 15/12/2026 — Hooked OS : finalisation et nouvelle interface (en production le 15/12, 879e381)
 
 - **Finalisation.**
