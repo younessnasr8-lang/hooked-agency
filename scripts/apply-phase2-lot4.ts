@@ -95,7 +95,21 @@ const svcData = (d: ServiceV2['fr']) => ({
 })
 const relId = (x: unknown) => (x && typeof x === 'object' ? (x as { id: number }).id : (x as number | undefined))
 const clean = (doc: Record<string, unknown>) =>
-  JSON.parse(JSON.stringify(doc), (_k, v) => (v && typeof v === 'object' && !Array.isArray(v) && 'id' in v && ('filename' in v || 'slug' in v || 'email' in v) ? v.id : v))
+  JSON.parse(JSON.stringify(doc), (k, v) =>
+    // documents liés peuplés → identifiant (jamais la racine, qui est elle-même un document)
+    k !== '' && v && typeof v === 'object' && !Array.isArray(v) && 'id' in v && ('createdAt' in v || 'filename' in v || 'slug' in v || 'email' in v) ? v.id : v)
+// empreinte du contenu publié d'une langue : une page à jour n'est pas réécrite (idempotence)
+const fingerprint = (d: Record<string, any>) =>
+  JSON.stringify([
+    d.title, d.slug, d.h1, d.cardDescription, d.intro, d.directAnswer, d.seo?.title, d.seo?.description, d.seo?.primaryKeyword,
+    (d.problems ?? []).map((x: any) => [x.title, x.text]),
+    (d.subServices ?? []).map((x: any) => [x.title, x.text, x.keyword, relId(x.page) ?? null]),
+    (d.deliverables ?? []).map((x: any) => x.item),
+    (d.methodology ?? []).map((x: any) => [x.title, x.text]),
+    (d.faqs ?? []).map((x: any) => [x.question, x.answer]),
+    (d.relatedServices ?? []).map(relId), (d.sectors ?? []).map(relId), relId(d.serviceCategory),
+    d.showInMenu, d.searchLabel, d.searchLabelPlural, d.classifierTerms, d.review, d._status,
+  ])
 
 // 1. définitions et contrôle qualité
 const defs: ServiceV2[] = []
@@ -167,6 +181,7 @@ for (const s of defs) {
   const related = [...new Set(s.related.map(resolve).filter((x): x is number => typeof x === 'number' && x !== id))]
   const sectors = s.sectors.filter((x) => sectorIds.has(x))
   const i = INTEL77[s.key]
+  let changed = false
   for (const loc of LOCS) {
     const sub = svcData(s[loc]).subServices.map((x, n) => {
       const p = s.subServicePages?.[n]
@@ -178,8 +193,12 @@ for (const s of defs) {
       showInMenu: a.menu, searchLabel: i[loc][0], searchLabelPlural: i[loc][1], classifierTerms: i.terms.join('\n'), review: 'approved',
       sections: { problems: true, deliverables: true, methodology: true, cities: true, related: true, faq: true, form: true }, _status: 'published',
     }
+    const cur = (await payload.findByID({ collection: 'services', id, locale: loc, ...o, fallbackLocale: false as never }).catch(() => null)) as Record<string, any> | null
+    if (cur && fingerprint(cur) === fingerprint(data)) continue
+    changed = true
     if (APPLY) await payload.update({ collection: 'services', id, locale: loc, ...o, draft: false, data: data as never })
   }
+  if (!changed) continue
   writes++
   console.log(`${APPLY ? '✔' : '[contrôle]'} ${s.key} → /fr/${s.fr.slug} · /en/${s.en.slug} · /ar/${s.ar.slug} (${a.menu ? 'menu' : 'hors menu'}, ${related.length} complémentaires, ${sectors.length} secteurs)`)
 }

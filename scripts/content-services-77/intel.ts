@@ -52,4 +52,34 @@ export const INTEL77: Record<string, L & { terms: string[] }> = {
     ar: ['وكالة التسويق عبر الرسائل القصيرة', 'وكالات التسويق عبر الرسائل القصيرة'],
     terms: ['sms marketing', 'campagne sms', 'envoi sms', 'bulk sms', 'sms professionnel', 'رسائل نصية', 'الرسائل القصيرة'],
   },
+  'audit-seo': {
+    fr: ['agence d’audit SEO', 'agences d’audit SEO'],
+    en: ['SEO audit agency', 'SEO audit agencies'],
+    ar: ['وكالة تدقيق السيو', 'وكالات تدقيق السيو'],
+    terms: ['audit seo', 'seo audit', 'audit referencement', 'audit de referencement', 'تدقيق السيو', 'تدقيق سيو'],
+  },
+  'seo-technique': {
+    fr: ['agence de SEO technique', 'agences de SEO technique'],
+    en: ['technical SEO agency', 'technical SEO agencies'],
+    ar: ['وكالة السيو التقني', 'وكالات السيو التقني'],
+    terms: ['seo technique', 'technical seo', 'core web vitals', 'indexation google', 'سيو تقني', 'السيو التقني'],
+  },
+  'seo-e-commerce': {
+    fr: ['agence SEO e-commerce', 'agences SEO e-commerce'],
+    en: ['e-commerce SEO agency', 'e-commerce SEO agencies'],
+    ar: ['وكالة سيو المتاجر الإلكترونية', 'وكالات سيو المتاجر الإلكترونية'],
+    terms: ['seo e-commerce', 'seo ecommerce', 'ecommerce seo', 'seo shopify', 'shopify seo', 'seo woocommerce', 'سيو المتاجر'],
+  },
+  'referencement-international': {
+    fr: ['agence de référencement international', 'agences de référencement international'],
+    en: ['international SEO agency', 'international SEO agencies'],
+    ar: ['وكالة السيو الدولي', 'وكالات السيو الدولي'],
+    terms: ['seo international', 'referencement international', 'international seo', 'multilingual seo', 'seo multilingue', 'السيو الدولي'],
+  },
+  'netlinking-backlinks': {
+    fr: ['agence de netlinking', 'agences de netlinking'],
+    en: ['link building agency', 'link building agencies'],
+    ar: ['وكالة بناء الروابط', 'وكالات بناء الروابط'],
+    terms: ['netlinking', 'backlink', 'backlinks', 'link building', 'linkbuilding', 'الروابط الخلفية'],
+  },
 }
