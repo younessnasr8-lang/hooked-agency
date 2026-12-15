@@ -715,9 +715,12 @@ html[data-hk-nav='rail'] .hk-nav {
   color: var(--hk-info);
 }
 @media (max-width: 768px) {
-  .hk-actions__label,
-  .hk-env__label {
+  .hk-actions__label {
     display: none;
+  }
+  .hk-env {
+    padding: 0 8px;
+    font-size: 10px;
   }
 }
 

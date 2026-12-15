@@ -72,9 +72,14 @@ export function OsNavClient({ groups, user, env, site }: { groups: NavGroup[]; u
   }, [])
   // Ordinateur et portable : menu ouvert par défaut (Payload le ferme sous 1440 px), sauf si l'utilisateur l'a fermé.
   const navReady = useRef(false)
+  // Payload ferme le menu sous 1440 px dans l'effet qui marque la page « hydratée » : on le rouvre juste après.
   useEffect(() => {
-    if (window.matchMedia('(min-width: 1025px)').matches && !readPref<boolean>('nav-closed', false)) setNavOpen(true)
-  }, []) // eslint-disable-line react-hooks/exhaustive-deps
+    if (!hydrated) return
+    const t = setTimeout(() => {
+      if (window.matchMedia('(min-width: 1025px)').matches && !readPref<boolean>('nav-closed', false)) setNavOpen(true)
+    }, 0)
+    return () => clearTimeout(t)
+  }, [hydrated]) // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     if (!hydrated) return
     if (!navReady.current) {
