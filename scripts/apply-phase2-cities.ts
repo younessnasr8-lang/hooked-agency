@@ -97,22 +97,24 @@ for (const c of NEW_CITIES) {
   if (id) cityIds.set(c.loc.fr.slug, id)
 }
 
-// 2. prompts GEO propres aux nouvelles villes (sans service ; sans doublon de texte)
+// 2. prompts GEO des nouvelles villes : généraux et par service existant (les services du lot 4 sont couverts par
+//    apply-phase2-lot4.ts) ; sans doublon de texte
 const names: Record<string, Partial<Record<Loc, string>>> = {}
 for (const c of NEW_CITIES) names[c.loc.fr.slug] = { fr: c.loc.fr.name, en: c.loc.en.name, ar: c.loc.ar.name }
-const prompts = generateGeoPrompts({ services: {}, cities: names }).filter((p) => p.city && p.city in names && !p.service)
+const prompts = generateGeoPrompts({ services: {}, cities: names }).filter((p) => p.city && p.city in names)
 const existing = await payload.find({ collection: 'ai-prompts', limit: 100000, pagination: false, ...o, select: { prompt: true } })
 const have = new Set(existing.docs.map((d) => String((d as { prompt?: string }).prompt).trim()))
+const svcIds = new Map((await payload.find({ collection: 'services', locale: 'fr', limit: 500, pagination: false, ...o, where: { _status: { equals: 'published' } }, select: { slug: true } })).docs.map((s) => [s.slug as string, s.id as number]))
 const sectorId = (slug?: string) =>
   slug ? (sectors.docs.find((d) => d.slug === slug || String(d.slug).endsWith(`-${slug}`))?.id as number | undefined) : undefined
 let created = 0
 for (const p of prompts) {
-  if (have.has(p.prompt)) continue
+  if (have.has(p.prompt) || (p.service && !svcIds.has(p.service))) continue
   created++
   if (APPLY)
     await payload.create({
       collection: 'ai-prompts', ...o,
-      data: { prompt: p.prompt, language: p.language, intentType: p.intentType, city: cityIds.get(p.city!), sector: sectorId(p.sector), origin: 'suggested', active: p.intentType === 'best' || p.intentType === 'recommended' } as never,
+      data: { prompt: p.prompt, language: p.language, intentType: p.intentType, service: p.service ? svcIds.get(p.service) : undefined, city: cityIds.get(p.city!), sector: sectorId(p.sector), origin: 'suggested', active: p.intentType === 'best' || p.intentType === 'recommended' } as never,
     })
 }
 writes += created
