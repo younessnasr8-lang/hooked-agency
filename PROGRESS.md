@@ -20,8 +20,16 @@
 - **Audit staging ↔ production en lecture seule** (`reports/AUDIT-CONTENU-STAGING-PRODUCTION-2026-12-15.md`).
   - 7 services reclassés seulement sur le staging ; le reste est identique.
   - 237 URL publiques en 200 ; 17 URL non publiques en 404.
-- **En attente.** Accord de mise en production de 0.26 ; confirmation de la connexion 2FA sur `os.` ; plan maître
-  en 37 sections (phase 2).
+- **Production 0.26 (15/12, 09:51 UTC, accord écrit).**
+  - `a476971` → `879e381` par `update` uniquement, jamais `sync` ni `prepare`.
+  - Sauvegarde `avant-v026-complet-20261215-0951.dump` (360 tables), plus les volumes media et proofs.
+  - Migration `ui_texts_cases` appliquée : 73 colonnes, 6 formulaires en 200.
+  - Comptages identiques ; 2FA lisible ; `verify-release` ; E2E en lecture seule 71/71 et 39/39 ; 0 lead créé.
+  - Retour arrière : image `a476971` conservée.
+- **Suite.** Plan maître commercial en 37 sections, à recevoir ; il inclura :
+  - les 13 brouillons de pages locales et le secteur BTP ;
+  - la revue de la page e-commerce désactivée ;
+  - la classification finale des 77 services. Les 7 reclassements temporaires du staging ne sont pas reportés.
 
 ## 14/12 nuit — 0.25.1 en production (a476971), graphe de maillage recalculé
 - **Mise en production de `a476971`.**

@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.26.0 — 15/12/2026 — Hooked OS : finalisation et nouvelle interface (staging, en attente d'accord de production)
+## 0.26.0 — 15/12/2026 — Hooked OS : finalisation et nouvelle interface (en production le 15/12, 879e381)
 
 - **Finalisation.**
   - Les tâches planifiées interrompues sont libérées au démarrage et toutes les 30 minutes (seuil 2 h).
