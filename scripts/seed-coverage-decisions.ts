@@ -31,6 +31,15 @@ const REMOTE = new Set([
   'creation-chatbot-ia', 'automatisation-marketing', 'agence-email-marketing', 'agence-whatsapp-marketing',
   'integration-crm', 'agence-geo', 'agence-shopify', 'agence-e-commerce', 'developpement-application-mobile',
   'optimisation-conversions-cro', 'accompagnement-marketing-360', 'agence-growth-marketing',
+  // architecture 77 (15/12/2026) : prestations livrées à distance ; tournages, photo, contenus et ateliers restent
+  // hors de cette liste (rendus en partie sur place)
+  'agence-digitale', 'audit-marketing-digital', 'agence-youtube-ads', 'remarketing-retargeting', 'audit-seo', 'seo-technique',
+  'seo-e-commerce', 'referencement-international', 'netlinking-backlinks', 'redaction-web-copywriting',
+  'social-listening-veille-digitale', 'agence-web', 'agence-wordpress', 'creation-site-e-commerce', 'creation-site-vitrine',
+  'refonte-site-web', 'maintenance-site-web', 'creation-landing-page', 'ux-ui-design', 'creation-logo',
+  'creation-charte-graphique', 'design-graphique', 'motion-design', 'sms-marketing', 'automatisation-commerciale',
+  'automatisation-n8n', 'integration-api', 'ai-community-manager', 'automatisation-ia', 'business-intelligence',
+  'tracking-server-side',
 ])
 const REVIEW = new Date(Date.now() + 90 * 86400000).toISOString().slice(0, 10)
 
