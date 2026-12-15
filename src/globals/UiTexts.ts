@@ -37,6 +37,7 @@ export const UI_GROUP_LABELS: Record<string, string> = {
   cookieBanner: 'Bandeau cookies',
   extra: 'Divers',
   notFound: 'Page 404',
+  case: 'Études de cas',
 }
 
 const L: Locale[] = ['fr', 'en', 'ar']
@@ -84,10 +85,19 @@ export const UI_TEXT_BUCKETS: { slug: string; label: string; groups: string[] }[
   { slug: 'ui-texts-pages', label: 'Textes — Pages services, villes et secteurs', groups: ['service', 'city', 'sector', 'page', 'servicesIndex', 'citiesIndex', 'extra', 'notFound'] },
   { slug: 'ui-texts-forms', label: 'Textes — Formulaires, devis et tarifs', groups: ['form', 'quote', 'contact', 'pricing', 'pricingPage'] },
   { slug: 'ui-texts-resources', label: 'Textes — Blog, outils et ressources', groups: ['blog', 'tools', 'academy', 'observatory', 'ecosystem'] },
+  // Dernier formulaire : études de cas et tout groupe ajouté plus tard (le précédent dépassait la limite de colonnes)
+  { slug: 'ui-texts-cases', label: 'Textes — Études de cas et divers', groups: ['case'] },
 ]
 // Tout groupe ajouté plus tard au dictionnaire sans être réparti rejoint le dernier formulaire
 const placed = new Set(UI_TEXT_BUCKETS.flatMap((b) => b.groups))
 UI_TEXT_BUCKETS[UI_TEXT_BUCKETS.length - 1].groups.push(...Object.keys(fr).filter((g) => !placed.has(g)))
+
+/** Colonnes localisées d'un formulaire (champs simples, y compris dans les groupes ; les listes ont leur propre table). */
+export function localizedColumns(groups: string[]): number {
+  const walk = (v: unknown): number =>
+    typeof v === 'function' ? 1 : Array.isArray(v) ? 0 : v && typeof v === 'object' ? Object.values(v).reduce<number>((n, x) => n + walk(x), 0) : 1
+  return groups.reduce((n, g) => n + walk(fr[g] ?? {}), 0)
+}
 
 const tabsFor = (groups: string[]): Tab[] =>
   groups.filter((g) => fr[g]).map((g) => ({ name: g, label: UI_GROUP_LABELS[g] ?? g, fields: Object.entries(fr[g]).map(([k, v]) => fieldFor(k, v, [g, k])) }))

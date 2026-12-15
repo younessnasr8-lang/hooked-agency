@@ -163,6 +163,7 @@ export const NAV: NavGroup[] = [
       { id: 'ui-texts-pages', label: 'Textes — services, villes, secteurs', icon: 'Type', href: g('ui-texts-pages'), access: { global: 'ui-texts-pages' } },
       { id: 'ui-texts-forms', label: 'Textes — formulaires et tarifs', icon: 'Type', href: g('ui-texts-forms'), access: { global: 'ui-texts-forms' } },
       { id: 'ui-texts-resources', label: 'Textes — blog, outils, ressources', icon: 'Type', href: g('ui-texts-resources'), access: { global: 'ui-texts-resources' } },
+      { id: 'ui-texts-cases', label: 'Textes — études de cas et divers', icon: 'Type', href: g('ui-texts-cases'), access: { global: 'ui-texts-cases' } },
     ],
   },
   {
@@ -296,6 +297,15 @@ export function canSee(item: NavItem, user: NavUser, perms: Perms): boolean {
 
 export function visibleNav(user: NavUser, perms: Perms): NavGroup[] {
   return NAV.map((grp) => ({ ...grp, items: grp.items.filter((i) => canSee(i, user, perms)) })).filter((grp) => grp.items.length)
+}
+
+/** Identifiants des entrées visibles : seule donnée transmise au navigateur (le menu est reconstruit côté client). */
+export const visibleIds = (user: NavUser, perms: Perms): string[] => visibleNav(user, perms).flatMap((g) => g.items.map((i) => i.id))
+
+/** Menu filtré à partir des identifiants autorisés (calculés côté serveur avec les permissions réelles). */
+export function navFromIds(ids: readonly string[]): NavGroup[] {
+  const allowed = new Set(ids)
+  return NAV.map((grp) => ({ ...grp, items: grp.items.filter((i) => allowed.has(i.id)) })).filter((grp) => grp.items.length)
 }
 
 const safeDecode = (s: string) => {

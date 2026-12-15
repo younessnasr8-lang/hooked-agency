@@ -183,6 +183,7 @@ export interface Config {
     'ui-texts-pages': UiTextsPage;
     'ui-texts-forms': UiTextsForm;
     'ui-texts-resources': UiTextsResource;
+    'ui-texts-cases': UiTextsCase;
     'payload-jobs-stats': PayloadJobsStat;
   };
   globalsSelect: {
@@ -193,6 +194,7 @@ export interface Config {
     'ui-texts-pages': UiTextsPagesSelect<false> | UiTextsPagesSelect<true>;
     'ui-texts-forms': UiTextsFormsSelect<false> | UiTextsFormsSelect<true>;
     'ui-texts-resources': UiTextsResourcesSelect<false> | UiTextsResourcesSelect<true>;
+    'ui-texts-cases': UiTextsCasesSelect<false> | UiTextsCasesSelect<true>;
     'payload-jobs-stats': PayloadJobsStatsSelect<false> | PayloadJobsStatsSelect<true>;
   };
   locale: 'fr' | 'en' | 'ar';
@@ -6196,6 +6198,18 @@ export interface UiTextsResource {
     source?: string | null;
     guides?: string | null;
   };
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Textes d’interface en FR / EN / AR (sélecteur de langue en haut à droite). Champ vide = texte par défaut affiché sous le champ. Enregistrer = brouillon ; « Publier » = en ligne ; « Versions » = historique et restauration.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ui-texts-cases".
+ */
+export interface UiTextsCase {
+  id: number;
   caseStudyPage?: {
     indexTitle?: string | null;
     indexLead?: string | null;
@@ -6898,6 +6912,16 @@ export interface UiTextsResourcesSelect<T extends boolean = true> {
         source?: T;
         guides?: T;
       };
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ui-texts-cases_select".
+ */
+export interface UiTextsCasesSelect<T extends boolean = true> {
   caseStudyPage?:
     | T
     | {
@@ -7015,7 +7039,9 @@ export interface TaskSchedulePublish {
           relationTo: 'posts';
           value: number | Post;
         } | null);
-    global?: ('navigation' | 'ui-texts' | 'ui-texts-pages' | 'ui-texts-forms' | 'ui-texts-resources') | null;
+    global?:
+      | ('navigation' | 'ui-texts' | 'ui-texts-pages' | 'ui-texts-forms' | 'ui-texts-resources' | 'ui-texts-cases')
+      | null;
     user?: {
       relationTo: 'users';
       value: number | User;

@@ -7,7 +7,7 @@ import { usePathname, useSearchParams } from 'next/navigation'
 import { useEffect, useMemo, useState } from 'react'
 import { ENV_LABEL, type OsEnv } from './env'
 import { OsIcon } from './icons'
-import { matchRoute, type NavGroup, type NavItem } from './navigation'
+import { matchRoute, navFromIds, type NavGroup, type NavItem } from './navigation'
 import { addRecent, readPref, useOsPref, writePref } from './prefs'
 
 const STATUS_TAG: Record<string, string> = { credentials: 'Accès requis', planned: 'Prévu' }
@@ -54,7 +54,8 @@ function NavLink({ item, active, fav, onFav, compact }: { item: NavItem; active:
 }
 
 /** Barre latérale : 12 groupes repliables, favoris, pages récentes, filtre, mode rail, profil et déconnexion. */
-export function OsNavClient({ groups, user, env, site }: { groups: NavGroup[]; user: { name: string; role: string }; env: OsEnv; site: string }) {
+export function OsNavClient({ ids, user, env, site }: { ids: string[]; user: { name: string; role: string }; env: OsEnv; site: string }) {
+  const groups = useMemo(() => navFromIds(ids), [ids])
   const { navOpen, navRef, hydrated, setNavOpen } = useNav()
   const pathname = usePathname() ?? '/admin'
   const search = useSearchParams()?.toString() ?? ''

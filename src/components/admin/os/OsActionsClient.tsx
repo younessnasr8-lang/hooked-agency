@@ -7,6 +7,7 @@ import { useRouter } from 'next/navigation'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { ENV_LABEL, type OsEnv } from './env'
 import { OsIcon } from './icons'
+import { navFromIds } from './navigation'
 
 type Page = { id: string; label: string; group: string; href: string; icon: string }
 type Hit = { key: string; label: string; meta: string; href: string; icon?: string; kind: 'page' | 'create' | 'record' }
@@ -221,7 +222,11 @@ function Notifications() {
 }
 
 /** Actions de l'en-tête : badge d'environnement, recherche (Ctrl+K), notifications, bascule clair/sombre. */
-export function OsActionsClient({ env, pages }: { env: OsEnv; pages: Page[] }) {
+export function OsActionsClient({ env, ids }: { env: OsEnv; ids: string[] }) {
+  const pages = useMemo<Page[]>(
+    () => navFromIds(ids).flatMap((g) => g.items.filter((i) => i.href).map((i) => ({ id: i.id, label: i.label, group: g.label, href: i.href!, icon: i.icon }))),
+    [ids],
+  )
   const [palette, setPalette] = useState(false)
   const { theme, setTheme } = useTheme()
   useEffect(() => {

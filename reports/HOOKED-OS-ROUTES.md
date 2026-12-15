@@ -142,6 +142,7 @@ enregistrées, gérées depuis chaque liste), `payload-jobs-stats` : tables inte
 | Textes — services, villes, secteurs | `/admin/globals/ui-texts-pages` | En place | Textes du site → Textes — Pages services, villes et secteurs |
 | Textes — formulaires et tarifs | `/admin/globals/ui-texts-forms` | En place | Textes du site → Textes — Formulaires, devis et tarifs |
 | Textes — blog, outils, ressources | `/admin/globals/ui-texts-resources` | En place | Textes du site → Textes — Blog, outils et ressources |
+| Textes — études de cas et divers | `/admin/globals/ui-texts-cases` | Nouveau (0.26 : groupe « Études de cas » sorti de « Textes — blog, outils, ressources », illisible au-delà de 100 colonnes PostgreSQL) | Textes du site → Textes — Blog, outils et ressources |
 
 ### 08 · Content Studio
 

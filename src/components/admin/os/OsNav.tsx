@@ -1,6 +1,6 @@
 import type { ServerProps } from 'payload'
 import { ROLES } from '@/access/roles'
-import { visibleNav } from './navigation'
+import { visibleIds } from './navigation'
 import { OsNavClient } from './OsNavClient'
 import { osEnvironment, publicSiteUrl } from './env'
 
@@ -10,9 +10,9 @@ import { osEnvironment, publicSiteUrl } from './env'
  */
 export function OsNav({ user, permissions }: ServerProps) {
   const u = user as { name?: string | null; roles?: string[] | null } | undefined
-  const groups = visibleNav(u, (permissions ?? {}) as Parameters<typeof visibleNav>[1])
+  const ids = visibleIds(u, (permissions ?? {}) as Parameters<typeof visibleIds>[1])
   const roles = u?.roles ?? []
   const roleLabel = ROLES.find((r) => roles.includes(r.value))?.label ?? 'Utilisateur'
   const name = u?.name?.trim() || roleLabel
-  return <OsNavClient groups={groups} user={{ name, role: roleLabel }} env={osEnvironment()} site={publicSiteUrl()} />
+  return <OsNavClient ids={ids} user={{ name, role: roleLabel }} env={osEnvironment()} site={publicSiteUrl()} />
 }

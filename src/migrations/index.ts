@@ -28,6 +28,7 @@ import * as migration_20261213_115630_ai_traffic_verification from './20261213_1
 import * as migration_20261213_175949_indexation_manager from './20261213_175949_indexation_manager';
 import * as migration_20261213_204629_marketing_tracking from './20261213_204629_marketing_tracking';
 import * as migration_20261213_210900_tracking_script_languages from './20261213_210900_tracking_script_languages';
+import * as migration_20261215_091721_ui_texts_cases from './20261215_091721_ui_texts_cases';
 
 export const migrations = [
   {
@@ -178,6 +179,11 @@ export const migrations = [
   {
     up: migration_20261213_210900_tracking_script_languages.up,
     down: migration_20261213_210900_tracking_script_languages.down,
-    name: '20261213_210900_tracking_script_languages'
+    name: '20261213_210900_tracking_script_languages',
+  },
+  {
+    up: migration_20261215_091721_ui_texts_cases.up,
+    down: migration_20261215_091721_ui_texts_cases.down,
+    name: '20261215_091721_ui_texts_cases'
   },
 ];
