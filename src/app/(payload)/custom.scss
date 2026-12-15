@@ -1416,8 +1416,8 @@ a.hk-badge:hover {
   .hk-actions {
     gap: 2px;
   }
-  .hk-actions__btn--icon,
-  .hk-actions__btn {
+  .hk-actions .hk-actions__btn--icon,
+  .hk-actions .hk-actions__btn {
     width: 30px;
     height: 30px;
     padding: 0;
@@ -1442,5 +1442,16 @@ a.hk-badge:hover {
   :root,
   html[data-hk-nav='rail'] {
     --nav-width: 100vw;
+  }
+}
+
+/* Boutons de page (exports CSV, etc.) : libellé sur une ligne */
+.hk-filters .hk-actions__btn {
+  white-space: nowrap;
+}
+/* Mobile : le fil d'Ariane est masqué dans l'en-tête (le groupe et le titre figurent en tête de page) */
+@media (max-width: 768px) {
+  .app-header__step-nav-wrapper {
+    display: none;
   }
 }
