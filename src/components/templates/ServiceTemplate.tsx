@@ -106,7 +106,9 @@ export async function ServiceTemplate({
     ? [
         { name: t.common.breadcrumbHome, path: homePath(locale) },
         { name: serviceName, path: pagePath(locale, service.slug) },
-        { name: local.city.name, path },
+        // Hub de la ville (lien), puis la page locale elle-même
+        { name: local.city.name, path: pagePath(locale, local.city.slug) },
+        { name: `${serviceName} · ${local.city.name}`, path },
       ]
     : [
         { name: t.common.breadcrumbHome, path: homePath(locale) },
@@ -243,7 +245,7 @@ export async function ServiceTemplate({
           </>
         }
         footer={<StatsRow settings={settings} />}
-        badge={city ? { title: city.name, subtitle: 'Maroc' } : undefined}
+        badge={city ? { title: city.name, subtitle: 'Maroc', href: pagePath(locale, city.slug) } : undefined}
         image={(local?.city as City | undefined)?.heroImage || service.heroImage}
       />
 
@@ -351,12 +353,18 @@ export async function ServiceTemplate({
         <section className="container-x py-12">
           <SectionHeading titleA={t.page.sectorsLocalTitle(local!.city.name)} />
           <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {localSectors.map((x) => (
+            {localSectors.map((x) => {
+              // Titre identique à un secteur publié : lien vers sa page
+              const sec = sectors.find((s) => s.pageEnabled && s.slug && s.name.trim().toLowerCase() === x.title.trim().toLowerCase())
+              return (
               <li key={x.id ?? x.title} className="card p-6">
-                <h3 className="font-bold text-ink">{x.title}</h3>
+                <h3 className="font-bold text-ink">
+                  {sec ? <Link href={pagePath(locale, sec.slug!)} className="hover:text-violet">{x.title}</Link> : x.title}
+                </h3>
                 {x.text && <p className="mt-2 text-sm leading-relaxed text-muted">{linkify(x.text, 1)}</p>}
               </li>
-            ))}
+              )
+            })}
           </ul>
           <p className="mt-4 text-xs text-muted">{t.page.sectorsLocalNote}</p>
         </section>

@@ -197,7 +197,7 @@ export function HomeSectorLinks({
       </h2>
       <p className="mt-3 max-w-3xl text-muted">{c.text}</p>
       <ul className="mt-6 flex flex-wrap gap-2">
-        {sectors.map((s) => {
+        {sectors.filter((s) => s.pageEnabled && s.slug).map((s) => {
           const inner = (
             <>
               <Icon name={s.icon} className="size-4" />

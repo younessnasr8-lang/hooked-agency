@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import { Check, MapPin } from 'lucide-react'
 import type { Media } from '@/payload-types'
 import { HeroVisual, MediaTile } from '../brand/Brand'
@@ -21,7 +22,7 @@ export function Hero({
   footer?: React.ReactNode
   breadcrumbs?: React.ReactNode
   image?: Media | number | null
-  badge?: { title: string; subtitle?: string }
+  badge?: { title: string; subtitle?: string; href?: string }
   compact?: boolean
 }) {
   return (
@@ -60,7 +61,13 @@ export function Hero({
         <div className="glass absolute end-6 bottom-6 hidden items-center gap-3 rounded-2xl px-4 py-3 lg:flex">
           <MapPin className="size-5 text-white" aria-hidden="true" />
           <span className="text-sm leading-tight">
-            <strong className="block">{badge.title}</strong>
+            {badge.href ? (
+              <Link href={badge.href} className="block font-bold underline-offset-2 hover:underline">
+                {badge.title}
+              </Link>
+            ) : (
+              <strong className="block">{badge.title}</strong>
+            )}
             {badge.subtitle && <span className="text-white/75">{badge.subtitle}</span>}
           </span>
         </div>

@@ -368,8 +368,8 @@ export function SectorsBand({
         <p className="mt-3 text-muted">{t.city.sectorsText}</p>
       </div>
       <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-        {sectors.slice(0, 6).map((s, i) => (
-          <li key={s.id}>
+        {sectors.slice(0, 6).map((s, i) => {
+          const tile = (
             <MediaTile
               image={s.image}
               alt={s.name}
@@ -381,8 +381,20 @@ export function SectorsBand({
                 <span className="text-sm leading-tight font-semibold text-white">{s.name}</span>
               </span>
             </MediaTile>
-          </li>
-        ))}
+          )
+          // Carte secteur : vrai lien HTML dès que la page secteur est publiée
+          return (
+            <li key={s.id}>
+              {s.pageEnabled && s.slug ? (
+                <Link href={pagePath(locale, s.slug)} className="block rounded-2xl transition hover:-translate-y-0.5 hover:shadow-lg">
+                  {tile}
+                </Link>
+              ) : (
+                tile
+              )}
+            </li>
+          )
+        })}
       </ul>
     </section>
   )

@@ -159,11 +159,19 @@ export default async function SectionItemPage({ params }: { params: Params }) {
       </PageShell>
     )
   const services = await getServices(r.locale)
-  const others = PRICING.filter((x) => x.service !== r.service.id)
-    .map((x) => services.find((s) => s.id === x.service))
-    .filter(Boolean)
+  // Autres tarifs : même catégorie d'abord, puis les suivants en rotation (et non toujours les 8 premiers), pour que
+  // chaque page tarifs reçoive autant de liens contextuels.
+  const catOf = (s: { serviceCategory?: unknown } | undefined) => {
+    const c = s?.serviceCategory
+    return c && typeof c === 'object' ? (c as { id: number }).id : (c as number | undefined)
+  }
+  const priced = PRICING.map((x) => services.find((s) => s.id === x.service)).filter(Boolean) as typeof services
+  const at = priced.findIndex((s) => s.id === r.service.id)
+  const rotated = [...priced.slice(at + 1), ...priced.slice(0, Math.max(at, 0))].filter((s) => s.id !== r.service.id)
+  const cat = catOf(r.service)
+  const others = [...rotated.filter((s) => cat && catOf(s) === cat), ...rotated.filter((s) => !cat || catOf(s) !== cat)]
     .slice(0, 8)
-    .map((s) => ({ href: pricingPath(r.locale, s!.slug), label: s!.title }))
+    .map((s) => ({ href: pricingPath(r.locale, s.slug), label: s.title }))
   const costSlug = {
     fr: 'combien-coute-agence-marketing-digital-maroc',
     en: 'how-much-does-digital-marketing-agency-cost-morocco',

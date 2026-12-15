@@ -95,7 +95,7 @@ export function PricingTemplate({
               { name: crumbs[0].name, href: crumbs[0].path },
               { name: crumbs[2].name, href: crumbs[2].path },
               { name: P.onQuote, href: systemPath(locale, 'pricing') },
-              { name: service.title },
+              { name: P.title(service.title) },
             ]}
           />
         }
@@ -132,7 +132,11 @@ export function PricingTemplate({
           className="card h-fit space-y-4 border-violet/30 bg-lavande p-6"
           data-pricing="on-quote"
         >
-          <p className="text-sm font-semibold text-violet">{service.title}</p>
+          <p className="text-sm font-semibold text-violet">
+            <Link href={pagePath(locale, service.slug)} className="hover:underline">
+              {service.title}
+            </Link>
+          </p>
           {ranges.length ? (
             <ul className="space-y-2">
               {ranges.map((r) => (
