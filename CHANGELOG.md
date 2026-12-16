@@ -2,6 +2,17 @@
 
 ## Non publié — 2026-12-16
 - Insights : article « Shopify ou WordPress pour un site e-commerce au Maroc » (brouillon FR, 9 sources officielles, 6 liens internes, 5 FAQ) ; `scripts/apply-article.ts` ; méthode `redaction-article-seo`.
+- Arabe : le blog s'appelle « مدونة هوكد » (nom, titre, suffixe des titres d'articles) ; « Hooked Insights » est
+  conservé en FR et EN.
+- Typographie arabe :
+  - pas d'espacement de lettres ni de capitales forcées ;
+  - interlignage plus haut ;
+  - texte de lecture plus grand ;
+  - code et URL isolés de gauche à droite.
+- Test « écosystème » : en production, un lien vers l'Academy est attendu dès qu'elle est indexable. Le test
+  échouait après le lot 13 pour cette seule raison.
+
+## 0.32.0 — 16/12/2026 — Lot 13 en production (`e76cb4c`) : Ressources, Hooked Academy, maillage bidirectionnel
 
 - **Ressources (méga-menu) :**
   - rubriques : articles et blog, guides pratiques, Hooked Academy, outils gratuits, études et Observatoire ;
