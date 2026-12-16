@@ -53,7 +53,7 @@ Dans tous les cas, la page doit avoir un contenu local réellement différencié
 | 12 | Lots suivants de pages locales justifiées, selon l'export du lot 6 et les volumes mesurés | ⏳ |
 | 13 | Ressources (méga-menu : articles et blog, guides pratiques, Hooked Academy, outils gratuits, études et Observatoire ; rubrique affichée seulement si son hub est publié et non vide) et présentation de Hooked Academy (« Learn. Build. Grow. », existant et prévu distingués, sans LMS) | ✅ production `e76cb4c` (16/12) |
 | 14 | Audit éditorial des 27 brouillons (thèmes, langues, cannibalisation) : `reports/AUDIT-EDITORIAL.md` ; publication sur validation seulement | 🟡 audit fait |
-| 15 | Médiathèque : optimisation et métadonnées des images (voir la section dédiée ci-dessous) | 🟡 codé (`1d26b62`), recette sur le staging |
+| 15 | Médiathèque : optimisation et métadonnées des images (voir la section dédiée ci-dessous) | ✅ production `fe66335` (16/12) — rapport `reports/MEDIATHEQUE-AVANT-APRES.md` |
 | 16 | Arabe : blog « مدونة هوكد » (Hooked Insights conservé en FR et EN), typographie arabe (interlignage, espacement, RTL) | ✅ production `0a77edb` (16/12) |
 
 ## Méga-menu : cible tenue

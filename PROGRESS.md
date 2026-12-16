@@ -1,5 +1,25 @@
 # Progression — 16 décembre 2026
 
+## 16/12 — Lots 13, 16 et 15 en production
+
+- **Lot 13** (`e76cb4c`, 15:05) : Ressources, Hooked Academy, maillage bidirectionnel. Seul échec E2E en production :
+  le test « écosystème », devenu obsolète parce que l'Academy est désormais indexable ; corrigé dans le lot 16.
+- **Lot 16** (`0a77edb`, 15:20) : blog arabe « مدونة هوكد » (Hooked Insights conservé en FR et EN) et typographie arabe.
+  E2E 77/77 et 43/43 ; leads 1 → 1.
+- **Lot 15** (`fe66335`, 16:20) : médiathèque optimisée.
+  - Recette staging des 9 critères ✔.
+  - Production : sauvegardes base + volume des médias ; 181 médias contrôlés sans réécriture ; 4 alt EN/AR
+    complétés ; E2E 77/77 et 43/43 ; leads 1 → 1.
+  - Rapport : `reports/MEDIATHEQUE-AVANT-APRES.md`.
+- **À décider (humain) :**
+  - média n° 448 : fichier absent, étude de cas « galaxy-voyage » non vérifiée ;
+  - médias n° 449 et 450 : doublon de l'article n° 1 ;
+  - 4 pages du lot 6 « à mesurer » (Meta Ads, Branding et Social Media à Casablanca ; Google Ads à Rabat).
+- **Reste à faire :**
+  - maillage service ↔ secteur (19 liaisons dans les deux sens sur 963) et 1 segment de chaîne à une seule direction ;
+  - message précis pour un PNG corrompu ;
+  - relecture arabophone humaine.
+
 ## 16/12 — Lot 8 en production (`634f788`, 11:20), puis correctif du chargement (`8ba2fd7`)
 
 - **Staging (3 passes) :**

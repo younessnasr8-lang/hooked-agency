@@ -14,7 +14,13 @@
   unitaires, contrôles `verify-release.sh`, section de la politique de confidentialité préparée en brouillon.
   Voir docs/GOOGLE-BUSINESS-PROFILE.md.
 - Insights : article « Shopify ou WordPress pour un site e-commerce au Maroc » (brouillon FR, 9 sources officielles, 6 liens internes, 5 FAQ) ; `scripts/apply-article.ts` ; méthode `redaction-article-seo`.
-- **Lot 15, médiathèque** (`1d26b62`, en validation) :
+
+## 0.34.0 — 16/12/2026 — Lot 15 en production (`fe66335`) : médiathèque optimisée
+
+- Production : 181 médias contrôlés sans réécriture (URL identiques), 4 alt EN/AR complétés, 1 doublon et 2 fichiers
+  absents signalés (antérieurs au lot). Rapport : `reports/MEDIATHEQUE-AVANT-APRES.md`.
+- Un fichier illisible est refusé ; un fichier absent du stockage est signalé par l'optimisation en masse.
+- Téléversement :
   - doublons refusés (empreinte SHA-256) ;
   - SVG assainis, vectoriel conservé ;
   - JPEG et PNG convertis en WebP selon des réglages modifiables ;
