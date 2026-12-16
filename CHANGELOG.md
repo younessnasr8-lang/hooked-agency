@@ -1,6 +1,14 @@
 # Changelog
 
 ## Non publié — 2026-12-16
+- **Avis Google (API Google Business Profile)** — code prêt, **non opérationnel** (accès API en attente, ticket 5-4454000042340) :
+  OAuth avec state signé et cookie httpOnly, jeton d'actualisation chiffré (AES-256-GCM), restriction stricte à
+  `GBP_LOCATION_ID`, synchronisation quotidienne (05:20) et manuelle, conservation ≤ 29 jours et purge automatique,
+  note et nombre officiels, attribution, avis mis en avant, affichage accueil / services / secteurs / études de cas
+  (FR/EN/AR), réponses publiées seulement après approbation d'un administrateur, journal, déconnexion avec révocation.
+  Écran `/admin/google-reviews`, global `google-business`, migration `gbp_reviews` (ajouts uniquement), 10 tests
+  unitaires, contrôles `verify-release.sh`, section de la politique de confidentialité préparée en brouillon.
+  Voir docs/GOOGLE-BUSINESS-PROFILE.md.
 - Insights : article « Shopify ou WordPress pour un site e-commerce au Maroc » (brouillon FR, 9 sources officielles, 6 liens internes, 5 FAQ) ; `scripts/apply-article.ts` ; méthode `redaction-article-seo`.
 - **Lot 15, médiathèque** (`1d26b62`, en validation) :
   - doublons refusés (empreinte SHA-256) ;

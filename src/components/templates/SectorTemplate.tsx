@@ -1,4 +1,5 @@
 import type { Locale } from '@/i18n/config'
+import { GoogleReviews } from '../sections/GoogleReviews'
 import { getDictionary } from '@/i18n/dictionaries'
 import type { Sector, Service } from '@/payload-types'
 import { getCities } from '@/lib/data'
@@ -138,6 +139,7 @@ export async function SectorTemplate({ locale, sector }: { locale: Locale; secto
       )}
       <MethodSteps locale={locale} />
       <RelatedLinks title={t.common.alsoExplore} links={extra} />
+      <GoogleReviews locale={locale} filter={{ sector: sector.id }} limit={6} id={`google-reviews-sector-${sector.id}`} />
       <FAQ locale={locale} faqs={faqs?.map((f) => ({ ...f, answer: linkify(f.answer, 1) }))} />
       <section id="devis" className="container-x scroll-mt-24 py-14">
         <QuoteForm

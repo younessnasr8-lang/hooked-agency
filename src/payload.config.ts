@@ -28,6 +28,8 @@ import { sendCrmReminders } from './lib/crm/reminders'
 import { IntegrationRuns, PerformanceAudits, SearchPerformance } from './collections/Intelligence'
 import { InternalLinks } from './collections/InternalLinks'
 import { Faqs, PricingOffers, Reviews } from './collections/Business'
+import { GoogleBusiness } from './globals/GoogleBusiness'
+import { syncReviews } from './lib/gbp/sync'
 import { CompetitorObservations, Competitors } from './collections/Competitors'
 import { AiObservations, AiPrompts } from './collections/AiVisibility'
 import { AiTraffic } from './collections/AiTraffic'
@@ -86,6 +88,7 @@ export default buildConfig({
         securityCenter: { Component: '@/components/admin/SecurityCenterView#SecurityCenterView', path: '/security' },
         coverage: { Component: '@/components/admin/CoverageView#CoverageView', path: '/coverage' },
         geo: { Component: '@/components/admin/GeoMonitoringView#GeoMonitoringView', path: '/geo' },
+        googleReviews: { Component: '@/components/admin/GoogleReviewsView#GoogleReviewsView', path: '/google-reviews' },
         indexation: { Component: '@/components/admin/IndexationView#IndexationView', path: '/indexation' },
         tracking: { Component: '@/components/admin/TrackingView#TrackingView', path: '/tracking' },
         dashboard: { Component: '@/components/admin/os/ExecutiveDashboard#ExecutiveDashboard' },
@@ -103,7 +106,7 @@ export default buildConfig({
   },
   collections: withIndexation(withContentOps(withSeoAutomation(withPublishGuard([Pages, PageTemplates, Faqs, PricingOffers, Reviews, Services, ServiceCategories, Cities, Sectors, LocalServices, CaseStudies, ProofFiles, Clients, Testimonials, Experts, Posts, PostCategories, Media, Leads, LeadTasks, AdSpend, Keywords, KeywordResearch, SeoOpportunities, CoverageDecisions, Competitors, CompetitorObservations, InternalLinks, SearchPerformance, PerformanceAudits, IntegrationRuns, AiPrompts, AiObservations, AiTraffic, IndexUrls, IndexSubmissions, TrackingIntegrations, TrackingScripts, TrackingEvents, TrackingLogs, Redirects, Users, Glossary, TranslationMemory, AutomationLogs, SecurityEvents])))),
   endpoints: [coverageEndpoint, coverageAuditEndpoint, coverageRulesEndpoint, keywordResearchExportEndpoint, ...seoEndpoints, ...translationEndpoints, ...bulkEndpoints, ...contentEndpoints, ...securityEndpoints, ...osEndpoints, ...mediaEndpoints],
-  globals: withGlobalLogging(withGlobalDraftProtection([SiteSettings, TrackingControl, Navigation, MediaSettings, ...UI_TEXT_GLOBALS])),
+  globals: [...withGlobalLogging(withGlobalDraftProtection([SiteSettings, TrackingControl, Navigation, MediaSettings, ...UI_TEXT_GLOBALS])), GoogleBusiness],
   // Profondeur maximale des relations chargées (API REST bornée à 3 par withContentOps).
   maxDepth: 5,
   // Taille des téléversements (médias, imports) : 15 Mo.
@@ -154,6 +157,14 @@ export default buildConfig({
         label: 'Indexation (passage quotidien)',
         schedule: [{ cron: '40 4 * * *', queue: 'default' }],
         handler: async ({ req }) => ({ output: (await runIndexation(req.payload, 'daily')) as Record<string, unknown> }),
+      },
+      {
+        // Avis Google (API Business Profile) : synchronisation quotidienne + purge de conservation (≤ 30 jours, politique
+        // Google). Sans connexion active, seule la purge s'exécute ; rien n'est inventé.
+        slug: 'googleReviewsDaily',
+        label: 'Avis Google (synchronisation quotidienne)',
+        schedule: [{ cron: '20 5 * * *', queue: 'default' }],
+        handler: async ({ req }) => ({ output: (await syncReviews(req.payload, { trigger: 'daily' })) as unknown as Record<string, unknown> }),
       },
     ],
     autoRun: [{ cron: '* * * * *', limit: 20, queue: 'default' }],

@@ -197,7 +197,9 @@ export const NAV: NavGroup[] = [
       { id: 'clients', label: 'Références clients', icon: 'Handshake', href: c('clients'), access: { collection: 'clients' } },
       { id: 'client-logos', label: 'Logos clients', icon: 'Image', href: c('clients', where('logo', 'exists', 'true')), access: { collection: 'clients' } },
       { id: 'testimonials', label: 'Témoignages', icon: 'Quote', href: c('testimonials'), access: { collection: 'testimonials' } },
-      { id: 'reviews', label: 'Avis Google', icon: 'Star', href: c('reviews'), access: { collection: 'reviews' }, legacy: 'Preuves & réputation → Avis' },
+      { id: 'reviews', label: 'Avis clients', icon: 'Star', href: c('reviews'), access: { collection: 'reviews' }, legacy: 'Preuves & réputation → Avis' },
+      { id: 'google-reviews', label: 'Avis Google — connexion', icon: 'Star', href: '/admin/google-reviews', access: { collection: 'reviews' }, note: 'API Google Business Profile : état, synchronisation, journal (accès API en attente d’approbation)' },
+      { id: 'google-business-state', label: 'Avis Google — état technique', icon: 'Database', href: g('google-business'), access: { global: 'google-business' }, note: 'Lecture seule : note officielle, dernière synchronisation (aucun secret affiché)' },
       { id: 'experts', label: 'Experts', icon: 'UserCheck', href: c('experts'), access: { collection: 'experts' } },
       { id: 'proof-files', label: 'Fichiers de preuve', icon: 'FileBadge', href: c('proof-files'), access: { collection: 'proof-files' } },
       { id: 'brand-reputation', label: 'Réputation de la marque', icon: 'ShieldAlert', status: 'planned', note: 'Veille des mentions de la marque : non implémentée' },
@@ -281,6 +283,7 @@ export const OS_VIEWS: Record<string, string> = {
   linking: '/linking',
   mediaOptimization: '/media-optimization',
   agents: '/agents',
+  googleReviews: '/google-reviews',
 }
 
 type NavUser = { roles?: string[] | null } | null | undefined

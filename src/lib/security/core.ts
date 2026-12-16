@@ -77,6 +77,40 @@ export function decryptSecret(blob: string): string | null {
   }
 }
 
+/**
+ * Chiffrement au repos pour un usage donné (clé dérivée distincte par usage : un secret chiffré pour une intégration
+ * ne peut pas être déchiffré avec la clé d'un autre usage). Format « v1.iv.tag.data » (AES-256-GCM, étiquette 16 octets).
+ */
+export function encryptFor(purpose: string, plain: string): string {
+  const iv = crypto.randomBytes(12)
+  const c = crypto.createCipheriv('aes-256-gcm', derive(`at-rest::${purpose}`), iv)
+  const enc = Buffer.concat([c.update(plain, 'utf8'), c.final()])
+  return ['v1', iv.toString('base64url'), c.getAuthTag().toString('base64url'), enc.toString('base64url')].join('.')
+}
+export function decryptFor(purpose: string, blob: string | null | undefined): string | null {
+  if (!blob) return null
+  try {
+    const [v, iv, tag, enc] = blob.split('.')
+    if (v !== 'v1') return null
+    const authTag = Buffer.from(tag, 'base64url')
+    if (authTag.length !== 16) return null
+    const d = crypto.createDecipheriv('aes-256-gcm', derive(`at-rest::${purpose}`), Buffer.from(iv, 'base64url'), { authTagLength: 16 })
+    d.setAuthTag(authTag)
+    return Buffer.concat([d.update(Buffer.from(enc, 'base64url')), d.final()]).toString('utf8')
+  } catch {
+    return null
+  }
+}
+/** Signature HMAC-SHA256 (base64url) avec une clé dérivée propre à l'usage. */
+export function signFor(purpose: string, value: string): string {
+  return crypto.createHmac('sha256', derive(`hmac::${purpose}`)).update(value).digest('base64url')
+}
+export function safeEqual(a: string, b: string): boolean {
+  const A = Buffer.from(a)
+  const B = Buffer.from(b)
+  return A.length === B.length && crypto.timingSafeEqual(A, B)
+}
+
 // ---------- TOTP ----------
 const B32 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567'
 export function newTotpSecret(): string {

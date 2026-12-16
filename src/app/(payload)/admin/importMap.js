@@ -24,6 +24,7 @@ import { BoldFeatureClient as BoldFeatureClient_e70f5e05f09f93e00b997edb1ef0c864
 import { ItalicFeatureClient as ItalicFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
 import { SeoAssistant as SeoAssistant_72bc89e528fb4d306c214aa88b683c2b } from '@/components/admin/SeoAssistant'
 import { PageTemplatesPanel as PageTemplatesPanel_b1c3b6f497bf570957fd31241d45ecec } from '@/components/admin/PageTemplatesPanel'
+import { GoogleReviewReplyActions as GoogleReviewReplyActions_c1d91a131ed31c60dc21f87dee947f83 } from '@/components/admin/GoogleReviewReplyActions'
 import { CrmPanel as CrmPanel_29c0a8ea1bb98a26929a93894a697d4f } from '@/components/admin/CrmPanel'
 import { KeywordInsights as KeywordInsights_2feed87729bc2f2bb266f55a12b5b8b7 } from '@/components/admin/KeywordInsights'
 import { KeywordImport as KeywordImport_90397b7455572ac11647f4c1c6234fd0 } from '@/components/admin/KeywordImport'
@@ -53,6 +54,7 @@ import { ContentToolsView as ContentToolsView_579544cd208ac272dc411b56452a1d16 }
 import { SecurityCenterView as SecurityCenterView_dac54ba0b572260fedbad2aac5c2ebd9 } from '@/components/admin/SecurityCenterView'
 import { CoverageView as CoverageView_0cfd09068bc845a7ec86d28193c27632 } from '@/components/admin/CoverageView'
 import { GeoMonitoringView as GeoMonitoringView_4e25524b2bf79aedfd7cf3652f8933c0 } from '@/components/admin/GeoMonitoringView'
+import { GoogleReviewsView as GoogleReviewsView_196ddcc176c5c9c67cccea1899fc5ff1 } from '@/components/admin/GoogleReviewsView'
 import { IndexationView as IndexationView_1c13f431baecfc37ecc4b051ba018f2b } from '@/components/admin/IndexationView'
 import { TrackingView as TrackingView_611e098375f2909569eb54b18856d9cc } from '@/components/admin/TrackingView'
 import { ExecutiveDashboard as ExecutiveDashboard_8d321c574cab29a90920429a588d43a3 } from '@/components/admin/os/ExecutiveDashboard'
@@ -94,6 +96,7 @@ export const importMap = {
   "@payloadcms/richtext-lexical/client#ItalicFeatureClient": ItalicFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
   "@/components/admin/SeoAssistant#SeoAssistant": SeoAssistant_72bc89e528fb4d306c214aa88b683c2b,
   "@/components/admin/PageTemplatesPanel#PageTemplatesPanel": PageTemplatesPanel_b1c3b6f497bf570957fd31241d45ecec,
+  "@/components/admin/GoogleReviewReplyActions#GoogleReviewReplyActions": GoogleReviewReplyActions_c1d91a131ed31c60dc21f87dee947f83,
   "@/components/admin/CrmPanel#CrmPanel": CrmPanel_29c0a8ea1bb98a26929a93894a697d4f,
   "@/components/admin/KeywordInsights#KeywordInsights": KeywordInsights_2feed87729bc2f2bb266f55a12b5b8b7,
   "@/components/admin/KeywordImport#KeywordImport": KeywordImport_90397b7455572ac11647f4c1c6234fd0,
@@ -123,6 +126,7 @@ export const importMap = {
   "@/components/admin/SecurityCenterView#SecurityCenterView": SecurityCenterView_dac54ba0b572260fedbad2aac5c2ebd9,
   "@/components/admin/CoverageView#CoverageView": CoverageView_0cfd09068bc845a7ec86d28193c27632,
   "@/components/admin/GeoMonitoringView#GeoMonitoringView": GeoMonitoringView_4e25524b2bf79aedfd7cf3652f8933c0,
+  "@/components/admin/GoogleReviewsView#GoogleReviewsView": GoogleReviewsView_196ddcc176c5c9c67cccea1899fc5ff1,
   "@/components/admin/IndexationView#IndexationView": IndexationView_1c13f431baecfc37ecc4b051ba018f2b,
   "@/components/admin/TrackingView#TrackingView": TrackingView_611e098375f2909569eb54b18856d9cc,
   "@/components/admin/os/ExecutiveDashboard#ExecutiveDashboard": ExecutiveDashboard_8d321c574cab29a90920429a588d43a3,

@@ -189,6 +189,7 @@ export interface Config {
     'ui-texts-forms': UiTextsForm;
     'ui-texts-resources': UiTextsResource;
     'ui-texts-cases': UiTextsCase;
+    'google-business': GoogleBusiness;
     'payload-jobs-stats': PayloadJobsStat;
   };
   globalsSelect: {
@@ -201,6 +202,7 @@ export interface Config {
     'ui-texts-forms': UiTextsFormsSelect<false> | UiTextsFormsSelect<true>;
     'ui-texts-resources': UiTextsResourcesSelect<false> | UiTextsResourcesSelect<true>;
     'ui-texts-cases': UiTextsCasesSelect<false> | UiTextsCasesSelect<true>;
+    'google-business': GoogleBusinessSelect<false> | GoogleBusinessSelect<true>;
     'payload-jobs-stats': PayloadJobsStatsSelect<false> | PayloadJobsStatsSelect<true>;
   };
   locale: 'fr' | 'en' | 'ar';
@@ -212,6 +214,7 @@ export interface Config {
     tasks: {
       crmReminders: TaskCrmReminders;
       indexationDaily: TaskIndexationDaily;
+      googleReviewsDaily: TaskGoogleReviewsDaily;
       schedulePublish: TaskSchedulePublish;
       inline: {
         input: unknown;
@@ -2047,12 +2050,30 @@ export interface Review {
   sourceUrl: string;
   client?: (number | null) | Client;
   services?: (number | Service)[] | null;
+  sectors?: (number | Sector)[] | null;
+  caseStudies?: (number | CaseStudy)[] | null;
   reply?: string | null;
   repliedAt?: string | null;
   /**
-   * Avis authentiques uniquement, avec lien source vérifié. Les avis Hooked Digital (même société) portent la mention de l’ancienne marque.
+   * Rédigez ou modifiez la réponse ici. Elle n’est envoyée à Google qu’après approbation par un administrateur (bouton ci-dessous). Aucune réponse automatique.
+   */
+  replyDraft?: string | null;
+  replyStatus?: ('none' | 'published' | 'failed') | null;
+  replyError?: string | null;
+  replyApprovedBy?: (number | null) | User;
+  /**
+   * Choix humain. Avis authentiques uniquement, avec lien source. Les avis Google issus de l’API sont affichés avec attribution et retirés automatiquement s’ils ne sont plus rafraîchis (conservation ≤ 30 jours).
    */
   published?: boolean | null;
+  /**
+   * Affiché en premier sur l’accueil et les pages liées (seulement s’il est aussi « Afficher sur le site »).
+   */
+  featured?: boolean | null;
+  source?: ('manual' | 'google-api') | null;
+  googleReviewId?: string | null;
+  googleReviewName?: string | null;
+  googleUpdatedAt?: string | null;
+  syncedAt?: string | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -3188,7 +3209,7 @@ export interface PayloadJob {
     | {
         executedAt: string;
         completedAt: string;
-        taskSlug: 'inline' | 'crmReminders' | 'indexationDaily' | 'schedulePublish';
+        taskSlug: 'inline' | 'crmReminders' | 'indexationDaily' | 'googleReviewsDaily' | 'schedulePublish';
         taskID: string;
         input?:
           | {
@@ -3221,7 +3242,7 @@ export interface PayloadJob {
         id?: string | null;
       }[]
     | null;
-  taskSlug?: ('inline' | 'crmReminders' | 'indexationDaily' | 'schedulePublish') | null;
+  taskSlug?: ('inline' | 'crmReminders' | 'indexationDaily' | 'googleReviewsDaily' | 'schedulePublish') | null;
   queue?: string | null;
   waitUntil?: string | null;
   processing?: boolean | null;
@@ -4102,9 +4123,21 @@ export interface ReviewsSelect<T extends boolean = true> {
   sourceUrl?: T;
   client?: T;
   services?: T;
+  sectors?: T;
+  caseStudies?: T;
   reply?: T;
   repliedAt?: T;
+  replyDraft?: T;
+  replyStatus?: T;
+  replyError?: T;
+  replyApprovedBy?: T;
   published?: T;
+  featured?: T;
+  source?: T;
+  googleReviewId?: T;
+  googleReviewName?: T;
+  googleUpdatedAt?: T;
+  syncedAt?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -6463,6 +6496,43 @@ export interface UiTextsCase {
   createdAt?: string | null;
 }
 /**
+ * Avis Google officiels de la fiche Hooked Digital (Technopark). Lecture seule : la connexion et la synchronisation se pilotent depuis l’écran « Avis Google — connexion ».
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "google-business".
+ */
+export interface GoogleBusiness {
+  id: number;
+  status?: ('disconnected' | 'connected' | 'reauth-required' | 'error') | null;
+  connectedAt?: string | null;
+  connectedBy?: (number | null) | User;
+  /**
+   * Compte Google utilisé pour l’API des avis (v4).
+   */
+  accountId?: string | null;
+  /**
+   * Fiche autorisée (GBP_LOCATION_ID). Toute autre fiche est refusée.
+   */
+  locationId?: string | null;
+  locationTitle?: string | null;
+  mapsUri?: string | null;
+  grantedScopes?: string | null;
+  refreshTokenEnc?: string | null;
+  tokenUpdatedAt?: string | null;
+  /**
+   * Note officielle (API Google).
+   */
+  averageRating?: number | null;
+  totalReviewCount?: number | null;
+  ratingFetchedAt?: string | null;
+  lastSyncAt?: string | null;
+  lastSuccessAt?: string | null;
+  lastSyncStatus?: ('ok' | 'error' | 'skipped') | null;
+  lastSyncMessage?: string | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-jobs-stats".
  */
@@ -7193,6 +7263,32 @@ export interface UiTextsCasesSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "google-business_select".
+ */
+export interface GoogleBusinessSelect<T extends boolean = true> {
+  status?: T;
+  connectedAt?: T;
+  connectedBy?: T;
+  accountId?: T;
+  locationId?: T;
+  locationTitle?: T;
+  mapsUri?: T;
+  grantedScopes?: T;
+  refreshTokenEnc?: T;
+  tokenUpdatedAt?: T;
+  averageRating?: T;
+  totalReviewCount?: T;
+  ratingFetchedAt?: T;
+  lastSyncAt?: T;
+  lastSuccessAt?: T;
+  lastSyncStatus?: T;
+  lastSyncMessage?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-jobs-stats_select".
  */
 export interface PayloadJobsStatsSelect<T extends boolean = true> {
@@ -7224,6 +7320,14 @@ export interface TaskCrmReminders {
  * via the `definition` "TaskIndexationDaily".
  */
 export interface TaskIndexationDaily {
+  input?: unknown;
+  output?: unknown;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "TaskGoogleReviewsDaily".
+ */
+export interface TaskGoogleReviewsDaily {
   input?: unknown;
   output?: unknown;
 }

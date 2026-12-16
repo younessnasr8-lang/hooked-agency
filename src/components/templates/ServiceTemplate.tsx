@@ -1,4 +1,5 @@
 import { createAutoLinker } from '@/lib/autolink'
+import { GoogleReviews } from '../sections/GoogleReviews'
 import { linkPolicy } from '@/lib/linking'
 import { centralFaqs, mergeFaqs } from '@/lib/faq'
 import { getPostsForService } from '@/lib/blog'
@@ -638,6 +639,9 @@ export async function ServiceTemplate({
           </ul>
         </section>
       )}
+
+      {/* Bloc 18 bis — Avis Google liés à ce service (choisis dans Hooked OS, à jour, attribués) */}
+      <GoogleReviews locale={locale} filter={{ service: service.id }} limit={6} id={`google-reviews-${service.id}`} />
 
       {/* Bloc 19 — Autres services dans la même ville */}
       {local && (

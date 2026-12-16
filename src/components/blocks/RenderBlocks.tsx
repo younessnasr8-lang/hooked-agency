@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { RETENTION_MS } from '@/lib/gbp/config'
 import { RichText } from '@payloadcms/richtext-lexical/react'
 import { CheckCircle2, ExternalLink, Mail, MapPin, MessageCircle, Phone, Star } from 'lucide-react'
 import type { Locale } from '@/i18n/config'
@@ -398,7 +399,13 @@ async function Block({
           depth: 0,
           limit: 12,
           sort: '-reviewedAt',
-          where: { published: { equals: true } },
+          // Avis issus de l'API Google : seulement s'ils sont à jour (conservation ≤ 30 jours, politique Google).
+          where: {
+            and: [
+              { published: { equals: true } },
+              { or: [{ source: { not_equals: 'google-api' } }, { syncedAt: { greater_than: new Date(Date.now() - RETENTION_MS).toISOString() } }] },
+            ],
+          } as never,
         })
       ).docs as Review[]
       if (!reviews.length && !b.emptyText) return null
@@ -416,8 +423,8 @@ async function Block({
                       ))}
                     </p>
                   )}
-                  <p className="mt-3 text-ink/85">{r.text}</p>
-                  <p className="mt-4 text-sm font-semibold text-ink">{r.author}</p>
+                  <p className="mt-3 text-ink/85" dir="auto">{r.text}</p>
+                  <p className="mt-4 text-sm font-semibold text-ink" dir="auto">{r.author}</p>
                   <a
                     href={r.sourceUrl}
                     target="_blank"
@@ -425,7 +432,7 @@ async function Block({
                     className="text-xs text-violet"
                   >
                     {r.platform === 'google'
-                      ? 'Google'
+                      ? 'Avis Google'
                       : r.platform === 'clutch'
                         ? 'Clutch'
                         : r.platform}

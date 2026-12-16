@@ -1,3 +1,4 @@
+import { googleReviewEndpoints } from '../lib/gbp/endpoints'
 import type { CollectionConfig, PayloadRequest } from 'payload'
 import { canEditContent, canManageContent, hasRole, publicRead, type Role } from '../access/roles'
 
@@ -210,6 +211,11 @@ export const PricingOffers: CollectionConfig = {
  * Reputation Management : avis authentiques uniquement (Google, Clutch…), jamais rédigés par l'agence.
  * Les avis de Hooked Digital ne sont pas transférés automatiquement à Hooked Agency.
  */
+/** Champs fournis par Google : non modifiables à la main (le contenu de l'API ne doit pas être manipulé). */
+/** Champs internes (brouillon de réponse, erreurs, identifiants) : jamais exposés par l'API publique. */
+const staffOnly = ({ req }: { req: PayloadRequest }) => Boolean(req.user)
+const notFromApi = ({ doc }: { doc?: { source?: string | null } | null }) => doc?.source !== 'google-api'
+
 export const Reviews: CollectionConfig = {
   slug: 'reviews',
   labels: { singular: 'Avis client', plural: 'Avis clients (réputation)' },
@@ -228,14 +234,14 @@ export const Reviews: CollectionConfig = {
     {
       type: 'row',
       fields: [
-        {
+        { access: { update: notFromApi },
           name: 'author',
           type: 'text',
           required: true,
           label: 'Auteur (tel qu’affiché sur la plateforme)',
           admin: { width: '40%' },
         },
-        {
+        { access: { update: notFromApi },
           name: 'platform',
           type: 'select',
           required: true,
@@ -247,11 +253,11 @@ export const Reviews: CollectionConfig = {
           ],
           admin: { width: '20%' },
         },
-        { name: 'rating', type: 'number', min: 1, max: 5, admin: { width: '20%' } },
-        { name: 'reviewedAt', type: 'date', admin: { width: '20%' } },
+        { access: { update: notFromApi }, name: 'rating', type: 'number', min: 1, max: 5, admin: { width: '20%' } },
+        { access: { update: notFromApi }, name: 'reviewedAt', type: 'date', admin: { width: '20%' } },
       ],
     },
-    {
+    { access: { update: notFromApi },
       name: 'brand',
       type: 'select',
       required: true,
@@ -265,8 +271,8 @@ export const Reviews: CollectionConfig = {
         },
       ],
     },
-    { name: 'text', type: 'textarea', required: true, label: 'Texte exact de l’avis' },
-    { name: 'sourceUrl', type: 'text', required: true, label: 'Lien vers l’avis public (preuve)' },
+    { access: { update: notFromApi }, name: 'text', type: 'textarea', required: true, label: 'Texte exact de l’avis' },
+    { access: { update: notFromApi }, name: 'sourceUrl', type: 'text', required: true, label: 'Lien vers l’avis public (preuve)' },
     {
       type: 'row',
       fields: [
@@ -280,8 +286,49 @@ export const Reviews: CollectionConfig = {
         },
       ],
     },
-    { name: 'reply', type: 'textarea', label: 'Réponse publiée' },
-    { name: 'repliedAt', type: 'date' },
+    {
+      type: 'row',
+      fields: [
+        { name: 'sectors', type: 'relationship', relationTo: 'sectors', hasMany: true, label: 'Secteurs (pages où l’avis peut apparaître)', admin: { width: '50%' } },
+        { name: 'caseStudies', type: 'relationship', relationTo: 'case-studies', hasMany: true, label: 'Études de cas liées', admin: { width: '50%' } },
+      ],
+    },
+    { name: 'reply', type: 'textarea', label: 'Réponse publiée', access: { update: notFromApi } },
+    { name: 'repliedAt', type: 'date', access: { update: notFromApi } },
+    {
+      type: 'collapsible',
+      label: 'Réponse à l’avis Google (validation humaine)',
+      admin: { condition: (data) => data?.source === 'google-api', initCollapsed: false },
+      fields: [
+        {
+          name: 'replyDraft',
+          type: 'textarea',
+          access: { read: staffOnly },
+          label: 'Brouillon de réponse',
+          maxLength: 4000,
+          admin: { description: 'Rédigez ou modifiez la réponse ici. Elle n’est envoyée à Google qu’après approbation par un administrateur (bouton ci-dessous). Aucune réponse automatique.' },
+        },
+        {
+          name: 'replyActions',
+          type: 'ui',
+          admin: { components: { Field: '@/components/admin/GoogleReviewReplyActions#GoogleReviewReplyActions' } },
+        },
+        {
+          name: 'replyStatus',
+          type: 'select',
+          access: { read: staffOnly },
+          defaultValue: 'none',
+          options: [
+            { label: 'Aucune', value: 'none' },
+            { label: 'Publiée sur Google', value: 'published' },
+            { label: 'Échec de publication', value: 'failed' },
+          ],
+          admin: { readOnly: true },
+        },
+        { name: 'replyError', type: 'text', access: { read: staffOnly }, admin: { readOnly: true } },
+        { name: 'replyApprovedBy', type: 'relationship', relationTo: 'users', access: { read: staffOnly }, label: 'Réponse approuvée par', admin: { readOnly: true } },
+      ],
+    },
     {
       name: 'published',
       type: 'checkbox',
@@ -289,10 +336,41 @@ export const Reviews: CollectionConfig = {
       label: 'Afficher sur le site',
       admin: {
         position: 'sidebar',
-        description: 'Avis authentiques uniquement, avec lien source vérifié. Les avis Hooked Digital (même société) portent la mention de l’ancienne marque.',
+        description: 'Choix humain. Avis authentiques uniquement, avec lien source. Les avis Google issus de l’API sont affichés avec attribution et retirés automatiquement s’ils ne sont plus rafraîchis (conservation ≤ 30 jours).',
       },
     },
+    {
+      name: 'featured',
+      type: 'checkbox',
+      defaultValue: false,
+      label: 'Mettre en avant',
+      admin: { position: 'sidebar', description: 'Affiché en premier sur l’accueil et les pages liées (seulement s’il est aussi « Afficher sur le site »).' },
+    },
+    {
+      name: 'source',
+      type: 'select',
+      defaultValue: 'manual',
+      index: true,
+      options: [
+        { label: 'Saisie manuelle', value: 'manual' },
+        { label: 'API Google Business Profile', value: 'google-api' },
+      ],
+      access: { update: () => false },
+      admin: { position: 'sidebar', readOnly: true },
+    },
+    { name: 'googleReviewId', type: 'text', unique: true, index: true, access: { update: () => false }, admin: { position: 'sidebar', readOnly: true, condition: (d) => d?.source === 'google-api' } },
+    { name: 'googleReviewName', type: 'text', access: { read: staffOnly, update: () => false }, admin: { hidden: true } },
+    { name: 'googleUpdatedAt', type: 'date', access: { update: () => false }, admin: { position: 'sidebar', readOnly: true, condition: (d) => d?.source === 'google-api' } },
+    {
+      name: 'syncedAt',
+      type: 'date',
+      index: true,
+      label: 'Dernière synchronisation Google',
+      access: { update: () => false },
+      admin: { position: 'sidebar', readOnly: true, condition: (d) => d?.source === 'google-api' },
+    },
   ],
+  endpoints: googleReviewEndpoints,
   hooks: {
     beforeChange: [
       ({ data }) => {

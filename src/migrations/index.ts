@@ -33,6 +33,7 @@ import * as migration_20261215_105753_coverage_decisions from './20261215_105753
 import * as migration_20261216_003039_coverage_ownership from './20261216_003039_coverage_ownership';
 import * as migration_20261216_005947_keyword_research from './20261216_005947_keyword_research';
 import * as migration_20261216_152035_media_optimization from './20261216_152035_media_optimization';
+import * as migration_20261216_154743_gbp_reviews from './20261216_154743_gbp_reviews';
 
 export const migrations = [
   {
@@ -208,6 +209,11 @@ export const migrations = [
   {
     up: migration_20261216_152035_media_optimization.up,
     down: migration_20261216_152035_media_optimization.down,
-    name: '20261216_152035_media_optimization'
+    name: '20261216_152035_media_optimization',
+  },
+  {
+    up: migration_20261216_154743_gbp_reviews.up,
+    down: migration_20261216_154743_gbp_reviews.down,
+    name: '20261216_154743_gbp_reviews'
   },
 ];
