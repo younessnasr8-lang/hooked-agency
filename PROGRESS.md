@@ -1,5 +1,21 @@
 # Progression — 16 décembre 2026
 
+## 16/12 (nuit) — Lot 18 : socle Autorité & Preuves en production
+
+- Production `fff2eed` : droits de publication, Portfolio, vidéos YouTube, connecteur Drive en lecture seule,
+  distribution contextuelle (vide tant que rien n'est approuvé). Détails : CHANGELOG 0.37.0.
+- Staging : rendu vérifié avec un projet et une playlist temporaires approuvés, supprimés ensuite.
+- Correctif tablette paysage (menu Secteurs, débordement de 67 à 154 px sur toutes les pages entre 1024 et 1279 px) et test E2E tablette : production `479834d` (E2E 79/79 et 45/45, leads 1 → 1).
+- Inventaire Drive détaillé déplacé hors du dépôt (dossier privé local et `/srv/hooked-private`, accès root).
+- Médias :
+  - 447 et 448 (même image Galaxy Voyage) : fichiers absents du stockage, fiches conservées et signalées
+    (« échec ») ; original introuvable dans le dossier Drive autorisé.
+  - 449 et 450 : copies identiques au octet près (image et image de partage de l'article 1). Aucune suppression ;
+    fusion possible plus tard en pointant l'image de partage sur 450 (sans effet sur les URL).
+- Chaînes de services : complètes dans les deux sens, en FR, EN et AR (audit du staging).
+- 4 pages locales du lot 6 : toujours « à mesurer ».
+- **Bloquant (authentification)** : création du compte de service Google Drive par la direction (`docs/GOOGLE-DRIVE.md`).
+
 ## 16/12 (soir) — Avis Google en production ; lot 18 lancé
 
 - **Phase 1** : avis Google en lecture seule en production (`14a13dc`, 17:00).

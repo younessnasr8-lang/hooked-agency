@@ -1,8 +1,26 @@
 # Changelog
 
 ## Non publié — 2026-12-16
+- Tablette paysage (1024–1279 px) : le menu Secteurs invisible élargissait toutes les pages de 67 à 154 px (FR, EN, AR) ;
+  ancré en fin d’élément sous 1280 px ; test E2E tablette. En production (`479834d`) : E2E 79/79 et 45/45, signature SEO identique.
+- Guide de mise en place du compte de service Google Drive : `docs/GOOGLE-DRIVE.md`.
 - Insights : article « Shopify ou WordPress pour un site e-commerce au Maroc » (brouillon FR non publié, 9 sources
   officielles, 6 liens internes, 5 FAQ) ; `scripts/apply-article.ts` ; méthode `redaction-article-seo`.
+
+## 0.37.0 — 16/12/2026 — Socle Autorité & Preuves en production (`fff2eed`)
+
+- Droits de publication : en attente / autorisée / restreinte / refusée, « travail réalisé par Hooked Digital »,
+  contenu sensible et consentements. Rien n'est public sans les trois conditions ; validation à l'unité ou en masse.
+- Médiathèque : un visiteur ne lit que les médias autorisés (fichiers compris). Les 183 médias existants restent
+  autorisés ; aucun fichier orphelin en production (vérifié avant la mise en ligne).
+- Portfolio et vidéos YouTube (vidéos, Shorts, playlists, descriptions FR/EN/AR, liens client, projet, services,
+  secteurs, villes). Aucun fichier vidéo sur le serveur ; vignette optimisée ; lecteur sans cookie chargé au clic.
+- Google Drive : connecteur serveur en lecture seule (compte de service dédié, `drive.readonly`), inventaire récursif
+  paginé et incrémental, classement automatique à vérifier, détection de doublons, import de versions WebP optimisées ;
+  originaux et vidéos laissés dans le Drive. Inactif tant que le compte de service n'est pas configuré.
+- Distribution contextuelle sur les pages services, secteurs et villes : rien n'est rendu sans contenu approuvé.
+- Hooked OS → Autorité & Réputation : Portfolio, Droits à valider, Vidéos YouTube, Inventaire Google Drive.
+- Production : migration additive ; signature SEO identique (13 pages) ; E2E 78/78 et 44/44 ; leads 1 → 1.
 
 ## 0.36.0 — 16/12/2026 — Maillage service ↔ secteur en production (`b77beb3`)
 
