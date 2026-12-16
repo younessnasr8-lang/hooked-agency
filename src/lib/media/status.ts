@@ -56,6 +56,7 @@ export async function mediaBulk(payload: Payload, limit: number) {
   const r = await payload.find({ collection: 'media', where: { or: [{ contentHash: { exists: false } }, { 'optimization.status': { exists: false } }, { 'optimization.status': { equals: 'failed' } }] }, limit, depth: 0, overrideAccess: true, sort: 'id' })
   let processed = 0
   let failures = 0
+  const missing: number[] = []
   let alts = 0
   for (const m of r.docs as unknown as Row[]) {
     try {
@@ -76,12 +77,20 @@ export async function mediaBulk(payload: Payload, limit: number) {
       alts += await fillAutoAlt(payload, m.id)
       processed++
     } catch (e) {
+      if ((e as NodeJS.ErrnoException).code === 'ENOENT') {
+        // Fichier absent du stockage : signalé (à téléverser de nouveau), rien n'est supprimé
+        missing.push(m.id)
+        await payload
+          .update({ collection: 'media', id: m.id, data: { optimization: { status: 'failed', note: 'fichier absent du stockage : à téléverser de nouveau', processedAt: new Date().toISOString() } } as never, overrideAccess: true, context: { mediaAuto: true } })
+          .catch(() => {})
+        continue
+      }
       failures++
       payload.logger.warn(`médiathèque (masse) : média ${m.id} non traité (${(e as Error).message})`)
     }
     await new Promise((res) => setTimeout(res, 50))
   }
-  return { processed, failures, alts, remaining: Math.max(0, r.totalDocs - processed) }
+  return { processed, failures, missing, alts, remaining: Math.max(0, r.totalDocs - processed - missing.length) }
 }
 
 let running = false

@@ -40,7 +40,7 @@ export const mediaBeforeOperation: CollectionBeforeOperationHook = async ({ args
   try {
     r = await optimizeUpload(file, await mediaSettings(req.payload))
   } catch (e) {
-    // SVG dangereux : refus explicite
+    // SVG dangereux ou fichier illisible : refus explicite
     throw new APIError((e as Error).message, 400, null, true)
   }
   file.data = r.data

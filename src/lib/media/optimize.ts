@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto'
-import sharp from 'sharp'
+import sharp, { type Metadata } from 'sharp'
 import { sanitizeSvg } from './svg'
 
 /** Réglages d'optimisation (global « media-settings ») ; valeurs par défaut sûres si le global est vide. */
@@ -48,9 +48,15 @@ export async function optimizeUpload(file: { data: Buffer; mimetype: string; nam
   }
   const raster = ['image/jpeg', 'image/png', 'image/webp'].includes(file.mimetype)
   if (!raster) return { ...base, ...file, status: 'skipped', storedBytes: file.data.length, note: 'format conservé tel quel' }
+  let meta: Metadata
+  try {
+    meta = await sharp(file.data, { failOn: 'error' }).metadata()
+  } catch {
+    // Fichier illisible ou corrompu : refus explicite (aucune taille ne pourrait être générée)
+    throw new Error('Fichier image illisible ou corrompu : exportez-le de nouveau puis téléversez-le')
+  }
   try {
     const img = sharp(file.data, { failOn: 'error' }).rotate()
-    const meta = await img.metadata()
     const tooWide = (meta.width ?? 0) > s.maxWidth
     if (file.mimetype === 'image/webp' && !tooWide)
       return { ...base, ...file, status: 'skipped', storedBytes: file.data.length, note: 'déjà en WebP à la bonne taille (pas de recompression)' }

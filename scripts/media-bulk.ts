@@ -24,12 +24,14 @@ async function main() {
     process.exit(0)
   }
   let total = { processed: 0, failures: 0, alts: 0 }
+  const missing: number[] = []
   for (let i = 0; i < 40; i++) {
     const r = await mediaBulk(payload, 25)
     total = { processed: total.processed + r.processed, failures: total.failures + r.failures, alts: total.alts + r.alts }
+    missing.push(...r.missing.filter((id) => !missing.includes(id)))
     if (!r.processed || !r.remaining) break
   }
-  console.log(`traités ${total.processed} · textes alternatifs complétés ${total.alts} · échecs ${total.failures}`)
+  console.log(`traités ${total.processed} · fichiers absents du stockage ${JSON.stringify(missing)} · textes alternatifs complétés ${total.alts} · échecs ${total.failures}`)
   console.log(`après : ${line(await mediaStatus(payload))}`)
   process.exit(total.failures ? 1 : 0)
 }

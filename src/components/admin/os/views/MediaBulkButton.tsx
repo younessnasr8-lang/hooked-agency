@@ -11,12 +11,12 @@ export function MediaBulkButton() {
     try {
       for (let i = 0; i < 20; i++) {
         const r = await fetch('/api/os/media/optimize?limit=25', { method: 'POST', credentials: 'include' })
-        const d = (await r.json()) as { processed?: number; failures?: number; alts?: number; remaining?: number; error?: string }
+        const d = (await r.json()) as { processed?: number; failures?: number; missing?: number[]; alts?: number; remaining?: number; error?: string }
         if (!r.ok) {
           setLog((l) => [...l, `Arrêt : ${d.error ?? r.status}`])
           break
         }
-        setLog((l) => [...l, `Lot ${i + 1} : ${d.processed} traité(s), ${d.alts} texte(s) alternatif(s) complété(s), ${d.failures} échec(s), ${d.remaining} restant(s)`])
+        setLog((l) => [...l, `Lot ${i + 1} : ${d.processed} traité(s), ${d.alts} texte(s) alternatif(s) complété(s), ${d.failures} échec(s)${d.missing?.length ? `, fichier absent du stockage pour les médias n° ${d.missing.join(", ")}` : ""}, ${d.remaining} restant(s)`])
         if (!d.remaining || !d.processed) break
       }
     } finally {

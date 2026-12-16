@@ -42,10 +42,13 @@ test('JPEG et PNG → WebP réduit ; WebP à la bonne taille non recompressé ; 
   assert.equal(w.status, 'skipped')
   assert.equal(sha256(w.data), sha256(webp))
 
-  const broken = Buffer.from('pas une image')
-  const f = await optimizeUpload({ data: broken, mimetype: 'image/png', name: 'x.png' }, MEDIA_DEFAULTS)
+  // Fichier corrompu : refus explicite avant tout traitement (aucune erreur serveur)
+  await assert.rejects(optimizeUpload({ data: Buffer.from('pas une image'), mimetype: 'image/png', name: 'x.png' }, MEDIA_DEFAULTS), /illisible/)
+  // Échec de conversion d'un fichier lisible (largeur hors limites du format WebP) : original conservé, état consigné
+  const huge = await sharp({ create: { width: 17000, height: 10, channels: 3, background: '#000' } }).png().toBuffer()
+  const f = await optimizeUpload({ data: huge, mimetype: 'image/png', name: 'x.png' }, { quality: 80, maxWidth: 20000, autoMetadata: true })
   assert.equal(f.status, 'failed')
-  assert.equal(f.data, broken)
+  assert.equal(f.data, huge)
   assert.equal(f.mimetype, 'image/png')
 
   await assert.rejects(optimizeUpload({ data: Buffer.from('<svg onload="x()"/>'), mimetype: 'image/svg+xml', name: 'x.svg' }, MEDIA_DEFAULTS))
