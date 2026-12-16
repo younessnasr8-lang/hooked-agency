@@ -1,5 +1,4 @@
 import Link from 'next/link'
-import { GoogleReviews } from '../sections/GoogleReviews'
 import { ArrowRight, BadgeCheck, CirclePlay, FileSearch, Quote } from 'lucide-react'
 import type { Locale } from '@/i18n/config'
 import { systemPages } from '@/i18n/config'
@@ -192,8 +191,6 @@ export async function CaseStudyTemplate({ locale, study }: { locale: Locale; stu
           </figure>
         </section>
       )}
-
-      <GoogleReviews locale={locale} filter={{ caseStudy: study.id, client: client?.id ?? null }} limit={3} showRating={false} id={`google-reviews-case-${study.id}`} />
 
       <section className="container-x pb-6">
         <div className="rounded-[var(--radius-panel)] border border-line bg-lavande/60 p-8 text-center">

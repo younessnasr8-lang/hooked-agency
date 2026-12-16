@@ -1,6 +1,10 @@
 # Changelog
 
 ## Non publié — 2026-12-16
+- **Avis Google simplifiés (lecture seule)** : retrait des réponses aux avis, des liens secteurs / études de cas et de
+  « mise en avant » ; ajout de l'« Ordre d'affichage » ; affichage limité à l'accueil et aux pages services ;
+  interrupteur `GBP_SYNC_ENABLED` (connexion et synchronisation coupées jusqu'à l'approbation de Google) ;
+  migration `gbp_reviews_read_only` (colonnes vides retirées) ; politique de confidentialité alignée (lecture seule).
 - **Avis Google (API Google Business Profile)** — code prêt, **non opérationnel** (accès API en attente, ticket 5-4454000042340) :
   OAuth avec state signé et cookie httpOnly, jeton d'actualisation chiffré (AES-256-GCM), restriction stricte à
   `GBP_LOCATION_ID`, synchronisation quotidienne (05:20) et manuelle, conservation ≤ 29 jours et purge automatique,

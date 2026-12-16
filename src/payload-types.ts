@@ -2050,25 +2050,16 @@ export interface Review {
   sourceUrl: string;
   client?: (number | null) | Client;
   services?: (number | Service)[] | null;
-  sectors?: (number | Sector)[] | null;
-  caseStudies?: (number | CaseStudy)[] | null;
   reply?: string | null;
   repliedAt?: string | null;
   /**
-   * Rédigez ou modifiez la réponse ici. Elle n’est envoyée à Google qu’après approbation par un administrateur (bouton ci-dessous). Aucune réponse automatique.
-   */
-  replyDraft?: string | null;
-  replyStatus?: ('none' | 'published' | 'failed') | null;
-  replyError?: string | null;
-  replyApprovedBy?: (number | null) | User;
-  /**
-   * Choix humain. Avis authentiques uniquement, avec lien source. Les avis Google issus de l’API sont affichés avec attribution et retirés automatiquement s’ils ne sont plus rafraîchis (conservation ≤ 30 jours).
+   * Choix humain (désactivé par défaut). Avis authentiques uniquement, avec lien source. Les avis Google synchronisés sont affichés avec attribution et retirés automatiquement s’ils ne sont plus rafraîchis (conservation ≤ 30 jours).
    */
   published?: boolean | null;
   /**
-   * Affiché en premier sur l’accueil et les pages liées (seulement s’il est aussi « Afficher sur le site »).
+   * Plus petit = affiché en premier (vide = après, du plus récent au plus ancien).
    */
-  featured?: boolean | null;
+  displayOrder?: number | null;
   source?: ('manual' | 'google-api') | null;
   googleReviewId?: string | null;
   googleReviewName?: string | null;
@@ -4123,16 +4114,10 @@ export interface ReviewsSelect<T extends boolean = true> {
   sourceUrl?: T;
   client?: T;
   services?: T;
-  sectors?: T;
-  caseStudies?: T;
   reply?: T;
   repliedAt?: T;
-  replyDraft?: T;
-  replyStatus?: T;
-  replyError?: T;
-  replyApprovedBy?: T;
   published?: T;
-  featured?: T;
+  displayOrder?: T;
   source?: T;
   googleReviewId?: T;
   googleReviewName?: T;

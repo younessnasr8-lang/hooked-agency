@@ -3,7 +3,7 @@ import { DefaultTemplate } from '@payloadcms/next/templates'
 import { Gutter } from '@payloadcms/ui'
 import { redirect } from 'next/navigation'
 import { hasRole, type Role } from '@/access/roles'
-import { INTEGRATION, RETENTION_DAYS, missingEnv } from '@/lib/gbp/config'
+import { INTEGRATION, RETENTION_DAYS, missingEnv, syncEnabled } from '@/lib/gbp/config'
 import { GoogleReviewsActions } from './GoogleReviewsActions'
 
 const box: React.CSSProperties = { border: '1px solid var(--theme-elevation-150)', borderRadius: 8, padding: 16, marginBottom: 16 }
@@ -18,6 +18,7 @@ const STATUS: Record<string, [string, string]> = {
 }
 const MSG: Record<string, string> = {
   connecte: 'Connexion établie et première synchronisation lancée.',
+  'en-attente-approbation-google': 'Connexion non activée : en attente de l’approbation de l’accès API par Google (GBP_SYNC_ENABLED).',
   'autorise-mais-api-indisponible': 'Autorisation Google enregistrée (jeton chiffré), mais l’API n’est pas encore utilisable : accès en attente d’approbation par Google, ou fiche non autorisée. Aucune donnée n’a été lue.',
 }
 
@@ -38,9 +39,8 @@ export async function GoogleReviewsView({ initPageResult, params, searchParams }
     ? {
         api: (await req.payload.count({ collection: 'reviews', where: { source: { equals: 'google-api' } } as never, overrideAccess: true })).totalDocs,
         shown: (await req.payload.count({ collection: 'reviews', where: { and: [{ source: { equals: 'google-api' } }, { published: { equals: true } }] } as never, overrideAccess: true })).totalDocs,
-        featured: (await req.payload.count({ collection: 'reviews', where: { and: [{ source: { equals: 'google-api' } }, { featured: { equals: true } }] } as never, overrideAccess: true })).totalDocs,
       }
-    : { api: 0, shown: 0, featured: 0 }
+    : { api: 0, shown: 0 }
   const miss = missingEnv()
   const st = STATUS[String(g?.status ?? 'disconnected')] ?? STATUS.disconnected
   const flash = String((searchParams as Record<string, string> | undefined)?.gbp ?? '')
@@ -56,7 +56,7 @@ export async function GoogleReviewsView({ initPageResult, params, searchParams }
               Avis officiels de la fiche <strong>Hooked Digital (Technopark Casablanca)</strong> via l’API Google Business Profile (projet hooked-business-profile).
               Seule la fiche définie par <code>GBP_LOCATION_ID</code> est lue ; les autres fiches gérées par le compte ne sont jamais consultées.
               Conservation : chaque avis issu de l’API est supprimé s’il n’a pas été rafraîchi depuis {RETENTION_DAYS} jours (politique Google : 30 jours maximum).
-              Réponses : uniquement après approbation par un administrateur, depuis la fiche de l’avis.
+              Intégration en lecture seule : aucune réponse ni modification n’est envoyée à Google.
             </p>
             {flash && (
               <div style={{ ...box, borderColor: flash === 'connecte' ? '#16a34a' : '#d97706' }} role="status">
@@ -77,7 +77,7 @@ export async function GoogleReviewsView({ initPageResult, params, searchParams }
               <div style={box}>
                 <div style={{ fontSize: 12, opacity: 0.7 }}>Avis synchronisés</div>
                 <div style={{ fontSize: 20, fontWeight: 700 }}>{counts.api}</div>
-                <div style={{ fontSize: 11, opacity: 0.7 }}>{counts.shown} affichés sur le site · {counts.featured} mis en avant</div>
+                <div style={{ fontSize: 11, opacity: 0.7 }}>{counts.shown} affichés sur le site</div>
               </div>
               <div style={box}>
                 <div style={{ fontSize: 12, opacity: 0.7 }}>Dernière synchronisation</div>
@@ -93,9 +93,10 @@ export async function GoogleReviewsView({ initPageResult, params, searchParams }
                 <li>Compte de l’API des avis : {g.accountId ? `accounts/${g.accountId}` : '—'}</li>
                 <li>Autorisation accordée : {g.grantedScopes ?? '—'} · jeton chiffré mis à jour le {fmt(g.tokenUpdatedAt as string)}</li>
                 <li>Accès API Google : demande n° 5-4454000042340 — tant qu’elle n’est pas approuvée (quota 0), aucune lecture n’est possible.</li>
+                <li>Synchronisation : {syncEnabled() ? <span style={{ color: '#16a34a' }}>activée</span> : <span style={{ color: '#d97706' }}>non activée — à activer (GBP_SYNC_ENABLED=true) après l’approbation de Google</span>}</li>
               </ul>
               {g.lastSyncMessage && <p style={{ marginBottom: 0, opacity: 0.8 }}>Dernier message : {String(g.lastSyncMessage)}</p>}
-              <GoogleReviewsActions canAdmin={admin} canSync={hasRole(roles, 'admin', 'seo', 'editor')} connected={g.status === 'connected' || g.status === 'error' || g.status === 'reauth-required'} configured={!miss.length} />
+              <GoogleReviewsActions canAdmin={admin} canSync={hasRole(roles, 'admin', 'seo', 'editor')} connected={g.status === 'connected' || g.status === 'error' || g.status === 'reauth-required'} configured={!miss.length && syncEnabled()} />
             </div>
             <div style={box}>
               <h2 style={{ marginTop: 0, fontSize: 16 }}>Journal des synchronisations</h2>
@@ -125,7 +126,7 @@ export async function GoogleReviewsView({ initPageResult, params, searchParams }
               )}
             </div>
             <p style={{ opacity: 0.7 }}>
-              Choisir les avis affichés : <a href="/admin/collections/reviews?where[source][equals]=google-api">Avis Google synchronisés</a> (cases « Afficher sur le site », « Mettre en avant », services, secteurs et études de cas liés).
+              Choisir les avis affichés : <a href="/admin/collections/reviews?where[source][equals]=google-api">Avis Google synchronisés</a> (cases « Afficher sur le site », « Ordre d’affichage » et services liés).
             </p>
           </>
         )}

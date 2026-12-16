@@ -286,49 +286,8 @@ export const Reviews: CollectionConfig = {
         },
       ],
     },
-    {
-      type: 'row',
-      fields: [
-        { name: 'sectors', type: 'relationship', relationTo: 'sectors', hasMany: true, label: 'Secteurs (pages où l’avis peut apparaître)', admin: { width: '50%' } },
-        { name: 'caseStudies', type: 'relationship', relationTo: 'case-studies', hasMany: true, label: 'Études de cas liées', admin: { width: '50%' } },
-      ],
-    },
     { name: 'reply', type: 'textarea', label: 'Réponse publiée', access: { update: notFromApi } },
     { name: 'repliedAt', type: 'date', access: { update: notFromApi } },
-    {
-      type: 'collapsible',
-      label: 'Réponse à l’avis Google (validation humaine)',
-      admin: { condition: (data) => data?.source === 'google-api', initCollapsed: false },
-      fields: [
-        {
-          name: 'replyDraft',
-          type: 'textarea',
-          access: { read: staffOnly },
-          label: 'Brouillon de réponse',
-          maxLength: 4000,
-          admin: { description: 'Rédigez ou modifiez la réponse ici. Elle n’est envoyée à Google qu’après approbation par un administrateur (bouton ci-dessous). Aucune réponse automatique.' },
-        },
-        {
-          name: 'replyActions',
-          type: 'ui',
-          admin: { components: { Field: '@/components/admin/GoogleReviewReplyActions#GoogleReviewReplyActions' } },
-        },
-        {
-          name: 'replyStatus',
-          type: 'select',
-          access: { read: staffOnly },
-          defaultValue: 'none',
-          options: [
-            { label: 'Aucune', value: 'none' },
-            { label: 'Publiée sur Google', value: 'published' },
-            { label: 'Échec de publication', value: 'failed' },
-          ],
-          admin: { readOnly: true },
-        },
-        { name: 'replyError', type: 'text', access: { read: staffOnly }, admin: { readOnly: true } },
-        { name: 'replyApprovedBy', type: 'relationship', relationTo: 'users', access: { read: staffOnly }, label: 'Réponse approuvée par', admin: { readOnly: true } },
-      ],
-    },
     {
       name: 'published',
       type: 'checkbox',
@@ -336,15 +295,14 @@ export const Reviews: CollectionConfig = {
       label: 'Afficher sur le site',
       admin: {
         position: 'sidebar',
-        description: 'Choix humain. Avis authentiques uniquement, avec lien source. Les avis Google issus de l’API sont affichés avec attribution et retirés automatiquement s’ils ne sont plus rafraîchis (conservation ≤ 30 jours).',
+        description: 'Choix humain (désactivé par défaut). Avis authentiques uniquement, avec lien source. Les avis Google synchronisés sont affichés avec attribution et retirés automatiquement s’ils ne sont plus rafraîchis (conservation ≤ 30 jours).',
       },
     },
     {
-      name: 'featured',
-      type: 'checkbox',
-      defaultValue: false,
-      label: 'Mettre en avant',
-      admin: { position: 'sidebar', description: 'Affiché en premier sur l’accueil et les pages liées (seulement s’il est aussi « Afficher sur le site »).' },
+      name: 'displayOrder',
+      type: 'number',
+      label: 'Ordre d’affichage',
+      admin: { position: 'sidebar', description: 'Plus petit = affiché en premier (vide = après, du plus récent au plus ancien).' },
     },
     {
       name: 'source',

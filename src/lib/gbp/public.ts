@@ -35,7 +35,7 @@ export async function officialRating(now = Date.now()): Promise<OfficialRating |
   return null
 }
 
-export type ReviewFilter = { service?: number | string; sector?: number | string; caseStudy?: number | string; client?: number | string | null }
+export type ReviewFilter = { service?: number | string }
 
 export async function publicGoogleReviews(filter: ReviewFilter = {}, limit = 9, now = Date.now()): Promise<Review[]> {
   const payload = await getPayloadClient()
@@ -44,9 +44,6 @@ export async function publicGoogleReviews(filter: ReviewFilter = {}, limit = 9, 
   const apiActive = (await payload.count({ collection: 'reviews', where: { and: [{ source: { equals: 'google-api' } }, { syncedAt: { greater_than: fresh } }] } as never, overrideAccess: true })).totalDocs > 0
   const scope: Where[] = []
   if (filter.service) scope.push({ services: { in: [filter.service] } })
-  if (filter.sector) scope.push({ sectors: { in: [filter.sector] } } as Where)
-  if (filter.caseStudy) scope.push({ caseStudies: { in: [filter.caseStudy] } } as Where)
-  if (filter.client) scope.push({ client: { equals: filter.client } })
   const where: Where = {
     and: [
       { published: { equals: true } },
@@ -57,7 +54,8 @@ export async function publicGoogleReviews(filter: ReviewFilter = {}, limit = 9, 
       ...(scope.length ? [{ or: scope }] : []),
     ],
   }
-  const r = await payload.find({ collection: 'reviews', where, depth: 0, limit: limit * 2, sort: '-reviewedAt' })
-  const docs = r.docs as Review[]
-  return docs.sort((a, b) => Number(Boolean((b as { featured?: boolean }).featured)) - Number(Boolean((a as { featured?: boolean }).featured))).slice(0, limit)
+  const r = await payload.find({ collection: 'reviews', where, depth: 0, limit: 60, sort: '-reviewedAt' })
+  // Ordre choisi dans Hooked OS (plus petit d'abord), puis du plus récent au plus ancien.
+  const ord = (x: Review) => ((x as { displayOrder?: number | null }).displayOrder ?? Number.MAX_SAFE_INTEGER)
+  return (r.docs as Review[]).sort((a, b) => ord(a) - ord(b)).slice(0, limit)
 }

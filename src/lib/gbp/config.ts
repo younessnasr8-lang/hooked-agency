@@ -2,7 +2,8 @@
  * Google Business Profile (GBP) — configuration de l'intégration des avis.
  *
  * Projet Google Cloud : hooked-business-profile (n° 318172324633). Demande d'accès API : ticket 5-4454000042340.
- * Scope unique : business.manage (classé « non sensible » par Google Auth Platform).
+ * Scope unique : business.manage (seul scope Google disponible pour ces API ; classé « non sensible »).
+ * Intégration STRICTEMENT EN LECTURE : aucune requête d'écriture (pas de réponse, pas de modification de fiche).
  *
  * Secrets lus UNIQUEMENT depuis l'environnement du serveur (jamais dans Git, jamais renvoyés par l'API) :
  *   GBP_CLIENT_ID, GBP_CLIENT_SECRET, GBP_REDIRECT_URI, GBP_LOCATION_ID (identifiant numérique de la fiche Hooked Digital),
@@ -29,6 +30,12 @@ export const INTEGRATION = 'google-business-profile'
 export const TOKEN_PURPOSE = 'gbp-refresh-token'
 export const STATE_COOKIE = 'hooked_gbp_state'
 export const STATE_TTL_MS = 10 * 60 * 1000
+
+/**
+ * Interrupteur d'activation : la synchronisation (et la connexion) restent coupées tant que Google n'a pas approuvé
+ * l'accès API et que GBP_SYNC_ENABLED=true n'est pas posé sur le serveur. La purge de conservation, elle, tourne toujours.
+ */
+export const syncEnabled = (env: NodeJS.ProcessEnv = process.env) => env.GBP_SYNC_ENABLED === 'true'
 
 export type GbpEnv = {
   clientId: string

@@ -7,6 +7,7 @@ process.env.GBP_CLIENT_SECRET = 'not-a-real-secret'
 process.env.GBP_REDIRECT_URI = 'https://os-staging.hookeddigitalagency.com/api/reviews/google/callback'
 process.env.GBP_LOCATION_ID = '17282436318256157372'
 delete process.env.GBP_ACCOUNT_ID
+process.env.GBP_SYNC_ENABLED = 'true'
 
 const { belongsToLocation, missingEnv, normalizeLocationId, gbpEnv, RETENTION_MS } = await import('../../src/lib/gbp/config')
 const { createState, verifyState } = await import('../../src/lib/gbp/state')
@@ -62,16 +63,6 @@ test('URL d’autorisation : scope unique business.manage, accès hors ligne, st
   assert.equal(u.searchParams.get('state'), 'STATE123')
   assert.equal(u.searchParams.get('redirect_uri'), process.env.GBP_REDIRECT_URI)
   assert.equal(u.searchParams.has('client_secret'), false)
-})
-
-test('réponses : refus d’un avis d’une autre fiche, sans appel réseau', async () => {
-  let called = 0
-  const f = (async () => {
-    called++
-    return new Response('{}')
-  }) as typeof fetch
-  await assert.rejects(client.putReply('t', gbpEnv()!, 'accounts/1/locations/999/reviews/x', 'Merci', f), /hors de la fiche/)
-  assert.equal(called, 0)
 })
 
 test('jeton : invalid_grant → reconnexion nécessaire', async () => {
@@ -151,7 +142,7 @@ function googleApi(pages: Record<string, unknown>[]) {
   return { f, calls }
 }
 
-test('synchronisation : note officielle, avis de la fiche autorisée seulement, notes sans texte non stockées, choix humains conservés', async () => {
+test('synchronisation (lecture seule) : note officielle, avis de la fiche autorisée seulement, notes sans texte non stockées, choix humains conservés', async () => {
   client.clearTokenCache()
   const p = fakePayload({ status: 'connected', accountId: '42', refreshTokenEnc: client.encryptRefreshToken('1//r') })
   const { f, calls } = googleApi([
@@ -174,6 +165,23 @@ test('synchronisation : note officielle, avis de la fiche autorisée seulement, 
   assert.equal(r2.deleted, 1)
   assert.deepEqual(p.reviews.map((d) => [d.googleReviewId, d.published]), [['a', true]])
   assert.equal(p.runs.length, 2)
+  // Lecture seule : uniquement des requêtes GET vers les API Google (hors jeton OAuth)
+  assert.ok(calls.every((u) => u.startsWith('https://oauth2.googleapis.com/token') || !/reply/.test(u)))
+})
+
+test('activation : sans GBP_SYNC_ENABLED=true, aucune requête Google (purge seulement)', async () => {
+  process.env.GBP_SYNC_ENABLED = 'false'
+  let called = 0
+  const f = (async () => {
+    called++
+    return new Response('{}')
+  }) as typeof fetch
+  const p = fakePayload({ status: 'connected', accountId: '42', refreshTokenEnc: client.encryptRefreshToken('1//r') })
+  const r = await syncReviews(p as never, { trigger: 'daily', fetchImpl: f })
+  assert.equal(r.status, 'skipped')
+  assert.match(r.message, /approbation/)
+  assert.equal(called, 0)
+  process.env.GBP_SYNC_ENABLED = 'true'
 })
 
 test('conservation : avis non rafraîchi depuis plus de 29 jours et note périmée supprimés, même sans connexion', async () => {

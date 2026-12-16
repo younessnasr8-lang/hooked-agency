@@ -7,17 +7,15 @@ import {
   authUrl,
   clearTokenCache,
   decryptRefreshToken,
-  deleteReply,
   encryptRefreshToken,
   exchangeCode,
   getAllowedLocation,
-  putReply,
   readConnection,
   resolveAccount,
   revokeToken,
   writeConnection,
 } from './client'
-import { GBP_SCOPE, INTEGRATION, STATE_COOKIE, belongsToLocation, gbpEnv, missingEnv } from './config'
+import { GBP_SCOPE, INTEGRATION, STATE_COOKIE, gbpEnv, missingEnv, syncEnabled } from './config'
 import { createState, verifyState } from './state'
 import { deleteAllApiData, syncReviews } from './sync'
 
@@ -27,7 +25,6 @@ import { deleteAllApiData, syncReviews } from './sync'
  *   GET  /api/reviews/google/connect     démarre l'autorisation OAuth (administrateur)
  *   GET  /api/reviews/google/callback    retour Google : contrôle du state, échange du code, chiffrement du jeton
  *   POST /api/reviews/google/sync        synchronisation manuelle
- *   POST /api/reviews/google/reply       publication / suppression d'une réponse approuvée par un humain (administrateur)
  *   POST /api/reviews/google/disconnect  révocation du jeton + suppression des données issues de l'API (administrateur)
  */
 const VIEW = '/admin/google-reviews'
@@ -58,7 +55,7 @@ export const googleReviewEndpoints: Endpoint[] = [
       const c = (await readConnection(req.payload)) as Record<string, unknown>
       const { refreshTokenEnc, ...safe } = c
       const runs = await req.payload.find({ collection: 'integration-runs' as never, where: { integration: { equals: INTEGRATION } } as never, sort: '-createdAt', limit: 20, depth: 0, overrideAccess: true })
-      return json({ ...safe, hasToken: Boolean(refreshTokenEnc), missingEnv: missingEnv(), runs: runs.docs })
+      return json({ ...safe, hasToken: Boolean(refreshTokenEnc), missingEnv: missingEnv(), syncEnabled: syncEnabled(), runs: runs.docs })
     },
   },
   {
@@ -68,6 +65,7 @@ export const googleReviewEndpoints: Endpoint[] = [
       if (!isAdmin(req)) return json({ error: 'Réservé aux administrateurs' }, 403)
       const env = gbpEnv()
       if (!env) return back(req, `config:${missingEnv().join(',')}`)
+      if (!syncEnabled()) return back(req, 'en-attente-approbation-google')
       const state = createState(user(req)!.id!)
       return new Response(null, { status: 302, headers: { location: authUrl(env, state), 'set-cookie': stateCookie(state, env.redirectUri, 600), 'cache-control': 'no-store' } })
     },
@@ -130,48 +128,9 @@ export const googleReviewEndpoints: Endpoint[] = [
       if (!hasRole(user(req), 'admin', 'seo', 'editor')) return json({ error: 'Accès refusé' }, 403)
       const c = (await readConnection(req.payload)) as { lastSyncAt?: string | null }
       if (c.lastSyncAt && Date.now() - new Date(c.lastSyncAt).getTime() < 60_000) return json({ error: 'Synchronisation déjà lancée il y a moins d’une minute.' }, 429)
+      if (!syncEnabled()) return json({ error: 'Synchronisation non activée : en attente de l’approbation de l’accès API par Google (GBP_SYNC_ENABLED).' }, 409)
       const r = await syncReviews(req.payload, { trigger: 'manual' })
       return json(r, r.status === 'error' ? 502 : 200)
-    },
-  },
-  {
-    path: '/google/reply',
-    method: 'post',
-    handler: async (req) => {
-      if (!isAdmin(req)) return json({ error: 'Seul un administrateur peut approuver et publier une réponse.' }, 403)
-      const body = (await req.json?.().catch(() => null)) as { id?: number | string; action?: 'publish' | 'delete' } | null
-      if (!body?.id || (body.action !== 'publish' && body.action !== 'delete')) return json({ error: 'Requête invalide' }, 400)
-      const r = (await req.payload.findByID({ collection: 'reviews', id: body.id, depth: 0, overrideAccess: true }).catch(() => null)) as {
-        id: number | string
-        source?: string
-        googleReviewName?: string | null
-        replyDraft?: string | null
-      } | null
-      if (!r || r.source !== 'google-api' || !r.googleReviewName) return json({ error: 'Avis Google introuvable.' }, 404)
-      try {
-        const { token, env } = await accessToken(req.payload)
-        if (!belongsToLocation(r.googleReviewName, env.locationId)) return json({ error: 'Avis hors de la fiche autorisée.' }, 403)
-        if (body.action === 'publish') {
-          const text = String(r.replyDraft ?? '').trim()
-          if (!text || text.length > 4000) return json({ error: 'Le brouillon de réponse doit contenir entre 1 et 4 000 caractères.' }, 400)
-          const out = await putReply(token, env, r.googleReviewName, text)
-          await req.payload.update({
-            collection: 'reviews',
-            id: r.id,
-            overrideAccess: true,
-            data: { reply: out.comment ?? text, repliedAt: out.updateTime ?? new Date().toISOString(), replyStatus: 'published', replyError: null, replyApprovedBy: user(req)!.id, replyDraft: null } as never,
-          })
-          void logSecurityEvent(req.payload, { type: 'settings-changed', summary: 'Réponse publiée sur un avis Google (approuvée)', user: user(req)?.id, email: user(req)?.email, req, details: { review: r.id } })
-        } else {
-          await deleteReply(token, env, r.googleReviewName)
-          await req.payload.update({ collection: 'reviews', id: r.id, overrideAccess: true, data: { reply: null, repliedAt: null, replyStatus: 'none', replyError: null } as never })
-          void logSecurityEvent(req.payload, { type: 'settings-changed', summary: 'Réponse supprimée sur un avis Google', user: user(req)?.id, email: user(req)?.email, req, details: { review: r.id } })
-        }
-        return json({ ok: true })
-      } catch (e) {
-        await req.payload.update({ collection: 'reviews', id: r.id, overrideAccess: true, data: { replyStatus: 'failed', replyError: (e as Error).message.slice(0, 300) } as never }).catch(() => undefined)
-        return json({ error: (e as Error).message }, 502)
-      }
     },
   },
   {

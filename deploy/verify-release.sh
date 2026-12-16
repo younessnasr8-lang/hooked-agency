@@ -79,13 +79,13 @@ psql_ "delete from ai_traffic where path like '/fr/__controle-suivi-geo-%'" >/de
 
 echo "== Zones privées et en-têtes"
 c=$(code -X POST -H 'content-type: application/json' -d '{"kind":"bot","agent":"x","path":"/"}' "$L/api/ai-traffic/hit"); [ "$c" = 403 ] && ok "enregistrement non signé refusé (403)" || ko "enregistrement non signé : $c"
-# Avis Google (API Business Profile) : aucun accès anonyme, aucun secret exposé, état réel affiché tel quel
-for e in "GET status" "POST sync" "POST reply" "POST disconnect" "GET connect"; do set -- $e
+# Avis Google (API Business Profile, lecture seule) : aucun accès anonyme, aucun secret exposé, état réel affiché tel quel
+for e in "GET status" "POST sync" "POST disconnect" "GET connect"; do set -- $e
   c=$(code -X "$1" "$L/api/reviews/google/$2"); [ "$c" = 403 ] && ok "avis Google /$2 anonyme refusé (403)" || ko "avis Google /$2 anonyme : $c"
 done
 c=$(code "$L/api/globals/google-business"); [ "$c" = 403 ] && ok "état de connexion Google non public (403)" || ko "global google-business anonyme : $c"
-curl -s "$L/api/reviews?limit=50&depth=0" | grep -qE 'replyDraft|refreshToken|googleReviewName' && ko "champ interne d'avis exposé par l'API publique" || ok "API publique des avis sans champ interne"
-info "connexion Google : $(psql_ "select coalesce(status::text,'—')||' · dernière synchro '||coalesce(to_char(last_sync_at,'DD/MM HH24:MI'),'jamais')||' · '||coalesce(last_sync_status::text,'') from google_business limit 1") (accès API en attente d'approbation : état non opérationnel attendu)"
+curl -s "$L/api/reviews?limit=50&depth=0" | grep -qE 'refreshToken|googleReviewName' && ko "champ interne d'avis exposé par l'API publique" || ok "API publique des avis sans champ interne"
+info "connexion Google : $(psql_ "select coalesce(status::text,'—')||' · dernière synchro '||coalesce(to_char(last_sync_at,'DD/MM HH24:MI'),'jamais')||' · '||coalesce(last_sync_status::text,'') from google_business limit 1") · activation : $(grep -E '^GBP_SYNC_ENABLED=' "$APP/.env.production" | cut -d= -f2 || echo absente) (reste à false tant que Google n'a pas approuvé l'accès)"
 [ "$(psql_ "select count(*) from reviews where source='google-api' and synced_at < now() - interval '30 days'")" = 0 ] && ok "aucun avis Google conservé au-delà de 30 jours" || ko "avis Google périmés présents (purge non exécutée)"
 for u in /api/ai-traffic/dashboard /api/leads /api/users; do c=$(code "$L$u"); [[ "$c" =~ ^40[13]$ ]] && ok "$u protégé ($c)" || ko "$u : $c"; done
 H=$(curl -sI "$URL/fr")

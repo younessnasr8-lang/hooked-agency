@@ -1,6 +1,6 @@
 import type { Payload } from 'payload'
 import { GbpError, accessToken, gbpFetch, getAllowedLocation, resolveAccount, reviewsUrl, writeConnection, type GbpReview, type ReviewsPage } from './client'
-import { INTEGRATION, MAX_REVIEW_PAGES, RETENTION_MS, belongsToLocation } from './config'
+import { INTEGRATION, MAX_REVIEW_PAGES, RETENTION_MS, belongsToLocation, syncEnabled } from './config'
 
 /**
  * Synchronisation des avis Google officiels → collection « reviews » (source « google-api »).
@@ -11,7 +11,8 @@ import { INTEGRATION, MAX_REVIEW_PAGES, RETENTION_MS, belongsToLocation } from '
  *  - un avis non rafraîchi depuis 29 jours est supprimé (purge quotidienne, même si la connexion est coupée) ;
  *  - un avis disparu chez Google est supprimé dès le passage suivant ;
  *  - note moyenne et nombre d'avis : valeurs officielles de l'API (aucun calcul local), effacées au-delà de 29 jours ;
- *  - les choix éditoriaux humains (afficher, mettre en avant, pages liées, brouillon de réponse) sont conservés.
+ *  - les choix éditoriaux humains (afficher, ordre, services liés) sont conservés.
+ * Lecture seule : aucune requête d'écriture vers Google.
  * Les avis sans texte (note seule) ne sont pas stockés : ils comptent uniquement dans le total officiel.
  */
 const STARS: Record<string, number> = { ONE: 1, TWO: 2, THREE: 3, FOUR: 4, FIVE: 5 }
@@ -71,6 +72,13 @@ export async function syncReviews(payload: Payload, opts: { trigger: 'daily' | '
   const res: SyncResult = { status: 'ok', created: 0, updated: 0, deleted: 0, purged: 0, skippedNoText: 0, message: '' }
   // La purge de conservation s'exécute toujours, connexion active ou non.
   res.purged = await purgeExpired(payload, now)
+  if (!syncEnabled()) {
+    res.status = 'skipped'
+    res.message = `Synchronisation non activée (en attente de l’approbation de l’accès API par Google). Purge de conservation : ${res.purged} avis supprimé(s).`
+    await writeConnection(payload, { lastSyncAt: new Date(now).toISOString(), lastSyncStatus: 'skipped', lastSyncMessage: res.message }).catch(() => undefined)
+    await logRun(payload, res, opts.trigger)
+    return res
+  }
   let auth
   try {
     auth = await accessToken(payload, f)
@@ -169,8 +177,6 @@ async function upsert(payload: Payload, rv: GbpReview, locationId: string, profi
     googleUpdatedAt: rv.updateTime ?? null,
     text: text.slice(0, 5000),
     sourceUrl: profileUrl,
-    reply: rv.reviewReply?.comment ?? null,
-    repliedAt: rv.reviewReply?.updateTime ?? null,
     syncedAt: new Date(now).toISOString(),
   }
   const ex = await payload.find({ collection: 'reviews', where: { googleReviewId: { equals: rv.reviewId } } as never, limit: 1, depth: 0, overrideAccess: true })
@@ -178,7 +184,7 @@ async function upsert(payload: Payload, rv: GbpReview, locationId: string, profi
     await payload.update({ collection: 'reviews', id: ex.docs[0].id, data: data as never, overrideAccess: true, depth: 0 })
     res.updated++
   } else {
-    await payload.create({ collection: 'reviews', data: { ...data, published: false, featured: false } as never, overrideAccess: true, depth: 0 })
+    await payload.create({ collection: 'reviews', data: { ...data, published: false } as never, overrideAccess: true, depth: 0 })
     res.created++
   }
 }

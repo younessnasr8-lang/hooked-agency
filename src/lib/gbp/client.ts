@@ -9,7 +9,6 @@ import {
   GOOGLE_TOKEN_URL,
   REVIEWS_API,
   TOKEN_PURPOSE,
-  belongsToLocation,
   gbpEnv,
   type GbpEnv,
 } from './config'
@@ -188,16 +187,6 @@ export type ReviewsPage = { reviews?: GbpReview[]; averageRating?: number; total
 
 export const reviewsUrl = (accountId: string, env: GbpEnv, pageToken?: string) =>
   `${REVIEWS_API}/accounts/${accountId}/locations/${env.locationId}/reviews?pageSize=50&orderBy=${encodeURIComponent('updateTime desc')}${pageToken ? `&pageToken=${encodeURIComponent(pageToken)}` : ''}`
-
-export async function putReply(token: string, env: GbpEnv, reviewName: string, comment: string, f: Fetch = fetch) {
-  if (!belongsToLocation(reviewName, env.locationId)) throw new GbpError('Avis hors de la fiche autorisée.', 'forbidden-location')
-  return gbpFetch<{ comment?: string; updateTime?: string }>(token, `${REVIEWS_API}/${reviewName}/reply`, { method: 'PUT', body: JSON.stringify({ comment }) }, f)
-}
-
-export async function deleteReply(token: string, env: GbpEnv, reviewName: string, f: Fetch = fetch) {
-  if (!belongsToLocation(reviewName, env.locationId)) throw new GbpError('Avis hors de la fiche autorisée.', 'forbidden-location')
-  return gbpFetch(token, `${REVIEWS_API}/${reviewName}/reply`, { method: 'DELETE' }, f)
-}
 
 /** Révocation du jeton chez Google (best effort : la suppression locale a lieu quoi qu'il arrive). */
 export async function revokeToken(refreshToken: string, f: Fetch = fetch): Promise<boolean> {

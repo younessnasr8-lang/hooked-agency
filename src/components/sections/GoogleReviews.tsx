@@ -15,7 +15,6 @@ const T = {
     on: 'Voir sur Google',
     source: 'Source : avis publiés sur la fiche Google de Hooked Digital. Textes affichés tels que publiés, dans leur langue d’origine.',
     legacy: 'Avis laissé à Hooked Digital, notre ancienne marque (même société, HOOKED DIGITAL SARL).',
-    reply: 'Réponse de Hooked',
   },
   en: {
     title: 'Google reviews',
@@ -28,7 +27,6 @@ const T = {
     on: 'See on Google',
     source: 'Source: reviews published on the Hooked Digital Google profile. Texts shown as published, in their original language.',
     legacy: 'Review left for Hooked Digital, our former brand (same company, HOOKED DIGITAL SARL).',
-    reply: 'Reply from Hooked',
   },
   ar: {
     title: 'تقييمات Google',
@@ -41,13 +39,12 @@ const T = {
     on: 'عرض على Google',
     source: 'المصدر: تقييمات منشورة على صفحة Hooked Digital في Google. النصوص معروضة كما نُشرت وبلغتها الأصلية.',
     legacy: 'تقييم تُرك لـ Hooked Digital، اسمنا السابق (نفس الشركة HOOKED DIGITAL SARL).',
-    reply: 'رد Hooked',
   },
 }
 const dateLocale = (l: Locale) => (l === 'ar' ? 'ar-MA' : l === 'en' ? 'en-GB' : 'fr-FR')
 
 /**
- * Avis Google authentiques (accueil, services, secteurs, études de cas).
+ * Avis Google authentiques (accueil et pages services).
  * Note et nombre : valeurs officielles de l'API Google Business Profile (sinon relevé manuel daté). Avis : uniquement ceux
  * choisis dans Hooked OS, à jour (≤ 29 jours), texte non modifié, auteur, date et lien vers Google. Présentation propre à
  * Hooked (pas de reprise de l'interface Google). Rien n'est affiché si aucune donnée réelle n'existe.
@@ -68,7 +65,7 @@ export async function GoogleReviews({
 }) {
   const L = T[locale]
   const [rating, reviews] = await Promise.all([showRating ? officialRating() : Promise.resolve(null), publicGoogleReviews(filter, limit)])
-  // Sur une page de service, secteur ou étude de cas : seulement s'il existe des avis liés (pas de note seule hors contexte).
+  // Sur une page service : seulement s'il existe des avis liés à ce service (pas de note seule hors contexte).
   if (filter && !reviews.length) return null
   if (!rating && !reviews.length) return null
   const date = rating?.date ? new Date(rating.date).toLocaleDateString(dateLocale(locale), { day: 'numeric', month: 'long', year: 'numeric' }) : null
@@ -134,14 +131,6 @@ export async function GoogleReviews({
                     {L.on}
                   </a>
                 </p>
-                {r.reply && (
-                  <div className="mt-3 border-s-2 border-violet/40 ps-3 text-xs text-ink/75">
-                    <p className="font-semibold">{L.reply}</p>
-                    <p className="line-clamp-3" dir="auto">
-                      {r.reply}
-                    </p>
-                  </div>
-                )}
                 {r.brand === 'hooked-digital' && <p className="mt-2 text-[11px] text-muted">{L.legacy}</p>}
               </li>
             ))}
