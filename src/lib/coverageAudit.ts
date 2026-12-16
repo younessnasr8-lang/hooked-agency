@@ -144,9 +144,9 @@ export async function coverageAudit(payload: Payload, crawlOverride?: CrawlSnaps
     payload.find({ collection: 'services', ...all, draft: true, select: { slug: true, directAnswer: true, faqs: true, updatedAt: true } as never }),
     payload.find({ collection: 'local-services', ...all, draft: true, select: { service: true, city: true, slug: true, _status: true, qualityChecked: true, review: true, localContent: true, directAnswer: true, faqs: true, updatedAt: true } as never }),
     payload.db.drizzle.execute(sql`
-      select distinct on (service_id, coalesce(city_id, 0)) service_id, coalesce(city_id, 0) as city_id, keyword, volume, volume_range
+      select distinct on (service_id, coalesce(city_id, 0)) service_id, coalesce(city_id, 0) as city_id, keyword, volume, volume_range, (source::text = 'generator') as candidate
       from keywords where service_id is not null
-      order by service_id, coalesce(city_id, 0), coalesce(volume, 0) desc, (volume_range is not null) desc, priority nulls last, id`),
+      order by service_id, coalesce(city_id, 0), (source::text = 'generator') nulls first, coalesce(volume, 0) desc, (volume_range is not null) desc, priority nulls last, id`),
     payload.db.drizzle.execute(sql`
       select p.service_id, coalesce(p.city_id, 0) as city_id, count(distinct p.id)::int as prompts, count(o.id)::int as observations,
         count(o.id) filter (where o.hooked_mentioned)::int as mentions
@@ -157,7 +157,7 @@ export async function coverageAudit(payload: Payload, crawlOverride?: CrawlSnaps
   const rows = <T,>(r: unknown) => ((r as { rows?: T[] }).rows ?? (r as T[])) as T[]
   type SDoc = { id: number; updatedAt?: string; slug: L3; directAnswer?: L3; faqs?: Record<Loc, unknown[]> }
   const svcDoc = new Map((svcRes.docs as unknown as SDoc[]).map((s) => [s.id, s]))
-  const mainKw = new Map(rows<{ service_id: number; city_id: number; keyword: string; volume: number | null; volume_range: string | null }>(kwRes).map((k) => [`${k.service_id}:${k.city_id}`, k]))
+  const mainKw = new Map(rows<{ service_id: number; city_id: number; keyword: string; volume: number | null; volume_range: string | null; candidate: boolean }>(kwRes).map((k) => [`${k.service_id}:${k.city_id}`, k]))
   const geo = new Map(rows<{ service_id: number; city_id: number; prompts: number; observations: number; mentions: number }>(geoRes).map((g) => [`${g.service_id}:${g.city_id}`, g]))
   const gsc = new Map(rows<{ page: string; clicks: number; impressions: number; position: number }>(gscRes).map((g) => [g.page.replace(/^https?:\/\/[^/]+/, '').replace(/\/$/, ''), g]))
   const manual = new Set((decRes.docs as unknown as { service: unknown; city: unknown; reason: string }[]).filter((d) => !AUTO.test(d.reason ?? '')).map((d) => `${relId(d.service)}:${relId(d.city) ?? 0}`))
@@ -326,11 +326,11 @@ export async function coverageAudit(payload: Payload, crawlOverride?: CrawlSnaps
       out.push({
         service: s.slug, serviceTitle: s.title, city: city.slug, cityName: city.name, national: false,
         status: cell.status, urls,
-        kwMain: k?.keyword ?? null, kwMainVolume: k ? (k.volume ? String(k.volume) : (k.volume_range ?? 'non mesuré')) : null,
+        kwMain: k?.keyword ?? null, kwMainVolume: k ? (k.candidate ? 'candidat généré, non mesuré' : k.volume ? String(k.volume) : (k.volume_range ?? 'non mesuré')) : null,
         kwSecondary: Math.max(0, ev.keywords - 1), keywords: ev.keywords, measured: ev.measured, demand: e.demand,
         commercialPotential: `${strong ? 'élevé' : 'moyen'} (estimation : intention ${strong ? 'forte' : 'moyenne'}, ${ev.sectorFit} secteur(s) communs${REMOTE.has(s.slug) ? ', prestation à distance' : ', prestation en partie sur place'})`,
         seoPerformance: page ? seoPerf(urls) : 'sans objet (aucune page)',
-        seoOpportunity: ev.keywords ? `${ev.keywords} mot(s)-clé(s) locaux (${ev.measured} avec volume mesuré, ${ev.measuredLow} très faibles)` : 'non évaluable : aucun mot-clé local au registre',
+        seoOpportunity: ev.keywords ? `${ev.keywords} mot(s)-clé(s) locaux observés (${ev.measured} avec volume mesuré, ${ev.measuredLow} très faibles)${ev.candidates ? ` + ${ev.candidates} candidat(s) généré(s) à mesurer` : ''}` : ev.candidates ? `non évaluable : ${ev.candidates} candidat(s) généré(s), aucune requête observée` : 'non évaluable : aucun mot-clé local au registre',
         competition: 'non mesurée (aucune donnée de concurrence locale par ville)', sectorFit: ev.sectorFit,
         cannibalSignals: ev.cannibal.signals, cannibalSuspected: ev.cannibal.suspected,
         quality, similarity, inbound: c.inbound, outbound: c.outbound, depth: c.depth,

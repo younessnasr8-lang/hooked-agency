@@ -188,7 +188,7 @@ export function evaluateCell(c: CellInput, rules: CoverageRules = DEFAULT_RULES)
         demand === 'mesurée' ? `${c.measured} mot(s)-clé(s) avec volume ≥ 10 (Keyword Planner)`
         : demand === 'mesurée très faible' ? `${c.measuredLow} mot(s)-clé(s) mesurés à 0 – 10 : demande faible mesurée`
         : demand === 'non mesurée' ? `${c.keywords} mot(s)-clé(s) sans volume mesuré : opportunité, pas une demande confirmée`
-        : 'aucun mot-clé service × ville dans le registre : donnée manquante (ni point ni pénalité)',
+        : 'aucune requête service × ville observée (candidats générés exclus) : donnée manquante, ni point ni pénalité',
     },
     { label: 'intention commerciale', points: HIGH_LEAD.has(c.service) ? w.intent : 0, evidence: HIGH_LEAD.has(c.service) ? 'service à fort potentiel de leads locaux' : 'service à potentiel de leads local moyen' },
     { label: 'secteurs', points: c.sectorFit >= 2 ? w.sectorStrong : c.sectorFit === 1 ? w.sectorWeak : 0, evidence: `${c.sectorFit} secteur(s) du service parmi les secteurs prioritaires de la ville` },

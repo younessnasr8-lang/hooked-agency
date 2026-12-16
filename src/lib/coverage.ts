@@ -43,9 +43,10 @@ export async function coverageMatrix(payload: Payload) {
     payload.find({ collection: 'local-services', ...all, draft: true, select: { service: true, city: true, slug: true, _status: true, qualityChecked: true, review: true, editorialBrief: true } as never }),
     payload.find({ collection: 'sectors', ...all, draft: true, sort: 'order', select: { name: true, _status: true, pageEnabled: true, recommendedServices: true } as never }),
     payload.db.drizzle.execute(sql`
+      -- candidats du générateur Hooked (non observés) exclus : ils ne sont ni une demande ni une opportunité mesurée
       select service_id, coalesce(city_id, 0) as city_id, count(*)::int as n,
         count(*) filter (where coalesce(volume, 0) > 0 or volume_range in (${sql.join([...MEASURED].map((m) => sql`${m}`), sql`, `)}))::int as measured
-      from keywords where service_id is not null group by 1, 2`),
+      from keywords where service_id is not null and source is distinct from 'generator' group by 1, 2`),
     payload.find({ collection: 'coverage-decisions', overrideAccess: true, depth: 0, pagination: false, limit: 100000, locale: 'fr', select: { service: true, city: true, decision: true, reason: true, consolidatedInto: true, reviewAt: true } as never }),
   ])
   type S = { id: number; title: L3; slug: L3; _status?: string; subServices?: Record<Loc, { page?: unknown }[]>; sectors?: unknown[] }

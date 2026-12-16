@@ -13,12 +13,13 @@ type L3 = Partial<Record<Loc, string | null>>
 const relId = (x: unknown) => (x && typeof x === 'object' ? (x as { id: number }).id : (x as number | null | undefined))
 const MEASURED = new Set(['10 – 100', '100 – 1 000', '1 000 – 10 000', '10 000 – 100 000'])
 
-export type Evidence = CellInput & { keywordList: string[]; gscRows: number }
+/** candidates : mots-clés générés (non observés) en attente de mesure ; n'entrent dans aucun score. */
+export type Evidence = CellInput & { keywordList: string[]; gscRows: number; candidates: number }
 
 export async function coverageEvidence(payload: Payload, cov: Coverage, rules: CoverageRules) {
   const all = { overrideAccess: true, depth: 0, pagination: false, limit: 100000, locale: 'all' as never } as const
   const [kwRes, cityRes, localRes, gscRes, gscCount] = await Promise.all([
-    payload.db.drizzle.execute(sql`select service_id, city_id, keyword, volume, volume_range from keywords where service_id is not null and city_id is not null`),
+    payload.db.drizzle.execute(sql`select service_id, city_id, keyword, volume, volume_range, (source::text = 'generator') as candidate from keywords where service_id is not null and city_id is not null`),
     payload.find({ collection: 'cities', ...all, select: { name: true, sectors: true } as never }),
     payload.find({ collection: 'local-services', ...all, draft: true, select: { service: true, city: true, slug: true, _status: true, seo: { primaryKeyword: true } } as never }),
     payload.db.drizzle.execute(sql`select query, array_agg(distinct page) as pages from search_performance where page is not null group by query having count(distinct page) > 1`),
@@ -34,9 +35,13 @@ export async function coverageEvidence(payload: Payload, cov: Coverage, rules: C
   const slugOf = new Map(cov.rows.map((r) => [r.service.id, r.service.slug]))
 
   // mots-clés par cellule
-  type K = { service_id: number; city_id: number; keyword: string; volume: number | null; volume_range: string | null }
+  type K = { service_id: number; city_id: number; keyword: string; volume: number | null; volume_range: string | null; candidate: boolean }
   const kw = new Map<string, K[]>()
-  for (const k of rows<K>(kwRes)) kw.set(`${k.service_id}:${k.city_id}`, [...(kw.get(`${k.service_id}:${k.city_id}`) ?? []), k])
+  // Les candidats du générateur Hooked (source « generator ») ne sont pas des requêtes observées : jamais comptés comme
+  // demande, seulement comme candidats à mesurer. Seules les sources observées (Keyword Planner, Search Console…) comptent.
+  const cand = new Map<string, number>()
+  for (const k of rows<K>(kwRes)) if (k.candidate) cand.set(`${k.service_id}:${k.city_id}`, (cand.get(`${k.service_id}:${k.city_id}`) ?? 0) + 1)
+  for (const k of rows<K>(kwRes).filter((x) => !x.candidate)) kw.set(`${k.service_id}:${k.city_id}`, [...(kw.get(`${k.service_id}:${k.city_id}`) ?? []), k])
   // pages locales publiées par ville : service, URL FR, mots-clés normalisés (registre + mot-clé principal)
   type LS = { id: number; service?: unknown; city?: unknown; slug: L3; _status?: string; seo?: Record<Loc, { primaryKeyword?: string | null } | undefined> }
   const published = (localRes.docs as unknown as LS[]).filter((l) => l._status === 'published')
@@ -82,6 +87,7 @@ export async function coverageEvidence(payload: Payload, cov: Coverage, rules: C
         sectorFit: fit,
         cannibal: { signals, suspected },
         keywordList: ks.map((k) => k.keyword),
+        candidates: cand.get(`${s.id}:${city.id}`) ?? 0,
         gscRows,
       })
     }
