@@ -14,8 +14,9 @@ test('academy : 5 parcours, liens vers les outils, noindex tant que peu de guide
   }
   const fr = await (await request.get('/fr/academie')).text()
   expect(fr).toContain('href="/fr/outils/calculateur-budget-google-ads"')
-  // aucun brouillon de guide listé
-  expect(fr).not.toContain('/fr/blog/comment-choisir-agence-marketing-digital-maroc')
+  // aucun brouillon de guide listé : chaque guide lié est publié (un brouillon répond 404)
+  const guides = [...new Set([...fr.matchAll(/href="(\/fr\/blog\/[^"#?]+)"/g)].map((m) => m[1]))]
+  for (const g of guides) expect((await request.get(g)).status(), g).toBe(200)
 })
 
 test('observatory : agrégats Keyword Planner, méthodologie, hors sitemap avant validation', async ({

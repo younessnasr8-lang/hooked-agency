@@ -61,3 +61,20 @@ for (const l of ['fr', 'ar']) {
     }
   })
 }
+
+/**
+ * Le contenu est servi directement dans le HTML, jamais dans un bloc masqué en attente de JavaScript
+ * (régression du 16/12 : un loading.tsx global plaçait tout le contenu dans <div hidden id="S:…">,
+ * y compris pour les robots qui n'exécutent pas JavaScript).
+ */
+test('HTML initial : H1 et contenu visibles sans JavaScript (aucun bloc Suspense masqué)', async ({ request }) => {
+  for (const u of ['/fr', '/en/seo-agency', '/fr/agence-seo', `/ar/${encodeURI('الاكاديمية')}`]) {
+    const res = await request.get(u, { headers: { 'user-agent': 'Mozilla/5.0 (compatible; GPTBot/1.2; +https://openai.com/gptbot)' } })
+    if (res.status() === 404) continue
+    const html = await res.text()
+    const h1 = html.indexOf('<h1')
+    const hidden = html.indexOf('<div hidden id="S:')
+    expect(h1, u).toBeGreaterThan(-1)
+    expect(hidden === -1 || h1 < hidden, `${u} : H1 servi dans un bloc masqué`).toBe(true)
+  }
+})
