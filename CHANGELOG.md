@@ -2,6 +2,18 @@
 
 ## Non publié — 2026-12-16
 - Insights : article « Shopify ou WordPress pour un site e-commerce au Maroc » (brouillon FR, 9 sources officielles, 6 liens internes, 5 FAQ) ; `scripts/apply-article.ts` ; méthode `redaction-article-seo`.
+- **Lot 15, médiathèque** (`1d26b62`, en validation) :
+  - doublons refusés (empreinte SHA-256) ;
+  - SVG assainis, vectoriel conservé ;
+  - JPEG et PNG convertis en WebP selon des réglages modifiables ;
+  - échec d'optimisation : l'original est conservé ;
+  - texte alternatif FR, EN et AR généré à partir de faits du CMS, sans jamais écraser un texte manuel ; alt
+    contextuel pour une image réutilisée ;
+  - tableau de bord `/admin/media-optimization` et optimisation en masse sans réécrire les fichiers existants ;
+  - migration additive.
+
+## 0.33.0 — 16/12/2026 — Lot 16 en production (`0a77edb`)
+
 - Arabe : le blog s'appelle « مدونة هوكد » (nom, titre, suffixe des titres d'articles) ; « Hooked Insights » est
   conservé en FR et EN.
 - Typographie arabe :
