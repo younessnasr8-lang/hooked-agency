@@ -1,13 +1,19 @@
 # Changelog
 
 ## Non publié — 2026-12-16
-- Maillage service ↔ secteur bidirectionnel :
-  - les secteurs d'une page service deviennent des liens (jusqu'à 12) ;
-  - la page secteur reprend les services qui la citent dans le CMS ;
-  - test E2E.
-- Inventaire Google Drive en lecture seule : `reports/DRIVE-INVENTAIRE.md`.
 - Insights : article « Shopify ou WordPress pour un site e-commerce au Maroc » (brouillon FR non publié, 9 sources
   officielles, 6 liens internes, 5 FAQ) ; `scripts/apply-article.ts` ; méthode `redaction-article-seo`.
+
+## 0.36.0 — 16/12/2026 — Maillage service ↔ secteur en production (`b77beb3`)
+
+- Page service : les secteurs liés deviennent de vrais liens (jusqu'à 12).
+- Page secteur : reprend les services qui la citent dans le CMS ; 12 cartes, le reste en liste de liens (FR/EN/AR).
+- Résultat mesuré sur le staging :
+  - service ↔ secteur dans les deux sens : 19 → 963/963 ;
+  - secteur → service recommandé : 213 → 471/471 ;
+  - 0 lien cassé, 0 orpheline.
+- Production : signature SEO identique ; E2E 78/78 et 44/44 ; leads 1 → 1.
+- Inventaire Google Drive en lecture seule : `reports/DRIVE-INVENTAIRE.md`.
 
 ## 0.35.0 — 16/12/2026 — Avis Google en lecture seule en production (`14a13dc`)
 

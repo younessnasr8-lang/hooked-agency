@@ -14,7 +14,7 @@
 - **Phase 7** (anticipée) : maillage service ↔ secteur.
   - Cause : les secteurs affichés sur une page service n'étaient pas des liens ; la page secteur ignorait les services
     qui la citent.
-  - Corrigé (`4bc87e9`), en recette.
+  - Corrigé et en production (`b77beb3`) : service ↔ secteur dans les deux sens 19 → 963/963.
 
 ## 16/12 — Lots 13, 16 et 15 en production
 
