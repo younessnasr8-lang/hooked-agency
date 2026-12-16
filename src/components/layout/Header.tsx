@@ -374,8 +374,8 @@ export function Header({
                       active={active === 'sectors'}
                     />
                   </button>
-                  {/* Secteurs : deux colonnes compactes, seulement les pages publiées (comme le menu mobile). */}
-                  <div className="invisible absolute start-0 top-full z-50 w-[min(92vw,34rem)] pt-4 opacity-0 transition duration-200 group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
+                  {/* Secteurs : deux colonnes compactes, seulement les pages publiées (comme le menu mobile). Ancré en fin d’élément sous 1280 px : le menu invisible ne doit pas élargir la page (tablette paysage). */}
+                  <div className="invisible absolute end-0 top-full z-50 w-[min(92vw,34rem)] xl:end-auto xl:start-0 pt-4 opacity-0 transition duration-200 group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
                     <ul className="grid max-h-[calc(100vh-7rem)] grid-cols-2 gap-x-2 overflow-y-auto whitespace-normal rounded-2xl border border-line bg-white p-3 shadow-2xl">
                       {sectors.filter((s) => s.pageEnabled).map((s) => (
                         <li key={s.id}>

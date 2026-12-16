@@ -84,3 +84,15 @@ test('maillage service ↔ secteur : les secteurs d’une page service sont des 
   expect(res?.status()).toBe(200)
   await expect(page.locator(`main a[href="/fr/agence-seo"]`).first()).toBeAttached()
 })
+
+test('tablette : aucun débordement horizontal (portrait et paysage, FR et AR)', async ({ page }) => {
+  for (const vp of [{ width: 820, height: 1180 }, { width: 1024, height: 768 }, { width: 1180, height: 820 }]) {
+    await page.setViewportSize(vp)
+    for (const url of ['/fr', '/ar', '/fr/agence-seo']) {
+      await page.goto(url)
+      const m = await page.evaluate(() => ({ sw: document.documentElement.scrollWidth, iw: window.innerWidth, h1: document.querySelectorAll('h1').length }))
+      expect(m.sw, `${url} à ${vp.width} px`).toBeLessThanOrEqual(m.iw)
+      expect(m.h1).toBe(1)
+    }
+  }
+})
