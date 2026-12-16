@@ -70,3 +70,17 @@ test('ressources : chaque rubrique du méga-menu mène à une page publiée (200
     for (const h of new Set(hrefs)) expect((await request.get(h)).status(), h).toBe(200)
   }
 })
+
+test('maillage service ↔ secteur : les secteurs d’une page service sont des liens, et la page secteur renvoie au service', async ({
+  page,
+}) => {
+  await page.goto('/fr/agence-seo')
+  const chips = page.locator('a[data-sector-chip]')
+  const n = await chips.count()
+  expect(n).toBeGreaterThan(0)
+  const href = await chips.first().getAttribute('href')
+  expect(href).toMatch(/^\/fr\//)
+  const res = await page.goto(href!)
+  expect(res?.status()).toBe(200)
+  await expect(page.locator(`main a[href="/fr/agence-seo"]`).first()).toBeAttached()
+})

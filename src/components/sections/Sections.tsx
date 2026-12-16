@@ -587,19 +587,27 @@ export function MethodSteps({
 }
 
 /* ---------- Pastilles secteurs ---------- */
-export function SectorChips({ title, sectors }: { title: string; sectors: Sector[] }) {
+/** Secteurs liés : lien HTML vers la page secteur quand elle est active, simple étiquette sinon. */
+export function SectorChips({ title, sectors, locale }: { title: string; sectors: Sector[]; locale?: Locale }) {
   if (!sectors.length) return null
+  const chip = 'inline-flex items-center gap-2 rounded-full bg-lavande px-4 py-2 text-sm font-medium text-hooked'
   return (
     <section className="container-x pb-12">
       <h2 className="text-xl font-bold text-ink">{title}</h2>
       <ul className="mt-4 flex flex-wrap gap-2">
         {sectors.map((s) => (
-          <li
-            key={s.id}
-            className="inline-flex items-center gap-2 rounded-full bg-lavande px-4 py-2 text-sm font-medium text-hooked"
-          >
-            <Icon name={s.icon} className="size-4" />
-            {s.name}
+          <li key={s.id}>
+            {locale && s.pageEnabled && s.slug ? (
+              <Link href={pagePath(locale, s.slug)} data-sector-chip className={`${chip} transition-colors hover:bg-violet hover:text-white`}>
+                <Icon name={s.icon} className="size-4" />
+                {s.name}
+              </Link>
+            ) : (
+              <span className={chip}>
+                <Icon name={s.icon} className="size-4" />
+                {s.name}
+              </span>
+            )}
           </li>
         ))}
       </ul>

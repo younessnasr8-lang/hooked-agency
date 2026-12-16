@@ -1,7 +1,7 @@
 import type { Locale } from '@/i18n/config'
 import { getDictionary } from '@/i18n/dictionaries'
 import type { Sector, Service } from '@/payload-types'
-import { getCities } from '@/lib/data'
+import { getCities, getServices } from '@/lib/data'
 import { linkPolicy } from '@/lib/linking'
 import { centralFaqs, mergeFaqs } from '@/lib/faq'
 import { breadcrumbJsonLd, faqJsonLd, serviceJsonLd } from '@/lib/seo'
@@ -35,15 +35,29 @@ const SECTOR_CITIES: Record<Locale, { title: string; lead: (s: string) => string
 }
 
 /** Page secteur : enjeux, approche, services recommandés, FAQ, maillage automatique, devis. */
+const MORE_SERVICES: Record<Locale, string> = {
+  fr: 'Autres services utiles à ce secteur',
+  en: 'Other relevant services for this sector',
+  ar: 'خدمات أخرى مفيدة لهذا القطاع',
+}
+
 export async function SectorTemplate({ locale, sector }: { locale: Locale; sector: Sector }) {
   const t = getDictionary(locale)
   const cities = await getCities(locale)
   const path = pagePath(locale, sector.slug)
   const linkify = await createAutoLinker(locale, [path])
   const h1 = sector.h1 || sector.name
-  const services = (
+  const recommended = (
     (sector.recommendedServices ?? []).filter((s) => typeof s === 'object') as Service[]
   ).filter((s) => s._status !== 'draft')
+  // Relation inverse : services publiés qui citent ce secteur dans le CMS (lien saisi, jamais déduit), après les
+  // services recommandés ; plafonné pour rester lisible.
+  const citing = (await getServices(locale)).filter((s) =>
+    (s.sectors ?? []).some((x) => (typeof x === 'object' ? x?.id : x) === sector.id),
+  )
+  const allServices = [...recommended, ...citing].filter((s, i, arr) => arr.findIndex((y) => y.id === s.id) === i)
+  const services = allServices.slice(0, Math.max(recommended.length, 12))
+  const moreServices = allServices.slice(services.length)
   const faqs = mergeFaqs(sector.faqs, await centralFaqs(locale, { sector: sector.id }))
   const policy = await linkPolicy(locale, { collection: 'sectors', id: sector.id })
   const extra = await policy.extra([path, ...services.map((s) => pagePath(locale, s.slug))])
@@ -113,6 +127,20 @@ export async function SectorTemplate({ locale, sector }: { locale: Locale; secto
             <div className="mt-8">
               <ServiceCards locale={locale} services={services} />
             </div>
+            {moreServices.length > 0 && (
+              <div className="mt-8">
+                <h3 className="text-lg font-semibold text-ink">{MORE_SERVICES[locale]}</h3>
+                <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-[15px]">
+                  {moreServices.map((s) => (
+                    <li key={s.id}>
+                      <Link className="text-ink/85 hover:text-violet hover:underline" href={pagePath(locale, s.slug)}>
+                        {s.title}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
           </div>
         </section>
       )}

@@ -195,7 +195,7 @@ export async function ServiceTemplate({
     ...sectors.filter((x) => x.pageEnabled && (x.recommendedServices ?? []).some((r) => relId(r) === service.id)),
   ]
     .filter((x, i, arr) => arr.findIndex((y) => y.id === x.id) === i)
-    .slice(0, 8)
+    .slice(0, 12)
   const ownFaqs = local?.doc.faqs?.length ? local.doc.faqs : service.faqs
   const faqs = mergeFaqs(
     ownFaqs,
@@ -492,6 +492,7 @@ export async function ServiceTemplate({
       {/* Bloc 14 — Secteurs */}
       <SectorChips
         title={t.extra.sectorsTitle}
+        locale={locale}
         sectors={serviceSectors.length ? serviceSectors : sectors.slice(0, 6)}
       />
 
