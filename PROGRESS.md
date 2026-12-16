@@ -461,3 +461,6 @@ Repo GitHub, NAP à confirmer, contenus de preuve à valider.
 
 ## Prochaines actions
 Pousser sur GitHub dès réception du nom du repo, puis semaine 2.
+
+## 2026-12-16
+- Méthode de rédaction des articles (skill redaction-article-seo) : recommandations Google + flux Semrush en 4 étapes, référencée dans CLAUDE.md.

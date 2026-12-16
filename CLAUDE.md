@@ -37,5 +37,8 @@ règles et contrat dans `.claude/skills/hooked-agent-rules/`. Les agents lisent 
 (lecture seule, sans données personnelles), écrivent seulement dans `reports/agents/` (garde-fou
 `.claude/hooks/agent-guard.mjs`) et chaque résultat passe `npm run agents:validate`. Voir HOOKED-AI-OS.md.
 
+## Articles
+Toute rédaction ou relecture d'article Insights suit `.claude/skills/redaction-article-seo/` (recommandations Google « contenu utile » + méthode Semrush en 4 étapes, anti-cannibalisation, sources, auteur réel, validation humaine).
+
 ## Suivi
 Mettre à jour PROGRESS.md et CHANGELOG.md à chaque session.
