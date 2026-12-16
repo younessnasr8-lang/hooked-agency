@@ -1019,8 +1019,8 @@ const ar: Dict = {
     lead: 'من مقرنا في الدار البيضاء، نرافق الشركات في جميع أنحاء المغرب.',
   },
   blog: {
-    name: 'Hooked Insights',
-    title: 'Hooked Insights: أدلة السيو وGEO والإعلانات والتسويق الرقمي في المغرب',
+    name: 'مدونة هوكد',
+    title: 'مدونة هوكد: أدلة السيو وGEO والإعلانات والتسويق الرقمي في المغرب',
     intro: 'أدلة عملية ومنهجيات ومعايير ملموسة لتنمية شركتك رقميا، يكتبها فريق Hooked Agency.',
     all: 'كل المقالات',
     categories: 'التصنيفات',
@@ -1089,7 +1089,7 @@ const ar: Dict = {
     guides: 'أدلة المسار',
     tools: 'أدوات للتطبيق',
     pending: 'أدلة هذا المسار قيد الكتابة والمراجعة.',
-    allGuides: 'كل أدلة Hooked Insights',
+    allGuides: 'كل أدلة مدونة هوكد',
   },
   observatory: {
     name: 'Hooked Observatory',

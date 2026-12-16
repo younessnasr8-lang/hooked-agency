@@ -193,3 +193,36 @@ html[data-menu-open] [data-floating-whatsapp],
 html[data-menu-open] [data-consent-banner] {
   display: none;
 }
+
+/*
+ * Typographie arabe (RTL). Hors @layer pour primer sur les utilitaires Tailwind :
+ * - pas d'espacement de lettres (il casse la liaison des lettres arabes) ni de capitales forcées ;
+ * - interlignage plus haut (hampes et signes diacritiques non rognés) ;
+ * - texte de lecture légèrement plus grand (lisibilité de l'écriture arabe à taille égale).
+ */
+html[dir='rtl'] body,
+html[dir='rtl'] body * {
+  letter-spacing: 0 !important;
+}
+html[dir='rtl'] body :is(.uppercase, .eyebrow) {
+  text-transform: none;
+}
+html[dir='rtl'] body {
+  line-height: 1.8;
+  font-feature-settings: 'kern' 1, 'liga' 1, 'calt' 1;
+}
+html[dir='rtl'] :is(h1, h2, h3, h4, h5, h6) {
+  line-height: 1.45;
+}
+html[dir='rtl'] :is(p, li, dd, blockquote, summary) {
+  line-height: 1.85;
+}
+html[dir='rtl'] .prose-hooked {
+  font-size: 1.125rem;
+  line-height: 1.95;
+}
+/* Nombres, URL et code restent de gauche à droite dans un texte arabe */
+html[dir='rtl'] :is(code, kbd, samp, pre, [dir='ltr']) {
+  direction: ltr;
+  unicode-bidi: isolate;
+}

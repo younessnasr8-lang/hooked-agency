@@ -3,6 +3,7 @@ import { draftMode } from 'next/headers'
 import { loadSiteConfig } from '@/lib/siteConfig'
 import { notFound } from 'next/navigation'
 import { isLocale } from '@/i18n/config'
+import { getDictionary } from '@/i18n/dictionaries'
 import { getPost, getPostSlugs } from '@/lib/blog'
 import { buildMetadata } from '@/lib/seo'
 import { PageShell } from '@/components/layout/PageShell'
@@ -24,7 +25,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   if (!post) return {}
   return buildMetadata({
     locale,
-    title: post.seo?.title || `${post.title} | Hooked Insights`,
+    title: post.seo?.title || `${post.title} | ${getDictionary(locale).blog.name}`,
     description: post.seo?.description || post.excerpt || '',
     path: `/${locale}/blog/${post.slug}`,
     alternates: await getPostSlugs(post.id, preview),

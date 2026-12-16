@@ -56,9 +56,9 @@ test('écosystème : une page outil relie Observatory (staging) et parcours Acad
     expect(html).toContain('href="/fr/academie#publicite"')
     expect(html).toContain('href="/fr/observatoire"')
   } else {
-    // Production : Observatory en 404, Academy en noindex sous le seuil de guides : aucun lien vers eux
+    // Production : Observatory en 404, jamais lié ; Academy (page de présentation indexable) liée seulement si elle répond 200
     expect(html).not.toContain('href="/fr/observatoire"')
-    expect(html).not.toContain('href="/fr/academie')
+    if (html.includes('href="/fr/academie')) expect((await request.get('/fr/academie')).status()).toBe(200)
   }
 })
 

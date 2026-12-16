@@ -78,3 +78,28 @@ test('HTML initial : H1 et contenu visibles sans JavaScript (aucun bloc Suspense
     expect(hidden === -1 || h1 < hidden, `${u} : H1 servi dans un bloc masqué`).toBe(true)
   }
 })
+
+test('blog : « مدونة هوكد » en arabe, « Hooked Insights » en français et en anglais', async ({ request }) => {
+  const ar = await request.get('/ar/blog')
+  test.skip(ar.status() === 404, 'aucun article publié')
+  const t = (h: string) => h.match(/<title>([^<]*)<\/title>/)?.[1] ?? ''
+  expect(t(await ar.text())).toContain('مدونة هوكد')
+  expect(t(await ar.text())).not.toContain('Hooked Insights')
+  for (const l of ['fr', 'en']) expect(t(await (await request.get(`/${l}/blog`)).text()), l).toContain('Hooked Insights')
+})
+
+test('arabe : typographie sans espacement de lettres ni capitales forcées', async ({ page }) => {
+  await page.goto('/ar')
+  const s = await page.evaluate(() => {
+    const el = document.querySelector('.eyebrow, .uppercase') as HTMLElement | null
+    const h1 = document.querySelector('h1') as HTMLElement
+    return {
+      ls: el ? getComputedStyle(el).letterSpacing : 'normal',
+      tt: el ? getComputedStyle(el).textTransform : 'none',
+      lh: parseFloat(getComputedStyle(h1).lineHeight) / parseFloat(getComputedStyle(h1).fontSize),
+    }
+  })
+  expect(['0px', 'normal']).toContain(s.ls)
+  expect(s.tt).toBe('none')
+  expect(s.lh).toBeGreaterThanOrEqual(1.4)
+})
