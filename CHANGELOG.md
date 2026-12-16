@@ -1,5 +1,8 @@
 # Changelog
 
+## Non publié — 2026-12-16
+- Insights : article « Shopify ou WordPress pour un site e-commerce au Maroc » (brouillon FR, 9 sources officielles, 6 liens internes, 5 FAQ) ; `scripts/apply-article.ts` ; méthode `redaction-article-seo`.
+
 ## 0.31.0 — 16/12/2026 — Phase 2, lot 8 : couverture stratégique des mots-clés, file de recherche, maillage
 
 - **Services stratégiques** (`STRATEGIC`, 22 services désignés par la direction). Une donnée de recherche manquante

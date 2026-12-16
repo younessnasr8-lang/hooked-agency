@@ -464,3 +464,4 @@ Pousser sur GitHub dès réception du nom du repo, puis semaine 2.
 
 ## 2026-12-16
 - Méthode de rédaction des articles (skill redaction-article-seo) : recommandations Google + flux Semrush en 4 étapes, référencée dans CLAUDE.md.
+- Article « Shopify ou WordPress pour un site e-commerce au Maroc » (FR, brouillon à relire) + script générique scripts/apply-article.ts (contrôles de la méthode, liens internes vérifiés, brouillon uniquement, refuse la production sans ALLOW_PRODUCTION_DRAFT=1). Manque : image et auteur.
