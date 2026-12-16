@@ -43,8 +43,8 @@ Dans tous les cas, la page doit avoir un contenu local réellement différencié
 | 3 | Maillage par les modèles : cartes secteurs, badge et fil d'Ariane des villes, secteurs locaux, tarifs ; rotation des « autres tarifs » ; BTP rattaché à 4 services | ✅ production `3ed8bbe` |
 | 4 | 39 services approuvés (4a à 4e), méga-menu exactement 43 / 34 | ✅ production `46959c6` |
 | 5 | Hubs Mohammedia et Fès ; tarifs par slug et 8 pages tarifs ; 17 secteurs reliés aux services de l'architecture 77 ; matrice 77 × 8 documentée (616 locales + 77 nationales = 693) | ✅ production `0eec13b` |
-| 6 | Réexamen des 616 combinaisons à critères séparés (demande mesurée ou non, intention, secteurs, potentiel local, différenciation, cannibalisation), export ; publication progressive des pages locales justifiées (4 au premier passage) | 🔵 staging `0637cc6` |
-| 7 | Maillage contextuel : lien vers la page tarifs depuis tous les services qui en ont une (défaut constaté le 15/12), pages « Notre agence » et « Expertises », hubs Tarifs, Outils, Villes ; FAQ et contenus vers les pages commerciales | ⏳ |
+| 6 | Réexamen des 616 combinaisons à critères séparés (demande mesurée ou non, intention, secteurs, potentiel local, différenciation, cannibalisation), export ; publication progressive des pages locales justifiées (4 au premier passage) | 🔵 staging `b82b821` (règles v2) |
+| 7 | Maillage contextuel : lien vers la page tarifs depuis tous les services qui en ont une (défaut constaté le 15/12), pages « Notre agence » et « Expertises », hubs Tarifs, Outils, Villes ; FAQ et contenus vers les pages commerciales | 🟡 lien tarifs fait (`b82b821`) ; reste du maillage à faire |
 | 8 | Pages secteurs et tarifs : optimisation, éléments de conversion, preuves sociales vérifiées uniquement | ⏳ |
 | 9 | 27 articles : préparation à la publication. Publication seulement après validation éditoriale, circuit distinct. | ⏳ |
 | 10 | Outils gratuits et formulaires : conversion, qualification des leads | ⏳ |

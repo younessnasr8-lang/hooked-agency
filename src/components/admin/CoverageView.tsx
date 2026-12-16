@@ -81,6 +81,10 @@ function RulesSection({ current, source, history, canEdit, notice }: { current: 
           <input type="number" step="1" name="nationalDemandMin" defaultValue={current.nationalDemandMin} disabled={!canEdit} style={{ padding: 4 }} />
         </label>
         <label style={{ display: 'flex', flexDirection: 'column', fontSize: 12, gap: 2 }}>
+          Marge de revue commerciale des services stratégiques (points sous le seuil)
+          <input type="number" step="1" name="strategicReviewMargin" defaultValue={current.strategicReviewMargin} disabled={!canEdit} style={{ padding: 4 }} />
+        </label>
+        <label style={{ display: 'flex', flexDirection: 'column', fontSize: 12, gap: 2 }}>
           Recouvrement de mots-clés pour suspecter une cannibalisation (0 à 1)
           <input type="number" step="0.05" name="overlapMin" defaultValue={current.overlapMin} disabled={!canEdit} style={{ padding: 4 }} />
         </label>
@@ -142,7 +146,7 @@ function AuditSection({ a, q }: { a: CoverageAuditResult; q: Record<string, stri
           <a key={k} href={`?decision=${k}#audit`} style={{ ...box, padding: '8px 12px', textDecoration: 'none', borderColor: DEC_COLORS[k] }}>
             <div style={{ fontSize: 12, opacity: 0.8 }}>{DECISIONS[k]}</div>
             <div style={{ fontSize: 18, fontWeight: 700, color: DEC_COLORS[k] }}>{a.totals[k]}</div>
-            {k === 'defer' && <div style={{ fontSize: 11, opacity: 0.7 }}>dont {a.totals.toMeasure} à mesurer</div>}
+            {k === 'defer' && <div style={{ fontSize: 11, opacity: 0.7 }}>dont {a.totals.toMeasure} à mesurer, {a.totals.strategicReview} en revue commerciale</div>}
           </a>
         ))}
       </div>
@@ -160,7 +164,7 @@ function AuditSection({ a, q }: { a: CoverageAuditResult; q: Record<string, stri
         <table style={{ width: '100%', fontSize: 12, borderCollapse: 'collapse' }}>
           <thead>
             <tr>
-              {['Service', 'Ville', 'Statut', 'Page', 'Mot-clé principal', 'Demande mesurée', 'Potentiel commercial (estimé)', 'Performance SEO réelle', 'Opportunité SEO', 'Cannibalisation vérifiée · suspectée', 'Liens entrants · sortants', 'Visibilité IA réelle', 'Préparation GEO', 'CTA', 'Vérification', 'Score · confiance', 'Préparation', 'Priorité · SEO', 'Justification'].map((h) => <th key={h} style={th}>{h}</th>)}
+              {['Service', 'Ville', 'Statut', 'Page', 'Mot-clé principal', 'Demande mesurée', 'Potentiel commercial (estimé)', 'Performance SEO réelle', 'Opportunité SEO', 'Signaux Search Console · recouvrement suspecté', 'Liens entrants · sortants', 'Visibilité IA réelle', 'Préparation GEO', 'CTA', 'Vérification', 'Score · confiance', 'Préparation', 'Priorité · SEO', 'Justification'].map((h) => <th key={h} style={th}>{h}</th>)}
             </tr>
           </thead>
           <tbody>
@@ -175,7 +179,7 @@ function AuditSection({ a, q }: { a: CoverageAuditResult; q: Record<string, stri
                 <td style={{ ...td, whiteSpace: 'normal', minWidth: 180 }}>{r.commercialPotential}</td>
                 <td style={{ ...td, whiteSpace: 'normal', minWidth: 160 }}>{r.seoPerformance}</td>
                 <td style={{ ...td, whiteSpace: 'normal', minWidth: 160 }}>{r.seoOpportunity}</td>
-                <td style={{ ...td, whiteSpace: 'normal', minWidth: 160 }}>{r.cannibalVerified.join(' ; ') || '—'} · {r.cannibalSuspected.join(' ; ') || '—'}</td>
+                <td style={{ ...td, whiteSpace: 'normal', minWidth: 160 }}>{r.cannibalSignals.join(' ; ') || '—'} · {r.cannibalSuspected.join(' ; ') || '—'}</td>
                 <td style={td}>{r.inbound ?? '—'} · {r.outbound ?? '—'}</td>
                 <td style={{ ...td, whiteSpace: 'normal', minWidth: 150 }}>{r.aiVisibility}</td>
                 <td style={{ ...td, whiteSpace: 'normal', minWidth: 150 }}>{r.geoReadiness}</td>

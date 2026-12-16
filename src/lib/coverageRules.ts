@@ -72,9 +72,11 @@ export type CoverageRules = {
     nationalDemand: number
     differentiation: number
     cannibalSuspected: number
-    cannibalVerified: number
+    cannibalSignal: number
   }
   threshold: number
+  /** Service stratégique (fort potentiel de leads) sous le seuil d'au plus cette marge : revue commerciale humaine, jamais de rétrogradation automatique. */
+  strategicReviewMargin: number
   nationalDemandMin: number
   overlapMin: number
 }
@@ -89,9 +91,10 @@ export const DEFAULT_RULES: CoverageRules = {
     nationalDemand: 1,
     differentiation: 1,
     cannibalSuspected: -1,
-    cannibalVerified: -3,
+    cannibalSignal: -1,
   },
   threshold: 6,
+  strategicReviewMargin: 2,
   nationalDemandMin: 20,
   overlapMin: 0.5,
 }
@@ -104,8 +107,8 @@ export const RULE_LABELS: Record<keyof CoverageRules['weights'], string> = {
   onSite: 'Prestation en partie sur place',
   nationalDemand: 'Demande nationale du service (registre)',
   differentiation: 'Différenciation locale possible',
-  cannibalSuspected: 'Cannibalisation suspectée (mots-clés ou intention proche)',
-  cannibalVerified: 'Cannibalisation vérifiée (Search Console)',
+  cannibalSuspected: 'Recouvrement suspecté avec une page publiée de la ville (mots-clés communs ou intention déclarée proche)',
+  cannibalSignal: 'Signal Search Console à examiner (deux de nos URL sur une même requête ; pas une preuve)',
 }
 
 /** Règles en vigueur : dernière version enregistrée dans Hooked OS, sinon valeurs par défaut. */
@@ -134,6 +137,7 @@ export function validateRules(r: CoverageRules): string[] {
   }
   if (!Number.isFinite(r.threshold) || r.threshold < 1 || r.threshold > 15) e.push(`seuil ${r.threshold} hors bornes (1 à 15)`)
   if (!Number.isFinite(r.nationalDemandMin) || r.nationalDemandMin < 0) e.push('demande nationale minimale invalide')
+  if (!Number.isFinite(r.strategicReviewMargin) || r.strategicReviewMargin < 0 || r.strategicReviewMargin > 5) e.push('marge de revue stratégique hors bornes (0 à 5)')
   if (!Number.isFinite(r.overlapMin) || r.overlapMin <= 0 || r.overlapMin > 1) e.push('recouvrement minimal hors bornes (0 à 1)')
   return e
 }
@@ -151,8 +155,9 @@ export type CellInput = {
   nationalKeywords: number
   /** secteurs du service prioritaires dans la ville */
   sectorFit: number
-  /** preuves de cannibalisation */
-  cannibal: { verified: string[]; suspected: string[] }
+  /** recouvrements : suspectés (mots-clés, intention déclarée) et signaux Search Console à examiner. Une cannibalisation
+   * nuisible n'est confirmée que par une décision humaine (décision manuelle verrouillée). */
+  cannibal: { signals: string[]; suspected: string[] }
 }
 export type CellEval = {
   score: number
@@ -164,7 +169,9 @@ export type CellEval = {
   /** Données locales manquantes alors que le score pourrait franchir le seuil avec une demande mesurée : ni promotion
    * ni rétrogradation, mesure des mots-clés locaux requise (une donnée manquante n'est ni une preuve ni un zéro). */
   measurementNeeded: boolean
-  verdict: 'justifiée' | 'à mesurer' | 'non justifiée'
+  /** Service stratégique sous le seuil d'au plus la marge de revue : décision humaine, pas de rétrogradation automatique. */
+  strategicReview: boolean
+  verdict: 'justifiée' | 'à mesurer' | 'revue commerciale' | 'non justifiée'
   basis: string
 }
 
@@ -189,18 +196,26 @@ export function evaluateCell(c: CellInput, rules: CoverageRules = DEFAULT_RULES)
     { label: 'demande nationale', points: c.nationalKeywords >= rules.nationalDemandMin ? w.nationalDemand : 0, evidence: `${c.nationalKeywords} mot(s)-clé(s) au niveau national` },
     { label: 'différenciation', points: diff ? w.differentiation : 0, evidence: diff ? 'contenu local différenciable (secteur local ou prestation sur place)' : 'peu d’éléments locaux propres' },
     {
-      label: 'cannibalisation',
-      points: c.cannibal.verified.length ? w.cannibalVerified : c.cannibal.suspected.length ? w.cannibalSuspected : 0,
-      evidence: c.cannibal.verified.length ? `vérifiée : ${c.cannibal.verified.join(' ; ')}` : c.cannibal.suspected.length ? `suspectée : ${c.cannibal.suspected.join(' ; ')}` : 'aucune démontrée (Search Console : pas de données importées)',
+      label: 'recouvrement suspecté',
+      points: c.cannibal.suspected.length ? w.cannibalSuspected : 0,
+      evidence: c.cannibal.suspected.length ? c.cannibal.suspected.join(' ; ') : 'aucun recouvrement démontré avec une page publiée de la ville',
+    },
+    {
+      label: 'signal Search Console',
+      points: c.cannibal.signals.length ? w.cannibalSignal : 0,
+      evidence: c.cannibal.signals.length ? `à examiner, pas une preuve : ${c.cannibal.signals.join(' ; ')}` : 'aucun (Search Console : pas de requête partagée par deux de nos URL, ou pas de données)',
     },
   ]
   const score = criteria.reduce((n, x) => n + x.points, 0)
   const max = w.demandMeasured + w.intent + w.sectorStrong + w.onSite + w.nationalDemand + w.differentiation
   const confidence = demand === 'mesurée' || demand === 'mesurée très faible' ? 'haute' : demand === 'non mesurée' ? 'moyenne' : 'basse'
-  // Une combinaison sans aucune donnée locale n'est jamais justifiée sur les seuls critères estimés.
-  const eligible = score >= rules.threshold && diff && !c.cannibal.verified.length && demand !== 'manquante'
-  const measurementNeeded = demand === 'manquante' && diff && !c.cannibal.verified.length && score + w.demandMeasured >= rules.threshold
-  const verdict = eligible ? 'justifiée' : measurementNeeded ? 'à mesurer' : 'non justifiée'
+  // Une combinaison sans aucune donnée locale n'est jamais justifiée sur les seuls critères estimés. Un recouvrement
+  // (suspecté ou signalé) pénalise sans exclure : seule une décision humaine confirme une cannibalisation nuisible.
+  const eligible = score >= rules.threshold && diff && demand !== 'manquante'
+  const measurementNeeded = demand === 'manquante' && diff && score + w.demandMeasured >= rules.threshold
+  // Service stratégique proche du seuil : une revue commerciale humaine tranche, jamais une rétrogradation automatique.
+  const strategicReview = !eligible && !measurementNeeded && HIGH_LEAD.has(c.service) && score >= rules.threshold - rules.strategicReviewMargin
+  const verdict = eligible ? 'justifiée' : measurementNeeded ? 'à mesurer' : strategicReview ? 'revue commerciale' : 'non justifiée'
   return {
     score,
     max,
@@ -209,8 +224,9 @@ export function evaluateCell(c: CellInput, rules: CoverageRules = DEFAULT_RULES)
     criteria,
     eligible,
     measurementNeeded,
+    strategicReview,
     verdict,
-    basis: `${verdict}${measurementNeeded ? ' (mots-clés locaux à collecter avant décision)' : ''} ; score ${score}/${max}, seuil ${rules.threshold}, confiance ${confidence} : ${criteria.map((x) => `${x.label} ${x.points >= 0 ? '+' : ''}${x.points} (${x.evidence})`).join(' ; ')} ; concurrence locale non mesurée`,
+    basis: `${verdict}${measurementNeeded ? ' (mots-clés locaux à collecter avant décision)' : strategicReview ? ' (service stratégique proche du seuil : décision humaine requise, aucune rétrogradation automatique)' : ''} ; score ${score}/${max}, seuil ${rules.threshold}, confiance ${confidence} : ${criteria.map((x) => `${x.label} ${x.points >= 0 ? '+' : ''}${x.points} (${x.evidence})`).join(' ; ')} ; concurrence locale non mesurée`,
   }
 }
 

@@ -1,8 +1,9 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { AUTO_REASON, DEFAULT_RULES, evaluateCell, INTENT_GROUPS, validateRules, type CellInput } from '../../src/lib/coverageRules'
+import { checkReassessment } from '../../src/lib/coverageGate'
 
-const cell = (over: Partial<CellInput>): CellInput => ({ service: 'agence-meta-ads', keywords: 0, measured: 0, measuredLow: 0, nationalKeywords: 100, sectorFit: 2, cannibal: { verified: [], suspected: [] }, ...over })
+const cell = (over: Partial<CellInput>): CellInput => ({ service: 'agence-meta-ads', keywords: 0, measured: 0, measuredLow: 0, nationalKeywords: 100, sectorFit: 2, cannibal: { signals: [], suspected: [] }, ...over })
 
 test('couverture : une donnée locale manquante n’est ni une demande ni un zéro (« à mesurer », jamais justifiée)', () => {
   const e = evaluateCell(cell({ keywords: 0 }))
@@ -25,22 +26,47 @@ test('couverture : un volume non mesuré est une opportunité, pas une demande c
 test('couverture : Google Ads et Meta Ads ne sont pas regroupés (intentions distinctes) ; la catégorie seule ne prouve pas une cannibalisation', () => {
   const group = INTENT_GROUPS.find((g) => g.includes('agence-google-ads') || g.includes('agence-meta-ads'))
   assert.ok(!group || !(group.includes('agence-google-ads') && group.includes('agence-meta-ads')))
-  assert.equal(evaluateCell(cell({ keywords: 6 })).criteria.find((c) => c.label === 'cannibalisation')!.points, 0)
+  assert.equal(evaluateCell(cell({ keywords: 6 })).criteria.find((c) => c.label === 'recouvrement suspecté')!.points, 0)
 })
 
-test('couverture : une cannibalisation vérifiée bloque la justification, une suspectée pénalise seulement', () => {
-  assert.equal(evaluateCell(cell({ keywords: 6, measured: 3, cannibal: { verified: ['requête x : 2 pages'], suspected: [] } })).eligible, false)
-  const s = evaluateCell(cell({ keywords: 6, measured: 3, cannibal: { verified: [], suspected: ['mots-clés communs'] } }))
-  assert.equal(s.criteria.find((c) => c.label === 'cannibalisation')!.points, DEFAULT_RULES.weights.cannibalSuspected)
+test('couverture : deux URL sur une même requête Search Console sont un signal à examiner, jamais une exclusion automatique', () => {
+  const e = evaluateCell(cell({ keywords: 6, measured: 3, cannibal: { signals: ['« agence meta ads » : 2 URL'], suspected: [] } }))
+  assert.equal(e.eligible, true)
+  assert.equal(e.criteria.find((c) => c.label === 'signal Search Console')!.points, DEFAULT_RULES.weights.cannibalSignal)
+  const s = evaluateCell(cell({ keywords: 6, measured: 3, cannibal: { signals: [], suspected: ['mots-clés communs'] } }))
+  assert.equal(s.criteria.find((c) => c.label === 'recouvrement suspecté')!.points, DEFAULT_RULES.weights.cannibalSuspected)
+})
+
+test('couverture : un service stratégique proche du seuil passe en revue commerciale, jamais en rétrogradation automatique', () => {
+  const e = evaluateCell(cell({ service: 'community-management', keywords: 4, sectorFit: 0, cannibal: { signals: [], suspected: ['intention proche'] } }))
+  assert.equal(e.eligible, false)
+  assert.equal(e.verdict, 'revue commerciale')
+  assert.equal(e.strategicReview, true)
 })
 
 test('couverture : règles par défaut valides, bornes contrôlées', () => {
   assert.deepEqual(validateRules(DEFAULT_RULES), [])
   assert.ok(validateRules({ ...DEFAULT_RULES, threshold: 0 }).length > 0)
-  assert.ok(validateRules({ ...DEFAULT_RULES, weights: { ...DEFAULT_RULES.weights, cannibalVerified: 2 } }).length > 0)
+  assert.ok(validateRules({ ...DEFAULT_RULES, weights: { ...DEFAULT_RULES.weights, cannibalSignal: 2 } }).length > 0)
 })
 
 test('couverture : seuls les motifs écrits par les scripts sont automatiques (une décision manuelle n’est jamais réécrite)', () => {
   for (const r of ['Demande locale mesurée. 2 mots-clés', 'Aucune demande locale mesurée à ce jour', 'Réexamen multicritère du 15/12/2026']) assert.ok(AUTO_REASON.test(r))
   assert.ok(!AUTO_REASON.test('Décision du client : page prioritaire pour un salon à Tanger'))
+})
+
+test('couverture : la publication exige un réexamen complet, réussi, récent, même environnement, règles en vigueur', () => {
+  const now = Date.parse('2026-12-16T12:00:00Z')
+  const ctx = { rulesVersion: null, site: 'https://staging.example', now }
+  const ok = { phase: 'completed', runId: 'r1', site: 'https://staging.example', completedAt: '2026-12-16T11:00:00Z', evaluated: 580, decisions: 584, justified: 52, rulesVersion: null }
+  const rec = (status: string, m: object | string) => ({ id: 1, status, message: typeof m === 'string' ? m : JSON.stringify(m) })
+  assert.equal(checkReassessment(rec('ok', ok), ctx), null)
+  assert.match(checkReassessment(undefined, ctx)!, /aucun/)
+  assert.match(checkReassessment(rec('skipped', { phase: 'started', runId: 'r2' }), ctx)!, /en cours ou interrompu/)
+  assert.match(checkReassessment(rec('error', { ...ok, phase: 'failed', error: 'x' }), ctx)!, /échec/)
+  assert.match(checkReassessment(rec('ok', '{pas du json'), ctx)!, /illisible/)
+  assert.match(checkReassessment(rec('ok', { ...ok, decisions: undefined }), ctx)!, /incomplet/)
+  assert.match(checkReassessment(rec('ok', { ...ok, site: 'https://hookeddigitalagency.com' }), ctx)!, /autre environnement/)
+  assert.match(checkReassessment(rec('ok', { ...ok, rulesVersion: 7 }), ctx)!, /autres règles/)
+  assert.match(checkReassessment(rec('ok', { ...ok, completedAt: '2026-12-14T11:00:00Z' }), ctx)!, /ancien/)
 })

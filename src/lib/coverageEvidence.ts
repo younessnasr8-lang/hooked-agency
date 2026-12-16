@@ -48,7 +48,7 @@ export async function coverageEvidence(payload: Payload, cov: Coverage, rules: C
     const terms = new Set<string>([...(kw.get(`${sid}:${cid}`) ?? []).map((k) => norm(cid, k.keyword)), ...(['fr', 'en', 'ar'] as Loc[]).map((l) => p.seo?.[l]?.primaryKeyword).filter(Boolean).map((k) => norm(cid, k as string))].filter(Boolean))
     pagesByCity.set(cid, [...(pagesByCity.get(cid) ?? []), { serviceId: sid, url: `/fr/${p.slug?.fr}`, terms }])
   }
-  // Search Console : requêtes où plusieurs de nos URL apparaissent
+  // Search Console : requêtes où plusieurs de nos URL apparaissent (signal à examiner, jamais une preuve automatique)
   const gscPairs = rows<{ query: string; pages: string[] }>(gscRes)
 
   const out = new Map<string, Evidence>()
@@ -58,7 +58,7 @@ export async function coverageEvidence(payload: Payload, cov: Coverage, rules: C
       const ks = kw.get(`${s.id}:${city.id}`) ?? []
       const mine = new Set(ks.map((k) => norm(city.id, k.keyword)).filter(Boolean))
       const fit = [...(svcSectors.get(s.id) ?? [])].filter((x) => citySectors.get(city.id)?.has(x)).length
-      const verified: string[] = []
+      const signals: string[] = []
       const suspected: string[] = []
       const group = INTENT_GROUPS.find((g) => g.includes(s.slug))
       for (const p of pagesByCity.get(city.id) ?? []) {
@@ -70,7 +70,7 @@ export async function coverageEvidence(payload: Payload, cov: Coverage, rules: C
         if (common.length && ratio >= rules.overlapMin) suspected.push(`mots-clés communs avec ${p.url} : ${common.slice(0, 3).join(', ')}`)
         for (const g of gscPairs) if (g.pages.some((u) => u.endsWith(p.url))) {
           const ownCell = r.cells[city.id]
-          if (ownCell.slug && g.pages.some((u) => u.endsWith(`/fr/${ownCell.slug}`))) verified.push(`Search Console : « ${g.query} » affiche ${p.url} et /fr/${ownCell.slug}`)
+          if (ownCell.slug && g.pages.some((u) => u.endsWith(`/fr/${ownCell.slug}`))) signals.push(`« ${g.query} » affiche ${p.url} et /fr/${ownCell.slug} (à examiner : recouvrement normal ou concurrence nuisible)`)
         }
       }
       out.set(`${s.id}:${city.id}`, {
@@ -80,7 +80,7 @@ export async function coverageEvidence(payload: Payload, cov: Coverage, rules: C
         measuredLow: ks.filter((k) => k.volume_range === '0 – 10' || (k.volume !== null && k.volume < 10 && !(k.volume_range && MEASURED.has(k.volume_range)))).length,
         nationalKeywords: r.national.keywords,
         sectorFit: fit,
-        cannibal: { verified, suspected },
+        cannibal: { signals, suspected },
         keywordList: ks.map((k) => k.keyword),
         gscRows,
       })

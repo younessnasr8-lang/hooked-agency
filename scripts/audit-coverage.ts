@@ -11,7 +11,7 @@
 import 'dotenv/config'
 import { getPayload } from 'payload'
 import config from '../src/payload.config'
-import { compactCrawl, coverageAudit, coverageAuditCsv, DECISIONS, type CrawlSnapshot, type DecisionKey } from '../src/lib/coverageAudit'
+import { compactCrawl, coverageAudit, splitCrawl, coverageAuditCsv, DECISIONS, type CrawlSnapshot, type DecisionKey } from '../src/lib/coverageAudit'
 
 const arg = (k: string) => process.argv.includes(k)
 const site = process.env.NEXT_PUBLIC_SITE_URL ?? ''
@@ -23,20 +23,21 @@ let snap: CrawlSnapshot | undefined
 if (arg('--crawl')) {
   let raw = ''
   for await (const chunk of process.stdin) raw += chunk
-  snap = compactCrawl(JSON.parse(raw))
+  // le crawl appartient à l'environnement du script (NEXT_PUBLIC_SITE_URL) : un autre environnement ne s'en servira pas
+  snap = { ...compactCrawl(JSON.parse(raw)), site }
 }
 const payload = await getPayload({ config })
 if (snap && arg('--save')) {
-  await payload.create({
-    collection: 'integration-runs', overrideAccess: true,
-    data: { integration: 'site-crawl', status: 'ok', imported: Object.keys(snap.pages).length, costUsd: 0, message: JSON.stringify(snap) } as never,
-  })
-  console.error(`✔ crawl enregistré : ${Object.keys(snap.pages).length} pages (${snap.date})`)
+  // parties enregistrées de la dernière à la première : la partie 1 (la plus récente) n'existe qu'une fois toutes les autres écrites
+  const parts = splitCrawl(snap, `${Date.now()}-${process.pid}`)
+  for (const message of [...parts].reverse())
+    await payload.create({ collection: 'integration-runs', overrideAccess: true, data: { integration: 'site-crawl', status: 'ok', imported: Object.keys(JSON.parse(message).pages).length, costUsd: 0, message } as never })
+  console.error(`✔ crawl enregistré : ${Object.keys(snap.pages).length} pages en ${parts.length} partie(s) (${snap.date})`)
 }
 const a = await coverageAudit(payload, snap)
 
 if (arg('--csv')) {
-  process.stdout.write(coverageAuditCsv(a))
+  await new Promise<void>((r) => process.stdout.write(coverageAuditCsv(a) + '\n', () => r()))
   process.exit(0)
 }
 const MARK: Record<DecisionKey, string> = { optimized: '✅', improve: '🟠', create: '🆕', consolidate: '🔗', defer: '⏸', irrelevant: '—' }
@@ -55,7 +56,7 @@ if (arg('--md')) {
     const n = rs.find((r) => r.national)!
     lines.push(`| ${n.serviceTitle} | ${MARK[n.decision]} | ${a.cities.map((c) => { const r = rs.find((x) => x.city === c.slug)!; return `${MARK[r.decision]}${r.national ? '' : ` ${r.score}`}` }).join(' | ')} |`)
   }
-  console.log(lines.join('\n'))
+  await new Promise<void>((r) => process.stdout.write(lines.join('\n') + '\n', () => r()))
   process.exit(0)
 }
 console.log(`combinaisons : ${a.totals.combinations} (${a.totals.local} locales + ${a.totals.national} nationales) · crawl : ${a.crawl ? `${a.crawl.pages} pages, ${a.crawl.date}` : 'aucun'}`)

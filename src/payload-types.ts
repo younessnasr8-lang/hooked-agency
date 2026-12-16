@@ -2376,6 +2376,13 @@ export interface CoverageDecision {
    * Calculé : service × ville.
    */
   label?: string | null;
+  /**
+   * Une modification humaine rend la décision manuelle et verrouillée.
+   */
+  ownership: 'automatic' | 'manual';
+  locked?: boolean | null;
+  decidedBy?: (number | null) | User;
+  decidedAt?: string | null;
   service: number | Service;
   /**
    * Vide = couverture nationale (page service).
@@ -2383,7 +2390,7 @@ export interface CoverageDecision {
   city?: (number | null) | City;
   decision: 'in-progress' | 'consolidated' | 'deferred';
   /**
-   * Données réelles uniquement : demande mesurée ou non, contenu local disponible ou non, doublon évité.
+   * Données réelles uniquement : demande mesurée ou non, contenu local disponible ou non, doublon évité. Une décision saisie ici est manuelle : les scripts de réexamen ne la modifient jamais.
    */
   reason: string;
   consolidatedInto?:
@@ -4868,6 +4875,10 @@ export interface SeoOpportunitiesSelect<T extends boolean = true> {
  */
 export interface CoverageDecisionsSelect<T extends boolean = true> {
   label?: T;
+  ownership?: T;
+  locked?: T;
+  decidedBy?: T;
+  decidedAt?: T;
   service?: T;
   city?: T;
   decision?: T;

@@ -30,6 +30,7 @@ import * as migration_20261213_204629_marketing_tracking from './20261213_204629
 import * as migration_20261213_210900_tracking_script_languages from './20261213_210900_tracking_script_languages';
 import * as migration_20261215_091721_ui_texts_cases from './20261215_091721_ui_texts_cases';
 import * as migration_20261215_105753_coverage_decisions from './20261215_105753_coverage_decisions';
+import * as migration_20261216_003039_coverage_ownership from './20261216_003039_coverage_ownership';
 
 export const migrations = [
   {
@@ -190,6 +191,11 @@ export const migrations = [
   {
     up: migration_20261215_105753_coverage_decisions.up,
     down: migration_20261215_105753_coverage_decisions.down,
-    name: '20261215_105753_coverage_decisions'
+    name: '20261215_105753_coverage_decisions',
+  },
+  {
+    up: migration_20261216_003039_coverage_ownership.up,
+    down: migration_20261216_003039_coverage_ownership.down,
+    name: '20261216_003039_coverage_ownership'
   },
 ];

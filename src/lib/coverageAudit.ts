@@ -25,7 +25,8 @@ const FRESH_DAYS = 7
 /** Page crawlée (format compact) : statut, indexable, canonical conforme, hreflang réciproques, sitemap, liens entrants
  * contextuels, liens entrants (tous), liens sortants contextuels, formulaire, WhatsApp, H1, profondeur. */
 export type CrawlPage = [number, 0 | 1, 0 | 1, number, 0 | 1, number, number, number, 0 | 1, 0 | 1, number, number | null]
-export type CrawlSnapshot = { date: string; base: string; pages: Record<string, CrawlPage> }
+/** site : environnement (NEXT_PUBLIC_SITE_URL) sur lequel le crawl a été fait et enregistré. */
+export type CrawlSnapshot = { date: string; base: string; site?: string; pages: Record<string, CrawlPage> }
 
 export const DECISIONS = {
   optimized: 'Publiée et optimisée',
@@ -56,7 +57,7 @@ export type AuditRow = {
   seoOpportunity: string
   competition: string
   sectorFit: number
-  cannibalVerified: string[]
+  cannibalSignals: string[]
   cannibalSuspected: string[]
   quality: string[]
   similarity: number | null
@@ -92,14 +93,43 @@ const jaccard = (a: Set<string>, b: Set<string>) => {
   return n / (a.size + b.size - n)
 }
 
-export async function latestCrawl(payload: Payload): Promise<CrawlSnapshot | null> {
-  const r = await payload.find({ collection: 'integration-runs', where: { integration: { equals: 'site-crawl' } }, sort: '-createdAt', limit: 1, overrideAccess: true, depth: 0 })
-  const msg = (r.docs[0] as { message?: string } | undefined)?.message
-  try {
-    return msg ? (JSON.parse(msg) as CrawlSnapshot) : null
-  } catch {
-    return null
+/** Un crawl est enregistré en parties (limite de 40 000 caractères par entrée du journal) : { crawlId, part, parts, date,
+ * base, site, pages }. Le dernier crawl n'est utilisé que si toutes ses parties sont présentes et qu'il appartient à cet
+ * environnement ; sinon les pages restent « non vérifiées ». */
+export const CRAWL_PART_CHARS = 35000
+export function splitCrawl(snap: CrawlSnapshot, crawlId: string): string[] {
+  const parts: Record<string, CrawlPage>[] = [{}]
+  let size = 0
+  for (const [k, v] of Object.entries(snap.pages)) {
+    const n = JSON.stringify([k, v]).length + 1
+    if (size + n > CRAWL_PART_CHARS - 500 && Object.keys(parts[parts.length - 1]).length) {
+      parts.push({})
+      size = 0
+    }
+    parts[parts.length - 1][k] = v
+    size += n
   }
+  return parts.map((pages, i) => JSON.stringify({ crawlId, part: i + 1, parts: parts.length, date: snap.date, base: snap.base, site: snap.site, pages }))
+}
+export async function latestCrawl(payload: Payload): Promise<CrawlSnapshot | null> {
+  const r = await payload.find({ collection: 'integration-runs', where: { integration: { equals: 'site-crawl' } }, sort: '-createdAt', limit: 60, overrideAccess: true, depth: 0 })
+  type Part = CrawlSnapshot & { crawlId?: string; part?: number; parts?: number }
+  const parsed: Part[] = []
+  for (const d of r.docs as { message?: string }[]) {
+    try {
+      parsed.push(JSON.parse(d.message ?? '') as Part)
+    } catch {
+      /* entrée illisible : ignorée */
+    }
+  }
+  const head = parsed[0]
+  if (!head?.crawlId || !head.parts) return null
+  const mine = parsed.filter((p) => p.crawlId === head.crawlId)
+  const got = new Set(mine.map((p) => p.part))
+  for (let i = 1; i <= head.parts; i++) if (!got.has(i)) return null // crawl incomplet : jamais utilisé
+  // preuve d'un autre environnement (ou sans environnement déclaré) : ignorée, la page reste « non vérifiée »
+  if (!head.site || head.site !== (process.env.NEXT_PUBLIC_SITE_URL ?? '')) return null
+  return { date: head.date, base: head.base, site: head.site, pages: Object.assign({}, ...mine.map((p) => p.pages)) }
 }
 
 const AUTO = AUTO_REASON
@@ -111,8 +141,8 @@ export async function coverageAudit(payload: Payload, crawlOverride?: CrawlSnaps
   const { evidence, gscRows } = await coverageEvidence(payload, cov, rules)
   const all = { overrideAccess: true, depth: 0, pagination: false, limit: 100000, locale: 'all' as never } as const
   const [svcRes, localRes, kwRes, geoRes, gscRes, decRes] = await Promise.all([
-    payload.find({ collection: 'services', ...all, draft: true, select: { slug: true, directAnswer: true, faqs: true } as never }),
-    payload.find({ collection: 'local-services', ...all, draft: true, select: { service: true, city: true, slug: true, _status: true, qualityChecked: true, review: true, localContent: true, directAnswer: true, faqs: true } as never }),
+    payload.find({ collection: 'services', ...all, draft: true, select: { slug: true, directAnswer: true, faqs: true, updatedAt: true } as never }),
+    payload.find({ collection: 'local-services', ...all, draft: true, select: { service: true, city: true, slug: true, _status: true, qualityChecked: true, review: true, localContent: true, directAnswer: true, faqs: true, updatedAt: true } as never }),
     payload.db.drizzle.execute(sql`
       select distinct on (service_id, coalesce(city_id, 0)) service_id, coalesce(city_id, 0) as city_id, keyword, volume, volume_range
       from keywords where service_id is not null
@@ -125,13 +155,13 @@ export async function coverageAudit(payload: Payload, crawlOverride?: CrawlSnaps
     payload.find({ collection: 'coverage-decisions', overrideAccess: true, depth: 0, pagination: false, limit: 100000, locale: 'fr', select: { service: true, city: true, reason: true } as never }),
   ])
   const rows = <T,>(r: unknown) => ((r as { rows?: T[] }).rows ?? (r as T[])) as T[]
-  type SDoc = { id: number; slug: L3; directAnswer?: L3; faqs?: Record<Loc, unknown[]> }
+  type SDoc = { id: number; updatedAt?: string; slug: L3; directAnswer?: L3; faqs?: Record<Loc, unknown[]> }
   const svcDoc = new Map((svcRes.docs as unknown as SDoc[]).map((s) => [s.id, s]))
   const mainKw = new Map(rows<{ service_id: number; city_id: number; keyword: string; volume: number | null; volume_range: string | null }>(kwRes).map((k) => [`${k.service_id}:${k.city_id}`, k]))
   const geo = new Map(rows<{ service_id: number; city_id: number; prompts: number; observations: number; mentions: number }>(geoRes).map((g) => [`${g.service_id}:${g.city_id}`, g]))
   const gsc = new Map(rows<{ page: string; clicks: number; impressions: number; position: number }>(gscRes).map((g) => [g.page.replace(/^https?:\/\/[^/]+/, '').replace(/\/$/, ''), g]))
   const manual = new Set((decRes.docs as unknown as { service: unknown; city: unknown; reason: string }[]).filter((d) => !AUTO.test(d.reason ?? '')).map((d) => `${relId(d.service)}:${relId(d.city) ?? 0}`))
-  type LS = { id: number; service?: unknown; city?: unknown; slug: L3; _status?: string; qualityChecked?: boolean; review?: L3; localContent?: L3; directAnswer?: L3; faqs?: Record<Loc, unknown[]> }
+  type LS = { id: number; updatedAt?: string; service?: unknown; city?: unknown; slug: L3; _status?: string; qualityChecked?: boolean; review?: L3; localContent?: L3; directAnswer?: L3; faqs?: Record<Loc, unknown[]> }
   const localDocs = localRes.docs as unknown as LS[]
   const locals = localDocs.filter((l) => l._status === 'published')
   const drafts = new Set(localDocs.filter((l) => l._status !== 'published').map((l) => `${relId(l.service)}:${relId(l.city)}`))
@@ -149,14 +179,17 @@ export async function coverageAudit(payload: Payload, crawlOverride?: CrawlSnaps
   }
   const aiVis = (g?: { prompts: number; observations: number; mentions: number }) =>
     !g?.observations ? 'non mesurée (aucun relevé dans les moteurs IA)' : `${g.mentions} mention(s) sur ${g.observations} relevé(s)`
-  const checkUrls = (urls: Record<Loc, string | null>) => {
+  const checkUrls = (urls: Record<Loc, string | null>, updatedAt?: string) => {
     const out: string[] = []
     const ctas = new Set<string>()
     let inbound: number | null = null
     let outbound: number | null = null
     let depth: number | null = null
     let checked = 0
-    if (!crawl) return { indexing: ['non vérifiée (aucun crawl)'], cta: 'non vérifié', inbound, outbound, depth, checked }
+    if (!crawl) return { indexing: ['non vérifiée (aucun crawl de cet environnement)'], cta: 'non vérifié', inbound, outbound, depth, checked }
+    // version de la page : modifiée dans le CMS après le crawl → la preuve ne vaut plus pour la version actuelle
+    if (updatedAt && new Date(updatedAt).getTime() > new Date(crawl.date).getTime())
+      return { indexing: [`modifiée le ${updatedAt.slice(0, 16).replace('T', ' ')}, après le crawl : à revérifier`], cta: 'non vérifié', inbound, outbound, depth, checked }
     for (const l of LOCS) {
       const u = urls[l]
       if (!u) {
@@ -207,7 +240,7 @@ export async function coverageAudit(payload: Payload, crawlOverride?: CrawlSnaps
     {
       const k = mainKw.get(`${s.id}:0`)
       const g = geo.get(`${s.id}:0`)
-      const c = checkUrls(svcUrls)
+      const c = checkUrls(svcUrls, sDoc?.updatedAt)
       const published = s.status === 'published'
       const gr = geoReady(sDoc?.directAnswer, sDoc?.faqs, g?.prompts)
       const issues = [...c.indexing, ...(gr.startsWith('incomplète') ? [`GEO ${gr}`] : [])]
@@ -220,7 +253,7 @@ export async function coverageAudit(payload: Payload, crawlOverride?: CrawlSnaps
         kwSecondary: Math.max(0, r.national.keywords - 1), keywords: r.national.keywords, measured: 0, demand: 'nationale',
         commercialPotential: strong ? 'élevé (estimation : service à fort potentiel de leads)' : 'moyen (estimation)',
         seoPerformance: seoPerf(svcUrls), seoOpportunity: `${r.national.keywords} mot(s)-clé(s) nationaux au registre`,
-        competition: 'non mesurée (aucune donnée de concurrence par requête)', sectorFit: 0, cannibalVerified: [], cannibalSuspected: [],
+        competition: 'non mesurée (aucune donnée de concurrence par requête)', sectorFit: 0, cannibalSignals: [], cannibalSuspected: [],
         quality: [], similarity: null, inbound: c.inbound, outbound: c.outbound, depth: c.depth,
         aiVisibility: aiVis(g), geoReadiness: gr, cta: c.cta, verification: published ? verification : '—', indexing: c.indexing,
         score: null, max: null, confidence: '—', readiness: published ? 'publiée' : 'brouillon',
@@ -251,7 +284,7 @@ export async function coverageAudit(payload: Payload, crawlOverride?: CrawlSnaps
         similarity = Math.round(Math.max(0, ...locals.filter((x) => x.id !== page.id).map((x) => jaccard(mine, sh.get(x.id)!))) * 100) / 100
         if (similarity >= 0.35) quality.push(`contenu local FR proche d’une autre page (similarité ${similarity})`)
       }
-      const c = page ? checkUrls(urls) : { indexing: [] as string[], cta: '—', inbound: null, outbound: null, depth: null, checked: 0 }
+      const c = page ? checkUrls(urls, page.updatedAt) : { indexing: [] as string[], cta: '—', inbound: null, outbound: null, depth: null, checked: 0 }
       const gr = page ? geoReady(page.directAnswer, page.faqs, g?.prompts) : g?.prompts ? `${g.prompts} prompt(s) suivis, page absente` : 'aucun prompt suivi'
       const priority: AuditRow['priority'] = strong && (e.demand === 'mesurée' || page) ? 'P1' : strong || e.demand === 'mesurée' ? 'P2' : 'P3'
       const seoPotential: AuditRow['seoPotential'] = e.demand === 'mesurée' ? 'élevé' : e.demand === 'non mesurée' && e.score >= rules.threshold - 1 ? 'moyen' : 'faible'
@@ -259,7 +292,7 @@ export async function coverageAudit(payload: Payload, crawlOverride?: CrawlSnaps
       let decision: DecisionKey
       let justification: string
       if (page) {
-        const issues = [...c.indexing, ...quality, ...(ev.cannibal.verified.length ? [`cannibalisation vérifiée : ${ev.cannibal.verified.join(' ; ')}`] : []), ...(cell.cannibal ? ['plusieurs pages pour la même combinaison'] : []), ...(gr.startsWith('incomplète') ? [`GEO ${gr}`] : [])]
+        const issues = [...c.indexing, ...quality, ...(ev.cannibal.signals.length ? [`signal Search Console à examiner : ${ev.cannibal.signals.join(' ; ')}`] : []), ...(cell.cannibal ? ['plusieurs pages pour la même combinaison'] : []), ...(gr.startsWith('incomplète') ? [`GEO ${gr}`] : [])]
         const verified = fresh && c.checked === 3
         decision = issues.length || !verified ? 'improve' : 'optimized'
         justification = decision === 'optimized'
@@ -277,9 +310,12 @@ export async function coverageAudit(payload: Payload, crawlOverride?: CrawlSnaps
       } else if (!strong && ev.sectorFit === 0 && e.demand !== 'mesurée' && REMOTE.has(s.slug) && ev.keywords === 0) {
         decision = 'irrelevant'
         justification = `Aucune base démontrée : ni demande ni mot-clé local au registre, aucun secteur du service prioritaire dans la ville, prestation à distance identique partout (${e.basis}). La page nationale et le hub de la ville couvrent l’intention ; réexamen si une donnée apparaît.`
-      } else if (ev.cannibal.suspected.length || ev.cannibal.verified.length) {
+      } else if (e.strategicReview) {
+        decision = 'defer'
+        justification = `Revue commerciale requise : service stratégique à ${rules.threshold - e.score} point(s) du seuil ; aucune exclusion automatique (${e.basis}). Décision humaine à saisir dans Hooked OS.`
+      } else if (ev.cannibal.suspected.length) {
         decision = 'consolidate'
-        justification = `Intention déjà couverte : ${[...ev.cannibal.verified, ...ev.cannibal.suspected].join(' ; ')} (${e.basis}).`
+        justification = `Recouvrement suspecté avec une page publiée de la ville, à confirmer par une revue : ${ev.cannibal.suspected.join(' ; ')} (${e.basis}).`
       } else if (cell.decision?.kind === 'consolidated') {
         decision = 'consolidate'
         justification = `Couverte par ${cell.decision.into ?? 'la page nationale'} (${e.basis}).`
@@ -296,11 +332,11 @@ export async function coverageAudit(payload: Payload, crawlOverride?: CrawlSnaps
         seoPerformance: page ? seoPerf(urls) : 'sans objet (aucune page)',
         seoOpportunity: ev.keywords ? `${ev.keywords} mot(s)-clé(s) locaux (${ev.measured} avec volume mesuré, ${ev.measuredLow} très faibles)` : 'non évaluable : aucun mot-clé local au registre',
         competition: 'non mesurée (aucune donnée de concurrence locale par ville)', sectorFit: ev.sectorFit,
-        cannibalVerified: ev.cannibal.verified, cannibalSuspected: ev.cannibal.suspected,
+        cannibalSignals: ev.cannibal.signals, cannibalSuspected: ev.cannibal.suspected,
         quality, similarity, inbound: c.inbound, outbound: c.outbound, depth: c.depth,
         aiVisibility: aiVis(g), geoReadiness: gr, cta: c.cta, verification: page ? verification : '—', indexing: c.indexing,
         score: e.score, max: e.max, confidence: e.confidence,
-        readiness: page ? 'publiée' : drafts.has(key) ? 'brouillon rédigé, en attente du contrôle' : e.measurementNeeded && !isManual ? 'mesure de la demande requise' : decision === 'create' ? 'contenu à rédiger' : '—',
+        readiness: page ? 'publiée' : drafts.has(key) ? 'brouillon rédigé, en attente du contrôle' : e.measurementNeeded && !isManual ? 'mesure de la demande requise' : e.strategicReview && !isManual ? 'revue commerciale requise' : decision === 'create' ? 'contenu à rédiger' : '—',
         priority, seoPotential, decision, manual: isManual, justification,
       })
     }
@@ -318,6 +354,7 @@ export async function coverageAudit(payload: Payload, crawlOverride?: CrawlSnaps
       national: out.filter((x) => x.national).length,
       ...Object.fromEntries((Object.keys(DECISIONS) as DecisionKey[]).map((k) => [k, count(k)])),
       toMeasure: out.filter((x) => x.readiness === 'mesure de la demande requise').length,
+      strategicReview: out.filter((x) => x.readiness === 'revue commerciale requise').length,
     } as Record<string, number>,
   }
 }
@@ -344,10 +381,10 @@ export function compactCrawl(raw: { summary: { base: string; date: string }; gra
 
 /** Export CSV de l'audit (une ligne par combinaison). */
 export function coverageAuditCsv(a: CoverageAuditResult) {
-  const head = ['service', 'ville', 'statut', 'url_fr', 'url_en', 'url_ar', 'mot_cle_principal', 'volume_principal', 'mots_cles_secondaires', 'demande', 'mots_cles_mesures', 'potentiel_commercial_estime', 'performance_seo_reelle', 'opportunite_seo', 'concurrence', 'secteurs_communs', 'cannibalisation_verifiee', 'cannibalisation_suspectee', 'qualite_contenu', 'similarite_max', 'liens_entrants_contextuels', 'liens_sortants_contextuels', 'profondeur', 'visibilite_ia_reelle', 'preparation_geo', 'cta', 'verification', 'indexation', 'score', 'score_max', 'confiance', 'preparation_publication', 'priorite', 'potentiel_seo', 'decision', 'saisie', 'justification']
+  const head = ['service', 'ville', 'statut', 'url_fr', 'url_en', 'url_ar', 'mot_cle_principal', 'volume_principal', 'mots_cles_secondaires', 'demande', 'mots_cles_mesures', 'potentiel_commercial_estime', 'performance_seo_reelle', 'opportunite_seo', 'concurrence', 'secteurs_communs', 'signaux_search_console', 'recouvrement_suspecte', 'qualite_contenu', 'similarite_max', 'liens_entrants_contextuels', 'liens_sortants_contextuels', 'profondeur', 'visibilite_ia_reelle', 'preparation_geo', 'cta', 'verification', 'indexation', 'score', 'score_max', 'confiance', 'preparation_publication', 'priorite', 'potentiel_seo', 'decision', 'saisie', 'justification']
   const esc = (v: unknown) => `"${String(v ?? '').replace(/"/g, '""')}"`
   const lines = [head.join(',')]
   for (const r of a.rows)
-    lines.push([r.serviceTitle, r.cityName, r.status, r.urls.fr, r.urls.en, r.urls.ar, r.kwMain, r.kwMainVolume, r.kwSecondary, r.demand, r.measured, r.commercialPotential, r.seoPerformance, r.seoOpportunity, r.competition, r.sectorFit, r.cannibalVerified.join(' ; '), r.cannibalSuspected.join(' ; '), r.quality.join(' ; '), r.similarity, r.inbound, r.outbound, r.depth, r.aiVisibility, r.geoReadiness, r.cta, r.verification, r.indexing.join(' ; '), r.score, r.max, r.confidence, r.readiness, r.priority, r.seoPotential, DECISIONS[r.decision], r.manual ? 'manuelle' : 'automatique', r.justification].map(esc).join(','))
+    lines.push([r.serviceTitle, r.cityName, r.status, r.urls.fr, r.urls.en, r.urls.ar, r.kwMain, r.kwMainVolume, r.kwSecondary, r.demand, r.measured, r.commercialPotential, r.seoPerformance, r.seoOpportunity, r.competition, r.sectorFit, r.cannibalSignals.join(' ; '), r.cannibalSuspected.join(' ; '), r.quality.join(' ; '), r.similarity, r.inbound, r.outbound, r.depth, r.aiVisibility, r.geoReadiness, r.cta, r.verification, r.indexing.join(' ; '), r.score, r.max, r.confidence, r.readiness, r.priority, r.seoPotential, DECISIONS[r.decision], r.manual ? 'manuelle' : 'automatique', r.justification].map(esc).join(','))
   return '﻿' + lines.join('\n')
 }

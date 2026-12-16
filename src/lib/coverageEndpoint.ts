@@ -45,7 +45,7 @@ export const coverageRulesEndpoint: Endpoint = {
     const reason = String(form.get('reason') ?? '').trim()
     if (reason.length < 10) return back('motif obligatoire (10 caractères au moins)')
     const weights = Object.fromEntries(Object.entries(DEFAULT_RULES.weights).map(([k, d]) => [k, num(`w.${k}`, d)])) as CoverageRules['weights']
-    const rules: CoverageRules = { weights, threshold: num('threshold', DEFAULT_RULES.threshold), nationalDemandMin: num('nationalDemandMin', DEFAULT_RULES.nationalDemandMin), overlapMin: num('overlapMin', DEFAULT_RULES.overlapMin) }
+    const rules: CoverageRules = { weights, threshold: num('threshold', DEFAULT_RULES.threshold), nationalDemandMin: num('nationalDemandMin', DEFAULT_RULES.nationalDemandMin), overlapMin: num('overlapMin', DEFAULT_RULES.overlapMin), strategicReviewMargin: num('strategicReviewMargin', DEFAULT_RULES.strategicReviewMargin) }
     const errors = validateRules(rules)
     if (errors.length) return back(errors.join(' ; '))
     await req.payload.create({ collection: 'integration-runs', overrideAccess: true, data: { integration: 'coverage-rules', status: 'ok', imported: 0, costUsd: 0, message: JSON.stringify({ ...rules, reason }) } as never })
