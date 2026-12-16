@@ -139,3 +139,11 @@ export const TRACKS: Track[] = [
 
 /** En dessous de ce nombre de guides publiés, la page reste en noindex (contenu trop mince). */
 export const ACADEMY_MIN_GUIDES = 3
+
+/**
+ * Page de présentation de Hooked Academy (mission, approche, domaines, ressources existantes, feuille de route) :
+ * un contenu propre et substantiel, indexable même avant la publication des guides. Les guides et la feuille de
+ * route restent distingués : aucune formation, certification ou inscription n'est présentée comme disponible.
+ */
+export const ACADEMY_PRESENTATION = true
+export const academyIndexable = (publishedGuides: number) => ACADEMY_PRESENTATION || publishedGuides >= ACADEMY_MIN_GUIDES

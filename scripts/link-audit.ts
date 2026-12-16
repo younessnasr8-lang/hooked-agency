@@ -13,6 +13,7 @@ import config from '../src/payload.config'
 import { locales, type Locale } from '../src/i18n/config'
 import { PRICING_SECTION } from '../src/content/pricing'
 import { TOOLS, toolPath } from '../src/lib/tools/registry'
+import { CHAINS } from '../src/lib/serviceChains'
 
 type Out = { to: string; kind: 'contextual' | 'template'; anchor: string }
 type CPage = { status: number; robots?: string; out?: Out[]; contextual?: { to: string }[]; inText?: { to: string; anchor: string }[] }
@@ -26,14 +27,6 @@ const sl = (v: unknown): Slugs => (v && typeof v === 'object' ? (v as Slugs) : {
 const id = (v: unknown): number | undefined => (typeof v === 'number' ? v : (v as { id?: number } | null)?.id)
 const ids = (v: unknown): number[] => (Array.isArray(v) ? v.map(id).filter((x): x is number => !!x) : [])
 
-const CHAINS: [string, string[]][] = [
-  ['Acquisition payante', ['agence-google-ads', 'creation-landing-page', 'optimisation-conversions-cro', 'data-analytics-tracking', 'integration-crm']],
-  ['SEO et GEO', ['agence-seo', 'agence-geo', 'audit-seo', 'seo-technique', 'netlinking-backlinks']],
-  ['Social', ['gestion-reseaux-sociaux', 'community-management', 'agence-meta-ads', 'production-video-ugc', 'marketing-influence']],
-  ['Web', ['agence-web', 'creation-site-web', 'agence-wordpress', 'agence-seo', 'maintenance-site-web']],
-  ['IA conversationnelle', ['creation-chatbot-ia', 'agence-whatsapp-marketing', 'integration-crm', 'automatisation-n8n', 'agence-agents-ia']],
-  ['Marque', ['branding-identite-visuelle', 'creation-logo', 'creation-charte-graphique', 'design-graphique']],
-]
 
 async function readStdin() {
   const chunks: Buffer[] = []

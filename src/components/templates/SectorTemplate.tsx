@@ -13,6 +13,26 @@ import { Hero } from '../sections/Hero'
 import { RelatedLinks } from '../sections/RelatedLinks'
 import { Breadcrumbs, FAQ, MethodSteps, ServiceCards } from '../sections/Sections'
 import { Button } from '../ui/Button'
+import Link from 'next/link'
+
+/** Villes accompagnées depuis Casablanca : liens vers les hubs, sans prétendre à un bureau local. */
+const SECTOR_CITIES: Record<Locale, { title: string; lead: (s: string) => string; link: (c: string) => string }> = {
+  fr: {
+    title: 'Accompagnement dans tout le Maroc',
+    lead: (s) => `Basée à Casablanca, Hooked Agency accompagne les acteurs du secteur ${s} dans tout le Maroc.`,
+    link: (c) => `Marketing digital à ${c}`,
+  },
+  en: {
+    title: 'Support across Morocco',
+    lead: (s) => `Based in Casablanca, Hooked Agency supports ${s} businesses across Morocco.`,
+    link: (c) => `Digital marketing in ${c}`,
+  },
+  ar: {
+    title: 'مواكبة في جميع أنحاء المغرب',
+    lead: (s) => `انطلاقا من الدار البيضاء، تواكب Hooked Agency الفاعلين في قطاع ${s} في جميع أنحاء المغرب.`,
+    link: (c) => `التسويق الرقمي في ${c}`,
+  },
+}
 
 /** Page secteur : enjeux, approche, services recommandés, FAQ, maillage automatique, devis. */
 export async function SectorTemplate({ locale, sector }: { locale: Locale; sector: Sector }) {
@@ -94,6 +114,26 @@ export async function SectorTemplate({ locale, sector }: { locale: Locale; secto
               <ServiceCards locale={locale} services={services} />
             </div>
           </div>
+        </section>
+      )}
+      {cities.length > 0 && (
+        <section className="container-x py-12" aria-labelledby="sector-cities">
+          <h2 id="sector-cities" className="text-2xl font-bold text-ink">
+            {SECTOR_CITIES[locale].title}
+          </h2>
+          <p className="mt-2 max-w-3xl text-muted">{SECTOR_CITIES[locale].lead(sector.name)}</p>
+          <ul className="mt-5 flex flex-wrap gap-2">
+            {cities.map((c) => (
+              <li key={c.id}>
+                <Link
+                  href={pagePath(locale, c.slug)}
+                  className="inline-block rounded-full border border-line bg-white px-4 py-2 text-sm text-ink transition hover:border-violet hover:text-violet"
+                >
+                  {SECTOR_CITIES[locale].link(c.name)}
+                </Link>
+              </li>
+            ))}
+          </ul>
         </section>
       )}
       <MethodSteps locale={locale} />

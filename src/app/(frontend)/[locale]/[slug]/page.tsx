@@ -29,7 +29,7 @@ import {
   ObservatoryTemplate,
   publishedGuideCount,
 } from '@/components/templates/HubTemplates'
-import { ACADEMY_MIN_GUIDES } from '@/lib/academy'
+import { academyIndexable } from '@/lib/academy'
 import { OBSERVATORY_PUBLIC, observatoryVisible } from '@/lib/observatory'
 
 export const revalidate = 300
@@ -89,17 +89,17 @@ const SYSTEM_META: Record<SystemPageKey, Record<Locale, { title: string; descrip
     fr: {
       title: 'Hooked Academy : apprendre le marketing digital',
       description:
-        'Parcours gratuits SEO, GEO, Google Ads, Meta Ads, réseaux sociaux et e-commerce : guides pratiques et outils pour le marché marocain.',
+        'Apprendre le marketing digital au Maroc avec Hooked Agency : outils gratuits, guides et futurs parcours en SEO, GEO, publicité, réseaux sociaux et IA.',
     },
     en: {
       title: 'Hooked Academy: learn digital marketing in Morocco',
       description:
-        'Free SEO, GEO, Google Ads, Meta Ads, social media and e-commerce tracks: practical guides and tools for the Moroccan market.',
+        'Learn digital marketing in Morocco with Hooked Agency: free tools, guides and upcoming paths in SEO, GEO, advertising, social media and AI.',
     },
     ar: {
       title: 'Hooked Academy: تعلّم التسويق الرقمي في المغرب',
       description:
-        'مسارات مجانية في SEO وGEO وإعلانات Google وMeta ووسائل التواصل والتجارة الإلكترونية: أدلة عملية وأدوات للسوق المغربي.',
+        'تعلّم التسويق الرقمي في المغرب مع Hooked Agency: أدوات مجانية وأدلة ومسارات قادمة في SEO وGEO والإعلان ووسائل التواصل والذكاء الاصطناعي.',
     },
   },
   observatory: {
@@ -198,7 +198,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
     if (sys === 'observatory' && !observatoryVisible()) return {}
     // Academy : noindex tant que trop peu de guides publiés ; Observatory : noindex avant validation
     const noindex =
-      (sys === 'academy' && (await publishedGuideCount(locale)) < ACADEMY_MIN_GUIDES) ||
+      (sys === 'academy' && !academyIndexable(await publishedGuideCount(locale))) ||
       (sys === 'observatory' && !OBSERVATORY_PUBLIC) ||
       (sys === 'caseStudies' && (await getCaseStudyList(locale)).length === 0)
     return buildMetadata({

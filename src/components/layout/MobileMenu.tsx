@@ -3,10 +3,11 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useCallback, useEffect, useId, useRef, useState } from 'react'
-import { ChevronDown, Menu, MessageCircle, X } from 'lucide-react'
+import { BookOpen, ChevronDown, GraduationCap, LineChart, Menu, MessageCircle, Newspaper, Wrench, X } from 'lucide-react'
 import type { Locale } from '@/i18n/config'
 
-export type MenuLink = { href: string; label: string; newTab?: boolean }
+export type MenuLink = { href: string; label: string; newTab?: boolean; description?: string; icon?: 'blog' | 'guides' | 'academy' | 'tools' | 'observatory' }
+const LINK_ICON = { blog: Newspaper, guides: BookOpen, academy: GraduationCap, tools: Wrench, observatory: LineChart } as const
 export type MenuGroup = { key: string; label: string; links: MenuLink[]; footer?: MenuLink }
 export type MobileMenuData = {
   locale: Locale

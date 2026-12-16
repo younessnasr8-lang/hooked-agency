@@ -5,6 +5,7 @@ import { getPostsForService } from '@/lib/blog'
 import { RelatedLinks } from '../sections/RelatedLinks'
 import { TOOLS, toolPath } from '@/lib/tools/registry'
 import { getPricingIndex } from '@/lib/pricing'
+import { chainNeighbours } from '@/lib/serviceChains'
 import { pricingPath } from './PricingTemplate'
 import Link from 'next/link'
 import { ArrowRight, CheckCircle2, ExternalLink, MapPin, Quote } from 'lucide-react'
@@ -149,13 +150,25 @@ export async function ServiceTemplate({
     (
       service.relatedServices?.filter((s) => typeof s === 'object') as Service[] | undefined
     )?.filter((s) => s._status !== 'draft') ?? []
-  const relatedList = (
-    related.length
-      ? related
-      : allServices
-          .filter((s) => s.id !== service.id && sameCategory(s, service))
-          .slice(0, 3)
-  ).filter((s) => !policy.isDisabled('services', s.id))
+  // Maillage bidirectionnel : relations explicites, étapes voisines des chaînes commerciales, puis services qui
+  // citent celui-ci comme complémentaire (relation inverse). Plafonné pour rester sélectif.
+  const relId = (r: unknown) => (typeof r === 'object' && r ? (r as { id: number }).id : (r as number))
+  const frServices = await getServices('fr')
+  const frIdBySlug = new Map(frServices.map((x) => [x.slug, x.id]))
+  const svcById = new Map(allServices.map((x) => [x.id, x]))
+  const chained = chainNeighbours(frServices.find((x) => x.id === service.id)?.slug)
+    .map((sl) => svcById.get(frIdBySlug.get(sl) ?? -1))
+    .filter((x): x is Service => Boolean(x))
+  const reverse = allServices.filter(
+    (x) => x.id !== service.id && (x.relatedServices ?? []).some((r) => relId(r) === service.id),
+  )
+  const base = related.length
+    ? related
+    : allServices.filter((s) => s.id !== service.id && sameCategory(s, service)).slice(0, 3)
+  const relatedList = [...base, ...chained, ...reverse]
+    .filter((s, i, arr) => s.id !== service.id && s._status !== 'draft' && arr.findIndex((y) => y.id === s.id) === i)
+    .filter((s) => !policy.isDisabled('services', s.id))
+    .slice(0, Math.max(base.length, 9))
   const shownHrefs = [
     path,
     pagePath(locale, service.slug),
@@ -175,8 +188,13 @@ export async function ServiceTemplate({
     label: x.loc[locale].title,
   }))
   const extraLinks = [...(await policy.extra(shownHrefs)), ...toolLinks]
-  const serviceSectors =
-    (service.sectors?.filter((x) => typeof x === 'object') as Sector[] | undefined) ?? []
+  // Secteurs : relation explicite, puis secteurs (page active) qui recommandent ce service (relation inverse)
+  const serviceSectors = [
+    ...((service.sectors?.filter((x) => typeof x === 'object') as Sector[] | undefined) ?? []),
+    ...sectors.filter((x) => x.pageEnabled && (x.recommendedServices ?? []).some((r) => relId(r) === service.id)),
+  ]
+    .filter((x, i, arr) => arr.findIndex((y) => y.id === x.id) === i)
+    .slice(0, 8)
   const ownFaqs = local?.doc.faqs?.length ? local.doc.faqs : service.faqs
   const faqs = mergeFaqs(
     ownFaqs,

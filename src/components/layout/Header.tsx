@@ -1,6 +1,6 @@
 import type { ResourceVisibility } from '@/lib/resources'
 import Link from 'next/link'
-import { ChevronDown, Globe } from 'lucide-react'
+import { BookOpen, ChevronDown, Globe, GraduationCap, LineChart, Newspaper, Wrench, type LucideIcon } from 'lucide-react'
 import { localeMeta, locales, type Locale } from '@/i18n/config'
 import { getDictionary } from '@/i18n/dictionaries'
 import type { City, Sector, Service } from '@/payload-types'
@@ -63,6 +63,32 @@ type Props = {
   whatsapp?: string | null
 }
 
+/** Méga-menu Ressources : une rubrique n'apparaît que si son hub est publié et non vide (aucun lien vers une page vide). */
+const RES: Record<Locale, Record<'blog' | 'guides' | 'academy' | 'tools' | 'observatory', [string, string]>> = {
+  fr: {
+    blog: ['Articles et blog', 'Analyses, comparatifs et actualités du marketing au Maroc'],
+    guides: ['Guides pratiques', 'Méthodes pas à pas pour agir sur votre acquisition'],
+    academy: ['Hooked Academy', 'Learn. Build. Grow. Se former au marketing digital'],
+    tools: ['Outils gratuits', 'Calculateurs et générateurs, sans inscription'],
+    observatory: ['Études et Observatoire', 'Données du marché marocain, sources citées'],
+  },
+  en: {
+    blog: ['Articles & blog', 'Analysis, comparisons and marketing news in Morocco'],
+    guides: ['Practical guides', 'Step-by-step methods to improve your acquisition'],
+    academy: ['Hooked Academy', 'Learn. Build. Grow. Digital marketing education'],
+    tools: ['Free tools', 'Calculators and generators, no sign-up'],
+    observatory: ['Studies & Observatory', 'Moroccan market data with cited sources'],
+  },
+  ar: {
+    blog: ['المقالات والمدونة', 'تحليلات ومقارنات وأخبار التسويق في المغرب'],
+    guides: ['أدلة عملية', 'طرق خطوة بخطوة لتحسين اكتساب العملاء'],
+    academy: ['Hooked Academy', 'Learn. Build. Grow. تعلّم التسويق الرقمي'],
+    tools: ['أدوات مجانية', 'حاسبات ومولدات بدون تسجيل'],
+    observatory: ['الدراسات والمرصد', 'بيانات السوق المغربية مع ذكر المصادر'],
+  },
+}
+const RES_ICON: Record<keyof (typeof RES)['fr'], LucideIcon> = { blog: Newspaper, guides: BookOpen, academy: GraduationCap, tools: Wrench, observatory: LineChart }
+
 const UI = {
   fr: { close: 'Fermer le menu', open: 'Menu principal', sectorsAll: 'Tous les secteurs', explore: 'Explorer', company: 'Agence' },
   en: { close: 'Close menu', open: 'Main menu', sectorsAll: 'All sectors', explore: 'Explore', company: 'Agency' },
@@ -94,7 +120,7 @@ export function Header({
   categories = [],
   caseCount = 0,
   postCount = 0,
-  resources: rv = { observatory: false, academy: false, blog: false },
+  resources: rv = { observatory: false, academy: false, blog: false, guides: false },
   aboutPath,
   whatsapp,
 }: Props) {
@@ -123,13 +149,16 @@ export function Header({
   const ctaHref = ctaLink.href
   const labelOf = (i: NavItem, def: string) => i.label || def
 
-  // Ressources : seulement ce qui est publié (Insights dépend des articles publiés).
-  const resources: MenuLink[] = [
-    ...(rv.observatory ? [{ href: systemPath(locale, 'observatory'), label: t.observatory.name }] : []),
-    ...(rv.academy ? [{ href: systemPath(locale, 'academy'), label: t.academy.name }] : []),
-    ...(postCount > 0 && rv.blog ? [{ href: `/${locale}/blog`, label: t.blog.name }] : []),
-    { href: systemPath(locale, 'tools'), label: t.tools.name },
+  // Ressources : seulement ce qui est publié et non vide (articles, guides, Academy, Observatoire publics)
+  const R = RES[locale]
+  const resItems: { key: keyof typeof R; href: string }[] = [
+    ...(postCount > 0 && rv.blog ? [{ key: 'blog' as const, href: `/${locale}/blog` }] : []),
+    ...(rv.guides ? [{ key: 'guides' as const, href: `${systemPath(locale, 'academy')}#guides` }] : []),
+    ...(rv.academy ? [{ key: 'academy' as const, href: systemPath(locale, 'academy') }] : []),
+    { key: 'tools' as const, href: systemPath(locale, 'tools') },
+    ...(rv.observatory ? [{ key: 'observatory' as const, href: systemPath(locale, 'observatory') }] : []),
   ]
+  const resources: MenuLink[] = resItems.map((r) => ({ href: r.href, label: R[r.key][0], description: R[r.key][1], icon: r.key }))
   const casesHref = `/${locale}/${systemPages.caseStudies[locale]}`
   const sectorLinks: MenuLink[] = sectors.filter((x) => x.pageEnabled).map((x) => ({ href: pagePath(locale, x.slug), label: x.name }))
 
@@ -381,15 +410,24 @@ export function Header({
                   <button type="button" className="cursor-default" aria-haspopup="true">
                     <NavTrigger label={labelOf(item, t.nav.resources)} />
                   </button>
-                  <div className={`${dropdown} end-0 w-64 whitespace-normal`}>
-                    <ul className="rounded-2xl border border-line bg-white p-3 shadow-2xl">
-                      {resources.map((l) => (
-                        <li key={l.href}>
-                          <Link href={l.href} className="block rounded-lg px-3 py-2 text-sm text-ink hover:bg-lavande">
-                            {l.label}
-                          </Link>
-                        </li>
-                      ))}
+                  <div className={`${dropdown} end-0 w-[22rem] translate-y-1 whitespace-normal group-focus-within:translate-y-0 group-hover:translate-y-0`}>
+                    <ul className="grid gap-0.5 rounded-2xl border border-line bg-white p-2 shadow-2xl">
+                      {resItems.map((r) => {
+                        const I = RES_ICON[r.key]
+                        return (
+                          <li key={r.key}>
+                            <Link href={r.href} className="group/res flex items-start gap-3 rounded-xl px-3 py-2.5 transition hover:bg-lavande focus-visible:bg-lavande">
+                              <span className="mt-0.5 grid size-9 shrink-0 place-items-center rounded-lg bg-lavande text-violet transition group-hover/res:bg-violet group-hover/res:text-white">
+                                <I className="size-[18px]" aria-hidden="true" />
+                              </span>
+                              <span className="min-w-0">
+                                <span className="block text-sm font-semibold text-ink">{R[r.key][0]}</span>
+                                <span className="block text-xs leading-snug text-muted">{R[r.key][1]}</span>
+                              </span>
+                            </Link>
+                          </li>
+                        )
+                      })}
                     </ul>
                   </div>
                 </div>

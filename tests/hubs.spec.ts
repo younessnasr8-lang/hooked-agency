@@ -1,16 +1,23 @@
 import { expect, test } from '@playwright/test'
 
-/** Hooked Academy et Hooked Observatory : rendu, noindex tant que non validés, données réelles uniquement. */
-test('academy : 5 parcours, liens vers les outils, noindex tant que peu de guides publiés', async ({
+/** Hooked Academy et Hooked Observatory : rendu, données réelles uniquement, existant et prévu distingués. */
+test('academy : présentation indexable, 5 parcours, FAQ et organisation balisées, liens vers les outils', async ({
   request,
 }) => {
+  // le staging est en noindex sur tout le site : on ne vérifie l'indexabilité que là où l'accueil est indexable
+  const siteNoindex = (await (await request.get('/fr')).text()).includes('content="noindex')
   for (const u of ['/fr/academie', '/en/academy', `/ar/${encodeURI('الاكاديمية')}`]) {
     const res = await request.get(u)
     expect(res.status(), u).toBe(200)
     const html = await res.text()
     expect(html.match(/<h1[\s>]/g)?.length).toBe(1)
     expect(html.match(/id="track-/g)?.length).toBe(5)
-    expect(html).toContain('noindex')
+    if (!siteNoindex) expect(html, u).not.toContain('content="noindex')
+    expect(html).toContain('"EducationalOrganization"')
+    expect(html).toContain('"FAQPage"')
+    expect(html).toContain('Learn. Build. Grow.')
+    // aucune formation présentée comme disponible : pas de balisage Course
+    expect(html).not.toContain('"@type":"Course"')
   }
   const fr = await (await request.get('/fr/academie')).text()
   expect(fr).toContain('href="/fr/outils/calculateur-budget-google-ads"')
@@ -52,5 +59,14 @@ test('écosystème : une page outil relie Observatory (staging) et parcours Acad
     // Production : Observatory en 404, Academy en noindex sous le seuil de guides : aucun lien vers eux
     expect(html).not.toContain('href="/fr/observatoire"')
     expect(html).not.toContain('href="/fr/academie')
+  }
+})
+
+test('ressources : chaque rubrique du méga-menu mène à une page publiée (200)', async ({ request }) => {
+  for (const l of ['fr', 'en', 'ar']) {
+    const html = await (await request.get(`/${l}`)).text()
+    const hrefs = [...html.matchAll(/<a [^>]*class="group\/res[^"]*"[^>]*>/g)].map((m) => m[0].match(/href="(\/[^"#]+)/)?.[1]).filter((h): h is string => !!h)
+    expect(hrefs.length, l).toBeGreaterThan(0)
+    for (const h of new Set(hrefs)) expect((await request.get(h)).status(), h).toBe(200)
   }
 })
