@@ -77,6 +77,7 @@ export const NAV: NavGroup[] = [
     items: [
       { id: 'seo-dashboard', label: 'Tableau de bord SEO', icon: 'Gauge', href: '/admin/intelligence', legacy: 'Lien « SEO & GEO Intelligence »' },
       { id: 'keywords', label: 'Mots-clés', icon: 'KeyRound', href: c('keywords'), access: { collection: 'keywords' }, legacy: 'Intelligence SEO / GEO → Mots-clés' },
+      { id: 'keyword-research', label: 'File de recherche', icon: 'ListChecks', href: c('keyword-research'), access: { collection: 'keyword-research' }, note: 'Combinaisons à mesurer : requêtes candidates FR/EN/AR, export Keyword Planner' },
       { id: 'seo-opportunities', label: 'Opportunités SEO', icon: 'Lightbulb', href: c('seo-opportunities'), access: { collection: 'seo-opportunities' } },
       { id: 'competitors', label: 'Concurrents', icon: 'Swords', href: c('competitors'), access: { collection: 'competitors' } },
       { id: 'competitor-observations', label: 'Relevés concurrents', icon: 'Eye', href: c('competitor-observations'), access: { collection: 'competitor-observations' } },

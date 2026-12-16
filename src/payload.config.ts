@@ -19,6 +19,7 @@ import { Redirects } from './collections/Redirects'
 import { Keywords } from './collections/Keywords'
 import { SeoOpportunities } from './collections/SeoOpportunities'
 import { CoverageDecisions } from './collections/CoverageDecisions'
+import { KeywordResearch } from './collections/KeywordResearch'
 import { Pages } from './collections/Pages'
 import { withPublishGuard } from './lib/publishGuard'
 import { PageTemplates } from './collections/PageTemplates'
@@ -54,7 +55,7 @@ import { withContentOps, withGlobalDraftProtection } from './lib/contentOps'
 import { SecurityEvents, withGlobalLogging } from './lib/security/events'
 import { securityEndpoints } from './lib/security/endpoints'
 import { osEndpoints } from './lib/os/endpoints'
-import { coverageAuditEndpoint, coverageEndpoint, coverageRulesEndpoint } from './lib/coverageEndpoint'
+import { coverageAuditEndpoint, coverageEndpoint, coverageRulesEndpoint, keywordResearchExportEndpoint } from './lib/coverageEndpoint'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -97,8 +98,8 @@ export default buildConfig({
     },
     importMap: { baseDir: path.resolve(dirname) },
   },
-  collections: withIndexation(withContentOps(withSeoAutomation(withPublishGuard([Pages, PageTemplates, Faqs, PricingOffers, Reviews, Services, ServiceCategories, Cities, Sectors, LocalServices, CaseStudies, ProofFiles, Clients, Testimonials, Experts, Posts, PostCategories, Media, Leads, LeadTasks, AdSpend, Keywords, SeoOpportunities, CoverageDecisions, Competitors, CompetitorObservations, InternalLinks, SearchPerformance, PerformanceAudits, IntegrationRuns, AiPrompts, AiObservations, AiTraffic, IndexUrls, IndexSubmissions, TrackingIntegrations, TrackingScripts, TrackingEvents, TrackingLogs, Redirects, Users, Glossary, TranslationMemory, AutomationLogs, SecurityEvents])))),
-  endpoints: [coverageEndpoint, coverageAuditEndpoint, coverageRulesEndpoint, ...seoEndpoints, ...translationEndpoints, ...bulkEndpoints, ...contentEndpoints, ...securityEndpoints, ...osEndpoints],
+  collections: withIndexation(withContentOps(withSeoAutomation(withPublishGuard([Pages, PageTemplates, Faqs, PricingOffers, Reviews, Services, ServiceCategories, Cities, Sectors, LocalServices, CaseStudies, ProofFiles, Clients, Testimonials, Experts, Posts, PostCategories, Media, Leads, LeadTasks, AdSpend, Keywords, KeywordResearch, SeoOpportunities, CoverageDecisions, Competitors, CompetitorObservations, InternalLinks, SearchPerformance, PerformanceAudits, IntegrationRuns, AiPrompts, AiObservations, AiTraffic, IndexUrls, IndexSubmissions, TrackingIntegrations, TrackingScripts, TrackingEvents, TrackingLogs, Redirects, Users, Glossary, TranslationMemory, AutomationLogs, SecurityEvents])))),
+  endpoints: [coverageEndpoint, coverageAuditEndpoint, coverageRulesEndpoint, keywordResearchExportEndpoint, ...seoEndpoints, ...translationEndpoints, ...bulkEndpoints, ...contentEndpoints, ...securityEndpoints, ...osEndpoints],
   globals: withGlobalLogging(withGlobalDraftProtection([SiteSettings, TrackingControl, Navigation, ...UI_TEXT_GLOBALS])),
   // Profondeur maximale des relations chargées (API REST bornée à 3 par withContentOps).
   maxDepth: 5,

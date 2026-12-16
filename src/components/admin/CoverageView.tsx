@@ -3,7 +3,7 @@ import { DefaultTemplate } from '@payloadcms/next/templates'
 import { Gutter } from '@payloadcms/ui'
 import { redirect } from 'next/navigation'
 import { coverageMatrix, type Cell } from '@/lib/coverage'
-import { coverageAudit, DECISIONS, type CoverageAuditResult, type DecisionKey } from '@/lib/coverageAudit'
+import { coverageAudit, DECISIONS, KW_COVERAGE, type CoverageAuditResult, type DecisionKey, type KwCoverageKey } from '@/lib/coverageAudit'
 import { loadRules, RULE_LABELS, type CoverageRules } from '@/lib/coverageRules'
 import { hasRole, type Role } from '@/access/roles'
 
@@ -111,7 +111,40 @@ function RulesSection({ current, source, history, canEdit, notice }: { current: 
   )
 }
 
+/** File de recherche de mots-clés : combinaisons à mesurer avant décision, par étape et par priorité. */
+function ResearchSection({ items }: { items: { status: string; priority: string }[] }) {
+  const STEPS: [string, string][] = [['candidates-ready', 'Candidats prêts'], ['measurement-pending', 'Mesure attendue'], ['measured', 'Mesurées'], ['no-demand-found', 'Aucune demande trouvée'], ['reviewed', 'Revue terminée']]
+  return (
+    <>
+      <h2 style={{ margin: '28px 0 4px' }} id="recherche">File de recherche de mots-clés ({items.length} combinaisons)</h2>
+      <p style={{ opacity: 0.7, marginTop: 0, maxWidth: 950 }}>
+        Combinaisons sans demande mesurée : requêtes candidates FR/EN/AR (principales, commerciales, transactionnelles, variantes de ville) au registre, source
+        « générateur », exclues de tout score. Mesure : exporter, lancer Keyword Planner (zone Maroc), importer l’export dans « Mots-clés &amp; prompts », puis
+        synchroniser la file. Aucun volume, CPC ou niveau de concurrence n’est saisi sans source et sans date.
+      </p>
+      <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', margin: '10px 0' }}>
+        {STEPS.map(([k, l]) => (
+          <a key={k} href={`/admin/collections/keyword-research?where[status][equals]=${k}`} style={{ ...box, padding: '8px 12px', textDecoration: 'none' }}>
+            <div style={{ fontSize: 12, opacity: 0.8 }}>{l}</div>
+            <div style={{ fontSize: 18, fontWeight: 700 }}>{items.filter((x) => x.status === k).length}</div>
+          </a>
+        ))}
+      </div>
+      <p style={{ fontSize: 13 }}>
+        {['P1', 'P2', 'P3'].map((p) => (
+          <span key={p} style={{ marginInlineEnd: 16 }}>
+            <a href={`/admin/collections/keyword-research?where[priority][equals]=${p}`}>{p} : {items.filter((x) => x.priority === p).length}</a> · export{' '}
+            {['fr', 'en', 'ar'].map((l) => <a key={l} href={`/api/keyword-research-export?priority=${p}&lang=${l}`} style={{ marginInlineEnd: 4 }}>{l.toUpperCase()}</a>)}
+          </span>
+        ))}
+      </p>
+    </>
+  )
+}
+
 /** Audit des 693 combinaisons : filtres (service, ville, décision, priorité, potentiel SEO) en paramètres d'URL. */
+type Lng = 'fr' | 'en' | 'ar'
+const KW_COLORS: Record<KwCoverageKey, string> = { targeted: '#16a34a', optimize: '#d97706', dedicated: '#2563eb', measure: '#7c3aed', covered: '#64748b' }
 function AuditSection({ a, q }: { a: CoverageAuditResult; q: Record<string, string> }) {
   const rows = a.rows.filter(
     (r) =>
@@ -119,10 +152,17 @@ function AuditSection({ a, q }: { a: CoverageAuditResult; q: Record<string, stri
       (!q.city || r.city === q.city) &&
       (!q.decision || r.decision === q.decision) &&
       (!q.priority || r.priority === q.priority) &&
-      (!q.seo || r.seoPotential === q.seo),
+      (!q.seo || r.seoPotential === q.seo) &&
+      (!q.cat || r.category === q.cat) &&
+      (!q.menu || (q.menu === 'in') === r.inMenu) &&
+      (!q.strat || (q.strat === 'oui') === r.strategic) &&
+      (!q.kw || r.kwCoverage === q.kw) &&
+      // statut par langue si une langue est choisie (page publiée dans cette langue), sinon statut global
+      (!q.status || (q.lang && q.status === 'published' ? !!r.urls[q.lang as Lng] : q.lang && q.status === 'missing' ? !r.urls[q.lang as Lng] && r.status !== 'draft' : r.status === q.status)),
   )
   const services = [...new Map(a.rows.map((r) => [r.service, r.serviceTitle])).entries()]
-  const LBL: Record<string, string> = { svc: 'Service', city: 'Ville', decision: 'Statut', priority: 'Priorité commerciale', seo: 'Potentiel SEO' }
+  const LBL: Record<string, string> = { svc: 'Service', city: 'Ville', decision: 'Décision', priority: 'Priorité commerciale', seo: 'Potentiel SEO', cat: 'Catégorie', menu: 'Méga-menu', status: 'Publication', kw: 'Couverture du mot-clé', lang: 'Langue', strat: 'Service stratégique' }
+  const langs: Lng[] = q.lang ? [q.lang as Lng] : ['fr', 'en', 'ar']
   const sel = (name: string, options: [string, string][]) => (
     <label style={{ display: 'inline-flex', flexDirection: 'column', fontSize: 12, gap: 2 }}>
       {LBL[name]}
@@ -150,12 +190,27 @@ function AuditSection({ a, q }: { a: CoverageAuditResult; q: Record<string, stri
           </a>
         ))}
       </div>
+      <p style={{ margin: '14px 0 4px', fontWeight: 600 }}>Couverture stratégique des mots-clés (objectif : chaque combinaison ciblée par une page, pas une publication de masse)</p>
+      <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', margin: '4px 0 10px' }}>
+        {(Object.keys(KW_COVERAGE) as KwCoverageKey[]).map((k) => (
+          <a key={k} href={`?kw=${k}#audit`} style={{ ...box, padding: '8px 12px', textDecoration: 'none', borderColor: KW_COLORS[k] }}>
+            <div style={{ fontSize: 12, opacity: 0.8 }}>{KW_COVERAGE[k]}</div>
+            <div style={{ fontSize: 18, fontWeight: 700, color: KW_COLORS[k] }}>{a.totals[`kw_${k}`] ?? 0}</div>
+          </a>
+        ))}
+      </div>
       <form method="get" action="#audit" style={{ display: 'flex', gap: 10, flexWrap: 'wrap', alignItems: 'flex-end', margin: '8px 0 12px' }}>
         {sel('svc', services)}
         {sel('city', [['(national)', 'National'], ...a.cities.map((c) => [c.slug, c.name] as [string, string])])}
         {sel('decision', (Object.keys(DECISIONS) as DecisionKey[]).map((k) => [k, DECISIONS[k]]))}
         {sel('priority', [['P1', 'P1'], ['P2', 'P2'], ['P3', 'P3']])}
         {sel('seo', [['élevé', 'Élevé'], ['moyen', 'Moyen'], ['faible', 'Faible']])}
+        {sel('cat', [...new Set(a.rows.map((r) => r.category))].sort().map((c) => [c, c] as [string, string]))}
+        {sel('menu', [['in', 'Au menu'], ['out', 'Hors menu']])}
+        {sel('strat', [['oui', 'Oui'], ['non', 'Non']])}
+        {sel('status', [['published', 'Publiée'], ['draft', 'Brouillon'], ['missing', 'Absente']])}
+        {sel('kw', (Object.keys(KW_COVERAGE) as KwCoverageKey[]).map((k) => [k, KW_COVERAGE[k]]))}
+        {sel('lang', [['fr', 'FR'], ['en', 'EN'], ['ar', 'AR']])}
         <button type="submit" style={{ padding: '5px 12px' }}>Filtrer</button>
         <a href="?#audit" style={{ fontSize: 12 }}>Réinitialiser</a>
         <span style={{ fontSize: 12, opacity: 0.7 }}>{rows.length} combinaison(s)</span>
@@ -164,7 +219,7 @@ function AuditSection({ a, q }: { a: CoverageAuditResult; q: Record<string, stri
         <table style={{ width: '100%', fontSize: 12, borderCollapse: 'collapse' }}>
           <thead>
             <tr>
-              {['Service', 'Ville', 'Statut', 'Page', 'Mot-clé principal', 'Demande mesurée', 'Potentiel commercial (estimé)', 'Performance SEO réelle', 'Opportunité SEO', 'Signaux Search Console · recouvrement suspecté', 'Liens entrants · sortants', 'Visibilité IA réelle', 'Préparation GEO', 'CTA', 'Vérification', 'Score · confiance', 'Préparation', 'Priorité · SEO', 'Justification'].map((h) => <th key={h} style={th}>{h}</th>)}
+              {['Service', 'Ville', 'Catégorie · menu', 'Statut', 'Couverture du mot-clé', 'Page', 'Cible(s) proposée(s)', 'Couvert par', 'Mot-clé principal observé', 'Demande mesurée', 'Potentiel commercial (estimé)', 'Performance SEO réelle', 'Opportunité SEO', 'Signaux Search Console · recouvrement suspecté', 'Liens entrants · sortants', 'Visibilité IA réelle', 'Préparation GEO', 'CTA', 'Vérification', 'Score · confiance', 'Préparation', 'Priorité · SEO', 'Justification'].map((h) => <th key={h} style={th}>{h}</th>)}
             </tr>
           </thead>
           <tbody>
@@ -172,8 +227,12 @@ function AuditSection({ a, q }: { a: CoverageAuditResult; q: Record<string, stri
               <tr key={`${r.service}|${r.city}`}>
                 <td style={td}>{r.serviceTitle}</td>
                 <td style={td}>{r.cityName}</td>
+                <td style={td}>{r.category} · {r.inMenu ? 'menu' : 'hors menu'}{r.strategic ? ' · stratégique' : ''}</td>
                 <td style={{ ...td, color: DEC_COLORS[r.decision], fontWeight: 600 }}>{DECISIONS[r.decision]}{r.manual ? ' (manuelle)' : ''}</td>
-                <td style={td}>{(['fr', 'en', 'ar'] as const).map((l) => (r.urls[l] ? <a key={l} href={r.urls[l]!} target="_blank" rel="noopener" style={{ marginInlineEnd: 4 }}>{l.toUpperCase()}</a> : <span key={l} style={{ marginInlineEnd: 4, opacity: 0.4 }}>··</span>))}</td>
+                <td style={{ ...td, color: KW_COLORS[r.kwCoverage], fontWeight: 600 }}>{KW_COVERAGE[r.kwCoverage]}</td>
+                <td style={td}>{langs.map((l) => (r.urls[l] ? <a key={l} href={r.urls[l]!} target="_blank" rel="noopener" style={{ marginInlineEnd: 4 }}>{l.toUpperCase()}</a> : <span key={l} style={{ marginInlineEnd: 4, opacity: 0.4 }}>··</span>))}</td>
+                <td style={{ ...td, whiteSpace: 'normal', minWidth: 170 }}>{langs.map((l) => <div key={l} dir={l === 'ar' ? 'rtl' : undefined}>{r.kwTargets[l] ?? '—'}</div>)}</td>
+                <td style={{ ...td, whiteSpace: 'normal', minWidth: 140 }}>{langs.some((l) => r.coveredBy[l]) ? langs.map((l) => { const u = r.coveredBy[l]; return u ? (u.startsWith('/') ? <a key={l} href={u} target="_blank" rel="noopener" style={{ display: 'block' }}>{u}</a> : <div key={l}>{u}</div>) : null }) : '—'}</td>
                 <td style={{ ...td, whiteSpace: 'normal', minWidth: 160 }}>{r.kwMain ?? '—'}{r.kwMain && <span style={{ opacity: 0.6 }}> ({r.kwMainVolume}) +{r.kwSecondary}</span>}</td>
                 <td style={td}>{r.demand}{r.measured ? ` (${r.measured})` : ''}</td>
                 <td style={{ ...td, whiteSpace: 'normal', minWidth: 180 }}>{r.commercialPotential}</td>
@@ -206,9 +265,10 @@ export async function CoverageView({ initPageResult, params, searchParams }: Adm
   const c = await coverageMatrix(req.payload)
   const audit = await coverageAudit(req.payload, undefined, c)
   const sp = (searchParams ?? {}) as Record<string, string | string[] | undefined>
-  const q = Object.fromEntries(['svc', 'city', 'decision', 'priority', 'seo'].map((k) => [k, one(sp[k])]))
+  const q = Object.fromEntries(['svc', 'city', 'decision', 'priority', 'seo', 'cat', 'menu', 'status', 'kw', 'lang', 'strat'].map((k) => [k, one(sp[k])]))
   const { rules, source } = await loadRules(req.payload)
   const history = (await req.payload.find({ collection: 'integration-runs', where: { integration: { equals: 'coverage-rules' } }, sort: '-createdAt', limit: 5, overrideAccess: true, depth: 0 })).docs as unknown as { id: number; createdAt: string; message?: string }[]
+  const research = (await req.payload.find({ collection: 'keyword-research', limit: 100000, pagination: false, depth: 0, overrideAccess: true, select: { status: true, priority: true } as never })).docs as unknown as { status: string; priority: string }[]
   const canEditRules = hasRole(req.user as { roles?: Role[] }, 'admin', 'seo')
   const notice = one(sp.regles) === 'ok' ? '✔ Nouvelle version des règles enregistrée : relancer le réexamen avant toute publication.' : one(sp.regles) ? `✘ ${one(sp.regles)}` : ''
   const t = c.totals
@@ -278,6 +338,7 @@ export async function CoverageView({ initPageResult, params, searchParams }: Adm
           </table>
         </div>
         <AuditSection a={audit} q={q} />
+        <ResearchSection items={research} />
         <RulesSection current={rules} source={source} history={history} canEdit={canEditRules} notice={notice} />
         <h2 style={{ margin: '28px 0 8px' }}>Secteurs × services</h2>
         <div style={box}>

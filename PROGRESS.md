@@ -1,21 +1,49 @@
 # Progression — 16 décembre 2026
 
-## 16/12 — Couverture locale v2 (preuves) : code prêt, staging à lancer
+## 16/12 — Lots 6 et 7 en production (`b34d327`, 09:09)
 
-- **Contrôle à blanc du réexamen v2 sur le staging**, sans écriture :
-  - 0 promotion fondée sur des estimations ;
-  - 428 combinaisons « à mesurer » : aucun mot-clé local au registre, décision suspendue, pas une absence de demande ;
-  - 2 rétrogradations avec preuves : community management × Casablanca et chatbot IA × Casablanca (5/10, confiance
-    moyenne) ;
-  - 52 combinaisons sans page justifiées ;
-  - Meta Ads × Casablanca justifiée (7/10, aucune cannibalisation démontrée avec Google Ads).
-- **Audit à blanc des 693 combinaisons** :
-  - 111 publiées à améliorer, toutes « non vérifiées » tant qu'aucun crawl n'est enregistré ;
-  - 52 à créer ; 63 à consolider ; 435 à différer, dont les « à mesurer » ; 32 non pertinentes ;
-  - 12 pages locales n'ont pas leur relecture FR, EN et AR validée.
-- **Données absentes**, affichées comme telles : Search Console (0 ligne), relevés IA (0), concurrence locale.
-  Cannibalisation vérifiée et performance réelle non mesurables à ce jour.
-- **CI** : codes de sortie réels, échec prouvé sur une erreur TypeScript volontaire ; 56/56 tests.
+- **Production** : code et migration en place, données identiques après le code. Réexamen appliqué et idempotent :
+  0 promotion, 0 rétrogradation, 7 justifiées, 510 à mesurer. Les 92 combinaisons promues en v1 sur des candidats
+  générés sont « à mesurer » : décision conservée, aucune publication.
+  - Le contrôle a refusé les 4 pages locales du lot 6 (réseaux sociaux, Meta Ads et branding à Casablanca, Google
+    Ads à Rabat) : aucune demande locale observée. Contenu conservé ; aucune page publiée n'a été dépubliée.
+  - Audit : 74 publiées et optimisées, 35 à améliorer (dont 12 pages locales sans relecture FR, EN et AR validée).
+  - Crawl de 582 pages ; exports de 693 combinaisons uniques ; verify-release ; E2E en lecture seule 73/73 et 39/39 ;
+    leads 1 → 1.
+  - Sauvegarde : `avant-phase2-lot67-20261216-0907.dump` ; retour arrière : `bash /root/pq-run.sh rollback`.
+- **Incident** : le contrôle public de `update` accepte un 503 pendant la migration au démarrage (environ 1 min).
+  La production a ensuite répondu 200. Le contrôle doit attendre un 200 : à corriger.
+
+### Validation sur le staging
+
+- **Écart majeur corrigé.** En production, 565 des 630 mots-clés service × ville sont des candidats du générateur Hooked
+  (source « generator »), jamais observés ; seuls 65 viennent de Keyword Planner. Ils étaient comptés comme une demande
+  « non mesurée » (+1 point, confiance moyenne). Ils sont désormais exclus de tout score et affichés à part.
+- **Réexamen v2 sur le staging, appliqué et idempotent :**
+  - 0 promotion et 0 rétrogradation ;
+  - 7 combinaisons sans page justifiées, toutes par une demande mesurée : agence digitale × Casablanca et Marrakech,
+    publicité digitale × Rabat et Agadir, agence web × Rabat et Marrakech, community management × Rabat ;
+  - 504 « à mesurer » (aucune requête observée : décision inchangée, aucune publication avant mesure) ;
+  - 69 non justifiées ; 36 publiées (staging).
+- **Revue des services stratégiques à Casablanca.**
+  - Community management (4/10) et chatbot IA (3/10) : « à mesurer », plus rétrogradés.
+  - Community management présente une intention déclarée proche de la page « gestion des réseaux sociaux »
+    Casablanca : recouvrement à examiner, pas une preuve.
+  - Meta Ads (6/10) et branding (5/10) : aucune requête locale observée ; en production, le contrôle ne les publiera
+    pas sans mesure ou décision manuelle. Sur le staging, ils restent publiés depuis le passage précédent.
+- **Garde-fous vérifiés sur le staging** (sonde contre la vraie base) :
+  - publication refusée après un réexamen interrompu (« started ») et après un réexamen en échec ;
+  - décision modifiée par un utilisateur : manuelle, verrouillée, auteur enregistré ; le réexamen ne la modifie pas ;
+  - exports : TSV et CSV de 694 lignes, 693 combinaisons uniques, sans troncature ni doublon ;
+  - crawl de 687 pages enregistré en 2 parties et relu ; export CSV et règles protégés (403 sans session).
+- **Tests** : CI 59/59, TypeScript 0 erreur, lint propre ; E2E Hooked OS 6/6, publics 79/79 et 42/42.
+- **Incidents.**
+  - Un premier passage E2E Hooked OS a échoué : une CI lancée en parallèle a changé le réseau Docker et chargé le
+    processeur. Relancé seul : 6/6.
+  - Le test 2FA dépendait d'un sélecteur ambigu (annonceur de route Next.js) : corrigé.
+- **Audit du staging** :
+  - 113 publiées à améliorer, dont 339 constats « noindex » attendus sur le staging ;
+  - 12 pages locales publiées sans relecture FR, EN et AR validée.
 
 ## 15/12 nuit — Lot 5 en production (`0eec13b`), lot 6 sur le staging (`0637cc6`)
 

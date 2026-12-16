@@ -1,4 +1,5 @@
 'use client'
+import { HookedLoader } from '@/components/brand/HookedLoader'
 
 import { useEffect, useState } from 'react'
 
@@ -58,7 +59,7 @@ export function TwoFactorForm() {
     window.location.replace(safeNext())
   }
 
-  if (!st) return <p>Chargement…</p>
+  if (!st) return <HookedLoader size={40} />
   if (!st.authenticated)
     return (
       <div style={card}>

@@ -34,6 +34,17 @@ export const REMOTE = new Set([
  * Services à fort potentiel de leads pour une entreprise locale (achat souvent décidé avec un prestataire proche,
  * recherches « service + ville » fréquentes) : site, SEO local, publicité, réseaux sociaux, communication, production.
  */
+/**
+ * Services commerciaux stratégiques désignés par la direction (16/12/2026). Une donnée de recherche manquante ne les
+ * exclut jamais : sans demande mesurée, la combinaison reste « à mesurer » (décision inchangée, aucune publication).
+ */
+export const STRATEGIC = new Set([
+  'agence-de-communication', 'agence-digitale', 'strategie-digitale', 'agence-web', 'creation-site-web', 'creation-site-e-commerce',
+  'agence-seo', 'agence-geo', 'agence-google-ads', 'agence-meta-ads', 'community-management', 'gestion-reseaux-sociaux',
+  'marketing-influence', 'branding-identite-visuelle', 'production-audiovisuelle', 'production-video',
+  'agence-intelligence-artificielle', 'agence-agents-ia', 'creation-chatbot-ia', 'automatisation-marketing', 'integration-crm',
+  'agence-generation-leads',
+])
 export const HIGH_LEAD = new Set([
   'creation-site-web', 'agence-web', 'creation-site-vitrine', 'creation-site-e-commerce', 'agence-wordpress', 'refonte-site-web',
   'agence-seo', 'agence-referencement-local', 'publicite-digitale', 'agence-google-ads', 'agence-meta-ads',
@@ -212,9 +223,10 @@ export function evaluateCell(c: CellInput, rules: CoverageRules = DEFAULT_RULES)
   // Une combinaison sans aucune donnée locale n'est jamais justifiée sur les seuls critères estimés. Un recouvrement
   // (suspecté ou signalé) pénalise sans exclure : seule une décision humaine confirme une cannibalisation nuisible.
   const eligible = score >= rules.threshold && diff && demand !== 'manquante'
-  const measurementNeeded = demand === 'manquante' && diff && score + w.demandMeasured >= rules.threshold
+  const measurementNeeded =
+    !eligible && ((demand === 'manquante' && diff && score + w.demandMeasured >= rules.threshold) || (STRATEGIC.has(c.service) && demand !== 'mesurée'))
   // Service stratégique proche du seuil : une revue commerciale humaine tranche, jamais une rétrogradation automatique.
-  const strategicReview = !eligible && !measurementNeeded && HIGH_LEAD.has(c.service) && score >= rules.threshold - rules.strategicReviewMargin
+  const strategicReview = !eligible && !measurementNeeded && (HIGH_LEAD.has(c.service) || STRATEGIC.has(c.service)) && score >= rules.threshold - rules.strategicReviewMargin
   const verdict = eligible ? 'justifiée' : measurementNeeded ? 'à mesurer' : strategicReview ? 'revue commerciale' : 'non justifiée'
   return {
     score,
@@ -226,7 +238,7 @@ export function evaluateCell(c: CellInput, rules: CoverageRules = DEFAULT_RULES)
     measurementNeeded,
     strategicReview,
     verdict,
-    basis: `${verdict}${measurementNeeded ? ' (mots-clés locaux à collecter avant décision)' : strategicReview ? ' (service stratégique proche du seuil : décision humaine requise, aucune rétrogradation automatique)' : ''} ; score ${score}/${max}, seuil ${rules.threshold}, confiance ${confidence} : ${criteria.map((x) => `${x.label} ${x.points >= 0 ? '+' : ''}${x.points} (${x.evidence})`).join(' ; ')} ; concurrence locale non mesurée`,
+    basis: `${verdict}${measurementNeeded ? STRATEGIC.has(c.service) && !(demand === 'manquante' && diff && score + w.demandMeasured >= rules.threshold) ? ' (service stratégique : donnée manquante, jamais une exclusion ; mots-clés locaux à mesurer avant décision)' : ' (mots-clés locaux à collecter avant décision)' : strategicReview ? ' (service stratégique proche du seuil : décision humaine requise, aucune rétrogradation automatique)' : ''} ; score ${score}/${max}, seuil ${rules.threshold}, confiance ${confidence} : ${criteria.map((x) => `${x.label} ${x.points >= 0 ? '+' : ''}${x.points} (${x.evidence})`).join(' ; ')} ; concurrence locale non mesurée`,
   }
 }
 

@@ -1,4 +1,5 @@
 'use client'
+import { HookedLoader } from '@/components/brand/HookedLoader'
 
 import { useCallback, useEffect, useState } from 'react'
 
@@ -63,7 +64,7 @@ export function SecurityCenterPanel() {
     await load()
   }
   if (err) return <p style={{ color: 'var(--theme-error-500)' }}>{err}</p>
-  if (!o) return <p>Chargement…</p>
+  if (!o) return <HookedLoader size={40} />
   const cfg = o.config
   return (
     <div>

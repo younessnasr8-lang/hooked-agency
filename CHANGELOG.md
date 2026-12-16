@@ -1,5 +1,32 @@
 # Changelog
 
+## 0.31.0 — 16/12/2026 — Phase 2, lot 8 : couverture stratégique des mots-clés, file de recherche, maillage
+
+- **Services stratégiques** (`STRATEGIC`, 22 services désignés par la direction). Une donnée de recherche manquante
+  ne les exclut jamais : sans demande mesurée, la combinaison reste « à mesurer » (décision inchangée, aucune
+  publication avant mesure). Une demande réellement mesurée et faible reste une preuve.
+- **Couverture des mots-clés par combinaison** (693) dans l'audit, le CSV et le Coverage Manager :
+  - états : mot-clé déjà ciblé, ciblé à optimiser, page dédiée justifiée, mesure requise, couvert par une autre page ;
+  - page qui porte l'intention quand aucune page locale n'existe (page de consolidation, sinon page nationale) ;
+  - cibles proposées FR, EN et AR (non mesurées : formulations à vérifier, jamais des volumes) ;
+  - catégorie, visibilité au méga-menu, service stratégique.
+  - Nouveaux filtres dans Hooked OS : catégorie, méga-menu, stratégique, publication, couverture du mot-clé, langue.
+- **File de recherche de mots-clés** (collection `keyword-research`, migration additive) pour les combinaisons sans
+  demande mesurée. Elle contient les variantes FR, EN et AR, les intentions et la priorité ; mesures, source, date
+  et confiance sont renseignées seulement à l'import (`scripts/keyword-research.ts --seed | --sync | --export`).
+  - Export protégé pour Keyword Planner : `/api/keyword-research-export`.
+  - Aucune intégration externe activée, aucun volume inventé ; les candidats générés ne comptent jamais comme demande.
+- **Audit du maillage interne sur le HTML rendu** (`scripts/link-audit.ts`). Il couvre :
+  - tous les types de pages (services au menu et hors menu, villes, secteurs actifs et désactivés, pages locales,
+    tarifs, études de cas, blog, outils, pages institutionnelles) ;
+  - les relations dans les deux sens et les chaînes commerciales, par langue ;
+  - la profondeur de clic, les pages orphelines, les liens faibles, cassés, redirigés et entre langues.
+- **Indicateur de chargement Hooked** (`HookedLoader`). Tracé exact du symbole infini, dégradé violet, halo discret.
+  - SVG et CSS seulement. Il n'apparaît qu'après 250 ms, pendant un vrai chargement, et respecte la réduction des
+    mouvements.
+  - Utilisé pendant le chargement des routes publiques et dans les panneaux de Hooked OS.
+
+
 ## 0.30.0 — 16/12/2026 — Phase 2, lots 6 et 7 : couverture locale fondée sur des preuves
 
 - **Règles de couverture v2** (`src/lib/coverageRules.ts`, `src/lib/coverageEvidence.ts`), transparentes et modifiables
@@ -30,6 +57,27 @@
   - « Optimisée » exige un crawl de moins de 7 jours et les trois langues vérifiées.
   - Performance SEO réelle et visibilité IA réelle sont distinctes de l'opportunité SEO et de la préparation GEO.
   - Filtres : service, ville, statut, priorité, potentiel SEO. Export CSV.
+- **Candidats générés exclus** (`b34d327`) : les mots-clés du générateur Hooked (565 des 630 mots-clés service × ville
+  en production) ne comptent plus comme demande ni comme opportunité, dans le score comme dans la matrice. Seules les
+  requêtes observées (Keyword Planner, Search Console) entrent dans le score.
+- **Propriété et verrou explicites des décisions** (`fd96f53`, migration `coverage_ownership`, additive).
+  - Nouveaux champs : propriété (automatique ou manuelle), verrou, auteur et date de la décision.
+  - Une modification humaine rend la décision manuelle et verrouillée ; reprise des motifs humains existants.
+  - Les scripts lisent ces champs ; le format du motif ne sert plus que de repli.
+- **Réexamen verrouillé.** Chaque passage enregistre son début (« started »), puis sa fin ou son échec. Un passage
+  concurrent est refusé ; un passage interrompu bloque toute publication.
+- **Contrôle de publication** (`src/lib/coverageGate.ts`). Refuse un enregistrement absent, illisible, incomplet, en
+  cours, en échec, de plus de 24 h, fait sur un autre environnement ou avec d'autres règles.
+- **Cannibalisation.** Deux de nos URL sur une même requête Search Console forment un signal à examiner (−1), jamais une
+  exclusion. Un recouvrement de mots-clés ou d'intention reste une suspicion (−1). Seule une décision humaine confirme une
+  cannibalisation nuisible.
+- **Services stratégiques.** Un service stratégique proche du seuil (marge réglable, 2 points par défaut) passe en
+  « revue commerciale » : décision inchangée, jamais rétrogradé automatiquement.
+- **Preuve de crawl.**
+  - Chaque crawl est lié à son environnement ; une page modifiée après le crawl est à revérifier.
+  - Le crawl est enregistré en parties complètes (limite de 40 000 caractères par entrée) ; un crawl incomplet n'est
+    jamais utilisé.
+- **Exports.** TSV et CSV ne sont plus tronqués : la sortie est écrite en entier avant la fin du processus.
 - **Lien vers la page tarifs** sur tous les services qui en ont une (il manquait sur les 8 nouveaux).
 - **CI** : codes de sortie réels (aucun tube ne masque plus `tsc`) ; le staging s'arrête si la CI ou le build échoue ;
   6 tests unitaires de couverture.

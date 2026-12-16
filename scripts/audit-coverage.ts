@@ -11,7 +11,7 @@
 import 'dotenv/config'
 import { getPayload } from 'payload'
 import config from '../src/payload.config'
-import { compactCrawl, coverageAudit, splitCrawl, coverageAuditCsv, DECISIONS, type CrawlSnapshot, type DecisionKey } from '../src/lib/coverageAudit'
+import { compactCrawl, coverageAudit, splitCrawl, coverageAuditCsv, DECISIONS, KW_COVERAGE, type CrawlSnapshot, type DecisionKey, type KwCoverageKey } from '../src/lib/coverageAudit'
 
 const arg = (k: string) => process.argv.includes(k)
 const site = process.env.NEXT_PUBLIC_SITE_URL ?? ''
@@ -62,6 +62,9 @@ if (arg('--md')) {
 console.log(`combinaisons : ${a.totals.combinations} (${a.totals.local} locales + ${a.totals.national} nationales) · crawl : ${a.crawl ? `${a.crawl.pages} pages, ${a.crawl.date}` : 'aucun'}`)
 for (const k of Object.keys(DECISIONS) as DecisionKey[]) console.log(`  ${MARK[k]} ${DECISIONS[k]} : ${a.totals[k]} (dont nationales ${a.rows.filter((r) => r.national && r.decision === k).length})`)
 console.log(`     dont « à mesurer » (données locales manquantes, décision suspendue, pas une absence de demande) : ${a.totals.toMeasure}`)
+console.log(`couverture des mots-clés : ${(Object.keys(KW_COVERAGE) as KwCoverageKey[]).map((k) => `${KW_COVERAGE[k]} ${a.totals[`kw_${k}`]}`).join(" · ")}`)
+console.log(`  services stratégiques (${a.rows.filter((r) => r.national && r.strategic).length}) : ${(Object.keys(KW_COVERAGE) as KwCoverageKey[]).map((k) => `${KW_COVERAGE[k]} ${a.rows.filter((r) => !r.national && r.strategic && r.kwCoverage === k).length}`).join(" · ")}`)
+console.log(`  hors méga-menu (${a.rows.filter((r) => r.national && !r.inMenu).length} services) : ${(Object.keys(KW_COVERAGE) as KwCoverageKey[]).map((k) => `${KW_COVERAGE[k]} ${a.rows.filter((r) => !r.national && !r.inMenu && r.kwCoverage === k).length}`).join(" · ")}`)
 console.log(`  sources : Search Console ${a.gscRows ? `${a.gscRows} lignes` : 'aucune donnée'} · règles : ${a.rules.source} (seuil ${a.rules.threshold})`)
 const issues = new Map<string, number>()
 for (const r of a.rows.filter((x) => x.decision === 'improve'))

@@ -1,4 +1,5 @@
 'use client'
+import { HookedLoader } from '@/components/brand/HookedLoader'
 import { useEffect, useState } from 'react'
 
 type Counts = Partial<Record<'missing' | 'up-to-date' | 'stale' | 'stale-manual' | 'manual' | 'untracked', number>>
@@ -167,7 +168,7 @@ export function TranslationsPanel() {
           <span style={{ fontSize: 12, opacity: 0.7 }}>Seuls les champs manquants ou obsolètes sont traduits ; les traductions validées à la main ne sont jamais écrasées ; rien n’est publié.</span>
         </div>
         {err && <p style={{ color: '#dc2626' }}>{err}</p>}
-        {!rows && <p>Chargement…</p>}
+        {!rows && <HookedLoader size={40} />}
         {rows && (
           <table style={{ width: '100%', borderCollapse: 'collapse', marginTop: 12 }}>
             <thead>

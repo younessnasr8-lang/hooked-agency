@@ -89,6 +89,7 @@ export interface Config {
     'lead-tasks': LeadTask;
     'ad-spend': AdSpend;
     keywords: Keyword;
+    'keyword-research': KeywordResearch;
     'seo-opportunities': SeoOpportunity;
     'coverage-decisions': CoverageDecision;
     competitors: Competitor;
@@ -143,6 +144,7 @@ export interface Config {
     'lead-tasks': LeadTasksSelect<false> | LeadTasksSelect<true>;
     'ad-spend': AdSpendSelect<false> | AdSpendSelect<true>;
     keywords: KeywordsSelect<false> | KeywordsSelect<true>;
+    'keyword-research': KeywordResearchSelect<false> | KeywordResearchSelect<true>;
     'seo-opportunities': SeoOpportunitiesSelect<false> | SeoOpportunitiesSelect<true>;
     'coverage-decisions': CoverageDecisionsSelect<false> | CoverageDecisionsSelect<true>;
     competitors: CompetitorsSelect<false> | CompetitorsSelect<true>;
@@ -2365,6 +2367,49 @@ export interface AdSpend {
   createdAt: string;
 }
 /**
+ * Combinaisons à mesurer avant toute décision de page. Candidats générés = requêtes à vérifier, jamais une demande. Mesures : importer un export Keyword Planner dans « Mots-clés & prompts ».
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "keyword-research".
+ */
+export interface KeywordResearch {
+  id: number;
+  label?: string | null;
+  service: number | Service;
+  city: number | City;
+  status: 'candidates-ready' | 'measurement-pending' | 'measured' | 'no-demand-found' | 'reviewed';
+  priority: 'P1' | 'P2' | 'P3';
+  leadValue?: ('high' | 'medium' | 'low') | null;
+  priorityBasis?: string | null;
+  primaryFr?: string | null;
+  primaryEn?: string | null;
+  primaryAr?: string | null;
+  intent?: ('local-commercial' | 'commercial' | 'transactional') | null;
+  candidates?: number | null;
+  observed?: number | null;
+  measured?: number | null;
+  bestVolume?: string | null;
+  measurementSource?: string | null;
+  measuredAt?: string | null;
+  confidence?: ('none' | 'low' | 'high') | null;
+  exportedAt?: string | null;
+  competingPages?:
+    | {
+        url: string;
+        query?: string | null;
+        position?: number | null;
+        observedAt: string;
+        source: string;
+        id?: string | null;
+      }[]
+    | null;
+  seoOpportunity?: string | null;
+  geoOpportunity?: string | null;
+  notes?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * Une ligne par combinaison service × ville sans page publiée (ville vide = couverture nationale). Motif obligatoire ; une consolidation nomme la page qui couvre l’intention.
  *
  * This interface was referenced by `Config`'s JSON-Schema
@@ -3268,6 +3313,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'keywords';
         value: number | Keyword;
+      } | null)
+    | ({
+        relationTo: 'keyword-research';
+        value: number | KeywordResearch;
       } | null)
     | ({
         relationTo: 'seo-opportunities';
@@ -4807,6 +4856,46 @@ export interface KeywordsSelect<T extends boolean = true> {
   trendYoY?: T;
   importBatch?: T;
   competitorUrls?: T;
+  notes?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "keyword-research_select".
+ */
+export interface KeywordResearchSelect<T extends boolean = true> {
+  label?: T;
+  service?: T;
+  city?: T;
+  status?: T;
+  priority?: T;
+  leadValue?: T;
+  priorityBasis?: T;
+  primaryFr?: T;
+  primaryEn?: T;
+  primaryAr?: T;
+  intent?: T;
+  candidates?: T;
+  observed?: T;
+  measured?: T;
+  bestVolume?: T;
+  measurementSource?: T;
+  measuredAt?: T;
+  confidence?: T;
+  exportedAt?: T;
+  competingPages?:
+    | T
+    | {
+        url?: T;
+        query?: T;
+        position?: T;
+        observedAt?: T;
+        source?: T;
+        id?: T;
+      };
+  seoOpportunity?: T;
+  geoOpportunity?: T;
   notes?: T;
   updatedAt?: T;
   createdAt?: T;

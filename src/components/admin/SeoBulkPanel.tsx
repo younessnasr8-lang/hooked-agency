@@ -1,4 +1,5 @@
 'use client'
+import { HookedLoader } from '@/components/brand/HookedLoader'
 import { useEffect, useMemo, useState } from 'react'
 
 type Doc = { id: number; title: string; status?: string; slug: Record<string, string | null>; primaryKeyword: Record<string, string | null>; metaTitle: Record<string, string | null> }
@@ -144,7 +145,7 @@ export function SeoBulkPanel() {
           <span style={{ fontSize: 12, opacity: 0.7 }}>{writes ? 'L’application exige une simulation identique au préalable. Rien n’est publié.' : 'Rapport en lecture seule.'}</span>
         </div>
         {err && <p style={{ color: '#dc2626' }}>{err}</p>}
-        {!docs && <p>Chargement…</p>}
+        {!docs && <HookedLoader size={40} />}
         {docs && (
           <table style={{ width: '100%', borderCollapse: 'collapse', marginTop: 12 }}>
             <thead>

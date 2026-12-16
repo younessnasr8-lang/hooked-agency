@@ -1,4 +1,5 @@
 import type { Endpoint } from 'payload'
+import { sql } from '@payloadcms/db-postgres'
 import { hasRole, type Role } from '@/access/roles'
 import { coverageCsv, coverageMatrix } from './coverage'
 import { coverageAudit, coverageAuditCsv } from './coverageAudit'
@@ -50,5 +51,29 @@ export const coverageRulesEndpoint: Endpoint = {
     if (errors.length) return back(errors.join(' ; '))
     await req.payload.create({ collection: 'integration-runs', overrideAccess: true, data: { integration: 'coverage-rules', status: 'ok', imported: 0, costUsd: 0, message: JSON.stringify({ ...rules, reason }) } as never })
     return back('ok')
+  },
+}
+
+/**
+ * GET /api/keyword-research-export?priority=P1&lang=fr : requêtes candidates de la file de recherche, une par ligne
+ * (colonne « Keyword », format accepté par Keyword Planner). Lecture seule ; aucun appel externe. Zone à choisir dans
+ * Keyword Planner : Maroc. Les mesures reviennent par l'import du registre « Mots-clés & prompts ».
+ */
+export const keywordResearchExportEndpoint: Endpoint = {
+  path: '/keyword-research-export',
+  method: 'get',
+  handler: async (req) => {
+    if (!hasRole(req.user as { roles?: Role[] }, 'admin', 'seo', 'analyst')) return Response.json({ error: 'Accès refusé' }, { status: 403 })
+    const url = new URL(req.url ?? 'http://localhost')
+    const prio = url.searchParams.get('priority')
+    const lang = url.searchParams.get('lang')
+    if ((prio && !['P1', 'P2', 'P3'].includes(prio)) || (lang && !['fr', 'en', 'ar'].includes(lang))) return Response.json({ error: 'Paramètre invalide' }, { status: 400 })
+    const rel = (x: unknown) => (x && typeof x === 'object' ? (x as { id: number }).id : (x as number | null | undefined))
+    const queue = (await req.payload.find({ collection: 'keyword-research', where: { status: { in: ['candidates-ready', 'measurement-pending'] }, ...(prio ? { priority: { equals: prio } } : {}) }, limit: 100000, pagination: false, depth: 0, overrideAccess: true })).docs as unknown as { service: unknown; city: unknown }[]
+    const cells = new Set(queue.map((q) => `${rel(q.service)}:${rel(q.city)}`))
+    const res = await req.payload.db.drizzle.execute(sql`select service_id as s, city_id as c, keyword, language::text as language from keywords where source::text = 'generator' and service_id is not null and city_id is not null order by language, keyword`)
+    const kws = (((res as { rows?: unknown[] }).rows ?? res) as { s: number; c: number; keyword: string; language: string }[]).filter((k) => cells.has(`${k.s}:${k.c}`) && (!lang || k.language === lang))
+    const body = ['Keyword', ...kws.map((k) => (/^[=+\-@]/.test(k.keyword) ? `'${k.keyword}` : k.keyword))].join('\n')
+    return new Response('﻿' + body + '\n', { headers: { 'content-type': 'text/csv; charset=utf-8', 'content-disposition': `attachment; filename="recherche-mots-cles-${prio ?? 'toutes'}-${lang ?? 'fr-en-ar'}-${new Date().toISOString().slice(0, 10)}.csv"` } })
   },
 }

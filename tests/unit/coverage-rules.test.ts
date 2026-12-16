@@ -38,10 +38,15 @@ test('couverture : deux URL sur une même requête Search Console sont un signal
 })
 
 test('couverture : un service stratégique proche du seuil passe en revue commerciale, jamais en rétrogradation automatique', () => {
-  const e = evaluateCell(cell({ service: 'community-management', keywords: 4, sectorFit: 0, cannibal: { signals: [], suspected: ['intention proche'] } }))
+  // service à fort potentiel de leads (hors liste stratégique) : volume non mesuré, proche du seuil → revue humaine
+  const e = evaluateCell(cell({ service: 'photographie-professionnelle', keywords: 4, sectorFit: 0, cannibal: { signals: [], suspected: ['intention proche'] } }))
   assert.equal(e.eligible, false)
   assert.equal(e.verdict, 'revue commerciale')
   assert.equal(e.strategicReview, true)
+  // service de la liste stratégique sans demande mesurée : « à mesurer » (décision inchangée), jamais exclu
+  const s = evaluateCell(cell({ service: 'community-management', keywords: 4, sectorFit: 0, cannibal: { signals: [], suspected: ['intention proche'] } }))
+  assert.equal(s.verdict, 'à mesurer')
+  assert.equal(s.eligible, false)
 })
 
 test('couverture : règles par défaut valides, bornes contrôlées', () => {
@@ -69,4 +74,16 @@ test('couverture : la publication exige un réexamen complet, réussi, récent, 
   assert.match(checkReassessment(rec('ok', { ...ok, site: 'https://hookeddigitalagency.com' }), ctx)!, /autre environnement/)
   assert.match(checkReassessment(rec('ok', { ...ok, rulesVersion: 7 }), ctx)!, /autres règles/)
   assert.match(checkReassessment(rec('ok', { ...ok, completedAt: '2026-12-14T11:00:00Z' }), ctx)!, /ancien/)
+})
+
+test('couverture : un service stratégique sans donnée de recherche n’est jamais exclu (« à mesurer », même à distance et sans secteur)', () => {
+  const e = evaluateCell(cell({ service: 'creation-chatbot-ia', keywords: 0, sectorFit: 0, nationalKeywords: 0 }))
+  assert.equal(e.demand, 'manquante')
+  assert.equal(e.eligible, false)
+  assert.equal(e.verdict, 'à mesurer')
+  // une demande réellement mesurée et faible reste une preuve : pas de forçage
+  const m = evaluateCell(cell({ service: 'creation-chatbot-ia', keywords: 1, measured: 1, measuredLow: 1, sectorFit: 0, nationalKeywords: 0 }))
+  assert.notEqual(m.verdict, 'à mesurer')
+  // un service non stratégique dans la même situation n’est pas forcé
+  assert.notEqual(evaluateCell(cell({ service: 'sms-marketing', keywords: 0, sectorFit: 0, nationalKeywords: 0 })).verdict, 'à mesurer')
 })

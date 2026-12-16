@@ -1,4 +1,5 @@
 'use client'
+import { HookedLoader } from '@/components/brand/HookedLoader'
 
 import { useEffect, useState } from 'react'
 
@@ -37,7 +38,7 @@ export function GeoInsights() {
     background: 'var(--theme-elevation-50)',
     minWidth: 140,
   }
-  if (!s) return <div style={box}>Chargement de la visibilité IA…</div>
+  if (!s) return <div style={box}><HookedLoader label="Chargement de la visibilité IA…" size={40} /></div>
   return (
     <div style={box}>
       <strong>GEO Intelligence</strong>

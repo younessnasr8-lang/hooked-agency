@@ -2,7 +2,8 @@ import { sql } from '@payloadcms/db-postgres'
 import type { Payload } from 'payload'
 import { coverageMatrix, type Coverage } from './coverage'
 import { coverageEvidence } from './coverageEvidence'
-import { AUTO_REASON, evaluateCell, HIGH_LEAD, loadRules, REMOTE, type DemandState } from './coverageRules'
+import { AUTO_REASON, evaluateCell, HIGH_LEAD, loadRules, REMOTE, STRATEGIC, type DemandState } from './coverageRules'
+import { baseTerm, primaryKeywords, researchCandidates } from './keywordResearch'
 
 /**
  * Audit exhaustif des 693 combinaisons (77 services × 8 villes + 77 nationales). Pour chacune, avec la source de
@@ -38,9 +39,25 @@ export const DECISIONS = {
 } as const
 export type DecisionKey = keyof typeof DECISIONS
 
+/** Couverture du mot-clé d'une combinaison (vue stratégique, indépendante de la publication). */
+export const KW_COVERAGE = {
+  targeted: 'Mot-clé déjà ciblé',
+  optimize: 'Ciblé, à optimiser',
+  dedicated: 'Page dédiée justifiée',
+  measure: 'Mesure requise',
+  covered: 'Couvert par une autre page',
+} as const
+export type KwCoverageKey = keyof typeof KW_COVERAGE
+
 export type AuditRow = {
   service: string
   serviceTitle: string
+  category: string
+  inMenu: boolean
+  strategic: boolean
+  kwTargets: Record<Loc, string | null>
+  kwCoverage: KwCoverageKey
+  coveredBy: Record<Loc, string | null>
   city: string
   cityName: string
   national: boolean
@@ -140,8 +157,10 @@ export async function coverageAudit(payload: Payload, crawlOverride?: CrawlSnaps
   const { rules, source } = await loadRules(payload)
   const { evidence, gscRows } = await coverageEvidence(payload, cov, rules)
   const all = { overrideAccess: true, depth: 0, pagination: false, limit: 100000, locale: 'all' as never } as const
-  const [svcRes, localRes, kwRes, geoRes, gscRes, decRes] = await Promise.all([
-    payload.find({ collection: 'services', ...all, draft: true, select: { slug: true, directAnswer: true, faqs: true, updatedAt: true } as never }),
+  const [svcRes, cityRes, catRes, localRes, kwRes, geoRes, gscRes, decRes] = await Promise.all([
+    payload.find({ collection: 'services', ...all, draft: true, select: { slug: true, title: true, seo: true, showInMenu: true, serviceCategory: true, directAnswer: true, faqs: true, updatedAt: true } as never }),
+    payload.find({ collection: 'cities', ...all, select: { name: true, slug: true } as never }),
+    payload.find({ collection: 'service-categories', ...all, select: { name: true } as never }),
     payload.find({ collection: 'local-services', ...all, draft: true, select: { service: true, city: true, slug: true, _status: true, qualityChecked: true, review: true, localContent: true, directAnswer: true, faqs: true, updatedAt: true } as never }),
     payload.db.drizzle.execute(sql`
       select distinct on (service_id, coalesce(city_id, 0)) service_id, coalesce(city_id, 0) as city_id, keyword, volume, volume_range, (source::text = 'generator') as candidate
@@ -155,7 +174,17 @@ export async function coverageAudit(payload: Payload, crawlOverride?: CrawlSnaps
     payload.find({ collection: 'coverage-decisions', overrideAccess: true, depth: 0, pagination: false, limit: 100000, locale: 'fr', select: { service: true, city: true, reason: true } as never }),
   ])
   const rows = <T,>(r: unknown) => ((r as { rows?: T[] }).rows ?? (r as T[])) as T[]
-  type SDoc = { id: number; updatedAt?: string; slug: L3; directAnswer?: L3; faqs?: Record<Loc, unknown[]> }
+  type SDoc = { id: number; updatedAt?: string; slug: L3; title?: L3; seo?: unknown; showInMenu?: boolean; serviceCategory?: unknown; directAnswer?: L3; faqs?: Record<Loc, unknown[]> }
+  const cityNames = new Map((cityRes.docs as unknown as { id: number; name?: L3 }[]).map((c) => [c.id, c.name ?? {}]))
+  const catName = new Map((catRes.docs as unknown as { id: number; name?: L3 }[]).map((c) => [c.id, c.name?.fr ?? `#${c.id}`]))
+  const pk = (d?: SDoc): L3 => primaryKeywords(d?.seo)
+  const bases = (d?: SDoc) => Object.fromEntries(LOCS.map((l) => [l, baseTerm(pk(d)[l], d?.title?.[l])])) as Record<Loc, string>
+  const target = (d: SDoc | undefined, cityId: number | null, citySlug: string): Record<Loc, string | null> => {
+    const b = bases(d)
+    if (cityId === null) return Object.fromEntries(LOCS.map((l) => [l, b[l] || null])) as Record<Loc, string | null>
+    const cands = researchCandidates(b, (cityNames.get(cityId) ?? {}) as Partial<Record<Loc, string>>, citySlug)
+    return Object.fromEntries(LOCS.map((l) => [l, cands.find((c) => c.language === l && c.keywordType === 'primary')?.keyword ?? null])) as Record<Loc, string | null>
+  }
   const svcDoc = new Map((svcRes.docs as unknown as SDoc[]).map((s) => [s.id, s]))
   const mainKw = new Map(rows<{ service_id: number; city_id: number; keyword: string; volume: number | null; volume_range: string | null; candidate: boolean }>(kwRes).map((k) => [`${k.service_id}:${k.city_id}`, k]))
   const geo = new Map(rows<{ service_id: number; city_id: number; prompts: number; observations: number; mentions: number }>(geoRes).map((g) => [`${g.service_id}:${g.city_id}`, g]))
@@ -236,6 +265,8 @@ export async function coverageAudit(payload: Payload, crawlOverride?: CrawlSnaps
     const sDoc = svcDoc.get(s.id)
     const strong = HIGH_LEAD.has(s.slug)
     const svcUrls = Object.fromEntries(LOCS.map((l) => [l, sDoc?.slug?.[l] ? `/${l}/${sDoc.slug[l]}` : null])) as Record<Loc, string | null>
+    const meta = { category: catName.get(relId(sDoc?.serviceCategory) ?? -1) ?? '—', inMenu: !!sDoc?.showInMenu, strategic: STRATEGIC.has(s.slug) || strong }
+    const none = { fr: null, en: null, ar: null } as Record<Loc, string | null>
     // ---- national
     {
       const k = mainKw.get(`${s.id}:0`)
@@ -247,7 +278,7 @@ export async function coverageAudit(payload: Payload, crawlOverride?: CrawlSnaps
       const verified = fresh && c.checked === 3
       const decision: DecisionKey = !published ? 'create' : issues.length || !verified ? 'improve' : 'optimized'
       out.push({
-        service: s.slug, serviceTitle: s.title, city: '(national)', cityName: 'Maroc (national)', national: true,
+        service: s.slug, serviceTitle: s.title, ...meta, kwTargets: target(sDoc, null, ''), kwCoverage: decision === 'optimized' ? 'targeted' : decision === 'improve' ? 'optimize' : 'dedicated', coveredBy: none, city: '(national)', cityName: 'Maroc (national)', national: true,
         status: published ? 'published' : 'draft', urls: svcUrls,
         kwMain: k?.keyword ?? null, kwMainVolume: k ? (k.volume ? String(k.volume) : (k.volume_range ?? 'non mesuré')) : null,
         kwSecondary: Math.max(0, r.national.keywords - 1), keywords: r.national.keywords, measured: 0, demand: 'nationale',
@@ -307,9 +338,9 @@ export async function coverageAudit(payload: Payload, crawlOverride?: CrawlSnaps
       } else if (e.measurementNeeded) {
         decision = 'defer'
         justification = `À mesurer : aucun mot-clé local au registre (donnée manquante, pas une absence de demande) ; le potentiel estimé pourrait franchir le seuil (${e.basis}). Collecter et mesurer les mots-clés service × ville avant de décider ; aucune page avant mesure.`
-      } else if (!strong && ev.sectorFit === 0 && e.demand !== 'mesurée' && REMOTE.has(s.slug) && ev.keywords === 0) {
+      } else if (!strong && ev.sectorFit === 0 && e.demand !== 'mesurée' && REMOTE.has(s.slug) && ev.keywords === 0 && e.score + rules.weights.demandMeasured < rules.threshold) {
         decision = 'irrelevant'
-        justification = `Aucune base démontrée : ni demande ni mot-clé local au registre, aucun secteur du service prioritaire dans la ville, prestation à distance identique partout (${e.basis}). La page nationale et le hub de la ville couvrent l’intention ; réexamen si une donnée apparaît.`
+        justification = `Non pertinente selon les règles en vigueur : même avec une demande locale mesurée, le score resterait sous le seuil (aucun secteur du service prioritaire dans la ville, prestation à distance identique partout ; ${e.basis}). Ce n’est pas une demande supposée nulle : la page nationale et le hub de la ville couvrent l’intention ; réexamen si une donnée ou une règle change.`
       } else if (e.strategicReview) {
         decision = 'defer'
         justification = `Revue commerciale requise : service stratégique à ${rules.threshold - e.score} point(s) du seuil ; aucune exclusion automatique (${e.basis}). Décision humaine à saisir dans Hooked OS.`
@@ -324,7 +355,12 @@ export async function coverageAudit(payload: Payload, crawlOverride?: CrawlSnaps
         justification = `Score sous le seuil (${e.basis}). Réexamen si une demande est mesurée, un secteur local ou un projet le justifie.`
       }
       out.push({
-        service: s.slug, serviceTitle: s.title, city: city.slug, cityName: city.name, national: false,
+        service: s.slug, serviceTitle: s.title, ...meta,
+        kwTargets: target(sDoc, city.id, city.slug.replace(/^agence-marketing-/, '')),
+        kwCoverage: page ? (decision === 'optimized' ? 'targeted' : 'optimize') : decision === 'create' ? 'dedicated' : !isManual && (e.measurementNeeded || (e.strategicReview && e.demand !== 'mesurée')) ? 'measure' : 'covered',
+        // sans page locale : l'intention est portée par la page de consolidation désignée, sinon par la page nationale du service
+        coveredBy: page ? none : cell.decision?.kind === 'consolidated' && cell.decision.into ? { fr: cell.decision.into, en: null, ar: null } : svcUrls,
+        city: city.slug, cityName: city.name, national: false,
         status: cell.status, urls,
         kwMain: k?.keyword ?? null, kwMainVolume: k ? (k.candidate ? 'candidat généré, non mesuré' : k.volume ? String(k.volume) : (k.volume_range ?? 'non mesuré')) : null,
         kwSecondary: Math.max(0, ev.keywords - 1), keywords: ev.keywords, measured: ev.measured, demand: e.demand,
@@ -355,6 +391,7 @@ export async function coverageAudit(payload: Payload, crawlOverride?: CrawlSnaps
       ...Object.fromEntries((Object.keys(DECISIONS) as DecisionKey[]).map((k) => [k, count(k)])),
       toMeasure: out.filter((x) => x.readiness === 'mesure de la demande requise').length,
       strategicReview: out.filter((x) => x.readiness === 'revue commerciale requise').length,
+      ...Object.fromEntries((Object.keys(KW_COVERAGE) as KwCoverageKey[]).map((k) => [`kw_${k}`, out.filter((x) => x.kwCoverage === k).length])),
     } as Record<string, number>,
   }
 }
@@ -381,10 +418,10 @@ export function compactCrawl(raw: { summary: { base: string; date: string }; gra
 
 /** Export CSV de l'audit (une ligne par combinaison). */
 export function coverageAuditCsv(a: CoverageAuditResult) {
-  const head = ['service', 'ville', 'statut', 'url_fr', 'url_en', 'url_ar', 'mot_cle_principal', 'volume_principal', 'mots_cles_secondaires', 'demande', 'mots_cles_mesures', 'potentiel_commercial_estime', 'performance_seo_reelle', 'opportunite_seo', 'concurrence', 'secteurs_communs', 'signaux_search_console', 'recouvrement_suspecte', 'qualite_contenu', 'similarite_max', 'liens_entrants_contextuels', 'liens_sortants_contextuels', 'profondeur', 'visibilite_ia_reelle', 'preparation_geo', 'cta', 'verification', 'indexation', 'score', 'score_max', 'confiance', 'preparation_publication', 'priorite', 'potentiel_seo', 'decision', 'saisie', 'justification']
+  const head = ['service', 'ville', 'statut', 'url_fr', 'url_en', 'url_ar', 'mot_cle_principal', 'volume_principal', 'mots_cles_secondaires', 'demande', 'mots_cles_mesures', 'potentiel_commercial_estime', 'performance_seo_reelle', 'opportunite_seo', 'concurrence', 'secteurs_communs', 'signaux_search_console', 'recouvrement_suspecte', 'qualite_contenu', 'similarite_max', 'liens_entrants_contextuels', 'liens_sortants_contextuels', 'profondeur', 'visibilite_ia_reelle', 'preparation_geo', 'cta', 'verification', 'indexation', 'score', 'score_max', 'confiance', 'preparation_publication', 'priorite', 'potentiel_seo', 'decision', 'saisie', 'justification', 'categorie', 'mega_menu', 'strategique', 'cible_fr', 'cible_en', 'cible_ar', 'couverture_mot_cle', 'couvert_par_fr', 'couvert_par_en', 'couvert_par_ar']
   const esc = (v: unknown) => `"${String(v ?? '').replace(/"/g, '""')}"`
   const lines = [head.join(',')]
   for (const r of a.rows)
-    lines.push([r.serviceTitle, r.cityName, r.status, r.urls.fr, r.urls.en, r.urls.ar, r.kwMain, r.kwMainVolume, r.kwSecondary, r.demand, r.measured, r.commercialPotential, r.seoPerformance, r.seoOpportunity, r.competition, r.sectorFit, r.cannibalSignals.join(' ; '), r.cannibalSuspected.join(' ; '), r.quality.join(' ; '), r.similarity, r.inbound, r.outbound, r.depth, r.aiVisibility, r.geoReadiness, r.cta, r.verification, r.indexing.join(' ; '), r.score, r.max, r.confidence, r.readiness, r.priority, r.seoPotential, DECISIONS[r.decision], r.manual ? 'manuelle' : 'automatique', r.justification].map(esc).join(','))
+    lines.push([r.serviceTitle, r.cityName, r.status, r.urls.fr, r.urls.en, r.urls.ar, r.kwMain, r.kwMainVolume, r.kwSecondary, r.demand, r.measured, r.commercialPotential, r.seoPerformance, r.seoOpportunity, r.competition, r.sectorFit, r.cannibalSignals.join(' ; '), r.cannibalSuspected.join(' ; '), r.quality.join(' ; '), r.similarity, r.inbound, r.outbound, r.depth, r.aiVisibility, r.geoReadiness, r.cta, r.verification, r.indexing.join(' ; '), r.score, r.max, r.confidence, r.readiness, r.priority, r.seoPotential, DECISIONS[r.decision], r.manual ? 'manuelle' : 'automatique', r.justification, r.category, r.inMenu ? 'oui' : 'non', r.strategic ? 'oui' : 'non', r.kwTargets.fr, r.kwTargets.en, r.kwTargets.ar, KW_COVERAGE[r.kwCoverage], r.coveredBy.fr, r.coveredBy.en, r.coveredBy.ar].map(esc).join(','))
   return '﻿' + lines.join('\n')
 }
