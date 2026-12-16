@@ -1,6 +1,23 @@
 # Changelog
 
 ## Non publié — 2026-12-16
+- Maillage service ↔ secteur bidirectionnel :
+  - les secteurs d'une page service deviennent des liens (jusqu'à 12) ;
+  - la page secteur reprend les services qui la citent dans le CMS ;
+  - test E2E.
+- Inventaire Google Drive en lecture seule : `reports/DRIVE-INVENTAIRE.md`.
+- Insights : article « Shopify ou WordPress pour un site e-commerce au Maroc » (brouillon FR non publié, 9 sources
+  officielles, 6 liens internes, 5 FAQ) ; `scripts/apply-article.ts` ; méthode `redaction-article-seo`.
+
+## 0.35.0 — 16/12/2026 — Avis Google en lecture seule en production (`14a13dc`)
+
+- Production :
+  - migrations `gbp_reviews` et `gbp_reviews_read_only` appliquées ;
+  - synchronisation coupée (`GBP_SYNC_ENABLED` absent) ; 0 avis avant et après ;
+  - signature SEO identique sur 13 pages (title, description, canonical, hreflang, robots) ;
+  - API anonymes refusées (403) ;
+  - E2E 77/77 et 43/43 ; leads 1 → 1.
+- Correctif CI : la date de fraîcheur des avis est calculée hors du rendu (règle de pureté React).
 - **Avis Google simplifiés (lecture seule)** : retrait des réponses aux avis, des liens secteurs / études de cas et de
   « mise en avant » ; ajout de l'« Ordre d'affichage » ; affichage limité à l'accueil et aux pages services ;
   interrupteur `GBP_SYNC_ENABLED` (connexion et synchronisation coupées jusqu'à l'approbation de Google) ;
@@ -13,7 +30,6 @@
   Écran `/admin/google-reviews`, global `google-business`, migration `gbp_reviews` (ajouts uniquement), 10 tests
   unitaires, contrôles `verify-release.sh`, section de la politique de confidentialité préparée en brouillon.
   Voir docs/GOOGLE-BUSINESS-PROFILE.md.
-- Insights : article « Shopify ou WordPress pour un site e-commerce au Maroc » (brouillon FR, 9 sources officielles, 6 liens internes, 5 FAQ) ; `scripts/apply-article.ts` ; méthode `redaction-article-seo`.
 
 ## 0.34.0 — 16/12/2026 — Lot 15 en production (`fe66335`) : médiathèque optimisée
 

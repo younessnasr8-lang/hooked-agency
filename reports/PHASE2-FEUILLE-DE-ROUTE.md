@@ -55,8 +55,8 @@ Dans tous les cas, la page doit avoir un contenu local réellement différencié
 | 14 | Audit éditorial des 27 brouillons (thèmes, langues, cannibalisation) : `reports/AUDIT-EDITORIAL.md` ; publication sur validation seulement | 🟡 audit fait |
 | 15 | Médiathèque : optimisation et métadonnées des images (voir la section dédiée ci-dessous) | ✅ production `fe66335` (16/12) — rapport `reports/MEDIATHEQUE-AVANT-APRES.md` |
 | 16 | Arabe : blog « مدونة هوكد » (Hooked Insights conservé en FR et EN), typographie arabe (interlignage, espacement, RTL) | ✅ production `0a77edb` (16/12) |
-| 17 | Avis Google simplifiés (lecture seule) : note et nombre officiels, avis d'origine, synchro quotidienne et manuelle, accueil et services, attribution et lien vers la fiche, visibilité, mise en avant et ordre dans Hooked OS, libellés FR/EN/AR ; synchronisation réelle coupée jusqu'à l'approbation Google | 🟡 validation staging |
-| 18 | Écosystème Autorité & Preuves (exigences du 16/12, voir la section dédiée) : Google Drive, Portfolio, Centre de preuves, études de cas, YouTube, distribution contextuelle, matrice de couverture | ⏳ |
+| 17 | Avis Google simplifiés (lecture seule) : note et nombre officiels, avis d'origine, synchro quotidienne et manuelle, accueil et services, attribution et lien vers la fiche, visibilité, mise en avant et ordre dans Hooked OS, libellés FR/EN/AR ; synchronisation réelle coupée jusqu'à l'approbation Google | ✅ production `14a13dc` (16/12), synchronisation coupée |
+| 18 | Écosystème Autorité & Preuves (exigences du 16/12, voir la section dédiée) : Google Drive, Portfolio, Centre de preuves, études de cas, YouTube, distribution contextuelle, matrice de couverture | 🟡 phase 1 ✅ ; phase 2 : inventaire Drive (`reports/DRIVE-INVENTAIRE.md`), décisions en attente ; maillage service ↔ secteur en recette |
 
 ## Méga-menu : cible tenue
 

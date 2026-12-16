@@ -1,5 +1,21 @@
 # Progression — 16 décembre 2026
 
+## 16/12 (soir) — Avis Google en production ; lot 18 lancé
+
+- **Phase 1** : avis Google en lecture seule en production (`14a13dc`, 17:00).
+  - Correctif CI préalable sur le code de l'autre session (date calculée hors du rendu).
+  - 2 migrations appliquées ; synchronisation coupée ; signature SEO identique (13 pages) ; API anonymes en 403 ;
+    E2E 77/77 et 43/43 ; leads 1 → 1.
+- **Phase 2** : inventaire Drive en lecture seule (`reports/DRIVE-INVENTAIRE.md`).
+  - Environ 245 fichiers, plus de 5,4 Go : identités, photos, 26 vidéos.
+  - **Aucune preuve de performance** dans le dossier.
+  - Le dossier appartient à un compte personnel tiers.
+  - Import bloqué en attente des droits, des consentements (vidéos santé) et d'un accès serveur au Drive.
+- **Phase 7** (anticipée) : maillage service ↔ secteur.
+  - Cause : les secteurs affichés sur une page service n'étaient pas des liens ; la page secteur ignorait les services
+    qui la citent.
+  - Corrigé (`4bc87e9`), en recette.
+
 ## 16/12 — Lots 13, 16 et 15 en production
 
 - **Lot 13** (`e76cb4c`, 15:05) : Ressources, Hooked Academy, maillage bidirectionnel. Seul échec E2E en production :
