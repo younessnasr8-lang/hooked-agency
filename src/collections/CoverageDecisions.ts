@@ -1,5 +1,8 @@
 import type { CollectionConfig, PayloadRequest } from 'payload'
 import { hasRole, type Role } from '../access/roles'
+import { AUTO_REASON } from '../lib/coverageRules'
+
+export { AUTO_REASON }
 
 const canSeo = ({ req }: { req: PayloadRequest }) => hasRole(req.user as { roles?: Role[] }, 'admin', 'seo', 'analyst', 'editor')
 const canEdit = ({ req }: { req: PayloadRequest }) => hasRole(req.user as { roles?: Role[] }, 'admin', 'seo')
@@ -51,7 +54,13 @@ export const CoverageDecisions: CollectionConfig = {
       type: 'textarea',
       required: true,
       label: 'Motif',
-      admin: { description: 'Données réelles uniquement : demande mesurée ou non, contenu local disponible ou non, doublon évité.' },
+      admin: { description: 'Données réelles uniquement : demande mesurée ou non, contenu local disponible ou non, doublon évité. Une décision saisie ici est manuelle : les scripts de réexamen ne la modifient jamais.' },
+      // Une modification humaine doit porter son propre motif : un texte au format automatique serait ensuite
+      // réécrit par le réexamen (scripts/reassess-coverage.ts ne touche qu'aux motifs automatiques).
+      validate: (v: unknown, { req }: { req: PayloadRequest }) =>
+        req?.user && AUTO_REASON.test(String(v ?? ''))
+          ? 'Décision manuelle : rédigez votre propre motif (preuves, source) ; le texte automatique ne peut pas être conservé tel quel.'
+          : true,
     },
     {
       name: 'consolidatedInto',

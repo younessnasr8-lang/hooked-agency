@@ -168,7 +168,8 @@ export async function ServiceTemplate({
   // Outils gratuits liés à ce service (registre indexé par slug FR)
   const frSlug = (await getServices('fr')).find((x) => x.id === service.id)?.slug
   // Page tarifs : services publiés ayant une définition (sinon la page tarifs renvoie 404)
-  const hasPricing = service._status === 'published' && (await getPricingIndex()).has(service.id)
+  const pricingDef = service._status === 'published' ? (await getPricingIndex()).get(service.id) : undefined
+  const hasPricing = Boolean(pricingDef)
   const toolLinks = TOOLS.filter((x) => x.service && x.service === frSlug).map((x) => ({
     href: toolPath(locale, x),
     label: x.loc[locale].title,
@@ -200,9 +201,12 @@ export async function ServiceTemplate({
   }[]
   const articles = chosen.length ? chosen : await getPostsForService(locale, service.id)
   const pricing = service.pricing
+  // Facteurs et prestations : saisie CMS, sinon définition de la page tarifs (services de l'architecture 77)
+  const pricingFactors = pricing?.factors?.length ? pricing.factors : (pricingDef?.loc[locale].factors ?? [])
+  const pricingIncluded = pricing?.included?.length ? pricing.included : (pricingDef?.loc[locale].included ?? [])
   const showPricing = Boolean(
-    pricing?.factors?.length ||
-    pricing?.included?.length ||
+    pricingFactors.length ||
+    pricingIncluded.length ||
     (pricing?.rangesValidated && pricing.ranges?.length),
   )
 
@@ -533,11 +537,11 @@ export async function ServiceTemplate({
                 </p>
               )}
             </div>
-            {pricing?.factors && pricing.factors.length > 0 && (
+            {pricingFactors.length > 0 && (
               <div>
                 <h3 className="font-semibold text-violet-light">{t.page.pricingFactors}</h3>
                 <ul className="mt-3 space-y-2 text-sm text-white/85">
-                  {pricing.factors.map((f) => (
+                  {pricingFactors.map((f) => (
                     <li key={f} className="flex gap-2">
                       <CheckCircle2
                         className="mt-0.5 size-4 shrink-0 text-violet-light"
@@ -561,12 +565,11 @@ export async function ServiceTemplate({
                   ))}
                 </dl>
               ) : (
-                pricing?.included &&
-                pricing.included.length > 0 && (
+                pricingIncluded.length > 0 && (
                   <>
                     <h3 className="font-semibold text-violet-light">{t.page.pricingIncluded}</h3>
                     <ul className="mt-3 space-y-2 text-sm text-white/85">
-                      {pricing.included.map((f) => (
+                      {pricingIncluded.map((f) => (
                         <li key={f} className="flex gap-2">
                           <CheckCircle2
                             className="mt-0.5 size-4 shrink-0 text-violet-light"

@@ -15,6 +15,9 @@ import { getPayload } from 'payload'
 import config from '../src/payload.config'
 import { P3 } from './content-local-pages/p3'
 import type { Loc } from './content-local-pages/types'
+import { AUTO_REASON, evaluateCell, loadRules } from '../src/lib/coverageRules'
+import { coverageEvidence } from '../src/lib/coverageEvidence'
+import { coverageMatrix } from '../src/lib/coverage'
 
 const APPLY = process.argv.includes('--apply')
 const site = process.env.NEXT_PUBLIC_SITE_URL ?? ''
@@ -57,7 +60,29 @@ const payload = await getPayload({ config })
 const bySlug = async (collection: string, slug: string) =>
   (await payload.find({ collection: collection as never, where: { slug: { equals: slug } }, locale: 'fr', draft: true, limit: 1, ...o })).docs[0] as { id: number } | undefined
 
+// 1 bis. le réexamen de la couverture doit avoir réussi récemment, avec les règles en vigueur : sinon aucune publication
+{
+  const { versionId } = await loadRules(payload)
+  const last = (await payload.find({ collection: 'integration-runs', where: { integration: { equals: 'coverage-reassessment' } }, sort: '-createdAt', limit: 1, ...o })).docs[0] as { status?: string; message?: string; createdAt?: string } | undefined
+  let ver: number | null | undefined
+  try {
+    ver = last?.message ? (JSON.parse(last.message) as { rulesVersion?: number | null }).rulesVersion : undefined
+  } catch {
+    ver = undefined
+  }
+  const age = last?.createdAt ? (Date.now() - new Date(last.createdAt).getTime()) / 3600000 : Infinity
+  if (!last || last.status !== 'ok' || age > 24 || (ver ?? null) !== versionId) {
+    console.log(`✘ publication bloquée : dernier réexamen de la couverture ${!last ? 'absent' : last.status !== 'ok' ? 'en échec' : age > 24 ? `ancien de ${Math.round(age)} h` : 'fait avec d\'autres règles'} ; relancer scripts/reassess-coverage.ts --apply`)
+    process.exit(1)
+  }
+  console.log(`✔ réexamen de la couverture réussi il y a ${Math.round(age * 10) / 10} h, règles en vigueur`)
+}
+
 // 2. slugs libres (une URL = une seule page, dans chaque langue)
+const skip = new Set<string>()
+// verdict actuel des règles en vigueur : une décision automatique « en préparation » doit aussi être « justifiée » (pas « à mesurer »)
+const { rules: RULES } = await loadRules(payload)
+const { evidence: EVIDENCE } = await coverageEvidence(payload, await coverageMatrix(payload), RULES)
 const PUBLIC = ['services', 'cities', 'sectors', 'local-services', 'pages', 'posts', 'case-studies'] as const
 for (const d of P3) {
   const svc = await bySlug('services', d.service)
@@ -65,9 +90,15 @@ for (const d of P3) {
   if (!svc || !city) issues.push(`${d.service} × ${d.city} : ${!svc ? 'service' : 'ville'} introuvable`)
   const own = await bySlug('local-services', d.loc.fr.slug)
   // seule une combinaison jugée justifiée par le réexamen (« en préparation ») peut être publiée
-  if (svc && city && !own) {
-    const dec = (await payload.find({ collection: 'coverage-decisions', where: { and: [{ service: { equals: svc.id } }, { city: { equals: city.id } }] }, limit: 1, ...o })).docs[0] as { decision?: string } | undefined
-    if (dec?.decision !== 'in-progress') issues.push(`${d.service} × ${d.city} : non justifiée par le réexamen de la couverture (décision ${dec?.decision ?? 'absente'})`)
+  if (svc && city && (own as { _status?: string } | undefined)?._status !== 'published') {
+    const dec = (await payload.find({ collection: 'coverage-decisions', where: { and: [{ service: { equals: svc.id } }, { city: { equals: city.id } }] }, limit: 1, ...o })).docs[0] as { decision?: string; reason?: string } | undefined
+    const manual = dec?.reason && !AUTO_REASON.test(dec.reason)
+    const ev = EVIDENCE.get(`${svc.id}:${city.id}`)
+    const verdict = ev ? evaluateCell(ev, RULES).verdict : 'non justifiée'
+    if (dec?.decision !== 'in-progress' || (!manual && verdict !== 'justifiée')) {
+      skip.add(d.loc.fr.slug)
+      console.log(`– non publiée : ${d.service} × ${d.city} n'est pas justifiée par le réexamen de la couverture (décision ${dec?.decision ?? 'absente'}, verdict ${verdict}) ; contenu conservé pour un réexamen`)
+    }
   }
   for (const l of LOCS)
     for (const c of PUBLIC) {
@@ -88,6 +119,7 @@ const pick = (x: Record<string, unknown>) =>
     Array.isArray(x[k]) ? (x[k] as Record<string, unknown>[]).map(({ id: _i, ...r }) => r) : x[k],
   )) + JSON.stringify([(x.seo as Record<string, unknown> | undefined)?.title, (x.seo as Record<string, unknown> | undefined)?.description, (x.seo as Record<string, unknown> | undefined)?.primaryKeyword, x.review, x.qualityChecked, x._status])
 for (const d of P3) {
+  if (skip.has(d.loc.fr.slug)) continue
   const svc = (await bySlug('services', d.service))!
   const city = (await bySlug('cities', d.city))!
   let id = (await bySlug('local-services', d.loc.fr.slug))?.id

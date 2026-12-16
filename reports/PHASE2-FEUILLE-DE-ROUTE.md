@@ -13,8 +13,8 @@ procédure :
 
 | Exigence | Cible | État au 15/12 |
 |---|---|---|
-| Services nationaux publiés | 77 | 38 ; 13 nommés par le client à créer (lot 4) ; 26 non nommés (voir `ARCHITECTURE-77-SERVICES.md`) |
-| Hubs villes | 8 | 6 (Mohammedia, Fès à créer) |
+| Services nationaux publiés | 77 | ✅ 77 en production (`46959c6`, 15/12) : 231 URL, 43 au menu, 34 hors menu (vérifié en base) |
+| Hubs villes | 8 | ✅ 8 en production (`0eec13b`, 15/12) |
 | Combinaisons suivies dans le Coverage Manager | 693 (77 + 616) | 266 (38 + 228), toutes documentées |
 | URL localisées potentielles | 2 079 | 798 suivies |
 | Pages service × ville publiées | toutes les combinaisons justifiées | 32 |
@@ -41,20 +41,17 @@ Dans tous les cas, la page doit avoir un contenu local réellement différencié
 | 1 | 13 pages locales, secteur BTP, méga-menu, élision, mots-clés EN | ✅ production `87a87eb` |
 | 2 | Registre des décisions de couverture ; 196 combinaisons documentées | ✅ production `ea6847f` |
 | 3 | Maillage par les modèles : cartes secteurs, badge et fil d'Ariane des villes, secteurs locaux, tarifs ; rotation des « autres tarifs » ; BTP rattaché à 4 services | ✅ production `3ed8bbe` |
-| 4 | Services nommés dans le plan (13) : catégorie `crm` ajoutée au champ des services (migration additive), création FR/EN/AR, hors menu par défaut, relations des chaînes du plan, secteurs, tarifs, Coverage Manager ; publication progressive après contrôle qualité | 🔵 prochain lot |
-| 4b | Hubs Mohammedia et Fès (contenu local réel, FR/EN/AR) ; documentation de leurs 76 combinaisons ; 3 pages « en préparation » (publicité digitale × Rabat, × Agadir ; community management × Rabat) | ⏳ |
-| 5 | Réexamen des 124 consolidées et 69 différées selon le critère multiple ci-dessus ; publication des pages locales justifiées (priorité aux services à potentiel de leads : création de site, SEO, publicité, réseaux sociaux, communication, production) | ⏳ |
-| 6 | Maillage contextuel : pages « Notre agence » et « Expertises » ; hubs Tarifs, Outils, Villes ; guide SEO ; FAQ et contenus vers les pages commerciales ; matrice services × secteurs | ⏳ |
-| 7 | Pages secteurs et tarifs : optimisation, éléments de conversion, preuves sociales vérifiées uniquement | ⏳ |
-| 8 | 27 articles : préparation à la publication. Publication seulement après validation éditoriale, circuit distinct. | ⏳ |
-| 9 | Outils gratuits et formulaires : conversion, qualification des leads | ⏳ |
-| 10 | Hooked OS : contrôles qualité automatiques après chaque publication (liens rendus, orphelines, profondeur, mentions non liées, combinaisons non documentées) | ⏳ |
-| 11 | 26 services non nommés, place au menu (6 au menu sur les 39), matrice complète 77 × 18 et 77 × 8 | ⛔ noms à recevoir (`reports/ARCHITECTURE-77-SERVICES.md`, §6) |
+| 4 | 39 services approuvés (4a à 4e), méga-menu exactement 43 / 34 | ✅ production `46959c6` |
+| 5 | Hubs Mohammedia et Fès ; tarifs par slug et 8 pages tarifs ; 17 secteurs reliés aux services de l'architecture 77 ; matrice 77 × 8 documentée (616 locales + 77 nationales = 693) | ✅ production `0eec13b` |
+| 6 | Réexamen des 616 combinaisons à critères séparés (demande mesurée ou non, intention, secteurs, potentiel local, différenciation, cannibalisation), export ; publication progressive des pages locales justifiées (4 au premier passage) | 🔵 staging `0637cc6` |
+| 7 | Maillage contextuel : lien vers la page tarifs depuis tous les services qui en ont une (défaut constaté le 15/12), pages « Notre agence » et « Expertises », hubs Tarifs, Outils, Villes ; FAQ et contenus vers les pages commerciales | ⏳ |
+| 8 | Pages secteurs et tarifs : optimisation, éléments de conversion, preuves sociales vérifiées uniquement | ⏳ |
+| 9 | 27 articles : préparation à la publication. Publication seulement après validation éditoriale, circuit distinct. | ⏳ |
+| 10 | Outils gratuits et formulaires : conversion, qualification des leads | ⏳ |
+| 11 | Hooked OS : contrôles qualité automatiques après chaque publication (liens rendus, orphelines, profondeur, mentions non liées, combinaisons non documentées) | ⏳ |
+| 12 | Lots suivants de pages locales justifiées, selon l'export du lot 6 et les volumes mesurés | ⏳ |
 
-## Blocage restant
+## Méga-menu : cible tenue
 
-Le plan de maillage du 14/12 fixe les 8 catégories, les 8 marchés et la répartition 43 / 34. Il nomme 13 services
-absents de la production. Il ne nomme pas les 26 autres, ni lesquels des 39 entrent au menu. L'historique complet
-des échanges et le dépôt ont été vérifiés le 15/12 : cette liste n'y figure pas.
-
-La référence permanente est `reports/ARCHITECTURE-77-SERVICES.md`. La liste des 26 sera ajoutée dès réception.
+43 au menu, 34 hors menu, vérifié en base de production le 15/12. Pour y parvenir, « Accompagnement marketing 360° »
+est sorti du menu (publié, indexable, réversible ; voir `ARCHITECTURE-77-SERVICES.md`).

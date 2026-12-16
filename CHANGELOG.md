@@ -1,5 +1,92 @@
 # Changelog
 
+## 0.30.0 — 16/12/2026 — Phase 2, lots 6 et 7 : couverture locale fondée sur des preuves
+
+- **Règles de couverture v2** (`src/lib/coverageRules.ts`, `src/lib/coverageEvidence.ts`), transparentes et modifiables
+  dans Hooked OS.
+  - États de la demande séparés : mesurée, mesurée très faible, non mesurée, manquante.
+    Un volume non mesuré est une opportunité, jamais une demande confirmée.
+  - Une donnée manquante ne vaut ni point ni pénalité. Verdict « à mesurer » : la décision n'est ni promue ni
+    rétrogradée tant que les mots-clés service × ville ne sont pas mesurés. Aucune combinaison n'est justifiée sur
+    les seuls critères estimés.
+  - Cannibalisation démontrée, jamais déduite de la catégorie. Vérifiée : Search Console, au moins 2 pages sur une
+    même requête. Suspectée : mots-clés normalisés communs avec une page publiée dans la ville, ou intention déclarée
+    proche. Google Ads et Meta Ads sont des intentions distinctes.
+  - Pondérations, seuil et bornes versionnés (journal des intégrations « coverage-rules »). Formulaire réservé aux
+    rôles admin et SEO, motif obligatoire.
+- **Réexamen fiabilisé** (`scripts/reassess-coverage.ts`).
+  - Date de réexamen posée sur toute rétrogradation, ce qui corrige l'échec du lot 6.
+  - Chaque passage est consigné (« coverage-reassessment », ok ou error) ; code de sortie 1 en cas d'échec.
+  - Décisions manuelles jamais réécrites : les motifs automatiques sont reconnus par `AUTO_REASON` ; l'expression
+    oubliait les motifs « Demande locale mesurée », c'est corrigé. Un humain qui modifie une décision doit rédiger
+    son propre motif.
+  - Aucune page publiée n'est dépubliée par un score.
+- **Publication des pages locales verrouillée** (`scripts/apply-phase2-local.ts`).
+  - Conditions : dernier réexamen réussi, de moins de 24 h, fait avec les règles en vigueur ; verdict actuel
+    « justifiée », ou décision manuelle.
+  - Sinon la page reste en brouillon et son contenu est conservé.
+- **Audit des 693 combinaisons** (`src/lib/coverageAudit.ts`, `scripts/audit-coverage.ts`, `/api/coverage-audit-csv`).
+  - Chaque langue est vérifiée séparément sur le HTML rendu (crawl enregistré).
+  - « Optimisée » exige un crawl de moins de 7 jours et les trois langues vérifiées.
+  - Performance SEO réelle et visibilité IA réelle sont distinctes de l'opportunité SEO et de la préparation GEO.
+  - Filtres : service, ville, statut, priorité, potentiel SEO. Export CSV.
+- **Lien vers la page tarifs** sur tous les services qui en ont une (il manquait sur les 8 nouveaux).
+- **CI** : codes de sortie réels (aucun tube ne masque plus `tsc`) ; le staging s'arrête si la CI ou le build échoue ;
+  6 tests unitaires de couverture.
+
+## 0.29.0 — 15/12/2026 — Phase 2, lot 5 : 8 villes, tarifs par slug, secteurs reliés (en production, `0eec13b`)
+
+- **Hubs Mohammedia et Fès en FR, EN et AR.**
+  - Contexte local, enjeux, méthode et 5 FAQ ; aucun bureau revendiqué.
+  - Intégrés à Hooked OS : classification des mots-clés, scoring CRM, assistant SEO, prompts GEO.
+  - 8 villes publiées.
+- **Tarifs indexés par slug FR** au lieu de l'identifiant numérique, propre à chaque base.
+  - 8 pages tarifs ajoutées pour les nouveaux services du menu, sans montant : agence digitale, YouTube Ads,
+    agence web, site e-commerce, production vidéo, motion design, photographie, SMS marketing.
+  - Hub : 29 pages ; sitemap : 87 URL.
+- **Secteurs.** 17 pages secteurs reliées aux services pertinents de l'architecture 77 (ajout seul, de 8 à 11
+  services recommandés chacune).
+  - Le 18e secteur, « E-commerce », garde sa page désactivée depuis le lot 1 : c'est un doublon de « Retail &
+    e-commerce ».
+- **Couverture : 616 combinaisons locales documentées, 0 non documentée.**
+  - Elles se répartissent en 32 pages publiées et 584 décisions.
+  - Avec les 77 pages nationales, cela fait 693 combinaisons.
+- **Mesure en production (15/12, 22:56).**
+  - 11 URL conformes ; second passage des scripts : 0 écriture.
+  - E2E 73/73 et 39/39 ; 0 lead créé.
+  - Sauvegarde : `avant-phase2-lot5-20261215-2256.dump`.
+- **Corrections avant production (constatées au staging).**
+  - La réponse de recommandation arabe des deux villes était sous les 80 mots requis.
+  - Les prompts GEO des nouvelles villes ne couvraient pas les services existants.
+
+## 0.28.0 — 15/12/2026 — Phase 2, lot 4 : architecture des 77 services (en production, `46959c6`)
+
+- **39 services créés en FR, EN et AR.** Ils suivent la liste approuvée par le client
+  (`reports/ARCHITECTURE-77-SERVICES.md`, §6), avec des contenus différenciés : réponse directe GEO, enjeux,
+  sous-services, livrables, méthode, 6 FAQ, SEO et intelligence de recherche.
+  - Lot 4a : 8 services du méga-menu, repositionnement UGC de « Vidéo & UGC » (URL conservée).
+  - Lot 4b : 5 services SEO.
+  - Lot 4c : 6 services web.
+  - Lot 4d : 9 services branding, production et social.
+  - Lot 4e : 11 services stratégie, publicité, CRM et IA.
+- **Méga-menu : exactement 43 au menu, 34 hors menu.**
+  - Publicité digitale et Génération de leads B2B restent hors menu.
+  - « Accompagnement marketing 360° » sort du menu (offre portée par « Agence digitale »).
+  - Tous restent publiés et indexables.
+- **Maillage.**
+  - Cartes de sous-services des services existants reliées aux nouvelles pages.
+  - Services complémentaires réciproques.
+  - Un mot-clé de la base ne peut plus cibler deux services (contrôle bloquant).
+- **Idempotence.** Le script ne réécrit plus un service identique (empreinte par langue) et n'écrasait plus les
+  mises à jour des pages existantes (bug corrigé au lot 4b).
+- **Mesure en production (15/12, 20:01).**
+  - Services publiés : 51 → 77 (231 URL nationales) ; mots-clés : 23 282 → 23 537.
+  - 127 mots-clés rattachés ; 255 variantes à mesurer ; prompts GEO : +1 950.
+  - Couverture : 462 combinaisons locales, 0 non documentée.
+  - 79 URL du lot en 200, un seul H1, sans noindex.
+  - Second passage : 0 écriture ; E2E 73/73 et 39/39 ; 0 lead créé.
+  - Sauvegarde : `avant-phase2-lot4c-20261215-2001.dump`.
+
 ## 0.27.1 — 15/12/2026 — Phase 2, lot 3 : maillage par les modèles (en production, `3ed8bbe`)
 
 - **Nouveaux liens.**

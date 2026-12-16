@@ -3,6 +3,9 @@ import { DefaultTemplate } from '@payloadcms/next/templates'
 import { Gutter } from '@payloadcms/ui'
 import { redirect } from 'next/navigation'
 import { coverageMatrix, type Cell } from '@/lib/coverage'
+import { coverageAudit, DECISIONS, type CoverageAuditResult, type DecisionKey } from '@/lib/coverageAudit'
+import { loadRules, RULE_LABELS, type CoverageRules } from '@/lib/coverageRules'
+import { hasRole, type Role } from '@/access/roles'
 
 const box: React.CSSProperties = { border: '1px solid var(--theme-elevation-150)', borderRadius: 8, padding: 16, overflowX: 'auto' }
 const th: React.CSSProperties = { textAlign: 'start', padding: '6px 8px', borderBottom: '1px solid var(--theme-elevation-150)', fontWeight: 600, whiteSpace: 'nowrap', position: 'sticky', top: 0, background: 'var(--theme-elevation-0)' }
@@ -47,11 +50,163 @@ function CellView({ c }: { c: Cell }) {
   return c.ids[0] ? <a href={`/admin/collections/local-services/${c.ids[0]}`} style={{ textDecoration: 'none' }}>{body}</a> : body
 }
 
+
+const DEC_COLORS: Record<DecisionKey, string> = { optimized: '#16a34a', improve: '#d97706', create: '#6236F5', consolidate: '#2563eb', defer: '#64748b', irrelevant: 'var(--theme-elevation-400)' }
+const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v) ?? ''
+
+/** Règles de score : valeurs en vigueur, modification (admin, SEO) et historique des versions. */
+function RulesSection({ current, source, history, canEdit, notice }: { current: CoverageRules; source: string; history: { id: number; createdAt: string; message?: string }[]; canEdit: boolean; notice: string }) {
+  return (
+    <>
+      <h2 style={{ margin: '28px 0 4px' }} id="regles">Règles de score des combinaisons locales</h2>
+      <p style={{ opacity: 0.7, marginTop: 0, maxWidth: 950 }}>
+        En vigueur : {source}. Une donnée manquante ne donne ni point ni pénalité ; un volume non mesuré est une opportunité, jamais une demande confirmée ;
+        la cannibalisation se démontre (Search Console, mots-clés communs, intention déclarée proche), jamais par la catégorie. Chaque modification crée une version
+        (journal des intégrations) ; le réexamen doit être relancé avant toute publication. Les décisions saisies à la main ne sont jamais modifiées par les scripts.
+      </p>
+      {notice && <p style={{ color: notice.startsWith('✔') ? '#16a34a' : '#dc2626' }}>{notice}</p>}
+      <form method="post" action="/api/coverage-rules" style={{ ...box, display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', gap: 10 }}>
+        {(Object.keys(RULE_LABELS) as (keyof CoverageRules['weights'])[]).map((k) => (
+          <label key={k} style={{ display: 'flex', flexDirection: 'column', fontSize: 12, gap: 2 }}>
+            {RULE_LABELS[k]}
+            <input type="number" step="1" name={`w.${k}`} defaultValue={current.weights[k]} disabled={!canEdit} style={{ padding: 4 }} />
+          </label>
+        ))}
+        <label style={{ display: 'flex', flexDirection: 'column', fontSize: 12, gap: 2 }}>
+          Seuil de justification
+          <input type="number" step="1" name="threshold" defaultValue={current.threshold} disabled={!canEdit} style={{ padding: 4 }} />
+        </label>
+        <label style={{ display: 'flex', flexDirection: 'column', fontSize: 12, gap: 2 }}>
+          Demande nationale minimale (mots-clés)
+          <input type="number" step="1" name="nationalDemandMin" defaultValue={current.nationalDemandMin} disabled={!canEdit} style={{ padding: 4 }} />
+        </label>
+        <label style={{ display: 'flex', flexDirection: 'column', fontSize: 12, gap: 2 }}>
+          Recouvrement de mots-clés pour suspecter une cannibalisation (0 à 1)
+          <input type="number" step="0.05" name="overlapMin" defaultValue={current.overlapMin} disabled={!canEdit} style={{ padding: 4 }} />
+        </label>
+        <label style={{ display: 'flex', flexDirection: 'column', fontSize: 12, gap: 2, gridColumn: '1 / -1' }}>
+          Motif de la modification (obligatoire)
+          <input type="text" name="reason" required minLength={10} disabled={!canEdit} style={{ padding: 4 }} />
+        </label>
+        <div>{canEdit ? <button type="submit" style={{ padding: '5px 12px' }}>Enregistrer une nouvelle version</button> : <span style={{ fontSize: 12, opacity: 0.7 }}>Modification réservée aux rôles admin et SEO.</span>}</div>
+      </form>
+      {history.length > 0 && (
+        <ul style={{ fontSize: 12, opacity: 0.8 }}>
+          {history.map((h) => {
+            let why = ''
+            try {
+              why = (JSON.parse(h.message ?? '{}') as { reason?: string }).reason ?? ''
+            } catch {
+              why = ''
+            }
+            return <li key={h.id}>Version #{h.id} du {String(h.createdAt).slice(0, 16).replace('T', ' ')}{why ? ` : ${why}` : ''}</li>
+          })}
+        </ul>
+      )}
+    </>
+  )
+}
+
+/** Audit des 693 combinaisons : filtres (service, ville, décision, priorité, potentiel SEO) en paramètres d'URL. */
+function AuditSection({ a, q }: { a: CoverageAuditResult; q: Record<string, string> }) {
+  const rows = a.rows.filter(
+    (r) =>
+      (!q.svc || r.service === q.svc) &&
+      (!q.city || r.city === q.city) &&
+      (!q.decision || r.decision === q.decision) &&
+      (!q.priority || r.priority === q.priority) &&
+      (!q.seo || r.seoPotential === q.seo),
+  )
+  const services = [...new Map(a.rows.map((r) => [r.service, r.serviceTitle])).entries()]
+  const LBL: Record<string, string> = { svc: 'Service', city: 'Ville', decision: 'Statut', priority: 'Priorité commerciale', seo: 'Potentiel SEO' }
+  const sel = (name: string, options: [string, string][]) => (
+    <label style={{ display: 'inline-flex', flexDirection: 'column', fontSize: 12, gap: 2 }}>
+      {LBL[name]}
+      <select name={name} defaultValue={q[name] ?? ''} style={{ padding: 4 }}>
+        <option value="">Tous</option>
+        {options.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
+      </select>
+    </label>
+  )
+  return (
+    <>
+      <h2 style={{ margin: '28px 0 4px' }} id="audit">Audit des {a.totals.combinations} combinaisons</h2>
+      <p style={{ opacity: 0.7, marginTop: 0, maxWidth: 950 }}>
+        {a.totals.local} locales + {a.totals.national} nationales · règles : {a.rules.source} (seuil {a.rules.threshold}) · vérification du HTML rendu :{' '}
+        {a.crawl ? <b style={{ color: a.crawl.fresh ? '#16a34a' : '#dc2626' }}>crawl du {a.crawl.date.slice(0, 16).replace('T', ' ')} ({a.crawl.ageDays} j, {a.crawl.pages} pages){a.crawl.fresh ? '' : ' : périmé, à refaire'}</b> : <b style={{ color: '#dc2626' }}>aucun crawl : pages non vérifiées</b>} ·
+        Search Console : {a.gscRows ? `${a.gscRows} lignes` : 'aucune donnée importée (performance réelle et cannibalisation vérifiée non mesurables)'}. « Publiée et optimisée » exige un crawl de moins de 7 jours avec les trois langues vérifiées.{' '}
+        <a href="/api/coverage-audit-csv">Exporter l’audit en CSV</a> · <a href="/admin/collections/coverage-decisions">Saisir une décision manuelle</a>
+      </p>
+      <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', margin: '10px 0' }}>
+        {(Object.keys(DECISIONS) as DecisionKey[]).map((k) => (
+          <a key={k} href={`?decision=${k}#audit`} style={{ ...box, padding: '8px 12px', textDecoration: 'none', borderColor: DEC_COLORS[k] }}>
+            <div style={{ fontSize: 12, opacity: 0.8 }}>{DECISIONS[k]}</div>
+            <div style={{ fontSize: 18, fontWeight: 700, color: DEC_COLORS[k] }}>{a.totals[k]}</div>
+            {k === 'defer' && <div style={{ fontSize: 11, opacity: 0.7 }}>dont {a.totals.toMeasure} à mesurer</div>}
+          </a>
+        ))}
+      </div>
+      <form method="get" action="#audit" style={{ display: 'flex', gap: 10, flexWrap: 'wrap', alignItems: 'flex-end', margin: '8px 0 12px' }}>
+        {sel('svc', services)}
+        {sel('city', [['(national)', 'National'], ...a.cities.map((c) => [c.slug, c.name] as [string, string])])}
+        {sel('decision', (Object.keys(DECISIONS) as DecisionKey[]).map((k) => [k, DECISIONS[k]]))}
+        {sel('priority', [['P1', 'P1'], ['P2', 'P2'], ['P3', 'P3']])}
+        {sel('seo', [['élevé', 'Élevé'], ['moyen', 'Moyen'], ['faible', 'Faible']])}
+        <button type="submit" style={{ padding: '5px 12px' }}>Filtrer</button>
+        <a href="?#audit" style={{ fontSize: 12 }}>Réinitialiser</a>
+        <span style={{ fontSize: 12, opacity: 0.7 }}>{rows.length} combinaison(s)</span>
+      </form>
+      <div style={{ ...box, maxHeight: '70vh' }}>
+        <table style={{ width: '100%', fontSize: 12, borderCollapse: 'collapse' }}>
+          <thead>
+            <tr>
+              {['Service', 'Ville', 'Statut', 'Page', 'Mot-clé principal', 'Demande mesurée', 'Potentiel commercial (estimé)', 'Performance SEO réelle', 'Opportunité SEO', 'Cannibalisation vérifiée · suspectée', 'Liens entrants · sortants', 'Visibilité IA réelle', 'Préparation GEO', 'CTA', 'Vérification', 'Score · confiance', 'Préparation', 'Priorité · SEO', 'Justification'].map((h) => <th key={h} style={th}>{h}</th>)}
+            </tr>
+          </thead>
+          <tbody>
+            {rows.slice(0, 400).map((r) => (
+              <tr key={`${r.service}|${r.city}`}>
+                <td style={td}>{r.serviceTitle}</td>
+                <td style={td}>{r.cityName}</td>
+                <td style={{ ...td, color: DEC_COLORS[r.decision], fontWeight: 600 }}>{DECISIONS[r.decision]}{r.manual ? ' (manuelle)' : ''}</td>
+                <td style={td}>{(['fr', 'en', 'ar'] as const).map((l) => (r.urls[l] ? <a key={l} href={r.urls[l]!} target="_blank" rel="noopener" style={{ marginInlineEnd: 4 }}>{l.toUpperCase()}</a> : <span key={l} style={{ marginInlineEnd: 4, opacity: 0.4 }}>··</span>))}</td>
+                <td style={{ ...td, whiteSpace: 'normal', minWidth: 160 }}>{r.kwMain ?? '—'}{r.kwMain && <span style={{ opacity: 0.6 }}> ({r.kwMainVolume}) +{r.kwSecondary}</span>}</td>
+                <td style={td}>{r.demand}{r.measured ? ` (${r.measured})` : ''}</td>
+                <td style={{ ...td, whiteSpace: 'normal', minWidth: 180 }}>{r.commercialPotential}</td>
+                <td style={{ ...td, whiteSpace: 'normal', minWidth: 160 }}>{r.seoPerformance}</td>
+                <td style={{ ...td, whiteSpace: 'normal', minWidth: 160 }}>{r.seoOpportunity}</td>
+                <td style={{ ...td, whiteSpace: 'normal', minWidth: 160 }}>{r.cannibalVerified.join(' ; ') || '—'} · {r.cannibalSuspected.join(' ; ') || '—'}</td>
+                <td style={td}>{r.inbound ?? '—'} · {r.outbound ?? '—'}</td>
+                <td style={{ ...td, whiteSpace: 'normal', minWidth: 150 }}>{r.aiVisibility}</td>
+                <td style={{ ...td, whiteSpace: 'normal', minWidth: 150 }}>{r.geoReadiness}</td>
+                <td style={td}>{r.cta}</td>
+                <td style={td}>{r.verification}</td>
+                <td style={td}>{r.score === null ? '—' : `${r.score}/${r.max} · ${r.confidence}`}</td>
+                <td style={td}>{r.readiness}</td>
+                <td style={td}>{r.priority} · {r.seoPotential}</td>
+                <td style={{ ...td, whiteSpace: 'normal', minWidth: 360 }}>{r.justification}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        {rows.length > 400 && <p style={{ fontSize: 12, opacity: 0.7 }}>400 premières lignes affichées : affinez les filtres ou exportez le CSV.</p>}
+      </div>
+    </>
+  )
+}
+
 /** Hooked OS → Couverture : matrice Service × Ville × Langue, secteurs et sous-services (calculée à la volée). */
 export async function CoverageView({ initPageResult, params, searchParams }: AdminViewServerProps) {
   const { req, permissions, locale, visibleEntities } = initPageResult
   if (!req.user) redirect('/admin/login')
   const c = await coverageMatrix(req.payload)
+  const audit = await coverageAudit(req.payload, undefined, c)
+  const sp = (searchParams ?? {}) as Record<string, string | string[] | undefined>
+  const q = Object.fromEntries(['svc', 'city', 'decision', 'priority', 'seo'].map((k) => [k, one(sp[k])]))
+  const { rules, source } = await loadRules(req.payload)
+  const history = (await req.payload.find({ collection: 'integration-runs', where: { integration: { equals: 'coverage-rules' } }, sort: '-createdAt', limit: 5, overrideAccess: true, depth: 0 })).docs as unknown as { id: number; createdAt: string; message?: string }[]
+  const canEditRules = hasRole(req.user as { roles?: Role[] }, 'admin', 'seo')
+  const notice = one(sp.regles) === 'ok' ? '✔ Nouvelle version des règles enregistrée : relancer le réexamen avant toute publication.' : one(sp.regles) ? `✘ ${one(sp.regles)}` : ''
   const t = c.totals
   const kpi: [string, number | string][] = [
     ['Services (publiés)', `${t.services} (${t.servicesPublished})`],
@@ -118,6 +273,8 @@ export async function CoverageView({ initPageResult, params, searchParams }: Adm
             </tbody>
           </table>
         </div>
+        <AuditSection a={audit} q={q} />
+        <RulesSection current={rules} source={source} history={history} canEdit={canEditRules} notice={notice} />
         <h2 style={{ margin: '28px 0 8px' }}>Secteurs × services</h2>
         <div style={box}>
           <table style={{ width: '100%', fontSize: 12.5, borderCollapse: 'collapse' }}>

@@ -1,4 +1,63 @@
-# Progression — 14 décembre 2026
+# Progression — 16 décembre 2026
+
+## 16/12 — Couverture locale v2 (preuves) : code prêt, staging à lancer
+
+- **Contrôle à blanc du réexamen v2 sur le staging**, sans écriture :
+  - 0 promotion fondée sur des estimations ;
+  - 428 combinaisons « à mesurer » : aucun mot-clé local au registre, décision suspendue, pas une absence de demande ;
+  - 2 rétrogradations avec preuves : community management × Casablanca et chatbot IA × Casablanca (5/10, confiance
+    moyenne) ;
+  - 52 combinaisons sans page justifiées ;
+  - Meta Ads × Casablanca justifiée (7/10, aucune cannibalisation démontrée avec Google Ads).
+- **Audit à blanc des 693 combinaisons** :
+  - 111 publiées à améliorer, toutes « non vérifiées » tant qu'aucun crawl n'est enregistré ;
+  - 52 à créer ; 63 à consolider ; 435 à différer, dont les « à mesurer » ; 32 non pertinentes ;
+  - 12 pages locales n'ont pas leur relecture FR, EN et AR validée.
+- **Données absentes**, affichées comme telles : Search Console (0 ligne), relevés IA (0), concurrence locale.
+  Cannibalisation vérifiée et performance réelle non mesurables à ce jour.
+- **CI** : codes de sortie réels, échec prouvé sur une erreur TypeScript volontaire ; 56/56 tests.
+
+## 15/12 nuit — Lot 5 en production (`0eec13b`), lot 6 sur le staging (`0637cc6`)
+
+- **Lot 5 en production à 22:56.**
+  - 8 villes publiées, dont Mohammedia et Fès.
+  - 29 pages tarifs ; 17 secteurs reliés.
+  - Matrice : 616 combinaisons locales (32 publiées + 584 décisions) + 77 nationales = 693.
+  - 11 URL conformes ; E2E 73/73 et 39/39 ; 0 lead.
+  - Retour arrière : `bash /root/pq-run.sh rollback` ; base : `avant-phase2-lot5-20261215-2256.dump`.
+- **Écart constaté.** Le réexamen appliqué au lot 5 comptait un mot-clé sans volume comme une demande (2/2) et
+  ignorait les secteurs qui recommandent le service. 92 combinaisons ont ainsi été marquées « en préparation ».
+  Le lot 6 les recalcule avec des critères séparés :
+  - demande mesurée 2, non mesurée 1 ;
+  - intention, secteurs, potentiel local, différenciation ;
+  - cannibalisation négative.
+- **Défaut trouvé.** Les services sans facteurs de budget saisis dans le CMS n'affichaient pas le lien vers leur
+  page tarifs : le bloc « Tarifs » de `ServiceTemplate` utilise désormais la définition de la page tarifs (lot 7).
+
+## 15/12 soir — Phase 2 : 77 services en production (`46959c6`), lot 5 sur le staging (`3f59ba9`)
+
+- **Architecture des 77 services, vérifiée en base de production.**
+  - 77 services publiés, soit 231 URL nationales FR/EN/AR.
+  - Méga-menu : 43 au menu, 34 hors menu ; 8 catégories.
+- **Lots livrés.**
+  - 4a et 4b en production (`a52cf63`).
+  - 4c, 4d et 4e en production (`46959c6`, 20:01). Sauvegarde `avant-phase2-lot4c-20261215-2001.dump` ;
+    retour arrière : `bash /root/pq-run.sh rollback`.
+- **Contrôles de production.**
+  - 79 URL conformes ; second passage : 0 écriture.
+  - E2E 73/73 et 39/39 ; 0 lead ; comptages : seuls services et mots-clés évoluent.
+- **Décision appliquée.** Pour tenir exactement 43 / 34, « Accompagnement marketing 360° » sort du menu. La page
+  reste publiée et indexable. Le choix est réversible.
+- **Lot 5, sur le staging.**
+  - Hubs Mohammedia et Fès en FR/EN/AR, sans bureau local revendiqué.
+  - Nouvelles villes intégrées à la classification des mots-clés, au scoring CRM, à l’assistant SEO et aux prompts
+    GEO.
+  - Tarifs indexés par slug FR (plus d’identifiant numérique) ; 8 pages tarifs ajoutées pour les nouveaux services
+    du menu, sans montant.
+  - Secteurs reliés aux services pertinents de l’architecture 77.
+  - Réexamen multicritère de la couverture (`scripts/reassess-coverage.ts`) : potentiel de leads, mots-clés
+    présents, secteurs communs, part sur place, demande nationale. La concurrence locale n’est pas mesurée et c’est
+    indiqué.
 
 ## 15/12 — Hooked OS 0.26 sur staging (finalisation et nouvelle interface)
 - **Finalisation.** Inventaire complet. Les tâches planifiées interrompues sont libérées : `indexationDaily` #63,

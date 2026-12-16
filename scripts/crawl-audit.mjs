@@ -66,6 +66,8 @@ while (queue.length) {
   page.dir = (html.match(/<html[^>]*dir="([^"]+)"/) || [])[1]
   page.title = (html.match(/<title>([^<]*)<\/title>/) || [])[1]
   page.h1 = [...html.matchAll(/<h1\b/gi)].length
+  // éléments de conversion : formulaire de devis et lien WhatsApp
+  page.cta = { form: /<form\b/i.test(main), whatsapp: /wa\.me\/|api\.whatsapp\.com/i.test(html) }
   page.canonical = (html.match(/<link rel="canonical" href="([^"]+)"/) || [])[1]
   page.robots = (html.match(/<meta name="robots" content="([^"]+)"/) || [])[1]
   page.hreflang = [...html.matchAll(/<link rel="alternate" hrefLang="([^"]+)" href="([^"]+)"/gi)].map((m) => [m[1], norm(new URL(m[2]).pathname)])
