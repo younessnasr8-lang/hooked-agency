@@ -47,3 +47,29 @@ export const getAuthorityFor = cache(async (locale: Locale, ctx: AuthorityContex
     videos: rank(v.docs as Video[], ctx).slice(0, limits.videos),
   }
 })
+
+/** Portfolio public : projets approuvés uniquement (même règle en staging et en production). */
+export const getPortfolioList = cache(async (locale: Locale): Promise<PortfolioProject[]> => {
+  const payload = await getPayloadClient()
+  const r = await payload
+    .find({ collection: 'portfolio-projects', locale, depth: 1, limit: 300, sort: ['-featured', 'order', '-year'] as never, where: PUBLIC_APPROVED, overrideAccess: true })
+    .catch(() => ({ docs: [] }))
+  return r.docs as PortfolioProject[]
+})
+
+export const getPortfolioProject = cache(async (locale: Locale, slug: string) => {
+  const payload = await getPayloadClient()
+  const r = await payload
+    .find({ collection: 'portfolio-projects', locale, depth: 2, limit: 1, where: { and: [PUBLIC_APPROVED, { slug: { equals: slug } }] }, overrideAccess: true })
+    .catch(() => ({ docs: [] }))
+  const doc = r.docs[0] as PortfolioProject | undefined
+  if (!doc) return null
+  const all = await payload.findByID({ collection: 'portfolio-projects', id: doc.id, locale: 'all' as never, depth: 0, overrideAccess: true, select: { slug: true } as never })
+  return { doc, slugs: ((all as unknown as { slug?: Partial<Record<Locale, string>> }).slug ?? {}) as Partial<Record<Locale, string>> }
+})
+
+/** Catégories non vides seulement (les catégories vides restent masquées). */
+export function usedCategories(projects: { categories?: string[] | null }[], order: string[]): string[] {
+  const used = new Set(projects.flatMap((p) => p.categories ?? []))
+  return order.filter((c) => used.has(c))
+}

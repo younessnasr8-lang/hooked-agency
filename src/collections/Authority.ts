@@ -120,22 +120,24 @@ export const Videos: CollectionConfig = {
 
 // ── Portfolio ────────────────────────────────────────────────────────────────
 
-export const PORTFOLIO_TYPES = [
-  { label: 'Site web', value: 'website' },
-  { label: 'Branding / identité visuelle', value: 'branding' },
-  { label: 'Design graphique', value: 'design' },
-  { label: 'Réseaux sociaux', value: 'social' },
-  { label: 'Publicité', value: 'ads' },
-  { label: 'Production audiovisuelle', value: 'video' },
-  { label: 'Photographie', value: 'photo' },
-  { label: 'E-commerce', value: 'ecommerce' },
-  { label: 'SEO et GEO', value: 'seo-geo' },
-  { label: 'CRM et automatisation', value: 'crm' },
+/**
+ * Huit catégories publiques de navigation du portfolio (un projet peut en avoir plusieurs). Elles ne remplacent pas
+ * l'architecture SEO : chaque projet reste rattaché en détail aux 77 services.
+ */
+export const PORTFOLIO_CATEGORIES = [
+  { label: 'Sites web & e-commerce', value: 'web' },
+  { label: 'SEO & GEO', value: 'seo-geo' },
+  { label: 'Publicité, acquisition & génération de leads', value: 'ads' },
+  { label: 'Réseaux sociaux & influence', value: 'social' },
+  { label: 'Branding & design', value: 'branding' },
+  { label: 'Production audiovisuelle & photographie', value: 'audiovisual' },
+  { label: 'IA, CRM & automatisation', value: 'ai-crm' },
+  { label: 'Stratégie digitale & conseil', value: 'strategy' },
 ]
 
 const projectAfterChange: CollectionAfterChangeHook = ({ doc, req }) => {
   const payload = req.payload
-  const media = [...ids(doc.gallery), ...ids(doc.cover), ...ids(doc.screenshots)]
+  const media = [...ids(doc.gallery), ...ids(doc.cover), ...ids(doc.screenshots), ...ids(doc.evidence)]
   setTimeout(() => void propagatePublication(payload, media, isApproved(doc)).catch(() => undefined), 300)
   return doc
 }
@@ -146,7 +148,7 @@ export const PortfolioProjects: CollectionConfig = {
   admin: {
     group: 'Preuves',
     useAsTitle: 'title',
-    defaultColumns: ['title', 'type', 'client', 'publication', 'ownershipConfirmed', 'updatedAt'],
+    defaultColumns: ['title', 'categories', 'client', 'publication', 'ownershipConfirmed', 'updatedAt'],
     description: 'Projets réalisés par Hooked Digital. Un projet n’apparaît sur le site que si le travail est confirmé comme le nôtre et la publication autorisée par le client.',
   },
   endpoints: [authorityCoverageEndpoint],
@@ -154,13 +156,38 @@ export const PortfolioProjects: CollectionConfig = {
   hooks: { afterChange: [projectAfterChange, revalidateAfterChange], afterDelete: [revalidateAfterDelete] },
   fields: [
     { name: 'title', type: 'text', required: true, localized: true },
-    { name: 'type', type: 'select', required: true, options: PORTFOLIO_TYPES },
+    {
+      name: 'slug',
+      type: 'text',
+      localized: true,
+      index: true,
+      label: 'Slug de la page projet',
+      admin: { position: 'sidebar', description: 'Obligatoire pour publier. Minuscules, chiffres et tirets.' },
+      validate: (v: unknown) => (!v || (typeof v === 'string' && /^[\p{Ll}\p{Lo}0-9]+(?:-[\p{Ll}\p{Lo}0-9]+)*$/u.test(v)) ? true : 'Minuscules, chiffres et tirets uniquement'),
+    },
+    { name: 'categories', type: 'select', hasMany: true, required: true, options: PORTFOLIO_CATEGORIES, label: 'Catégories du portfolio (une ou plusieurs)' },
     { name: 'summary', type: 'textarea', localized: true, label: 'Présentation (faits uniquement)' },
+    { name: 'challenge', type: 'textarea', localized: true, label: 'Contexte et besoin du client' },
+    { name: 'work', type: 'textarea', localized: true, label: 'Ce que Hooked Digital a réalisé' },
     { name: 'year', type: 'number', label: 'Année de réalisation' },
+    { name: 'technologies', type: 'text', hasMany: true, label: 'Technologies et outils (ex. Shopify, WordPress, Meta Ads)' },
     { name: 'cover', type: 'upload', relationTo: 'media', label: 'Image principale' },
     { name: 'gallery', type: 'upload', relationTo: 'media', hasMany: true, label: 'Galerie' },
     { name: 'websiteUrl', type: 'text', label: 'Site réalisé (URL publique)' },
     { name: 'screenshots', type: 'upload', relationTo: 'media', hasMany: true, label: 'Captures du site (ordinateur, tablette, mobile)' },
+    { name: 'evidence', type: 'upload', relationTo: 'media', hasMany: true, label: 'Preuves de performance authentiques (captures Search Console, Ads, Analytics…)' },
+    {
+      name: 'results',
+      type: 'array',
+      label: 'Résultats mesurés (publiés seulement si vérifiés)',
+      fields: [
+        { name: 'label', type: 'text', required: true, localized: true, label: 'Indicateur (ex. leads, CPL, clics organiques)' },
+        { name: 'value', type: 'text', required: true, label: 'Valeur' },
+        { name: 'period', type: 'text', localized: true, label: 'Période' },
+        { name: 'source', type: 'text', required: true, label: 'Source (outil, export, capture)' },
+        { name: 'verified', type: 'checkbox', defaultValue: false, label: 'Vérifié sur la source' },
+      ],
+    },
     { name: 'videos', type: 'relationship', relationTo: 'videos', hasMany: true },
     { name: 'caseStudy', type: 'relationship', relationTo: 'case-studies', label: 'Étude de cas liée' },
     ...relations,

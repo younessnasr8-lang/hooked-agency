@@ -2290,13 +2290,31 @@ export interface Testimonial {
 export interface PortfolioProject {
   id: number;
   title: string;
-  type: 'website' | 'branding' | 'design' | 'social' | 'ads' | 'video' | 'photo' | 'ecommerce' | 'seo-geo' | 'crm';
+  /**
+   * Obligatoire pour publier. Minuscules, chiffres et tirets.
+   */
+  slug?: string | null;
+  categories: ('web' | 'seo-geo' | 'ads' | 'social' | 'branding' | 'audiovisual' | 'ai-crm' | 'strategy')[];
   summary?: string | null;
+  challenge?: string | null;
+  work?: string | null;
   year?: number | null;
+  technologies?: string[] | null;
   cover?: (number | null) | Media;
   gallery?: (number | Media)[] | null;
   websiteUrl?: string | null;
   screenshots?: (number | Media)[] | null;
+  evidence?: (number | Media)[] | null;
+  results?:
+    | {
+        label: string;
+        value: string;
+        period?: string | null;
+        source: string;
+        verified?: boolean | null;
+        id?: string | null;
+      }[]
+    | null;
   videos?: (number | Video)[] | null;
   caseStudy?: (number | null) | CaseStudy;
   client?: (number | null) | Client;
@@ -4714,13 +4732,28 @@ export interface TestimonialsSelect<T extends boolean = true> {
  */
 export interface PortfolioProjectsSelect<T extends boolean = true> {
   title?: T;
-  type?: T;
+  slug?: T;
+  categories?: T;
   summary?: T;
+  challenge?: T;
+  work?: T;
   year?: T;
+  technologies?: T;
   cover?: T;
   gallery?: T;
   websiteUrl?: T;
   screenshots?: T;
+  evidence?: T;
+  results?:
+    | T
+    | {
+        label?: T;
+        value?: T;
+        period?: T;
+        source?: T;
+        verified?: T;
+        id?: T;
+      };
   videos?: T;
   caseStudy?: T;
   client?: T;

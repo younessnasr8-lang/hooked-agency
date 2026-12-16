@@ -12,6 +12,7 @@ import { JsonLd } from '@/components/JsonLd'
 import { Hero } from '@/components/sections/Hero'
 import { Breadcrumbs, CaseStudyCards, CTABand } from '@/components/sections/Sections'
 import { MediaTile } from '@/components/brand/Brand'
+import { AuthoritySection } from '@/components/authority/AuthoritySection'
 
 export const casePath = (locale: Locale, slug: string) => `/${locale}/${systemPages.caseStudies[locale]}/${slug}`
 
@@ -201,6 +202,7 @@ export async function CaseStudyTemplate({ locale, study }: { locale: Locale; stu
           </Link>
         </div>
       </section>
+      {services.length > 0 && <AuthoritySection locale={locale} ctx={{ services: services.map((s) => s.id), sector: sector?.id }} id={`realisations-etude-${study.id}`} />}
     </>
   )
 }

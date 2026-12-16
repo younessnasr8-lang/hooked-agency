@@ -4,10 +4,13 @@ import { draftMode } from 'next/headers'
 import { notFound } from 'next/navigation'
 import { isLocale, locales, systemPages, type Locale } from '@/i18n/config'
 import { getDictionary } from '@/i18n/dictionaries'
-import type { CaseStudy, Service } from '@/payload-types'
+import type { CaseStudy, PortfolioProject, Service } from '@/payload-types'
 import { buildMetadata } from '@/lib/seo'
 import { getAllSlugs, getCaseStudy, getServices, resolveSlug } from '@/lib/data'
 import { CaseStudyTemplate, casePath } from '@/components/templates/CaseStudyTemplate'
+import { PortfolioProjectTemplate } from '@/components/authority/Portfolio'
+import { portfolioPath } from '@/components/authority/portfolio-i18n'
+import { getPortfolioProject } from '@/lib/authority'
 import { getPost } from '@/lib/blog'
 import { slugFor } from '@/lib/urls'
 import { TOOLS_SECTION, toolBySlug, toolPath, type ToolDef } from '@/lib/tools/registry'
@@ -41,6 +44,7 @@ const dec = (s: string) => {
 type Resolved =
   | { kind: 'tool'; locale: Locale; tool: ToolDef; alternates: Record<Locale, string> }
   | { kind: 'case'; locale: Locale; study: CaseStudy; alternates: Partial<Record<Locale, string>> }
+  | { kind: 'project'; locale: Locale; project: PortfolioProject; alternates: Partial<Record<Locale, string>> }
   | {
       kind: 'pricing'
       locale: Locale
@@ -72,6 +76,13 @@ async function resolve(
     const alternates: Partial<Record<Locale, string>> = {}
     for (const l of locales) if (r.slugs[l]) alternates[l] = casePath(l, r.slugs[l]!)
     return { kind: 'case', locale, study: r.doc, alternates }
+  }
+  if (section === systemPages.portfolio[locale]) {
+    const r = await getPortfolioProject(locale, dec(item))
+    if (!r) return null
+    const alternates: Partial<Record<Locale, string>> = {}
+    for (const l of locales) if (r.slugs[l]) alternates[l] = portfolioPath(l, r.slugs[l]!)
+    return { kind: 'project', locale, project: r.doc, alternates }
   }
   if (section === PRICING_SECTION[locale]) {
     const r = await resolveSlug(locale, dec(item), preview)
@@ -129,6 +140,18 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
       image: st.seo?.ogImage || st.image,
     })
   }
+  if (r.kind === 'project') {
+    const pr = r.project
+    return buildMetadata({
+      locale: r.locale,
+      title: `${pr.title} | Hooked Agency`.slice(0, 65),
+      description: (pr.summary || '').slice(0, 160),
+      path: portfolioPath(r.locale, pr.slug),
+      alternates: r.alternates,
+      noindex: preview,
+      image: pr.cover,
+    })
+  }
   const P = getDictionary(r.locale).pricingPage
   const full = `${P.title(r.service.title)} | Hooked`
   return buildMetadata({
@@ -157,6 +180,12 @@ export default async function SectionItemPage({ params }: { params: Params }) {
     return (
       <PageShell locale={r.locale} alternates={r.alternates} pageType="case-study">
         <CaseStudyTemplate locale={r.locale} study={r.study} />
+      </PageShell>
+    )
+  if (r.kind === 'project')
+    return (
+      <PageShell locale={r.locale} alternates={r.alternates} pageType="system">
+        <PortfolioProjectTemplate locale={r.locale} project={r.project} />
       </PageShell>
     )
   const services = await getServices(r.locale)

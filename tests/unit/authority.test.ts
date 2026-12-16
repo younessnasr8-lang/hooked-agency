@@ -130,3 +130,14 @@ test('distribution : accueil et articles à plusieurs services', () => {
   const ranked = rank([{ id: 1, services: [4] }, { id: 2, services: [4, 5] }], { services: [4, 5] })
   assert.equal(ranked[0].id, 2)
 })
+
+test('portfolio : 8 catégories publiques, catégories vides masquées, un projet dans plusieurs catégories', async () => {
+  const { usedCategories } = await import('../../src/lib/authority')
+  const { CATEGORY_ORDER, CATEGORY_LABELS, portfolioPath } = await import('../../src/components/authority/portfolio-i18n')
+  assert.equal(CATEGORY_ORDER.length, 8)
+  for (const l of ['fr', 'en', 'ar'] as const) assert.equal(Object.keys(CATEGORY_LABELS[l]).length, 8)
+  const projects = [{ categories: ['web', 'seo-geo'] }, { categories: ['web'] }, { categories: [] }]
+  assert.deepEqual(usedCategories(projects, [...CATEGORY_ORDER]), ['web', 'seo-geo'])
+  assert.equal(portfolioPath('fr'), '/fr/realisations')
+  assert.equal(portfolioPath('en', 'site-x'), '/en/portfolio/site-x')
+})

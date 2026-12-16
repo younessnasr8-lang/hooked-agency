@@ -9,6 +9,7 @@ import { mediaPath } from '@/lib/urls'
 import { embedUrl, parseYouTube } from '@/lib/youtube'
 import { MediaTile } from '../brand/Brand'
 import { YouTubeFacade } from './YouTubeFacade'
+import { PF, portfolioPath } from './portfolio-i18n'
 
 const T = {
   fr: { title: 'Réalisations liées', home: 'Nos réalisations', videos: 'En vidéo', play: 'Lire la vidéo', site: 'Voir le site', cs: 'Lire l’étude de cas' },
@@ -39,7 +40,9 @@ export async function AuthoritySection({ locale, ctx, id }: { locale: Locale; ct
             <li key={p.id} className="overflow-hidden rounded-2xl border border-lavender bg-white" data-portfolio-project>
               <MediaTile image={media(p.cover)} alt={p.title} className="aspect-[16/10]" />
               <div className="p-5">
-                <h3 className="font-semibold text-midnight">{p.title}</h3>
+                <h3 className="font-semibold text-midnight">
+                  {p.slug ? <a href={portfolioPath(locale, p.slug)} className="hover:text-violet hover:underline">{p.title}</a> : p.title}
+                </h3>
                 {p.summary ? <p className="mt-2 text-sm text-ink/80">{p.summary}</p> : null}
                 {p.websiteUrl && /^https:\/\//.test(p.websiteUrl) ? (
                   <a href={p.websiteUrl} rel="noopener nofollow" target="_blank" className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-violet hover:underline">
@@ -55,6 +58,11 @@ export async function AuthoritySection({ locale, ctx, id }: { locale: Locale; ct
             </li>
           ))}
         </ul>
+      ) : null}
+      {projects.length ? (
+        <p className="mt-6">
+          <a href={portfolioPath(locale)} className="font-medium text-violet hover:underline">{PF[locale].more} →</a>
+        </p>
       ) : null}
       {videos.length ? (
         <>

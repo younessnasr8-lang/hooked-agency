@@ -11,6 +11,8 @@ import { getPricingIndex } from '@/lib/pricing'
 import { buildMetadata, systemMeta } from '@/lib/seo'
 import { getCaseStudyList } from '@/lib/data'
 import { CaseStudiesIndexTemplate } from '@/components/templates/CaseStudyTemplate'
+import { PortfolioIndexTemplate } from '@/components/authority/Portfolio'
+import { getPortfolioList } from '@/lib/authority'
 import { alternatesForSystem, alternatesFromSlugs, pagePath } from '@/lib/urls'
 import { PageShell } from '@/components/layout/PageShell'
 import { CityTemplate } from '@/components/templates/CityTemplate'
@@ -54,6 +56,11 @@ function systemKey(locale: Locale, slug: string): SystemPageKey | undefined {
 }
 
 const SYSTEM_META: Record<SystemPageKey, Record<Locale, { title: string; description: string }>> = {
+  portfolio: {
+    fr: { title: 'Réalisations : sites, SEO, publicité, branding | Hooked Agency', description: 'Projets réalisés par Hooked Digital pour ses clients au Maroc : sites web, SEO et GEO, publicité, réseaux sociaux, branding, production audiovisuelle, IA et CRM.' },
+    en: { title: 'Portfolio: websites, SEO, ads, branding | Hooked Agency', description: 'Projects delivered by Hooked Digital for clients in Morocco: websites, SEO and GEO, advertising, social media, branding, video production, AI and CRM.' },
+    ar: { title: 'أعمالنا: مواقع، SEO، إعلانات، هوية بصرية | Hooked Agency', description: 'مشاريع أنجزتها Hooked Digital لعملائها في المغرب: مواقع إلكترونية، SEO و GEO، إعلانات، تواصل اجتماعي، هوية بصرية، إنتاج سمعي بصري، ذكاء اصطناعي و CRM.' },
+  },
   caseStudies: {
     fr: {
       title: 'Études de cas marketing digital au Maroc | Hooked Agency',
@@ -196,6 +203,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const sys = systemKey(locale, slug)
   if (sys) {
     if (sys === 'observatory' && !observatoryVisible()) return {}
+    if (sys === 'portfolio' && (await getPortfolioList(locale)).length === 0) return {}
     // Academy : noindex tant que trop peu de guides publiés ; Observatory : noindex avant validation
     const noindex =
       (sys === 'academy' && !academyIndexable(await publishedGuideCount(locale))) ||
@@ -287,6 +295,9 @@ export default async function SlugPage({ params }: { params: Params }) {
   const sys = systemKey(locale, slug)
   if (sys) {
     if (sys === 'observatory' && !observatoryVisible()) notFound()
+    // Portfolio : aucune page vide (404 tant qu'aucun projet n'est approuvé)
+    const portfolio = sys === 'portfolio' ? await getPortfolioList(locale) : []
+    if (sys === 'portfolio' && portfolio.length === 0) notFound()
     return (
       <PageShell
         locale={locale}
@@ -301,6 +312,7 @@ export default async function SlugPage({ params }: { params: Params }) {
         {sys === 'pricing' && <PricingHub locale={locale} services={await getServices(locale)} pricedIds={[...(await getPricingIndex()).keys()]} />}
         {sys === 'academy' && <AcademyTemplate locale={locale} />}
         {sys === 'observatory' && <ObservatoryTemplate locale={locale} />}
+        {sys === 'portfolio' && <PortfolioIndexTemplate locale={locale} projects={portfolio} />}
         {sys === 'caseStudies' && <CaseStudiesIndexTemplate locale={locale} cases={await getCaseStudyList(locale, (await draftMode()).isEnabled)} />}
       </PageShell>
     )

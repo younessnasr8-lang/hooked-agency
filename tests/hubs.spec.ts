@@ -96,3 +96,17 @@ test('tablette : aucun débordement horizontal (portrait et paysage, FR et AR)',
     }
   }
 })
+
+test('portfolio : jamais de page vide (404 et hors sitemap tant qu’aucun projet n’est approuvé)', async ({ page, request }) => {
+  const res = await request.get('/fr/realisations')
+  const sitemap = await (await request.get('/sitemaps/pages.xml')).text()
+  if (res.status() === 404) {
+    expect(sitemap).not.toContain('/fr/realisations')
+    return
+  }
+  expect(res.status()).toBe(200)
+  expect(sitemap).toContain('/fr/realisations')
+  await page.goto('/fr/realisations')
+  await expect(page.locator('h1')).toHaveCount(1)
+  expect(await page.locator('[data-portfolio-project]').count()).toBeGreaterThan(0)
+})

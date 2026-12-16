@@ -13,6 +13,9 @@ import { TOOLS, toolPath } from './tools/registry'
 import { OBSERVATORY_PUBLIC } from './observatory'
 import { academyIndexable } from './academy'
 import { getCaseStudyList } from './data'
+import { getPortfolioList } from './authority'
+import { portfolioPath } from '@/components/authority/portfolio-i18n'
+import { getPayloadClient } from './payload'
 import { publishedGuideCount } from '@/components/templates/HubTemplates'
 import { absolute, alternatesForHome, alternatesForSystem, alternatesFromSlugs } from './urls'
 
@@ -118,6 +121,8 @@ export async function buildSegment(segment: SitemapSegment): Promise<string> {
     if (!OBSERVATORY_PUBLIC) hidden.add('observatory')
     if (!academyIndexable(await publishedGuideCount('fr'))) hidden.add('academy')
     if ((await getCaseStudyList('fr')).length === 0) hidden.add('caseStudies')
+    const portfolio = await getPortfolioList('fr')
+    if (portfolio.length === 0) hidden.add('portfolio')
     const sys = (Object.keys(systemPages) as SystemPageKey[])
       .filter((k) => !hidden.has(k))
       .map((k) => ({
@@ -127,7 +132,17 @@ export async function buildSegment(segment: SitemapSegment): Promise<string> {
     const built = (await getAllRoutableDocs())
       .filter((d) => d.collection === 'pages' && !d.seo?.noindex)
       .map((d) => ({ alternates: alternatesFromSlugs(d.slug), lastmod: d.updatedAt?.slice(0, 10) }))
-    return render([{ alternates: alternatesForHome() }, ...sys, ...built])
+    // + pages projet du portfolio approuvées (une URL par langue renseignée)
+    const projects: { alternates: Record<string, string> }[] = []
+    if (portfolio.length) {
+      const payload = await getPayloadClient()
+      for (const p of portfolio) {
+        const all = (await payload.findByID({ collection: 'portfolio-projects', id: p.id, locale: 'all' as never, depth: 0, overrideAccess: true, select: { slug: true } as never })) as unknown as { slug?: Partial<Record<Locale, string>> }
+        const alt = Object.fromEntries(locales.filter((l) => all.slug?.[l]).map((l) => [l, portfolioPath(l, all.slug![l])]))
+        if (Object.keys(alt).length) projects.push({ alternates: alt })
+      }
+    }
+    return render([{ alternates: alternatesForHome() }, ...sys, ...built, ...projects])
   }
   const docs = (await getAllRoutableDocs()).filter(
     (d) => d.collection === segment && !d.seo?.noindex,
