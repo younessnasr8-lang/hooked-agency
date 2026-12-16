@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { RETENTION_MS } from '@/lib/gbp/config'
+import { freshSince } from '@/lib/gbp/config'
 import { RichText } from '@payloadcms/richtext-lexical/react'
 import { CheckCircle2, ExternalLink, Mail, MapPin, MessageCircle, Phone, Star } from 'lucide-react'
 import type { Locale } from '@/i18n/config'
@@ -403,7 +403,7 @@ async function Block({
           where: {
             and: [
               { published: { equals: true } },
-              { or: [{ source: { not_equals: 'google-api' } }, { syncedAt: { greater_than: new Date(Date.now() - RETENTION_MS).toISOString() } }] },
+              { or: [{ source: { not_equals: 'google-api' } }, { syncedAt: { greater_than: freshSince() } }] },
             ],
           } as never,
         })

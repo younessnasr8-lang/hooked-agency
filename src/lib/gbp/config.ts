@@ -88,3 +88,6 @@ export function belongsToLocation(resourceName: string | null | undefined, locat
   const m = String(resourceName ?? '').match(/(?:^|\/)locations\/(\d+)(?:\/|$)/)
   return Boolean(m && m[1] === locationId)
 }
+
+/** Date limite de fraîcheur des avis issus de l'API (ISO) : calculée hors du rendu des composants. */
+export const freshSince = (now: number = Date.now()) => new Date(now - RETENTION_MS).toISOString()
