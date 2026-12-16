@@ -56,7 +56,7 @@ export const Media: CollectionConfig = {
       label: 'Origine',
       admin: { position: 'sidebar', readOnly: true, condition: (d) => Boolean(d?.source?.driveFileId) },
       fields: [
-        { name: 'origin', type: 'select', defaultValue: 'upload', options: [{ label: 'Téléversement', value: 'upload' }, { label: 'Google Drive', value: 'drive' }, { label: 'YouTube (vignette)', value: 'youtube' }] },
+        { name: 'origin', type: 'select', defaultValue: 'upload', options: [{ label: 'Téléversement', value: 'upload' }, { label: 'Google Drive', value: 'drive' }, { label: 'YouTube (vignette)', value: 'youtube' }, { label: 'Capture de site', value: 'screenshot' }] },
         { name: 'driveFileId', type: 'text', index: true },
         { name: 'driveFolder', type: 'text' },
         { name: 'originalName', type: 'text' },

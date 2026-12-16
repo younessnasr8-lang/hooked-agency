@@ -956,7 +956,7 @@ export interface Media {
   sensitive?: boolean | null;
   consentConfirmed?: boolean | null;
   source?: {
-    origin?: ('upload' | 'drive' | 'youtube') | null;
+    origin?: ('upload' | 'drive' | 'youtube' | 'screenshot') | null;
     driveFileId?: string | null;
     driveFolder?: string | null;
     originalName?: string | null;

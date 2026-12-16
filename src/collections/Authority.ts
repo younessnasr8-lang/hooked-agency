@@ -4,6 +4,7 @@ import { canEditContent, canManageContent, hasRole, type Role } from '../access/
 import { PUBLIC_APPROVED, isApproved, publicApproved, publicationFields } from '../fields/publication'
 import { revalidateAfterChange, revalidateAfterDelete } from '../lib/revalidate'
 import { driveEndpoints } from '../lib/drive/endpoints'
+import { authorityCoverageEndpoint } from '../lib/authority-coverage'
 import { parseYouTube, thumbnailSource, watchUrl } from '../lib/youtube'
 
 const relations = [
@@ -25,7 +26,7 @@ const ids = (v: unknown): number[] =>
 export async function propagatePublication(payload: Payload, mediaIds: number[], approved: boolean) {
   for (const id of [...new Set(mediaIds)]) {
     const m = (await payload.findByID({ collection: 'media', id, depth: 0, overrideAccess: true }).catch(() => null)) as Record<string, any> | null
-    if (!m || !['drive', 'youtube'].includes(m.source?.origin)) continue
+    if (!m || !['drive', 'youtube', 'screenshot'].includes(m.source?.origin)) continue
     const target = approved ? 'authorized' : 'restricted'
     if (m.publication === target) continue
     if (approved && m.sensitive && !m.consentConfirmed) continue
@@ -148,6 +149,7 @@ export const PortfolioProjects: CollectionConfig = {
     defaultColumns: ['title', 'type', 'client', 'publication', 'ownershipConfirmed', 'updatedAt'],
     description: 'Projets réalisés par Hooked Digital. Un projet n’apparaît sur le site que si le travail est confirmé comme le nôtre et la publication autorisée par le client.',
   },
+  endpoints: [authorityCoverageEndpoint],
   access: { read: publicApproved, create: canEditContent, update: canEditContent, delete: canManageContent },
   hooks: { afterChange: [projectAfterChange, revalidateAfterChange], afterDelete: [revalidateAfterDelete] },
   fields: [

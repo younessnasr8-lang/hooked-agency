@@ -9,6 +9,7 @@ import { breadcrumbJsonLd, faqJsonLd } from '@/lib/seo'
 import { absolute, homePath, pagePath, systemPath } from '@/lib/urls'
 import { JsonLd } from '../JsonLd'
 import { RelatedLinks } from '../sections/RelatedLinks'
+import { AuthoritySection } from '../authority/AuthoritySection'
 import { EcosystemBlock } from '../sections/Ecosystem'
 import { CATEGORY_THEME, trackForCategory } from '@/lib/ecosystem'
 import { Breadcrumbs, FAQ } from '../sections/Sections'
@@ -227,6 +228,7 @@ export async function PostTemplate({ locale, post }: { locale: Locale; post: Pos
           links={services.map((s) => ({ href: pagePath(locale, s.slug), label: s.title }))}
         />
       )}
+      {services.length > 0 && <AuthoritySection locale={locale} ctx={{ services: services.map((s) => s.id) }} id={`realisations-article-${post.id}`} />}
       <FAQ locale={locale} faqs={post.faqs} />
       <PostEcosystem locale={locale} categoryIds={cats.map((c) => c.id)} />
       <section className="container-x pb-16">

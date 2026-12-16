@@ -747,7 +747,7 @@ export async function ServiceTemplate({
         </section>
       )}
 
-      <AuthoritySection locale={locale} ctx={{ service: service.id }} id={`realisations-service-${service.id}`} />
+      <AuthoritySection locale={locale} ctx={{ service: service.id, city: local?.city.id }} id={`realisations-service-${service.id}`} />
       <RelatedLinks title={t.common.alsoExplore} links={extraLinks} />
 
       {/* Bloc 22 — FAQ */}

@@ -10,6 +10,7 @@ import { FORMAT_TEXT, PRICING_SECTION, type PricingDef } from '@/content/pricing
 import { Hero } from '../sections/Hero'
 import { Breadcrumbs, CTABand, FAQ } from '../sections/Sections'
 import { RelatedLinks } from '../sections/RelatedLinks'
+import { AuthoritySection } from '../authority/AuthoritySection'
 import { Button } from '../ui/Button'
 import { JsonLd } from '../JsonLd'
 
@@ -185,6 +186,7 @@ export function PricingTemplate({
         </div>
       </section>
       <FAQ locale={locale} faqs={L.faqs} />
+      <AuthoritySection locale={locale} ctx={{ service: service.id }} id={`realisations-tarifs-${service.id}`} />
       <RelatedLinks title={P.others} links={others} />
       <CTABand locale={locale} />
     </>

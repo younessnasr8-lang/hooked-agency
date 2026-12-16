@@ -107,3 +107,26 @@ test('synchronisation incrémentale : nouveaux, modifiés, disparus ; décisions
   assert.equal(db.get(2)!.state, 'missing')
   assert.equal(db.size, 2)
 })
+
+test('matrice de couverture : seules les preuves publiables comptent, les manques sont signalés', async () => {
+  const { buildMatrix } = await import('../../src/lib/authority-coverage')
+  const e = (id: number) => ({ id, slug: `s${id}`, title: `S${id}` })
+  const m = buildMatrix({ services: [e(1), e(2)], sectors: [e(10)], cities: [e(20)] }, [
+    { kind: 'project', public: true, services: [1], sectors: [10], cities: [] },
+    { kind: 'video', public: false, services: [2], sectors: [], cities: [20] },
+    { kind: 'caseStudy', public: true, services: [1], sectors: [], cities: [20] },
+  ])
+  assert.deepEqual(m.summary.services, { covered: 1, total: 2 })
+  assert.equal(m.services[0].public.project + m.services[0].public.caseStudy, 2)
+  assert.equal(m.services[1].gap, true)
+  assert.equal(m.services[1].pending, 1)
+  assert.equal(m.cities[0].gap, false)
+  assert.equal(m.summary.pendingProofs, 1)
+})
+
+test('distribution : accueil et articles à plusieurs services', () => {
+  assert.deepEqual(contextWhere({ home: true }), { or: [{ 'placement.onHome': { equals: true } }, { featured: { equals: true } }] })
+  assert.deepEqual(contextWhere({ services: [4, 5] }), { or: [{ services: { contains: 4 } }, { services: { contains: 5 } }] })
+  const ranked = rank([{ id: 1, services: [4] }, { id: 2, services: [4, 5] }], { services: [4, 5] })
+  assert.equal(ranked[0].id, 2)
+})
