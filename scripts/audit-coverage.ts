@@ -11,7 +11,7 @@
 import 'dotenv/config'
 import { getPayload } from 'payload'
 import config from '../src/payload.config'
-import { compactCrawl, coverageAudit, splitCrawl, coverageAuditCsv, DECISIONS, KW_COVERAGE, type CrawlSnapshot, type DecisionKey, type KwCoverageKey } from '../src/lib/coverageAudit'
+import { compactCrawl, coverageAudit, targetTerms, splitCrawl, coverageAuditCsv, DECISIONS, KW_COVERAGE, type CrawlSnapshot, type DecisionKey, type KwCoverageKey } from '../src/lib/coverageAudit'
 
 const arg = (k: string) => process.argv.includes(k)
 const site = process.env.NEXT_PUBLIC_SITE_URL ?? ''
@@ -19,14 +19,15 @@ if (arg('--save') && !/staging\.|localhost|127\.0\.0\.1/.test(site) && process.e
   console.error(`✘ refusé : ${site || '(site inconnu)'} est la production ; PHASE2_PRODUCTION=confirme requis`)
   process.exit(1)
 }
+const payload = await getPayload({ config })
 let snap: CrawlSnapshot | undefined
 if (arg('--crawl')) {
   let raw = ''
   for await (const chunk of process.stdin) raw += chunk
   // le crawl appartient à l'environnement du script (NEXT_PUBLIC_SITE_URL) : un autre environnement ne s'en servira pas
-  snap = { ...compactCrawl(JSON.parse(raw)), site }
+  // ciblage vérifié dans le HTML rendu : services et villes trouvés dans le title/H1 ou le texte de chaque page
+  snap = { ...compactCrawl(JSON.parse(raw), await targetTerms(payload)), site }
 }
-const payload = await getPayload({ config })
 if (snap && arg('--save')) {
   // parties enregistrées de la dernière à la première : la partie 1 (la plus récente) n'existe qu'une fois toutes les autres écrites
   const parts = splitCrawl(snap, `${Date.now()}-${process.pid}`)

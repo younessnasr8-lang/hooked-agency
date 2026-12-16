@@ -37,9 +37,12 @@ export const REMOTE = new Set([
 /**
  * Services commerciaux stratégiques désignés par la direction (16/12/2026). Une donnée de recherche manquante ne les
  * exclut jamais : sans demande mesurée, la combinaison reste « à mesurer » (décision inchangée, aucune publication).
+ * La liste fixe une priorité, pas le périmètre : les 77 services × 8 villes ont tous une stratégie de ciblage vérifiée.
+ * « Agence marketing digital » n'est pas strategie-digitale (intention « stratégie digitale ») : la requête est ciblée par
+ * l'accueil (title, H1 et description vérifiés en FR, EN et AR le 16/12/2026) et, en local, par les hubs de ville.
  */
 export const STRATEGIC = new Set([
-  'agence-de-communication', 'agence-digitale', 'strategie-digitale', 'agence-web', 'creation-site-web', 'creation-site-e-commerce',
+  'agence-de-communication', 'agence-digitale', 'agence-web', 'creation-site-web', 'creation-site-e-commerce',
   'agence-seo', 'agence-geo', 'agence-google-ads', 'agence-meta-ads', 'community-management', 'gestion-reseaux-sociaux',
   'marketing-influence', 'branding-identite-visuelle', 'production-audiovisuelle', 'production-video',
   'agence-intelligence-artificielle', 'agence-agents-ia', 'creation-chatbot-ia', 'automatisation-marketing', 'integration-crm',

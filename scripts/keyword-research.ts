@@ -131,7 +131,7 @@ if (arg('--sync')) {
       max(case volume_range when '0 – 10' then 0 when '10 – 100' then 1 when '100 – 1 000' then 2 when '1 000 – 10 000' then 3 when '10 000 – 100 000' then 4 end) filter (where source is distinct from 'generator') as best_rank,
       count(*) filter (where source is distinct from 'generator' and volume is not null and volume_range is null)::int as exact,
       string_agg(distinct source::text, ', ') filter (where source is distinct from 'generator') as source,
-      max(collected_at)::text filter (where source is distinct from 'generator') as at
+      (max(collected_at) filter (where source is distinct from 'generator'))::text as at
     from keywords where service_id is not null and city_id is not null group by 1, 2`)).map((r) => [`${r.s}:${r.c}`, r]))
   const steps: Record<string, number> = {}
   let upd = 0

@@ -66,6 +66,11 @@ while (queue.length) {
   page.dir = (html.match(/<html[^>]*dir="([^"]+)"/) || [])[1]
   page.title = (html.match(/<title>([^<]*)<\/title>/) || [])[1]
   page.h1 = [...html.matchAll(/<h1\b/gi)].length
+  // textes rendus pour vérifier le ciblage des mots-clés (title, H1, description, texte principal hors navigation)
+  const plain = (s) => s.replace(/<(script|style)[\s\S]*?<\/\1>/gi, ' ').replace(/<[^>]+>/g, ' ').replace(/&nbsp;|&#160;/g, ' ').replace(/&amp;/g, '&').replace(/&#x27;|&#39;|&rsquo;/g, "'").replace(/&quot;/g, '"').replace(/\s+/g, ' ').trim()
+  page.h1Text = plain((html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i) || ['', ''])[1]).slice(0, 300)
+  page.desc = ((html.match(/<meta name="description" content="([^"]*)"/i) || [])[1] || '').slice(0, 400)
+  page.text = plain(mainNoNav).slice(0, 15000)
   // éléments de conversion : formulaire de devis et lien WhatsApp
   page.cta = { form: /<form\b/i.test(main), whatsapp: /wa\.me\/|api\.whatsapp\.com/i.test(html) }
   page.canonical = (html.match(/<link rel="canonical" href="([^"]+)"/) || [])[1]

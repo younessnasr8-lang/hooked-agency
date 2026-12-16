@@ -144,7 +144,7 @@ function ResearchSection({ items }: { items: { status: string; priority: string 
 
 /** Audit des 693 combinaisons : filtres (service, ville, décision, priorité, potentiel SEO) en paramètres d'URL. */
 type Lng = 'fr' | 'en' | 'ar'
-const KW_COLORS: Record<KwCoverageKey, string> = { targeted: '#16a34a', optimize: '#d97706', dedicated: '#2563eb', measure: '#7c3aed', covered: '#64748b' }
+const KW_COLORS: Record<KwCoverageKey, string> = { targeted: '#16a34a', optimize: '#d97706', dedicated: '#2563eb', measure: '#7c3aed', covered: '#0d9488', gap: '#dc2626' }
 function AuditSection({ a, q }: { a: CoverageAuditResult; q: Record<string, string> }) {
   const rows = a.rows.filter(
     (r) =>
@@ -156,7 +156,7 @@ function AuditSection({ a, q }: { a: CoverageAuditResult; q: Record<string, stri
       (!q.cat || r.category === q.cat) &&
       (!q.menu || (q.menu === 'in') === r.inMenu) &&
       (!q.strat || (q.strat === 'oui') === r.strategic) &&
-      (!q.kw || r.kwCoverage === q.kw) &&
+      (!q.kw || (q.lang ? r.kwCoverageByLang[q.lang as Lng] : r.kwCoverage) === q.kw) &&
       // statut par langue si une langue est choisie (page publiée dans cette langue), sinon statut global
       (!q.status || (q.lang && q.status === 'published' ? !!r.urls[q.lang as Lng] : q.lang && q.status === 'missing' ? !r.urls[q.lang as Lng] && r.status !== 'draft' : r.status === q.status)),
   )
@@ -219,7 +219,7 @@ function AuditSection({ a, q }: { a: CoverageAuditResult; q: Record<string, stri
         <table style={{ width: '100%', fontSize: 12, borderCollapse: 'collapse' }}>
           <thead>
             <tr>
-              {['Service', 'Ville', 'Catégorie · menu', 'Statut', 'Couverture du mot-clé', 'Page', 'Cible(s) proposée(s)', 'Couvert par', 'Mot-clé principal observé', 'Demande mesurée', 'Potentiel commercial (estimé)', 'Performance SEO réelle', 'Opportunité SEO', 'Signaux Search Console · recouvrement suspecté', 'Liens entrants · sortants', 'Visibilité IA réelle', 'Préparation GEO', 'CTA', 'Vérification', 'Score · confiance', 'Préparation', 'Priorité · SEO', 'Justification'].map((h) => <th key={h} style={th}>{h}</th>)}
+              {['Service', 'Ville', 'Catégorie · menu', 'Statut', 'Couverture du mot-clé (par langue)', 'Page', 'Mots-clés cibles (principal ; secondaires)', 'URL cible · ciblage vérifié dans le HTML rendu', '200 · indexable · Google', 'Liens internes (crawl)', 'Mot-clé principal observé', 'Demande mesurée', 'Potentiel commercial (estimé)', 'Performance SEO réelle', 'Opportunité SEO', 'Signaux Search Console · recouvrement suspecté', 'Liens entrants · sortants', 'Visibilité IA réelle', 'Préparation GEO', 'CTA', 'Vérification', 'Score · confiance', 'Préparation', 'Priorité · SEO', 'Justification'].map((h) => <th key={h} style={th}>{h}</th>)}
             </tr>
           </thead>
           <tbody>
@@ -229,10 +229,12 @@ function AuditSection({ a, q }: { a: CoverageAuditResult; q: Record<string, stri
                 <td style={td}>{r.cityName}</td>
                 <td style={td}>{r.category} · {r.inMenu ? 'menu' : 'hors menu'}{r.strategic ? ' · stratégique' : ''}</td>
                 <td style={{ ...td, color: DEC_COLORS[r.decision], fontWeight: 600 }}>{DECISIONS[r.decision]}{r.manual ? ' (manuelle)' : ''}</td>
-                <td style={{ ...td, color: KW_COLORS[r.kwCoverage], fontWeight: 600 }}>{KW_COVERAGE[r.kwCoverage]}</td>
+                <td style={{ ...td, whiteSpace: 'normal', minWidth: 150 }}>{langs.map((l) => <div key={l} style={{ color: KW_COLORS[r.kwCoverageByLang[l]], fontWeight: 600 }}>{l.toUpperCase()} : {KW_COVERAGE[r.kwCoverageByLang[l]]}</div>)}</td>
                 <td style={td}>{langs.map((l) => (r.urls[l] ? <a key={l} href={r.urls[l]!} target="_blank" rel="noopener" style={{ marginInlineEnd: 4 }}>{l.toUpperCase()}</a> : <span key={l} style={{ marginInlineEnd: 4, opacity: 0.4 }}>··</span>))}</td>
-                <td style={{ ...td, whiteSpace: 'normal', minWidth: 170 }}>{langs.map((l) => <div key={l} dir={l === 'ar' ? 'rtl' : undefined}>{r.kwTargets[l] ?? '—'}</div>)}</td>
-                <td style={{ ...td, whiteSpace: 'normal', minWidth: 140 }}>{langs.some((l) => r.coveredBy[l]) ? langs.map((l) => { const u = r.coveredBy[l]; return u ? (u.startsWith('/') ? <a key={l} href={u} target="_blank" rel="noopener" style={{ display: 'block' }}>{u}</a> : <div key={l}>{u}</div>) : null }) : '—'}</td>
+                <td style={{ ...td, whiteSpace: 'normal', minWidth: 200 }}>{langs.map((l) => <div key={l} dir={l === 'ar' ? 'rtl' : undefined}><b>{r.kwTargets[l] ?? '—'}</b>{r.kwSecondary3[l].length ? <span style={{ opacity: 0.65 }}> ; {r.kwSecondary3[l].join(' ; ')}</span> : null}</div>)}<div style={{ fontSize: 11, opacity: 0.6 }}>formulations proposées, non mesurées</div></td>
+                <td style={{ ...td, whiteSpace: 'normal', minWidth: 220 }}><div style={{ fontSize: 11, opacity: 0.7 }}>{r.targetKind}</div>{langs.map((l) => <div key={l}>{r.targetUrl[l] ? <a href={r.targetUrl[l]!} target="_blank" rel="noopener">{r.targetUrl[l]}</a> : <span style={{ opacity: 0.5 }}>{l.toUpperCase()} absente</span>} · {r.targeting[l]}</div>)}</td>
+                <td style={td}>{langs.map((l) => <div key={l}>{l.toUpperCase()} {r.live[l] === null ? 'non crawlée' : `${r.live[l] ? '200' : 'erreur'} · ${r.indexable[l] ? 'indexable' : 'noindex'}`} · {r.google[l]}</div>)}</td>
+                <td style={{ ...td, whiteSpace: 'normal', minWidth: 180 }}>{langs.map((l) => <div key={l}>{l.toUpperCase()} {r.links[l]}</div>)}</td>
                 <td style={{ ...td, whiteSpace: 'normal', minWidth: 160 }}>{r.kwMain ?? '—'}{r.kwMain && <span style={{ opacity: 0.6 }}> ({r.kwMainVolume}) +{r.kwSecondary}</span>}</td>
                 <td style={td}>{r.demand}{r.measured ? ` (${r.measured})` : ''}</td>
                 <td style={{ ...td, whiteSpace: 'normal', minWidth: 180 }}>{r.commercialPotential}</td>

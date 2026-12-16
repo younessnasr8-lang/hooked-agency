@@ -3,7 +3,8 @@ import type { Payload } from 'payload'
 import { coverageMatrix, type Coverage } from './coverage'
 import { coverageEvidence } from './coverageEvidence'
 import { AUTO_REASON, evaluateCell, HIGH_LEAD, loadRules, REMOTE, STRATEGIC, type DemandState } from './coverageRules'
-import { baseTerm, primaryKeywords, researchCandidates } from './keywordResearch'
+import { baseTerm, CITY_VARIANTS, primaryKeywords, researchCandidates } from './keywordResearch'
+import { pageTargets, targetingFrom, type PageTargets, type Targeting } from './keywordTargeting'
 
 /**
  * Audit exhaustif des 693 combinaisons (77 services × 8 villes + 77 nationales). Pour chacune, avec la source de
@@ -25,7 +26,10 @@ const FRESH_DAYS = 7
 
 /** Page crawlée (format compact) : statut, indexable, canonical conforme, hreflang réciproques, sitemap, liens entrants
  * contextuels, liens entrants (tous), liens sortants contextuels, formulaire, WhatsApp, H1, profondeur. */
-export type CrawlPage = [number, 0 | 1, 0 | 1, number, 0 | 1, number, number, number, 0 | 1, 0 | 1, number, number | null]
+/** Élément 12 (crawls récents) : services et villes trouvés dans le title/H1 ou le texte rendu, sources des liens
+ * contextuels entrants (25 au plus). Absent des crawls anciens : ciblage « non vérifié ». */
+export type CrawlTargets = PageTargets & { f: string[] }
+export type CrawlPage = [number, 0 | 1, 0 | 1, number, 0 | 1, number, number, number, 0 | 1, 0 | 1, number, number | null, CrawlTargets?]
 /** site : environnement (NEXT_PUBLIC_SITE_URL) sur lequel le crawl a été fait et enregistré. */
 export type CrawlSnapshot = { date: string; base: string; site?: string; pages: Record<string, CrawlPage> }
 
@@ -41,12 +45,15 @@ export type DecisionKey = keyof typeof DECISIONS
 
 /** Couverture du mot-clé d'une combinaison (vue stratégique, indépendante de la publication). */
 export const KW_COVERAGE = {
-  targeted: 'Mot-clé déjà ciblé',
-  optimize: 'Ciblé, à optimiser',
+  targeted: 'Ciblage vérifié (page dédiée)',
+  optimize: 'Page existante, ciblage à renforcer',
+  covered: 'Couvert et vérifié par une autre page',
   dedicated: 'Page dédiée justifiée',
   measure: 'Mesure requise',
-  covered: 'Couvert par une autre page',
+  gap: 'Couverture manquante',
 } as const
+/** Gravité pour résumer les trois langues : la langue la moins couverte l'emporte. */
+const KW_SEVERITY: Record<string, number> = { targeted: 0, covered: 1, optimize: 2, measure: 3, dedicated: 4, gap: 5 }
 export type KwCoverageKey = keyof typeof KW_COVERAGE
 
 export type AuditRow = {
@@ -56,8 +63,17 @@ export type AuditRow = {
   inMenu: boolean
   strategic: boolean
   kwTargets: Record<Loc, string | null>
+  kwSecondary3: Record<Loc, string[]>
   kwCoverage: KwCoverageKey
-  coveredBy: Record<Loc, string | null>
+  kwCoverageByLang: Record<Loc, KwCoverageKey>
+  /** URL cible par langue : page locale, page de consolidation, sinon page nationale PROPOSÉE (à vérifier) */
+  targetUrl: Record<Loc, string | null>
+  targetKind: 'page locale' | 'page nationale' | 'consolidation' | 'proposée : page nationale'
+  targeting: Record<Loc, Targeting | 'non vérifié'>
+  live: Record<Loc, boolean | null>
+  indexable: Record<Loc, boolean | null>
+  google: Record<Loc, string>
+  links: Record<Loc, string>
   city: string
   cityName: string
   national: boolean
@@ -157,7 +173,7 @@ export async function coverageAudit(payload: Payload, crawlOverride?: CrawlSnaps
   const { rules, source } = await loadRules(payload)
   const { evidence, gscRows } = await coverageEvidence(payload, cov, rules)
   const all = { overrideAccess: true, depth: 0, pagination: false, limit: 100000, locale: 'all' as never } as const
-  const [svcRes, cityRes, catRes, localRes, kwRes, geoRes, gscRes, decRes] = await Promise.all([
+  const [svcRes, cityRes, catRes, localRes, kwRes, geoRes, gscRes, decRes, idxRes] = await Promise.all([
     payload.find({ collection: 'services', ...all, draft: true, select: { slug: true, title: true, seo: true, showInMenu: true, serviceCategory: true, directAnswer: true, faqs: true, updatedAt: true } as never }),
     payload.find({ collection: 'cities', ...all, select: { name: true, slug: true } as never }),
     payload.find({ collection: 'service-categories', ...all, select: { name: true } as never }),
@@ -172,6 +188,7 @@ export async function coverageAudit(payload: Payload, crawlOverride?: CrawlSnaps
       from ai_prompts p left join ai_observations o on o.prompt_id = p.id where p.service_id is not null group by 1, 2`),
     payload.db.drizzle.execute(sql`select page, sum(clicks)::int as clicks, sum(impressions)::int as impressions, avg(position)::float as position from search_performance where page is not null group by page`),
     payload.find({ collection: 'coverage-decisions', overrideAccess: true, depth: 0, pagination: false, limit: 100000, locale: 'fr', select: { service: true, city: true, reason: true } as never }),
+    payload.db.drizzle.execute(sql`select path, google_status from index_urls where path is not null`),
   ])
   const rows = <T,>(r: unknown) => ((r as { rows?: T[] }).rows ?? (r as T[])) as T[]
   type SDoc = { id: number; updatedAt?: string; slug: L3; title?: L3; seo?: unknown; showInMenu?: boolean; serviceCategory?: unknown; directAnswer?: L3; faqs?: Record<Loc, unknown[]> }
@@ -186,6 +203,43 @@ export async function coverageAudit(payload: Payload, crawlOverride?: CrawlSnaps
     return Object.fromEntries(LOCS.map((l) => [l, cands.find((c) => c.language === l && c.keywordType === 'primary')?.keyword ?? null])) as Record<Loc, string | null>
   }
   const svcDoc = new Map((svcRes.docs as unknown as SDoc[]).map((s) => [s.id, s]))
+  // ---- vérification du ciblage par langue (HTML rendu du crawl de cet environnement)
+  const cityDocs = new Map((cityRes.docs as unknown as { id: number; slug?: L3 }[]).map((c) => [c.id, c]))
+  const cityKeyOf = (id: number) => (cityDocs.get(id)?.slug?.fr ?? '').replace(/^agence-marketing-/, '')
+  const hubUrl = (id: number, l: Loc) => { const s = cityDocs.get(id)?.slug?.[l]; return s ? `/${l}/${s}` : null }
+  const google = new Map(rows<{ path: string; google_status: string }>(idxRes).map((r) => [r.path, r.google_status]))
+  const GLABEL: Record<string, string> = { pending: 'non inspectée', indexed: 'indexée (observé)', discovered: 'découverte, non indexée', crawled: 'explorée, non indexée', 'not-indexed': 'non indexée', error: 'erreur d’inspection' }
+  const intoUrl = (ref: { relationTo: string; id: number } | undefined, l: Loc): string | null => {
+    if (!ref) return null
+    const s = ref.relationTo === 'services' ? svcDoc.get(ref.id)?.slug?.[l] : ref.relationTo === 'cities' ? cityDocs.get(ref.id)?.slug?.[l] : localDocs.find((x) => x.id === ref.id)?.slug?.[l]
+    return s ? `/${l}/${s}` : null
+  }
+  type V = Pick<AuditRow, 'targetUrl' | 'targeting' | 'live' | 'indexable' | 'google' | 'links' | 'kwCoverageByLang' | 'kwCoverage'>
+  const verifyCell = (o: { urls: Record<Loc, string | null>; dedicatedPage: boolean; serviceId: number; city: number | null; updatedAt?: string; create: boolean; measure: boolean; svcUrls: Record<Loc, string | null> }): V => {
+    const v = { targetUrl: o.urls, targeting: {}, live: {}, indexable: {}, google: {}, links: {}, kwCoverageByLang: {} } as V
+    const stale = !!(o.updatedAt && crawl && new Date(o.updatedAt).getTime() > new Date(crawl.date).getTime())
+    for (const l of LOCS) {
+      const u = o.urls[l]
+      const p = u && crawl ? crawl.pages[u] : undefined
+      const t: Targeting | null = p && !stale ? targetingFrom(p[12], o.serviceId, o.city ? cityKeyOf(o.city) : null) : null
+      v.targeting[l] = t ?? 'non vérifié'
+      v.live[l] = p ? p[0] === 200 : null
+      v.indexable[l] = p ? p[1] === 1 : null
+      v.google[l] = u ? GLABEL[google.get(u) ?? ''] ?? 'non suivie' : '—'
+      const f = p?.[12]?.f
+      const hub = o.city ? hubUrl(o.city, l) : null
+      const svc = o.svcUrls[l]
+      v.links[l] = !p ? '—' : `${p[5]} entrant(s) contextuel(s)${f ? `${hub ? ` · hub ville ${f.includes(hub) ? '✔' : '✘'}` : ''}${o.dedicatedPage && o.city && svc ? ` · page nationale ${f.includes(svc) ? '✔' : '✘'}` : ''}` : ''}`
+      const ok = t === 'vérifié' && p?.[0] === 200 && p?.[1] === 1
+      v.kwCoverageByLang[l] = o.dedicatedPage ? (ok ? 'targeted' : 'optimize') : o.create ? 'dedicated' : ok ? 'covered' : o.measure ? 'measure' : 'gap'
+    }
+    v.kwCoverage = LOCS.map((l) => v.kwCoverageByLang[l]).sort((a, b) => KW_SEVERITY[b] - KW_SEVERITY[a])[0]
+    return v
+  }
+  const secondary = (d: SDoc | undefined, cityId: number, citySlug: string): Record<Loc, string[]> => {
+    const cands = researchCandidates(bases(d), (cityNames.get(cityId) ?? {}) as Partial<Record<Loc, string>>, citySlug)
+    return Object.fromEntries(LOCS.map((l) => [l, cands.filter((c) => c.language === l && c.keywordType !== 'primary').slice(0, 3).map((c) => c.keyword)])) as Record<Loc, string[]>
+  }
   const mainKw = new Map(rows<{ service_id: number; city_id: number; keyword: string; volume: number | null; volume_range: string | null; candidate: boolean }>(kwRes).map((k) => [`${k.service_id}:${k.city_id}`, k]))
   const geo = new Map(rows<{ service_id: number; city_id: number; prompts: number; observations: number; mentions: number }>(geoRes).map((g) => [`${g.service_id}:${g.city_id}`, g]))
   const gsc = new Map(rows<{ page: string; clicks: number; impressions: number; position: number }>(gscRes).map((g) => [g.page.replace(/^https?:\/\/[^/]+/, '').replace(/\/$/, ''), g]))
@@ -266,7 +320,6 @@ export async function coverageAudit(payload: Payload, crawlOverride?: CrawlSnaps
     const strong = HIGH_LEAD.has(s.slug)
     const svcUrls = Object.fromEntries(LOCS.map((l) => [l, sDoc?.slug?.[l] ? `/${l}/${sDoc.slug[l]}` : null])) as Record<Loc, string | null>
     const meta = { category: catName.get(relId(sDoc?.serviceCategory) ?? -1) ?? '—', inMenu: !!sDoc?.showInMenu, strategic: STRATEGIC.has(s.slug) || strong }
-    const none = { fr: null, en: null, ar: null } as Record<Loc, string | null>
     // ---- national
     {
       const k = mainKw.get(`${s.id}:0`)
@@ -278,7 +331,8 @@ export async function coverageAudit(payload: Payload, crawlOverride?: CrawlSnaps
       const verified = fresh && c.checked === 3
       const decision: DecisionKey = !published ? 'create' : issues.length || !verified ? 'improve' : 'optimized'
       out.push({
-        service: s.slug, serviceTitle: s.title, ...meta, kwTargets: target(sDoc, null, ''), kwCoverage: decision === 'optimized' ? 'targeted' : decision === 'improve' ? 'optimize' : 'dedicated', coveredBy: none, city: '(national)', cityName: 'Maroc (national)', national: true,
+        service: s.slug, serviceTitle: s.title, ...meta, kwTargets: target(sDoc, null, ''), kwSecondary3: { fr: [], en: [], ar: [] }, targetKind: 'page nationale',
+        ...verifyCell({ urls: svcUrls, dedicatedPage: published, serviceId: s.id, city: null, updatedAt: sDoc?.updatedAt, create: !published, measure: false, svcUrls }), city: '(national)', cityName: 'Maroc (national)', national: true,
         status: published ? 'published' : 'draft', urls: svcUrls,
         kwMain: k?.keyword ?? null, kwMainVolume: k ? (k.volume ? String(k.volume) : (k.volume_range ?? 'non mesuré')) : null,
         kwSecondary: Math.max(0, r.national.keywords - 1), keywords: r.national.keywords, measured: 0, demand: 'nationale',
@@ -300,6 +354,7 @@ export async function coverageAudit(payload: Payload, crawlOverride?: CrawlSnaps
       const ev = evidence.get(key)!
       const e = evaluateCell(ev, rules)
       const page = localOf.get(key)
+      const consolidatedInto = cell.decision?.kind === 'consolidated' && cell.decision.intoRef ? (Object.fromEntries(LOCS.map((l) => [l, intoUrl(cell.decision!.intoRef, l)])) as Record<Loc, string | null>) : null
       const urls = Object.fromEntries(LOCS.map((l) => [l, page?.slug?.[l] ? `/${l}/${page.slug[l]}` : null])) as Record<Loc, string | null>
       const k = mainKw.get(key)
       const g = geo.get(key)
@@ -357,9 +412,11 @@ export async function coverageAudit(payload: Payload, crawlOverride?: CrawlSnaps
       out.push({
         service: s.slug, serviceTitle: s.title, ...meta,
         kwTargets: target(sDoc, city.id, city.slug.replace(/^agence-marketing-/, '')),
-        kwCoverage: page ? (decision === 'optimized' ? 'targeted' : 'optimize') : decision === 'create' ? 'dedicated' : !isManual && (e.measurementNeeded || (e.strategicReview && e.demand !== 'mesurée')) ? 'measure' : 'covered',
-        // sans page locale : l'intention est portée par la page de consolidation désignée, sinon par la page nationale du service
-        coveredBy: page ? none : cell.decision?.kind === 'consolidated' && cell.decision.into ? { fr: cell.decision.into, en: null, ar: null } : svcUrls,
+        kwSecondary3: secondary(sDoc, city.id, city.slug.replace(/^agence-marketing-/, '')),
+        // sans page locale : URL de consolidation résolue dans chaque langue, sinon page nationale PROPOSÉE ; la couverture
+        // n'est acquise que si le HTML rendu de cette URL cible le service ET la ville (title ou H1) et qu'elle est indexable
+        targetKind: page ? 'page locale' : consolidatedInto ? 'consolidation' : 'proposée : page nationale',
+        ...verifyCell({ urls: page ? urls : consolidatedInto ?? svcUrls, dedicatedPage: !!page, serviceId: s.id, city: city.id, updatedAt: page?.updatedAt, create: decision === 'create', measure: !isManual && (e.measurementNeeded || (e.strategicReview && e.demand !== 'mesurée')), svcUrls }),
         city: city.slug, cityName: city.name, national: false,
         status: cell.status, urls,
         kwMain: k?.keyword ?? null, kwMainVolume: k ? (k.candidate ? 'candidat généré, non mesuré' : k.volume ? String(k.volume) : (k.volume_range ?? 'non mesuré')) : null,
@@ -398,7 +455,29 @@ export async function coverageAudit(payload: Payload, crawlOverride?: CrawlSnaps
 export type CoverageAuditResult = Awaited<ReturnType<typeof coverageAudit>>
 
 /** Compacte la sortie de scripts/crawl-audit.mjs au format enregistré. */
-export function compactCrawl(raw: { summary: { base: string; date: string }; graph: { path: string; indexable: boolean; inSitemap: boolean; depth: number | null; inboundAll: number; inboundContextual: number; outContextual: number }[]; pages: Record<string, { status: number; canonical?: string; hreflang?: [string, string][]; h1?: number; cta?: { form: boolean; whatsapp: boolean } }> }): CrawlSnapshot {
+export type TargetTerms = { services: Record<Loc, { id: number; terms: string[] }[]>; cities: Record<Loc, { key: string; terms: string[] }[]> }
+
+/** Termes de ciblage par langue : formulation du mot-clé principal (sans « Maroc ») et titre de chaque service ; nom et
+ * graphies réelles de chaque ville. */
+export async function targetTerms(payload: Payload): Promise<TargetTerms> {
+  const all = { overrideAccess: true, depth: 0, pagination: false, limit: 1000, locale: 'all' as never } as const
+  const [s, c] = await Promise.all([
+    payload.find({ collection: 'services', ...all, select: { title: true, seo: true } as never }),
+    payload.find({ collection: 'cities', ...all, select: { name: true, slug: true } as never }),
+  ])
+  const out: TargetTerms = { services: { fr: [], en: [], ar: [] }, cities: { fr: [], en: [], ar: [] } }
+  for (const d of s.docs as unknown as { id: number; title?: L3; seo?: unknown }[]) {
+    const pk = primaryKeywords(d.seo)
+    for (const l of LOCS) out.services[l].push({ id: d.id, terms: [baseTerm(pk[l], d.title?.[l]), baseTerm(null, d.title?.[l])].filter(Boolean) })
+  }
+  for (const d of c.docs as unknown as { id: number; name?: L3; slug?: L3 }[]) {
+    const key = (d.slug?.fr ?? '').replace(/^agence-marketing-/, '')
+    for (const l of LOCS) out.cities[l].push({ key, terms: [d.name?.[l] ?? '', ...(CITY_VARIANTS[key]?.[l] ?? [])].filter(Boolean) })
+  }
+  return out
+}
+
+export function compactCrawl(raw: { summary: { base: string; date: string }; graph: { path: string; indexable: boolean; inSitemap: boolean; depth: number | null; inboundAll: number; inboundContextual: number; outContextual: number }[]; inbound?: Record<string, string[]>; pages: Record<string, { status: number; canonical?: string; hreflang?: [string, string][]; h1?: number; cta?: { form: boolean; whatsapp: boolean }; title?: string; h1Text?: string; desc?: string; text?: string }> }, terms?: TargetTerms): CrawlSnapshot {
   const pages: Record<string, CrawlPage> = {}
   const g = new Map(raw.graph.map((x) => [x.path, x]))
   for (const [path, p] of Object.entries(raw.pages)) {
@@ -411,17 +490,19 @@ export function compactCrawl(raw: { summary: { base: string; date: string }; gra
     }
     // hreflang réciproques : langues (fr, en, ar) dont la page cible renvoie vers celle-ci (la page elle-même comprise)
     const recip = (p.hreflang ?? []).filter(([l, h]) => l !== 'x-default' && (h === path || raw.pages[h]?.hreflang?.some(([, b]) => b === path))).length
-    pages[path] = [p.status, x?.indexable ? 1 : 0, canonicalOk, recip, x?.inSitemap ? 1 : 0, x?.inboundContextual ?? 0, x?.inboundAll ?? 0, x?.outContextual ?? 0, p.cta?.form ? 1 : 0, p.cta?.whatsapp ? 1 : 0, p.h1 ?? 0, x?.depth ?? null]
+    const lang = (path.match(/^\/(fr|en|ar)(\/|$)/) || [])[1] as Loc | undefined
+    const t: CrawlTargets | undefined = terms && lang && p.status === 200 && p.text !== undefined ? { ...pageTargets(p, terms.services[lang], terms.cities[lang]), f: (raw.inbound?.[path] ?? []).slice(0, 25) } : undefined
+    pages[path] = [p.status, x?.indexable ? 1 : 0, canonicalOk, recip, x?.inSitemap ? 1 : 0, x?.inboundContextual ?? 0, x?.inboundAll ?? 0, x?.outContextual ?? 0, p.cta?.form ? 1 : 0, p.cta?.whatsapp ? 1 : 0, p.h1 ?? 0, x?.depth ?? null, ...(t ? [t] : [])] as CrawlPage
   }
   return { date: raw.summary.date, base: raw.summary.base, pages }
 }
 
 /** Export CSV de l'audit (une ligne par combinaison). */
 export function coverageAuditCsv(a: CoverageAuditResult) {
-  const head = ['service', 'ville', 'statut', 'url_fr', 'url_en', 'url_ar', 'mot_cle_principal', 'volume_principal', 'mots_cles_secondaires', 'demande', 'mots_cles_mesures', 'potentiel_commercial_estime', 'performance_seo_reelle', 'opportunite_seo', 'concurrence', 'secteurs_communs', 'signaux_search_console', 'recouvrement_suspecte', 'qualite_contenu', 'similarite_max', 'liens_entrants_contextuels', 'liens_sortants_contextuels', 'profondeur', 'visibilite_ia_reelle', 'preparation_geo', 'cta', 'verification', 'indexation', 'score', 'score_max', 'confiance', 'preparation_publication', 'priorite', 'potentiel_seo', 'decision', 'saisie', 'justification', 'categorie', 'mega_menu', 'strategique', 'cible_fr', 'cible_en', 'cible_ar', 'couverture_mot_cle', 'couvert_par_fr', 'couvert_par_en', 'couvert_par_ar']
+  const head = ['service', 'ville', 'statut', 'url_fr', 'url_en', 'url_ar', 'mot_cle_principal', 'volume_principal', 'mots_cles_secondaires', 'demande', 'mots_cles_mesures', 'potentiel_commercial_estime', 'performance_seo_reelle', 'opportunite_seo', 'concurrence', 'secteurs_communs', 'signaux_search_console', 'recouvrement_suspecte', 'qualite_contenu', 'similarite_max', 'liens_entrants_contextuels', 'liens_sortants_contextuels', 'profondeur', 'visibilite_ia_reelle', 'preparation_geo', 'cta', 'verification', 'indexation', 'score', 'score_max', 'confiance', 'preparation_publication', 'priorite', 'potentiel_seo', 'decision', 'saisie', 'justification', 'categorie', 'mega_menu', 'strategique', 'couverture_mot_cle', 'type_url_cible', ...(['fr', 'en', 'ar'] as const).flatMap((l) => [`mot_cle_principal_${l}`, `mots_cles_secondaires_${l}`, `url_cible_${l}`, `ciblage_verifie_${l}`, `reponse_200_${l}`, `indexable_${l}`, `indexation_google_${l}`, `liens_internes_${l}`, `couverture_${l}`])]
   const esc = (v: unknown) => `"${String(v ?? '').replace(/"/g, '""')}"`
   const lines = [head.join(',')]
   for (const r of a.rows)
-    lines.push([r.serviceTitle, r.cityName, r.status, r.urls.fr, r.urls.en, r.urls.ar, r.kwMain, r.kwMainVolume, r.kwSecondary, r.demand, r.measured, r.commercialPotential, r.seoPerformance, r.seoOpportunity, r.competition, r.sectorFit, r.cannibalSignals.join(' ; '), r.cannibalSuspected.join(' ; '), r.quality.join(' ; '), r.similarity, r.inbound, r.outbound, r.depth, r.aiVisibility, r.geoReadiness, r.cta, r.verification, r.indexing.join(' ; '), r.score, r.max, r.confidence, r.readiness, r.priority, r.seoPotential, DECISIONS[r.decision], r.manual ? 'manuelle' : 'automatique', r.justification, r.category, r.inMenu ? 'oui' : 'non', r.strategic ? 'oui' : 'non', r.kwTargets.fr, r.kwTargets.en, r.kwTargets.ar, KW_COVERAGE[r.kwCoverage], r.coveredBy.fr, r.coveredBy.en, r.coveredBy.ar].map(esc).join(','))
+    lines.push([r.serviceTitle, r.cityName, r.status, r.urls.fr, r.urls.en, r.urls.ar, r.kwMain, r.kwMainVolume, r.kwSecondary, r.demand, r.measured, r.commercialPotential, r.seoPerformance, r.seoOpportunity, r.competition, r.sectorFit, r.cannibalSignals.join(' ; '), r.cannibalSuspected.join(' ; '), r.quality.join(' ; '), r.similarity, r.inbound, r.outbound, r.depth, r.aiVisibility, r.geoReadiness, r.cta, r.verification, r.indexing.join(' ; '), r.score, r.max, r.confidence, r.readiness, r.priority, r.seoPotential, DECISIONS[r.decision], r.manual ? 'manuelle' : 'automatique', r.justification, r.category, r.inMenu ? 'oui' : 'non', r.strategic ? 'oui' : 'non', r.kwTargets.fr, r.kwTargets.en, r.kwTargets.ar, KW_COVERAGE[r.kwCoverage], r.targetKind, ...(['fr', 'en', 'ar'] as const).flatMap((l) => [r.kwTargets[l], r.kwSecondary3[l].join(' ; '), r.targetUrl[l], r.targeting[l], r.live[l] === null ? 'non crawlée' : r.live[l] ? 'oui' : 'non', r.indexable[l] === null ? 'non crawlée' : r.indexable[l] ? 'oui' : 'non', r.google[l], r.links[l], KW_COVERAGE[r.kwCoverageByLang[l]]])].map(esc).join(','))
   return '﻿' + lines.join('\n')
 }

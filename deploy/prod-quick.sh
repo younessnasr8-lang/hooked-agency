@@ -29,7 +29,7 @@ OVR=$APP/docker-compose.traefik.local.yml
 dc() { (cd "$APP" && docker compose -p "$P" -f docker-compose.yml -f "$OVR" --env-file .env.production "$@"); }
 sdc() { (cd "$STG" && docker compose -p hooked-staging --env-file .env.production "$@"); }
 port() { grep -E '^APP_PORT=' "$APP/.env.production" | cut -d= -f2; }
-health() { curl -fs "http://127.0.0.1:$(port)/healthz" >/dev/null; }
+health() { curl -fs --connect-timeout 5 --max-time 15 "http://127.0.0.1:$(port)/healthz" >/dev/null; }
 live() { grep -q '^SITE_INDEXABLE=true' "$APP/.env.production" 2>/dev/null; }
 setenv() { if grep -q "^$1=" "$APP/.env.production"; then sed -i "s#^$1=.*#$1=$2#" "$APP/.env.production"; else echo "$1=$2" >> "$APP/.env.production"; fi; }
 
@@ -192,8 +192,21 @@ cmd_update() {
     echo "✘ l'application ne répond pas : retour automatique à $PREV"; dc logs --tail=40 app
     setenv APP_VERSION "$PREV"; git -C "$APP" checkout -q "$PREV"; dc up -d --no-build app; exit 1
   fi
-  echo "== 4/4 Contrôles publics"
-  for u in / /fr /en /ar /robots.txt /llms.txt /sitemap.xml; do printf '   %s %s\n' "$(curl -s -o /dev/null -w '%{http_code}' "https://$DOMAIN$u")" "$u"; done
+  echo "== 4/4 Contrôles publics : 200 final, redirections vers le même domaine, délais bornés (3 min au plus par URL)"
+  local KO=0 res code dest
+  for u in / /fr /en /ar /robots.txt /llms.txt /sitemap.xml; do
+    for i in $(seq 1 36); do
+      res=$(curl -sS -o /dev/null -L --max-redirs 5 --proto =https --connect-timeout 5 --max-time 20 -w '%{http_code} %{url_effective}' "https://$DOMAIN$u" 2>/dev/null) || res="000 -"
+      code=${res%% *}; dest=${res#* }
+      [ "$code" = 200 ] && [[ "$dest" == "https://$DOMAIN/"* ]] && break; sleep 5
+    done
+    printf '   %s %s → %s\n' "$code" "$u" "${dest#https://$DOMAIN}"
+    [ "$code" = 200 ] && [[ "$dest" == "https://$DOMAIN/"* ]] || KO=1
+  done
+  if [ $KO = 1 ]; then
+    echo "✘ contrôles publics en échec après 3 min : retour automatique à $PREV (base sauvegardée dans $BK)"
+    setenv APP_VERSION "$PREV"; git -C "$APP" checkout -q "$PREV"; dc up -d --no-build app; exit 1
+  fi
   echo "✔ Production à jour : $NEW (retour arrière : bash $0 rollback)"
 }
 

@@ -25,7 +25,7 @@ export type Cell = {
   slug?: string
   note?: string
   /** Décision documentée (combinaisons sans page publiée) : en préparation, consolidée, différée. */
-  decision?: { kind: string; reason: string; into?: string; reviewAt?: string }
+  decision?: { kind: string; reason: string; into?: string; intoRef?: { relationTo: string; id: number }; reviewAt?: string }
   /** Ni page ni décision : exclusion silencieuse à documenter. */
   undocumented: boolean
 }
@@ -95,6 +95,7 @@ export async function coverageMatrix(payload: Payload) {
       kind: d.decision,
       reason: d.reason,
       into: intoLabel(d.consolidatedInto),
+      intoRef: d.consolidatedInto && relId(d.consolidatedInto.value) ? { relationTo: d.consolidatedInto.relationTo, id: relId(d.consolidatedInto.value)! } : undefined,
       reviewAt: d.reviewAt ? String(d.reviewAt).slice(0, 10) : undefined,
     })
   const cell = (serviceId: number, cityId: number): Cell => {
