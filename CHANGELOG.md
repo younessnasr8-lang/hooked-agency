@@ -7,6 +7,21 @@
 - Insights : article « Shopify ou WordPress pour un site e-commerce au Maroc » (brouillon FR non publié, 9 sources
   officielles, 6 liens internes, 5 FAQ) ; `scripts/apply-article.ts` ; méthode `redaction-article-seo`.
 
+## 0.38.0 — 16/12/2026 — Distribution étendue, matrice de couverture, captures de sites (`e9c4550`)
+
+- Section « Réalisations » : accueil (projets mis en avant), pages locales (service + ville), pages tarifs, articles
+  (services liés) ; lien vers l'étude de cas liée si publiée et vérifiée. Academy et Observatoire volontairement exclus
+  (associer des travaux clients à ces pages serait artificiel). Rien n'est rendu sans contenu approuvé.
+- Matrice de couverture de l'autorité : `GET /api/portfolio-projects/authority/coverage` (équipe) et
+  `scripts/authority-coverage.ts`. Production : 0/77 services, 0/17 secteurs, 0/8 villes couverts ; 0 preuve
+  publiable, 26 en attente de droits, 0 témoignage vérifié (`reports/AUTORITE-COUVERTURE.md`).
+- Captures de sites (ordinateur, tablette, mobile) : `scripts/site-screenshots.mjs` (conteneur Playwright isolé,
+  suivi publicitaire bloqué, hookeddigital.net refusé) puis `scripts/site-screenshots-import.ts` (WebP optimisé,
+  en attente de vérification, suit le statut du projet). Testé sur le staging.
+- Production : migration additive (valeur d'énumération) ; signature SEO identique ; E2E 79/79 et 45/45 ; leads 1 → 1.
+- Google Drive : projet `hooked-drive-integration` et compte de service créés (sans rôle, sans facturation, sans clé) ;
+  en attente du partage du dossier par sa propriétaire et de la clé.
+
 ## 0.37.0 — 16/12/2026 — Socle Autorité & Preuves en production (`fff2eed`)
 
 - Droits de publication : en attente / autorisée / restreinte / refusée, « travail réalisé par Hooked Digital »,

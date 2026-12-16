@@ -1,5 +1,14 @@
 # Progression — 16 décembre 2026
 
+## 16/12 (nuit, suite) — Lot 18 : distribution, matrice, captures ; Google Cloud prêt
+
+- Production `e9c4550` (depuis `479834d`) : voir CHANGELOG 0.38.0. Staging : CI 0, OS 6/6, E2E 85/85 et 48/48.
+- Matrice de couverture en production : **aucune preuve publiable** aujourd'hui (0/77 services) ; 26 éléments
+  attendent une vérification ou une autorisation (études de cas et références existantes non vérifiées).
+- Google Cloud : projet `hooked-drive-integration`, API Drive activée, compte de service `hooked-drive-reader` créé
+  (aucun rôle, aucune clé, aucune facturation). Le compte de la direction n'est que lecteur du dossier.
+- **Bloquant** : partage du dossier par sa propriétaire (Lecteur) et dépôt de la clé JSON sur le serveur.
+
 ## 16/12 (nuit) — Lot 18 : socle Autorité & Preuves en production
 
 - Production `fff2eed` : droits de publication, Portfolio, vidéos YouTube, connecteur Drive en lecture seule,
