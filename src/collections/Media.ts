@@ -10,12 +10,60 @@ export const Media: CollectionConfig = {
   admin: { group: 'Contenus', defaultColumns: ['filename', 'category', 'altOrigin', 'rights', 'updatedAt'] },
   hooks: { beforeOperation: [mediaBeforeOperation], beforeChange: [mediaBeforeChange], afterChange: [mediaAfterChange] },
   access: {
-    read: () => true,
+    // Visiteur anonyme : seuls les médias dont la publication est autorisée (fichiers compris : /api/media/file/…).
+    // Les médias importés du Drive arrivent « en attente de vérification » et restent privés jusqu'à validation.
+    read: ({ req }) => (req.user ? true : { or: [{ publication: { equals: 'authorized' } }, { publication: { exists: false } }] }),
     create: canEditContent,
     update: canEditContent,
     delete: canManageContent,
   },
   fields: [
+    {
+      name: 'publication',
+      type: 'select',
+      defaultValue: 'authorized',
+      index: true,
+      label: 'Publication',
+      admin: { position: 'sidebar', description: 'Seuls les médias « autorisés » sont visibles hors de Hooked OS.' },
+      validate: (value: unknown, { siblingData }: { siblingData: Record<string, unknown> }) =>
+        value === 'authorized' && siblingData?.sensitive && !siblingData?.consentConfirmed
+          ? 'Contenu sensible : confirmez d’abord les autorisations et consentements.'
+          : true,
+      options: [
+        { label: 'En attente de vérification', value: 'pending' },
+        { label: 'Publication autorisée', value: 'authorized' },
+        { label: 'Publication restreinte', value: 'restricted' },
+        { label: 'Publication refusée', value: 'refused' },
+      ],
+    },
+    {
+      name: 'sensitive',
+      type: 'checkbox',
+      defaultValue: false,
+      label: 'Contenu sensible (santé, personnes identifiables)',
+      admin: { position: 'sidebar', description: 'Reste privé tant que les consentements ne sont pas confirmés.' },
+    },
+    {
+      name: 'consentConfirmed',
+      type: 'checkbox',
+      defaultValue: false,
+      label: 'Autorisations et consentements confirmés (écrits, conservés)',
+      admin: { position: 'sidebar', condition: (d) => Boolean(d?.sensitive) },
+    },
+    {
+      name: 'source',
+      type: 'group',
+      label: 'Origine',
+      admin: { position: 'sidebar', readOnly: true, condition: (d) => Boolean(d?.source?.driveFileId) },
+      fields: [
+        { name: 'origin', type: 'select', defaultValue: 'upload', options: [{ label: 'Téléversement', value: 'upload' }, { label: 'Google Drive', value: 'drive' }, { label: 'YouTube (vignette)', value: 'youtube' }] },
+        { name: 'driveFileId', type: 'text', index: true },
+        { name: 'driveFolder', type: 'text' },
+        { name: 'originalName', type: 'text' },
+        { name: 'driveModifiedTime', type: 'date' },
+        { name: 'driveChecksum', type: 'text' },
+      ],
+    },
     {
       name: 'alt',
       type: 'text',

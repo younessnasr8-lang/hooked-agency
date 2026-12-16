@@ -4,6 +4,7 @@ import { linkPolicy } from '@/lib/linking'
 import { centralFaqs, mergeFaqs } from '@/lib/faq'
 import { getPostsForService } from '@/lib/blog'
 import { RelatedLinks } from '../sections/RelatedLinks'
+import { AuthoritySection } from '../authority/AuthoritySection'
 import { TOOLS, toolPath } from '@/lib/tools/registry'
 import { getPricingIndex } from '@/lib/pricing'
 import { chainNeighbours } from '@/lib/serviceChains'
@@ -746,6 +747,7 @@ export async function ServiceTemplate({
         </section>
       )}
 
+      <AuthoritySection locale={locale} ctx={{ service: service.id }} id={`realisations-service-${service.id}`} />
       <RelatedLinks title={t.common.alsoExplore} links={extraLinks} />
 
       {/* Bloc 22 — FAQ */}

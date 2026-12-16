@@ -1,0 +1,43 @@
+import { cache } from 'react'
+import type { Where } from 'payload'
+import type { Locale } from '@/i18n/config'
+import type { PortfolioProject, Video } from '@/payload-types'
+import { PUBLIC_APPROVED } from '@/fields/publication'
+import { getPayloadClient } from './payload'
+
+export type AuthorityContext = { service?: number; sector?: number; city?: number }
+
+/**
+ * Distribution contextuelle : projets et vidéos APPROUVÉS (travail confirmé comme celui de Hooked Digital,
+ * publication autorisée, consentements si sensible) liés à la page affichée. Même règle en staging et en
+ * production : un contenu client non approuvé n'est jamais rendu. Aucun résultat → la section n'est pas affichée.
+ */
+export function contextWhere(ctx: AuthorityContext): Where | null {
+  const or: Where[] = []
+  if (ctx.service) or.push({ services: { contains: ctx.service } })
+  if (ctx.sector) or.push({ sectors: { contains: ctx.sector } })
+  if (ctx.city) or.push({ cities: { contains: ctx.city } })
+  return or.length ? { or } : null
+}
+
+/** Pertinence : nombre de critères de la page couverts par le contenu, puis mise en avant, puis ordre. */
+export function rank<T extends { services?: unknown; sectors?: unknown; cities?: unknown; featured?: boolean | null; order?: number | null }>(docs: T[], ctx: AuthorityContext): T[] {
+  const has = (v: unknown, id?: number) => Boolean(id) && Array.isArray(v) && v.some((x) => (typeof x === 'object' && x ? (x as { id: number }).id : x) === id)
+  const score = (d: T) => Number(has(d.services, ctx.service)) * 4 + Number(has(d.sectors, ctx.sector)) * 2 + Number(has(d.cities, ctx.city))
+  return [...docs].sort((a, b) => score(b) - score(a) || Number(Boolean(b.featured)) - Number(Boolean(a.featured)) || (a.order ?? 100) - (b.order ?? 100))
+}
+
+export const getAuthorityFor = cache(async (locale: Locale, ctx: AuthorityContext, limits = { projects: 3, videos: 2 }) => {
+  const scope = contextWhere(ctx)
+  if (!scope) return { projects: [] as PortfolioProject[], videos: [] as Video[] }
+  const payload = await getPayloadClient()
+  const where: Where = { and: [PUBLIC_APPROVED, scope, { 'placement.exclude': { not_equals: true } }] }
+  const [p, v] = await Promise.all([
+    payload.find({ collection: 'portfolio-projects', locale, depth: 1, limit: 30, where, overrideAccess: true }).catch(() => ({ docs: [] })),
+    payload.find({ collection: 'videos', locale, depth: 1, limit: 30, where: { and: [PUBLIC_APPROVED, scope] }, overrideAccess: true }).catch(() => ({ docs: [] })),
+  ])
+  return {
+    projects: rank(p.docs as PortfolioProject[], ctx).slice(0, limits.projects),
+    videos: rank(v.docs as Video[], ctx).slice(0, limits.videos),
+  }
+})

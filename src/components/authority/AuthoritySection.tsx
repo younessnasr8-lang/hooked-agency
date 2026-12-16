@@ -1,0 +1,65 @@
+import { ExternalLink } from 'lucide-react'
+import type { Locale } from '@/i18n/config'
+import type { Media, PortfolioProject, Video } from '@/payload-types'
+import { getAuthorityFor, type AuthorityContext } from '@/lib/authority'
+import { mediaPath } from '@/lib/urls'
+import { embedUrl, parseYouTube } from '@/lib/youtube'
+import { MediaTile } from '../brand/Brand'
+import { YouTubeFacade } from './YouTubeFacade'
+
+const T = {
+  fr: { title: 'Réalisations liées', videos: 'En vidéo', play: 'Lire la vidéo', site: 'Voir le site' },
+  en: { title: 'Related work', videos: 'On video', play: 'Play video', site: 'Visit the website' },
+  ar: { title: 'أعمال ذات صلة', videos: 'بالفيديو', play: 'تشغيل الفيديو', site: 'زيارة الموقع' },
+} as const
+
+const media = (m: unknown): Media | null => (typeof m === 'object' && m && (m as Media).url ? (m as Media) : null)
+
+/** Section de preuves contextuelles : rien n'est rendu tant qu'aucun projet ou vidéo n'est approuvé pour cette page. */
+export async function AuthoritySection({ locale, ctx, id }: { locale: Locale; ctx: AuthorityContext; id: string }) {
+  const { projects, videos } = await getAuthorityFor(locale, ctx)
+  if (!projects.length && !videos.length) return null
+  const t = T[locale]
+  return (
+    <section id={id} className="mx-auto max-w-6xl px-4 py-14" data-authority-section>
+      <h2 className="text-2xl font-bold text-midnight md:text-3xl">{t.title}</h2>
+      {projects.length ? (
+        <ul className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {projects.map((p: PortfolioProject) => (
+            <li key={p.id} className="overflow-hidden rounded-2xl border border-lavender bg-white" data-portfolio-project>
+              <MediaTile image={media(p.cover)} alt={p.title} className="aspect-[16/10]" />
+              <div className="p-5">
+                <h3 className="font-semibold text-midnight">{p.title}</h3>
+                {p.summary ? <p className="mt-2 text-sm text-ink/80">{p.summary}</p> : null}
+                {p.websiteUrl && /^https:\/\//.test(p.websiteUrl) ? (
+                  <a href={p.websiteUrl} rel="noopener nofollow" target="_blank" className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-violet hover:underline">
+                    {t.site} <ExternalLink className="h-3.5 w-3.5" aria-hidden />
+                  </a>
+                ) : null}
+              </div>
+            </li>
+          ))}
+        </ul>
+      ) : null}
+      {videos.length ? (
+        <>
+          <h3 className="mt-12 text-xl font-semibold text-midnight">{t.videos}</h3>
+          <ul className="mt-6 grid gap-6 md:grid-cols-2">
+            {videos.map((v: Video) => {
+              const ref = parseYouTube(v.url)
+              if (!ref) return null
+              const thumb = media(v.thumbnail)
+              return (
+                <li key={v.id}>
+                  <YouTubeFacade embed={embedUrl(ref)} title={v.title} thumb={thumb ? mediaPath(thumb.sizes?.card?.url || thumb.url!) : null} playLabel={t.play} vertical={ref.kind === 'short'} />
+                  <p className="mt-3 font-medium text-midnight">{v.title}</p>
+                  {v.description ? <p className="mt-1 text-sm text-ink/80">{v.description}</p> : null}
+                </li>
+              )
+            })}
+          </ul>
+        </>
+      ) : null}
+    </section>
+  )
+}

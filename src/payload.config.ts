@@ -13,6 +13,7 @@ import { Cities } from './collections/Cities'
 import { Sectors } from './collections/Sectors'
 import { LocalServices } from './collections/LocalServices'
 import { CaseStudies, Clients, PostCategories, Posts, ProofFiles, Testimonials } from './collections/Proof'
+import { DriveAssets, PortfolioProjects, Videos } from './collections/Authority'
 import { Leads } from './collections/Leads'
 import { Experts } from './collections/Experts'
 import { Redirects } from './collections/Redirects'
@@ -104,7 +105,7 @@ export default buildConfig({
     },
     importMap: { baseDir: path.resolve(dirname) },
   },
-  collections: withIndexation(withContentOps(withSeoAutomation(withPublishGuard([Pages, PageTemplates, Faqs, PricingOffers, Reviews, Services, ServiceCategories, Cities, Sectors, LocalServices, CaseStudies, ProofFiles, Clients, Testimonials, Experts, Posts, PostCategories, Media, Leads, LeadTasks, AdSpend, Keywords, KeywordResearch, SeoOpportunities, CoverageDecisions, Competitors, CompetitorObservations, InternalLinks, SearchPerformance, PerformanceAudits, IntegrationRuns, AiPrompts, AiObservations, AiTraffic, IndexUrls, IndexSubmissions, TrackingIntegrations, TrackingScripts, TrackingEvents, TrackingLogs, Redirects, Users, Glossary, TranslationMemory, AutomationLogs, SecurityEvents])))),
+  collections: withIndexation(withContentOps(withSeoAutomation(withPublishGuard([Pages, PageTemplates, Faqs, PricingOffers, Reviews, Services, ServiceCategories, Cities, Sectors, LocalServices, CaseStudies, ProofFiles, Clients, Testimonials, PortfolioProjects, Videos, DriveAssets, Experts, Posts, PostCategories, Media, Leads, LeadTasks, AdSpend, Keywords, KeywordResearch, SeoOpportunities, CoverageDecisions, Competitors, CompetitorObservations, InternalLinks, SearchPerformance, PerformanceAudits, IntegrationRuns, AiPrompts, AiObservations, AiTraffic, IndexUrls, IndexSubmissions, TrackingIntegrations, TrackingScripts, TrackingEvents, TrackingLogs, Redirects, Users, Glossary, TranslationMemory, AutomationLogs, SecurityEvents])))),
   endpoints: [coverageEndpoint, coverageAuditEndpoint, coverageRulesEndpoint, keywordResearchExportEndpoint, ...seoEndpoints, ...translationEndpoints, ...bulkEndpoints, ...contentEndpoints, ...securityEndpoints, ...osEndpoints, ...mediaEndpoints],
   globals: [...withGlobalLogging(withGlobalDraftProtection([SiteSettings, TrackingControl, Navigation, MediaSettings, ...UI_TEXT_GLOBALS])), GoogleBusiness],
   // Profondeur maximale des relations chargées (API REST bornée à 3 par withContentOps).

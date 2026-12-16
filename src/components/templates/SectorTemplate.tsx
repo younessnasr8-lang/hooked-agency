@@ -11,6 +11,7 @@ import { QuoteForm } from '../forms/QuoteForm'
 import { JsonLd } from '../JsonLd'
 import { Hero } from '../sections/Hero'
 import { RelatedLinks } from '../sections/RelatedLinks'
+import { AuthoritySection } from '../authority/AuthoritySection'
 import { Breadcrumbs, FAQ, MethodSteps, ServiceCards } from '../sections/Sections'
 import { Button } from '../ui/Button'
 import Link from 'next/link'
@@ -165,6 +166,7 @@ export async function SectorTemplate({ locale, sector }: { locale: Locale; secto
         </section>
       )}
       <MethodSteps locale={locale} />
+      <AuthoritySection locale={locale} ctx={{ sector: sector.id }} id={`realisations-secteur-${sector.id}`} />
       <RelatedLinks title={t.common.alsoExplore} links={extra} />
       <FAQ locale={locale} faqs={faqs?.map((f) => ({ ...f, answer: linkify(f.answer, 1) }))} />
       <section id="devis" className="container-x scroll-mt-24 py-14">

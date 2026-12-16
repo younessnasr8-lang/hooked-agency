@@ -81,6 +81,9 @@ export interface Config {
     'proof-files': ProofFile;
     clients: Client;
     testimonials: Testimonial;
+    'portfolio-projects': PortfolioProject;
+    videos: Video;
+    'drive-assets': DriveAsset;
     experts: Expert;
     posts: Post;
     'post-categories': PostCategory;
@@ -136,6 +139,9 @@ export interface Config {
     'proof-files': ProofFilesSelect<false> | ProofFilesSelect<true>;
     clients: ClientsSelect<false> | ClientsSelect<true>;
     testimonials: TestimonialsSelect<false> | TestimonialsSelect<true>;
+    'portfolio-projects': PortfolioProjectsSelect<false> | PortfolioProjectsSelect<true>;
+    videos: VideosSelect<false> | VideosSelect<true>;
+    'drive-assets': DriveAssetsSelect<false> | DriveAssetsSelect<true>;
     experts: ExpertsSelect<false> | ExpertsSelect<true>;
     posts: PostsSelect<false> | PostsSelect<true>;
     'post-categories': PostCategoriesSelect<false> | PostCategoriesSelect<true>;
@@ -940,6 +946,23 @@ export interface User {
  */
 export interface Media {
   id: number;
+  /**
+   * Seuls les médias « autorisés » sont visibles hors de Hooked OS.
+   */
+  publication?: ('pending' | 'authorized' | 'restricted' | 'refused') | null;
+  /**
+   * Reste privé tant que les consentements ne sont pas confirmés.
+   */
+  sensitive?: boolean | null;
+  consentConfirmed?: boolean | null;
+  source?: {
+    origin?: ('upload' | 'drive' | 'youtube') | null;
+    driveFileId?: string | null;
+    driveFolder?: string | null;
+    originalName?: string | null;
+    driveModifiedTime?: string | null;
+    driveChecksum?: string | null;
+  };
   /**
    * Laissé vide, il est généré dans chaque langue à partir de la catégorie et des services, villes et secteurs associés. Un texte saisi ici n’est jamais remplacé.
    */
@@ -2259,6 +2282,114 @@ export interface Testimonial {
   createdAt: string;
 }
 /**
+ * Projets réalisés par Hooked Digital. Un projet n’apparaît sur le site que si le travail est confirmé comme le nôtre et la publication autorisée par le client.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "portfolio-projects".
+ */
+export interface PortfolioProject {
+  id: number;
+  title: string;
+  type: 'website' | 'branding' | 'design' | 'social' | 'ads' | 'video' | 'photo' | 'ecommerce' | 'seo-geo' | 'crm';
+  summary?: string | null;
+  year?: number | null;
+  cover?: (number | null) | Media;
+  gallery?: (number | Media)[] | null;
+  websiteUrl?: string | null;
+  screenshots?: (number | Media)[] | null;
+  videos?: (number | Video)[] | null;
+  caseStudy?: (number | null) | CaseStudy;
+  client?: (number | null) | Client;
+  services?: (number | Service)[] | null;
+  sectors?: (number | Sector)[] | null;
+  cities?: (number | City)[] | null;
+  driveFolder?: string | null;
+  featured?: boolean | null;
+  order?: number | null;
+  placement?: {
+    exclude?: boolean | null;
+    onHome?: boolean | null;
+  };
+  publication?: ('pending' | 'authorized' | 'restricted' | 'refused') | null;
+  ownershipConfirmed?: boolean | null;
+  sensitive?: boolean | null;
+  consentConfirmed?: boolean | null;
+  rightsNote?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Vidéos hébergées sur YouTube uniquement (aucun fichier vidéo sur le serveur). Visibles sur le site seulement si la publication est autorisée.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "videos".
+ */
+export interface Video {
+  id: number;
+  url: string;
+  title: string;
+  description?: string | null;
+  kind?: ('video' | 'short' | 'playlist') | null;
+  youtubeId?: string | null;
+  publishedAt?: string | null;
+  thumbnail?: (number | null) | Media;
+  project?: (number | null) | PortfolioProject;
+  client?: (number | null) | Client;
+  services?: (number | Service)[] | null;
+  sectors?: (number | Sector)[] | null;
+  cities?: (number | City)[] | null;
+  featured?: boolean | null;
+  order?: number | null;
+  publication?: ('pending' | 'authorized' | 'restricted' | 'refused') | null;
+  ownershipConfirmed?: boolean | null;
+  sensitive?: boolean | null;
+  consentConfirmed?: boolean | null;
+  rightsNote?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Inventaire en lecture seule du dossier Google Drive autorisé. Les originaux restent dans le Drive ; seules des versions optimisées sont importées.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "drive-assets".
+ */
+export interface DriveAsset {
+  id: number;
+  driveId: string;
+  name: string;
+  folderPath?: string | null;
+  parentId?: string | null;
+  mimeType?: string | null;
+  size?: number | null;
+  checksum?: string | null;
+  modifiedTime?: string | null;
+  lastSeenAt?: string | null;
+  state?: ('new' | 'unchanged' | 'changed' | 'missing') | null;
+  kind?:
+    ('branding' | 'photo' | 'video' | 'pdf' | 'screenshot' | 'performance' | 'creative' | 'document' | 'other') | null;
+  classificationNote?: string | null;
+  uncertain?: boolean | null;
+  suggestedProject?: string | null;
+  project?: (number | null) | PortfolioProject;
+  client?: (number | null) | Client;
+  services?: (number | Service)[] | null;
+  sectors?: (number | Sector)[] | null;
+  cities?: (number | City)[] | null;
+  importStatus?: ('none' | 'imported' | 'skipped' | 'failed') | null;
+  importNote?: string | null;
+  media?: (number | null) | Media;
+  importedAt?: string | null;
+  optimizedBytes?: number | null;
+  publication?: ('pending' | 'authorized' | 'restricted' | 'refused') | null;
+  ownershipConfirmed?: boolean | null;
+  sensitive?: boolean | null;
+  consentConfirmed?: boolean | null;
+  rightsNote?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "leads".
  */
@@ -3311,6 +3442,18 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'testimonials';
         value: number | Testimonial;
+      } | null)
+    | ({
+        relationTo: 'portfolio-projects';
+        value: number | PortfolioProject;
+      } | null)
+    | ({
+        relationTo: 'videos';
+        value: number | Video;
+      } | null)
+    | ({
+        relationTo: 'drive-assets';
+        value: number | DriveAsset;
       } | null)
     | ({
         relationTo: 'experts';
@@ -4567,6 +4710,106 @@ export interface TestimonialsSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "portfolio-projects_select".
+ */
+export interface PortfolioProjectsSelect<T extends boolean = true> {
+  title?: T;
+  type?: T;
+  summary?: T;
+  year?: T;
+  cover?: T;
+  gallery?: T;
+  websiteUrl?: T;
+  screenshots?: T;
+  videos?: T;
+  caseStudy?: T;
+  client?: T;
+  services?: T;
+  sectors?: T;
+  cities?: T;
+  driveFolder?: T;
+  featured?: T;
+  order?: T;
+  placement?:
+    | T
+    | {
+        exclude?: T;
+        onHome?: T;
+      };
+  publication?: T;
+  ownershipConfirmed?: T;
+  sensitive?: T;
+  consentConfirmed?: T;
+  rightsNote?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "videos_select".
+ */
+export interface VideosSelect<T extends boolean = true> {
+  url?: T;
+  title?: T;
+  description?: T;
+  kind?: T;
+  youtubeId?: T;
+  publishedAt?: T;
+  thumbnail?: T;
+  project?: T;
+  client?: T;
+  services?: T;
+  sectors?: T;
+  cities?: T;
+  featured?: T;
+  order?: T;
+  publication?: T;
+  ownershipConfirmed?: T;
+  sensitive?: T;
+  consentConfirmed?: T;
+  rightsNote?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "drive-assets_select".
+ */
+export interface DriveAssetsSelect<T extends boolean = true> {
+  driveId?: T;
+  name?: T;
+  folderPath?: T;
+  parentId?: T;
+  mimeType?: T;
+  size?: T;
+  checksum?: T;
+  modifiedTime?: T;
+  lastSeenAt?: T;
+  state?: T;
+  kind?: T;
+  classificationNote?: T;
+  uncertain?: T;
+  suggestedProject?: T;
+  project?: T;
+  client?: T;
+  services?: T;
+  sectors?: T;
+  cities?: T;
+  importStatus?: T;
+  importNote?: T;
+  media?: T;
+  importedAt?: T;
+  optimizedBytes?: T;
+  publication?: T;
+  ownershipConfirmed?: T;
+  sensitive?: T;
+  consentConfirmed?: T;
+  rightsNote?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "experts_select".
  */
 export interface ExpertsSelect<T extends boolean = true> {
@@ -4668,6 +4911,19 @@ export interface PostCategoriesSelect<T extends boolean = true> {
  * via the `definition` "media_select".
  */
 export interface MediaSelect<T extends boolean = true> {
+  publication?: T;
+  sensitive?: T;
+  consentConfirmed?: T;
+  source?:
+    | T
+    | {
+        origin?: T;
+        driveFileId?: T;
+        driveFolder?: T;
+        originalName?: T;
+        driveModifiedTime?: T;
+        driveChecksum?: T;
+      };
   alt?: T;
   altOrigin?: T;
   contentHash?: T;

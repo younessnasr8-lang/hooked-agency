@@ -23,7 +23,7 @@ const CSP = [
   `img-src 'self' data: blob: ${TAG_HOSTS} https://www.google.co.ma`,
   "font-src 'self' data: https://cdn.jsdelivr.net",
   `connect-src 'self' ${TAG_HOSTS}`,
-  "frame-src https://challenges.cloudflare.com https://www.googletagmanager.com https://td.doubleclick.net https://www.facebook.com",
+  "frame-src https://challenges.cloudflare.com https://www.googletagmanager.com https://td.doubleclick.net https://www.facebook.com https://www.youtube-nocookie.com",
   "worker-src 'self' blob:",
   "object-src 'none'",
   "base-uri 'self'",
