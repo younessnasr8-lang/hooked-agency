@@ -1,5 +1,36 @@
 # Progression — 16 décembre 2026
 
+## 16/12 — Lot 8 en production (`634f788`, 11:20), puis correctif du chargement (`8ba2fd7`)
+
+- **Staging (3 passes) :**
+  - passe 1 : arrêtée par une erreur SQL de synchronisation, corrigée ;
+  - passe 2 : a révélé un en-tête CSV plus court que les lignes (69 colonnes contre 72), corrigé avec un contrôle
+    bloquant ;
+  - passe 3 sur `634f788` : tout passe. CI 0 ; E2E 6/6, 79/79 et 42/42 ; réexamen et file de recherche idempotents ;
+    0 volume inventé ; pages locales 36 → 36 ; CSV 693 combinaisons, 69 = 69 colonnes.
+- **Production `634f788` :**
+  - sauvegarde `avant-phase2-lot8-20261216-1108.dump` ; migration additive `keyword_research` ; comptages identiques
+    après le code ;
+  - aucune page dépubliée ; leads 1 → 1 ; 77 services (43 au menu, 34 hors menu) ;
+  - crawl de 642 pages ;
+  - couverture des mots-clés vérifiée dans le HTML rendu : 99 ciblages vérifiés (page dédiée), 10 à renforcer, 7 pages
+    dédiées justifiées, 533 à mesurer, 44 couvertures manquantes ;
+  - CSV 694 lignes, 693 uniques ; exports protégés (403) ; verify-release OK.
+- **Incident détecté par les E2E de production** (le staging ne l'avait pas vu) : le `loading.tsx` global servait tout
+  le contenu dans un bloc Suspense masqué (`<div hidden id="S:0">`) derrière le loader. Cela touchait les visiteurs et
+  tous les robots : Googlebot, GPTBot, PerplexityBot et ClaudeBot. Google exécute JavaScript, mais pas tous les
+  moteurs IA.
+  - Correctif `8ba2fd7` : `loading.tsx` retiré ; le loader reste dans Hooked OS.
+  - Nouveau test E2E : H1 servi hors bloc masqué avec un user-agent de robot.
+  - Exposition : environ 40 minutes.
+- **Contenu :** l'article n° 1 « Comment choisir une agence marketing digital au Maroc » est passé en `published`
+  entre 10:16 et 10:19 UTC (3 versions successives, saisie dans le CMS). Ce n'est ni le déploiement ni ses scripts.
+  Le test Academy présumait 0 guide publié ; il vérifie désormais que chaque guide lié répond 200. La page Academy
+  reste en noindex tant qu'il y a moins de 3 guides.
+- **En attente de décision humaine :** les 4 pages du lot 6 (Meta Ads, branding et réseaux sociaux à Casablanca ;
+  Google Ads à Rabat) sont « à mesurer ». Aucune donnée locale n'a été collectée. Une approbation stratégique
+  documentée est possible dans le Coverage Manager (décision manuelle, motif obligatoire).
+
 ## 16/12 — Lots 6 et 7 en production (`b34d327`, 09:09)
 
 - **Production** : code et migration en place, données identiques après le code. Réexamen appliqué et idempotent :

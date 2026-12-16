@@ -45,6 +45,7 @@ Dans tous les cas, la page doit avoir un contenu local réellement différencié
 | 5 | Hubs Mohammedia et Fès ; tarifs par slug et 8 pages tarifs ; 17 secteurs reliés aux services de l'architecture 77 ; matrice 77 × 8 documentée (616 locales + 77 nationales = 693) | ✅ production `0eec13b` |
 | 6 | Réexamen des 616 combinaisons à critères séparés (demande mesurée ou non, intention, secteurs, potentiel local, différenciation, cannibalisation), export ; publication progressive des pages locales justifiées (4 au premier passage) | ✅ prod `b34d327` (16/12 09:09) ; 4 pages en revue humaine |
 | 7 | Maillage contextuel : lien vers la page tarifs depuis tous les services qui en ont une (défaut constaté le 15/12), pages « Notre agence » et « Expertises », hubs Tarifs, Outils, Villes ; FAQ et contenus vers les pages commerciales | ✅ prod `b34d327` (lien tarifs) ; audit du maillage rendu au lot 8 (`c2e3a3f`), corrections à suivre |
+| 7b | Couverture stratégique des mots-clés (77 × 8, vérifiée dans le HTML rendu par langue), file de recherche, audit du maillage rendu, contrôle de déploiement renforcé | ✅ production `634f788` puis correctif `8ba2fd7` (16/12) |
 | 8 | Pages secteurs et tarifs : optimisation, éléments de conversion, preuves sociales vérifiées uniquement | ⏳ |
 | 9 | 27 articles : préparation à la publication. Publication seulement après validation éditoriale, circuit distinct. | ⏳ |
 | 10 | Outils gratuits et formulaires : conversion, qualification des leads | ⏳ |

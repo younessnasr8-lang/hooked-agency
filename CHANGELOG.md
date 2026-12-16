@@ -3,6 +3,36 @@
 ## Non publié — 2026-12-16
 - Insights : article « Shopify ou WordPress pour un site e-commerce au Maroc » (brouillon FR, 9 sources officielles, 6 liens internes, 5 FAQ) ; `scripts/apply-article.ts` ; méthode `redaction-article-seo`.
 
+- **Ressources (méga-menu) :**
+  - rubriques : articles et blog, guides pratiques, Hooked Academy, outils gratuits, études et Observatoire ;
+  - chaque rubrique a une icône, une description et un lien vers son hub ;
+  - ordinateur, tablette et mobile ; FR, EN et AR ;
+  - une rubrique n'apparaît que si son hub est publié et non vide.
+- **Hooked Academy, page de présentation (« Learn. Build. Grow. ») :**
+  - sections : définition et réponse directe, mission, publics, approche, 10 domaines reliés aux services et aux
+    outils, ressources disponibles, offre entreprises, écosystème (disponible et prévu distingués), architecture
+    future avec Hooked Agency OS, FAQ ;
+  - données structurées `EducationalOrganization`, `FAQPage` et `ItemList` ;
+  - page indexable. Aucune formation, certification, partenariat ni nombre d'apprenants inventé.
+- **Maillage bidirectionnel :**
+  - les pages services relient les étapes voisines des chaînes commerciales (`src/lib/serviceChains.ts`, partagé
+    avec l'audit) et les services qui les citent ;
+  - elles relient aussi les secteurs qui les recommandent ;
+  - les pages secteurs relient les hubs des villes accompagnées depuis Casablanca.
+- Rapports : `reports/AUDIT-EDITORIAL.md` (27 brouillons) et `reports/SEO-ACADEMY-RESSOURCES.md` (demande
+  mesurée ou candidats).
+
+## 0.31.1 — 16/12/2026 — Lot 8 en production et correctif du chargement
+
+- Lot 8 en production (`634f788`) : voir 0.31.0.
+- Matrice CSV de couverture : en-tête et lignes de même largeur. Les 3 mots-clés cibles étaient répétés hors
+  colonnes et décalaient les colonnes par langue. Ajout d'un contrôle de largeur bloquant (`634f788`).
+- **Correctif `8ba2fd7` :** retrait du `loading.tsx` global, qui servait tout le contenu des pages dans un bloc
+  Suspense masqué (`<div hidden id="S:0">`) derrière le loader, y compris pour les robots sans JavaScript.
+  - Le loader reste dans Hooked OS.
+  - Nouveau test E2E : H1 servi hors bloc masqué (user-agent de robot).
+- Test Academy : chaque guide lié doit répondre 200 (il ne présume plus qu'aucun guide n'est publié).
+
 ## 0.31.0 — 16/12/2026 — Phase 2, lot 8 : couverture stratégique des mots-clés, file de recherche, maillage
 
 - **Services stratégiques** (`STRATEGIC`, 22 services désignés par la direction). Une donnée de recherche manquante
