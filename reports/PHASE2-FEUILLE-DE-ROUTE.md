@@ -137,7 +137,7 @@ Phases, déployées chacune quand tous les contrôles passent :
 - Respecter les règles des API Google : affichage, attribution, conservation, sécurité.
 
 ### Google Drive
-- Dossier : `17dluNyjnF9hXm6qkHuB75Y2FMMdV-0_Y`, lecture seule, sous-dossiers explorés de façon récursive.
+- Dossier : (identifiant conservé hors dépôt : variable serveur `DRIVE_ROOT_FOLDER_ID`), lecture seule, sous-dossiers explorés de façon récursive.
 - Inventaire avant tout import. Classement :
   - clients et projets ;
   - identités de marque, logos, design graphique, chartes ;

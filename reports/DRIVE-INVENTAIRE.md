@@ -6,7 +6,7 @@ ce dépôt est public. Il est conservé hors dépôt, dans l'espace de travail p
 
 ## Accès
 
-- Dossier autorisé : `17dluNyjnF9hXm6qkHuB75Y2FMMdV-0_Y`, intitulé « mes projets ».
+- Dossier autorisé : (identifiant conservé hors dépôt : variable serveur `DRIVE_ROOT_FOLDER_ID`), intitulé « mes projets ».
 - Partagé avec le compte de travail, **en lecture seule** : modification, déplacement et suppression impossibles.
 - Le propriétaire est un **compte Google personnel tiers**, pas un compte Hooked Digital.
 - La recherche récursive (`ancestors`) ne renvoie rien sur ce dossier partagé ; la recherche dossier par dossier
