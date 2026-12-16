@@ -179,6 +179,8 @@ export const NAV: NavGroup[] = [
       { id: 'calendar', label: 'Calendrier éditorial', icon: 'CalendarDays', href: c('payload-jobs', `${where('completedAt', 'exists', 'false')}&sort=waitUntil`), access: { collection: 'payload-jobs' }, note: 'Publications et dépublications programmées à venir' },
       { id: 'drafts', label: 'Brouillons et relectures', icon: 'FilePen', href: c('posts', where('_status', 'equals', 'draft')), access: { collection: 'posts' } },
       { id: 'media', label: 'Médiathèque', icon: 'Image', href: c('media'), access: { collection: 'media' } },
+      { id: 'media-optimization', label: 'Optimisation des médias', icon: 'ImageUp', href: '/admin/media-optimization', access: { roles: ['admin', 'seo', 'editor'] }, note: 'Qualité, dimensions, métadonnées FR/EN/AR, doublons, traitement en masse' },
+      { id: 'media-settings', label: 'Réglages des médias', icon: 'SlidersHorizontal', href: g('media-settings'), access: { global: 'media-settings' } },
       { id: 'translations', label: 'Traductions', icon: 'Languages', href: '/admin/translations', legacy: 'Lien « Traductions »' },
       { id: 'glossary', label: 'Glossaire', icon: 'BookOpen', href: c('glossary'), access: { collection: 'glossary' } },
       { id: 'translation-memory', label: 'Mémoire de traduction', icon: 'Database', href: c('translation-memory'), access: { collection: 'translation-memory' } },
@@ -277,6 +279,7 @@ export const OS_VIEWS: Record<string, string> = {
   pipeline: '/pipeline',
   attribution: '/attribution',
   linking: '/linking',
+  mediaOptimization: '/media-optimization',
   agents: '/agents',
 }
 

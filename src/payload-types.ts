@@ -183,6 +183,7 @@ export interface Config {
     'site-settings': SiteSetting;
     'tracking-control': TrackingControl;
     navigation: Navigation;
+    'media-settings': MediaSetting;
     'ui-texts': UiText;
     'ui-texts-pages': UiTextsPage;
     'ui-texts-forms': UiTextsForm;
@@ -194,6 +195,7 @@ export interface Config {
     'site-settings': SiteSettingsSelect<false> | SiteSettingsSelect<true>;
     'tracking-control': TrackingControlSelect<false> | TrackingControlSelect<true>;
     navigation: NavigationSelect<false> | NavigationSelect<true>;
+    'media-settings': MediaSettingsSelect<false> | MediaSettingsSelect<true>;
     'ui-texts': UiTextsSelect<false> | UiTextsSelect<true>;
     'ui-texts-pages': UiTextsPagesSelect<false> | UiTextsPagesSelect<true>;
     'ui-texts-forms': UiTextsFormsSelect<false> | UiTextsFormsSelect<true>;
@@ -935,7 +937,23 @@ export interface User {
  */
 export interface Media {
   id: number;
-  alt: string;
+  /**
+   * Laissé vide, il est généré dans chaque langue à partir de la catégorie et des services, villes et secteurs associés. Un texte saisi ici n’est jamais remplacé.
+   */
+  alt?: string | null;
+  altOrigin?: ('manual' | 'auto') | null;
+  /**
+   * Empêche de stocker deux fois la même image.
+   */
+  contentHash?: string | null;
+  optimization?: {
+    status?: ('done' | 'skipped' | 'failed') | null;
+    originalBytes?: number | null;
+    storedBytes?: number | null;
+    note?: string | null;
+    attempts?: number | null;
+    processedAt?: string | null;
+  };
   category?:
     | (
         | 'office'
@@ -4633,6 +4651,18 @@ export interface PostCategoriesSelect<T extends boolean = true> {
  */
 export interface MediaSelect<T extends boolean = true> {
   alt?: T;
+  altOrigin?: T;
+  contentHash?: T;
+  optimization?:
+    | T
+    | {
+        status?: T;
+        originalBytes?: T;
+        storedBytes?: T;
+        note?: T;
+        attempts?: T;
+        processedAt?: T;
+      };
   category?: T;
   cities?: T;
   services?: T;
@@ -5948,6 +5978,29 @@ export interface Navigation {
   createdAt?: string | null;
 }
 /**
+ * Qualité, dimensions et génération des métadonnées. Tableau de bord : /admin/media-optimization.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "media-settings".
+ */
+export interface MediaSetting {
+  id: number;
+  /**
+   * Appliquée aux JPEG et PNG convertis en WebP. 80 à 85 : bon compromis poids / netteté.
+   */
+  quality: number;
+  /**
+   * Les images plus larges sont réduites à l’envoi. Les tailles affichées (vignette, carte, hero, Open Graph) sont générées à partir de l’original.
+   */
+  maxWidth: number;
+  /**
+   * À partir de la catégorie et des services, villes et secteurs associés. Un texte saisi à la main n’est jamais remplacé.
+   */
+  autoMetadata?: boolean | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
  * Textes d’interface en FR / EN / AR (sélecteur de langue en haut à droite). Champ vide = texte par défaut affiché sous le champ. Enregistrer = brouillon ; « Publier » = en ligne ; « Versions » = historique et restauration.
  *
  * This interface was referenced by `Config`'s JSON-Schema
@@ -6612,6 +6665,18 @@ export interface NavigationSelect<T extends boolean = true> {
             };
       };
   _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "media-settings_select".
+ */
+export interface MediaSettingsSelect<T extends boolean = true> {
+  quality?: T;
+  maxWidth?: T;
+  autoMetadata?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

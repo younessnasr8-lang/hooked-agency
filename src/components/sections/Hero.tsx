@@ -27,7 +27,7 @@ export function Hero({
 }) {
   return (
     <section className="bg-hero relative isolate overflow-hidden text-white">
-      <HeroVisual image={image} />
+      <HeroVisual image={image} label={typeof title === 'string' ? title : undefined} />
       <div
         className={`container-x relative ${compact ? 'pt-28 pb-14' : 'pt-32 pb-16 lg:pt-36 lg:pb-20'}`}
       >
@@ -49,7 +49,7 @@ export function Hero({
           {typeof image === 'object' && image?.url && (
             <MediaTile
               image={image}
-              alt={image.alt || ''}
+              alt={typeof title === 'string' ? title : image.alt || ''}
               className="mt-8 aspect-[16/9] rounded-2xl ring-1 ring-white/15 lg:hidden"
               sizes="(max-width: 1024px) 100vw, 1px"
             />

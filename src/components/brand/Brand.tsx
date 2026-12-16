@@ -2,6 +2,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import type { Media } from '@/payload-types'
 import { mediaPath } from '@/lib/urls'
+import { contextAlt } from '@/lib/media/metadata'
 
 /** Logo officiel (fichier fourni par le client, détouré). Remplacer par le SVG officiel dès réception. */
 export function Logo({
@@ -97,7 +98,8 @@ export function HeroVisual({ image, label }: { image?: Media | number | null; la
         {img ? (
           <Image
             src={mediaPath(img.sizes?.hero?.url || img.url!)}
-            alt={img.alt || label || ''}
+            alt={contextAlt(img, label)}
+            unoptimized={img.mimeType === 'image/svg+xml'}
             fill
             priority
             sizes="55vw"
@@ -148,7 +150,8 @@ export function MediaTile({
       {img ? (
         <Image
           src={mediaPath(img.sizes?.card?.url || img.url!)}
-          alt={img.alt || alt}
+          alt={contextAlt(img, alt)}
+          unoptimized={img.mimeType === 'image/svg+xml'}
           fill
           sizes={sizes}
           className="object-cover"

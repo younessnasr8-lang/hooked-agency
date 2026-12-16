@@ -543,7 +543,7 @@ async function Block({
           ) : (
             <MediaTile
               image={m}
-              alt={m.alt || ''}
+              alt={b.caption || m.alt || ''}
               className="aspect-video rounded-[var(--radius-card)]"
             />
           )}
