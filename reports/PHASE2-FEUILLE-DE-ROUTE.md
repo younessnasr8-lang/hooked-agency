@@ -55,6 +55,8 @@ Dans tous les cas, la page doit avoir un contenu local réellement différencié
 | 14 | Audit éditorial des 27 brouillons (thèmes, langues, cannibalisation) : `reports/AUDIT-EDITORIAL.md` ; publication sur validation seulement | 🟡 audit fait |
 | 15 | Médiathèque : optimisation et métadonnées des images (voir la section dédiée ci-dessous) | ✅ production `fe66335` (16/12) — rapport `reports/MEDIATHEQUE-AVANT-APRES.md` |
 | 16 | Arabe : blog « مدونة هوكد » (Hooked Insights conservé en FR et EN), typographie arabe (interlignage, espacement, RTL) | ✅ production `0a77edb` (16/12) |
+| 17 | Avis Google simplifiés (lecture seule) : note et nombre officiels, avis d'origine, synchro quotidienne et manuelle, accueil et services, attribution et lien vers la fiche, visibilité, mise en avant et ordre dans Hooked OS, libellés FR/EN/AR ; synchronisation réelle coupée jusqu'à l'approbation Google | 🟡 validation staging |
+| 18 | Écosystème Autorité & Preuves (exigences du 16/12, voir la section dédiée) : Google Drive, Portfolio, Centre de preuves, études de cas, YouTube, distribution contextuelle, matrice de couverture | ⏳ |
 
 ## Méga-menu : cible tenue
 
@@ -107,3 +109,155 @@ Rapport avant / après :
 - Traitements en file, à faible priorité et reprenables.
 - Aucune suppression d'original sans validation.
 - Aucun service payant externe sans accord.
+
+## Lot 18 — Écosystème Autorité & Preuves (exigences du 16/12/2026)
+
+Phases, déployées chacune quand tous les contrôles passent :
+1. Déployer le travail validé (lots 15 et 16, avis Google en lecture seule).
+2. Google Drive comme source externe.
+3. Portfolio et import des médias.
+4. Centre de preuves et de performance.
+5. Études de cas et YouTube.
+6. Distribution contextuelle.
+7. Matrice de couverture d'autorité et maillage service ↔ secteur.
+8. Validation finale.
+
+### Avis Google
+- Seul objectif : afficher automatiquement les vrais avis Google de Hooked Digital.
+- Fonctions :
+  - note officielle et nombre total d'avis ;
+  - avis d'origine ;
+  - synchronisation quotidienne, plus manuelle si besoin ;
+  - affichage sur l'accueil et les pages de services concernées ;
+  - attribution Google et lien vers la fiche ;
+  - dans Hooked OS : visibilité, mise en avant (quand c'est permis) et ordre ;
+  - libellés FR, EN et AR.
+- Exclus : réponses aux avis, réponses générées par IA, édition de la fiche, gestion de réputation, autres fiches.
+- Synchronisation réelle coupée jusqu'à l'approbation de l'accès API par Google.
+- Respecter les règles des API Google : affichage, attribution, conservation, sécurité.
+
+### Google Drive
+- Dossier : `17dluNyjnF9hXm6qkHuB75Y2FMMdV-0_Y`, lecture seule, sous-dossiers explorés de façon récursive.
+- Inventaire avant tout import. Classement :
+  - clients et projets ;
+  - identités de marque, logos, design graphique, chartes ;
+  - présentations PDF ;
+  - captures de sites, contenus sociaux, créations publicitaires, photos ;
+  - captures de performance ;
+  - preuves SEO et GEO ;
+  - rapports Google Ads, Meta Ads, Shopify et e-commerce ;
+  - témoignages, documents de projet, vidéos.
+- Relations proposées avec les clients, services, secteurs et études de cas ; aucune relation ni aucun résultat inventé ;
+  les classements incertains sont signalés.
+- Stockage :
+  - Drive : originaux lourds et documents confidentiels ;
+  - YouTube : seule plateforme des vidéos publiques (dans Hooked OS : URL, identifiant, métadonnées, vignette) ;
+  - VPS : uniquement les WebP optimisés, variantes, vignettes, aperçus PDF autorisés, captures assainies et
+    métadonnées ;
+  - pas de Drive comme CDN public ;
+  - pas de vidéo complète sur le VPS ;
+  - aucune publication YouTube sans autorisation.
+- Connecteur Hooked OS, dans la médiathèque :
+  - OAuth sécurisé, jetons chiffrés côté serveur, accès limité au dossier autorisé ;
+  - navigation, recherche, filtres, aperçu ;
+  - import unitaire et en masse ;
+  - suggestions de classement ;
+  - historique, état, erreurs ;
+  - synchronisation incrémentale, manuelle et planifiable ;
+  - détection des doublons.
+- Métadonnées conservées : identifiant Drive, nom d'origine, dossier, type MIME, poids d'origine et optimisé, dates
+  (modification, import), état, client, projet, services, secteurs, droits, état de publication.
+- Changements détectés par identifiant, date de modification et empreinte :
+  - fichier inchangé : jamais réimporté ;
+  - fichier modifié : nouvelle version proposée en revue, une preuve publiée n'est jamais remplacée sans validation ;
+  - fichier disparu : signalé, jamais supprimé automatiquement.
+- Jamais supprimer, renommer, déplacer ni modifier un fichier Drive. Jamais rendre le dossier public.
+- Optimisation (médiathèque du lot 15) :
+  - WebP, transparence et proportions conservées ;
+  - captures de performance : lisibilité d'abord ;
+  - logos et chartes : identité conservée, aucune retouche par IA ;
+  - PDF : aperçus des seules pages autorisées, original gardé dans Drive ;
+  - noms de fichiers SEO, alt FR, EN et AR.
+
+### Portfolio
+- Types : sites, branding, design, social media, publicité, audiovisuel, e-commerce, SEO/GEO, CRM et automatisation.
+- Import depuis Drive.
+- Captures automatiques des sites autorisés : ordinateur, tablette et mobile ; accueil et pages internes ; page
+  entière.
+- Chaque projet est lié à son vrai client, ses services, secteurs et lieux. Jamais le travail d'une autre agence.
+
+### Centre de preuves et de performance
+- Sources : Search Console, GA4, Google Ads, fiche Google, Meta, TikTok et LinkedIn Ads, Shopify, CRM, YouTube
+  Analytics, outils SEO, plateformes GEO et IA.
+- Chaque preuve indique :
+  - client, projet, plateforme, campagne ;
+  - période, indicateur, devise, source ;
+  - état de vérification, services, secteurs ;
+  - autorisation de publication ;
+  - contexte et limites.
+- Originaux privés, jamais accessibles par une API, une URL ou le code public.
+- Versions publiques caviardées de façon irréversible.
+- Affichage avec zoom ou plein écran.
+- Rien d'inventé.
+
+### Études de cas (module existant à compléter)
+- Contenu :
+  - client, secteur, situation initiale, objectifs, défis ;
+  - stratégie, solutions, services, calendrier, outils ;
+  - preuves, avant / après, résultats vérifiés ;
+  - galerie, vidéos YouTube, témoignages ;
+  - méthode et limites ;
+  - services, secteurs et lieux liés ;
+  - appel à l'action.
+- Une étude incomplète ou non vérifiée reste en brouillon ou masquée.
+
+### Distribution contextuelle et matrice de couverture
+- Proposer des références, logos, projets, captures, études, vidéos, témoignages et résultats pertinents.
+- Pages concernées :
+  - accueil, services, secteurs, villes, pages locales, tarifs ;
+  - études de cas, articles, guides, Academy, outils, Observatoire ;
+  - pages institutionnelles.
+- Règles d'affichage :
+  - uniquement du contenu approuvé et pertinent ; pas la même preuve partout ;
+  - aucune relation artificielle ;
+  - inclusion, exclusion, ordre et mise en avant réglables dans Hooked OS ;
+  - section vide masquée.
+- Matrice de couverture, page par page :
+  - disponible, manquant, non vérifié, brouillon, publié ;
+  - réellement affiché, à distinguer des simples relations en base ;
+  - filtres par service, secteur, ville, client, projet et état ;
+  - lacunes prioritaires.
+- Maillage service ↔ secteur : relations bidirectionnelles justifiées uniquement. Les 4 pages locales non validées
+  restent « à mesurer ».
+
+### Sécurité, ressources, langues
+- Contenu Drive traité comme non fiable : aucune instruction, macro ni script exécuté.
+- Contrôle des types et des tailles ; PDF et SVG traités de façon sûre.
+- Séparation public / privé ; journal d'audit ; fichiers temporaires nettoyés.
+- Rôles administrateur ; aucun service payant.
+- Traitements en arrière-plan, par lots, à faible concurrence.
+- Le rendu public ne dépend jamais d'un appel en direct à Drive ou à la fiche Google.
+- Rapport de stockage : poids Drive et VPS, économies, fichiers importés, doublons évités, échecs, en attente.
+- FR, EN et AR (RTL, contenu mixte), sans écraser les traductions approuvées.
+
+### Recette (18 points)
+1. Accès au dossier.
+2. Inventaire récursif.
+3. Image importée et optimisée en WebP.
+4. PDF avec aperçus optimisés.
+5. Doublons détectés.
+6. Synchronisation incrémentale sans double import.
+7. Originaux Drive intacts.
+8. Documents confidentiels sécurisés.
+9. Bonne association client et projet.
+10. Alt FR, EN et AR.
+11. Intégration au Portfolio.
+12. Intégration au Centre de preuves.
+13. Intégration aux études de cas.
+14. YouTube intégré.
+15. Rendu public correct, avec du contenu approuvé ou isolé.
+16. Aucune donnée synthétique ou confidentielle en production.
+17. Aucun impact sur le CRM ni sur la stabilité.
+18. Fichiers temporaires nettoyés.
+
+Les données de test sont supprimées après la recette.
