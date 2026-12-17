@@ -196,6 +196,7 @@ export interface Config {
     'ui-texts-resources': UiTextsResource;
     'ui-texts-cases': UiTextsCase;
     'google-business': GoogleBusiness;
+    'home-expertise': HomeExpertise;
     'payload-jobs-stats': PayloadJobsStat;
   };
   globalsSelect: {
@@ -209,6 +210,7 @@ export interface Config {
     'ui-texts-resources': UiTextsResourcesSelect<false> | UiTextsResourcesSelect<true>;
     'ui-texts-cases': UiTextsCasesSelect<false> | UiTextsCasesSelect<true>;
     'google-business': GoogleBusinessSelect<false> | GoogleBusinessSelect<true>;
+    'home-expertise': HomeExpertiseSelect<false> | HomeExpertiseSelect<true>;
     'payload-jobs-stats': PayloadJobsStatsSelect<false> | PayloadJobsStatsSelect<true>;
   };
   locale: 'fr' | 'en' | 'ar';
@@ -956,7 +958,13 @@ export interface Media {
   sensitive?: boolean | null;
   consentConfirmed?: boolean | null;
   source?: {
-    origin?: ('upload' | 'drive' | 'youtube' | 'screenshot') | null;
+    origin?: ('upload' | 'drive' | 'youtube' | 'screenshot' | 'pdf') | null;
+    sourceUrl?: string | null;
+    device?: ('desktop' | 'tablet' | 'mobile' | 'fullpage' | 'fullpage-mobile' | 'page' | 'board') | null;
+    capturedAt?: string | null;
+    version?: number | null;
+    pdfPage?: number | null;
+    section?: number | null;
     driveFileId?: string | null;
     driveFolder?: string | null;
     originalName?: string | null;
@@ -2295,6 +2303,10 @@ export interface PortfolioProject {
    */
   slug?: string | null;
   categories: ('web' | 'seo-geo' | 'ads' | 'social' | 'branding' | 'audiovisual' | 'ai-crm' | 'strategy')[];
+  /**
+   * Site web : capture réelle défilante (ordinateur / mobile). Visuel : grandes planches (branding, photo). Automatique : site web si des captures existent.
+   */
+  presentation?: ('auto' | 'website' | 'visual' | 'video') | null;
   summary?: string | null;
   challenge?: string | null;
   work?: string | null;
@@ -2303,6 +2315,31 @@ export interface PortfolioProject {
   cover?: (number | null) | Media;
   gallery?: (number | Media)[] | null;
   websiteUrl?: string | null;
+  /**
+   * Cochez « Demander des captures » puis enregistrez : le serveur capture le site (ordinateur, tablette, mobile, page complète, pages intérieures) dans un navigateur isolé. Les nouvelles captures arrivent « en attente » et ne remplacent jamais une capture validée.
+   */
+  capture?: {
+    requested?: boolean | null;
+    /**
+     * Laissé vide : les pages principales du menu sont choisies automatiquement.
+     */
+    pages?: string[] | null;
+    status?: string | null;
+    lastRunAt?: string | null;
+    version?: number | null;
+    /**
+     * Langues, titre, technologies détectées dans le code public de la page. Ce qui est visible sur le site n’est pas forcément ce que Hooked Digital a réalisé.
+     */
+    detected?:
+      | {
+          [k: string]: unknown;
+        }
+      | unknown[]
+      | string
+      | number
+      | boolean
+      | null;
+  };
   screenshots?: (number | Media)[] | null;
   evidence?: (number | Media)[] | null;
   results?:
@@ -4734,6 +4771,7 @@ export interface PortfolioProjectsSelect<T extends boolean = true> {
   title?: T;
   slug?: T;
   categories?: T;
+  presentation?: T;
   summary?: T;
   challenge?: T;
   work?: T;
@@ -4742,6 +4780,16 @@ export interface PortfolioProjectsSelect<T extends boolean = true> {
   cover?: T;
   gallery?: T;
   websiteUrl?: T;
+  capture?:
+    | T
+    | {
+        requested?: T;
+        pages?: T;
+        status?: T;
+        lastRunAt?: T;
+        version?: T;
+        detected?: T;
+      };
   screenshots?: T;
   evidence?: T;
   results?:
@@ -4951,6 +4999,12 @@ export interface MediaSelect<T extends boolean = true> {
     | T
     | {
         origin?: T;
+        sourceUrl?: T;
+        device?: T;
+        capturedAt?: T;
+        version?: T;
+        pdfPage?: T;
+        section?: T;
         driveFileId?: T;
         driveFolder?: T;
         originalName?: T;
@@ -6807,6 +6861,40 @@ export interface GoogleBusiness {
   createdAt?: string | null;
 }
 /**
+ * Huit blocs d’expertise de l’accueil, illustrés par des réalisations approuvées. Un bloc sans visuel approuvé n’est pas affiché.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "home-expertise".
+ */
+export interface HomeExpertise {
+  id: number;
+  enabled?: boolean | null;
+  eyebrow?: string | null;
+  title?: string | null;
+  blocks?:
+    | {
+        category: 'web' | 'seo-geo' | 'ads' | 'social' | 'branding' | 'audiovisual' | 'ai-crm' | 'strategy';
+        enabled?: boolean | null;
+        title: string;
+        description?: string | null;
+        service?: (number | null) | Service;
+        /**
+         * Vide : les projets approuvés et mis en avant de cette catégorie sont choisis automatiquement.
+         */
+        projects?: (number | PortfolioProject)[] | null;
+        /**
+         * Seuls les médias autorisés sont affichés.
+         */
+        visuals?: (number | Media)[] | null;
+        caseStudy?: (number | null) | CaseStudy;
+        ctaLabel?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-jobs-stats".
  */
@@ -7557,6 +7645,32 @@ export interface GoogleBusinessSelect<T extends boolean = true> {
   lastSuccessAt?: T;
   lastSyncStatus?: T;
   lastSyncMessage?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "home-expertise_select".
+ */
+export interface HomeExpertiseSelect<T extends boolean = true> {
+  enabled?: T;
+  eyebrow?: T;
+  title?: T;
+  blocks?:
+    | T
+    | {
+        category?: T;
+        enabled?: T;
+        title?: T;
+        description?: T;
+        service?: T;
+        projects?: T;
+        visuals?: T;
+        caseStudy?: T;
+        ctaLabel?: T;
+        id?: T;
+      };
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

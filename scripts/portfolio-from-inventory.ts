@@ -30,6 +30,12 @@ type Item = {
   services?: string[]
   sensitive?: boolean
   note?: string
+  websiteUrl?: string
+  cities?: string[]
+  presentation?: 'website' | 'visual' | 'video'
+  featured?: boolean
+  onHome?: boolean
+  capture?: boolean
 }
 
 const [file] = process.argv.slice(2).filter((a) => !a.startsWith('--'))
@@ -44,7 +50,7 @@ const items = JSON.parse(readFileSync(file, 'utf8')) as Item[]
 const allowed = new Set(PORTFOLIO_CATEGORIES.map((c) => c.value))
 const payload = await getPayload({ config })
 
-async function idsBySlug(collection: 'sectors' | 'services', slugs: string[] = []) {
+async function idsBySlug(collection: 'sectors' | 'services' | 'cities', slugs: string[] = []) {
   const out: number[] = []
   for (const slug of slugs) {
     const r = await payload.find({ collection, where: { slug: { equals: slug } }, locale: 'fr', limit: 1, depth: 0, overrideAccess: true })
@@ -61,7 +67,7 @@ for (const it of items) {
   if (!it.title || !it.driveFolder || !it.categories.length || bad.length) throw new Error(`entrée invalide : ${it.title} ${bad.join(',')}`)
   const exists = await payload.find({
     collection: 'portfolio-projects',
-    where: { and: [{ driveFolder: { equals: it.driveFolder } }, { title: { equals: it.title } }] },
+    where: it.websiteUrl ? { or: [{ websiteUrl: { equals: it.websiteUrl } }, { and: [{ driveFolder: { equals: it.driveFolder } }, { title: { equals: it.title } }] }] } : { and: [{ driveFolder: { equals: it.driveFolder } }, { title: { equals: it.title } }] },
     locale: 'fr',
     limit: 1,
     depth: 0,
@@ -86,11 +92,16 @@ for (const it of items) {
     ...(client ? { client } : {}),
     sectors: await idsBySlug('sectors', it.sectors),
     services: await idsBySlug('services', it.services),
+    cities: await idsBySlug('cities', it.cities),
+    ...(it.websiteUrl && /^https:\/\//.test(it.websiteUrl) ? { websiteUrl: it.websiteUrl } : {}),
+    ...(it.presentation ? { presentation: it.presentation } : {}),
+    ...(it.capture && it.websiteUrl ? { capture: { requested: true } } : {}),
+    placement: { onHome: Boolean(it.onHome), exclude: false },
     publication: 'pending',
     ownershipConfirmed: false,
     sensitive: Boolean(it.sensitive),
     consentConfirmed: false,
-    featured: false,
+    featured: Boolean(it.featured),
     rightsNote: [
       `Proposé automatiquement depuis l'inventaire Drive (${new Date().toISOString().slice(0, 10)}).`,
       'À confirmer : travail réalisé par Hooked Digital, client exact, autorisation de publication.',

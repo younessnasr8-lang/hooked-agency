@@ -1,7 +1,8 @@
 import type { ResourceVisibility } from '@/lib/resources'
 import Link from 'next/link'
 import { Mail, MapPin, Phone } from 'lucide-react'
-import type { Locale } from '@/i18n/config'
+import { systemPages, type Locale } from '@/i18n/config'
+import { PORTFOLIO_NAV } from '@/components/authority/portfolio-i18n'
 import { getDictionary } from '@/i18n/dictionaries'
 import type { City, Service, SiteSetting } from '@/payload-types'
 import type { SystemPageLinks } from '@/lib/data'
@@ -36,7 +37,10 @@ export function Footer({
   pageLinks = {},
   nav,
   resources = { observatory: false, academy: false, blog: false },
+  portfolioCount = 0,
 }: {
+  /** Projets publiés : lien « Réalisations » seulement s'il y en a (aucun lien vers une page vide). */
+  portfolioCount?: number
   locale: Locale
   settings: SiteSetting
   services: Service[]
@@ -70,6 +74,13 @@ export function Footer({
                     </Link>
                   </li>
                 ) : null,
+            )}
+            {portfolioCount > 0 && (
+              <li>
+                <Link href={`/${locale}/${systemPages.portfolio[locale]}`} className="hover:text-white">
+                  {PORTFOLIO_NAV[locale]}
+                </Link>
+              </li>
             )}
             {resources.blog && (
             <li>

@@ -11,6 +11,7 @@ import { CONTENT_PREVIEW, getPayloadClient } from '@/lib/payload'
 import { publicTracking } from '@/lib/tracking/config'
 import { Header } from './Header'
 import { Footer } from './Footer'
+import { getPortfolioList } from '@/lib/authority'
 
 /** Gabarit commun : en-tête avec méga-menu, contenu, footer structuré. */
 export async function PageShell({
@@ -40,6 +41,8 @@ export async function PageShell({
     getPosts(locale, 1),
     resourceVisibility(locale),
   ])
+  // Rubrique Réalisations : projets approuvés seulement (même règle que la page portfolio)
+  const portfolio = await getPortfolioList(locale)
   const t = getDictionary(locale)
   setSystemLabels(locale, { home: t.nav.home, quote: t.nav.quote, services: t.nav.allServices, cities: t.nav.allCities, tools: t.tools.name, academy: t.academy.name, observatory: t.observatory.name, pricing: t.pricingPage.navLabel, blog: t.blog.name })
   // Marketing, Tracking & Scripts : configuration publique (identifiants et règles, aucun secret), cache 30 s
@@ -66,6 +69,7 @@ export async function PageShell({
           nav={nav}
           categories={categories}
           caseCount={cases.length}
+          portfolioCount={portfolio.length}
           postCount={posts.length}
           resources={resources}
           aboutPath={pageLinks.about?.path}
@@ -81,6 +85,7 @@ export async function PageShell({
         cities={cities}
         pageLinks={pageLinks}
         nav={nav}
+        portfolioCount={portfolio.length}
       />
       <FloatingWhatsApp number={settings.whatsapp} label={t.cookieBanner.whatsapp} />
       <ConsentManager

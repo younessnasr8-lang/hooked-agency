@@ -65,6 +65,7 @@ import { AttributionView as AttributionView_5befaec7a3df4f04f3bf39348d87c1cd } f
 import { LinkingView as LinkingView_45493283a2da7047faed4c55b2198359 } from '@/components/admin/os/views/LinkingView'
 import { MediaOptimizationView as MediaOptimizationView_5bc9be0e1477c5e8d31386ac6fd8a7eb } from '@/components/admin/os/views/MediaOptimizationView'
 import { AgentsView as AgentsView_018e775aae797920f40019bcd5d490c6 } from '@/components/admin/os/views/AgentsView'
+import { PortfolioReviewView as PortfolioReviewView_3c5d6ca283b857cd0103c318e6e713b0 } from '@/components/admin/os/views/PortfolioReviewView'
 import { CollectionCards as CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1 } from '@payloadcms/next/rsc'
 
 /** @type import('payload').ImportMap */
@@ -136,5 +137,6 @@ export const importMap = {
   "@/components/admin/os/views/LinkingView#LinkingView": LinkingView_45493283a2da7047faed4c55b2198359,
   "@/components/admin/os/views/MediaOptimizationView#MediaOptimizationView": MediaOptimizationView_5bc9be0e1477c5e8d31386ac6fd8a7eb,
   "@/components/admin/os/views/AgentsView#AgentsView": AgentsView_018e775aae797920f40019bcd5d490c6,
+  "@/components/admin/os/views/PortfolioReviewView#PortfolioReviewView": PortfolioReviewView_3c5d6ca283b857cd0103c318e6e713b0,
   "@payloadcms/next/rsc#CollectionCards": CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1
 }

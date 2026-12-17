@@ -1,5 +1,7 @@
 import type { ResourceVisibility } from '@/lib/resources'
 import Link from 'next/link'
+import { Fragment } from 'react'
+import { PORTFOLIO_NAV } from '@/components/authority/portfolio-i18n'
 import { BookOpen, ChevronDown, Globe, GraduationCap, LineChart, Newspaper, Wrench, type LucideIcon } from 'lucide-react'
 import { localeMeta, locales, type Locale } from '@/i18n/config'
 import { getDictionary } from '@/i18n/dictionaries'
@@ -55,6 +57,8 @@ type Props = {
   categories?: ServiceCategory[]
   /** Études de cas visibles (production : vérifiées) — rubrique affichée seulement s'il y en a. */
   caseCount?: number
+  /** Projets publiés : rubrique « Réalisations » seulement s'il y en a. */
+  portfolioCount?: number
   /** Articles publiés — Insights affiché seulement s'il y en a. */
   postCount?: number
   resources?: ResourceVisibility
@@ -119,6 +123,7 @@ export function Header({
   nav,
   categories = [],
   caseCount = 0,
+  portfolioCount = 0,
   postCount = 0,
   resources: rv = { observatory: false, academy: false, blog: false, guides: false },
   aboutPath,
@@ -160,11 +165,20 @@ export function Header({
   ]
   const resources: MenuLink[] = resItems.map((r) => ({ href: r.href, label: R[r.key][0], description: R[r.key][1], icon: r.key }))
   const casesHref = `/${locale}/${systemPages.caseStudies[locale]}`
+  const portfolioHref = `/${locale}/${systemPages.portfolio[locale]}`
+  // Rubrique Réalisations : placée avant « Études de cas » (ou en fin de menu), uniquement si des projets sont publiés
+  const portfolioAt = portfolioCount > 0 ? Math.max(0, items.findIndex((i) => i.kind === 'cases')) : -1
+  const portfolioIdx = portfolioAt >= 0 && items.findIndex((i) => i.kind === 'cases') < 0 ? items.length : portfolioAt
   const sectorLinks: MenuLink[] = sectors.filter((x) => x.pageEnabled).map((x) => ({ href: pagePath(locale, x.slug), label: x.name }))
 
   // Menu mobile : même architecture que le desktop, catégories au premier niveau.
   const entries: MobileMenuData['entries'] = []
-  for (const item of items) {
+  items.forEach((item, idx) => {
+    if (idx === portfolioIdx) entries.push({ type: 'link', link: { href: portfolioHref, label: PORTFOLIO_NAV[locale] } })
+    pushEntry(item)
+  })
+  if (portfolioIdx === items.length) entries.push({ type: 'link', link: { href: portfolioHref, label: PORTFOLIO_NAV[locale] } })
+  function pushEntry(item: NavItem) {
     if (item.kind === 'services') {
       entries.push({ type: 'heading', label: labelOf(item, t.nav.services) })
       for (const c of byCat)
@@ -223,6 +237,15 @@ export function Header({
           className="ms-auto hidden items-center gap-5 whitespace-nowrap lg:flex xl:gap-7"
         >
           {items.map((item, idx) => {
+            if (idx === portfolioIdx && item.kind === 'cases')
+              return (
+                <Fragment key={idx}>
+                  <Link href={portfolioHref} className="relative py-2 text-[14px] font-medium text-white/80 hover:text-white">{PORTFOLIO_NAV[locale]}</Link>
+                  {caseCount > 0 && (
+                    <Link href={casesHref} className="relative py-2 text-[14px] font-medium text-white/80 hover:text-white">{labelOf(item, t.nav.cases)}</Link>
+                  )}
+                </Fragment>
+              )
             if (item.kind === 'home')
               return (
                 <Link
@@ -434,6 +457,9 @@ export function Header({
               )
             return null
           })}
+          {portfolioIdx === items.length && (
+            <Link href={portfolioHref} className="relative py-2 text-[14px] font-medium text-white/80 hover:text-white">{PORTFOLIO_NAV[locale]}</Link>
+          )}
         </nav>
 
         <div className="ms-auto flex items-center gap-3 lg:ms-0">

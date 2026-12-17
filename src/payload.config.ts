@@ -30,6 +30,7 @@ import { IntegrationRuns, PerformanceAudits, SearchPerformance } from './collect
 import { InternalLinks } from './collections/InternalLinks'
 import { Faqs, PricingOffers, Reviews } from './collections/Business'
 import { GoogleBusiness } from './globals/GoogleBusiness'
+import { HomeExpertise } from './globals/HomeExpertise'
 import { syncReviews } from './lib/gbp/sync'
 import { CompetitorObservations, Competitors } from './collections/Competitors'
 import { AiObservations, AiPrompts } from './collections/AiVisibility'
@@ -58,6 +59,7 @@ import { withContentOps, withGlobalDraftProtection } from './lib/contentOps'
 import { SecurityEvents, withGlobalLogging } from './lib/security/events'
 import { securityEndpoints } from './lib/security/endpoints'
 import { osEndpoints } from './lib/os/endpoints'
+import { revalidateEndpoint } from './lib/revalidate'
 import { mediaEndpoints } from './lib/media/status'
 import { MediaSettings } from './globals/MediaSettings'
 import { coverageAuditEndpoint, coverageEndpoint, coverageRulesEndpoint, keywordResearchExportEndpoint } from './lib/coverageEndpoint'
@@ -101,13 +103,14 @@ export default buildConfig({
         linking: { Component: '@/components/admin/os/views/LinkingView#LinkingView', path: '/linking' },
         mediaOptimization: { Component: '@/components/admin/os/views/MediaOptimizationView#MediaOptimizationView', path: '/media-optimization' },
         agents: { Component: '@/components/admin/os/views/AgentsView#AgentsView', path: '/agents' },
+        portfolioReview: { Component: '@/components/admin/os/views/PortfolioReviewView#PortfolioReviewView', path: '/portfolio-review' },
       },
     },
     importMap: { baseDir: path.resolve(dirname) },
   },
   collections: withIndexation(withContentOps(withSeoAutomation(withPublishGuard([Pages, PageTemplates, Faqs, PricingOffers, Reviews, Services, ServiceCategories, Cities, Sectors, LocalServices, CaseStudies, ProofFiles, Clients, Testimonials, PortfolioProjects, Videos, DriveAssets, Experts, Posts, PostCategories, Media, Leads, LeadTasks, AdSpend, Keywords, KeywordResearch, SeoOpportunities, CoverageDecisions, Competitors, CompetitorObservations, InternalLinks, SearchPerformance, PerformanceAudits, IntegrationRuns, AiPrompts, AiObservations, AiTraffic, IndexUrls, IndexSubmissions, TrackingIntegrations, TrackingScripts, TrackingEvents, TrackingLogs, Redirects, Users, Glossary, TranslationMemory, AutomationLogs, SecurityEvents])))),
-  endpoints: [coverageEndpoint, coverageAuditEndpoint, coverageRulesEndpoint, keywordResearchExportEndpoint, ...seoEndpoints, ...translationEndpoints, ...bulkEndpoints, ...contentEndpoints, ...securityEndpoints, ...osEndpoints, ...mediaEndpoints],
-  globals: [...withGlobalLogging(withGlobalDraftProtection([SiteSettings, TrackingControl, Navigation, MediaSettings, ...UI_TEXT_GLOBALS])), GoogleBusiness],
+  endpoints: [coverageEndpoint, coverageAuditEndpoint, coverageRulesEndpoint, keywordResearchExportEndpoint, ...seoEndpoints, ...translationEndpoints, ...bulkEndpoints, ...contentEndpoints, ...securityEndpoints, ...osEndpoints, ...mediaEndpoints, revalidateEndpoint],
+  globals: [...withGlobalLogging(withGlobalDraftProtection([SiteSettings, TrackingControl, Navigation, MediaSettings, ...UI_TEXT_GLOBALS])), GoogleBusiness, HomeExpertise],
   // Profondeur maximale des relations chargées (API REST bornée à 3 par withContentOps).
   maxDepth: 5,
   // Taille des téléversements (médias, imports) : 15 Mo.

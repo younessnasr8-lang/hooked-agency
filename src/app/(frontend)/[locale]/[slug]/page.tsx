@@ -203,12 +203,13 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const sys = systemKey(locale, slug)
   if (sys) {
     if (sys === 'observatory' && !observatoryVisible()) return {}
-    if (sys === 'portfolio' && (await getPortfolioList(locale)).length === 0) return {}
+    if (sys === 'portfolio' && (await getPortfolioList(locale, (await draftMode()).isEnabled)).length === 0) return {}
     // Academy : noindex tant que trop peu de guides publiés ; Observatory : noindex avant validation
     const noindex =
       (sys === 'academy' && !academyIndexable(await publishedGuideCount(locale))) ||
       (sys === 'observatory' && !OBSERVATORY_PUBLIC) ||
-      (sys === 'caseStudies' && (await getCaseStudyList(locale)).length === 0)
+      (sys === 'caseStudies' && (await getCaseStudyList(locale)).length === 0) ||
+      (sys === 'portfolio' && (await draftMode()).isEnabled)
     return buildMetadata({
       locale,
       ...systemMeta(locale, sys, SYSTEM_META[sys][locale]),
@@ -296,7 +297,8 @@ export default async function SlugPage({ params }: { params: Params }) {
   if (sys) {
     if (sys === 'observatory' && !observatoryVisible()) notFound()
     // Portfolio : aucune page vide (404 tant qu'aucun projet n'est approuvé)
-    const portfolio = sys === 'portfolio' ? await getPortfolioList(locale) : []
+    const portfolioPreview = sys === 'portfolio' && (await draftMode()).isEnabled
+    const portfolio = sys === 'portfolio' ? await getPortfolioList(locale, portfolioPreview) : []
     if (sys === 'portfolio' && portfolio.length === 0) notFound()
     return (
       <PageShell
@@ -312,7 +314,7 @@ export default async function SlugPage({ params }: { params: Params }) {
         {sys === 'pricing' && <PricingHub locale={locale} services={await getServices(locale)} pricedIds={[...(await getPricingIndex()).keys()]} />}
         {sys === 'academy' && <AcademyTemplate locale={locale} />}
         {sys === 'observatory' && <ObservatoryTemplate locale={locale} />}
-        {sys === 'portfolio' && <PortfolioIndexTemplate locale={locale} projects={portfolio} />}
+        {sys === 'portfolio' && <PortfolioIndexTemplate locale={locale} projects={portfolio} preview={portfolioPreview} />}
         {sys === 'caseStudies' && <CaseStudiesIndexTemplate locale={locale} cases={await getCaseStudyList(locale, (await draftMode()).isEnabled)} />}
       </PageShell>
     )

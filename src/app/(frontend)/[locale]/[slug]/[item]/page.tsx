@@ -10,7 +10,7 @@ import { getAllSlugs, getCaseStudy, getServices, resolveSlug } from '@/lib/data'
 import { CaseStudyTemplate, casePath } from '@/components/templates/CaseStudyTemplate'
 import { PortfolioProjectTemplate } from '@/components/authority/Portfolio'
 import { portfolioPath } from '@/components/authority/portfolio-i18n'
-import { getPortfolioProject } from '@/lib/authority'
+import { getPortfolioProject, getRelatedProjects } from '@/lib/authority'
 import { getPost } from '@/lib/blog'
 import { slugFor } from '@/lib/urls'
 import { TOOLS_SECTION, toolBySlug, toolPath, type ToolDef } from '@/lib/tools/registry'
@@ -78,7 +78,7 @@ async function resolve(
     return { kind: 'case', locale, study: r.doc, alternates }
   }
   if (section === systemPages.portfolio[locale]) {
-    const r = await getPortfolioProject(locale, dec(item))
+    const r = await getPortfolioProject(locale, dec(item), preview)
     if (!r) return null
     const alternates: Partial<Record<Locale, string>> = {}
     for (const l of locales) if (r.slugs[l]) alternates[l] = portfolioPath(l, r.slugs[l]!)
@@ -149,7 +149,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
       path: portfolioPath(r.locale, pr.slug),
       alternates: r.alternates,
       noindex: preview,
-      image: pr.cover,
+      image: (pr.cover as { publication?: string } | null)?.publication === 'authorized' ? pr.cover : undefined,
     })
   }
   const P = getDictionary(r.locale).pricingPage
@@ -185,7 +185,7 @@ export default async function SectionItemPage({ params }: { params: Params }) {
   if (r.kind === 'project')
     return (
       <PageShell locale={r.locale} alternates={r.alternates} pageType="system">
-        <PortfolioProjectTemplate locale={r.locale} project={r.project} />
+        <PortfolioProjectTemplate locale={r.locale} project={r.project} preview={preview} related={await getRelatedProjects(r.locale, r.project.id, (r.project.categories ?? []) as string[], preview)} />
       </PageShell>
     )
   const services = await getServices(r.locale)

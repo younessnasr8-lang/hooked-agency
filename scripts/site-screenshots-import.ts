@@ -1,51 +1,83 @@
 /**
- * Étape 1 (--list) : projets dont le site doit être capturé (travail confirmé comme celui de Hooked Digital, URL https,
- * pas encore de captures) → JSON pour scripts/site-screenshots.mjs.
- * Étape 2 (<dossier>) : import des captures dans la médiathèque (WebP optimisé, « en attente de vérification »,
- * nom SEO) et rattachement au projet. Les captures suivent ensuite le statut de publication du projet.
+ * Captures de sites → médiathèque, en deux étapes (le navigateur tourne dans un conteneur isolé, sans accès à la base).
+ *
+ * Étape 1 : npx tsx scripts/site-screenshots-import.ts --list [--all]
+ *   Projets dont les captures sont demandées dans Hooked OS (Captures du site → « Demander des captures »).
+ *   --all : aussi les projets avec une URL et sans aucune capture. Sortie JSON pour scripts/site-screenshots.mjs.
+ * Étape 2 : npx tsx scripts/site-screenshots-import.ts <dossier>   (dossier contenant manifest.json)
+ *   Chaque capture devient un média WebP « en attente de vérification » (origine, URL, format, date, version),
+ *   AJOUTÉ au projet : une capture existante ou déjà validée n'est jamais remplacée ni supprimée. L'image principale
+ *   n'est posée que si le projet n'en a pas. Analyse du site (langues, technologies visibles) enregistrée en lecture
+ *   seule : ce qui est visible sur le site n'est pas forcément ce que Hooked Digital a réalisé.
  */
 import 'dotenv/config'
-import { readFileSync, readdirSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { getPayload } from 'payload'
 import config from '../src/payload.config'
 
+type Manifest = { id: number; url: string; capturedAt: string; files: { name: string; file: string; url: string; viewport: string; full: boolean }[]; rejected: { name: string; reason: string }[]; detected: Record<string, unknown> | null; error: string | null }[]
+
 const payload = await getPayload({ config })
 const arg = process.argv[2]
+const site = process.env.NEXT_PUBLIC_SITE_URL ?? ''
+if (arg && arg !== '--list' && !/staging\.|localhost|127\.0\.0\.1/.test(site) && process.env.PHASE2_PRODUCTION !== 'confirme') throw new Error(`refusé : ${site} est la production ; PHASE2_PRODUCTION=confirme requis`)
+
 if (arg === '--list') {
-  const r = await payload.find({ collection: 'portfolio-projects', where: { and: [{ ownershipConfirmed: { equals: true } }, { websiteUrl: { like: 'https://' } }] }, limit: 500, depth: 0, overrideAccess: true })
-  const todo = r.docs.filter((p) => !(p.screenshots as unknown[] | undefined)?.length || process.argv.includes('--refresh')).map((p) => ({ id: p.id, url: p.websiteUrl }))
+  const all = process.argv.includes('--all')
+  const r = await payload.find({ collection: 'portfolio-projects', where: { websiteUrl: { like: 'https://' } }, limit: 500, depth: 0, overrideAccess: true })
+  const todo = r.docs
+    .filter((p) => (p as { capture?: { requested?: boolean } }).capture?.requested || (all && !(p.screenshots as unknown[] | undefined)?.length))
+    .map((p) => ({ id: p.id, url: p.websiteUrl, pages: ((p as { capture?: { pages?: string[] } }).capture?.pages ?? []).slice(0, 5) }))
   console.log(JSON.stringify(todo))
   process.exit(0)
 }
-if (!arg) throw new Error('usage : --list | <dossier de captures>')
+if (!arg || !existsSync(`${arg}/manifest.json`)) throw new Error('usage : --list [--all] | <dossier contenant manifest.json>')
+
 const slug = (s: string) => s.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 50)
-const byProject = new Map<number, string[]>()
-for (const f of readdirSync(arg).filter((f) => /^\d+-(desktop|tablet|mobile)\.png$/.test(f)).sort()) {
-  const id = Number(f.split('-')[0])
-  byProject.set(id, [...(byProject.get(id) ?? []), f])
-}
-for (const [id, files] of byProject) {
-  const p = await payload.findByID({ collection: 'portfolio-projects', id, depth: 0, locale: 'fr', overrideAccess: true })
-  const ids: number[] = []
-  for (const f of files) {
-    const data = readFileSync(`${arg}/${f}`)
-    const device = f.replace(/^\d+-|\.png$/g, '')
+const deviceOf = (name: string) => (name.startsWith('page-') ? 'page' : name)
+const manifest = JSON.parse(readFileSync(`${arg}/manifest.json`, 'utf8')) as Manifest
+for (const m of manifest) {
+  const p = (await payload.findByID({ collection: 'portfolio-projects', id: m.id, depth: 0, locale: 'fr', overrideAccess: true }).catch(() => null)) as Record<string, any> | null
+  if (!p) { console.log(`✘ projet ${m.id} introuvable`); continue }
+  const version = Number(p.capture?.version ?? 0) + 1
+  const added: number[] = []
+  for (const f of m.files) {
+    const data = readFileSync(`${arg}/${f.file}`)
     try {
-      const m = await payload.create({
+      const doc = await payload.create({
         collection: 'media',
-        data: { category: 'work', publication: 'pending', services: p.services ?? [], sectors: p.sectors ?? [], cities: p.cities ?? [], source: { origin: 'screenshot', originalName: f } } as never,
-        file: { data, name: `capture-site-${slug(String(p.title ?? id))}-${device}-hooked-agency.png`, mimetype: 'image/png', size: data.length },
+        data: {
+          category: 'work',
+          publication: 'pending',
+          services: p.services ?? [],
+          sectors: p.sectors ?? [],
+          cities: p.cities ?? [],
+          sensitive: Boolean(p.sensitive),
+          source: { origin: 'screenshot', originalName: f.file, sourceUrl: f.url, device: deviceOf(f.name), capturedAt: m.capturedAt, version },
+        } as never,
+        file: { data, name: `capture-${slug(String(p.title ?? m.id))}-${f.name}-v${version}-hooked-agency.png`, mimetype: 'image/png', size: data.length },
         overrideAccess: true,
       })
-      ids.push(m.id as number)
+      added.push(doc.id as number)
     } catch (e) {
       const dup = /n° (\d+)/.exec((e as Error).message)
-      if (dup) ids.push(Number(dup[1]))
-      else console.log(`projet ${id} ${device} : ${(e as Error).message}`)
+      if (dup) console.log(`  = ${f.name} identique au média n° ${dup[1]} (non dupliqué)`)
+      else console.log(`  ✘ ${f.name} : ${(e as Error).message.slice(0, 120)}`)
     }
   }
-  const existing = ((p.screenshots as unknown[]) ?? []).map((x) => (typeof x === 'object' && x ? (x as { id: number }).id : Number(x)))
-  await payload.update({ collection: 'portfolio-projects', id, data: { screenshots: [...new Set([...existing, ...ids])] } as never, overrideAccess: true })
-  console.log(`projet ${id} : ${ids.length} capture(s) importée(s), en attente de vérification`)
+  const existing = ((p.screenshots ?? []) as unknown[]).map((x) => (typeof x === 'object' && x ? (x as { id: number }).id : Number(x)))
+  const status = m.error ? `refusé : ${m.error}` : `v${version} : ${added.length} capture(s) ajoutée(s), ${m.rejected.length} rejetée(s)${m.rejected.length ? ` (${m.rejected.map((r) => `${r.name} : ${r.reason}`).join(' ; ').slice(0, 300)})` : ''}`
+  await payload.update({
+    collection: 'portfolio-projects',
+    id: m.id,
+    locale: 'fr',
+    data: {
+      screenshots: [...existing, ...added],
+      ...(p.cover || !added.length ? {} : { cover: added[0] }),
+      capture: { ...(p.capture ?? {}), requested: false, status, lastRunAt: m.capturedAt, version: added.length ? version : p.capture?.version ?? null, detected: m.detected ?? p.capture?.detected ?? null },
+    } as never,
+    overrideAccess: true,
+  })
+  console.log(`${added.length ? '✔' : '✘'} ${p.title} — ${status}`)
 }
 process.exit(0)

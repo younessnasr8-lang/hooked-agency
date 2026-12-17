@@ -43,6 +43,7 @@ import { ServiceCards } from '@/components/sections/Sections'
 import { Button, SectionHeading } from '@/components/ui/Button'
 import { JsonLd } from '@/components/JsonLd'
 import { AuthoritySection } from '@/components/authority/AuthoritySection'
+import { HomeExpertiseSection } from '@/components/authority/HomeExpertise'
 
 export const revalidate = 300
 
@@ -158,6 +159,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         </div>
       </section>
 
+      <HomeExpertiseSection locale={locale} />
       <HomeLeads locale={locale} c={h.leads} />
       <HomeSeoGeo locale={locale} c={h.seoGeo} />
 

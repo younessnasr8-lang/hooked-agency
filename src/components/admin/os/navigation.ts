@@ -203,6 +203,8 @@ export const NAV: NavGroup[] = [
       { id: 'experts', label: 'Experts', icon: 'UserCheck', href: c('experts'), access: { collection: 'experts' } },
       { id: 'proof-files', label: 'Fichiers de preuve', icon: 'FileBadge', href: c('proof-files'), access: { collection: 'proof-files' } },
       { id: 'portfolio', label: 'Portfolio', icon: 'GalleryHorizontalEnd', href: c('portfolio-projects'), access: { collection: 'portfolio-projects' }, note: 'Projets réalisés : publiés seulement si le travail est confirmé et la publication autorisée' },
+      { id: 'portfolio-review', label: 'Validation du portfolio', icon: 'CheckCheck', href: '/admin/portfolio-review', access: { roles: ['admin', 'seo', 'editor'] }, note: 'Tableau de validation : visuels présents et manquants, attribution, droits, contenus sensibles, traductions, pages réellement rendues' },
+      { id: 'home-expertise', label: 'Accueil — expertises illustrées', icon: 'LayoutTemplate', href: g('home-expertise'), access: { global: 'home-expertise' }, note: 'Huit blocs d’expertise : ordre, textes, projets, visuels, liens' },
       { id: 'portfolio-pending', label: 'Droits à valider', icon: 'FileBadge', href: c('portfolio-projects', where('publication', 'equals', 'pending')), access: { collection: 'portfolio-projects' }, note: 'Validation des droits à l’unité ou en masse (sélection → Modifier)' },
       { id: 'videos', label: 'Vidéos YouTube', icon: 'Film', href: c('videos'), access: { collection: 'videos' }, note: 'Vidéos, Shorts et playlists hébergés sur YouTube (aucun fichier vidéo sur le serveur)' },
       { id: 'drive-assets', label: 'Inventaire Google Drive', icon: 'FolderOpen', href: c('drive-assets'), access: { collection: 'drive-assets' }, note: 'Lecture seule ; import de versions optimisées, originaux conservés dans le Drive' },
@@ -286,6 +288,7 @@ export const OS_VIEWS: Record<string, string> = {
   attribution: '/attribution',
   linking: '/linking',
   mediaOptimization: '/media-optimization',
+  portfolioReview: '/portfolio-review',
   agents: '/agents',
   googleReviews: '/google-reviews',
 }

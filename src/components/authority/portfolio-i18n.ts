@@ -16,3 +16,20 @@ export const PF = {
 } as const
 
 export const portfolioPath = (locale: Locale, slug?: string | null) => `/${locale}/${systemPages.portfolio[locale]}${slug ? `/${slug}` : ''}`
+
+/** Libellés des cartes projet (captures, plein écran). */
+export const SHOWCASE = {
+  fr: { desktop: 'Ordinateur', mobile: 'Mobile', fullscreen: 'Plein écran', site: 'Voir le site', details: 'Le projet', close: 'Fermer', prev: 'Image précédente', next: 'Image suivante', preview: 'Aperçu non publié' },
+  en: { desktop: 'Desktop', mobile: 'Mobile', fullscreen: 'Full screen', site: 'Visit website', details: 'View project', close: 'Close', prev: 'Previous image', next: 'Next image', preview: 'Unpublished preview' },
+  ar: { desktop: 'الحاسوب', mobile: 'الهاتف', fullscreen: 'ملء الشاشة', site: 'زيارة الموقع', details: 'تفاصيل المشروع', close: 'إغلاق', prev: 'الصورة السابقة', next: 'الصورة التالية', preview: 'معاينة غير منشورة' },
+} as const
+
+/** Textes de la page projet (sections supplémentaires). */
+export const PROJECT = {
+  fr: { overview: 'Aperçu du projet', sector: 'Secteur', type: 'Type de projet', devices: 'Sur tous les écrans', pages: 'Pages du site', boards: 'Le travail en images', related: 'Autres réalisations', ctaTitle: 'Un projet similaire ?', ctaText: 'Parlons de vos objectifs, de votre calendrier et de votre budget.', cta: 'Demander un devis', previewBanner: 'Aperçu réservé à l’équipe : ce projet n’est pas publié.' },
+  en: { overview: 'Project overview', sector: 'Sector', type: 'Project type', devices: 'On every screen', pages: 'Website pages', boards: 'The work', related: 'More work', ctaTitle: 'Planning a similar project?', ctaText: 'Tell us about your goals, timeline and budget.', cta: 'Request a quote', previewBanner: 'Team-only preview: this project is not published.' },
+  ar: { overview: 'نظرة عامة على المشروع', sector: 'القطاع', type: 'نوع المشروع', devices: 'على جميع الشاشات', pages: 'صفحات الموقع', boards: 'العمل بالصور', related: 'أعمال أخرى', ctaTitle: 'هل لديك مشروع مماثل؟', ctaText: 'حدثنا عن أهدافك وجدولك الزمني وميزانيتك.', cta: 'اطلب عرض سعر', previewBanner: 'معاينة خاصة بالفريق: هذا المشروع غير منشور.' },
+} as const
+
+/** Libellé de la rubrique dans le menu principal, le menu mobile et le pied de page. */
+export const PORTFOLIO_NAV: Record<Locale, string> = { fr: 'Réalisations', en: 'Portfolio', ar: 'أعمالنا' }

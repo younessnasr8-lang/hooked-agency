@@ -1,6 +1,14 @@
 import type { CollectionConfig } from 'payload'
 import { canEditContent, canManageContent } from '../access/roles'
+import type { CollectionAfterChangeHook } from 'payload'
 import { mediaAfterChange, mediaBeforeChange, mediaBeforeOperation } from '../lib/media/hooks'
+import { revalidateAll, revalidateAfterDelete } from '../lib/revalidate'
+
+/** Droits d'un média modifiés (autorisation accordée ou retirée) : pages recalculées immédiatement. */
+const revalidateOnRights: CollectionAfterChangeHook = async ({ doc, previousDoc, operation }) => {
+  if (operation === 'update' && (previousDoc?.publication !== doc.publication || previousDoc?.consentConfirmed !== doc.consentConfirmed)) await revalidateAll()
+  return doc
+}
 
 const WEBP = { format: 'webp' as const, options: { quality: 82 } }
 
@@ -8,7 +16,7 @@ export const Media: CollectionConfig = {
   slug: 'media',
   labels: { singular: 'Média', plural: 'Médias' },
   admin: { group: 'Contenus', defaultColumns: ['filename', 'category', 'altOrigin', 'rights', 'updatedAt'] },
-  hooks: { beforeOperation: [mediaBeforeOperation], beforeChange: [mediaBeforeChange], afterChange: [mediaAfterChange] },
+  hooks: { beforeOperation: [mediaBeforeOperation], beforeChange: [mediaBeforeChange], afterChange: [mediaAfterChange, revalidateOnRights], afterDelete: [revalidateAfterDelete] },
   access: {
     // Visiteur anonyme : seuls les médias dont la publication est autorisée (fichiers compris : /api/media/file/…).
     // Les médias importés du Drive arrivent « en attente de vérification » et restent privés jusqu'à validation.
@@ -54,9 +62,30 @@ export const Media: CollectionConfig = {
       name: 'source',
       type: 'group',
       label: 'Origine',
-      admin: { position: 'sidebar', readOnly: true, condition: (d) => Boolean(d?.source?.driveFileId) },
+      admin: { position: 'sidebar', readOnly: true, condition: (d) => Boolean(d?.source?.driveFileId || (d?.source?.origin && d.source.origin !== 'upload')) },
       fields: [
-        { name: 'origin', type: 'select', defaultValue: 'upload', options: [{ label: 'Téléversement', value: 'upload' }, { label: 'Google Drive', value: 'drive' }, { label: 'YouTube (vignette)', value: 'youtube' }, { label: 'Capture de site', value: 'screenshot' }] },
+        { name: 'origin', type: 'select', defaultValue: 'upload', options: [{ label: 'Téléversement', value: 'upload' }, { label: 'Google Drive', value: 'drive' }, { label: 'YouTube (vignette)', value: 'youtube' }, { label: 'Capture de site', value: 'screenshot' }, { label: 'Extrait de PDF (présentation client)', value: 'pdf' }] },
+        // Captures de sites et extraits de PDF : provenance, format, date et version. Une nouvelle capture s'ajoute
+        // « en attente » : elle ne remplace jamais une capture déjà validée.
+        { name: 'sourceUrl', type: 'text', label: 'URL capturée' },
+        {
+          name: 'device',
+          type: 'select',
+          label: 'Format',
+          options: [
+            { label: 'Ordinateur (1440 × 900)', value: 'desktop' },
+            { label: 'Tablette (820 × 1180)', value: 'tablet' },
+            { label: 'Mobile (390 × 844)', value: 'mobile' },
+            { label: 'Page complète (ordinateur)', value: 'fullpage' },
+            { label: 'Page complète (mobile)', value: 'fullpage-mobile' },
+            { label: 'Page intérieure', value: 'page' },
+            { label: 'Planche de présentation', value: 'board' },
+          ],
+        },
+        { name: 'capturedAt', type: 'date', label: 'Capturé le' },
+        { name: 'version', type: 'number', label: 'Version' },
+        { name: 'pdfPage', type: 'number', label: 'Page du PDF' },
+        { name: 'section', type: 'number', label: 'Section de la page' },
         { name: 'driveFileId', type: 'text', index: true },
         { name: 'driveFolder', type: 'text' },
         { name: 'originalName', type: 'text' },

@@ -26,7 +26,10 @@ const ids = (v: unknown): number[] =>
 export async function propagatePublication(payload: Payload, mediaIds: number[], approved: boolean) {
   for (const id of [...new Set(mediaIds)]) {
     const m = (await payload.findByID({ collection: 'media', id, depth: 0, overrideAccess: true }).catch(() => null)) as Record<string, any> | null
-    if (!m || !['drive', 'youtube', 'screenshot'].includes(m.source?.origin)) continue
+    if (!m || !['drive', 'youtube', 'screenshot', 'pdf'].includes(m.source?.origin)) continue
+    // Retrait d'approbation : tout média importé du projet redevient privé (fail-closed). Approbation : seule la
+    // vignette YouTube (déjà publique) suit ; captures, extraits de PDF et fichiers Drive s'autorisent à l'unité.
+    if (approved && m.source?.origin !== 'youtube') continue
     const target = approved ? 'authorized' : 'restricted'
     if (m.publication === target) continue
     if (approved && m.sensitive && !m.consentConfirmed) continue
@@ -166,6 +169,19 @@ export const PortfolioProjects: CollectionConfig = {
       validate: (v: unknown) => (!v || (typeof v === 'string' && /^[\p{Ll}\p{Lo}0-9]+(?:-[\p{Ll}\p{Lo}0-9]+)*$/u.test(v)) ? true : 'Minuscules, chiffres et tirets uniquement'),
     },
     { name: 'categories', type: 'select', hasMany: true, required: true, options: PORTFOLIO_CATEGORIES, label: 'Catégories du portfolio (une ou plusieurs)' },
+    {
+      name: 'presentation',
+      type: 'select',
+      defaultValue: 'auto',
+      label: 'Présentation',
+      admin: { description: 'Site web : capture réelle défilante (ordinateur / mobile). Visuel : grandes planches (branding, photo). Automatique : site web si des captures existent.' },
+      options: [
+        { label: 'Automatique', value: 'auto' },
+        { label: 'Site web (captures)', value: 'website' },
+        { label: 'Visuel (planches, photos)', value: 'visual' },
+        { label: 'Vidéo', value: 'video' },
+      ],
+    },
     { name: 'summary', type: 'textarea', localized: true, label: 'Présentation (faits uniquement)' },
     { name: 'challenge', type: 'textarea', localized: true, label: 'Contexte et besoin du client' },
     { name: 'work', type: 'textarea', localized: true, label: 'Ce que Hooked Digital a réalisé' },
@@ -174,6 +190,20 @@ export const PortfolioProjects: CollectionConfig = {
     { name: 'cover', type: 'upload', relationTo: 'media', label: 'Image principale' },
     { name: 'gallery', type: 'upload', relationTo: 'media', hasMany: true, label: 'Galerie' },
     { name: 'websiteUrl', type: 'text', label: 'Site réalisé (URL publique)' },
+    {
+      name: 'capture',
+      type: 'group',
+      label: 'Captures du site',
+      admin: { condition: (d) => Boolean(d?.websiteUrl), description: 'Cochez « Demander des captures » puis enregistrez : le serveur capture le site (ordinateur, tablette, mobile, page complète, pages intérieures) dans un navigateur isolé. Les nouvelles captures arrivent « en attente » et ne remplacent jamais une capture validée.' },
+      fields: [
+        { name: 'requested', type: 'checkbox', defaultValue: false, label: 'Demander des captures (nouvelle version)' },
+        { name: 'pages', type: 'text', hasMany: true, label: 'Pages intérieures à capturer (URL du même site, 5 au plus)', admin: { description: 'Laissé vide : les pages principales du menu sont choisies automatiquement.' } },
+        { name: 'status', type: 'text', label: 'Dernier traitement', admin: { readOnly: true } },
+        { name: 'lastRunAt', type: 'date', label: 'Capturé le', admin: { readOnly: true } },
+        { name: 'version', type: 'number', label: 'Version actuelle', admin: { readOnly: true } },
+        { name: 'detected', type: 'json', label: 'Analyse du site (lecture seule)', admin: { readOnly: true, description: 'Langues, titre, technologies détectées dans le code public de la page. Ce qui est visible sur le site n’est pas forcément ce que Hooked Digital a réalisé.' } },
+      ],
+    },
     { name: 'screenshots', type: 'upload', relationTo: 'media', hasMany: true, label: 'Captures du site (ordinateur, tablette, mobile)' },
     { name: 'evidence', type: 'upload', relationTo: 'media', hasMany: true, label: 'Preuves de performance authentiques (captures Search Console, Ads, Analytics…)' },
     {
