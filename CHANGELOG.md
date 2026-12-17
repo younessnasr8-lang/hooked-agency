@@ -1,6 +1,14 @@
 # Changelog
 
-## Non publié — 2026-12-16
+## Non publié — 2026-12-17
+- Portfolio public à 8 catégories (`ea7a26a`, validé en staging, pas encore en production) :
+  - un projet par réalisation client, une ou plusieurs catégories ;
+  - `/fr/realisations`, `/en/portfolio`, `/ar/اعمالنا` : filtre par catégorie dans la page, catégories vides
+    masquées, 404 et hors sitemap tant qu'aucun projet n'est approuvé ;
+  - pages projet avec résultats vérifiés et sources ;
+  - section contextuelle sur les études de cas ;
+  - migration `portfolio_categories` (colonne `type` vide supprimée).
+- `RESUME.md` : contexte de reprise (état, priorités, autorisation de déploiement, restrictions).
 - Tablette paysage (1024–1279 px) : le menu Secteurs invisible élargissait toutes les pages de 67 à 154 px (FR, EN, AR) ;
   ancré en fin d’élément sous 1280 px ; test E2E tablette. En production (`479834d`) : E2E 79/79 et 45/45, signature SEO identique.
 - Guide de mise en place du compte de service Google Drive : `docs/GOOGLE-DRIVE.md`.

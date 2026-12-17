@@ -1,4 +1,24 @@
-# Progression — 16 décembre 2026
+# Progression — 17 décembre 2026
+
+## 17/12 — Point d'étape avant nouvelle session (voir RESUME.md)
+
+- Production `e9c4550` ; staging `ea7a26a`, validé (CI 0, Hooked OS 6/6, E2E 86/86 et 49/49).
+- Portfolio à 8 catégories : en recette. La mise en production n'a pas été lancée.
+  - La migration supprime la colonne `type`, vide : 0 projet en production.
+- Contrôle visuel du portfolio interrompu par la fin de session. Le projet de test n° 6 du staging a été supprimé
+  le 17/12 (0 projet).
+- Contenu publiable : aucun pour l'instant.
+  - Production : 0 projet, 0 vidéo, 0 fichier Drive, 0 témoignage, 0 avis Google ; 9 études de cas et 17 clients non
+    vérifiés ou non autorisés (26 éléments en attente) ; 183 médias, 1 lead.
+- Google Drive :
+  - Fait : projet `hooked-drive-integration`, API activée, compte de service `hooked-drive-reader` (sans rôle).
+  - Manque :
+    - le partage du dossier au compte de service (pas encore fait ; seuls le lien public en lecture et la
+      propriétaire apparaissent) ;
+    - la clé JSON (absente de `/root/secrets`) ;
+    - les variables `DRIVE_*` (absentes).
+- Avis Google : API non approuvée par Google ; synchronisation coupée (aucune variable `GBP_*`).
+
 
 ## 16/12 (nuit, suite) — Lot 18 : distribution, matrice, captures ; Google Cloud prêt
 

@@ -28,7 +28,7 @@ Le site public ne fait **aucune** requête vers Google Drive : il ne sert que le
 
 État au 16/12 : projet `hooked-drive-integration` (« Hooked Drive Integration », sans facturation), API Google Drive
 activée, compte de service `hooked-drive-reader@hooked-drive-integration.iam.gserviceaccount.com` créé sans rôle ni clé.
-Restent : partage du dossier par sa propriétaire (étape 4) et création de la clé JSON (étape 3).
+Restent (vérifié le 17/12) : partage du dossier par sa propriétaire (étape 4, pas encore fait) et création de la clé JSON (étape 3, aucune clé sur le serveur). Ne pas créer d'autre compte de service.
 Le compte de la direction n'est que lecteur du dossier : il ne peut pas le partager lui-même.
 
 1. **Google Cloud** (compte technique, projet existant, sans facturation) : IAM et administration → Comptes de service
