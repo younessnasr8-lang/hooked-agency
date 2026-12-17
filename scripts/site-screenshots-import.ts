@@ -37,8 +37,12 @@ const slug = (s: string) => s.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+
 const deviceOf = (name: string) => (name.startsWith('page-') ? 'page' : name)
 const manifest = JSON.parse(readFileSync(`${arg}/manifest.json`, 'utf8')) as Manifest
 for (const m of manifest) {
-  const p = (await payload.findByID({ collection: 'portfolio-projects', id: m.id, depth: 0, locale: 'fr', overrideAccess: true }).catch(() => null)) as Record<string, any> | null
-  if (!p) { console.log(`✘ projet ${m.id} introuvable`); continue }
+  // Rattachement par adresse du site (identique en staging et en production) ; l'id ne sert que s'il désigne le même site.
+  const byUrl = await payload.find({ collection: 'portfolio-projects', where: { websiteUrl: { equals: m.url } }, limit: 2, depth: 0, locale: 'fr', overrideAccess: true })
+  const byId = (await payload.findByID({ collection: 'portfolio-projects', id: m.id, depth: 0, locale: 'fr', overrideAccess: true }).catch(() => null)) as Record<string, any> | null
+  const p = (byUrl.docs.length === 1 ? byUrl.docs[0] : byId && byId.websiteUrl === m.url ? byId : null) as Record<string, any> | null
+  if (!p) { console.log(`✘ aucun projet unique pour ${m.url} (${byUrl.docs.length} trouvé(s))`); continue }
+  m.id = p.id as number
   const version = Number(p.capture?.version ?? 0) + 1
   const added: number[] = []
   for (const f of m.files) {

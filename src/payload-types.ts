@@ -2344,7 +2344,10 @@ export interface PortfolioProject {
   evidence?: (number | Media)[] | null;
   results?:
     | {
-        label: string;
+        /**
+         * Obligatoire en français ; sans libellé en anglais ou en arabe, l’indicateur est masqué dans cette langue.
+         */
+        label?: string | null;
         value: string;
         period?: string | null;
         source: string;

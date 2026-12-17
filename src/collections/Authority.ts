@@ -211,7 +211,17 @@ export const PortfolioProjects: CollectionConfig = {
       type: 'array',
       label: 'Résultats mesurés (publiés seulement si vérifiés)',
       fields: [
-        { name: 'label', type: 'text', required: true, localized: true, label: 'Indicateur (ex. leads, CPL, clics organiques)' },
+        {
+          name: 'label',
+          type: 'text',
+          localized: true,
+          label: 'Indicateur (ex. leads, CPL, clics organiques)',
+          // Obligatoire en français (langue de référence). En anglais et en arabe, un libellé vide n'empêche pas
+          // d'enregistrer la traduction du reste de la fiche : l'indicateur n'est simplement pas affiché dans cette langue.
+          validate: (v: unknown, { req }: { req: { locale?: string | null } }) =>
+            req.locale && req.locale !== 'fr' ? true : String(v ?? '').trim() ? true : 'Libellé obligatoire en français.',
+          admin: { description: 'Obligatoire en français ; sans libellé en anglais ou en arabe, l’indicateur est masqué dans cette langue.' },
+        },
         { name: 'value', type: 'text', required: true, label: 'Valeur' },
         { name: 'period', type: 'text', localized: true, label: 'Période' },
         { name: 'source', type: 'text', required: true, label: 'Source (outil, export, capture)' },

@@ -67,7 +67,11 @@ export const getPortfolioProject = cache(async (locale: Locale, slug: string, pr
     .catch(() => ({ docs: [] }))
   const doc = r.docs[0] as PortfolioProject | undefined
   if (!doc) return null
-  const all = await payload.findByID({ collection: 'portfolio-projects', id: doc.id, locale: 'all' as never, depth: 0, overrideAccess: true, select: { slug: true } as never })
+  const all = await payload.findByID({ collection: 'portfolio-projects', id: doc.id, locale: 'all' as never, depth: 0, overrideAccess: true, select: { slug: true, results: true } as never })
+  // Résultats : un indicateur sans libellé dans la langue de la page n'est pas affiché (pas de repli sur le français).
+  const own = ((all as unknown as { results?: { id?: string; label?: Partial<Record<Locale, string>> }[] }).results ?? [])
+  const labelled = new Set(own.filter((x) => String(x.label?.[locale] ?? '').trim()).map((x) => x.id))
+  doc.results = (doc.results ?? []).filter((x) => labelled.has(x.id ?? undefined))
   return { doc, slugs: ((all as unknown as { slug?: Partial<Record<Locale, string>> }).slug ?? {}) as Partial<Record<Locale, string>> }
 })
 
