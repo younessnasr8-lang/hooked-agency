@@ -13,6 +13,7 @@
 import 'dotenv/config'
 import { existsSync, readFileSync } from 'node:fs'
 import { getPayload } from 'payload'
+import sharp from 'sharp'
 import config from '../src/payload.config'
 
 type Manifest = { id: number; url: string; capturedAt: string; files: { name: string; file: string; url: string; viewport: string; full: boolean }[]; rejected: { name: string; reason: string }[]; detected: Record<string, unknown> | null; error: string | null }[]
@@ -35,6 +36,11 @@ if (!arg || !existsSync(`${arg}/manifest.json`)) throw new Error('usage : --list
 
 const slug = (s: string) => s.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 50)
 const deviceOf = (name: string) => (name.startsWith('page-') ? 'page' : name)
+// --only=<format> : complète la version courante avec un format manquant (pas de nouvelle version, statut inchangé).
+const only = (process.argv.find((a) => a.startsWith('--only=')) ?? '').slice(7)
+// Les tailles recadrées (1600×900) agrandissent d'abord l'image à 1600 px de large : une page mobile de 390 px de large
+// au-delà de ~3 900 px dépasse alors la limite WebP (16 383 px). On garde le haut de la page (≈ 4,5 écrans).
+const MOBILE_MAX = 3800
 const manifest = JSON.parse(readFileSync(`${arg}/manifest.json`, 'utf8')) as Manifest
 for (const m of manifest) {
   // Rattachement par adresse du site (identique en staging et en production) ; l'id ne sert que s'il désigne le même site.
@@ -43,10 +49,14 @@ for (const m of manifest) {
   const p = (byUrl.docs.length === 1 ? byUrl.docs[0] : byId && byId.websiteUrl === m.url ? byId : null) as Record<string, any> | null
   if (!p) { console.log(`✘ aucun projet unique pour ${m.url} (${byUrl.docs.length} trouvé(s))`); continue }
   m.id = p.id as number
-  const version = Number(p.capture?.version ?? 0) + 1
+  const version = only ? Number(p.capture?.version ?? 1) : Number(p.capture?.version ?? 0) + 1
   const added: number[] = []
-  for (const f of m.files) {
-    const data = readFileSync(`${arg}/${f.file}`)
+  for (const f of m.files.filter((x) => !only || x.name === only)) {
+    let data: Buffer = readFileSync(`${arg}/${f.file}`)
+    if (f.name === 'fullpage-mobile') {
+      const meta = await sharp(data).metadata()
+      if ((meta.height ?? 0) > MOBILE_MAX) data = await sharp(data).extract({ left: 0, top: 0, width: meta.width ?? 390, height: MOBILE_MAX }).png().toBuffer()
+    }
     try {
       const doc = await payload.create({
         collection: 'media',
@@ -78,7 +88,7 @@ for (const m of manifest) {
     data: {
       screenshots: [...existing, ...added],
       ...(p.cover || !added.length ? {} : { cover: added[0] }),
-      capture: { ...(p.capture ?? {}), requested: false, status, lastRunAt: m.capturedAt, version: added.length ? version : p.capture?.version ?? null, detected: m.detected ?? p.capture?.detected ?? null },
+      capture: only ? (p.capture ?? {}) : { ...(p.capture ?? {}), requested: false, status, lastRunAt: m.capturedAt, version: added.length ? version : p.capture?.version ?? null, detected: m.detected ?? p.capture?.detected ?? null },
     } as never,
     overrideAccess: true,
   })

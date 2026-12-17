@@ -15,7 +15,7 @@ import config from '../src/payload.config'
 
 const apply = process.argv.includes('--apply')
 const site = process.env.NEXT_PUBLIC_SITE_URL ?? ''
-if (apply && /hookeddigitalagency\.com/.test(site) && process.env.PHASE2_PRODUCTION !== 'confirme') throw new Error('Production : PHASE2_PRODUCTION=confirme requis.')
+if (apply && !/staging\.|localhost|127\.0\.0\.1/.test(site) && process.env.PHASE2_PRODUCTION !== 'confirme') throw new Error('Production : PHASE2_PRODUCTION=confirme requis.')
 
 type L = { fr: string; en: string; ar: string }
 const B: { category: string; services: string[]; title: L; description: L }[] = [

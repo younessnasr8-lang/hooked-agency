@@ -78,6 +78,21 @@ async function dismissConsent(page) {
   await page.addStyleTag({ content: '#onetrust-consent-sdk,#CybotCookiebotDialog,.cky-consent-container,.cmplz-cookiebanner,#cookie-notice,.cookie-notice,#moove_gdpr_cookie_info_bar,.cc-window,#axeptio_overlay,.didomi-host,#didomi-host{display:none!important}' }).catch(() => {})
 }
 
+/**
+ * Fenêtres promotionnelles (popups, newsletters) : touche Échap, bouton de fermeture visible, puis masquage des
+ * conteneurs de popup connus (Elementor, Popup Maker, OptinMonster, Klaviyo, Privy, boîtes de dialogue modales).
+ * Aucun formulaire n'est rempli ni envoyé.
+ */
+async function dismissPopups(page) {
+  await page.keyboard.press('Escape').catch(() => {})
+  const close = '.dialog-close-button, .elementor-popup-modal .eicon-close, .pum-close, .popmake-close, .mfp-close, .fancybox-close, .fancybox-button--close, .modal .close, .modal .btn-close, [aria-label="Close"], [aria-label="close"], [aria-label="Fermer"], [aria-label="fermer"], .klaviyo-close-form'
+  for (const b of await page.locator(close).all().catch(() => [])) {
+    if (await b.isVisible().catch(() => false)) { await b.click({ timeout: 1500 }).catch(() => {}); await page.waitForTimeout(400) }
+  }
+  await page.addStyleTag({ content: '.elementor-popup-modal,.dialog-lightbox-widget,.pum-overlay,.popmake,.mfp-wrap,.mfp-bg,.fancybox-container,.om-holder,#privy-container,.modal-backdrop{display:none!important} body{overflow:auto!important}' }).catch(() => {})
+  await page.waitForTimeout(300)
+}
+
 /** Défilement progressif pour déclencher les images en chargement différé et les animations d'apparition. */
 async function warmUp(page) {
   await page.evaluate(async (max) => {
@@ -168,6 +183,7 @@ for (const item of list) {
       await page.waitForLoadState('networkidle', { timeout: 15000 }).catch(() => {})
       await dismissConsent(page)
       await warmUp(page)
+      await dismissPopups(page)
       const q = await inspect(page)
       const why = reasons(q, status)
       if (why.length) { entry.rejected.push({ name, reason: why.join(', ') }); return q }
