@@ -1,5 +1,25 @@
 # Progression — 17 décembre 2026
 
+## 17/12 (soir) — Portfolio en production et premiers projets réels
+
+- Production `e9c4550` → `ea7a26a` (portfolio à 8 catégories) par `/root/prod-l18c.sh` :
+  - vérifié avant migration : `portfolio_projects` vide ;
+  - sauvegardes `avant-portfolio-20261217-1935` (base et médias) lisibles ;
+  - migration `portfolio_categories` appliquée ; signature SEO des 13 pages identique ;
+  - médias 183 → 183, URL inchangées ; leads 1 → 1 ;
+  - `/fr/realisations`, `/en/portfolio`, `/ar/اعمالنا` : 404 et hors sitemap (aucun projet approuvé) ;
+  - verify-release OK ; E2E publics 80/80 desktop et 46/46 mobile.
+- **Portfolio peuplé** : 31 projets réels proposés depuis l'inventaire Drive (6 branding, 7 photo, 13 vidéo,
+  5 reels), créés en staging puis en production par `scripts/portfolio-from-inventory.ts` :
+  - tous « en attente de vérification », travail non confirmé, aucun texte ni résultat inventé ;
+  - 2 projets santé marqués sensibles ; 1 client existant rattaché ; services liés par slug ;
+  - API publique : 0 projet visible ; liste privée : `/srv/hooked-private/portfolio-propositions.json` ;
+  - sauvegarde des tables avant import : `portfolio-avant-import-20261217-1950.dump`.
+- À vérifier : une modification faite hors runtime Next (script, SQL) ne purge pas le cache ISR. Sur le staging,
+  l'ancien rendu 200 du projet de test a été servi une fois avant le 404. Vérifier qu'un refus de publication dans
+  Hooked OS purge la page projet immédiatement.
+- Google Drive : toujours pas partagé au compte de service (contrôle du 17/12 au soir) ; aucune clé.
+
 ## 17/12 — Point d'étape avant nouvelle session (voir RESUME.md)
 
 - Production `e9c4550` ; staging `ea7a26a`, validé (CI 0, Hooked OS 6/6, E2E 86/86 et 49/49).

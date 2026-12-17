@@ -1,6 +1,6 @@
 # RESUME — reprise du projet Hooked Agency dans une nouvelle session
 
-Mis à jour le 17/12/2026. Lire aussi : `CLAUDE.md`, `reports/SUIVI-GLOBAL.md`, `PROGRESS.md`, `CHANGELOG.md`,
+Mis à jour le 17/12/2026 (soir). Lire aussi : `CLAUDE.md`, `reports/SUIVI-GLOBAL.md`, `PROGRESS.md`, `CHANGELOG.md`,
 `reports/PHASE2-FEUILLE-DE-ROUTE.md` (section « Lot 18 »), `docs/GOOGLE-DRIVE.md`.
 Le dépôt est **public** : aucun secret, e-mail, nom de client, nom de personne ni identifiant privé ici.
 Contexte privé (identifiant du dossier Drive, inventaire nominatif) : `C:\Users\Youness NASR\hooked-private\` et
@@ -10,30 +10,28 @@ Contexte privé (identifiant du dossier Drive, inventaire nominatif) : `C:\Users
 
 | | Commit | Remarque |
 |---|---|---|
-| Production | `e9c4550` | Vérifier : `grep ^APP_VERSION /srv/hooked-prod/.env.production` |
-| Staging | `ea7a26a` | Validé le 16/12 : CI 0, Hooked OS 6/6, E2E 86/86 et 49/49 |
+| Production | `ea7a26a` | Vérifier : `grep ^APP_VERSION /srv/hooked-prod/.env.production` |
+| Staging | `ea7a26a` | Identique à la production |
 | develop | voir `git log` | Contient `ea7a26a` + commits de suivi |
 
-**À faire en premier** : mettre `ea7a26a` (portfolio à 8 catégories) en production — staging déjà validé.
-- Migration `20261216_231656_portfolio_categories` : crée les tables des catégories, des résultats et des textes,
-  et **supprime la colonne `type` de `portfolio_projects`**. Sans risque tant que la table est vide : 0 projet en
-  production le 17/12. Le script de production doit vérifier `select count(*) from portfolio_projects` = 0 et
-  s'arrêter sinon.
-- Modèle : `/root/prod-l18b.sh` → FROM=e9c4550, TO=ea7a26a (ou HEAD validé), migration autorisée
-  `portfolio_categories`, nom des sauvegardes `avant-portfolio-`.
-- Le contrôle visuel des pages portfolio (projet temporaire sur le staging) a été **interrompu**. Le projet de test
-  n° 6 a été supprimé du staging le 17/12 (0 projet). Pour refaire le contrôle :
-  - mettre `label` dans les 3 langues pour `results` ;
-  - attendre l'expiration du cache 404 (300 s) avant de capturer.
+**Fait le 17/12 (soir)** :
+- `ea7a26a` en production (`/root/prod-l18c.sh`, sauvegardes `avant-portfolio-20261217-1935`) ;
+- **31 projets réels** créés en staging et en production depuis l'inventaire Drive par
+  `scripts/portfolio-from-inventory.ts` (runner `/root/portfolio-run.sh staging|production`, liste privée
+  `/srv/hooked-private/portfolio-propositions.json`) : tous en attente, aucun public, 2 sensibles (santé).
+- Le contrôle visuel des pages portfolio reste à faire. Il faut un projet approuvé sur le staging : mettre `label`
+  dans les 3 langues pour `results` et attendre l'expiration du cache 404 (300 s).
+- Les scripts et le SQL ne purgent pas le cache ISR (`revalidate.ts`). Vérifier qu'un refus dans Hooked OS purge
+  immédiatement la page projet.
 
 Données de production au 17/12 :
 - 183 médias (tous « autorisés ») ;
 - 1 lead ;
 - 9 études de cas, 17 clients, 0 témoignage ;
-- 0 projet, 0 vidéo, 0 fichier Drive ;
+- 31 projets (tous en attente), 0 vidéo, 0 fichier Drive ;
 - 0 avis Google.
 
-Migrations de production jusqu'à `20261216_222112_media_screenshot_origin`.
+Migrations de production jusqu'à `20261216_231656_portfolio_categories`.
 
 ## 2. Ce qui est fait (lot 18 et précédents récents)
 
@@ -103,9 +101,10 @@ Reste, dans l'ordre :
 
 ## 4. Priorités suivantes
 
-1. Production de `ea7a26a` (voir § 1).
-2. Activation Drive dès que la clé et le partage existent (§ 3). Ensuite, création des **vrais projets** du
-   portfolio à partir de l'inventaire, toujours en attente de vérification.
+1. Direction : valider les 31 projets dans Hooked OS → Preuves → Portfolio. Pour chacun : travail confirmé,
+   client, droits, slug, textes factuels. Les scinder ou les fusionner si besoin (immobilier, médecins, padel).
+2. Activation Drive dès que la clé et le partage existent (§ 3). Ensuite, rattacher les fichiers importés aux
+   projets existants (champ `project` de l'inventaire) au lieu d'en créer de nouveaux.
 3. Pour que le site affiche des preuves, la direction doit :
    - vérifier ou autoriser les 9 études de cas et les 17 références clients existantes (26 éléments en attente) ;
    - confirmer les droits des projets ;

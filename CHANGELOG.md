@@ -1,7 +1,12 @@
 # Changelog
 
-## Non publié — 2026-12-17
-- Portfolio public à 8 catégories (`ea7a26a`, validé en staging, pas encore en production) :
+## 0.39.0 — 17/12/2026 — Portfolio public à 8 catégories en production (`ea7a26a`)
+
+- `scripts/portfolio-from-inventory.ts` : crée des projets proposés à partir d'une liste privée (inventaire Drive),
+  tous « en attente de vérification ». Simulation par défaut, `--apply` pour écrire. Idempotent : un projet déjà créé
+  n'est jamais modifié. Garde-fou de production : `PHASE2_PRODUCTION=confirme` requis. 31 projets créés en staging
+  et en production, aucun public.
+- Portfolio public à 8 catégories (`ea7a26a`) en production le 17/12. Signature SEO identique, E2E 80/80 et 46/46 :
   - un projet par réalisation client, une ou plusieurs catégories ;
   - `/fr/realisations`, `/en/portfolio`, `/ar/اعمالنا` : filtre par catégorie dans la page, catégories vides
     masquées, 404 et hors sitemap tant qu'aucun projet n'est approuvé ;
