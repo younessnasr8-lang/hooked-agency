@@ -1,4 +1,16 @@
-# Progression — 17 décembre 2026
+# Progression — 18 décembre 2026
+
+## 18/12 — Lot 19 en production (`f33af02`)
+
+- Staging `f33af02` validé : CI 0, Hooked OS 6/6, E2E 86/86 et 49/49, verify-release.
+- Production `f33af02` : voir CHANGELOG 0.40.0. 42 projets (31 + 11 sites), tous en attente ; 161 médias importés
+  en attente ; 0 projet public (pages portfolio 404, sitemap 0, API 0).
+- Leads staging vérifiés après la restauration : n° 116 et 117 présents avant et après, aucun manquant.
+- Staging restauré une fois (import sans volume média) : `--no-owner` avait rendu `hooked` propriétaire des tables
+  (erreur 500) ; propriétaire `hooked_app` rétabli. Ne jamais restaurer avec `--no-owner`.
+- Concurrence : rhillane.com analysé (`reports/competitors/rhillane-portfolio-2026-12-17.md`).
+- Reste : approbation des projets dans Hooked OS (par la direction), animations et finitions visuelles, test
+  d'invalidation du cache, matrice de couverture jusqu'au HTML rendu, médias n° 447/448 (fichiers absents).
 
 ## 17/12 (soir) — Portfolio en production et premiers projets réels
 

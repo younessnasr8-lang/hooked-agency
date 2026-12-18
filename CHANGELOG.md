@@ -1,5 +1,27 @@
 # Changelog
 
+## 0.40.0 — 18/12/2026 — Lot 19 en production (`f33af02`) : portfolio premium, 11 sites, planches de marque
+
+- Production `ea7a26a` → `f33af02` par `/root/prod-l19.sh` (update, jamais sync ni prepare) :
+  - sauvegardes `avant-l19-20261218-1214` (base + médias) lisibles ; migrations additives `portfolio_lot19` et
+    `results_label_fr` ;
+  - médias 183 → 183, URL inchangées ; leads 1 → 1 ; signature SEO des 13 pages identique ;
+  - persistance après redémarrage : 181/183 médias autorisés en 200 (n° 447 et 448 : fichiers absents avant le lot,
+    connus) ; verify-release OK ; E2E publics 80/80 et 46/46.
+- Données (`/root/l19-data.sh`, staging puis production), tout « en attente », rien de public :
+  - 11 projets sites web (Zoubid mis en avant, Mohammedia) ; 99 captures (3 formats, pages complètes, pages
+    intérieures), 11 rejets qualité motivés ; 62 planches de marque sur les 5 projets branding existants (aucun
+    doublon) ; 8 blocs d'expertise FR/EN/AR liés à un service existant.
+  - 161/161 fichiers présents et vus par l'application après redémarrage (staging et production).
+- **Correctif stockage** : le service d'outils `content` n'avait pas le volume `media` ; les fichiers importés
+  restaient dans le conteneur jetable. Le script d'import monte désormais `<projet>_media`, remet les nouveaux
+  fichiers à l'utilisateur de l'application et contrôle chaque fichier.
+- Captures : fermeture des popups promotionnelles ; page mobile complète limitée à 3 800 px (limite WebP des
+  tailles recadrées) ; `--only=<format>` ; rattachement par URL du site.
+- Résultats vérifiés : libellé obligatoire en français, indicateur masqué dans une langue sans libellé.
+- Aperçu équipe vérifié en staging (connexion + 2FA, compte de test supprimé) : 18 pages, 0 image cassée, noindex.
+- Cartes projet : capture tablette utilisée quand la capture ordinateur est rejetée ; galerie sans doublon.
+
 ## 0.39.0 — 17/12/2026 — Portfolio public à 8 catégories en production (`ea7a26a`)
 
 - `scripts/portfolio-from-inventory.ts` : crée des projets proposés à partir d'une liste privée (inventaire Drive),

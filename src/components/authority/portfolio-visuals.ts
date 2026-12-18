@@ -55,14 +55,15 @@ export function toShowcase(p: PortfolioProject, locale: Locale, preview = false)
   const ok = (v: unknown) => list(v).filter((m) => visible(m, preview))
   const shots = ok(p.screenshots)
   const by = (d: string) => shots.find((m) => deviceOf(m) === d) ?? null
-  const desktop = by('desktop')
+  // Sans capture ordinateur retenue (rejet qualité), la capture tablette la remplace dans le cadre navigateur.
+  const desktop = by('desktop') ?? by('tablet')
   const fullDesk = by('fullpage')
   const mobile = by('mobile')
   const fullMob = by('fullpage-mobile')
   const coverM = ok(p.cover)[0] ?? null
   const galleryM = ok(p.gallery)
   const presentation = (p as { presentation?: string | null }).presentation ?? 'auto'
-  const kind: Showcase['kind'] = presentation === 'website' || (presentation === 'auto' && (desktop || fullDesk)) ? 'website' : presentation === 'video' ? 'video' : 'visual'
+  const kind: Showcase['kind'] = presentation === 'website' || (presentation === 'auto' && (desktop || fullDesk || by('mobile'))) ? 'website' : presentation === 'video' ? 'video' : 'visual'
   const alt = p.title
   const pages = shots.filter((m) => deviceOf(m) === 'page')
   const gallery = [
@@ -70,7 +71,7 @@ export function toShowcase(p: PortfolioProject, locale: Locale, preview = false)
     ...(kind !== 'website' && coverM ? [shot(coverM, alt, 'full')] : []),
     ...galleryM.map((m) => shot(m, alt, 'full')),
     ...ok(p.evidence).map((m) => shot(m, alt, 'full')),
-  ]
+  ].filter((s, i, a) => a.findIndex((x) => x.full === s.full) === i)
   return {
     id: p.id,
     title: p.title,
