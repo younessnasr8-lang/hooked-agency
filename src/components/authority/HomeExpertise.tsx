@@ -7,13 +7,13 @@ import { getPayloadClient } from '@/lib/payload'
 import { mediaPath, pagePath } from '@/lib/urls'
 import { HOME_SHOWCASE_CATEGORIES } from '@/globals/HomeExpertise'
 import { ShowcaseSlider, type Slide, type SlideImage } from './ShowcaseSlider'
-import { CATEGORY_LABELS, SHOWCASE, portfolioPath } from './portfolio-i18n'
+import { SHOWCASE, portfolioPath } from './portfolio-i18n'
 import { visible } from './portfolio-visuals'
 
 const T = {
-  fr: { service: 'Découvrir le service', slide: 'sur', enlarge: 'Agrandir', empty: 'Aperçu équipe : aucune preuve approuvée, section masquée en production.' },
-  en: { service: 'Explore the service', slide: 'of', enlarge: 'Enlarge', empty: 'Team preview: no approved proof yet, section hidden in production.' },
-  ar: { service: 'اكتشف الخدمة', slide: 'من', enlarge: 'تكبير', empty: 'معاينة الفريق: لا توجد أدلة معتمدة، القسم مخفي في الموقع.' },
+  fr: { eyebrow: 'Réalisations', prev: 'Projets précédents', next: 'Projets suivants', service: 'Découvrir le service', slide: 'sur', enlarge: 'Agrandir', empty: 'Aperçu équipe : aucune preuve approuvée, section masquée en production.' },
+  en: { eyebrow: 'Our work', prev: 'Previous projects', next: 'Next projects', service: 'Explore the service', slide: 'of', enlarge: 'Enlarge', empty: 'Team preview: no approved proof yet, section hidden in production.' },
+  ar: { eyebrow: 'أعمالنا', prev: 'المشاريع السابقة', next: 'المشاريع التالية', service: 'اكتشف الخدمة', slide: 'من', enlarge: 'تكبير', empty: 'معاينة الفريق: لا توجد أدلة معتمدة، القسم مخفي في الموقع.' },
 } as const
 
 type Block = { id?: string; category: string; enabled?: boolean | null; title: string; description?: string | null; service?: Service | number | null; projects?: (PortfolioProject | number)[] | null; visuals?: (Media | number)[] | null; ctaLabel?: string | null }
@@ -56,7 +56,7 @@ function projectSlide(p: PortfolioProject, locale: Locale, preview: boolean): Sl
   return {
     key: `p${p.id}`,
     title: p.title,
-    tags: ((p.categories ?? []) as string[]).map((c) => CATEGORY_LABELS[locale][c]).filter(Boolean).slice(0, 2),
+    tags: [],
     href: p.slug ? portfolioPath(locale, p.slug) : null,
     image: cardImage(main, p.title),
     mobile: desk && mob ? { src: mediaPath(mob.url!), w: mob.width, h: mob.height, alt: `${p.title} — mobile` } : null,
@@ -93,7 +93,7 @@ export async function HomeExpertiseSection({ locale }: { locale: Locale }) {
     // Preuves ajoutées directement au carrousel (captures publicitaires, Search Console, Ahrefs, visibilité IA)
     for (const m of list(b.visuals).filter((x) => visible(x, preview))) {
       const alt = (typeof m.alt === 'string' && m.alt) || b.title
-      slides.push({ key: `m${m.id}`, title: (m as { caption?: string | null }).caption || alt, tags: [CATEGORY_LABELS[locale][b.category]], href: null, image: cardImage(m, alt), gallery: [full(m, alt)] })
+      slides.push({ key: `m${m.id}`, title: (m as { caption?: string | null }).caption || alt, tags: [], href: null, image: cardImage(m, alt), gallery: [full(m, alt)] })
     }
     for (const p of projects) {
       if (slides.length >= MAX) break
@@ -116,12 +116,12 @@ export async function HomeExpertiseSection({ locale }: { locale: Locale }) {
             <ShowcaseSlider
               key={b.category}
               id={`vitrine-${b.category}`}
-              eyebrow={CATEGORY_LABELS[locale][b.category]}
+              eyebrow={t.eyebrow}
               title={b.title}
               description={b.description}
               cta={cta}
               slides={slides}
-              labels={{ prev: L.prev, next: L.next, close: L.close, enlarge: t.enlarge, details: L.details, slide: t.slide }}
+              labels={{ prev: t.prev, next: t.next, imgPrev: L.prev, imgNext: L.next, close: L.close, enlarge: t.enlarge, details: L.details, slide: t.slide }}
             />
           ) : (
             <section key={b.category} className="py-8" data-home-showcase={`vitrine-${b.category}`}>

@@ -14,7 +14,7 @@ export type Slide = {
   /** Images agrandies au clic (plein écran) */
   gallery: LightboxImage[]
 }
-export type SliderLabels = { prev: string; next: string; close: string; enlarge: string; details: string; slide: string }
+export type SliderLabels = { prev: string; next: string; imgPrev: string; imgNext: string; close: string; enlarge: string; details: string; slide: string }
 
 const SIZES = '(min-width: 1024px) 31vw, (min-width: 640px) 46vw, 92vw'
 
@@ -44,9 +44,8 @@ export function ShowcaseSlider({ id, eyebrow, title, description, cta, slides, l
   const [pos, setPos] = useState({ index: 0, perView: 1, atStart: true, atEnd: slides.length <= 1 })
   const [open, setOpen] = useState<number | null>(null)
 
-  // Galerie plein écran commune au carrousel : chaque carte ouvre sur sa première image.
-  const all: LightboxImage[] = slides.flatMap((s) => s.gallery)
-  const startOf = slides.map((_, i) => slides.slice(0, i).reduce((n, s) => n + s.gallery.length, 0))
+  // Plein écran limité aux images du projet cliqué.
+  const opened = open === null ? null : slides[open] ?? null
 
   const measure = useCallback(() => {
     const el = track.current
@@ -113,7 +112,7 @@ export function ShowcaseSlider({ id, eyebrow, title, description, cta, slides, l
       >
         {slides.map((s, i) => (
           <article key={s.key} role="group" aria-roledescription="slide" aria-label={`${i + 1} ${labels.slide} ${slides.length} : ${s.title}`} className="group w-[88%] shrink-0 snap-start sm:w-[calc(50%-10px)] lg:w-[calc((100%-40px)/3)]">
-            <button type="button" onClick={() => setOpen(startOf[i])} className="relative block aspect-[16/10] w-full overflow-hidden rounded-xl bg-ice text-start ring-1 ring-midnight/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet" aria-label={`${labels.enlarge} : ${s.title}`}>
+            <button type="button" onClick={() => setOpen(i)} className="relative block aspect-[16/10] w-full overflow-hidden rounded-xl bg-ice text-start ring-1 ring-midnight/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet" aria-label={`${labels.enlarge} : ${s.title}`}>
               <Picture img={s.image} className="h-full w-full object-cover object-top transition-transform duration-500 ease-out motion-safe:group-hover:scale-[1.03]" />
               {s.mobile ? (
                 <span className="absolute bottom-2.5 end-2.5 w-[21%] overflow-hidden rounded-[10px] border-[3px] border-midnight bg-midnight shadow-lg">
@@ -129,6 +128,7 @@ export function ShowcaseSlider({ id, eyebrow, title, description, cta, slides, l
               <h3 className="mt-0.5 text-[15px] font-semibold leading-snug text-midnight">
                 {s.href ? <a href={s.href} className="hover:text-violet">{s.title}</a> : s.title}
               </h3>
+              {s.href ? <a href={s.href} tabIndex={-1} className="mt-1 inline-block text-[13px] font-semibold text-violet hover:underline">{labels.details} <span className="flip-rtl inline-block" aria-hidden>→</span></a> : null}
             </div>
           </article>
         ))}
@@ -149,7 +149,7 @@ export function ShowcaseSlider({ id, eyebrow, title, description, cta, slides, l
         </div>
       ) : null}
 
-      {all.length ? <Lightbox images={all} index={open} onClose={() => setOpen(null)} labels={labels} /> : null}
+      {opened?.gallery.length ? <Lightbox images={opened.gallery} index={0} onClose={() => setOpen(null)} labels={{ close: labels.close, prev: labels.imgPrev, next: labels.imgNext }} /> : null}
     </section>
   )
 }
