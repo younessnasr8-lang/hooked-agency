@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.41.0 — 18/12/2026 — Accueil : quatre carrousels de réalisations (`94d8d81` en production)
+
+- Accueil : quatre carrousels indépendants dans l'ordre Google Ads & Meta Ads, SEO & GEO, sites web & e-commerce,
+  branding (scroll-snap natif, glisser au doigt, flèches, points, 3/2/1 cartes, RTL, mouvement réduit, cartes 16:10,
+  aperçu mobile superposé, plein écran limité au projet, lien « Le projet », bouton vers la page de service,
+  AVIF/WebP en srcset). Section « Nos réalisations » en grand et galeries statiques retirées de l'accueil.
+- Hooked OS → Accueil — carrousels de réalisations : 4 expertises autorisées, une fois chacune ; titre, description,
+  ordre, visibilité, service, projets, preuves. Carrousel sans contenu approuvé masqué (publicité et SEO & GEO :
+  aucune preuve autorisée à ce jour). Un projet n'apparaît qu'une fois sur l'accueil. Aucun changement de schéma.
+- Portfolio : grille bornée en mobile (débordement de 2 px à 390 px corrigé) ; capture qui remplit le cadre.
+- Production `f33af02` → `94d8d81` (`/root/prod-l19b.sh`) : sauvegardes `avant-l19b-20261218-1723` (base + médias)
+  restaurées à l'essai dans une base jetable, comptages identiques ; médias 344 → 344, 2 372 fichiers après
+  redémarrage ; signature SEO identique (13 pages) ; E2E 79/79 et 45/45 ; leads 1 → 1.
+  Carrousels FR/EN/AR posés par `scripts/home-showcase-set.ts` (sauvegarde `avant-carrousels-20261218-1743`).
+- Mawa Electric approuvé dans Hooked OS (15:03) : 15 projets publics.
+
 ## 0.40.0 — 18/12/2026 — Lot 19 en production (`f33af02`) : portfolio premium, 11 sites, planches de marque
 
 - Production `ea7a26a` → `f33af02` par `/root/prod-l19.sh` (update, jamais sync ni prepare) :

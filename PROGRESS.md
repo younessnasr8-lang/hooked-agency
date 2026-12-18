@@ -2,6 +2,10 @@
 
 ## 18/12 — Lot 19 en production (`f33af02`)
 
+- **Accueil, 4 carrousels (`94d8d81` en production, 18/12 soir)** : publicité, SEO & GEO, sites web, branding ;
+  seuls sites web et branding visibles (aucune preuve publicitaire ou SEO autorisée). Réglage : Hooked OS → Accueil —
+  carrousels de réalisations. Sauvegarde restaurée à l'essai : comptages identiques. 15 projets publics (Mawa approuvé).
+  À faire : ouvrir la version mobile en premier dans le plein écran sur téléphone (page complète ordinateur lourde).
 - **Publication (18/12, instruction écrite de la direction)** par `scripts/portfolio-publish.ts` (staging puis
   production, sauvegarde `avant-publication-20261218-1458`) : 14 projets publics (10 sites web, 4 identités), 147 médias
   autorisés à l'unité. Premier accès anonyme après publication : 200 (invalidation du cache vérifiée), sitemap
