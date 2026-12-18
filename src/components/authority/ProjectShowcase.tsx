@@ -47,7 +47,7 @@ function ScrollShot({ still, full, ratio, title }: { still: Shot | null; full: S
         loading="lazy"
         decoding="async"
         onLoad={() => armed && offset === 0 && box.current?.matches(':hover') && start()}
-        className="block h-auto w-full will-change-transform motion-reduce:!transform-none motion-reduce:!transition-none"
+        className="block h-auto min-h-full w-full object-cover object-top will-change-transform motion-reduce:!transform-none motion-reduce:!transition-none"
         style={{ transform: `translateY(-${offset}px)`, transition: `transform ${offset ? duration : 0.8}s ${offset ? 'linear' : 'ease-out'}` }}
       />
     </div>

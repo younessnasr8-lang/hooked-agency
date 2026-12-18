@@ -1,88 +1,136 @@
 import { draftMode } from 'next/headers'
 import type { Where } from 'payload'
 import type { Locale } from '@/i18n/config'
-import type { CaseStudy, Media, PortfolioProject, Service } from '@/payload-types'
+import type { Media, PortfolioProject, Service } from '@/payload-types'
 import { PUBLIC_APPROVED } from '@/fields/publication'
 import { getPayloadClient } from '@/lib/payload'
-import { systemPages } from '@/i18n/config'
-import { pagePath } from '@/lib/urls'
-import { ProjectShowcase } from './ProjectShowcase'
-import { ProjectGallery } from './ProjectGallery'
+import { mediaPath, pagePath } from '@/lib/urls'
+import { HOME_SHOWCASE_CATEGORIES } from '@/globals/HomeExpertise'
+import { ShowcaseSlider, type Slide, type SlideImage } from './ShowcaseSlider'
 import { CATEGORY_LABELS, SHOWCASE, portfolioPath } from './portfolio-i18n'
-import { shot, toShowcase, visible } from './portfolio-visuals'
+import { visible } from './portfolio-visuals'
 
 const T = {
-  fr: { eyebrow: 'Expertises', title: 'Nos expertises, illustrées par de vrais projets', service: 'Découvrir le service', work: 'Voir les réalisations', cs: 'Lire l’étude de cas' },
-  en: { eyebrow: 'Expertise', title: 'Our expertise, shown through real projects', service: 'Explore the service', work: 'See the work', cs: 'Read the case study' },
-  ar: { eyebrow: 'خبراتنا', title: 'خبراتنا من خلال مشاريع حقيقية', service: 'اكتشف الخدمة', work: 'عرض الأعمال', cs: 'قراءة دراسة الحالة' },
+  fr: { service: 'Découvrir le service', slide: 'sur', enlarge: 'Agrandir', empty: 'Aperçu équipe : aucune preuve approuvée, section masquée en production.' },
+  en: { service: 'Explore the service', slide: 'of', enlarge: 'Enlarge', empty: 'Team preview: no approved proof yet, section hidden in production.' },
+  ar: { service: 'اكتشف الخدمة', slide: 'من', enlarge: 'تكبير', empty: 'معاينة الفريق: لا توجد أدلة معتمدة، القسم مخفي في الموقع.' },
 } as const
 
-type Block = { id?: string; category: string; enabled?: boolean | null; title: string; description?: string | null; service?: Service | number | null; projects?: (PortfolioProject | number)[] | null; visuals?: (Media | number)[] | null; caseStudy?: CaseStudy | number | null; ctaLabel?: string | null }
+type Block = { id?: string; category: string; enabled?: boolean | null; title: string; description?: string | null; service?: Service | number | null; projects?: (PortfolioProject | number)[] | null; visuals?: (Media | number)[] | null; ctaLabel?: string | null }
 const obj = <T,>(x: unknown): T | null => (x && typeof x === 'object' ? (x as T) : null)
+const list = (v: unknown) => (Array.isArray(v) ? v : v ? [v] : []).map((m) => obj<Media>(m)).filter((m): m is Media => Boolean(m?.url))
+const MAX = 9
+
+type Sized = { url?: string | null; width?: number | null } | null | undefined
+/** Image de carte : WebP 640 et 1600, AVIF 640 et 1600 si disponibles (srcset), sinon l'original. */
+function cardImage(m: Media, alt: string): SlideImage {
+  const s = (m.sizes ?? {}) as Record<string, Sized>
+  const set = (a: Sized, b: Sized) => [a, b].filter((x): x is { url: string; width: number } => Boolean(x?.url && x.width)).map((x) => `${mediaPath(x.url)} ${x.width}w`).join(', ') || undefined
+  return {
+    src: mediaPath(s.card?.url ?? m.url!),
+    srcSet: set(s.card, s.hero),
+    avifSet: set(s.cardAvif, s.heroAvif),
+    w: s.card?.url ? 640 : m.width,
+    h: s.card?.url ? 400 : m.height,
+    alt: (typeof m.alt === 'string' && m.alt) || alt,
+  }
+}
+const full = (m: Media, alt: string) => ({ src: mediaPath(m.url!), alt: (typeof m.alt === 'string' && m.alt) || alt, w: m.width, h: m.height })
+const device = (m: Media) => (m.source as { device?: string } | undefined)?.device ?? (/-(desktop|tablet|mobile|fullpage-mobile|fullpage)[-.]/.exec(m.filename ?? '')?.[1] ?? null)
+
+/** Projet → une carte : capture ordinateur + aperçu mobile (site web), sinon couverture ; plein écran = toutes les images. */
+function projectSlide(p: PortfolioProject, locale: Locale, preview: boolean): Slide | null {
+  const ok = (v: unknown) => list(v).filter((m) => visible(m, preview))
+  const shots = ok(p.screenshots)
+  const by = (d: string) => shots.find((m) => device(m) === d) ?? null
+  const desk = by('desktop') ?? by('tablet')
+  const mob = by('mobile')
+  const cover = ok(p.cover)[0] ?? null
+  const gallery = ok(p.gallery)
+  const main = desk ?? cover ?? gallery[0] ?? null
+  if (!main) return null
+  const pages = shots.filter((m) => device(m) === 'page')
+  const big = [by('fullpage') ?? desk, by('fullpage-mobile') ?? mob, ...pages, ...(desk ? [] : cover ? [cover] : []), ...gallery, ...ok(p.evidence)]
+    .filter((m): m is Media => Boolean(m))
+    .filter((m, i, a) => a.findIndex((x) => x.id === m.id) === i)
+  return {
+    key: `p${p.id}`,
+    title: p.title,
+    tags: ((p.categories ?? []) as string[]).map((c) => CATEGORY_LABELS[locale][c]).filter(Boolean).slice(0, 2),
+    href: p.slug ? portfolioPath(locale, p.slug) : null,
+    image: cardImage(main, p.title),
+    mobile: desk && mob ? { src: mediaPath(mob.url!), w: mob.width, h: mob.height, alt: `${p.title} — mobile` } : null,
+    gallery: big.map((m) => full(m, p.title)),
+  }
+}
 
 /**
- * Accueil : blocs d'expertise (réglés dans Hooked OS → Accueil — expertises illustrées), en mise en page éditoriale
- * alternée. Un bloc sans visuel approuvé n'est pas rendu ; sans aucun bloc rendu, la section entière disparaît.
+ * Accueil : quatre carrousels indépendants (publicité, SEO & GEO, sites web, branding), réglés dans Hooked OS
+ * (Accueil — carrousels de réalisations). Une carte = un projet approuvé ou une preuve autorisée ; un projet n'apparaît
+ * qu'une fois sur l'accueil. Un carrousel sans contenu approuvé n'est pas affiché (aucune preuve inventée).
  */
 export async function HomeExpertiseSection({ locale }: { locale: Locale }) {
   const preview = (await draftMode()).isEnabled
   const payload = await getPayloadClient()
-  const g = (await payload.findGlobal({ slug: 'home-expertise' as never, locale, depth: 2, overrideAccess: true }).catch(() => null)) as { enabled?: boolean; eyebrow?: string; title?: string; blocks?: Block[] } | null
+  const g = (await payload.findGlobal({ slug: 'home-expertise' as never, locale, depth: 2, overrideAccess: true }).catch(() => null)) as { enabled?: boolean; blocks?: Block[] } | null
   if (!g?.enabled || !g.blocks?.length) return null
   const t = T[locale]
-  const approved = (p: PortfolioProject) => preview ? p.publication !== 'refused' : p.publication === 'authorized' && p.ownershipConfirmed && (!p.sensitive || p.consentConfirmed)
-  const rows = []
-  for (const b of g.blocks.filter((x) => x.enabled !== false)) {
+  const L = SHOWCASE[locale]
+  const approved = (p: PortfolioProject) => (preview ? p.publication !== 'refused' : p.publication === 'authorized' && p.ownershipConfirmed && (!p.sensitive || p.consentConfirmed))
+  const used = new Set<number>()
+  const seenCat = new Set<string>()
+  const sections = []
+  for (const b of g.blocks) {
+    if (b.enabled === false || !HOME_SHOWCASE_CATEGORIES.includes(b.category as never) || seenCat.has(b.category)) continue
+    seenCat.add(b.category)
     let projects = (b.projects ?? []).map((p) => obj<PortfolioProject>(p)).filter((p): p is PortfolioProject => Boolean(p && approved(p)))
     if (!projects.length) {
       const where: Where = { and: [preview ? { publication: { not_equals: 'refused' } } : PUBLIC_APPROVED, { categories: { contains: b.category } }, { 'placement.exclude': { not_equals: true } }] }
-      const r = await payload.find({ collection: 'portfolio-projects', locale, depth: 1, limit: 3, sort: ['-featured', 'order'] as never, where, overrideAccess: true }).catch(() => ({ docs: [] }))
+      const r = await payload.find({ collection: 'portfolio-projects', locale, depth: 1, limit: MAX * 2, sort: ['-featured', 'order', '-updatedAt'] as never, where, overrideAccess: true }).catch(() => ({ docs: [] }))
       projects = r.docs as PortfolioProject[]
     }
-    const shows = projects.slice(0, 3).map((p) => toShowcase(p, locale, preview)).filter((s) => s.cover || s.desktop || s.desktopFull)
-    const visuals = (b.visuals ?? []).map((m) => obj<Media>(m)).filter((m): m is Media => Boolean(m?.url && visible(m, preview))).map((m) => shot(m, b.title, 'full'))
-    if (!shows.length && !visuals.length) continue
-    const svc = obj<Service>(b.service)
-    const cs = obj<CaseStudy & { _status?: string }>(b.caseStudy)
-    rows.push({ b, shows, visuals, svc: svc?.slug && svc._status !== 'draft' ? svc : null, cs: cs?.slug && cs._status === 'published' && cs.verified ? cs : null })
+    const slides: Slide[] = []
+    // Preuves ajoutées directement au carrousel (captures publicitaires, Search Console, Ahrefs, visibilité IA)
+    for (const m of list(b.visuals).filter((x) => visible(x, preview))) {
+      const alt = (typeof m.alt === 'string' && m.alt) || b.title
+      slides.push({ key: `m${m.id}`, title: (m as { caption?: string | null }).caption || alt, tags: [CATEGORY_LABELS[locale][b.category]], href: null, image: cardImage(m, alt), gallery: [full(m, alt)] })
+    }
+    for (const p of projects) {
+      if (slides.length >= MAX) break
+      if (used.has(p.id)) continue
+      const s = projectSlide(p, locale, preview)
+      if (!s) continue
+      used.add(p.id)
+      slides.push(s)
+    }
+    if (!slides.length && !preview) continue
+    const svc = obj<Service & { _status?: string }>(b.service)
+    sections.push({ b, slides: slides.slice(0, MAX), cta: svc?.slug && svc._status !== 'draft' ? { href: pagePath(locale, svc.slug), label: b.ctaLabel || t.service } : null })
   }
-  if (!rows.length) return null
+  if (!sections.length) return null
   return (
-    <section className="container-x py-20" data-home-expertise>
-      <p className="text-sm font-semibold uppercase tracking-wide text-violet rtl:tracking-normal">{g.eyebrow || t.eyebrow}</p>
-      <h2 className="mt-2 max-w-3xl text-3xl font-bold text-midnight md:text-5xl">{g.title || t.title}</h2>
-      <div className="mt-16 space-y-24">
-        {rows.map(({ b, shows, visuals, svc, cs }, i) => (
-          <article key={b.id ?? i} className="grid items-center gap-10 lg:grid-cols-12" data-expertise={b.category}>
-            <div className={`lg:col-span-4 ${i % 2 ? 'lg:order-2' : ''}`}>
-              <p className="text-xs font-semibold uppercase tracking-[.18em] text-violet rtl:tracking-normal">{String(i + 1).padStart(2, '0')} · {CATEGORY_LABELS[locale][b.category]}</p>
-              <h3 className="mt-3 text-2xl font-bold text-midnight md:text-3xl">{b.title}</h3>
-              {b.description ? <p className="mt-4 leading-relaxed text-ink/80">{b.description}</p> : null}
-              <div className="mt-6 flex flex-wrap gap-3">
-                {svc ? <a href={pagePath(locale, svc.slug!)} className="rounded-full bg-midnight px-5 py-2.5 text-sm font-semibold text-white hover:bg-hooked">{b.ctaLabel || t.service}</a> : null}
-                {shows.length ? <a href={portfolioPath(locale)} className="rounded-full border border-midnight px-5 py-2.5 text-sm font-semibold text-midnight hover:bg-midnight hover:text-white">{t.work}</a> : null}
-              </div>
-              {cs ? <a href={`/${locale}/${systemPages.caseStudies[locale]}/${cs.slug}`} className="mt-4 inline-block text-sm font-medium text-hooked hover:underline">{t.cs} →</a> : null}
-            </div>
-            <div className={`min-w-0 lg:col-span-8 ${i % 2 ? 'lg:order-1' : ''}`}>
-              {shows[0] ? <ProjectShowcase data={shows[0]} labels={SHOWCASE[locale]} large /> : null}
-              {shows.length > 1 ? (
-                <ul className="mt-8 grid gap-6 sm:grid-cols-2">
-                  {shows.slice(1).map((s) => (
-                    <li key={s.id}>
-                      <a href={s.href ?? portfolioPath(locale)} className="group block">
-                        <img src={(s.cover ?? s.desktop)!.src} alt={(s.cover ?? s.desktop)!.alt} loading="lazy" decoding="async" className="aspect-[16/10] w-full rounded-xl object-cover object-top ring-1 ring-midnight/10 transition group-hover:ring-violet" />
-                        <span className="mt-2 block text-sm font-semibold text-midnight group-hover:text-violet">{s.title}</span>
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              ) : null}
-              {visuals.length ? <div className="mt-8"><ProjectGallery shots={visuals} layout="pages" labels={SHOWCASE[locale]} /></div> : null}
-            </div>
-          </article>
-        ))}
+    <div className="container-x py-6 md:py-10" data-home-expertise>
+      <div className="divide-y divide-line">
+        {sections.map(({ b, slides, cta }) =>
+          slides.length ? (
+            <ShowcaseSlider
+              key={b.category}
+              id={`vitrine-${b.category}`}
+              eyebrow={CATEGORY_LABELS[locale][b.category]}
+              title={b.title}
+              description={b.description}
+              cta={cta}
+              slides={slides}
+              labels={{ prev: L.prev, next: L.next, close: L.close, enlarge: t.enlarge, details: L.details, slide: t.slide }}
+            />
+          ) : (
+            <section key={b.category} className="py-8" data-home-showcase={`vitrine-${b.category}`}>
+              <h2 className="text-xl font-bold text-midnight md:text-2xl">{b.title}</h2>
+              <p className="mt-3 rounded-xl border border-dashed border-amber-400 bg-amber-50 px-4 py-6 text-sm text-ink/80">{t.empty}</p>
+            </section>
+          ),
+        )}
       </div>
-    </section>
+    </div>
   )
 }

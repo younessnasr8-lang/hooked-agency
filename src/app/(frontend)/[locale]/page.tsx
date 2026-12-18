@@ -42,7 +42,6 @@ import {
 import { ServiceCards } from '@/components/sections/Sections'
 import { Button, SectionHeading } from '@/components/ui/Button'
 import { JsonLd } from '@/components/JsonLd'
-import { AuthoritySection } from '@/components/authority/AuthoritySection'
 import { HomeExpertiseSection } from '@/components/authority/HomeExpertise'
 
 export const revalidate = 300
@@ -210,7 +209,6 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         insightsName={t.blog.name}
         visible={await resourceVisibility(locale)}
       />
-      <AuthoritySection locale={locale} ctx={{ home: true }} id="realisations" />
       <GoogleReviews locale={locale} settings={settings} />
       <FAQ locale={locale} faqs={h.faqs} />
       <CTABand locale={locale} />
