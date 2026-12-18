@@ -20,9 +20,9 @@ export function PortfolioGrid({ cards, categories, labels, allLabel, showcase }:
           ))}
         </div>
       ) : null}
-      <ul className="mt-10 grid gap-x-10 gap-y-16 lg:grid-cols-2" data-portfolio-grid>
+      <ul className="mt-10 grid grid-cols-1 gap-x-10 gap-y-16 lg:grid-cols-2" data-portfolio-grid>
         {shown.map((c) => (
-          <li key={c.id}>
+          <li key={c.id} className="min-w-0">
             <ProjectShowcase data={c} labels={showcase} headingLevel="h2" />
           </li>
         ))}

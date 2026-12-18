@@ -37,9 +37,9 @@ export async function AuthoritySection({ locale, ctx, id }: { locale: Locale; ct
     <section id={id} className="container-x py-16" data-authority-section>
       <h2 className="text-2xl font-bold text-midnight md:text-3xl">{ctx.home ? t.home : t.title}</h2>
       {projects.length ? (
-        <ul className="mt-10 grid gap-x-10 gap-y-14 lg:grid-cols-2">
+        <ul className="mt-10 grid grid-cols-1 gap-x-10 gap-y-14 lg:grid-cols-2">
           {projects.map((p: PortfolioProject) => (
-            <li key={p.id}>
+            <li key={p.id} className="min-w-0">
               <ProjectShowcase data={toShowcase(p, locale, preview)} labels={SHOWCASE[locale]} />
               {caseLink(p.caseStudy) ? (
                 <a href={casePath(locale, caseLink(p.caseStudy)!)} className="mt-2 inline-flex text-sm font-medium text-hooked hover:underline">
@@ -58,13 +58,13 @@ export async function AuthoritySection({ locale, ctx, id }: { locale: Locale; ct
       {videos.length ? (
         <>
           <h3 className="mt-12 text-xl font-semibold text-midnight">{t.videos}</h3>
-          <ul className="mt-6 grid gap-6 md:grid-cols-2">
+          <ul className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2">
             {videos.map((v: Video) => {
               const ref = parseYouTube(v.url)
               if (!ref) return null
               const thumb = media(v.thumbnail)
               return (
-                <li key={v.id}>
+                <li key={v.id} className="min-w-0">
                   <YouTubeFacade embed={embedUrl(ref)} title={v.title} thumb={thumb ? mediaPath(thumb.sizes?.card?.url || thumb.url!) : null} playLabel={t.play} vertical={ref.kind === 'short'} />
                   <p className="mt-3 font-medium text-midnight">{v.title}</p>
                   {v.description ? <p className="mt-1 text-sm text-ink/80">{v.description}</p> : null}
