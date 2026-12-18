@@ -20,7 +20,7 @@ const PUBLISHED = [
 const DRAFTS = [
   '/fr/equipe',
   '/fr/references',
-  '/fr/realisations',
+  // '/fr/realisations' : publiée le 18/12/2026 (14 projets autorisés par décision écrite de la direction)
   // '/fr/etudes-de-cas' : publiée depuis la vérification de l'étude de cas Galaxy Voyage (v0.19)
   '/fr/grille-tarifaire',
 ]
