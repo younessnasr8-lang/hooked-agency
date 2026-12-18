@@ -501,7 +501,7 @@ export function CTABand({ locale }: { locale: Locale }) {
               href={systemPath(locale, 'quote')}
               className="text-sm text-white/85 underline underline-offset-4 hover:text-white"
             >
-              {t.cta.secondary} →
+              {t.cta.secondary} <span className="flip-rtl inline-block" aria-hidden>→</span>
             </Link>
           </div>
         </div>

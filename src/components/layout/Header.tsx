@@ -345,7 +345,7 @@ export function Header({
                             href={systemPath(locale, 'services')}
                             className="text-sm font-semibold text-hooked hover:underline"
                           >
-                            {t.nav.allServices} →
+                            {t.nav.allServices} <span className="flip-rtl inline-block" aria-hidden>→</span>
                           </Link>
                           <Button href={ctaHref} size="sm">
                             {ctaLabel}
@@ -380,7 +380,7 @@ export function Header({
                             href={systemPath(locale, 'cities')}
                             className="block rounded-lg px-3 py-2 text-sm font-semibold text-hooked hover:bg-lavande"
                           >
-                            {t.nav.allCities} →
+                            {t.nav.allCities} <span className="flip-rtl inline-block" aria-hidden>→</span>
                           </Link>
                         </li>
                       )}

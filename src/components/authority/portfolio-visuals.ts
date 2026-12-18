@@ -9,6 +9,10 @@ export type Showcase = {
   id: number
   title: string
   href: string | null
+  /** Langue de la page liée quand elle diffère de la page courante (projet pas encore traduit) */
+  hrefLang: Locale | null
+  /** Mention affichée à côté du lien, ex. « in French » */
+  hrefNote: string | null
   client: string | null
   labels: string[]
   site: string | null
@@ -75,7 +79,7 @@ export function toShowcase(p: PortfolioProject, locale: Locale, preview = false)
   return {
     id: p.id,
     title: p.title,
-    href: p.slug ? portfolioPath(locale, p.slug) : null,
+    ...linkWithNote(p, locale),
     client: clientName(p),
     labels: ((p.categories ?? []) as string[]).map((c) => CATEGORY_LABELS[locale][c]).filter(Boolean),
     site: p.websiteUrl && /^https:\/\//.test(p.websiteUrl) ? p.websiteUrl : null,
@@ -90,4 +94,27 @@ export function toShowcase(p: PortfolioProject, locale: Locale, preview = false)
     gallery,
     preview,
   }
+}
+
+/**
+ * Lien d'un projet : sa page dans la langue courante si elle existe, sinon sa page française (langue indiquée).
+ * `_link` est posé par withProjectLinks (lib/authority) ; sans lui, seul le français est sûr.
+ */
+export function projectHref(p: { slug?: string | null }, locale: Locale): { href: string | null; hrefLang: Locale | null } {
+  const l = (p as { _link?: { locale: Locale; slug: string } | null })._link
+  if (l) return { href: portfolioPath(l.locale, l.slug), hrefLang: l.locale === locale ? null : l.locale }
+  if (l === null) return { href: null, hrefLang: null }
+  return locale === 'fr' && p.slug ? { href: portfolioPath(locale, p.slug), hrefLang: null } : { href: null, hrefLang: null }
+}
+
+/** Mention de langue à côté d'un lien vers une page dans une autre langue. */
+export const IN_LANGUAGE: Record<Locale, Partial<Record<Locale, string>>> = {
+  fr: { en: 'en anglais', ar: 'en arabe' },
+  en: { fr: 'in French', ar: 'in Arabic' },
+  ar: { fr: 'بالفرنسية', en: 'بالإنجليزية' },
+}
+
+export function linkWithNote(p: { slug?: string | null }, locale: Locale) {
+  const l = projectHref(p, locale)
+  return { ...l, hrefNote: l.hrefLang ? IN_LANGUAGE[locale][l.hrefLang] ?? null : null }
 }

@@ -65,6 +65,10 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   output: 'standalone',
+  // Pages ISR (revalidate = 300 s) : une copie périmée peut être resservie au plus 1 jour (stale-while-revalidate ≈ 1 j)
+  // au lieu d'un an par défaut ; un cache partagé (CDN, proxy) ne montre donc jamais une page vieille de plus d'un jour.
+  // L'invalidation à la publication (revalidatePath) reste immédiate.
+  expireTime: 86400,
   // Chargés tels quels à l'exécution (non embarqués) : dépendances optionnelles non résolues (client S3 d'unzipper).
   serverExternalPackages: ['exceljs'],
   poweredByHeader: false,

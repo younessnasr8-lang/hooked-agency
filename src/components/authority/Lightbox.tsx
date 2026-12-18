@@ -1,7 +1,17 @@
 'use client'
 import { useCallback, useEffect, useRef, useState } from 'react'
 
-export type LightboxImage = { src: string; alt: string; w?: number | null; h?: number | null; caption?: string | null }
+export type LightboxImage = { src: string; alt: string; w?: number | null; h?: number | null; caption?: string | null; device?: string | null }
+
+const DESKTOP = new Set(['fullpage', 'desktop', 'tablet'])
+/** Sur téléphone, une capture ordinateur ouvre sur la version mobile du même projet (plus légère et lisible). */
+function startIndex(images: LightboxImage[], index: number): number {
+  if (typeof window === 'undefined' || !window.matchMedia('(max-width: 639px)').matches) return index
+  if (!DESKTOP.has(images[index]?.device ?? '')) return index
+  const m = images.findIndex((x) => x.device === 'fullpage-mobile')
+  const s = m >= 0 ? m : images.findIndex((x) => x.device === 'mobile')
+  return s >= 0 ? s : index
+}
 
 /**
  * Plein écran accessible : <dialog> natif (piège du focus, Échap), flèches gauche / droite, bouton fermer.
@@ -10,6 +20,7 @@ export type LightboxImage = { src: string; alt: string; w?: number | null; h?: n
 export function Lightbox({ images, index, onClose, labels }: { images: LightboxImage[]; index: number | null; onClose: () => void; labels: { close: string; prev: string; next: string } }) {
   const ref = useRef<HTMLDialogElement>(null)
   const [i, setI] = useState(index ?? 0)
+  const [loaded, setLoaded] = useState<string | null>(null)
   useEffect(() => {
     const d = ref.current
     if (!d) return
@@ -17,8 +28,9 @@ export function Lightbox({ images, index, onClose, labels }: { images: LightboxI
       if (d.open) d.close()
       return
     }
-    setI(index)
+    setI(startIndex(images, index))
     if (!d.open) d.showModal()
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- ouverture : seul l'index demandé compte
   }, [index])
   const go = useCallback((delta: number) => setI((x) => (x + delta + images.length) % images.length), [images.length])
   const onKey = (e: React.KeyboardEvent) => {
@@ -47,7 +59,12 @@ export function Lightbox({ images, index, onClose, labels }: { images: LightboxI
             </button>
           </div>
           <div className={`relative flex-1 px-4 pb-4 ${tall ? 'overflow-y-auto' : 'grid place-items-center overflow-hidden'}`}>
-            <img src={img.src} alt={img.alt} className={tall ? 'mx-auto h-auto w-full max-w-5xl rounded-lg' : 'max-h-full max-w-full rounded-lg object-contain'} />
+            {loaded !== img.src ? (
+              <span className="pointer-events-none absolute inset-0 grid place-items-center" aria-hidden>
+                <span className="h-9 w-9 animate-spin rounded-full border-2 border-white/25 border-t-white motion-reduce:animate-none" />
+              </span>
+            ) : null}
+            <img key={img.src} src={img.src} alt={img.alt} width={img.w ?? undefined} height={img.h ?? undefined} decoding="async" onLoad={() => setLoaded(img.src)} ref={(el) => { if (el?.complete && el.naturalWidth) setLoaded(img.src) }} className={`${tall ? 'mx-auto h-auto w-full max-w-5xl rounded-lg' : 'max-h-full max-w-full rounded-lg object-contain'} transition-opacity duration-300 ${loaded === img.src ? 'opacity-100' : 'opacity-0'}`} />
           </div>
           {images.length > 1 ? (
             <div className="flex justify-center gap-3 pb-5">

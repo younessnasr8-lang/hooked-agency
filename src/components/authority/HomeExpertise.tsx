@@ -7,8 +7,9 @@ import { getPayloadClient } from '@/lib/payload'
 import { mediaPath, pagePath } from '@/lib/urls'
 import { HOME_SHOWCASE_CATEGORIES } from '@/globals/HomeExpertise'
 import { ShowcaseSlider, type Slide, type SlideImage } from './ShowcaseSlider'
-import { SHOWCASE, portfolioPath } from './portfolio-i18n'
-import { visible } from './portfolio-visuals'
+import { SHOWCASE } from './portfolio-i18n'
+import { linkWithNote, visible } from './portfolio-visuals'
+import { withProjectLinks } from '@/lib/authority'
 
 const T = {
   fr: { eyebrow: 'Réalisations', prev: 'Projets précédents', next: 'Projets suivants', service: 'Découvrir le service', slide: 'sur', enlarge: 'Agrandir', empty: 'Aperçu équipe : aucune preuve approuvée, section masquée en production.' },
@@ -35,7 +36,7 @@ function cardImage(m: Media, alt: string): SlideImage {
     alt: (typeof m.alt === 'string' && m.alt) || alt,
   }
 }
-const full = (m: Media, alt: string) => ({ src: mediaPath(m.url!), alt: (typeof m.alt === 'string' && m.alt) || alt, w: m.width, h: m.height })
+const full = (m: Media, alt: string) => ({ src: mediaPath(m.url!), alt: (typeof m.alt === 'string' && m.alt) || alt, w: m.width, h: m.height, device: device(m) })
 const device = (m: Media) => (m.source as { device?: string } | undefined)?.device ?? (/-(desktop|tablet|mobile|fullpage-mobile|fullpage)[-.]/.exec(m.filename ?? '')?.[1] ?? null)
 
 /** Projet → une carte : capture ordinateur + aperçu mobile (site web), sinon couverture ; plein écran = toutes les images. */
@@ -57,7 +58,7 @@ function projectSlide(p: PortfolioProject, locale: Locale, preview: boolean): Sl
     key: `p${p.id}`,
     title: p.title,
     tags: [],
-    href: p.slug ? portfolioPath(locale, p.slug) : null,
+    ...linkWithNote(p, locale),
     image: cardImage(main, p.title),
     mobile: desk && mob ? { src: mediaPath(mob.url!), w: mob.width, h: mob.height, alt: `${p.title} — mobile` } : null,
     gallery: big.map((m) => full(m, p.title)),
@@ -89,6 +90,7 @@ export async function HomeExpertiseSection({ locale }: { locale: Locale }) {
       const r = await payload.find({ collection: 'portfolio-projects', locale, depth: 1, limit: MAX * 2, sort: ['-featured', 'order', '-updatedAt'] as never, where, overrideAccess: true }).catch(() => ({ docs: [] }))
       projects = r.docs as PortfolioProject[]
     }
+    projects = await withProjectLinks(projects, locale)
     const slides: Slide[] = []
     // Preuves ajoutées directement au carrousel (captures publicitaires, Search Console, Ahrefs, visibilité IA)
     for (const m of list(b.visuals).filter((x) => visible(x, preview))) {

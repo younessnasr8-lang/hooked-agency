@@ -146,7 +146,7 @@ export function PortfolioProjectTemplate({ locale, project: p, related = [], pre
               <ul className="mt-3 space-y-2">{services.map((s) => <li key={s.id}><Link href={pagePath(locale, s.slug)} className="text-ink hover:text-violet hover:underline">{s.title}</Link></li>)}</ul>
             </div>
           ) : null}
-          {csOk ? <Link href={`/${locale}/${systemPages.caseStudies[locale]}/${cs!.slug}`} className="block rounded-2xl bg-violet p-6 font-semibold text-white hover:bg-hooked">{L.cs} →</Link> : null}
+          {csOk ? <Link href={`/${locale}/${systemPages.caseStudies[locale]}/${cs!.slug}`} className="block rounded-2xl bg-violet p-6 font-semibold text-white hover:bg-hooked">{L.cs} <span className="flip-rtl inline-block" aria-hidden>→</span></Link> : null}
           <div className="rounded-2xl bg-midnight p-6 text-white">
             <p className="text-lg font-bold">{P.ctaTitle}</p>
             <p className="mt-2 text-sm text-white/75">{P.ctaText}</p>

@@ -46,7 +46,7 @@ export const getAuthorityFor = cache(async (locale: Locale, ctx: AuthorityContex
     payload.find({ collection: 'videos', locale, depth: 1, limit: 30, where: { and: [VISIBLE(preview), ctx.home ? { featured: { equals: true } } : scope] }, overrideAccess: true }).catch(() => ({ docs: [] })),
   ])
   return {
-    projects: rank(p.docs as PortfolioProject[], ctx).slice(0, limits.projects),
+    projects: await withProjectLinks(rank(p.docs as PortfolioProject[], ctx).slice(0, limits.projects), locale),
     videos: rank(v.docs as Video[], ctx).slice(0, limits.videos),
   }
 })
@@ -57,7 +57,7 @@ export const getPortfolioList = cache(async (locale: Locale, preview = false): P
   const r = await payload
     .find({ collection: 'portfolio-projects', locale, depth: 1, limit: 300, sort: ['-featured', 'order', '-year'] as never, where: VISIBLE(preview), overrideAccess: true })
     .catch(() => ({ docs: [] }))
-  return r.docs as PortfolioProject[]
+  return withProjectLinks(r.docs as PortfolioProject[], locale)
 })
 
 export const getPortfolioProject = cache(async (locale: Locale, slug: string, preview = false) => {
@@ -82,9 +82,35 @@ export const getRelatedProjects = cache(async (locale: Locale, id: number, categ
   const r = await payload
     .find({ collection: 'portfolio-projects', locale, depth: 1, limit: 3, sort: ['-featured', 'order'] as never, where: { and: [VISIBLE(preview), { id: { not_equals: id } }, { categories: { in: categories } }] }, overrideAccess: true })
     .catch(() => ({ docs: [] }))
-  return r.docs as PortfolioProject[]
+  return withProjectLinks(r.docs as PortfolioProject[], locale)
 })
 
+
+
+/**
+ * Slugs réels par langue, sans repli : un projet qui n'a pas encore de version dans la langue de la page renvoie vers
+ * sa page française (lien hreflang="fr", langue indiquée) au lieu d'une URL inexistante.
+ */
+export const getProjectSlugs = cache(async (): Promise<Map<number, Partial<Record<Locale, string>>>> => {
+  const payload = await getPayloadClient()
+  const r = await payload
+    .find({ collection: 'portfolio-projects', locale: 'all' as never, depth: 0, limit: 1000, pagination: false, select: { slug: true } as never, overrideAccess: true })
+    .catch(() => ({ docs: [] }))
+  return new Map((r.docs as unknown as { id: number; slug?: Partial<Record<Locale, string>> }[]).map((d) => [d.id, d.slug ?? {}]))
+})
+
+export type ProjectLink = { locale: Locale; slug: string }
+/** Ajoute à chaque projet la cible réelle de son lien (`_link`) pour la langue de la page. */
+export async function withProjectLinks<T extends { id: number; slug?: string | null }>(docs: T[], locale: Locale): Promise<T[]> {
+  if (!docs.length) return docs
+  const slugs = await getProjectSlugs()
+  for (const d of docs) {
+    const s = slugs.get(d.id) ?? {}
+    const own = s[locale]
+    ;(d as T & { _link?: ProjectLink | null })._link = own ? { locale, slug: own } : s.fr ? { locale: 'fr', slug: s.fr } : null
+  }
+  return docs
+}
 
 /** Catégories non vides seulement (les catégories vides restent masquées). */
 export function usedCategories(projects: { categories?: string[] | null }[], order: string[]): string[] {

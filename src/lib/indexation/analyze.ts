@@ -124,7 +124,10 @@ export function parsePage(html: string, origin: string): PageFacts {
       /* lien invalide ignoré */
     }
   }
-  return { title, description, canonical, robotsMeta, hreflang, h1Count, words, internalLinks: [...internalLinks] }
+  // Copie détachée : les chaînes extraites par expression régulière référencent sinon tout le HTML de la page (chaînes
+  // « découpées » de V8). Le passage quotidien garde les faits de ~600 pages : sans copie, ~300 Mo de HTML restaient en
+  // mémoire jusqu'à saturer le tas (redémarrages du serveur toutes les ~2 h 10 depuis le 13/12/2026).
+  return detach({ title, description, canonical, robotsMeta, hreflang, h1Count, words, internalLinks: [...internalLinks] })
 }
 
 /** Règles Disallow/Allow du groupe « * » et du groupe Googlebot (le plus spécifique s'applique). */
@@ -298,4 +301,9 @@ export function manualPriority(section: string, locale: string | null, status: G
 export function nextInspection(status: GoogleStatus, now = new Date()): Date {
   const days = status === 'indexed' ? RECHECK_INDEXED_DAYS : status === 'pending' ? 0 : RECHECK_NOT_INDEXED_DAYS
   return new Date(now.getTime() + days * 864e5)
+}
+
+/** Copie profonde dont chaque chaîne est une allocation propre (ne retient plus le texte source). */
+export function detach<T>(x: T): T {
+  return JSON.parse(JSON.stringify(x)) as T
 }

@@ -126,7 +126,7 @@ export function ProjectShowcase({ data, labels, headingLevel = 'h3', large = fal
         <div className="min-w-0">
           {data.labels.length ? <p className="text-xs font-semibold uppercase tracking-wide text-violet rtl:tracking-normal">{data.labels.join(' · ')}</p> : null}
           <H className={`mt-1 font-bold text-midnight ${large ? 'text-2xl md:text-3xl' : 'text-xl'}`}>
-            {data.href ? <a href={data.href} className="hover:text-violet">{data.title}</a> : data.title}
+            {data.href ? <a href={data.href} hrefLang={data.hrefLang ?? undefined} className="hover:text-violet">{data.title}</a> : data.title}
           </H>
           {data.client && data.client !== data.title ? <p className="mt-0.5 text-sm text-muted">{data.client}</p> : null}
         </div>
@@ -137,11 +137,11 @@ export function ProjectShowcase({ data, labels, headingLevel = 'h3', large = fal
               <svg viewBox="0 0 24 24" className="flip-rtl h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden><path d="M7 17L17 7M9 7h8v8" /></svg>
             </a>
           ) : null}
-          {data.href ? <a href={data.href} className="text-violet hover:underline">{labels.details} <span className="flip-rtl inline-block" aria-hidden>→</span></a> : null}
+          {data.href ? <a href={data.href} hrefLang={data.hrefLang ?? undefined} className="text-violet hover:underline">{labels.details}{data.hrefNote ? <span className="font-normal text-muted"> ({data.hrefNote})</span> : null} <span className="flip-rtl inline-block" aria-hidden>→</span></a> : null}
         </div>
       </div>
       )}
-      {data.gallery.length ? <Lightbox images={data.gallery.map((g) => ({ src: g.full, alt: g.alt, w: g.w, h: g.h }))} index={open} onClose={() => setOpen(null)} labels={labels} /> : null}
+      {data.gallery.length ? <Lightbox images={data.gallery.map((g) => ({ src: g.full, alt: g.alt, w: g.w, h: g.h, device: g.device }))} index={open} onClose={() => setOpen(null)} labels={labels} /> : null}
     </article>
   )
 }

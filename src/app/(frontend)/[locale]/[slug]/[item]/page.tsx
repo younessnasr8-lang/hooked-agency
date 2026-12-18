@@ -145,7 +145,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
     return buildMetadata({
       locale: r.locale,
       title: `${pr.title} | Hooked Agency`.slice(0, 65),
-      description: (pr.summary || '').slice(0, 160),
+      description: clipMeta(pr.summary),
       path: portfolioPath(r.locale, pr.slug),
       alternates: r.alternates,
       noindex: preview,
@@ -220,4 +220,12 @@ export default async function SectionItemPage({ params }: { params: Params }) {
       />
     </PageShell>
   )
+}
+
+/** Meta description : 160 caractères au plus, coupée à la fin d'un mot (jamais au milieu). */
+function clipMeta(s?: string | null): string {
+  const t = String(s ?? '').replace(/\s+/g, ' ').trim()
+  if (t.length <= 160) return t
+  const cut = t.slice(0, 159)
+  return `${cut.slice(0, Math.max(cut.lastIndexOf(' '), 120)).replace(/[\s,;:.–—-]+$/, '')}…`
 }

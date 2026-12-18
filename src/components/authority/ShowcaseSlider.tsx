@@ -8,6 +8,9 @@ export type Slide = {
   title: string
   tags: string[]
   href: string | null
+  /** Langue de la page liée si elle diffère de la page courante, et mention affichée */
+  hrefLang?: string | null
+  hrefNote?: string | null
   image: SlideImage
   /** Aperçu mobile superposé (sites web) */
   mobile?: SlideImage | null
@@ -126,9 +129,9 @@ export function ShowcaseSlider({ id, eyebrow, title, description, cta, slides, l
             <div className="mt-3">
               {s.tags.length ? <p className="truncate text-[11px] font-semibold uppercase tracking-wide text-violet rtl:tracking-normal">{s.tags.join(' · ')}</p> : null}
               <h3 className="mt-0.5 text-[15px] font-semibold leading-snug text-midnight">
-                {s.href ? <a href={s.href} className="hover:text-violet">{s.title}</a> : s.title}
+                {s.href ? <a href={s.href} hrefLang={s.hrefLang ?? undefined} className="hover:text-violet">{s.title}</a> : s.title}
               </h3>
-              {s.href ? <a href={s.href} tabIndex={-1} className="mt-1 inline-block text-[13px] font-semibold text-violet hover:underline">{labels.details} <span className="flip-rtl inline-block" aria-hidden>→</span></a> : null}
+              {s.href ? <a href={s.href} hrefLang={s.hrefLang ?? undefined} tabIndex={-1} className="mt-1 inline-block text-[13px] font-semibold text-violet hover:underline">{labels.details}{s.hrefNote ? <span className="font-normal text-muted"> ({s.hrefNote})</span> : null} <span className="flip-rtl inline-block" aria-hidden>→</span></a> : null}
             </div>
           </article>
         ))}

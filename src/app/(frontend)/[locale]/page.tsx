@@ -44,6 +44,9 @@ import { Button, SectionHeading } from '@/components/ui/Button'
 import { JsonLd } from '@/components/JsonLd'
 import { HomeExpertiseSection } from '@/components/authority/HomeExpertise'
 
+/** Page pilier visée par le bandeau « solutions IA » de l'accueil. */
+const AI_PILLAR_SLUG = 'agence-intelligence-artificielle'
+
 export const revalidate = 300
 
 const META: Record<Locale, { title: string; description: string }> = {
@@ -98,8 +101,10 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       getSectors(locale),
       getSystemPageLinks(locale),
     ])
-  // Bloc IA : service de la catégorie « ai » (clé de la catégorie gérée dans le dashboard, ancienne clé en repli)
-  const aiService = allServices.find((s) => (typeof s.serviceCategory === 'object' && s.serviceCategory ? (s.serviceCategory as { key?: string }).key : s.category) === 'ai')
+  // Bloc IA : page pilier de l'IA (slug français stable, même service dans chaque langue) ; repli : premier service de
+  // la catégorie « ai » (clé gérée dans le dashboard, ancienne clé en repli).
+  const aiPillarId = (locale === 'fr' ? allServices : await getServices('fr')).find((s) => s.slug === AI_PILLAR_SLUG)?.id
+  const aiService = allServices.find((s) => s.id === aiPillarId) ?? allServices.find((s) => (typeof s.serviceCategory === 'object' && s.serviceCategory ? (s.serviceCategory as { key?: string }).key : s.category) === 'ai')
 
   return (
     <PageShell locale={locale} alternates={alternatesForHome()} active="home">
