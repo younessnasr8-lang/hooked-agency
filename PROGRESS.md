@@ -2,6 +2,12 @@
 
 ## 18/12 — Lot 19 en production (`f33af02`)
 
+- **Publication (18/12, instruction écrite de la direction)** par `scripts/portfolio-publish.ts` (staging puis
+  production, sauvegarde `avant-publication-20261218-1458`) : 14 projets publics (10 sites web, 4 identités), 147 médias
+  autorisés à l'unité. Premier accès anonyme après publication : 200 (invalidation du cache vérifiée), sitemap
+  18 pages projet, leads 1 → 1. Restent privés : MO BRAIN (signature uzen.agency, enfants), page « cas clinique »
+  de Zoubid (patients), Mawa Electric (en attente du correctif `0055697`), 26 projets sans visuel. Accueil : 2 blocs
+  d'expertise sur 8 (seuls web et branding ont une preuve approuvée).
 - Staging `f33af02` validé : CI 0, Hooked OS 6/6, E2E 86/86 et 49/49, verify-release.
 - Production `f33af02` : voir CHANGELOG 0.40.0. 42 projets (31 + 11 sites), tous en attente ; 161 médias importés
   en attente ; 0 projet public (pages portfolio 404, sitemap 0, API 0).
