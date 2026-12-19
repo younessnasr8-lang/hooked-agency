@@ -1,4 +1,5 @@
 import { resourceVisibility } from '@/lib/resources'
+import { getPostList } from '@/lib/blog'
 import type { Metadata } from 'next'
 import { GoogleReviews } from '@/components/sections/GoogleReviews'
 import { loadSiteConfig } from '@/lib/siteConfig'
@@ -9,7 +10,6 @@ import {
   getCaseStudies,
   getCities,
   getClients,
-  getPosts,
   getSectors,
   getServices,
   getSettings,
@@ -96,7 +96,9 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       getCities(locale),
       getClients(),
       getCaseStudies(locale, undefined, 3),
-      getPosts(locale, 3),
+      // Les 3 derniers articles publiés dans la langue (même règle que le blog : sans repli sur une autre langue).
+      // Sélection automatique depuis Hooked OS : publier ou retirer un article met l'accueil à jour.
+      getPostList(locale, undefined, 3),
       getServices(locale),
       getSectors(locale),
       getSystemPageLinks(locale),
@@ -194,12 +196,17 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
       {posts.length > 0 && (
         <section className="container-x py-10">
-          <SectionHeading
-            align="start"
-            eyebrow={t.home.insightsEyebrow}
-            titleA={t.home.insightsTitleA}
-            titleB={t.home.insightsTitleB}
-          />
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <SectionHeading
+              align="start"
+              eyebrow={t.home.insightsEyebrow}
+              titleA={t.home.insightsTitleA}
+              titleB={t.home.insightsTitleB}
+            />
+            <Button href={`/${locale}/blog`} variant="outline-dark" size="sm" className="shrink-0">
+              {t.home.allPosts}
+            </Button>
+          </div>
           <div className="mt-8">
             <InsightCards locale={locale} posts={posts} />
           </div>

@@ -141,3 +141,27 @@ test('carrousel : aucun décalage d’aimantation au chargement', async ({ page 
   await page.waitForLoadState('load')
   expect(await track.evaluate((e) => Math.abs(e.scrollLeft))).toBe(0)
 })
+
+/**
+ * Insights, guides et actualités : jusqu'à 3 articles publiés dans la langue, chaque carte entière cliquable par un
+ * vrai lien vers l'article (200), CTA « Voir tous les articles » vers le blog (200).
+ */
+for (const l of ['fr', 'en', 'ar']) {
+  test(`accueil ${l} : articles cliquables et CTA vers le blog`, async ({ request }) => {
+    const html = await (await request.get(`/${l}`)).text()
+    const links = [...new Set([...html.matchAll(new RegExp(`href="(/${l}/blog/[^"/#?]+)"`, 'g'))].map((m) => m[1]!))]
+    test.skip(links.length === 0, 'aucun article publié dans cette langue')
+    expect(links.length).toBeLessThanOrEqual(3)
+    expect(html).toContain(`href="/${l}/blog"`)
+    for (const u of [...links, `/${l}/blog`]) expect((await request.get(u)).status(), u).toBe(200)
+  })
+}
+test('accueil : un clic sur l’image d’une carte article ouvre l’article', async ({ page }) => {
+  await page.goto('/fr')
+  const card = page.locator('li.card', { has: page.locator('a[href^="/fr/blog/"]') }).first()
+  test.skip((await card.count()) === 0, 'aucun article publié')
+  const href = await card.locator('a[href^="/fr/blog/"]').getAttribute('href')
+  const box = (await card.boundingBox())!
+  await page.mouse.click(box.x + 12, box.y + box.height / 2)
+  await page.waitForURL((u) => decodeURI(u.pathname) === decodeURI(href!))
+})

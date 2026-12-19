@@ -2,7 +2,7 @@ import { createAutoLinker } from '@/lib/autolink'
 import { GoogleReviews } from '../sections/GoogleReviews'
 import { linkPolicy } from '@/lib/linking'
 import { centralFaqs, mergeFaqs } from '@/lib/faq'
-import { getPostsForService } from '@/lib/blog'
+import { getPostList, getPostsForService } from '@/lib/blog'
 import { RelatedLinks } from '../sections/RelatedLinks'
 import { AuthoritySection } from '../authority/AuthoritySection'
 import { HomeExpertiseSection, localShowcaseFor } from '../authority/HomeExpertise'
@@ -222,7 +222,10 @@ export async function ServiceTemplate({
     title: string
     slug: string
   }[]
-  const articles = chosen.length ? chosen : await getPostsForService(locale, service.id)
+  // Articles choisis : seulement ceux publiés dans cette langue (le repli de langue donnerait un lien vers une 404).
+  const inLocale = chosen.length ? new Set((await getPostList(locale, undefined, 200)).map((p) => p.id)) : null
+  const own = inLocale ? chosen.filter((a) => inLocale.has(a.id)) : []
+  const articles = own.length ? own : await getPostsForService(locale, service.id)
   const pricing = service.pricing
   // Facteurs et prestations : saisie CMS, sinon définition de la page tarifs (services de l'architecture 77)
   const pricingFactors = pricing?.factors?.length ? pricing.factors : (pricingDef?.loc[locale].factors ?? [])
@@ -737,10 +740,10 @@ export async function ServiceTemplate({
           <h2 className="text-2xl font-bold text-ink">{t.page.articlesTitle}</h2>
           <ul className="mt-5 grid gap-4 md:grid-cols-3">
             {articles.map((a) => (
-              <li key={a.id} className="card p-5">
+              <li key={a.id} className="card card-hover relative p-5 focus-within:ring-2 focus-within:ring-violet">
                 <Link
                   href={pagePath(locale, `blog/${a.slug}`)}
-                  className="font-semibold text-ink hover:text-violet"
+                  className="font-semibold text-ink after:absolute after:inset-0 hover:text-violet focus-visible:outline-none"
                 >
                   {a.title}
                 </Link>

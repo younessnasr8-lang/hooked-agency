@@ -322,12 +322,17 @@ export function CaseStudyBanner({ locale, study }: { locale: Locale; study?: Cas
 }
 
 /* ---------- Articles ---------- */
+/**
+ * Cartes d'articles (accueil) : chaque carte entière est cliquable par un seul vrai lien HTML (le titre), étendu à
+ * toute la carte, image comprise. Seuls les articles ayant un slug dans la langue sont listés (aucun lien vers une 404).
+ */
 export function InsightCards({ locale, posts }: { locale: Locale; posts: Post[] }) {
-  if (!posts.length) return null
+  const list = posts.filter((p) => p.slug && p.title)
+  if (!list.length) return null
   return (
     <ul className="grid gap-5 md:grid-cols-3">
-      {posts.map((p, i) => (
-        <li key={p.id} className="card card-hover flex overflow-hidden">
+      {list.map((p, i) => (
+        <li key={p.id} className="card card-hover relative flex overflow-hidden focus-within:ring-2 focus-within:ring-violet">
           <MediaTile
             image={p.image}
             alt={p.title}
@@ -340,7 +345,11 @@ export function InsightCards({ locale, posts }: { locale: Locale; posts: Post[] 
                 {p.category}
               </span>
             )}
-            <p className="mt-2 text-[15px] leading-snug font-bold text-ink">{p.title}</p>
+            <p className="mt-2 text-[15px] leading-snug font-bold text-ink">
+              <Link href={`/${locale}/blog/${p.slug}`} className="after:absolute after:inset-0 hover:text-violet focus-visible:outline-none">
+                {p.title}
+              </Link>
+            </p>
           </div>
         </li>
       ))}

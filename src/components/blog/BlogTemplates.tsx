@@ -84,12 +84,12 @@ export function BlogIndex({
             {posts.map((p) => {
               const { minutes } = tocAndReading(p.body)
               return (
-                <li key={p.id} className="card flex flex-col p-6">
+                <li key={p.id} className="card card-hover relative flex flex-col p-6 focus-within:ring-2 focus-within:ring-violet">
                   <p className="text-xs text-muted">
                     {fmt(locale, p.updatedOn || p.publishedAt)} · {t.readTime(minutes)}
                   </p>
                   <h2 className="mt-2 text-lg font-bold text-ink">
-                    <Link href={`/${locale}/blog/${p.slug}`} className="hover:text-violet">
+                    <Link href={`/${locale}/blog/${p.slug}`} className="after:absolute after:inset-0 hover:text-violet focus-visible:outline-none">
                       {p.title}
                     </Link>
                   </h2>
