@@ -27,7 +27,8 @@
   affichage (aimantation de la première carte décalée par `px-1`) ; Chrome compte ce défilement et arrête la mesure du
   LCP. `scroll-px-1` : aucun changement visuel ; LCP = H1 sur 8 essais sur 8 (2 sur 14 avant). Mesure du 19/12 avant
   correctif (mobile) : FCP 1,2 s, Speed Index 1,5 s, CLS 0, Accessibilité 93, Bonnes pratiques 100, SEO 100 ; aucune
-  donnée terrain (CrUX).
+  donnée terrain (CrUX). **Après correctif (PageSpeed Insights, 19/12 10:01)** : Performances 100 sur mobile (FCP 1,2 s,
+  LCP 1,2 s, TBT 0 ms, CLS 0, SI 1,5 s) et 100 sur ordinateur (FCP 0,3 s, LCP 0,3 s, TBT 0 ms, CLS 0,002, SI 0,4 s).
 - **Carrousels sur les pages locales** : 8 pages ville (agence marketing digital × ville) et 5 pages agence de
   communication × ville, FR/EN/AR : mêmes quatre carrousels que l'accueil (réglage Hooked OS, mêmes règles de
   publication), sans projet répété dans « Réalisations liées ». Agence digitale × ville : aucune page publiée (décisions

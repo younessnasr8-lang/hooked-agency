@@ -10,7 +10,8 @@
   langue) ; bandeau IA → page pilier IA dans les 3 langues ; 11 meta descriptions factuelles ; flèches RTL ; plein écran
   mobile sur la capture mobile avec indicateur ; `stale-while-revalidate` ~1 jour.
 - **PageSpeed** : « NO_LCP » expliqué et corrigé (défilement d'aimantation de 4 px des carrousels au premier affichage) ;
-  LCP = H1 sur tous les essais en production. Refaire une mesure PageSpeed Insights (quota de l'API épuisé :
+  LCP = H1 sur tous les essais en production. PageSpeed Insights du 19/12 10:01 : Performances 100 mobile (LCP 1,2 s)
+  et 100 ordinateur (LCP 0,3 s), Accessibilité 93, Bonnes pratiques 100, SEO 100 (mesures par
   pagespeed.web.dev).
 - **Carrousels sur les pages locales** : 8 pages ville + 5 agence de communication × ville (FR/EN/AR), sans doublon.
   Agence digitale × ville : aucune page publiée, aucune créée.
