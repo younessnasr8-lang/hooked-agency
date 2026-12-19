@@ -2,6 +2,7 @@ import { linkPolicy } from '@/lib/linking'
 import { centralFaqs, mergeFaqs } from '@/lib/faq'
 import { RelatedLinks } from '../sections/RelatedLinks'
 import { AuthoritySection } from '../authority/AuthoritySection'
+import { HomeExpertiseSection } from '../authority/HomeExpertise'
 import Link from 'next/link'
 import { CalendarCheck, MessageCircle, Receipt } from 'lucide-react'
 import type { Locale } from '@/i18n/config'
@@ -223,7 +224,10 @@ export async function CityTemplate({ locale, city }: { locale: Locale; city: Cit
         cities={cities.filter((c) => !policy.isDisabled('cities', c.id))}
         currentCityId={city.id}
       />
-      <AuthoritySection locale={locale} ctx={{ city: city.id }} id={`realisations-ville-${city.id}`} />
+      {/* Agence marketing digital × ville : les quatre carrousels de l'accueil (réglage Hooked OS), puis les seules
+          réalisations liées à la ville qui n'y figurent pas déjà. */}
+      <HomeExpertiseSection locale={locale} context="local" />
+      <AuthoritySection locale={locale} ctx={{ city: city.id }} id={`realisations-ville-${city.id}`} withoutShowcased />
       <RelatedLinks title={t.common.alsoExplore} links={extraLinks} />
       <FAQ locale={locale} faqs={faqs?.map((f) => ({ ...f, answer: linkify(f.answer, 1) }))} />
 

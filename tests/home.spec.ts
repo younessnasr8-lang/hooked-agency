@@ -103,3 +103,41 @@ test('arabe : typographie sans espacement de lettres ni capitales forcées', asy
   expect(s.tt).toBe('none')
   expect(s.lh).toBeGreaterThanOrEqual(1.4)
 })
+
+/**
+ * Pages locales : les quatre carrousels de l'accueil sur les pages ville (agence marketing digital × ville) et agence de
+ * communication × ville, jamais sur les autres pages service × ville ; un seul H1 ; aucun projet répété dans la section
+ * « Réalisations liées ». Sans carrousel publié sur l'accueil (réglage Hooked OS), rien n'est exigé.
+ */
+const LOCAL_WITH = ['/fr/agence-marketing-casablanca', '/en/marketing-agency-rabat', '/fr/agence-de-communication-casablanca', '/en/communication-agency-casablanca']
+for (const path of LOCAL_WITH) {
+  test(`carrousels sur la page locale ${path}`, async ({ request }) => {
+    const home = await (await request.get(`/${path.split('/')[1]}`)).text()
+    test.skip(!home.includes('data-home-expertise'), 'aucun carrousel publié sur l’accueil')
+    const res = await request.get(path)
+    expect(res.status()).toBe(200)
+    const html = await res.text()
+    expect(html.match(/<h1[\s\S]*?<\/h1>/g)?.length).toBe(1)
+    expect(html).toContain('data-home-expertise="local"')
+    const [, rest = ''] = html.split('data-home-expertise="local"')
+    const [sliders, after = ''] = rest.split('data-authority-section')
+    const shown = new Set([...sliders.matchAll(/aria-roledescription="slide" aria-label="[^"]*: ([^"]+)"/g)].map((m) => m[1]!.trim()))
+    expect(shown.size).toBeGreaterThan(0)
+    const related = after.split('</section>')[0]!
+    for (const title of shown) expect(related, `projet répété : ${title}`).not.toContain(`>${title}<`)
+  })
+}
+test('pas de carrousels sur une autre page service × ville (agence SEO Casablanca)', async ({ request }) => {
+  const res = await request.get('/fr/agence-seo-casablanca')
+  expect(res.status()).toBe(200)
+  expect(await res.text()).not.toContain('data-home-expertise="local"')
+})
+
+/** LCP : la piste du carrousel ne défile pas toute seule au premier affichage (sinon Chrome arrête la mesure du LCP). */
+test('carrousel : aucun décalage d’aimantation au chargement', async ({ page }) => {
+  await page.goto('/fr')
+  const track = page.locator('[aria-roledescription="carousel"]').first()
+  test.skip((await track.count()) === 0, 'aucun carrousel publié')
+  await page.waitForLoadState('load')
+  expect(await track.evaluate((e) => Math.abs(e.scrollLeft))).toBe(0)
+})

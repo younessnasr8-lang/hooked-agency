@@ -5,6 +5,7 @@ import { centralFaqs, mergeFaqs } from '@/lib/faq'
 import { getPostsForService } from '@/lib/blog'
 import { RelatedLinks } from '../sections/RelatedLinks'
 import { AuthoritySection } from '../authority/AuthoritySection'
+import { HomeExpertiseSection, localShowcaseFor } from '../authority/HomeExpertise'
 import { TOOLS, toolPath } from '@/lib/tools/registry'
 import { getPricingIndex } from '@/lib/pricing'
 import { chainNeighbours } from '@/lib/serviceChains'
@@ -68,6 +69,8 @@ export async function ServiceTemplate({
 }) {
   const t = getDictionary(locale)
   const city = local?.city
+  // Pages service × ville retenues (agence de communication, agence digitale) : carrousels de l'accueil.
+  const showcase = local ? await localShowcaseFor(service.id) : false
   const [
     settings,
     cities,
@@ -747,7 +750,9 @@ export async function ServiceTemplate({
         </section>
       )}
 
-      <AuthoritySection locale={locale} ctx={{ service: service.id, city: local?.city.id }} id={`realisations-service-${service.id}`} />
+      {/* Agence de communication / agence digitale × ville : carrousels de l'accueil, sans répéter leurs projets dessous. */}
+      {showcase ? <HomeExpertiseSection locale={locale} context="local" /> : null}
+      <AuthoritySection locale={locale} ctx={{ service: service.id, city: local?.city.id }} id={`realisations-service-${service.id}`} withoutShowcased={showcase} />
       <RelatedLinks title={t.common.alsoExplore} links={extraLinks} />
 
       {/* Bloc 22 — FAQ */}

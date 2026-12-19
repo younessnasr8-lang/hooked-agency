@@ -105,13 +105,16 @@ export function ShowcaseSlider({ id, eyebrow, title, description, cta, slides, l
         </div>
       </div>
 
+      {/* scroll-px-1 = px-1 : la première carte est déjà sur sa position d'aimantation. Sans cela, le navigateur décalait la
+          piste de 4 px au premier affichage, ce que Chrome compte comme un défilement : la mesure du LCP s'arrêtait
+          (PageSpeed « NO_LCP », 18/12/2026). Même rendu ; go() tombe aussi exactement sur les positions d'aimantation. */}
       <div
         id={`${id}-track`}
         ref={track}
         role="region"
         aria-roledescription="carousel"
         aria-label={title}
-        className="-mx-1 mt-5 flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth px-1 pb-2 [scrollbar-width:none] motion-reduce:scroll-auto [&::-webkit-scrollbar]:hidden"
+        className="-mx-1 mt-5 flex snap-x snap-mandatory scroll-px-1 gap-5 overflow-x-auto scroll-smooth px-1 pb-2 [scrollbar-width:none] motion-reduce:scroll-auto [&::-webkit-scrollbar]:hidden"
       >
         {slides.map((s, i) => (
           <article key={s.key} role="group" aria-roledescription="slide" aria-label={`${i + 1} ${labels.slide} ${slides.length} : ${s.title}`} className="group w-[88%] shrink-0 snap-start sm:w-[calc(50%-10px)] lg:w-[calc((100%-40px)/3)]">

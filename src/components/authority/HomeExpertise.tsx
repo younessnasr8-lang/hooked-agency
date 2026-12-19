@@ -1,9 +1,11 @@
+import { cache } from 'react'
 import { draftMode } from 'next/headers'
 import type { Where } from 'payload'
 import type { Locale } from '@/i18n/config'
 import type { Media, PortfolioProject, Service } from '@/payload-types'
 import { PUBLIC_APPROVED } from '@/fields/publication'
 import { getPayloadClient } from '@/lib/payload'
+import { getServices } from '@/lib/data'
 import { mediaPath, pagePath } from '@/lib/urls'
 import { HOME_SHOWCASE_CATEGORIES } from '@/globals/HomeExpertise'
 import { ShowcaseSlider, type Slide, type SlideImage } from './ShowcaseSlider'
@@ -65,22 +67,24 @@ function projectSlide(p: PortfolioProject, locale: Locale, preview: boolean): Sl
   }
 }
 
+type ShowcaseSection = { b: Block; slides: Slide[]; cta: { href: string; label: string } | null }
+
 /**
- * Accueil : quatre carrousels indépendants (publicité, SEO & GEO, sites web, branding), réglés dans Hooked OS
- * (Accueil — carrousels de réalisations). Une carte = un projet approuvé ou une preuve autorisée ; un projet n'apparaît
- * qu'une fois sur l'accueil. Un carrousel sans contenu approuvé n'est pas affiché (aucune preuve inventée).
+ * Les quatre carrousels (publicité, SEO & GEO, sites web, branding), réglés dans Hooked OS (Accueil — carrousels de
+ * réalisations). Une carte = un projet approuvé ou une preuve autorisée ; un projet n'apparaît qu'une fois. Un carrousel
+ * sans contenu approuvé n'est pas affiché (aucune preuve inventée). Mis en cache par requête : la même sélection sert à
+ * l'affichage et à l'exclusion des doublons dans la section « Réalisations liées » des pages locales.
  */
-export async function HomeExpertiseSection({ locale }: { locale: Locale }) {
-  const preview = (await draftMode()).isEnabled
+export const getShowcaseSections = cache(async (locale: Locale, preview: boolean): Promise<{ sections: ShowcaseSection[]; projectIds: Set<number> }> => {
+  const none = { sections: [], projectIds: new Set<number>() }
   const payload = await getPayloadClient()
   const g = (await payload.findGlobal({ slug: 'home-expertise' as never, locale, depth: 2, overrideAccess: true }).catch(() => null)) as { enabled?: boolean; blocks?: Block[] } | null
-  if (!g?.enabled || !g.blocks?.length) return null
+  if (!g?.enabled || !g.blocks?.length) return none
   const t = T[locale]
-  const L = SHOWCASE[locale]
   const approved = (p: PortfolioProject) => (preview ? p.publication !== 'refused' : p.publication === 'authorized' && p.ownershipConfirmed && (!p.sensitive || p.consentConfirmed))
   const used = new Set<number>()
   const seenCat = new Set<string>()
-  const sections = []
+  const sections: ShowcaseSection[] = []
   for (const b of g.blocks) {
     if (b.enabled === false || !HOME_SHOWCASE_CATEGORIES.includes(b.category as never) || seenCat.has(b.category)) continue
     seenCat.add(b.category)
@@ -109,9 +113,31 @@ export async function HomeExpertiseSection({ locale }: { locale: Locale }) {
     const svc = obj<Service & { _status?: string }>(b.service)
     sections.push({ b, slides: slides.slice(0, MAX), cta: svc?.slug && svc._status !== 'draft' ? { href: pagePath(locale, svc.slug), label: b.ctaLabel || t.service } : null })
   }
+  return { sections, projectIds: used }
+})
+
+/**
+ * Pages locales qui reprennent les carrousels de l'accueil (slugs français des services) : agence de communication ×
+ * ville et agence digitale × ville. Les pages ville (agence marketing digital × ville) les affichent toujours. Une page
+ * locale n'existe que si elle est publiée et vérifiée dans Hooked OS : aucune page n'est créée ici.
+ */
+export const LOCAL_SHOWCASE_SERVICES = ['agence-de-communication', 'agence-digitale'] as const
+
+/** La page service × ville `serviceId` reprend-elle les carrousels ? (correspondance par slug français, stable) */
+export async function localShowcaseFor(serviceId: number): Promise<boolean> {
+  const fr = await getServices('fr')
+  return fr.some((s) => s.id === serviceId && (LOCAL_SHOWCASE_SERVICES as readonly string[]).includes(s.slug ?? ''))
+}
+
+/** Rendu des carrousels : accueil, pages ville et pages locales retenues (même réglage Hooked OS, mêmes règles). */
+export async function HomeExpertiseSection({ locale, context = 'home' }: { locale: Locale; context?: 'home' | 'local' }) {
+  const preview = (await draftMode()).isEnabled
+  const { sections } = await getShowcaseSections(locale, preview)
+  const t = T[locale]
+  const L = SHOWCASE[locale]
   if (!sections.length) return null
   return (
-    <div className="container-x py-6 md:py-10" data-home-expertise>
+    <div className="container-x py-6 md:py-10" data-home-expertise={context}>
       <div className="divide-y divide-line">
         {sections.map(({ b, slides, cta }) =>
           slides.length ? (

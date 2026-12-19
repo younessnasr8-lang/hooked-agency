@@ -8,6 +8,7 @@ import { mediaPath } from '@/lib/urls'
 import { embedUrl, parseYouTube } from '@/lib/youtube'
 import { draftMode } from 'next/headers'
 import { ProjectShowcase } from './ProjectShowcase'
+import { getShowcaseSections } from './HomeExpertise'
 import { toShowcase } from './portfolio-visuals'
 import { YouTubeFacade } from './YouTubeFacade'
 import { PF, SHOWCASE, portfolioPath } from './portfolio-i18n'
@@ -27,10 +28,16 @@ const caseLink = (c: unknown): string | null => {
   return CONTENT_PREVIEW || cs.verified ? cs.slug : null
 }
 
-/** Section de preuves contextuelles : rien n'est rendu tant qu'aucun projet ou vidéo n'est approuvé pour cette page. */
-export async function AuthoritySection({ locale, ctx, id }: { locale: Locale; ctx: AuthorityContext; id: string }) {
+/**
+ * Section de preuves contextuelles : rien n'est rendu tant qu'aucun projet ou vidéo n'est approuvé pour cette page.
+ * `withoutShowcased` : la page affiche aussi les carrousels de l'accueil ; leurs projets ne sont pas répétés ici.
+ */
+export async function AuthoritySection({ locale, ctx, id, withoutShowcased = false }: { locale: Locale; ctx: AuthorityContext; id: string; withoutShowcased?: boolean }) {
   const preview = (await draftMode()).isEnabled
-  const { projects, videos } = await getAuthorityFor(locale, ctx, undefined, preview)
+  const found = await getAuthorityFor(locale, ctx, undefined, preview)
+  const shown = withoutShowcased ? (await getShowcaseSections(locale, preview)).projectIds : null
+  const projects = shown ? found.projects.filter((p) => !shown.has(p.id)) : found.projects
+  const { videos } = found
   if (!projects.length && !videos.length) return null
   const t = T[locale]
   return (
