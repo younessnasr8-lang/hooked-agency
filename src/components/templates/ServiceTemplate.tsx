@@ -140,7 +140,7 @@ export async function ServiceTemplate({
     : { collection: 'services' as const, id: service.id }
   const policy = await linkPolicy(locale, node)
   // Blocs 19 & 20 — maillage local (pages publiées uniquement)
-  const sameCity = pagesOfCity.filter(
+  const cityPages = pagesOfCity.filter(
     (p) => p.id !== local?.doc.id && !policy.isDisabled('local-services', p.id),
   )
   const otherCitiesLocal = pagesOfService.filter(
@@ -174,6 +174,14 @@ export async function ServiceTemplate({
     .filter((s, i, arr) => s.id !== service.id && s._status !== 'draft' && arr.findIndex((y) => y.id === s.id) === i)
     .filter((s) => !policy.isDisabled('services', s.id))
     .slice(0, Math.max(base.length, 9))
+  // Autres prestations dans la ville : services complémentaires, puis même catégorie, puis le reste ; 12 au plus, la page
+  // ville (toujours liée à la suite) présente l’ensemble.
+  const cityRank = (p: LocalService) => {
+    const s = svcById.get(relId(p.service))
+    const i = relatedList.findIndex((x) => x.id === s?.id)
+    return i >= 0 ? i : s && sameCategory(s, service) ? 100 : 200
+  }
+  const sameCity = cityPages.sort((a, b) => cityRank(a) - cityRank(b)).slice(0, 12)
   const shownHrefs = [
     path,
     pagePath(locale, service.slug),

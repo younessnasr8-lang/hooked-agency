@@ -14,6 +14,7 @@ import {
   getClients,
   getLocalServicesForCity,
   getSectors,
+  getServiceCategories,
   getServices,
   getSettings,
 } from '@/lib/data'
@@ -40,7 +41,7 @@ import { JsonLd } from '../JsonLd'
 
 export async function CityTemplate({ locale, city }: { locale: Locale; city: City }) {
   const t = getDictionary(locale)
-  const [settings, featured, cities, clients, cases, allSectors, localServices, allServices] =
+  const [settings, featured, cities, clients, cases, allSectors, localServices, allServices, categories] =
     await Promise.all([
       getSettings(locale),
       getServices(locale, true),
@@ -50,6 +51,7 @@ export async function CityTemplate({ locale, city }: { locale: Locale; city: Cit
       getSectors(locale),
       getLocalServicesForCity(locale, city.id),
       getServices(locale),
+      getServiceCategories(locale),
     ])
   const faqs = mergeFaqs(city.faqs, await centralFaqs(locale, { city: city.id }))
   const policy = await linkPolicy(locale, { collection: 'cities', id: city.id })
@@ -68,8 +70,24 @@ export async function CityTemplate({ locale, city }: { locale: Locale; city: Cit
     const local = localServices.find(
       (ls) => (typeof ls.service === 'object' ? ls.service.id : ls.service) === s.id,
     )
-    return local ? { ...s, slug: local.slug } : s
+    return local ? { ...s, slug: local.slug, title: local.h1 || s.title } : s
   })
+  // Toutes les prestations publiées dans la ville, rangées par catégorie de services (ordre du dashboard)
+  const svcById = new Map(allServices.map((s) => [s.id, s]))
+  const idOf = (x: unknown) => (typeof x === 'object' && x ? (x as { id: number }).id : (x as number))
+  const orderOf = (ls: (typeof localServices)[number]) => svcById.get(idOf(ls.service))?.order ?? 999
+  const localGroups = [...categories.map((c) => ({ id: c.id, name: c.name })), { id: 0, name: t.nav.services }]
+    .map((c) => ({
+      ...c,
+      items: localServices
+        .filter((ls) => !policy.isDisabled('local-services', ls.id))
+        .filter((ls) => {
+          const cat = idOf(svcById.get(idOf(ls.service))?.serviceCategory)
+          return c.id === 0 ? !categories.some((x) => x.id === cat) : cat === c.id
+        })
+        .sort((a, b) => orderOf(a) - orderOf(b)),
+    }))
+    .filter((c) => c.items.length > 0)
   const path = pagePath(locale, city.slug)
   const linkify = await createAutoLinker(locale, [path])
   const crumbs = [
@@ -128,6 +146,29 @@ export async function CityTemplate({ locale, city }: { locale: Locale; city: Cit
           <div className="mt-10">
             <ServiceCards locale={locale} services={servicesForCity} layout="stack" />
           </div>
+          {localGroups.length > 0 && (
+            <nav aria-labelledby="prestations-ville" data-local-services className="mt-12">
+              <h2 id="prestations-ville" className="text-2xl font-bold text-ink">
+                {t.city.allServicesTitle(city.name)}
+              </h2>
+              <div className="mt-6 grid gap-x-8 gap-y-7 sm:grid-cols-2 lg:grid-cols-4">
+                {localGroups.map((g) => (
+                  <div key={g.id}>
+                    <h3 className="text-sm font-bold text-hooked">{g.name}</h3>
+                    <ul className="mt-3 space-y-2">
+                      {g.items.map((ls) => (
+                        <li key={ls.id}>
+                          <Link href={pagePath(locale, ls.slug)} className="text-[15px] text-ink/80 hover:text-violet hover:underline">
+                            {policy.anchorFor('local-services', ls.id) ?? ls.h1}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+            </nav>
+          )}
         </div>
       </section>
 
@@ -142,20 +183,6 @@ export async function CityTemplate({ locale, city }: { locale: Locale; city: Cit
             <p className="mt-4 text-sm text-muted">
               {city.isHeadquarters ? t.city.basedIn : t.city.servesFrom(city.name)}
             </p>
-            {localServices.length > 0 && (
-              <ul className="mt-5 flex flex-wrap gap-2">
-                {localServices.map((ls) => (
-                  <li key={ls.id}>
-                    <Link
-                      href={pagePath(locale, ls.slug)}
-                      className="inline-block rounded-full border border-violet/40 px-4 py-1.5 text-sm font-medium text-violet hover:bg-violet hover:text-white"
-                    >
-                      {ls.h1}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            )}
           </div>
           {city.areas && city.areas.length > 0 && (
             <ul className="flex flex-wrap content-start gap-2">

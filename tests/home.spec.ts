@@ -168,3 +168,22 @@ test('accueil : un clic sur l’image d’une carte article ouvre l’article', 
   await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2)
   await page.waitForURL((u) => decodeURI(u.pathname) === decodeURI(href), { timeout: 30_000 })
 })
+
+/** Programme « 32 familles » : la page ville liste ses prestations par catégorie ; chaque lien est local, direct et en 200. */
+for (const path of ['/fr/agence-marketing-agadir', '/en/marketing-agency-rabat']) {
+  test(`prestations locales par catégorie ${path}`, async ({ request }) => {
+    const html = await (await request.get(path)).text()
+    const block = html.match(/<nav[^>]*data-local-services[\s\S]*?<\/nav>/)?.[0] ?? ''
+    const hrefs = [...block.matchAll(/href="([^"]+)"/g)].map((m) => m[1]!)
+    expect(hrefs.length).toBeGreaterThan(0)
+    expect(new Set(hrefs).size).toBe(hrefs.length)
+    for (const h of hrefs.slice(0, 8)) {
+      expect(h.startsWith(`/${path.split('/')[1]}/`)).toBe(true)
+      const r = await request.get(h, { maxRedirects: 0 })
+      expect(r.status(), h).toBe(200)
+      const page = await r.text()
+      expect(page.match(/<h1/g)?.length, h).toBe(1)
+      expect(page, `${h} → page ville`).toContain(`href="${path}"`)
+    }
+  })
+}
