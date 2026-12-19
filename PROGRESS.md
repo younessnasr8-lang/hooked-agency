@@ -1,4 +1,26 @@
-# Progression — 18 décembre 2026
+# Progression — 19 décembre 2026
+
+## 19/12 — Lot 20, phase 1 en production (`73de10c`)
+
+- **Stabilité** : fuite mémoire de la tâche `indexationDaily` corrigée à la source (`parsePage` ne retient plus le HTML
+  des ~625 pages). Avant : arrêt du serveur toutes les ~2 h 10 depuis le 13/12. Après : staging sans redémarrage depuis
+  le 18/12 23:20 ; production : tâche n° 98 (bloquée depuis le 15/12) terminée le 19/12 à 09:20, pic 560 Mio, retour à
+  283 Mio, 0 redémarrage. Prochaine exécution : 20/12 04:40 (à vérifier).
+- **Corrections** : 31 liens EN/AR cassés → 0 (projets non traduits : page française, `hreflang="fr"`, mention de
+  langue) ; bandeau IA → page pilier IA dans les 3 langues ; 11 meta descriptions factuelles ; flèches RTL ; plein écran
+  mobile sur la capture mobile avec indicateur ; `stale-while-revalidate` ~1 jour.
+- **PageSpeed** : « NO_LCP » expliqué et corrigé (défilement d'aimantation de 4 px des carrousels au premier affichage) ;
+  LCP = H1 sur tous les essais en production. Refaire une mesure PageSpeed Insights (quota de l'API épuisé :
+  pagespeed.web.dev).
+- **Carrousels sur les pages locales** : 8 pages ville + 5 agence de communication × ville (FR/EN/AR), sans doublon.
+  Agence digitale × ville : aucune page publiée, aucune créée.
+- Sauvegardes restaurées à l'essai avant chaque passage (`/root/restore-test.sh`), signature SEO identique, leads 1 → 1.
+  Captures : dossier privé `captures-revue/2026-12-19-carrousels-pages-locales`.
+- **Phase 2 bloquée sur une action de la direction** : Search Console non branché en production (clé du compte de
+  service à déposer sur le serveur, voir docs/INDEXATION-MANAGER.md) ; Keyword Planner : export manuel par la direction.
+  Constat de l'audit : champs SEO complets dans les 3 langues pour les contenus publiés ; mot-clé principal absent des
+  10 pages et de l'article ; mémoire de traduction 3 090 segments par langue (EN, AR) ; 30 450 mots-clés, aucune
+  position mesurée.
 
 ## 18/12 — Lot 19 en production (`f33af02`)
 

@@ -1,10 +1,26 @@
 # RESUME — reprise du projet Hooked Agency dans une nouvelle session
 
-Mis à jour le 17/12/2026 (soir). Lire aussi : `CLAUDE.md`, `reports/SUIVI-GLOBAL.md`, `PROGRESS.md`, `CHANGELOG.md`,
+Mis à jour le 19/12/2026. Lire aussi : `CLAUDE.md`, `reports/SUIVI-GLOBAL.md`, `PROGRESS.md`, `CHANGELOG.md`,
 `reports/PHASE2-FEUILLE-DE-ROUTE.md` (section « Lot 18 »), `docs/GOOGLE-DRIVE.md`.
 Le dépôt est **public** : aucun secret, e-mail, nom de client, nom de personne ni identifiant privé ici.
 Contexte privé (identifiant du dossier Drive, inventaire nominatif) : `C:\Users\Youness NASR\hooked-private\` et
 `/srv/hooked-private/` (root, 700) sur le VPS.
+
+## 0. État au 19/12/2026 (à lire en premier)
+
+| | Commit | Remarque |
+|---|---|---|
+| Production | `73de10c` | Lot 20 phase 1 (CHANGELOG 0.42.0) ; retour arrière : `bash /root/pq-run.sh rollback` |
+| Staging | `73de10c` | Validé par `/root/final-stg.sh` |
+
+- Déploiement : `/root/prod-l20b.sh` (modèle à copier : FROM/TO, sauvegarde, **restauration d'essai** par
+  `/root/restore-test.sh`, signature SEO, médias, E2E en lecture seule). Jamais `sync`, `prepare` ni `go-live`.
+- Mémoire : surveiller la tâche `indexationDaily` du 20/12 04:40 (`payload_jobs`, `docker inspect` RestartCount).
+- Phase 2 (SEO/GEO multilingue) et phase 3 (pilotage dans Hooked OS) non commencées hors audit : Search Console à
+  brancher par la direction (`GSC_SERVICE_ACCOUNT_JSON`, `GSC_SITE_URL`, docs/INDEXATION-MANAGER.md), Keyword Planner
+  à exporter. Ne jamais inventer de volumes ni de positions. Ne rien publier sans relecture humaine.
+- Carrousels : réglage unique Hooked OS → Accueil — carrousels de réalisations ; repris par les pages ville et
+  agence de communication / agence digitale × ville (`LOCAL_SHOWCASE_SERVICES` dans `HomeExpertise.tsx`).
 
 ## 1. État au 17/12/2026
 

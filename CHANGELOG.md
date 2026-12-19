@@ -1,5 +1,46 @@
 # Changelog
 
+## 0.42.0 — 19/12/2026 — Lot 20 : stabilité mémoire, liens EN/AR, LCP, carrousels sur les pages locales (`73de10c` en production)
+
+- **Mémoire (cause trouvée et corrigée, sans relever la limite)** : arrêts « heap out of memory » (code 139) toutes les
+  ~2 h 10 en production et en staging depuis le 13/12 (jusqu'à 23 redémarrages par jour). Boucle : la tâche
+  `indexationDaily` lit les ~625 pages du sitemap ; les chaînes extraites par `parsePage` (regex) retenaient tout le
+  HTML de chaque page (chaînes découpées V8, ~300 Mo) → saturation → redémarrage → tâche « en cours » libérée 2 h plus
+  tard → reprise → nouvel arrêt. Profil d'allocation échantillonné en staging : 168 Mo retenus via
+  `undici fullyReadBody → decode`. Correctif : copies détachées (`detach`) dans `parsePage`.
+  Staging : 0 redémarrage depuis le correctif (23:20), tâches terminées à 01:43 et 05:02. Production : tâche n° 98
+  (bloquée depuis le 15/12) terminée le 19/12 à 09:20 sans erreur, 620 URL contrôlées (393 avant), pic 560 Mio,
+  283 Mio après la tâche, 0 redémarrage.
+- **Liens internes EN/AR** : 31 liens cassés → 0 (accueil, portfolio, pages sites web, FR/EN/AR, 9 pages contrôlées
+  en production). Un projet sans traduction pointe vers sa page française avec `hreflang="fr"` et la mention
+  « in French » / « بالفرنسية » ; aucun projet approuvé masqué.
+- **Bandeau IA de l'accueil** : page pilier `agence-intelligence-artificielle` / `ai-agency` /
+  `وكالة-الذكاء-الاصطناعي` (au lieu de la page data).
+- **Meta descriptions des 11 sites web** : présentations factuelles uniques de 96 à 149 caractères
+  (`scripts/project-summaries-set.ts`, champs vides seulement ; staging puis production, sauvegarde
+  `avant-presentations-20261219-0848`, leads 1 → 1).
+- **Flèches RTL** : menu services et villes, CTA secondaire, lien d'étude de cas (`flip-rtl`).
+- **Plein écran sur téléphone** : ouverture sur la capture mobile (plus la page complète ordinateur de 446 Ko),
+  indicateur de chargement.
+- **Cache** : `stale-while-revalidate` ramené d'un an à ~1 jour (`expireTime`), `s-maxage=300` inchangé.
+- **PageSpeed « NO_LCP » (aucun score de performance)** : la piste des carrousels se décalait de 4 px au premier
+  affichage (aimantation de la première carte décalée par `px-1`) ; Chrome compte ce défilement et arrête la mesure du
+  LCP. `scroll-px-1` : aucun changement visuel ; LCP = H1 sur 8 essais sur 8 (2 sur 14 avant). Mesure du 19/12 avant
+  correctif (mobile) : FCP 1,2 s, Speed Index 1,5 s, CLS 0, Accessibilité 93, Bonnes pratiques 100, SEO 100 ; aucune
+  donnée terrain (CrUX).
+- **Carrousels sur les pages locales** : 8 pages ville (agence marketing digital × ville) et 5 pages agence de
+  communication × ville, FR/EN/AR : mêmes quatre carrousels que l'accueil (réglage Hooked OS, mêmes règles de
+  publication), sans projet répété dans « Réalisations liées ». Agence digitale × ville : aucune page publiée (décisions
+  de couverture « en cours » ou « consolidée ») ; les carrousels s'y afficheront à la publication, aucune page créée.
+- Production `94d8d81` → `0745ce6` (`/root/prod-l20.sh`) puis `0745ce6` → `73de10c` (`/root/prod-l20b.sh`), par update :
+  sauvegardes `avant-l20-20261219-0835` et `avant-l20b-20261219-0949` (base + médias) **restaurées à l'essai** dans
+  une base jetable isolée, comptages identiques (leads, clients, médias, projets, services, pages, articles,
+  mots-clés, redirections, utilisateurs) ; médias 344 → 344, 2 372 fichiers ; signature SEO identique (13 pages) ;
+  sitemap 19 pages projet (15 FR + 4 identités traduites) ; E2E 79/79 et 45/45, puis 85/85 et 51/51 ; leads 1 → 1.
+  Staging validé avant chaque passage (CI 0, unitaires 97/97, Hooked OS 6/6, E2E 85/85 et 48/48 puis 91/91 et 54/54).
+- Constat phase 2 : Search Console non branché en production (aucune variable `GSC_*`, `search_performance` vide) ;
+  mots-clés : 30 450 (fourchettes Keyword Planner FR 8 044, EN 10 673, AR 1 952 ; aucune position mesurée).
+
 ## 0.41.0 — 18/12/2026 — Accueil : quatre carrousels de réalisations (`94d8d81` en production)
 
 - Accueil : quatre carrousels indépendants dans l'ordre Google Ads & Meta Ads, SEO & GEO, sites web & e-commerce,
