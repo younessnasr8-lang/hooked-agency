@@ -10,10 +10,10 @@ Contexte privé (identifiant du dossier Drive, inventaire nominatif) : `C:\Users
 
 | | Commit | Remarque |
 |---|---|---|
-| Production | `73de10c` | Lot 20 phase 1 (CHANGELOG 0.42.0) ; retour arrière : `bash /root/pq-run.sh rollback` |
-| Staging | `73de10c` | Validé par `/root/final-stg.sh` |
+| Production | `b200eda` | Lot 20 phase 1 et articles (CHANGELOG 0.42.0 et 0.43.0) ; retour arrière : `bash /root/pq-run.sh rollback` |
+| Staging | `b200eda` | Validé par `/root/final-stg.sh` |
 
-- Déploiement : `/root/prod-l20b.sh` (modèle à copier : FROM/TO, sauvegarde, **restauration d'essai** par
+- Déploiement : `/root/prod-l20c.sh` (modèle à copier : FROM/TO, sauvegarde, **restauration d'essai** par
   `/root/restore-test.sh`, signature SEO, médias, E2E en lecture seule). Jamais `sync`, `prepare` ni `go-live`.
 - Mémoire : surveiller la tâche `indexationDaily` du 20/12 04:40 (`payload_jobs`, `docker inspect` RestartCount).
 - Phase 2 (SEO/GEO multilingue) et phase 3 (pilotage dans Hooked OS) non commencées hors audit : Search Console à

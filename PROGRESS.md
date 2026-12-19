@@ -1,5 +1,11 @@
 # Progression — 19 décembre 2026
 
+## 19/12 (midi) — Articles de l'accueil cliquables (`b200eda` en production)
+
+- Cartes d'articles entièrement cliquables (accueil, blog, articles associés des services), 3 derniers articles
+  publiés dans la langue, CTA vers le blog. 1 seul article publié par langue : les autres attendent la validation
+  éditoriale. E2E production 89/89 et 55/55 ; PageSpeed 100 / 100 maintenu.
+
 ## 19/12 — Lot 20, phase 1 en production (`73de10c`)
 
 - **Stabilité** : fuite mémoire de la tâche `indexationDaily` corrigée à la source (`parsePage` ne retient plus le HTML

@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.43.0 — 19/12/2026 — Articles : cartes cliquables, 3 derniers articles, CTA blog (`b200eda` en production)
+
+- Accueil, « Insights, guides et actualités » : les cartes n'avaient **aucun lien**. Désormais un seul vrai lien HTML
+  par carte (le titre), étendu à toute la carte, image comprise ; même rendu. Jusqu'à 3 articles : les derniers
+  publiés dans la langue, même règle que le blog (sans repli sur une autre langue). Sélection automatique depuis
+  Hooked OS : publier ou retirer un article met l'accueil à jour (invalidation du cache existante). CTA
+  « Voir tous les articles » / « See all articles » / « جميع المقالات » vers `/{langue}/blog`.
+- Contrôle des autres modèles : blog et catégories, « Articles associés » des services (lien sur le titre seulement)
+  → carte entière cliquable ; articles choisis sur une page locale filtrés sur la langue (pas de lien vers une 404).
+  Hubs (Academy) et outils : listes de liens texte, déjà conformes.
+- Production : 1 article publié par langue (13 FR, 13 EN et 2 AR en brouillon, non publiés : validation éditoriale) ;
+  l'accueil en affichera 3 dès leur publication.
+- Production `73de10c` → `b200eda` (`/root/prod-l20c.sh`) : sauvegarde `avant-l20c` restaurée à l'essai, comptages
+  identiques ; médias 344 → 344 ; signature SEO identique ; leads 1 → 1. E2E en lecture seule 89/89 et 55/55
+  (`93025a5` : le test du clic sur l'image défile d'abord jusqu'à la carte ; le lien était correct, vérifié 12 fois).
+  Destinations en 200 dans les 3 langues. PageSpeed Insights (11:52) : Performances 100 mobile et ordinateur.
+
 ## 0.42.0 — 19/12/2026 — Lot 20 : stabilité mémoire, liens EN/AR, LCP, carrousels sur les pages locales (`73de10c` en production)
 
 - **Mémoire (cause trouvée et corrigée, sans relever la limite)** : arrêts « heap out of memory » (code 139) toutes les
