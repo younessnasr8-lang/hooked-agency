@@ -160,8 +160,11 @@ test('accueil : un clic sur l’image d’une carte article ouvre l’article', 
   await page.goto('/fr')
   const card = page.locator('li.card', { has: page.locator('a[href^="/fr/blog/"]') }).first()
   test.skip((await card.count()) === 0, 'aucun article publié')
-  const href = await card.locator('a[href^="/fr/blog/"]').getAttribute('href')
-  const box = (await card.boundingBox())!
-  await page.mouse.click(box.x + 12, box.y + box.height / 2)
-  await page.waitForURL((u) => decodeURI(u.pathname) === decodeURI(href!))
+  const href = (await card.locator('a[href^="/fr/blog/"]').getAttribute('href'))!
+  await card.scrollIntoViewIfNeeded()
+  const box = (await card.locator('> *').first().boundingBox())!
+  // L'image n'est pas un lien : c'est le lien du titre, étendu à toute la carte, qui reçoit le clic.
+  expect(await page.evaluate(([x, y]) => document.elementFromPoint(x!, y!)?.closest('a')?.getAttribute('href') ?? null, [box.x + box.width / 2, box.y + box.height / 2])).toBe(href)
+  await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2)
+  await page.waitForURL((u) => decodeURI(u.pathname) === decodeURI(href), { timeout: 30_000 })
 })
