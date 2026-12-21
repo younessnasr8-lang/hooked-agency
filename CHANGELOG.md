@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.45.0 — 21/12/2026 — Search Console dans Hooked OS (code livré ; données dès l'accès Google accordé)
+## 0.45.0 — 21/12/2026 — Search Console dans Hooked OS (`8e103d9` en production ; données dès l'accès Google accordé)
 
 - Synchronisation **en lecture seule** de `sc-domain:hookeddigitalagency.com` : chaque jour à 05:50 UTC
   (`searchConsoleDaily`). Les 5 derniers jours sont rejoués et l'historique manquant (16 mois au plus) est importé.
