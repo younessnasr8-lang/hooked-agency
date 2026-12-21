@@ -1,4 +1,27 @@
-# Progression — 19 décembre 2026
+# Progression — 21 décembre 2026
+
+## 20-21/12/2026 — Programme « 32 familles » publié en production (`9a61bf6`)
+
+- **Couverture réelle : 864 / 864 pages-langue** (32 familles × Maroc + 8 villes × FR/EN/AR), toutes en 200 sur
+  hookeddigitalagency.com. Pages service × ville publiées : 32 → 249 (217 créées, 651 pages-langue ; les 31 pages
+  existantes des 32 familles et e-réputation × Marrakech inchangées, empreinte vérifiée à chaque lot). Service national
+  **Agence SEA** créé (`/fr/agence-sea`, `/en/sea-agency`, `/ar/وكالة-sea`). Liste complète : `reports/URLS-32-FAMILLES.md`.
+- **Qualité** : 0 anomalie au contrôle (longueurs, FAQ, aucune allégation, aucun bureau revendiqué hors Casablanca) ;
+  paragraphe propre à chaque couple service × ville ; similarité maximale 0,56 (plafond bloquant 0,6) ; mots-clés
+  principal et secondaires ; intention `local-commercial`. Mot-clé principal complété (déduit du H1) sur 6 pages
+  existantes, 16 langues, sans autre changement.
+- **Maillage** : page ville → toutes ses prestations, rangées par les 8 catégories du dashboard ; page locale → service
+  national, page ville, mêmes service dans les autres villes, 12 prestations de la ville (complémentaires d’abord),
+  secteurs, réalisations, articles, contact ; page nationale → ses 8 versions locales. Contrôle public : 0 lien cassé
+  ou redirigé (363 cibles), hreflang réciproques, canonical sur soi, un seul H1, JSON-LD valide (Service, FAQPage,
+  BreadcrumbList), `lang`/`dir="rtl"` corrects.
+- **Sitemaps** : 1 274 adresses, 864/864 pages du programme présentes. **Hooked OS** : 249 pages dans Pages locales,
+  toutes « Contrôle qualité validé » ; décision de la direction consignée (217 cellules manuelles et verrouillées).
+- Production `b200eda` → `9a61bf6` : sauvegarde restaurée à l’essai, signature SEO identique, médias 344 → 344,
+  E2E en lecture seule 91/91 et 57/57, verify-release OK ; sauvegarde avant chaque lot ; leads 1 → 1 ; 0 redémarrage ;
+  tâche `indexationDaily` des 20 et 21/12 terminées sans erreur. hookeddigital.net non touché.
+- Risque assumé à suivre dans Search Console (non branché) : volume de pages locales proches par intention ; conflits
+  surveillés dans `reports/PROGRAMME-32-FAMILLES.md`.
 
 ## 19/12 (midi) — Articles de l'accueil cliquables (`b200eda` en production)
 

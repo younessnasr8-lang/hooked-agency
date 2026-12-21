@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.44.0 — 21/12/2026 — 32 familles × 9 zones × 3 langues (`9a61bf6` en production)
+
+- 864 pages-langue publiées et contrôlées (217 pages service × ville créées, service national Agence SEA) ;
+  page ville : toutes les prestations locales par catégorie ; page locale : prestations complémentaires d’abord.
+- Scripts : `scripts/apply-32-families.ts`, `scripts/apply-sea-service.ts`, `scripts/coverage-direction-32.ts`,
+  `scripts/check-32-families.ts`, contenus `scripts/content-local-pages/gen/` ; tests `tests/unit/families-32.test.ts`.
+- Détails, contrôles et URL : PROGRESS.md (20-21/12) et `reports/URLS-32-FAMILLES.md`.
+
 ## 0.43.0 — 19/12/2026 — Articles : cartes cliquables, 3 derniers articles, CTA blog (`b200eda` en production)
 
 - Accueil, « Insights, guides et actualités » : les cartes n'avaient **aucun lien**. Désormais un seul vrai lien HTML

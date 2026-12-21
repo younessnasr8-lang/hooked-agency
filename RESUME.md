@@ -1,12 +1,18 @@
 # RESUME — reprise du projet Hooked Agency dans une nouvelle session
 
-Mis à jour le 19/12/2026. Lire aussi : `CLAUDE.md`, `reports/SUIVI-GLOBAL.md`, `PROGRESS.md`, `CHANGELOG.md`,
+Mis à jour le 21/12/2026. Lire aussi : `CLAUDE.md`, `reports/SUIVI-GLOBAL.md`, `PROGRESS.md`, `CHANGELOG.md`,
 `reports/PHASE2-FEUILLE-DE-ROUTE.md` (section « Lot 18 »), `docs/GOOGLE-DRIVE.md`.
 Le dépôt est **public** : aucun secret, e-mail, nom de client, nom de personne ni identifiant privé ici.
 Contexte privé (identifiant du dossier Drive, inventaire nominatif) : `C:\Users\Youness NASR\hooked-private\` et
 `/srv/hooked-private/` (root, 700) sur le VPS.
 
-## 0. État au 19/12/2026 (à lire en premier)
+## 0. État au 21/12/2026 (à lire en premier)
+
+- Production et staging en `9a61bf6` : programme 32 familles terminé, 864/864 pages-langue (voir PROGRESS.md,
+  `reports/URLS-32-FAMILLES.md`). Scripts serveur : `/root/fam32.sh` (lot avec sauvegarde horodatée à la seconde et
+  empreinte des pages publiées), `/root/verif32.py <env>` (contrôle des 864 URL), `/root/prod-fam32.sh`.
+
+## 0 bis. État au 19/12/2026
 
 | | Commit | Remarque |
 |---|---|---|

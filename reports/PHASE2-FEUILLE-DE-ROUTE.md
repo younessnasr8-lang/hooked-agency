@@ -263,3 +263,8 @@ Phases, déployées chacune quand tous les contrôles passent :
 18. Fichiers temporaires nettoyés.
 
 Les données de test sont supprimées après la recette.
+
+## 21/12/2026 — Programme 32 familles en production (`9a61bf6`)
+
+864/864 pages-langue publiées (32 familles × Maroc + 8 villes × FR/EN/AR), 0 anomalie au contrôle public,
+sitemap complet, pages gérées dans Hooked OS (Pages locales). Détails : PROGRESS.md, `reports/URLS-32-FAMILLES.md`.

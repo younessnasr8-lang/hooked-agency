@@ -26,10 +26,10 @@ Contrôle de similarité bloquant dans `scripts/apply-32-families.ts`.
 | Catégories : social, création, IA | ✅ |
 | Services `gen/svc-*.ts` : familles 2 à 20 (SEA compris) | ✅ |
 | Services `gen/svc-*.ts` : familles 21 à 32 | ✅ |
-| Décisions de couverture (`scripts/coverage-direction-32.ts`) | écrit, non exécuté |
-| Script de publication par lots (`scripts/apply-32-families.ts`) | à faire |
-| Service national SEA | à faire |
-| Staging → production par lots | à faire |
+| Décisions de couverture (`scripts/coverage-direction-32.ts`) | ✅ staging et production |
+| Script de publication par lots (`scripts/apply-32-families.ts`) | ✅ |
+| Service national SEA | ✅ publié (#178) |
+| Staging → production par lots | ✅ 8 lots, 249 pages locales, 864/864 pages-langue (21/12/2026) |
 
 ## Conflits SEO réels à surveiller (différenciés par l'intention, pas supprimés)
 - SEA / Google Ads / publicité digitale ; agence digitale / agence web / marketing 360 / pages ville.

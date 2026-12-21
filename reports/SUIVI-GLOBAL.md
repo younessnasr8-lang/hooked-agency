@@ -71,3 +71,8 @@ Statuts : ✅ fait et testé · 🟡 prêt, déploiement en attente · 🔵 en c
 | Autorité | Avis Google officiels en lecture seule : note et nombre officiels, avis d'origine, sync quotidienne, accueil + services, ordre et visibilité dans Hooked OS | P1 | 🔵 | Authority & Proof | Approbation Google (ticket 5-4454000042340) | develop : typecheck OK, 83/83 tests unitaires, 37 migrations rejouées sur base vide, rendu local FR/EN/AR | Accès API non approuvé ; GBP_SYNC_ENABLED=false ; politique de confidentialité à valider | Staging : déploiement + variables ; après approbation : activation et tests réels |
 | Hooked OS | 14 agents + AI Director : missions, sources, fréquence, historique, validation humaine | P1 | 🔵 | AI Director | — | Vue /admin/agents (staging 0.26) : missions, statut déclaré, sources, blocages, coût maîtrisé ; historique des exécutions non stocké sur le serveur | Aucun agent actif en production | Versement des rapports validés dans le Centre d'actions |
 | Sécurité | Dépôt GitHub privé, SSH par mot de passe désactivé, phrase de passe sur la clé | P1 | ⏳ | Security & Dev | — | — | Décision de la direction | — |
+
+## 21/12/2026 — Programme 32 familles en production (`9a61bf6`)
+
+864/864 pages-langue publiées (32 familles × Maroc + 8 villes × FR/EN/AR), 0 anomalie au contrôle public,
+sitemap complet, pages gérées dans Hooked OS (Pages locales). Détails : PROGRESS.md, `reports/URLS-32-FAMILLES.md`.
