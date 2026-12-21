@@ -15,8 +15,8 @@ if(!sa&&!ou)throw 0;
 console.log(sa?"type service_account, compte "+j.client_email:"type authorized_user (OAuth lecture seule)"+(j.account?", compte "+j.account:""))}catch{console.log("Fichier invalide : clé de compte de service ou jeton OAuth attendu");process.exit(1)}})' < "$SRC"
 umask 077
 mkdir -p "$DIR"
-chown root:1001 /srv/hooked-secrets "$DIR"
-chmod 750 /srv/hooked-secrets "$DIR"
-install -m 640 -o root -g 1001 "$SRC" "$DST"
+chown 1001:root "$DIR"; chown root:root /srv/hooked-secrets
+chmod 711 /srv/hooked-secrets; chmod 500 "$DIR"
+install -m 400 -o 1001 -g root "$SRC" "$DST"
 shred -u "$SRC" 2>/dev/null || rm -f "$SRC"
-echo "Clé installée : $DST (640 root:1001), copie de dépôt supprimée."
+echo "Clé installée : $DST (400, utilisateur 1001 de l application uniquement), copie de dépôt supprimée."

@@ -45,7 +45,7 @@ scp hooked-indexation-xxxx.json root@<serveur>:/root/secrets/gsc-service-account
 ```
 
 La commande `sudo bash deploy/gsc-key-install.sh` l'installe ensuite dans `/srv/hooked-secrets/gsc/` :
-dossier 750 et fichier 640, propriétaire root, groupe 1001 (utilisateur de l'application). La copie de dépôt est supprimée.
+dossier 500 et fichier 400, propriétaire 1001 (utilisateur `nextjs` de l’application) : lisible par lui seul. La copie de dépôt est supprimée.
 Le dossier est monté **en lecture seule** dans les conteneurs (`/run/hooked-secrets`).
 La clé n'est ni dans Git, ni dans `.env.production`, ni dans les variables d'environnement, ni dans les journaux.
 Seule l'adresse du compte est affichée.
