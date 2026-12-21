@@ -10,8 +10,9 @@ DST=$DIR/gsc-service-account.json
 # Contrôle de forme sans rien afficher de secret
 docker run --rm -i node:22.23.5-alpine node -e '
 let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{try{const j=JSON.parse(s);
-if(j.type!=="service_account"||!j.client_email||!j.private_key)throw 0;
-console.log("type service_account, compte "+j.client_email)}catch{console.log("Fichier invalide : clé de compte de service attendue");process.exit(1)}})' < "$SRC"
+const sa=j.type==="service_account"&&j.client_email&&j.private_key;const ou=j.type==="authorized_user"&&j.client_id&&j.client_secret&&j.refresh_token;
+if(!sa&&!ou)throw 0;
+console.log(sa?"type service_account, compte "+j.client_email:"type authorized_user (OAuth lecture seule)"+(j.account?", compte "+j.account:""))}catch{console.log("Fichier invalide : clé de compte de service ou jeton OAuth attendu");process.exit(1)}})' < "$SRC"
 umask 077
 mkdir -p "$DIR"
 chown root:1001 /srv/hooked-secrets "$DIR"
