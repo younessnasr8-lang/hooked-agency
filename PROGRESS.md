@@ -673,3 +673,10 @@ Pousser sur GitHub dès réception du nom du repo, puis semaine 2.
 - Article « Shopify ou WordPress pour un site e-commerce au Maroc » (FR, brouillon à relire) + script générique scripts/apply-article.ts (contrôles de la méthode, liens internes vérifiés, brouillon uniquement, refuse la production sans ALLOW_PRODUCTION_DRAFT=1). Manque : image et auteur.
 - Avis Google (API Business Profile) : intégration complète prête sur develop, non opérationnelle tant que Google n'a pas approuvé l'accès (ticket 5-4454000042340). Politique de confidentialité : section FR/EN/AR prête en brouillon (scripts/apply-privacy-gbp.ts), à valider par Youness. Doc : docs/GOOGLE-BUSINESS-PROFILE.md.
 - Avis Google simplifiés à la demande de Youness : lecture seule (pas de réponses), accueil + pages services, ordre et visibilité dans Hooked OS, activation par GBP_SYNC_ENABLED après approbation de Google.
+
+## 21/12/2026 — Audit SEO multilingue (lecture seule)
+
+Rapport : `reports/AUDIT-SEO-MULTILINGUE-2026-12-21.md`. Search Console, Bing et IndexNow non branchés (indexation en
+simulation) : aucune donnée Google, indexation et positionnement indiscernables. Technique et langues sains.
+Demande commerciale locale : FR ≈ 500/mois par requête, EN ≈ 50, AR ≈ 0 avec ville. Stratégie par langue et
+corrections prioritaires proposées ; rien n’a été modifié.
