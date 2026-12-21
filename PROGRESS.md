@@ -723,3 +723,16 @@ corrections prioritaires proposées ; rien n’a été modifié.
 - Plan de migration VPS : introuvable dans le dépôt et les sessions passées. La seule mention dit que la migration est
   « reportée ». Question posée à la direction.
 
+
+## 21/12/2026 — Préparation de la migration VPS (aucune bascule)
+
+- Audit en lecture seule : serveur, Docker, volumes, domaines, DNS (Hostinger, TTL 1 800 s), cron, sauvegardes,
+  intégrations et secrets (noms uniquement). Constats de sécurité dans le dossier privé.
+- Lot complet `deploy/migration/backup-bundle.sh` → `/srv/hooked-backups/migration/20261221-1902` (645 Mo).
+  Sommes de contrôle OK ; restauration d'essai isolée sans erreur, comptages identiques à la production.
+- Référence SEO `deploy/migration/seo-baseline.sh` : 1 274 URL (FR 432, EN 421, AR 421), toutes en 200,
+  un seul H1, empreinte title/description/canonical/hreflang/robots par URL.
+- `deploy/migration/restore-bundle.sh` (nouveau serveur uniquement, tâches coupées) et plan `docs/MIGRATION-VPS.md`
+  (transfert, bascule DNS, retour arrière avec l'ancien serveur conservé 14 jours).
+- En attente : IP du nouveau VPS, puis accords pour baisser le TTL et pour la bascule.
+

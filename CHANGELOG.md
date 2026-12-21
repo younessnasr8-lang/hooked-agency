@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.46.1 — 21/12/2026 — Préparation de la migration VPS (aucune bascule)
+
+- `deploy/migration/` : lot complet de sauvegarde, référence SEO URL par URL et restauration sur le nouveau serveur.
+- `docs/MIGRATION-VPS.md` : audit, inventaire des secrets (sans valeurs), transfert, bascule DNS et retour arrière.
+
 ## 0.46.0 — 21/12/2026 — Search Console : connexion OAuth en lecture seule (`3f3476c` en production)
 
 - Global `search-console-connection` : le jeton d'actualisation est chiffré (AES-256-GCM) et jamais lisible par l'API.
