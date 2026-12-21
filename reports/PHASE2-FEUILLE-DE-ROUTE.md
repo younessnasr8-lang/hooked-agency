@@ -268,3 +268,11 @@ Les données de test sont supprimées après la recette.
 
 864/864 pages-langue publiées (32 familles × Maroc + 8 villes × FR/EN/AR), 0 anomalie au contrôle public,
 sitemap complet, pages gérées dans Hooked OS (Pages locales). Détails : PROGRESS.md, `reports/URLS-32-FAMILLES.md`.
+
+
+## 21/12/2026 — Search Console dans Hooked OS (code ; accès Google en attente)
+
+Module de lecture seule livré : synchronisation quotidienne, historique de 16 mois, tableau de bord FR/EN/AR
+(`/admin/search-console`), cannibalisation, recommandations, sitemaps, panneau dans l'éditeur SEO.
+Compte de service `hooked-search-console` créé sans rôle. Son ajout dans Search Console est bloqué par un bug Google.
+Voir CHANGELOG 0.45.0 et `docs/SEARCH-CONSOLE.md`.

@@ -6,7 +6,15 @@ Le dépôt est **public** : aucun secret, e-mail, nom de client, nom de personne
 Contexte privé (identifiant du dossier Drive, inventaire nominatif) : `C:\Users\Youness NASR\hooked-private\` et
 `/srv/hooked-private/` (root, 700) sur le VPS.
 
-## 0. État au 21/12/2026 (à lire en premier)
+## 0. État au 21/12/2026, après-midi (à lire en premier)
+
+- Search Console dans Hooked OS : code livré (CHANGELOG 0.45.0, `docs/SEARCH-CONSOLE.md`). Aucune donnée tant que
+  l'accès Google n'est pas accordé. Compte de service `hooked-search-console` (projet `hooked-indexation`, sans
+  rôle) : Search Console refuse encore de l'ajouter (bug Google). Clé ou jeton à déposer dans
+  `/root/secrets/gsc-service-account.json`, puis `bash deploy/gsc-key-install.sh`, puis
+  `npx tsx scripts/gsc-sync.ts check` et `backfill` dans l'image tools.
+
+## 0 ter. État au 21/12/2026 (à lire en premier)
 
 - Production et staging en `9a61bf6` : programme 32 familles terminé, 864/864 pages-langue (voir PROGRESS.md,
   `reports/URLS-32-FAMILLES.md`). Scripts serveur : `/root/fam32.sh` (lot avec sauvegarde horodatée à la seconde et

@@ -1,5 +1,23 @@
 # Progression — 21 décembre 2026
 
+## 21/12/2026 (après-midi) — Search Console branchée dans Hooked OS (code)
+
+- **Accès Google, au strict nécessaire**. Dans le projet Google Cloud existant `hooked-indexation`, le compte de
+  service `hooked-search-console` a été créé sans aucun rôle IAM, et seule l'API Search Console est activée.
+  Aucun autre accès n'a été modifié, Drive compris. Ajout dans Search Console tenté depuis le compte propriétaire,
+  avec l'accès « limité » (Restreint) : refusé trois fois (« adresse e-mail introuvable »). C'est un bug Google
+  connu sur les comptes de service créés depuis avril 2026. Nouvel essai prévu ; un jeton OAuth en lecture seule
+  est prêt en repli, sous réserve d'accord.
+- **Code** (`35f822a`, `c83b3fb`, `a2d0361`). Synchronisation quotidienne, historique 16 mois, tableau de bord
+  `/admin/search-console` (FR/EN/AR, page, service, ville, langue, pays, requêtes, positions). Il affiche aussi la
+  cannibalisation, des recommandations, les sitemaps et l'indexation par langue. Panneau dans l'éditeur de chaque
+  page ; positions reportées sur les mots-clés. Détails : `docs/SEARCH-CONSOLE.md`.
+- **Secret** : `/srv/hooked-secrets/gsc/`, dossier 500 et fichier 400, propriétaire uid 1001 (utilisateur de
+  l'application). Le fichier est monté en lecture seule et n'est ni dans Git, ni dans `.env`, ni dans les journaux.
+  Pas encore de clé déposée.
+- **Staging** : CI verte (TS 0, 106/106 tests unitaires, lint), migration appliquée (9 colonnes), sans clé.
+  Synchronisation testée : « skipped » journalisé, aucun appel à Google.
+
 ## 20-21/12/2026 — Programme « 32 familles » publié en production (`9a61bf6`)
 
 - **Couverture réelle : 864 / 864 pages-langue** (32 familles × Maroc + 8 villes × FR/EN/AR), toutes en 200 sur

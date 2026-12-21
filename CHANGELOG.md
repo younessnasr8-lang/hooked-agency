@@ -1,5 +1,26 @@
 # Changelog
 
+## 0.45.0 — 21/12/2026 — Search Console dans Hooked OS (code livré ; données dès l'accès Google accordé)
+
+- Synchronisation **en lecture seule** de `sc-domain:hookeddigitalagency.com` : chaque jour à 05:50 UTC
+  (`searchConsoleDaily`). Les 5 derniers jours sont rejoués et l'historique manquant (16 mois au plus) est importé.
+  Deux niveaux par jour : « page » (totaux exacts) et « requête × page ». L'import est idempotent par jour.
+- Rattachement de chaque URL : langue, type de page, service, ville et document Hooked OS (migration
+  `20261221_123354_gsc_search_performance_v2`, colonnes ajoutées sans suppression).
+- Vue **/admin/search-console** (SEO Intelligence → Search Console) : FR/EN/AR, par page, service, ville, pays,
+  appareil et type de page ; requêtes et positions. Elle affiche aussi la cannibalisation, des recommandations
+  issues des données, le suivi des sitemaps et l'indexation par langue.
+- Panneau « Search Console (28 jours) » dans l'éditeur de chaque page. La position réelle est reportée sur les
+  mots-clés suivis.
+- Identifiants : un fichier sur le serveur, monté en lecture seule et lisible par l'application seule. Il n'est
+  ni dans Git, ni dans `.env`, ni dans les journaux (`deploy/gsc-key-install.sh`, `docs/SEARCH-CONSOLE.md`).
+  Formats acceptés : clé de compte de service, ou jeton OAuth `webmasters.readonly` en repli. La soumission
+  de sitemap par l'API est désactivée par défaut.
+- Correctif : colonne `ui_texts … city_all_services_title`, manquante depuis le lot 32 familles, ajoutée.
+- Google Cloud (projet existant `hooked-indexation`) : compte de service `hooked-search-console` créé **sans rôle**,
+  API Search Console activée. Search Console refuse pour l'instant de l'ajouter (« adresse e-mail introuvable »),
+  un bug Google connu depuis avril 2026 sur les comptes de service récents.
+
 ## 0.44.0 — 21/12/2026 — 32 familles × 9 zones × 3 langues (`9a61bf6` en production)
 
 - 864 pages-langue publiées et contrôlées (217 pages service × ville créées, service national Agence SEA) ;

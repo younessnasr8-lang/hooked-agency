@@ -83,3 +83,11 @@ Rapport : `reports/AUDIT-SEO-MULTILINGUE-2026-12-21.md`. Search Console, Bing et
 simulation) : aucune donnée Google, indexation et positionnement indiscernables. Technique et langues sains.
 Demande commerciale locale : FR ≈ 500/mois par requête, EN ≈ 50, AR ≈ 0 avec ville. Stratégie par langue et
 corrections prioritaires proposées ; rien n’a été modifié.
+
+
+## 21/12/2026 — Search Console dans Hooked OS (code ; accès Google en attente)
+
+Module de lecture seule livré : synchronisation quotidienne, historique de 16 mois, tableau de bord FR/EN/AR
+(`/admin/search-console`), cannibalisation, recommandations, sitemaps, panneau dans l'éditeur SEO.
+Compte de service `hooked-search-console` créé sans rôle. Son ajout dans Search Console est bloqué par un bug Google.
+Voir CHANGELOG 0.45.0 et `docs/SEARCH-CONSOLE.md`.
