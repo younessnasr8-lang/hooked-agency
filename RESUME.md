@@ -8,11 +8,14 @@ Contexte privé (identifiant du dossier Drive, inventaire nominatif) : `C:\Users
 
 ## 0. État au 21/12/2026, après-midi (à lire en premier)
 
-- Search Console dans Hooked OS : code livré (CHANGELOG 0.45.0, `docs/SEARCH-CONSOLE.md`). Aucune donnée tant que
-  l'accès Google n'est pas accordé. Compte de service `hooked-search-console` (projet `hooked-indexation`, sans
-  rôle) : Search Console refuse encore de l'ajouter (bug Google). Clé ou jeton à déposer dans
-  `/root/secrets/gsc-service-account.json`, puis `bash deploy/gsc-key-install.sh`, puis
-  `npx tsx scripts/gsc-sync.ts check` et `backfill` dans l'image tools.
+- Search Console dans Hooked OS (CHANGELOG 0.45.0 et 0.46.0, `docs/SEARCH-CONSOLE.md`), `3f3476c` en production.
+  - Connexion par OAuth en lecture seule : client « Hooked OS Search Console (lecture seule) » du projet
+    `hooked-indexation`, application publiée en production, portée `webmasters.readonly`.
+  - Reste à faire :
+    1. copier le JSON du client dans `/root/secrets/` puis lancer `sudo sh deploy/gsc-key-install.sh <fichier>` ;
+    2. dans `/admin/search-console`, cliquer « Connecter Search Console » avec le compte propriétaire ;
+    3. lancer le contrôle `scripts/gsc-sync.ts check` dans l'image tools.
+  - Le compte de service `hooked-search-console` (sans rôle) reste inutilisé : Google refuse de l'ajouter (bug).
 
 ## 0 ter. État au 21/12/2026 (à lire en premier)
 

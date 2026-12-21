@@ -85,6 +85,29 @@ Demande commerciale locale : FR ≈ 500/mois par requête, EN ≈ 50, AR ≈ 0 a
 corrections prioritaires proposées ; rien n’a été modifié.
 
 
+## 21/12/2026 — Search Console : connexion OAuth en lecture seule (`3f3476c` en production)
+
+- Option 2 retenue par la direction : client OAuth « Hooked OS Search Console (lecture seule) » dans `hooked-indexation`.
+  - Application Externe, publiée « En production » : le jeton n'expire pas au bout de 7 jours.
+  - Portée unique `webmasters.readonly` (non sensible) ; domaine autorisé `hookeddigitalagency.com`.
+  - Redirection unique : `os.hookeddigitalagency.com/api/search-performance/gsc-oauth/callback`.
+- Hooked OS : bouton « Connecter Search Console (lecture seule) », réservé aux administrateurs.
+  - Au retour de Google, le serveur vérifie le state, la portée exacte et l'accès à `sc-domain:hookeddigitalagency.com`.
+  - Le jeton d'actualisation est chiffré en base et renouvelé automatiquement.
+  - L'historique est importé à la connexion.
+- Inspection d'URL réelle en production dès la connexion. IndexNow, Bing et la soumission de sitemap restent coupés.
+- Staging : CI (108 tests), E2E os 6/6, publics 93/93 + 56/56, verify-release OK.
+- Production `8e103d9 → 3f3476c` :
+  - sauvegarde `avant-gsc-oauth-20261221-1439` restaurée à l'essai, comptages identiques ;
+  - signature SEO identique sur 13 pages, médias 344 → 344, E2E 91/91 + 57/57, leads 1 → 1.
+- En attente :
+  1. la direction télécharge le JSON du client OAuth et le copie sur le serveur ;
+  2. installation par `deploy/gsc-key-install.sh` ;
+  3. consentement Google de la direction avec le compte propriétaire ;
+  4. import et contrôle des données réelles.
+- Plan de migration VPS : introuvable dans le dépôt et les sessions passées. La seule mention dit que la migration est
+  « reportée ». Question posée à la direction.
+
 ## 21/12/2026 — Search Console dans Hooked OS (code ; accès Google en attente)
 
 Module de lecture seule livré : synchronisation quotidienne, historique de 16 mois, tableau de bord FR/EN/AR

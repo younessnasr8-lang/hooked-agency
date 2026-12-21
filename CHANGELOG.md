@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.46.0 — 21/12/2026 — Search Console : connexion OAuth en lecture seule (`3f3476c` en production)
+
+- Global `search-console-connection` : le jeton d'actualisation est chiffré (AES-256-GCM) et jamais lisible par l'API.
+  Migration additive `20261221_140422_gsc_oauth_connection`.
+- Routes `/api/search-performance/gsc-oauth/{connect,callback,disconnect}`, réservées aux administrateurs. Elles exigent :
+  - un state signé ;
+  - une portée exactement égale à `webmasters.readonly` ;
+  - un accès réel à la propriété.
+- Propriété verrouillée sur `sc-domain:hookeddigitalagency.com`. Inspection d'URL en production dès la connexion,
+  sans soumission : IndexNow, Bing et sitemap restent coupés.
+- `deploy/gsc-key-install.sh` installe aussi le client OAuth (400, uid 1001), sans afficher de secret.
+
 ## 0.45.0 — 21/12/2026 — Search Console dans Hooked OS (`8e103d9` en production ; données dès l'accès Google accordé)
 
 - Synchronisation **en lecture seule** de `sc-domain:hookeddigitalagency.com` : chaque jour à 05:50 UTC
