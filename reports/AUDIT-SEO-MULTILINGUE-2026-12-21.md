@@ -90,3 +90,27 @@ volume, position, URL cible), journal `integration-runs`.
 3. tableau « Langues » : par langue × ville × service, pages publiées / indexées / avec impressions / avec clics,
    positions moyennes, requêtes principales, pages sans impression après 60 jours.
 Aucun chiffre ne sera saisi ou estimé à la main : toutes les valeurs proviendront de Google, Bing ou Keyword Planner.
+
+## 7. Relevé Search Console (lecture seule, 21/12/2026, via Chrome)
+
+Propriété **Domaine** `sc-domain:hookeddigitalagency.com` (existante, aucune création). Données disponibles depuis le
+12/12/2026 seulement (dernier jour publié : 19/12).
+
+| | Clics | Impressions | CTR | Position moyenne | Requêtes |
+|---|---|---|---|---|---|
+| Total | 9 | 798 | 1,1 % | 29,3 | 245 |
+| FR (`/fr/`) | 3 | 333 | 0,9 % | 43,5 | 108 |
+| EN (`/en/`) | 2 | 399 | 0,5 % | 23,6 | 120 |
+| AR (`/ar/`) | 0 | 66 | 0 % | 12,2 | 7 |
+
+- Indexation : **550 pages indexées**, 83 non indexées : noindex 25 (catégories de blog vides — voulu ; `/fr/blog`,
+  `/en/blog`, `/ar/blog`, `/en/academy`, `/ar/الاكاديمية` vus en noindex avant correction, aujourd’hui `index, follow`),
+  404 : 7 (anciennes URL de projets EN/AR non traduits et `/ar/المرصد`), robots.txt : 1, redirection : 3,
+  « détectée, non indexée » : 25, « explorée, non indexée » : 22. Les 651 pages du 20/12 ne sont pas encore comptées.
+- Sitemap : `https://hookeddigitalagency.com/sitemap.xml` envoyé le 13/12, lu le 20/12, « Opération effectuée »,
+  620 pages découvertes (le sitemap en compte aujourd’hui 1 274).
+- L’anglais reçoit déjà la moitié des impressions, sur des requêtes internationales « … agency morocco »
+  (positions 14 à 20 : « mobile app agency morocco », « mobile application development agency morocco »).
+  L’arabe apparaît sur des requêtes de prix et de services sans ville (« اسعار اعلانات اليوتيوب », position 15).
+- Conclusion révisée : les pages EN et AR **sont indexées** ; le problème est le **positionnement** (site récent,
+  positions 12 à 44) et l’absence de synchronisation avec Hooked OS, pas l’indexation.
