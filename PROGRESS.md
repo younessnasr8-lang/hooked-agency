@@ -15,7 +15,8 @@
 - **Secret** : `/srv/hooked-secrets/gsc/`, dossier 500 et fichier 400, propriétaire uid 1001 (utilisateur de
   l'application). Le fichier est monté en lecture seule et n'est ni dans Git, ni dans `.env`, ni dans les journaux.
   Pas encore de clé déposée.
-- **Staging** : CI verte (TS 0, 106/106 tests unitaires, lint), migration appliquée (9 colonnes), sans clé.
+- **Staging `8e103d9`** : CI verte (TS 0, 106/106 tests unitaires, lint), E2E 6/6, 93/93 et 56/56, verify-release OK, migration appliquée (9 colonnes), sans clé.
+- **Production `9a61bf6` → `8e103d9`** (`/root/prod-gsc.sh`) : sauvegarde `avant-gsc-20261221-1326` restaurée à l’essai avec des comptages identiques ; signature SEO identique ; médias 344 → 344 ; E2E en lecture seule 91/91 et 57/57 ; leads 1 → 1. Routes Search Console refusées aux anonymes (403) ; dossier de clé lisible par l’application ; `gsc-sync check` : « aucune clé lisible », comme attendu. Retour arrière : `bash /root/pq-run.sh rollback`.
   Synchronisation testée : « skipped » journalisé, aucun appel à Google.
 
 ## 20-21/12/2026 — Programme « 32 familles » publié en production (`9a61bf6`)
