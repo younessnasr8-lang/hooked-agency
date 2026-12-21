@@ -9,10 +9,10 @@ import { STATE_TTL_MS } from './config'
  */
 type StateBody = { n: string; u: string; e: number }
 
-export function createState(userId: string | number, now = Date.now()): string {
+export function createState(userId: string | number, now = Date.now(), purpose = 'gbp-oauth-state'): string {
   const body: StateBody = { n: crypto.randomBytes(18).toString('base64url'), u: String(userId), e: now + STATE_TTL_MS }
   const b = Buffer.from(JSON.stringify(body)).toString('base64url')
-  return `${b}.${signFor('gbp-oauth-state', b)}`
+  return `${b}.${signFor(purpose, b)}`
 }
 
 export type StateCheck = { ok: true } | { ok: false; reason: 'missing' | 'mismatch' | 'signature' | 'expired' | 'user' | 'format' }
@@ -22,12 +22,13 @@ export function verifyState(
   fromCookie: string | null | undefined,
   userId: string | number | null | undefined,
   now = Date.now(),
+  purpose = 'gbp-oauth-state',
 ): StateCheck {
   if (!fromQuery || !fromCookie) return { ok: false, reason: 'missing' }
   if (!safeEqual(fromQuery, fromCookie)) return { ok: false, reason: 'mismatch' }
   const [b, sig] = fromQuery.split('.')
   if (!b || !sig) return { ok: false, reason: 'format' }
-  if (!safeEqual(sig, signFor('gbp-oauth-state', b))) return { ok: false, reason: 'signature' }
+  if (!safeEqual(sig, signFor(purpose, b))) return { ok: false, reason: 'signature' }
   let body: StateBody
   try {
     body = JSON.parse(Buffer.from(b, 'base64url').toString('utf8')) as StateBody

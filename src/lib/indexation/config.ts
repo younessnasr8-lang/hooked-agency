@@ -46,7 +46,7 @@ export function modeReason(): string {
   if (siteHost() !== PRODUCTION_HOST) why.push(`site ${siteHost() || 'inconnu'} (≠ ${PRODUCTION_HOST})`)
   if (env('SITE_INDEXABLE') !== 'true') why.push('SITE_INDEXABLE ≠ true')
   if (env('INDEXATION_ENABLED') !== 'true') why.push('INDEXATION_ENABLED ≠ true')
-  return `Simulation (aucune soumission) : ${why.join(', ')}.`
+  return `Simulation (aucune soumission) : ${why.join(', ')}.${inspectionAllowed() ? ' Inspection Google en lecture seule autorisée (dès que Search Console est connectée).' : ''}`
 }
 
 /** Base des requêtes de contrôle : l'application elle-même (le staging est protégé par mot de passe côté proxy). */
@@ -65,8 +65,18 @@ export function indexNowKey(): string | null {
 
 /** Propriété Search Console : « sc-domain:hookeddigitalagency.com » (propriété de domaine) ou « https://…/ ». */
 export const DEFAULT_GSC_SITE = 'sc-domain:hookeddigitalagency.com'
+/** Propriété unique autorisée : toute autre valeur de GSC_SITE_URL (autre domaine, hookeddigital.net…) est refusée. */
 export function gscSite(): string | null {
-  return env('GSC_SITE_URL') || DEFAULT_GSC_SITE
+  const v = env('GSC_SITE_URL')
+  return !v || v === DEFAULT_GSC_SITE ? DEFAULT_GSC_SITE : null
+}
+
+/**
+ * Inspection d'URL (lecture seule, URL Inspection API) : autorisée en production dès que Search Console est connectée,
+ * indépendamment de INDEXATION_ENABLED, qui ne commande que les soumissions (IndexNow, Bing, sitemap).
+ */
+export function inspectionAllowed() {
+  return env('SITE_INDEXABLE') === 'true' && siteHost() === PRODUCTION_HOST
 }
 
 /** Search Console connectée : clé du compte de service lisible (fichier monté en lecture seule, voir google/serviceAccount). */

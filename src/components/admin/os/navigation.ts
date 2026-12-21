@@ -83,6 +83,7 @@ export const NAV: NavGroup[] = [
       { id: 'competitor-observations', label: 'Relevés concurrents', icon: 'Eye', href: c('competitor-observations'), access: { collection: 'competitor-observations' } },
       { id: 'search-console', label: 'Search Console (FR · EN · AR)', icon: 'Globe', href: '/admin/search-console', access: { roles: SEO }, note: 'Performances réelles par page, service, ville, langue et pays ; cannibalisation ; recommandations' },
       { id: 'gsc', label: 'Données Search Console (lignes)', icon: 'Globe', href: c('search-performance', where('source', 'equals', 'gsc')), access: { collection: 'search-performance' } },
+      { id: 'gsc-connection', label: 'Search Console — état de la connexion', icon: 'Database', href: g('search-console-connection'), access: { global: 'search-console-connection' }, note: 'Lecture seule (aucun secret affiché)' },
       { id: 'bing', label: 'Performances Bing', icon: 'Globe', href: c('search-performance', where('source', 'equals', 'bing')), status: 'credentials', note: 'Clé API Bing Webmaster non configurée ; import CSV possible', access: { collection: 'search-performance' } },
       { id: 'coverage', label: 'Couverture services × villes', icon: 'Map', href: '/admin/coverage', legacy: 'Lien « Couverture »' },
       { id: 'coverage-decisions', label: 'Décisions de couverture', icon: 'ListChecks', href: c('coverage-decisions'), access: { collection: 'coverage-decisions' }, note: 'Motif de chaque combinaison différée ou consolidée' },

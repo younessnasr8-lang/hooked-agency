@@ -125,6 +125,7 @@ export async function SearchConsoleView({ initPageResult, params, searchParams }
   if (!req.user) redirect('/admin/login')
   const allowed = hasRole(req.user as { roles?: Role[] }, 'admin', 'seo', 'analyst')
   const canAct = hasRole(req.user as { roles?: Role[] }, 'admin', 'seo')
+  const isAdmin = hasRole(req.user as { roles?: Role[] }, 'admin')
   const sp = (searchParams ?? {}) as Record<string, string | undefined>
   const lang = (['all', 'fr', 'en', 'ar'].includes(sp.lang ?? '') ? sp.lang : 'all') as Lang
   const days = PERIODS.includes(Number(sp.days)) ? Number(sp.days) : 28
@@ -147,7 +148,7 @@ export async function SearchConsoleView({ initPageResult, params, searchParams }
             <div style={box}>
               <div>
                 <strong>Connexion : {d.status.configured ? 'active' : 'non configurée'}</strong>
-                {d.status.serviceAccount ? ` · compte de service ${d.status.serviceAccount} (accès « Restreint », lecture seule)` : ''}
+                {d.status.serviceAccount ? ` · identifiant : ${d.status.serviceAccount}` : ''}
               </div>
               <div style={{ fontSize: 12, opacity: 0.75, marginTop: 4 }}>
                 Données en base : {d.status.first ? `${d.status.first} → ${d.status.last}` : 'aucune'} · {nf(d.status.rows)} lignes · synchronisation automatique chaque jour à 05:50 UTC
@@ -157,7 +158,30 @@ export async function SearchConsoleView({ initPageResult, params, searchParams }
                   Dernière synchronisation : {new Date(d.status.runs[0].createdAt).toLocaleString('fr-FR', { dateStyle: 'short', timeStyle: 'short' })} — {d.status.runs[0].status} — {d.status.runs[0].message}
                 </div>
               )}
-              {canAct && <SearchConsoleSync />}
+              <div style={{ fontSize: 12, marginTop: 8 }}>
+                Connexion OAuth (lecture seule, webmasters.readonly) :{' '}
+                <strong>
+                  {d.status.oauth.status === 'connected'
+                    ? `connectée${d.status.oauth.permissionLevel ? ` — niveau ${d.status.oauth.permissionLevel}` : ''}`
+                    : d.status.oauth.status === 'reauth-required'
+                      ? 'reconnexion nécessaire'
+                      : d.status.oauth.status === 'error'
+                        ? 'erreur'
+                        : 'non connectée'}
+                </strong>
+                {d.status.oauth.connectedAt ? ` depuis le ${new Date(d.status.oauth.connectedAt).toLocaleString('fr-FR', { dateStyle: 'short', timeStyle: 'short' })}` : ''}
+                {d.status.oauth.lastError ? ` · ${d.status.oauth.lastError}` : ''}
+                {!d.status.oauth.clientReady && ' · client OAuth non déposé sur le serveur'}
+              </div>
+              {sp.gsc && <div style={{ fontSize: 12, marginTop: 4 }}>Retour de Google : {sp.gsc}</div>}
+              {isAdmin && d.status.oauth.clientReady && d.status.oauth.status !== 'connected' && (
+                <div style={{ marginTop: 8 }}>
+                  <a className="btn btn--style-primary btn--size-small" href="/api/search-performance/gsc-oauth/connect">
+                    Connecter Search Console (lecture seule)
+                  </a>
+                </div>
+              )}
+              {canAct && <SearchConsoleSync connected={d.status.oauth.status === 'connected'} admin={isAdmin} />}
             </div>
 
             <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 8 }}>

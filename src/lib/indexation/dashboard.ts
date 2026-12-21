@@ -1,5 +1,6 @@
 import type { Payload } from 'payload'
 import type { TechIssue } from './analyze'
+import { ensureGscOAuth } from '../searchconsole/oauth'
 import {
   INSPECTIONS_PER_DAY,
   MANUAL_REQUESTS_PER_DAY,
@@ -15,6 +16,7 @@ import {
 
 /** Données du tableau de bord Indexation Manager : uniquement ce qui a été observé (aucune estimation). */
 export async function indexationDashboard(payload: Payload) {
+  await ensureGscOAuth(payload).catch(() => undefined)
   const urls = (
     await payload.find({ collection: 'index-urls', overrideAccess: true, limit: 0, pagination: false, depth: 0, sort: '-manualPriority' })
   ).docs as unknown as {

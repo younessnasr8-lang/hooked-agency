@@ -6,9 +6,16 @@ import { useDocumentInfo } from '@payloadcms/ui'
 const btn: React.CSSProperties = { padding: '4px 10px', borderRadius: 6, border: '1px solid var(--theme-elevation-250)', background: 'var(--theme-elevation-50)', cursor: 'pointer', fontSize: 12 }
 
 /** Bouton « Synchroniser maintenant » (5 derniers jours + historique manquant), lancé en arrière-plan. */
-export function SearchConsoleSync() {
+export function SearchConsoleSync({ connected = false, admin = false }: { connected?: boolean; admin?: boolean }) {
   const [msg, setMsg] = useState('')
   const [busy, setBusy] = useState(false)
+  const disconnect = async () => {
+    setBusy(true)
+    const r = await fetch('/api/search-performance/gsc-oauth/disconnect', { method: 'POST', credentials: 'include' })
+    const j = (await r.json().catch(() => ({}))) as { message?: string; error?: string }
+    setMsg(j.message ?? j.error ?? `Erreur ${r.status}`)
+    setBusy(false)
+  }
   const run = (mode: 'daily' | 'backfill') => async () => {
     setBusy(true)
     const r = await fetch('/api/search-performance/gsc-sync', { method: 'POST', credentials: 'include', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ mode }) })
@@ -24,6 +31,11 @@ export function SearchConsoleSync() {
       <button type="button" style={btn} disabled={busy} onClick={run('backfill')} title="Importe tous les jours disponibles chez Google qui manquent dans Hooked OS">
         Importer tout l’historique manquant
       </button>
+      {admin && connected && (
+        <button type="button" style={btn} disabled={busy} onClick={disconnect} title="Révoque le jeton chez Google ; les données importées sont conservées">
+          Déconnecter
+        </button>
+      )}
       {msg && <span style={{ fontSize: 12, opacity: 0.8 }}>{msg}</span>}
     </div>
   )

@@ -11,10 +11,13 @@ import config from '../src/payload.config'
 import { googleToken } from '../src/lib/google/serviceAccount'
 import { gscConfigured, gscServiceAccountEmail, gscSite } from '../src/lib/indexation/config'
 import { syncSearchConsole } from '../src/lib/searchconsole/sync'
+import { ensureGscOAuth } from '../src/lib/searchconsole/oauth'
 
 const mode = process.argv[2] ?? 'daily'
 
 async function check() {
+  const payload = await getPayload({ config })
+  await ensureGscOAuth(payload, true)
   console.log(`propriété : ${gscSite()} · compte : ${gscServiceAccountEmail() ?? 'aucune clé lisible'}`)
   if (!gscConfigured()) process.exit(2)
   const token = await googleToken('https://www.googleapis.com/auth/webmasters.readonly')

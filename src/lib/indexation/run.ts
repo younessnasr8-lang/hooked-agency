@@ -30,10 +30,12 @@ import {
   fetchBase,
   gscConfigured,
   gscSitemapSubmitAllowed,
+  inspectionAllowed,
   indexNowKey,
   indexationMode,
   siteUrl,
 } from './config'
+import { ensureGscOAuth } from '../searchconsole/oauth'
 import { bingSubmitFeed, gscInspect, gscListSitemaps, gscSubmitSitemap, indexNowSubmit, readonlyToken } from './engines'
 
 /**
@@ -306,13 +308,17 @@ async function doRun(payload: Payload, kind: RunKind) {
 
   // 5. Google Search Console : sitemap et inspections (passage quotidien ou manuel uniquement)
   let inspected = 0
-  let googleNote = live ? (gscConfigured() ? '' : 'Search Console non connectée (clé du compte de service, GSC_SITE_URL)') : 'Simulation : aucune requête Google'
-  if (live && gscConfigured() && kind !== 'quick') {
+  // Lecture Search Console (état du sitemap, inspection d'URL) : production + connexion. Les soumissions (sitemap, Bing)
+  // exigent en plus le mode « live » (INDEXATION_ENABLED=true).
+  await ensureGscOAuth(payload)
+  const canRead = live || inspectionAllowed()
+  let googleNote = canRead ? (gscConfigured() ? '' : 'Search Console non connectée') : 'Simulation : aucune requête Google'
+  if (canRead && gscConfigured() && kind !== 'quick') {
     const feed = `${siteUrl()}/sitemap.xml`
     try {
       const list = await gscListSitemaps()
       const known = list.sitemaps.find((s) => s.path === feed)
-      if ((!list.ok || !known) && gscSitemapSubmitAllowed()) {
+      if ((!list.ok || !known) && live && gscSitemapSubmitAllowed()) {
         const r = await gscSubmitSitemap(feed)
         await log(payload, { engine: 'google-sitemap', action: 'submit', urlCount: inv.size, sample: feed, httpStatus: r.status, ok: r.ok, simulated: false, message: r.message })
       } else if (!list.ok || !known) {
@@ -323,7 +329,7 @@ async function doRun(payload: Payload, kind: RunKind) {
     } catch (e) {
       await log(payload, { engine: 'google-sitemap', action: 'submit', urlCount: 0, ok: false, simulated: false, message: (e as Error).message })
     }
-    if (bingConfigured() && kind === 'daily' && new Date().getUTCDay() === 1) {
+    if (live && bingConfigured() && kind === 'daily' && new Date().getUTCDay() === 1) {
       const r = await bingSubmitFeed(feed).catch((e) => ({ ok: false, status: 0, message: (e as Error).message }))
       await log(payload, { engine: 'bing', action: 'submit-feed', urlCount: 0, sample: feed, httpStatus: r.status, ok: r.ok, simulated: false, message: r.message })
     }
@@ -431,8 +437,9 @@ function rank(r: Row) {
 
 /** Inspection d'une URL à la demande (bouton du tableau de bord), dans la limite du quota journalier. */
 export async function inspectOne(payload: Payload, url: string) {
-  if (indexationMode() !== 'live') return { ok: false, message: 'Simulation : aucune requête Google hors production.' }
-  if (!gscConfigured()) return { ok: false, message: 'Search Console non connectée (clé du compte de service, GSC_SITE_URL).' }
+  if (indexationMode() !== 'live' && !inspectionAllowed()) return { ok: false, message: 'Simulation : aucune requête Google hors production.' }
+  await ensureGscOAuth(payload)
+  if (!gscConfigured()) return { ok: false, message: 'Search Console non connectée.' }
   if ((await inspectionsToday(payload)) >= INSPECTIONS_PER_DAY()) return { ok: false, message: 'Quota journalier d’inspections atteint.' }
   const row = (await payload.find({ collection: 'index-urls', overrideAccess: true, where: { url: { equals: url } }, limit: 1, depth: 0 })).docs[0] as unknown as Row | undefined
   if (!row) return { ok: false, message: 'URL inconnue du registre (absente du sitemap).' }

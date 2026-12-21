@@ -196,6 +196,7 @@ export interface Config {
     'ui-texts-resources': UiTextsResource;
     'ui-texts-cases': UiTextsCase;
     'google-business': GoogleBusiness;
+    'search-console-connection': SearchConsoleConnection;
     'home-expertise': HomeExpertise;
     'payload-jobs-stats': PayloadJobsStat;
   };
@@ -210,6 +211,7 @@ export interface Config {
     'ui-texts-resources': UiTextsResourcesSelect<false> | UiTextsResourcesSelect<true>;
     'ui-texts-cases': UiTextsCasesSelect<false> | UiTextsCasesSelect<true>;
     'google-business': GoogleBusinessSelect<false> | GoogleBusinessSelect<true>;
+    'search-console-connection': SearchConsoleConnectionSelect<false> | SearchConsoleConnectionSelect<true>;
     'home-expertise': HomeExpertiseSelect<false> | HomeExpertiseSelect<true>;
     'payload-jobs-stats': PayloadJobsStatsSelect<false> | PayloadJobsStatsSelect<true>;
   };
@@ -6895,6 +6897,29 @@ export interface GoogleBusiness {
   createdAt?: string | null;
 }
 /**
+ * Lecture seule de sc-domain:hookeddigitalagency.com. Connexion et déconnexion : Hooked OS → SEO Intelligence → Search Console.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "search-console-connection".
+ */
+export interface SearchConsoleConnection {
+  id: number;
+  status?: ('disconnected' | 'connected' | 'reauth-required' | 'error') | null;
+  site?: string | null;
+  /**
+   * Niveau d’accès du compte Google sur la propriété (renvoyé par Google).
+   */
+  permissionLevel?: string | null;
+  grantedScopes?: string | null;
+  connectedAt?: string | null;
+  connectedBy?: (number | null) | User;
+  refreshTokenEnc?: string | null;
+  tokenUpdatedAt?: string | null;
+  lastError?: string | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
  * Quatre carrousels de l’accueil, dans l’ordre de la liste : Google Ads & Meta Ads, SEO & GEO, sites web & e-commerce, branding. Seuls les projets et médias autorisés s’affichent ; un carrousel vide est masqué.
  *
  * This interface was referenced by `Config`'s JSON-Schema
@@ -7683,6 +7708,24 @@ export interface GoogleBusinessSelect<T extends boolean = true> {
   lastSuccessAt?: T;
   lastSyncStatus?: T;
   lastSyncMessage?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "search-console-connection_select".
+ */
+export interface SearchConsoleConnectionSelect<T extends boolean = true> {
+  status?: T;
+  site?: T;
+  permissionLevel?: T;
+  grantedScopes?: T;
+  connectedAt?: T;
+  connectedBy?: T;
+  refreshTokenEnc?: T;
+  tokenUpdatedAt?: T;
+  lastError?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

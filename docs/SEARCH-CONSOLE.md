@@ -62,3 +62,31 @@ npx tsx scripts/gsc-sync.ts backfill   # tout l'historique disponible
 ```
 
 Dans Hooked OS : SEO Intelligence → Search Console → « Synchroniser maintenant » ou « Importer tout l'historique manquant ».
+
+## Connexion OAuth en lecture seule (mode retenu le 21/12/2026)
+
+Le compte de service ne peut pas être ajouté pour l'instant (bug Google). La connexion passe donc par OAuth,
+avec le compte propriétaire de la propriété.
+
+- Projet Google Cloud `hooked-indexation`, Google Auth Platform :
+  - application « Hooked OS Search Console », de type Externe, **en production** : le jeton n'expire pas au bout de 7 jours ;
+  - domaine autorisé : `hookeddigitalagency.com` ;
+  - portée unique : `webmasters.readonly`, classée non sensible par Google, donc sans validation à demander.
+- Client OAuth « Application Web ». Redirection unique :
+  `https://os.hookeddigitalagency.com/api/search-performance/gsc-oauth/callback`.
+  La direction télécharge le JSON du client puis le copie sur le serveur, par exemple dans
+  `/root/secrets/gsc-oauth-client.json`. `sudo sh deploy/gsc-key-install.sh <fichier>` l'installe en
+  `/srv/hooked-secrets/gsc/gsc-oauth-client.json` (400, uid 1001).
+- Hooked OS → SEO Intelligence → Search Console → « Connecter Search Console (lecture seule) » (administrateur, 2FA).
+  Choisir le compte propriétaire de la propriété, puis accepter.
+- Au retour de Google, le serveur contrôle trois choses :
+  - le `state` signé, lié à l'administrateur, à usage unique et valable 10 minutes ;
+  - la portée : **exactement** `webmasters.readonly`, sinon refus ;
+  - l'accès réel à `sc-domain:hookeddigitalagency.com`, sinon refus.
+- Le jeton d'actualisation est chiffré en base (AES-256-GCM, global `search-console-connection`). Il n'est jamais lisible
+  par l'API. L'historique est ensuite importé en arrière-plan.
+- Renouvellement du jeton d'accès automatique. Si Google révoque l'accès : statut « reconnexion nécessaire »,
+  sans autre effet. « Déconnecter » révoque le jeton chez Google ; les données importées sont conservées.
+- Inspection d'URL : en production dès que Search Console est connectée, **sans** `INDEXATION_ENABLED`.
+  Les soumissions restent coupées : IndexNow, Bing et sitemap par l'API.
+- Propriété verrouillée : toute autre valeur de `GSC_SITE_URL` désactive la connexion.

@@ -60,3 +60,24 @@ test('Search Console : recommandations seulement à partir de données suffisant
   assert.ok(!r.some((x) => x.path === '/fr/b'))
   assert.deepEqual(recommendations([], [], []), [])
 })
+
+test('Search Console OAuth : seule la portée webmasters.readonly est acceptée', async () => {
+  const { onlyReadonlyScope, GSC_SCOPE_RO } = await import('../../src/lib/searchconsole/oauth')
+  assert.equal(onlyReadonlyScope(GSC_SCOPE_RO), true)
+  assert.equal(onlyReadonlyScope('https://www.googleapis.com/auth/webmasters'), false)
+  assert.equal(onlyReadonlyScope(`${GSC_SCOPE_RO} https://www.googleapis.com/auth/webmasters`), false)
+  assert.equal(onlyReadonlyScope(undefined), false)
+})
+
+test('Search Console : propriété verrouillée sur sc-domain:hookeddigitalagency.com', async () => {
+  const { gscSite } = await import('../../src/lib/indexation/config')
+  const before = process.env.GSC_SITE_URL
+  delete process.env.GSC_SITE_URL
+  assert.equal(gscSite(), 'sc-domain:hookeddigitalagency.com')
+  process.env.GSC_SITE_URL = 'sc-domain:hookeddigital.net'
+  assert.equal(gscSite(), null)
+  process.env.GSC_SITE_URL = 'https://hookeddigital.net/'
+  assert.equal(gscSite(), null)
+  if (before === undefined) delete process.env.GSC_SITE_URL
+  else process.env.GSC_SITE_URL = before
+})

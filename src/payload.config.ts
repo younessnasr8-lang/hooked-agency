@@ -30,6 +30,7 @@ import { IntegrationRuns, PerformanceAudits, SearchPerformance } from './collect
 import { InternalLinks } from './collections/InternalLinks'
 import { Faqs, PricingOffers, Reviews } from './collections/Business'
 import { GoogleBusiness } from './globals/GoogleBusiness'
+import { SearchConsoleConnection } from './globals/SearchConsoleConnection'
 import { HomeExpertise } from './globals/HomeExpertise'
 import { syncReviews } from './lib/gbp/sync'
 import { CompetitorObservations, Competitors } from './collections/Competitors'
@@ -112,7 +113,7 @@ export default buildConfig({
   },
   collections: withIndexation(withContentOps(withSeoAutomation(withPublishGuard([Pages, PageTemplates, Faqs, PricingOffers, Reviews, Services, ServiceCategories, Cities, Sectors, LocalServices, CaseStudies, ProofFiles, Clients, Testimonials, PortfolioProjects, Videos, DriveAssets, Experts, Posts, PostCategories, Media, Leads, LeadTasks, AdSpend, Keywords, KeywordResearch, SeoOpportunities, CoverageDecisions, Competitors, CompetitorObservations, InternalLinks, SearchPerformance, PerformanceAudits, IntegrationRuns, AiPrompts, AiObservations, AiTraffic, IndexUrls, IndexSubmissions, TrackingIntegrations, TrackingScripts, TrackingEvents, TrackingLogs, Redirects, Users, Glossary, TranslationMemory, AutomationLogs, SecurityEvents])))),
   endpoints: [coverageEndpoint, coverageAuditEndpoint, coverageRulesEndpoint, keywordResearchExportEndpoint, ...seoEndpoints, ...translationEndpoints, ...bulkEndpoints, ...contentEndpoints, ...securityEndpoints, ...osEndpoints, ...mediaEndpoints, revalidateEndpoint],
-  globals: [...withGlobalLogging(withGlobalDraftProtection([SiteSettings, TrackingControl, Navigation, MediaSettings, ...UI_TEXT_GLOBALS])), GoogleBusiness, HomeExpertise],
+  globals: [...withGlobalLogging(withGlobalDraftProtection([SiteSettings, TrackingControl, Navigation, MediaSettings, ...UI_TEXT_GLOBALS])), GoogleBusiness, SearchConsoleConnection, HomeExpertise],
   // Profondeur maximale des relations chargées (API REST bornée à 3 par withContentOps).
   maxDepth: 5,
   // Taille des téléversements (médias, imports) : 15 Mo.

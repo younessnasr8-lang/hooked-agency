@@ -5,6 +5,7 @@ type SQL = ReturnType<typeof sql>
 import { gscConfigured, gscServiceAccountEmail, gscSite } from '../indexation/config'
 import { cannibalisation, recommendations, type Row } from './analysis'
 import { editHref } from './attribution'
+import { ensureGscOAuth, oauthClient, readGscConnection } from './oauth'
 
 /**
  * Données du tableau de bord Search Console (Hooked OS → SEO Intelligence → Search Console).
@@ -23,6 +24,8 @@ const agg = (r: Record<string, unknown>): Agg => {
 const METRICS = sql`sum(clicks)::float as clicks, sum(impressions)::float as impressions, (sum(position * impressions) / nullif(sum(impressions), 0))::float as position`
 
 export async function searchConsoleDashboard(payload: Payload, opts: { lang?: Lang; days?: number } = {}) {
+  await ensureGscOAuth(payload)
+  const conn = await readGscConnection(payload).catch(() => null)
   const db = payload.db.drizzle
   const lang: Lang = opts.lang ?? 'all'
   const days = Math.min(Math.max(opts.days ?? 28, 7), 486)
@@ -46,6 +49,7 @@ export async function searchConsoleDashboard(payload: Payload, opts: { lang?: La
   const status = {
     configured: gscConfigured(),
     serviceAccount: gscServiceAccountEmail(),
+    oauth: { clientReady: Boolean(oauthClient()), status: conn?.status ?? 'disconnected', permissionLevel: conn?.permissionLevel ?? null, connectedAt: conn?.connectedAt ?? null, lastError: conn?.lastError ?? null },
     site: gscSite(),
     first: range?.first ?? null,
     last: range?.last ?? null,

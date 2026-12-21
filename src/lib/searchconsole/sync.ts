@@ -3,6 +3,7 @@ import { sql } from '@payloadcms/db-postgres'
 import { googleToken } from '../google/serviceAccount'
 import { gscListSitemaps } from '../indexation/engines'
 import { gscConfigured, gscSite } from '../indexation/config'
+import { ensureGscOAuth } from './oauth'
 import { attribute, docKey, type DocRef, type Locale, type PageKind } from './attribution'
 
 /**
@@ -122,6 +123,7 @@ let running = false
  * mode « backfill » : tout l'historique disponible absent de la base.
  */
 export async function syncSearchConsole(payload: Payload, mode: 'daily' | 'backfill' = 'daily', maxBackfillDays = 60) {
+  await ensureGscOAuth(payload)
   if (!gscConfigured()) return log(payload, 'skipped', 0, 'Search Console non connectée : clé du compte de service absente ou GSC_SITE_URL manquant.')
   if (running) return { status: 'skipped' as const, imported: 0, message: 'Synchronisation déjà en cours.' }
   running = true

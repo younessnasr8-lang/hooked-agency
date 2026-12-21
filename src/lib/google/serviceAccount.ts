@@ -13,7 +13,7 @@ import { readFileSync, statSync } from 'node:fs'
  */
 export type ServiceAccount =
   | { kind: 'service_account'; client_email: string; private_key: string }
-  | { kind: 'authorized_user'; client_email: string; client_id: string; client_secret: string; refresh_token: string }
+  | { kind: 'authorized_user'; client_email: string; client_id: string; client_secret: string; refresh_token: string; onInvalidGrant?: () => void }
 
 export const DEFAULT_GSC_KEY_FILE = '/run/hooked-secrets/gsc-service-account.json'
 
@@ -34,7 +34,7 @@ function parse(raw: string): ServiceAccount | null {
 
 /** Identifiants, relus au plus toutes les 5 minutes (une clé déposée ou retirée est prise en compte sans redémarrage). */
 export function gscServiceAccount(): ServiceAccount | null {
-  if (cache && Date.now() - cache.at < 5 * 60 * 1000) return cache.sa
+  if (cache && Date.now() - cache.at < 5 * 60 * 1000) return cache.sa ?? runtime
   const file = (process.env.GSC_SERVICE_ACCOUNT_FILE ?? '').trim() || DEFAULT_GSC_KEY_FILE
   let sa: ServiceAccount | null = null
   try {
@@ -44,7 +44,14 @@ export function gscServiceAccount(): ServiceAccount | null {
   }
   if (!sa && process.env.GSC_SERVICE_ACCOUNT_JSON) sa = parse(process.env.GSC_SERVICE_ACCOUNT_JSON)
   cache = { at: Date.now(), sa }
-  return sa
+  return sa ?? runtime
+}
+
+/** Connexion OAuth chargée depuis la base (chiffrée), utilisée si aucun fichier de clé n'est déposé. */
+let runtime: ServiceAccount | null = null
+export function setRuntimeCredential(c: ServiceAccount | null) {
+  if ((runtime as { refresh_token?: string } | null)?.refresh_token !== (c as { refresh_token?: string } | null)?.refresh_token) tokens.clear()
+  runtime = c
 }
 
 export function resetServiceAccountCache() {
@@ -77,7 +84,10 @@ export async function googleToken(scope: string) {
     signal: AbortSignal.timeout(15000),
   })
   const j = (await r.json()) as { access_token?: string; expires_in?: number; error_description?: string; error?: string }
-  if (!j.access_token) throw new Error(`OAuth Google : ${j.error_description ?? j.error ?? r.status}`)
+  if (!j.access_token) {
+    if (j.error === 'invalid_grant' && sa.kind === 'authorized_user') sa.onInvalidGrant?.()
+    throw new Error(`OAuth Google : ${j.error_description ?? j.error ?? r.status}`)
+  }
   tokens.set(scope, { token: j.access_token, exp: Date.now() + Math.min(3500, (j.expires_in ?? 3600) - 100) * 1000 })
   return j.access_token
 }

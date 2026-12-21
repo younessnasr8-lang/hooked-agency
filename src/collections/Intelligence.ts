@@ -4,6 +4,7 @@ import { importSearchCsv } from '../lib/intelligence/searchImport'
 import { runSync } from '../lib/intelligence/sync'
 import { syncSearchConsole } from '../lib/searchconsole/sync'
 import { documentPerformance, searchConsoleDashboard, type Lang } from '../lib/searchconsole/dashboard'
+import { searchConsoleOAuthEndpoints } from '../lib/searchconsole/endpoints'
 import type { IntegrationKey } from '../lib/intelligence/registry'
 
 const canSee = ({ req }: { req: PayloadRequest }) =>
@@ -111,6 +112,7 @@ export const SearchPerformance: CollectionConfig = {
     { name: 'batch', type: 'text', index: true, admin: { readOnly: true } },
   ],
   endpoints: [
+    ...searchConsoleOAuthEndpoints,
     {
       path: '/import',
       method: 'post',

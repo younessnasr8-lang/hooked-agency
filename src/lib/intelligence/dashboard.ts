@@ -2,6 +2,7 @@ import type { Payload } from 'payload'
 import { analyseLinks } from '../linking'
 import { DIRECTORY_CATEGORIES } from './directories'
 import { INTEGRATIONS, staticStatus } from './registry'
+import { ensureGscOAuth } from '../searchconsole/oauth'
 
 const count = async (payload: Payload, collection: string, where?: object) =>
   (
@@ -14,6 +15,7 @@ const count = async (payload: Payload, collection: string, where?: object) =>
 
 /** Données du tableau de bord « SEO & GEO Intelligence ». Uniquement des données réelles de la base. */
 export async function intelligenceData(payload: Payload) {
+  await ensureGscOAuth(payload).catch(() => undefined)
   const pub = { _status: { equals: 'published' } }
   const draft = { _status: { equals: 'draft' } }
   const [svcP, svcD, locP, locD, cityP, secOn, pageP, pageD, postP, postD] = await Promise.all([
