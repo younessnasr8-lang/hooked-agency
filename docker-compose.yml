@@ -35,6 +35,8 @@ services:
       - proofs:/app/private-proofs
       # État de la dernière sauvegarde (lecture seule, affiché dans le Security Center)
       - ${BACKUP_DIR:-/srv/hooked-backups/staging}/status.json:/backups/status.json:ro
+      # Clé du compte de service Search Console : lecture seule, hors dépôt Git et hors variables d'environnement
+      - ${GSC_SECRETS_DIR:-/srv/hooked-secrets/gsc}:/run/hooked-secrets:ro
     networks: [default, backend]
     # Durcissement : aucun privilège supplémentaire, aucune capacité Linux, ressources bornées
     security_opt: ['no-new-privileges:true']
@@ -64,6 +66,7 @@ services:
       - 'host.docker.internal:host-gateway'
     volumes:
       - media:/app/media
+      - ${GSC_SECRETS_DIR:-/srv/hooked-secrets/gsc}:/run/hooked-secrets:ro
     mem_limit: 768m
     cpus: 0.75
     networks: [default, backend]
@@ -111,6 +114,8 @@ services:
       DATABASE_URL: postgres://hooked_app:${APP_DB_PASSWORD}@db:5432/hooked
     # default : accès sortant (lecture d'images publiques de l'ancien site) ; backend : base de données
     networks: [default, backend]
+    volumes:
+      - ${GSC_SECRETS_DIR:-/srv/hooked-secrets/gsc}:/run/hooked-secrets:ro
     command: ['sh', '-c', 'npx tsx scripts/apply-services-v2.ts && npx tsx scripts/apply-lot1.ts && npx tsx scripts/apply-lot2.ts']
     depends_on:
       db:

@@ -40,6 +40,7 @@ import { TrackingEvents, TrackingIntegrations, TrackingLogs, TrackingScripts } f
 import { TrackingControl } from './globals/TrackingControl'
 import { withIndexation } from './lib/indexation/hooks'
 import { runIndexation } from './lib/indexation/run'
+import { syncSearchConsole } from './lib/searchconsole/sync'
 import { releaseStaleJobs } from './lib/jobs/recover'
 import { SiteSettings } from './globals/SiteSettings'
 import { Navigation } from './globals/Navigation'
@@ -93,6 +94,7 @@ export default buildConfig({
         geo: { Component: '@/components/admin/GeoMonitoringView#GeoMonitoringView', path: '/geo' },
         googleReviews: { Component: '@/components/admin/GoogleReviewsView#GoogleReviewsView', path: '/google-reviews' },
         indexation: { Component: '@/components/admin/IndexationView#IndexationView', path: '/indexation' },
+        searchConsole: { Component: '@/components/admin/SearchConsoleView#SearchConsoleView', path: '/search-console' },
         tracking: { Component: '@/components/admin/TrackingView#TrackingView', path: '/tracking' },
         dashboard: { Component: '@/components/admin/os/ExecutiveDashboard#ExecutiveDashboard' },
         system: { Component: '@/components/admin/os/views/SystemView#SystemView', path: '/system' },
@@ -169,6 +171,14 @@ export default buildConfig({
         label: 'Avis Google (synchronisation quotidienne)',
         schedule: [{ cron: '20 5 * * *', queue: 'default' }],
         handler: async ({ req }) => ({ output: (await syncReviews(req.payload, { trigger: 'daily' })) as unknown as Record<string, unknown> }),
+      },
+      {
+        // Search Console (lecture seule) : 5 derniers jours rejoués + historique manquant, sitemaps, positions des mots-clés.
+        // Sans clé du compte de service : passage journalisé « skipped », aucune requête.
+        slug: 'searchConsoleDaily',
+        label: 'Search Console (synchronisation quotidienne)',
+        schedule: [{ cron: '50 5 * * *', queue: 'default' }],
+        handler: async ({ req }) => ({ output: (await syncSearchConsole(req.payload, 'daily')) as unknown as Record<string, unknown> }),
       },
     ],
     autoRun: [{ cron: '* * * * *', limit: 20, queue: 'default' }],

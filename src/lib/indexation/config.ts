@@ -9,6 +9,8 @@
  * Méthodes officielles uniquement : Search Console API (sitemaps, URL Inspection), protocole IndexNow, API Bing
  * Webmaster. L'API Google Indexing n'est PAS utilisée (réservée aux offres d'emploi et aux vidéos en direct).
  */
+import { gscServiceAccount } from '../google/serviceAccount'
+
 export const PRODUCTION_HOST = 'hookeddigitalagency.com'
 
 const env = (k: string) => (process.env[k] ?? '').trim()
@@ -62,25 +64,23 @@ export function indexNowKey(): string | null {
 }
 
 /** Propriété Search Console : « sc-domain:hookeddigitalagency.com » (propriété de domaine) ou « https://…/ ». */
+export const DEFAULT_GSC_SITE = 'sc-domain:hookeddigitalagency.com'
 export function gscSite(): string | null {
-  return env('GSC_SITE_URL') || null
+  return env('GSC_SITE_URL') || DEFAULT_GSC_SITE
 }
 
+/** Search Console connectée : clé du compte de service lisible (fichier monté en lecture seule, voir google/serviceAccount). */
 export function gscConfigured() {
-  try {
-    const sa = JSON.parse(env('GSC_SERVICE_ACCOUNT_JSON') || '{}') as { client_email?: string; private_key?: string }
-    return Boolean(sa.client_email && sa.private_key && gscSite())
-  } catch {
-    return false
-  }
+  return Boolean(gscServiceAccount() && gscSite())
 }
 
 export function gscServiceAccountEmail(): string | null {
-  try {
-    return (JSON.parse(env('GSC_SERVICE_ACCOUNT_JSON') || '{}') as { client_email?: string }).client_email ?? null
-  } catch {
-    return null
-  }
+  return gscServiceAccount()?.client_email ?? null
+}
+
+/** Soumission du sitemap par l'API : exige l'autorisation « Complète ». Désactivée par défaut (compte « Restreint »). */
+export function gscSitemapSubmitAllowed() {
+  return env('GSC_SITEMAP_SUBMIT') === 'true'
 }
 
 export function bingConfigured() {

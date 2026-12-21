@@ -223,6 +223,7 @@ export interface Config {
       crmReminders: TaskCrmReminders;
       indexationDaily: TaskIndexationDaily;
       googleReviewsDaily: TaskGoogleReviewsDaily;
+      searchConsoleDaily: TaskSearchConsoleDaily;
       schedulePublish: TaskSchedulePublish;
       inline: {
         input: unknown;
@@ -2769,8 +2770,20 @@ export interface SearchPerformance {
   method: 'csv' | 'api';
   periodStart?: string | null;
   periodEnd?: string | null;
+  date?: string | null;
+  /**
+   * Les totaux par page incluent les requêtes anonymisées par Google.
+   */
+  grain?: ('query' | 'page') | null;
+  locale?: ('fr' | 'en' | 'ar') | null;
+  pageKind?: ('home' | 'service' | 'local' | 'city' | 'sector' | 'page' | 'post' | 'case' | 'other') | null;
   query?: string | null;
   page?: string | null;
+  path?: string | null;
+  service?: (number | null) | Service;
+  city?: (number | null) | City;
+  docCollection?: string | null;
+  docId?: number | null;
   clicks?: number | null;
   impressions?: number | null;
   ctr?: number | null;
@@ -3389,7 +3402,13 @@ export interface PayloadJob {
     | {
         executedAt: string;
         completedAt: string;
-        taskSlug: 'inline' | 'crmReminders' | 'indexationDaily' | 'googleReviewsDaily' | 'schedulePublish';
+        taskSlug:
+          | 'inline'
+          | 'crmReminders'
+          | 'indexationDaily'
+          | 'googleReviewsDaily'
+          | 'searchConsoleDaily'
+          | 'schedulePublish';
         taskID: string;
         input?:
           | {
@@ -3422,7 +3441,9 @@ export interface PayloadJob {
         id?: string | null;
       }[]
     | null;
-  taskSlug?: ('inline' | 'crmReminders' | 'indexationDaily' | 'googleReviewsDaily' | 'schedulePublish') | null;
+  taskSlug?:
+    | ('inline' | 'crmReminders' | 'indexationDaily' | 'googleReviewsDaily' | 'searchConsoleDaily' | 'schedulePublish')
+    | null;
   queue?: string | null;
   waitUntil?: string | null;
   processing?: boolean | null;
@@ -5440,8 +5461,17 @@ export interface SearchPerformanceSelect<T extends boolean = true> {
   method?: T;
   periodStart?: T;
   periodEnd?: T;
+  date?: T;
+  grain?: T;
+  locale?: T;
+  pageKind?: T;
   query?: T;
   page?: T;
+  path?: T;
+  service?: T;
+  city?: T;
+  docCollection?: T;
+  docId?: T;
   clicks?: T;
   impressions?: T;
   ctr?: T;
@@ -6520,6 +6550,7 @@ export interface UiTextsPage {
     titleA?: string | null;
     titleB?: string | null;
     servicesEyebrow?: string | null;
+    allServicesTitle?: string | null;
     servicesTitleA?: string | null;
     challengesTitle?: string | null;
     playbooksTitle?: string | null;
@@ -6864,7 +6895,7 @@ export interface GoogleBusiness {
   createdAt?: string | null;
 }
 /**
- * Huit blocs d’expertise de l’accueil, illustrés par des réalisations approuvées. Un bloc sans visuel approuvé n’est pas affiché.
+ * Quatre carrousels de l’accueil, dans l’ordre de la liste : Google Ads & Meta Ads, SEO & GEO, sites web & e-commerce, branding. Seuls les projets et médias autorisés s’affichent ; un carrousel vide est masqué.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "home-expertise".
@@ -6876,21 +6907,24 @@ export interface HomeExpertise {
   title?: string | null;
   blocks?:
     | {
+        /**
+         * Publicité, SEO & GEO, sites web ou branding uniquement.
+         */
         category: 'web' | 'seo-geo' | 'ads' | 'social' | 'branding' | 'audiovisual' | 'ai-crm' | 'strategy';
         enabled?: boolean | null;
         title: string;
         description?: string | null;
         service?: (number | null) | Service;
+        ctaLabel?: string | null;
         /**
-         * Vide : les projets approuvés et mis en avant de cette catégorie sont choisis automatiquement.
+         * Vide : projets approuvés de l’expertise, mis en avant d’abord. Un projet déjà montré plus haut n’est pas répété.
          */
         projects?: (number | PortfolioProject)[] | null;
         /**
-         * Seuls les médias autorisés sont affichés.
+         * Captures authentiques uniquement, autorisées à l’unité dans la médiathèque ; légende = titre de la carte. Indiquez période et source dans la légende.
          */
         visuals?: (number | Media)[] | null;
         caseStudy?: (number | null) | CaseStudy;
-        ctaLabel?: string | null;
         id?: string | null;
       }[]
     | null;
@@ -7285,6 +7319,7 @@ export interface UiTextsPagesSelect<T extends boolean = true> {
         titleA?: T;
         titleB?: T;
         servicesEyebrow?: T;
+        allServicesTitle?: T;
         servicesTitleA?: T;
         challengesTitle?: T;
         playbooksTitle?: T;
@@ -7668,10 +7703,10 @@ export interface HomeExpertiseSelect<T extends boolean = true> {
         title?: T;
         description?: T;
         service?: T;
+        ctaLabel?: T;
         projects?: T;
         visuals?: T;
         caseStudy?: T;
-        ctaLabel?: T;
         id?: T;
       };
   updatedAt?: T;
@@ -7719,6 +7754,14 @@ export interface TaskIndexationDaily {
  * via the `definition` "TaskGoogleReviewsDaily".
  */
 export interface TaskGoogleReviewsDaily {
+  input?: unknown;
+  output?: unknown;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "TaskSearchConsoleDaily".
+ */
+export interface TaskSearchConsoleDaily {
   input?: unknown;
   output?: unknown;
 }

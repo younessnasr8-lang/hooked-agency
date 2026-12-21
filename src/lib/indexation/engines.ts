@@ -1,4 +1,4 @@
-import { googleToken } from '../intelligence/sync'
+import { googleToken } from '../google/serviceAccount'
 import { INDEXNOW_ENDPOINT, INDEXNOW_KEY_PATH, gscSite, indexNowKey, siteHost, siteUrl } from './config'
 import type { Inspection } from './analyze'
 

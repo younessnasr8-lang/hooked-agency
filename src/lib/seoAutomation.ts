@@ -41,6 +41,12 @@ export function withSeoAutomation(collections: CollectionConfig[]): CollectionCo
           type: 'ui',
           admin: { position: 'sidebar', components: { Field: '@/components/admin/SeoAssistant#SeoAssistant' } },
         },
+        {
+          // Performances Search Console réelles du document (28 jours), sous l'assistant SEO
+          name: 'searchConsolePanel',
+          type: 'ui',
+          admin: { position: 'sidebar', components: { Field: '@/components/admin/SearchConsoleActions#SearchConsolePanel' } },
+        },
       ],
       hooks: {
         ...c.hooks,

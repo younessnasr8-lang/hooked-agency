@@ -2,6 +2,7 @@ import type { Payload } from 'payload'
 import { PROVIDERS, provider, trackingEnv, validId, type ProviderKey } from './catalog'
 import { idFor, loadTrackingState, type TrackingState } from './config'
 import { invalidateTrackingCache } from './cache'
+import { gscConfigured } from '../indexation/config'
 import { logTracking } from './log'
 
 export type Check = { label: string; ok: boolean; level?: 'error' | 'warning' | 'info'; detail?: string }
@@ -85,7 +86,7 @@ export async function testIntegration(payload: Payload, key: ProviderKey, state?
       if (int?.enabled) add('Conversions API : jeton présent en production', env !== 'production' || has('META_CAPI_TOKEN'), 'warning', 'Sans jeton, seul le Pixel navigateur envoie les événements.')
       break
     case 'search-console':
-      add('Compte de service Search Console configuré', has('GSC_SERVICE_ACCOUNT_JSON') && has('GSC_SITE_URL'), env === 'production' ? 'warning' : 'info', 'Voir docs/INDEXATION-MANAGER.md.')
+      add('Compte de service Search Console configuré', gscConfigured(), env === 'production' ? 'warning' : 'info', 'Voir docs/INDEXATION-MANAGER.md.')
       break
     case 'bing-indexnow': {
       add('Clé IndexNow configurée', has('INDEXNOW_KEY'), env === 'production' ? 'warning' : 'info')

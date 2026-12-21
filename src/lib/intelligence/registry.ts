@@ -1,3 +1,4 @@
+import { gscServiceAccount } from '../google/serviceAccount'
 /**
  * Registre des intégrations SEO / GEO. Fonctionne sans abonnement payant : chaque source peut être alimentée
  * par import CSV / Excel. Les connecteurs API ne s'activent que si leurs identifiants sont présents dans les
@@ -29,6 +30,8 @@ export type IntegrationDef = {
   importCsv: boolean
   /** Appels payants : bloqués tant que la variable d'autorisation n'est pas à true */
   spendGuard?: string
+  /** Identifiant lu ailleurs que dans une variable (gsc : fichier de clé monté en lecture seule) */
+  credentialCheck?: 'gsc'
   note: string
 }
 
@@ -37,7 +40,8 @@ export const INTEGRATIONS: IntegrationDef[] = [
     key: 'gsc',
     name: 'Google Search Console',
     category: 'search',
-    env: ['GSC_SERVICE_ACCOUNT_JSON', 'GSC_SITE_URL'],
+    env: [],
+    credentialCheck: 'gsc',
     pricing: 'free',
     quota: 'API gratuite (quotas Google)',
     importCsv: true,
@@ -189,7 +193,8 @@ export function staticStatus(
   d: IntegrationDef,
   env: NodeJS.ProcessEnv = process.env,
 ): IntegrationStatus {
-  if (!d.env.length) return 'manual'
+  if (!d.env.length && !d.credentialCheck) return 'manual'
+  if (d.credentialCheck === 'gsc') return gscServiceAccount() ? 'configured' : 'not-configured'
   const has = d.env.every((v) => Boolean(env[v]))
   if (!has) return 'not-configured'
   if (d.spendGuard && env[d.spendGuard] !== 'true') return 'blocked-spend'

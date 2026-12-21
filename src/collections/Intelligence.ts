@@ -2,6 +2,8 @@ import type { CollectionConfig, PayloadRequest } from 'payload'
 import { hasRole, type Role } from '../access/roles'
 import { importSearchCsv } from '../lib/intelligence/searchImport'
 import { runSync } from '../lib/intelligence/sync'
+import { syncSearchConsole } from '../lib/searchconsole/sync'
+import { documentPerformance, searchConsoleDashboard, type Lang } from '../lib/searchconsole/dashboard'
 import type { IntegrationKey } from '../lib/intelligence/registry'
 
 const canSee = ({ req }: { req: PayloadRequest }) =>
@@ -48,8 +50,53 @@ export const SearchPerformance: CollectionConfig = {
         { name: 'periodEnd', type: 'date', admin: { width: '25%' } },
       ],
     },
+    {
+      type: 'row',
+      fields: [
+        { name: 'date', type: 'date', index: true, label: 'Jour (API)', admin: { width: '25%', date: { pickerAppearance: 'dayOnly' } } },
+        {
+          name: 'grain',
+          type: 'select',
+          label: 'Niveau',
+          options: [
+            { label: 'Requête × page', value: 'query' },
+            { label: 'Page (totaux)', value: 'page' },
+          ],
+          admin: { width: '25%', description: 'Les totaux par page incluent les requêtes anonymisées par Google.' },
+        },
+        {
+          name: 'locale',
+          type: 'select',
+          index: true,
+          label: 'Langue',
+          options: [
+            { label: 'Français', value: 'fr' },
+            { label: 'English', value: 'en' },
+            { label: 'العربية', value: 'ar' },
+          ],
+          admin: { width: '25%' },
+        },
+        {
+          name: 'pageKind',
+          type: 'select',
+          label: 'Type de page',
+          options: ['home', 'service', 'local', 'city', 'sector', 'page', 'post', 'case', 'other'].map((v) => ({ label: v, value: v })),
+          admin: { width: '25%' },
+        },
+      ],
+    },
     { name: 'query', type: 'text', index: true },
     { name: 'page', type: 'text', index: true },
+    { name: 'path', type: 'text', index: true, label: 'Chemin décodé', admin: { readOnly: true } },
+    {
+      type: 'row',
+      fields: [
+        { name: 'service', type: 'relationship', relationTo: 'services', admin: { width: '25%', readOnly: true } },
+        { name: 'city', type: 'relationship', relationTo: 'cities', admin: { width: '25%', readOnly: true } },
+        { name: 'docCollection', type: 'text', label: 'Collection du document', admin: { width: '25%', readOnly: true } },
+        { name: 'docId', type: 'number', label: 'Document', admin: { width: '25%', readOnly: true } },
+      ],
+    },
     {
       type: 'row',
       fields: [
@@ -85,6 +132,42 @@ export const SearchPerformance: CollectionConfig = {
         } catch (e) {
           return Response.json({ error: (e as Error).message }, { status: 400 })
         }
+      },
+    },
+    {
+      // POST /api/search-performance/gsc-sync { mode: 'daily' | 'backfill' } — lancé en arrière-plan
+      path: '/gsc-sync',
+      method: 'post',
+      handler: async (req) => {
+        if (!canRun({ req })) return Response.json({ error: 'Accès refusé' }, { status: 403 })
+        const b = ((await req.json?.().catch(() => null)) ?? {}) as { mode?: string }
+        const mode = b.mode === 'backfill' ? 'backfill' : 'daily'
+        void syncSearchConsole(req.payload, mode).catch((e) => req.payload.logger.error(`Search Console : ${(e as Error).message}`))
+        return Response.json({ ok: true, message: 'Synchronisation lancée : rechargez la page dans quelques minutes.' })
+      },
+    },
+    {
+      // GET /api/search-performance/doc?collection=services&id=12 — panneau de l'éditeur SEO
+      path: '/doc',
+      method: 'get',
+      handler: async (req) => {
+        if (!hasRole(req.user as { roles?: Role[] }, 'admin', 'seo', 'analyst', 'editor', 'translator')) return Response.json({ error: 'Accès refusé' }, { status: 403 })
+        const u = new URL(req.url ?? 'http://x')
+        const collection = u.searchParams.get('collection') ?? ''
+        const id = Number(u.searchParams.get('id'))
+        if (!['services', 'cities', 'local-services', 'sectors', 'pages', 'posts'].includes(collection) || !Number.isInteger(id)) return Response.json({ error: 'Paramètres invalides' }, { status: 400 })
+        return Response.json(await documentPerformance(req.payload, collection, id))
+      },
+    },
+    {
+      // GET /api/search-performance/dashboard?lang=fr&days=28 — données du tableau de bord (JSON)
+      path: '/dashboard',
+      method: 'get',
+      handler: async (req) => {
+        if (!canSee({ req })) return Response.json({ error: 'Accès refusé' }, { status: 403 })
+        const u = new URL(req.url ?? 'http://x')
+        const lang = u.searchParams.get('lang')
+        return Response.json(await searchConsoleDashboard(req.payload, { lang: (['fr', 'en', 'ar'].includes(lang ?? '') ? lang : 'all') as Lang, days: Number(u.searchParams.get('days')) || 28 }))
       },
     },
   ],
