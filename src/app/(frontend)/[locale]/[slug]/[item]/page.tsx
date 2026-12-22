@@ -210,7 +210,7 @@ export default async function SectionItemPage({ params }: { params: Params }) {
   }[r.locale]
   const costArticlePublished = Boolean(costSlug && (await getPost(r.locale, costSlug, false)))
   return (
-    <PageShell locale={r.locale} alternates={r.alternates} pageType="system">
+    <PageShell locale={r.locale} alternates={r.alternates} pageType="pricing">
       <PricingTemplate
         locale={r.locale}
         service={r.service}

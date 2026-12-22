@@ -305,7 +305,7 @@ export default async function SlugPage({ params }: { params: Params }) {
         locale={locale}
         alternates={alternatesForSystem(sys)}
         active={sys === 'cities' ? 'cities' : sys === 'services' ? 'services' : undefined}
-        pageType={sys === 'quote' ? 'quote' : sys === 'tools' ? 'tools' : 'system'}
+        pageType={sys === 'quote' ? 'quote' : sys === 'tools' ? 'tools' : sys === 'pricing' ? 'pricing' : 'system'}
       >
         {sys === 'quote' && <QuoteTemplate locale={locale} />}
         {sys === 'services' && <ServicesIndexTemplate locale={locale} />}

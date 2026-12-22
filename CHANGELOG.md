@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.50.0 — 22/12/2026 — Tracking Google Ads : tarifs, demande d'audit, export hors ligne GBRAID/WBRAID et EC4L (non déployé)
+
+- Événements (bibliothèque, ajoutés par « Créer les événements manquants », jamais d'écrasement) :
+  - `pricing_view` (GA4 `view_pricing`) : pages tarifs (index et tarif d'un service), nouveau type de page `pricing` ;
+  - `audit_request` (GA4 `request_audit`) : formulaire enregistré sur une page service `audit-*` (FR/EN/AR).
+  - Secondaires, jamais comptés comme lead : `generate_lead` reste la seule conversion principale de formulaire ;
+    `form_type` du lead vaut `audit` sur ces pages ; devis et audit ne sont pas comptés deux fois.
+- Export hors ligne Google Ads (`/api/tracking-logs/ads-offline.csv`) :
+  - `?format=legacy` (défaut) : modèle historique GCLID, inchangé ; une ligne par lead et par étape ;
+  - `?format=data-manager` : GCLID, sinon GBRAID, sinon WBRAID (casse conservée), e-mail et téléphone normalisés
+    (E.164 Maroc) puis hachés SHA-256 (Enhanced Conversions for Leads), date ISO 8601 avec fuseau, Order ID stable ;
+  - accord « publicité » obligatoire ; lignes écartées comptées (en-tête `x-hooked-skipped` et journal de sécurité).
+- Tests : 94/94 (2 nouveaux), typecheck OK. Consent Mode inchangé (basique).
+
 ## 0.49.0 — 22/12/2026 — Hooked OS V2 : traduction assistée, SEO/GEO en masse depuis le plan, compteurs harmonisés
 
 - **Traduction assistée** (éditeur, onglet Traductions, versions EN et AR), sur la mémoire de traduction existante :

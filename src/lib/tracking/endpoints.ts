@@ -10,6 +10,7 @@ import { runAll, runAndStore } from './checks'
 import { trackingDashboard } from './dashboard'
 import { canEditTracking, canReadTracking, strongAdmin, strongSuperAdmin, userOf } from './guard'
 import { logTracking } from './log'
+import { DATA_MANAGER_HEADER, LEGACY_HEADER, dataManagerRow, legacyRow } from './offline'
 
 const deny = (msg = 'Accès refusé') => Response.json({ ok: false, message: msg }, { status: 403 })
 const body = async (req: PayloadRequest) => ((await req.json?.().catch(() => null)) ?? {}) as Record<string, unknown>
@@ -192,25 +193,58 @@ const logs: Endpoint[] = [
     },
   },
   {
-    // GET /api/tracking-logs/ads-offline.csv — conversions qualifiées prêtes pour l'import hors ligne Google Ads
+    // GET /api/tracking-logs/ads-offline.csv — conversions qualifiées prêtes pour l'import hors ligne Google Ads.
+    // ?format=legacy (défaut, modèle historique GCLID) ou ?format=data-manager (GCLID / GBRAID / WBRAID + Enhanced
+    // Conversions for Leads : e-mail et téléphone normalisés puis hachés SHA-256). Accord « publicité » obligatoire.
     path: '/ads-offline.csv',
     method: 'get',
     handler: async (req) => {
       if (!canEditTracking(req)) return deny()
+      const format = new URL(req.url ?? 'http://x/', 'http://x').searchParams.get('format') === 'data-manager' ? 'data-manager' : 'legacy'
       const rows = await req.payload.find({ collection: 'tracking-logs' as never, overrideAccess: true, depth: 0, limit: 1000, sort: '-createdAt', where: { and: [{ kind: { equals: 'server-event' } }, { duplicate: { equals: false } }, { lead: { exists: true } }] } as never })
       const evs = await req.payload.find({ collection: 'tracking-events' as never, overrideAccess: true, depth: 0, limit: 300, pagination: false })
       const labels = new Map((evs.docs as unknown as { key: string; label: string; isConversion?: boolean; destinations?: { adsLabel?: string } }[]).filter((e) => e.isConversion).map((e) => [e.key, e.destinations?.adsLabel || e.label]))
-      const lines = ['Google Click ID,Conversion Name,Conversion Time,Conversion Value,Conversion Currency']
+      const out: string[][] = [format === 'data-manager' ? DATA_MANAGER_HEADER : LEGACY_HEADER]
+      const skipped: Record<string, number> = {}
+      const seen = new Set<string>()
       for (const r of rows.docs as unknown as { eventKey: string; lead: number; createdAt: string; detail?: { consentMarketing?: boolean } }[]) {
-        if (!labels.has(r.eventKey) || r.detail?.consentMarketing !== true) continue
-        const lead = (await req.payload.findByID({ collection: 'leads', id: r.lead, depth: 0, overrideAccess: true }).catch(() => null)) as { attribution?: { gclid?: string | null } } | null
-        const gclid = lead?.attribution?.gclid
-        if (!gclid || !/^[A-Za-z0-9_-]{10,200}$/.test(gclid)) continue
-        const t = new Date(r.createdAt).toISOString().replace('T', ' ').replace(/\.\d+Z$/, '+00:00')
-        lines.push([gclid, labels.get(r.eventKey), t, '', 'MAD'].map((v) => `"${String(neutralizeFormula(v ?? '')).replace(/"/g, '""')}"`).join(','))
+        if (!labels.has(r.eventKey)) continue
+        const once = `${r.lead}:${r.eventKey}`
+        if (seen.has(once)) continue // une conversion par lead et par étape (Order ID stable)
+        seen.add(once)
+        const lead = (await req.payload.findByID({ collection: 'leads', id: r.lead, depth: 0, overrideAccess: true }).catch(() => null)) as {
+          email?: string | null
+          phone?: string | null
+          attribution?: { gclid?: string | null; gbraid?: string | null; wbraid?: string | null; consentMarketing?: boolean | null }
+        } | null
+        if (!lead) continue
+        const input = {
+          leadId: r.lead,
+          eventKey: r.eventKey,
+          conversionName: labels.get(r.eventKey) as string,
+          at: r.createdAt,
+          consentMarketing: r.detail?.consentMarketing === true && lead.attribution?.consentMarketing !== false,
+          gclid: lead.attribution?.gclid,
+          gbraid: lead.attribution?.gbraid,
+          wbraid: lead.attribution?.wbraid,
+          email: lead.email,
+          phone: lead.phone,
+        }
+        const res = format === 'data-manager' ? dataManagerRow(input) : legacyRow(input)
+        if ('skip' in res) skipped[res.skip] = (skipped[res.skip] ?? 0) + 1
+        else out.push(res.row)
       }
-      logSecurityEvent(req.payload, { type: 'export', summary: `Export conversions hors ligne Google Ads (${lines.length - 1} lignes)`, user: userOf(req)?.id ?? null, email: email(req), req })
-      return new Response(lines.join('\n') + '\n', { headers: { 'content-type': 'text/csv; charset=utf-8', 'content-disposition': 'attachment; filename="google-ads-conversions-hors-ligne.csv"', 'cache-control': 'no-store' } })
+      const lines = out.map((cols) => cols.map((v) => `"${String(neutralizeFormula(v ?? '')).replace(/"/g, '""')}"`).join(','))
+      const skipText = Object.entries(skipped).map(([k, n]) => `${k}=${n}`).join(' ') || 'aucune'
+      logSecurityEvent(req.payload, { type: 'export', summary: `Export conversions hors ligne Google Ads, format ${format} (${lines.length - 1} lignes ; écartées : ${skipText})`, user: userOf(req)?.id ?? null, email: email(req), req })
+      return new Response(lines.join('\n') + '\n', {
+        headers: {
+          'content-type': 'text/csv; charset=utf-8',
+          'content-disposition': `attachment; filename="google-ads-conversions-hors-ligne-${format}.csv"`,
+          'cache-control': 'no-store',
+          'x-hooked-skipped': skipText,
+        },
+      })
     },
   },
 ]

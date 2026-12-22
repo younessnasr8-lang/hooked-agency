@@ -26,7 +26,7 @@ type Props = {
   sectors: string[]
   cities?: string[]
   services?: string[]
-  context: { sourcePage: string; pageType: string; city?: string; service?: string }
+  context: { sourcePage: string; pageType: string; city?: string; service?: string; intent?: 'audit' }
   title?: string
 }
 
@@ -61,13 +61,15 @@ export function QuoteForm({
     // Conversion uniquement après enregistrement réussi par le serveur (jamais sur une erreur de validation,
     // d'anti-robot ou de réseau). Pixels : seulement s'ils sont chargés, donc après accord publicitaire.
     if (state.status !== 'success') return
+    // generate_lead reste la seule conversion principale ; devis et audit en sont des sous-ensembles secondaires
     trackEvent('lead', {
-      form_type: context.pageType === 'quote' ? 'quote' : 'form',
+      form_type: context.pageType === 'quote' ? 'quote' : context.intent === 'audit' ? 'audit' : 'form',
       page_type: context.pageType,
       event_id: eventId,
     })
     if (context.pageType === 'quote') trackEvent('request_quote', { page_type: context.pageType, event_id: `${eventId}:quote` })
-  }, [state.status, context.pageType, eventId])
+    else if (context.intent === 'audit') trackEvent('audit_request', { page_type: context.pageType, event_id: `${eventId}:audit` })
+  }, [state.status, context.pageType, context.intent, eventId])
 
   if (state.status === 'success') {
     return (

@@ -118,3 +118,58 @@ test('bibliothèque par défaut utilisée tant qu’elle n’est pas initialisé
   assert.equal(ev.find((e) => e.key === 'qualified_lead')?.value, 'qualified')
   assert.equal(C.LEGACY_EVENT_ALIASES.generate_lead, 'lead')
 })
+
+test('tarifs et demande d’audit : événements secondaires, jamais comptés comme lead', () => {
+  const pricing = C.DEFAULT_EVENTS.find((e) => e.key === 'pricing_view')!
+  const audit = C.DEFAULT_EVENTS.find((e) => e.key === 'audit_request')!
+  assert.equal(pricing.trigger, 'page_type')
+  assert.equal(pricing.triggerValue, 'pricing')
+  assert.equal(audit.trigger, 'form_success')
+  for (const e of [pricing, audit]) {
+    assert.equal(e.isConversion, false)
+    assert.equal(e.countsAsLead, false)
+  }
+  // generate_lead reste la seule conversion principale côté formulaire
+  const formConversions = C.DEFAULT_EVENTS.filter((e) => e.trigger === 'form_success' && e.isConversion).map((e) => e.key)
+  assert.deepEqual(formConversions, ['lead'])
+})
+
+test('export hors ligne : GCLID / GBRAID / WBRAID, hachage, consentement', async () => {
+  const O = await import('../../src/lib/tracking/offline')
+  const base = { leadId: 7, eventKey: 'qualified_lead', conversionName: 'QualifiedLead', at: '2026-12-22T21:05:00.000Z', consentMarketing: true }
+  // Normalisation
+  assert.equal(O.normalizeEmail('  John.Doe@Gmail.com '), 'johndoe@gmail.com')
+  assert.equal(O.normalizeEmail('a.b@hooked.ma'), 'a.b@hooked.ma')
+  assert.equal(O.normalizeEmail('pas-un-email'), '')
+  assert.equal(O.normalizePhone('06 66 75 51 05'), '+212666755105')
+  assert.equal(O.normalizePhone('+212 666-755-105'), '+212666755105')
+  assert.equal(O.normalizePhone('00212666755105'), '+212666755105')
+  assert.equal(O.normalizePhone('123'), '')
+  assert.equal(O.sha256('johndoe@gmail.com').length, 64)
+  // Sans accord publicité : rien ne sort
+  assert.deepEqual(O.dataManagerRow({ ...base, consentMarketing: false, gclid: 'Cj0KCQiAxxxxxxxx' }), { skip: 'no-consent' })
+  assert.deepEqual(O.legacyRow({ ...base, consentMarketing: false, gclid: 'Cj0KCQiAxxxxxxxx' }), { skip: 'no-consent' })
+  // Legacy : GCLID obligatoire
+  assert.deepEqual(O.legacyRow({ ...base, gbraid: '0AAAAAxxxxxxxxxx' }), { skip: 'no-gclid' })
+  const leg = O.legacyRow({ ...base, gclid: 'Cj0KCQiAxxxxxxxx' })
+  assert.ok('row' in leg && leg.row[0] === 'Cj0KCQiAxxxxxxxx' && leg.row[2] === '2026-12-22 21:05:00+00:00')
+  // Data Manager : un seul identifiant de clic, priorité GCLID > GBRAID > WBRAID, casse conservée
+  const g = O.dataManagerRow({ ...base, gclid: 'Cj0KCQiAxxxxxxxx', gbraid: '0AAAAAxxxxxxxxxx', wbraid: 'WbRaIdxxxxxxxxxx' })
+  assert.ok('row' in g && g.row[1] === 'Cj0KCQiAxxxxxxxx' && g.row[2] === '' && g.row[3] === '')
+  const gb = O.dataManagerRow({ ...base, gbraid: '0AAAAAxxxxxxxxxx', wbraid: 'WbRaIdxxxxxxxxxx' })
+  assert.ok('row' in gb && gb.row[1] === '' && gb.row[2] === '0AAAAAxxxxxxxxxx' && gb.row[3] === '')
+  const wb = O.dataManagerRow({ ...base, wbraid: 'WbRaIdxxxxxxxxxx' })
+  assert.ok('row' in wb && wb.row[3] === 'WbRaIdxxxxxxxxxx')
+  // Enhanced Conversions for Leads : e-mail seul suffit, jamais en clair, Order ID stable
+  const ec = O.dataManagerRow({ ...base, email: 'Contact@HookedDigitalAgency.com', phone: '0666755105' })
+  assert.ok('row' in ec)
+  if ('row' in ec) {
+    assert.equal(ec.row[4], O.sha256('contact@hookeddigitalagency.com'))
+    assert.equal(ec.row[5], O.sha256('+212666755105'))
+    assert.ok(!ec.row.join(',').includes('@'))
+    assert.equal(ec.row[6], '2026-12-22T21:05:00+00:00')
+    assert.equal(ec.row[9], 'lead-7-qualified_lead')
+    assert.equal(ec.row.length, O.DATA_MANAGER_HEADER.length)
+  }
+  assert.deepEqual(O.dataManagerRow({ ...base, gclid: 'bad id!' }), { skip: 'no-identifier' })
+})
