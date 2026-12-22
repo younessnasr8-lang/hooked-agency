@@ -1,5 +1,14 @@
 # Progression — 21 décembre 2026
 
+## 22/12/2026 — Bandeau « Ils nous font confiance » publié (noms seuls)
+
+- Décision de la direction : les 18 fiches clients dont les droits de publication sont « accordé » (saisis le 18/12
+  dans Hooked OS) sont cochées « vérifié ».
+- Les noms s'affichent sur l'accueil, les services, les villes et les pages locales, en FR, EN et AR. Les logos
+  seront ajoutés plus tard dans Hooked OS (Preuves → Clients) et remplaceront automatiquement le nom.
+- Script `scripts/proof/publish-client-names.ts` (simulation par défaut) ; sauvegarde
+  `clients-avant-publication-20261222-1444.dump`. Aucune autre donnée modifiée.
+
 ## 22/12/2026 (après-midi) — Hooked OS V2 : lots 7, 10, 11 (`6a81ca1`)
 
 - Voir CHANGELOG 0.49.0.
