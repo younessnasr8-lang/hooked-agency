@@ -1,5 +1,18 @@
 # Progression — 21 décembre 2026
 
+## 22/12/2026 (après-midi) — Hooked OS V2 : lots 7, 10, 11 (`6a81ca1`)
+
+- Voir CHANGELOG 0.49.0.
+- **Staging** :
+  - CI verte ; E2E Hooked OS 6/6, dont la traduction simulée, la référence FR, les compteurs, la simulation GEO en
+    masse, ainsi que le brouillon, la publication AR et le HTML public ;
+  - E2E publics 93/93 et 56/56.
+  - Un premier essai a révélé 2 défauts, corrigés : délai de vérification du HTML public trop court, et statut
+    « brouillon plus récent » erroné après publication d'une seule langue.
+- **Opportunités resynchronisées sur staging** : 83 nouvelles propositions (données réelles, à valider), 11 types
+  corrigés, 1 rejetée, aucune supprimée.
+- **Production** : voir ci-dessous.
+
 ## 22/12/2026 — Hooked OS V2 : lots 1 à 6 et 9 en production (`b2e8cb4`)
 
 - **Lot 1** (fait) :

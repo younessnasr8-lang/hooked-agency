@@ -60,7 +60,7 @@ Dans tous les cas, la page doit avoir un contenu local réellement différencié
 | 19 | Portfolio premium (11 sites web, planches de marque), 15 projets publics, accueil à 4 carrousels réglés dans Hooked OS | ✅ production `f33af02` puis `94d8d81` (18/12) |
 | 20 | Phase 1 (stabilisation) : fuite mémoire de l'indexation, liens EN/AR, CTA IA, 11 meta descriptions, flèches RTL, plein écran mobile, cache, LCP mesurable ; carrousels sur les pages ville et agence de communication × ville. Phase 2 (SEO/GEO multilingue) et phase 3 (pilotage dans Hooked OS) : à faire, Search Console à brancher | 🔵 phase 1 ✅ production `73de10c` (19/12) |
 | 21 | Indexation : 83 URL du rapport Search Console diagnostiquées dans Hooked OS ; robots.txt (images publiques), catégories vides non liées, tas Node ; plan d'enrichissement des 747 pages service × ville (P1 67, P2 185, P3 492) | 🔵 corrections ✅ production `5be8b5a` (22/12) ; enrichissement P1 à valider |
-| 22 | Hooked OS V2 : menu en 8 modules (accordéon), Page Manager « Toutes les pages », éditeur de page SEO/GEO par langue (brouillon, aperçu, publication d'une langue, vérification du HTML public), priorités P1/P2/P3 importées | ✅ production `b2e8cb4` (22/12) ; lots 7, 10 et 11 à suivre |
+| 22 | Hooked OS V2 : menu en 8 modules (accordéon), Page Manager « Toutes les pages », éditeur de page SEO/GEO par langue (brouillon, aperçu, publication d'une langue, vérification du HTML public), priorités P1/P2/P3 importées | ✅ production `b2e8cb4` (22/12) ; lots 7, 10, 11 en production `6a81ca1` (22/12) ; contrôle visuel en production et réécriture des P1 en attente de validation |
 
 ## Méga-menu : cible tenue
 

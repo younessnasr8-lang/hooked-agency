@@ -1,5 +1,40 @@
 # Changelog
 
+## 0.49.0 — 22/12/2026 — Hooked OS V2 : traduction assistée, SEO/GEO en masse depuis le plan, compteurs harmonisés
+
+- **Traduction assistée** (éditeur, onglet Traductions, versions EN et AR), sur la mémoire de traduction existante :
+  - état de chaque champ : manquant, obsolète, validé, à revoir ;
+  - simulation, et traduction en brouillon si un moteur est configuré ;
+  - validation humaine : un champ validé n'est plus jamais écrasé ;
+  - texte FR de référence sous chaque champ ; le mot-clé est adapté à la langue à partir des volumes de cette
+    langue.
+  - Le fournisseur reste `claude-code` : aucune API de traduction payante n'est activée.
+- **Plan P1/P2/P3** : l'avancement de l'enrichissement est choisi par une personne (à faire, en cours, enrichie).
+- **SEO/GEO en masse** :
+  - nouvelle action GEO factuelle : entités et zone réellement servie déduites du CMS, questions reprises de la
+    FAQ publiée ; brouillons uniquement ;
+  - les pages protégées ne sont jamais modifiées en masse ;
+  - le Page Manager envoie toutes les pages filtrées (par exemple les P1).
+- **Compteurs** :
+  - mots-clés avec volume Keyword Planner : 20 669 sur 30 450, au lieu de 0 « mesuré » ;
+  - prompts : 3 582 actifs sur 6 417, présentés comme des hypothèses, avec 0 observé ;
+  - 14 agents + Hooked AI Director ;
+  - indexation : « état connu », au lieu de « non connecté » ;
+  - Page Builder : pages publiées sur le nombre de fiches ;
+  - Couverture : « sans page, décision documentée » est distingué de « sans page ni décision ».
+- **Opportunités** : `scripts/keywords/sync-opportunities.ts`. 5 « nouvelles pages locales » proposées pour des
+  pages déjà publiées, et 6 « compléter un service » pour des services publiés, deviennent « optimiser
+  l'existant ».
+- **Contrôle** : `scripts/seo/check-page-manager.ts`. Les 1 267 URL publiées sont reliées à leur source et à leur
+  éditeur réel : 1 083 dans l'éditeur de page, 184 dans la fiche ou le global d'origine.
+- **Éditeur** :
+  - vérification du HTML public après publication : délai de 45 s, second essai, bouton « Revérifier » ;
+  - le statut « publiée » est exact après la publication d'une seule langue.
+- **Brouillons Page Builder n° 7 et 8** (alias des hubs `/fr/realisations` et `/fr/etudes-de-cas`) :
+  - jamais publiés, sans lien interne ;
+  - publication déjà bloquée par l'audit de collision d'URL ;
+  - aucune modification faite.
+
 ## 0.48.0 — 22/12/2026 — Hooked OS V2 : menu en 8 modules, Page Manager, éditeur de page SEO/GEO
 
 - **Menu** : 8 modules (Tableau de bord, Site web, SEO & GEO, Portfolio & Autorité, CRM & Ventes, Marketing &

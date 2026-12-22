@@ -27,6 +27,24 @@ Contexte privé (identifiant du dossier Drive, inventaire nominatif) : `C:\Users
 
 ## 0 ter. Hooked OS V2 (22/12/2026), à lire en premier
 
+- **Production à `6a81ca1`** (22/12, après-midi) : lots 7, 10 et 11 (CHANGELOG 0.49.0).
+  - Traduction assistée dans l'éditeur (onglet Traductions, EN et AR), avec validation humaine champ par champ.
+  - Action « GEO » dans le SEO en masse ; envoi des pages filtrées depuis le Page Manager ; pages protégées
+    exclues.
+  - Compteurs du tableau de bord tirés des données réelles.
+  - Opportunités resynchronisées : sauvegarde `seo-opportunities-avant-sync-20261222-1341.dump`.
+  - Déploiement : `/root/prod-v2b.sh` (FROM=b2e8cb4, aucune migration) ; sauvegarde complète
+    `avant-os-v2b-20261222-1326`.
+  - `/root/restore-test.sh` réessaie désormais la création du rôle `hooked_app` (course au démarrage du 22/12).
+  - Contrôles : `scripts/seo/check-page-manager.ts` (`--no-http` pour la seule partie sources et éditeurs) ;
+    `scripts/keywords/sync-opportunities.ts` (simulation par défaut).
+  - Test E2E Hooked OS : délai de 420 s, nécessaire sur mobile.
+- **En attente de validation humaine** :
+  - réécriture et enrichissement des P1 ;
+  - les 83 nouvelles opportunités proposées ;
+  - le sort des brouillons Page Builder n° 7 et 8 ;
+  - le contrôle visuel en production, qui demande une session ouverte par la personne.
+
 - `b2e8cb4` sur develop :
   - menu en 8 modules ;
   - **Toutes les pages** (`/admin/pages`, `src/lib/os/pageInventory.ts`) ;
