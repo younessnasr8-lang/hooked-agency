@@ -7,12 +7,12 @@ import { usePathname, useSearchParams } from 'next/navigation'
 import { useEffect, useMemo, useState } from 'react'
 import { ENV_LABEL, type OsEnv } from './env'
 import { OsIcon } from './icons'
-import { matchRoute, navFromIds, type NavGroup, type NavItem } from './navigation'
+import { flatItems, matchRoute, navFromIds, type NavGroup, type NavItem } from './navigation'
 import { addRecent, readPref, useOsPref, writePref } from './prefs'
 
 const STATUS_TAG: Record<string, string> = { credentials: 'Accès requis', planned: 'Prévu' }
 
-function NavLink({ item, active, fav, onFav, compact }: { item: NavItem; active: boolean; fav: boolean; onFav: () => void; compact?: boolean }) {
+function NavLink({ item, active, fav, onFav, compact, sub }: { item: NavItem; active: boolean; fav: boolean; onFav: () => void; compact?: boolean; sub?: boolean }) {
   const tag = item.status && STATUS_TAG[item.status]
   const body = (
     <>
@@ -32,7 +32,7 @@ function NavLink({ item, active, fav, onFav, compact }: { item: NavItem; active:
       </span>
     )
   return (
-    <Link href={item.href} className="hk-nav__link" aria-current={active ? 'page' : undefined} title={item.note ?? item.label} prefetch={false}>
+    <Link href={item.href} className={sub ? 'hk-nav__link hk-nav__link--sub' : 'hk-nav__link'} aria-current={active ? 'page' : undefined} title={item.note ?? item.label} prefetch={false}>
       {body}
       {!compact && (
         <button
@@ -53,16 +53,30 @@ function NavLink({ item, active, fav, onFav, compact }: { item: NavItem; active:
   )
 }
 
-/** Barre latérale : 12 groupes repliables, favoris, pages récentes, filtre, mode rail, profil et déconnexion. */
+/**
+ * Barre latérale : 8 modules en accordéon (un seul ouvert ; celui de la page active s'ouvre et reste ouvert),
+ * sous-entrées sous la rubrique active, favoris, récents, filtre, mode rail (icônes), profil et déconnexion.
+ */
 export function OsNavClient({ ids, user, env, site }: { ids: string[]; user: { name: string; role: string }; env: OsEnv; site: string }) {
   const groups = useMemo(() => navFromIds(ids), [ids])
   const { navOpen, navRef, hydrated, setNavOpen } = useNav()
   const pathname = usePathname() ?? '/admin'
   const search = useSearchParams()?.toString() ?? ''
-  const current = useMemo(() => matchRoute(pathname, search ? `?${search}` : ''), [pathname, search])
+  const [hash, setHash] = useState('')
+  useEffect(() => {
+    const on = () => setHash(window.location.hash)
+    on()
+    window.addEventListener('hashchange', on)
+    return () => window.removeEventListener('hashchange', on)
+  }, [pathname])
+  const current = useMemo(() => matchRoute(pathname, search ? `?${search}` : '', hash), [pathname, search, hash])
   const [favs, setFavs] = useOsPref<string[]>('favorites', [])
   const [recents, setRecents] = useOsPref<string[]>('recents', [])
-  const [open, setOpen] = useOsPref<Record<string, boolean>>('groups', {})
+  // Accordéon : identifiant du seul module ouvert (mémorisé ; le module de la page active l'emporte)
+  const [openId, setOpenId] = useOsPref<string | null>('openGroup', null)
+  useEffect(() => {
+    if (current?.group.id) setOpenId(current.group.id)
+  }, [current?.group.id]) // eslint-disable-line react-hooks/exhaustive-deps
   const [rail, setRail] = useState(false)
   const [filter, setFilter] = useState('')
 
@@ -91,11 +105,14 @@ export function OsNavClient({ ids, user, env, site }: { ids: string[]; user: { n
     writePref('rail', next)
     document.documentElement.dataset.hkNav = next ? 'rail' : 'full'
   }
-  const all = useMemo(() => groups.flatMap((g) => g.items), [groups])
+  const all = useMemo(() => groups.flatMap(flatItems), [groups])
   const byId = (id: string) => all.find((i) => i.id === id)
   const q = filter.trim().toLowerCase()
-  const shown = q ? groups.map((g) => ({ ...g, items: g.items.filter((i) => `${g.label} ${i.label}`.toLowerCase().includes(q)) })).filter((g) => g.items.length) : groups
-  const isOpen = (g: NavGroup) => Boolean(q) || (open[g.id] ?? g.id === current?.group.id)
+  // Filtre : toutes les entrées, sous-entrées comprises, à plat
+  const shown = q
+    ? groups.map((g) => ({ ...g, items: flatItems(g).map((i) => ({ ...i, children: undefined })).filter((i) => `${g.label} ${i.label} ${i.legacy ?? ''}`.toLowerCase().includes(q)) })).filter((g) => g.items.length)
+    : groups
+  const isOpen = (g: NavGroup) => Boolean(q) || openId === g.id
   const toggleFav = (id: string) => setFavs(favs.includes(id) ? favs.filter((f) => f !== id) : [...favs, id].slice(-12))
   const favItems = favs.map(byId).filter(Boolean) as NavItem[]
   const recentItems = recents.map(byId).filter((i): i is NavItem => Boolean(i && !favs.includes(i.id))).slice(0, 5)
@@ -175,8 +192,8 @@ export function OsNavClient({ ids, user, env, site }: { ids: string[]; user: { n
                   onClick={() => {
                     if (rail) {
                       toggleRail()
-                      setOpen({ ...open, [g.id]: true })
-                    } else setOpen({ ...open, [g.id]: !expanded })
+                      setOpenId(g.id)
+                    } else setOpenId(expanded ? null : g.id)
                   }}
                 >
                   <OsIcon name={g.icon} size={17} />
@@ -186,11 +203,23 @@ export function OsNavClient({ ids, user, env, site }: { ids: string[]; user: { n
                 </button>
                 <div className="hk-nav__items" id={`hk-g-${g.id}`}>
                   <ul>
-                    {g.items.map((i) => (
-                      <li key={i.id}>
-                        <NavLink item={i} active={current?.item.id === i.id} fav={favs.includes(i.id)} onFav={() => toggleFav(i.id)} />
-                      </li>
-                    ))}
+                    {g.items.map((i) => {
+                      const showKids = Boolean(i.children?.length) && current?.parent.id === i.id
+                      return (
+                        <li key={i.id} data-parent-active={current?.parent.id === i.id && current?.item.id !== i.id ? 'true' : undefined}>
+                          <NavLink item={i} active={current?.item.id === i.id} fav={favs.includes(i.id)} onFav={() => toggleFav(i.id)} />
+                          {showKids && (
+                            <ul className="hk-nav__sub" aria-label={`Écrans de ${i.label}`}>
+                              {i.children!.map((ch) => (
+                                <li key={ch.id}>
+                                  <NavLink item={ch} active={current?.item.id === ch.id} fav={favs.includes(ch.id)} onFav={() => toggleFav(ch.id)} sub />
+                                </li>
+                              ))}
+                            </ul>
+                          )}
+                        </li>
+                      )
+                    })}
                   </ul>
                 </div>
               </div>

@@ -639,6 +639,27 @@ export interface Page {
     ogImage?: (number | null) | Media;
   };
   /**
+   * Préparation aux moteurs génératifs (ChatGPT, Gemini, Perplexity, Claude, Copilot, AI Overviews). Champs de travail, propres à chaque langue.
+   */
+  geo?: {
+    summary?: string | null;
+    targetQuestions?: string[] | null;
+    entities?: string[] | null;
+    secondaryEntities?: string[] | null;
+    geoArea?: string | null;
+    sources?:
+      | {
+          title: string;
+          url?: string | null;
+          verified?: boolean | null;
+          id?: string | null;
+        }[]
+      | null;
+    proofs?: string | null;
+    trustSignals?: string | null;
+    notes?: string | null;
+  };
+  /**
    * URL absolue. À n’utiliser que pour un contenu dupliqué volontaire.
    */
   canonical?: string | null;
@@ -816,6 +837,27 @@ export interface Service {
      */
     noindex?: boolean | null;
     ogImage?: (number | null) | Media;
+  };
+  /**
+   * Préparation aux moteurs génératifs (ChatGPT, Gemini, Perplexity, Claude, Copilot, AI Overviews). Champs de travail, propres à chaque langue.
+   */
+  geo?: {
+    summary?: string | null;
+    targetQuestions?: string[] | null;
+    entities?: string[] | null;
+    secondaryEntities?: string[] | null;
+    geoArea?: string | null;
+    sources?:
+      | {
+          title: string;
+          url?: string | null;
+          verified?: boolean | null;
+          id?: string | null;
+        }[]
+      | null;
+    proofs?: string | null;
+    trustSignals?: string | null;
+    notes?: string | null;
   };
   /**
    * Forme féminine utilisée dans les prompts GEO et les opportunités : « agence de media buying », « société de production audiovisuelle ».
@@ -1155,6 +1197,27 @@ export interface City {
     ogImage?: (number | null) | Media;
   };
   /**
+   * Préparation aux moteurs génératifs (ChatGPT, Gemini, Perplexity, Claude, Copilot, AI Overviews). Champs de travail, propres à chaque langue.
+   */
+  geo?: {
+    summary?: string | null;
+    targetQuestions?: string[] | null;
+    entities?: string[] | null;
+    secondaryEntities?: string[] | null;
+    geoArea?: string | null;
+    sources?:
+      | {
+          title: string;
+          url?: string | null;
+          verified?: boolean | null;
+          id?: string | null;
+        }[]
+      | null;
+    proofs?: string | null;
+    trustSignals?: string | null;
+    notes?: string | null;
+  };
+  /**
    * Dernier auteur (renseigné automatiquement, visible dans l’historique des versions).
    */
   updatedBy?: (number | null) | User;
@@ -1246,6 +1309,27 @@ export interface Sector {
      */
     noindex?: boolean | null;
     ogImage?: (number | null) | Media;
+  };
+  /**
+   * Préparation aux moteurs génératifs (ChatGPT, Gemini, Perplexity, Claude, Copilot, AI Overviews). Champs de travail, propres à chaque langue.
+   */
+  geo?: {
+    summary?: string | null;
+    targetQuestions?: string[] | null;
+    entities?: string[] | null;
+    secondaryEntities?: string[] | null;
+    geoArea?: string | null;
+    sources?:
+      | {
+          title: string;
+          url?: string | null;
+          verified?: boolean | null;
+          id?: string | null;
+        }[]
+      | null;
+    proofs?: string | null;
+    trustSignals?: string | null;
+    notes?: string | null;
   };
   /**
    * Dernier auteur (renseigné automatiquement, visible dans l’historique des versions).
@@ -1348,6 +1432,27 @@ export interface LocalService {
     ogImage?: (number | null) | Media;
   };
   /**
+   * Préparation aux moteurs génératifs (ChatGPT, Gemini, Perplexity, Claude, Copilot, AI Overviews). Champs de travail, propres à chaque langue.
+   */
+  geo?: {
+    summary?: string | null;
+    targetQuestions?: string[] | null;
+    entities?: string[] | null;
+    secondaryEntities?: string[] | null;
+    geoArea?: string | null;
+    sources?:
+      | {
+          title: string;
+          url?: string | null;
+          verified?: boolean | null;
+          id?: string | null;
+        }[]
+      | null;
+    proofs?: string | null;
+    trustSignals?: string | null;
+    notes?: string | null;
+  };
+  /**
    * Non affiché sur le site : plan, mots-clés et liens à intégrer.
    */
   editorialBrief?: string | null;
@@ -1443,6 +1548,27 @@ export interface Post {
      */
     noindex?: boolean | null;
     ogImage?: (number | null) | Media;
+  };
+  /**
+   * Préparation aux moteurs génératifs (ChatGPT, Gemini, Perplexity, Claude, Copilot, AI Overviews). Champs de travail, propres à chaque langue.
+   */
+  geo?: {
+    summary?: string | null;
+    targetQuestions?: string[] | null;
+    entities?: string[] | null;
+    secondaryEntities?: string[] | null;
+    geoArea?: string | null;
+    sources?:
+      | {
+          title: string;
+          url?: string | null;
+          verified?: boolean | null;
+          id?: string | null;
+        }[]
+      | null;
+    proofs?: string | null;
+    trustSignals?: string | null;
+    notes?: string | null;
   };
   /**
    * Dernier auteur (renseigné automatiquement, visible dans l’historique des versions).
@@ -2237,6 +2363,27 @@ export interface CaseStudy {
     ogImage?: (number | null) | Media;
   };
   /**
+   * Préparation aux moteurs génératifs (ChatGPT, Gemini, Perplexity, Claude, Copilot, AI Overviews). Champs de travail, propres à chaque langue.
+   */
+  geo?: {
+    summary?: string | null;
+    targetQuestions?: string[] | null;
+    entities?: string[] | null;
+    secondaryEntities?: string[] | null;
+    geoArea?: string | null;
+    sources?:
+      | {
+          title: string;
+          url?: string | null;
+          verified?: boolean | null;
+          id?: string | null;
+        }[]
+      | null;
+    proofs?: string | null;
+    trustSignals?: string | null;
+    notes?: string | null;
+  };
+  /**
    * Dernier auteur (renseigné automatiquement, visible dans l’historique des versions).
    */
   updatedBy?: (number | null) | User;
@@ -2946,6 +3093,19 @@ export interface IndexUrl {
   auditAction?: ('fixed' | 'legitimate' | 'enrich' | 'links' | 'request' | 'watch') | null;
   auditDiagnosis?: string | null;
   auditAt?: string | null;
+  enrichPriority?: ('p1' | 'p2' | 'p3' | 'protect') | null;
+  enrichScore?: number | null;
+  enrichReasons?: string | null;
+  enrichFacts?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  enrichStatus?: ('todo' | 'draft' | 'done') | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -4029,6 +4189,26 @@ export interface PagesSelect<T extends boolean = true> {
         noindex?: T;
         ogImage?: T;
       };
+  geo?:
+    | T
+    | {
+        summary?: T;
+        targetQuestions?: T;
+        entities?: T;
+        secondaryEntities?: T;
+        geoArea?: T;
+        sources?:
+          | T
+          | {
+              title?: T;
+              url?: T;
+              verified?: T;
+              id?: T;
+            };
+        proofs?: T;
+        trustSignals?: T;
+        notes?: T;
+      };
   canonical?: T;
   schemaType?: T;
   breadcrumbParent?: T;
@@ -4455,6 +4635,26 @@ export interface ServicesSelect<T extends boolean = true> {
         noindex?: T;
         ogImage?: T;
       };
+  geo?:
+    | T
+    | {
+        summary?: T;
+        targetQuestions?: T;
+        entities?: T;
+        secondaryEntities?: T;
+        geoArea?: T;
+        sources?:
+          | T
+          | {
+              title?: T;
+              url?: T;
+              verified?: T;
+              id?: T;
+            };
+        proofs?: T;
+        trustSignals?: T;
+        notes?: T;
+      };
   searchLabel?: T;
   searchLabelPlural?: T;
   linkAnchors?: T;
@@ -4533,6 +4733,26 @@ export interface CitiesSelect<T extends boolean = true> {
         noindex?: T;
         ogImage?: T;
       };
+  geo?:
+    | T
+    | {
+        summary?: T;
+        targetQuestions?: T;
+        entities?: T;
+        secondaryEntities?: T;
+        geoArea?: T;
+        sources?:
+          | T
+          | {
+              title?: T;
+              url?: T;
+              verified?: T;
+              id?: T;
+            };
+        proofs?: T;
+        trustSignals?: T;
+        notes?: T;
+      };
   updatedBy?: T;
   contentReviewedAt?: T;
   updatedAt?: T;
@@ -4580,6 +4800,26 @@ export interface SectorsSelect<T extends boolean = true> {
         intent?: T;
         noindex?: T;
         ogImage?: T;
+      };
+  geo?:
+    | T
+    | {
+        summary?: T;
+        targetQuestions?: T;
+        entities?: T;
+        secondaryEntities?: T;
+        geoArea?: T;
+        sources?:
+          | T
+          | {
+              title?: T;
+              url?: T;
+              verified?: T;
+              id?: T;
+            };
+        proofs?: T;
+        trustSignals?: T;
+        notes?: T;
       };
   updatedBy?: T;
   contentReviewedAt?: T;
@@ -4642,6 +4882,26 @@ export interface LocalServicesSelect<T extends boolean = true> {
         intent?: T;
         noindex?: T;
         ogImage?: T;
+      };
+  geo?:
+    | T
+    | {
+        summary?: T;
+        targetQuestions?: T;
+        entities?: T;
+        secondaryEntities?: T;
+        geoArea?: T;
+        sources?:
+          | T
+          | {
+              title?: T;
+              url?: T;
+              verified?: T;
+              id?: T;
+            };
+        proofs?: T;
+        trustSignals?: T;
+        notes?: T;
       };
   editorialBrief?: T;
   updatedBy?: T;
@@ -4733,6 +4993,26 @@ export interface CaseStudiesSelect<T extends boolean = true> {
         intent?: T;
         noindex?: T;
         ogImage?: T;
+      };
+  geo?:
+    | T
+    | {
+        summary?: T;
+        targetQuestions?: T;
+        entities?: T;
+        secondaryEntities?: T;
+        geoArea?: T;
+        sources?:
+          | T
+          | {
+              title?: T;
+              url?: T;
+              verified?: T;
+              id?: T;
+            };
+        proofs?: T;
+        trustSignals?: T;
+        notes?: T;
       };
   updatedBy?: T;
   contentReviewedAt?: T;
@@ -4998,6 +5278,26 @@ export interface PostsSelect<T extends boolean = true> {
         intent?: T;
         noindex?: T;
         ogImage?: T;
+      };
+  geo?:
+    | T
+    | {
+        summary?: T;
+        targetQuestions?: T;
+        entities?: T;
+        secondaryEntities?: T;
+        geoArea?: T;
+        sources?:
+          | T
+          | {
+              title?: T;
+              url?: T;
+              verified?: T;
+              id?: T;
+            };
+        proofs?: T;
+        trustSignals?: T;
+        notes?: T;
       };
   updatedBy?: T;
   contentReviewedAt?: T;
@@ -5621,6 +5921,11 @@ export interface IndexUrlsSelect<T extends boolean = true> {
   auditAction?: T;
   auditDiagnosis?: T;
   auditAt?: T;
+  enrichPriority?: T;
+  enrichScore?: T;
+  enrichReasons?: T;
+  enrichFacts?: T;
+  enrichStatus?: T;
   updatedAt?: T;
   createdAt?: T;
 }

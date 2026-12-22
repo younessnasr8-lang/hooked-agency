@@ -62,6 +62,39 @@ export const seoGroup: Field = {
   ],
 }
 
+/**
+ * GEO & AEO : informations de travail pour les moteurs génératifs (résumé, questions ciblées, entités, sources,
+ * preuves). Non affichées telles quelles sur le site public : la réponse directe et la FAQ restent les champs publiés.
+ * Aucune donnée inventée : chaque source et chaque preuve doit être vérifiable.
+ */
+export const geoGroup: Field = {
+  name: 'geo',
+  type: 'group',
+  label: 'GEO & AEO',
+  admin: { description: 'Préparation aux moteurs génératifs (ChatGPT, Gemini, Perplexity, Claude, Copilot, AI Overviews). Champs de travail, propres à chaque langue.' },
+  fields: [
+    { name: 'summary', type: 'textarea', localized: true, label: 'Résumé de la page (2 à 3 phrases factuelles)' },
+    { name: 'targetQuestions', type: 'text', localized: true, hasMany: true, label: 'Questions ciblées' },
+    { name: 'entities', type: 'text', localized: true, hasMany: true, label: 'Entités principales' },
+    { name: 'secondaryEntities', type: 'text', localized: true, hasMany: true, label: 'Entités secondaires' },
+    { name: 'geoArea', type: 'text', localized: true, label: 'Informations géographiques (zone réellement servie)' },
+    {
+      name: 'sources',
+      type: 'array',
+      label: 'Sources',
+      labels: { singular: 'Source', plural: 'Sources' },
+      fields: [
+        { name: 'title', type: 'text', required: true, label: 'Titre' },
+        { name: 'url', type: 'text', label: 'URL' },
+        { name: 'verified', type: 'checkbox', defaultValue: false, label: 'Vérifiée' },
+      ],
+    },
+    { name: 'proofs', type: 'textarea', localized: true, label: 'Preuves d’expertise (faits vérifiables uniquement)' },
+    { name: 'trustSignals', type: 'textarea', localized: true, label: 'Signaux de confiance' },
+    { name: 'notes', type: 'textarea', label: 'Notes et hypothèses (non mesurées)' },
+  ],
+}
+
 export const faqField: Field = {
   name: 'faqs',
   type: 'array',

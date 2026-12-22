@@ -148,4 +148,60 @@ const linkingExport: Endpoint = {
   },
 }
 
-export const osEndpoints: Endpoint[] = [search, notifications, linkingExport]
+/** Export CSV du Page Manager, avec les filtres de la vue. Lecture seule. */
+const pagesExport: Endpoint = {
+  path: '/os/pages/export',
+  method: 'get',
+  handler: async (req) => {
+    if (!hasRole(req.user as { roles?: Role[] } | null, 'admin', 'seo', 'editor', 'analyst', 'translator')) return json({ error: 'Accès refusé' }, 403)
+    const inv = await import('./pageInventory')
+    const f = inv.readFilters(req.searchParams)
+    const rows = inv.applyFilters(await inv.getInventory(req.payload), f)
+    const out: unknown[][] = [['titre', 'url', 'type', 'langue', 'langues_disponibles', 'statut', 'seo_interne', 'geo_interne', 'mot_cle', 'etat_google', 'motif_search_console', 'decision_audit', 'priorite', 'modifiee', 'source']]
+    for (const p of rows)
+      for (const [l, x] of Object.entries(p.locales)) {
+        if (!x || (f.lang && l !== f.lang)) continue
+        const src = p.source.kind === 'collection' ? `${p.source.collection}#${p.source.id}` : p.source.kind === 'global' ? `global:${p.source.slug}` : 'code'
+        out.push([x.title || p.label, x.path, inv.TYPE_LABEL[p.type], l, Object.keys(p.locales).join(' '), inv.STATUS_LABEL[p.status], x.seo?.score ?? '', x.geo?.score ?? '', x.keyword, x.noindex ? 'noindex' : (x.index?.googleStatus ?? ''), x.index?.gscReportReason ?? '', x.index?.auditAction ?? '', x.index?.enrichPriority ?? '', p.updatedAt?.slice(0, 10) ?? '', src])
+      }
+    const day = new Date().toISOString().slice(0, 10)
+    return new Response(csv(out), { headers: { 'content-type': 'text/csv; charset=utf-8', 'content-disposition': `attachment; filename="pages-${day}.csv"`, 'cache-control': 'no-store' } })
+  },
+}
+
+/**
+ * Vérification après publication : lit le HTML public servi par l'application (hôte interne fixe, chemin du site
+ * uniquement) et renvoie title, meta description, H1, canonical, robots. Prouve que la modification est en ligne.
+ */
+const pagesVerify: Endpoint = {
+  path: '/os/pages/verify',
+  method: 'get',
+  handler: async (req) => {
+    if (!hasRole(req.user as { roles?: Role[] } | null, 'admin', 'seo', 'editor', 'analyst', 'translator')) return json({ error: 'Accès refusé' }, 403)
+    const path = String(req.searchParams.get('path') ?? '')
+    if (!/^\/(fr|en|ar)(\/[^?#\s]{1,200}){0,2}$/u.test(path)) return json({ error: 'Chemin invalide' }, 400)
+    const bases = [process.env.INTERNAL_APP_URL, `http://127.0.0.1:${process.env.PORT || 3000}`].filter(Boolean) as string[]
+    for (const base of bases) {
+      try {
+        const r = await fetch(base + encodeURI(decodeURI(path)), { redirect: 'manual', cache: 'no-store', headers: { 'user-agent': 'HookedOS-verify' }, signal: AbortSignal.timeout(15000) })
+        const html = r.status === 200 ? await r.text() : ''
+        const pick = (re: RegExp) => (html.match(re)?.[1] ?? '').replace(/&amp;/g, '&').replace(/&#x27;|&#39;/g, "'").replace(/&quot;/g, '"').trim()
+        const h1s = [...html.matchAll(/<h1[^>]*>([\s\S]*?)<\/h1>/gi)].map((m) => m[1]!.replace(/<[^>]+>/g, '').trim())
+        return json({
+          status: r.status,
+          title: pick(/<title[^>]*>([^<]*)<\/title>/i),
+          description: pick(/<meta name="description" content="([^"]*)"/i),
+          canonical: pick(/<link rel="canonical" href="([^"]*)"/i),
+          robots: pick(/<meta name="robots" content="([^"]*)"/i),
+          h1: h1s,
+          checkedAt: new Date().toISOString(),
+        })
+      } catch {
+        /* hôte suivant */
+      }
+    }
+    return json({ error: 'Application injoignable depuis le serveur' }, 502)
+  },
+}
+
+export const osEndpoints: Endpoint[] = [search, notifications, linkingExport, pagesExport, pagesVerify]

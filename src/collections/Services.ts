@@ -1,6 +1,6 @@
 import type { CollectionConfig } from 'payload'
 import { canEditContent, canManageContent, publicPublished, seoFieldAccess } from '../access/roles'
-import { faqField, iconField, reviewField, seoGroup, slugField } from '../fields/common'
+import { faqField, iconField, reviewField, seoGroup, geoGroup, slugField } from '../fields/common'
 import { revalidateAfterChange, revalidateAfterDelete } from '../lib/revalidate'
 
 export const SERVICE_CATEGORIES = [
@@ -337,7 +337,7 @@ export const Services: CollectionConfig = {
             },
           ],
         },
-        { label: 'SEO', fields: [seoGroup] },
+        { label: 'SEO', fields: [seoGroup, geoGroup] },
         {
           label: 'Intelligence',
           description: 'Rend le service exploitable par Hooked OS sans développement : prompts GEO, opportunités SEO, classement des mots-clés.',

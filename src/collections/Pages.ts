@@ -2,7 +2,7 @@ import { APIError, type CollectionConfig, type Field } from 'payload'
 import { createPageFromTemplate, savePageAsTemplate } from '../lib/pageTemplates'
 import { canEditContent, canManageContent, publicPublished } from '../access/roles'
 import { PAGE_BLOCKS } from '../blocks'
-import { reviewField, seoGroup, slugField } from '../fields/common'
+import { reviewField, seoGroup, geoGroup, slugField } from '../fields/common'
 import { revalidateAfterChange, revalidateAfterDelete } from '../lib/revalidate'
 import { knownOrigin } from '../lib/admin-host'
 
@@ -221,6 +221,7 @@ export const Pages: CollectionConfig = {
       admin: { initCollapsed: true },
       fields: [
         seoGroup,
+        geoGroup,
         {
           name: 'canonical',
           type: 'text',

@@ -107,6 +107,8 @@ export default buildConfig({
         mediaOptimization: { Component: '@/components/admin/os/views/MediaOptimizationView#MediaOptimizationView', path: '/media-optimization' },
         agents: { Component: '@/components/admin/os/views/AgentsView#AgentsView', path: '/agents' },
         portfolioReview: { Component: '@/components/admin/os/views/PortfolioReviewView#PortfolioReviewView', path: '/portfolio-review' },
+        pageManager: { Component: '@/components/admin/os/views/PageManagerView#PageManagerView', path: '/pages', exact: true },
+        pageEditor: { Component: '@/components/admin/os/views/PageEditorView#PageEditorView', path: '/page' },
       },
     },
     importMap: { baseDir: path.resolve(dirname) },

@@ -37,9 +37,9 @@ export function SeoBulkPanel() {
   const [busy, setBusy] = useState('')
   const [err, setErr] = useState('')
 
-  const load = async (c: string) => {
+  const load = async (c: string, preselect: number[] = []) => {
     setDocs(null)
-    setSel(new Set())
+    setSel(new Set(preselect))
     setRes(null)
     const r = await fetch(`/api/seo-bulk/list?collection=${c}`, { credentials: 'include' })
     const j = await r.json()
@@ -48,7 +48,12 @@ export function SeoBulkPanel() {
     setDocs(j.docs)
   }
   useEffect(() => {
-    load(collection)
+    // Présélection envoyée par le Page Manager : /admin/seo-bulk?collection=local-services&ids=1,2,3
+    const sp = new URLSearchParams(window.location.search)
+    const c = sp.get('collection')
+    const ids = (sp.get('ids') ?? '').split(',').map(Number).filter((n) => Number.isInteger(n) && n > 0)
+    if (c && /^[a-z-]+$/.test(c)) setCollection(c)
+    load(c && /^[a-z-]+$/.test(c) ? c : collection, ids)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 

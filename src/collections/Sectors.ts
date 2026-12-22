@@ -1,6 +1,6 @@
 import type { CollectionConfig } from 'payload'
 import { canEditContent, canManageContent, publicPublished } from '../access/roles'
-import { faqField, iconField, seoGroup, slugField } from '../fields/common'
+import { faqField, iconField, seoGroup, geoGroup, slugField } from '../fields/common'
 import { revalidateAfterChange, revalidateAfterDelete } from '../lib/revalidate'
 
 export const Sectors: CollectionConfig = {
@@ -68,5 +68,6 @@ export const Sectors: CollectionConfig = {
       ],
     },
     seoGroup,
+    geoGroup,
   ],
 }

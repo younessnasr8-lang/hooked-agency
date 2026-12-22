@@ -1,7 +1,7 @@
 import path from 'node:path'
 import type { CollectionConfig } from 'payload'
 import { canEditContent, canManageContent, publicPublished, publicRead, publicVerified } from '../access/roles'
-import { faqField, reviewField, seoGroup, slugField, verifiedField } from '../fields/common'
+import { faqField, reviewField, seoGroup, geoGroup, slugField, verifiedField } from '../fields/common'
 import { revalidateAfterChange, revalidateAfterDelete } from '../lib/revalidate'
 
 const hooks = { afterChange: [revalidateAfterChange], afterDelete: [revalidateAfterDelete] }
@@ -195,6 +195,7 @@ export const CaseStudies: CollectionConfig = {
       ],
     },
     seoGroup,
+    geoGroup,
   ],
 }
 
@@ -371,6 +372,7 @@ export const Posts: CollectionConfig = {
     { name: 'relatedServices', type: 'relationship', relationTo: 'services', hasMany: true },
     { name: 'opportunity', type: 'relationship', relationTo: 'seo-opportunities', label: 'Opportunité SEO d’origine', admin: { position: 'sidebar' } },
     seoGroup,
+    geoGroup,
   ],
 }
 

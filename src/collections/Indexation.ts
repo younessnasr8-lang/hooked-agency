@@ -140,6 +140,39 @@ export const IndexUrls: CollectionConfig = {
         { name: 'auditAt', type: 'date', admin: { readOnly: true }, label: 'Audit du' },
       ],
     },
+    {
+      type: 'collapsible',
+      label: 'Plan d’enrichissement (pages service × ville)',
+      admin: { description: 'Priorité calculée à partir de l’état Google, de la demande Keyword Planner, du CPC et du contenu local (reports/PLAN-ENRICHISSEMENT-LOCAL-2026-12-21.md). Jamais écrasée par la tâche quotidienne.' },
+      fields: [
+        {
+          name: 'enrichPriority',
+          type: 'select',
+          index: true,
+          label: 'Priorité',
+          options: [
+            { label: 'P1 — priorité forte', value: 'p1' },
+            { label: 'P2 — priorité moyenne', value: 'p2' },
+            { label: 'P3 — priorité secondaire', value: 'p3' },
+            { label: 'Protégée (page performante)', value: 'protect' },
+          ],
+        },
+        { name: 'enrichScore', type: 'number', label: 'Score de priorité', admin: { readOnly: true } },
+        { name: 'enrichReasons', type: 'textarea', label: 'Motifs et recommandations', admin: { readOnly: true } },
+        { name: 'enrichFacts', type: 'json', label: 'Données du calcul (source, demande, CPC, contenu local)', admin: { readOnly: true } },
+        {
+          name: 'enrichStatus',
+          type: 'select',
+          label: 'Avancement',
+          defaultValue: 'todo',
+          options: [
+            { label: 'À faire', value: 'todo' },
+            { label: 'En cours (brouillon)', value: 'draft' },
+            { label: 'Enrichie et publiée', value: 'done' },
+          ],
+        },
+      ],
+    },
   ],
   endpoints: [
     {

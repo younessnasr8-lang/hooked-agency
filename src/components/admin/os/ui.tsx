@@ -6,14 +6,14 @@ import Link from 'next/link'
 import { redirect } from 'next/navigation'
 import type { ReactNode } from 'react'
 import type { Metric } from '@/lib/os/overview'
-import { NAV } from './navigation'
+import { NAV, flatItems } from './navigation'
 
 const nf = (n: number) => n.toLocaleString('fr-FR')
 
 /** Fil d'Ariane Payload (« Groupe › Page ») à partir de l'architecture de navigation. */
 export function Crumbs({ itemId, extra }: { itemId: string; extra?: string }) {
-  const group = NAV.find((g) => g.items.some((i) => i.id === itemId))
-  const item = group?.items.find((i) => i.id === itemId)
+  const group = NAV.find((g) => flatItems(g).some((i) => i.id === itemId))
+  const item = group && flatItems(group).find((i) => i.id === itemId)
   const nav = [
     ...(group ? [{ label: `${group.number} · ${group.label}`, url: group.items.find((i) => i.href)?.href?.split('#')[0] }] : []),
     ...(item ? [{ label: item.label, url: extra ? item.href : undefined }] : []),
