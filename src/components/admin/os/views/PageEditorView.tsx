@@ -7,6 +7,9 @@ import { GOOGLE_LABEL, PRIO_LABEL } from '@/lib/os/pageInventory'
 import { COLLECTION_LABEL, CONTENT_FIELDS, HAS_FAQ, isEditable, loadEditor, type EditorData } from '@/lib/os/pageEditor'
 import { Badge, formatDate, nf, OsPage, Section } from '../ui'
 import { PageEditorClient, type EditorInit } from './PageEditorClient'
+import { TranslationAssist } from './TranslationAssist'
+import { EnrichStatus } from './EnrichStatus'
+import { TRANSLATION_COLLECTIONS } from '@/lib/translationMemory'
 
 const AUDIT_LABEL: Record<string, string> = { fixed: 'Corrigée (validation Search Console)', legitimate: 'Exclusion légitime (conservée)', enrich: 'Enrichir le contenu propre', links: 'Renforcer le maillage interne', request: 'Demander l’indexation', watch: 'À surveiller' }
 
@@ -55,7 +58,7 @@ function TechPanel({ d }: { d: EditorData }) {
             <Row k="Indexation demandée" v={i.manualStatus === 'done' ? `Oui, le ${formatDate(i.manualDoneAt, false)} (demande ≠ indexation confirmée)` : i.manualStatus === 'todo' ? 'À demander' : 'Non'} />
             <Row k="Priorité d’enrichissement" v={i.enrichPriority ? <Badge tone={i.enrichPriority === 'p1' ? 'danger' : i.enrichPriority === 'protect' ? 'success' : 'warning'}>{PRIO_LABEL[i.enrichPriority]}</Badge> : null} />
             <Row k="Motifs" v={i.enrichReasons ? <span style={{ whiteSpace: 'pre-wrap' }}>{i.enrichReasons}</span> : null} />
-            <Row k="Avancement" v={i.enrichStatus} />
+            <Row k="Avancement" v={i.enrichPriority ? <EnrichStatus id={i.id} value={i.enrichStatus ?? 'todo'} /> : null} />
           </dl>
         )}
         {i?.enrichPriority === 'protect' && <p className="hk-note" data-tone="warning">Page performante protégée : aucune réécriture sans validation explicite. Toute modification doit rester ciblée.</p>}
@@ -122,6 +125,14 @@ function TranslationsPanel({ d, base }: { d: EditorData; base: string }) {
           Centre de traduction (mémoire, glossaire, versions obsolètes)
         </Link>
       </p>
+      <h3 className="hk-h3" style={{ marginTop: 24 }}>Traduction assistée {d.locale === 'fr' ? '' : `FR → ${d.locale.toUpperCase()}`}</h3>
+      {d.locale === 'fr' ? (
+        <p className="hk-muted">Le français est la langue source. Ouvrez la version EN ou AR (sélecteur de langue) pour voir l’état de chaque champ, simuler, traduire en brouillon et valider la relecture.</p>
+      ) : (TRANSLATION_COLLECTIONS as readonly string[]).includes(d.collection) ? (
+        <TranslationAssist collection={d.collection} id={d.id} locale={d.locale as 'en' | 'ar'} editHref={`${base}?locale=${d.locale}&tab=content`} />
+      ) : (
+        <p className="hk-muted">Ce type de contenu n’est pas suivi par la mémoire de traduction : traduire champ par champ dans l’onglet Contenu, avec le texte français affiché en référence.</p>
+      )}
     </Section>
   )
 }
@@ -277,6 +288,16 @@ export async function PageEditorView(props: AdminViewServerProps) {
       localUnits: collection === 'local-services' ? (doc.localProblems?.length ?? 0) + (doc.localSolutions?.length ?? 0) + (doc.localSectors?.length ?? 0) + (doc.faqs?.length ?? 0) : undefined,
       locales: locales.filter((l) => d.locales[l].slug),
     },
+    reference:
+      locale !== 'fr' && d.fr
+        ? {
+            ...Object.fromEntries(CONTENT_FIELDS[collection].map((c) => [c.name, typeof d.fr![c.name] === 'string' ? d.fr![c.name] : ''])),
+            'seo.title': d.fr.seo?.title ?? '',
+            'seo.description': d.fr.seo?.description ?? '',
+            'seo.primaryKeyword': d.fr.seo?.primaryKeyword ?? '',
+            'geo.summary': d.fr.geo?.summary ?? '',
+          }
+        : null,
     canSeo: hasRole(user, 'admin', 'seo'),
     canPublish: hasRole(user, 'admin', 'seo', 'editor'),
     fullEditor: `/admin/collections/${collection}/${id}?locale=${locale}`,

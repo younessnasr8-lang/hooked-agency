@@ -235,7 +235,7 @@ export async function buildInventory(payload: Payload): Promise<InventoryPage[]>
         const path = `/${l}/${PRICING_SECTION[l]}/${sl}`
         loc[l] = { path, title: `Tarifs — ${pick<string>(d.title, l) ?? ''}`, keyword: '', seo: null, geo: null, index: byPath.get(path) ?? null, noindex: Boolean(d.pricing?.pageNoindex) }
       }
-      out.push({ key: `pricing:${d.id}`, type: 'pricing', label: `Tarifs — ${serviceName.get(d.id)}`, source: { kind: 'collection', collection: 'services', id: d.id, editable: true, tab: 'pricing' }, status: d.pricing?.pageNoindex ? 'hidden' : 'published', updatedAt: d.updatedAt, serviceId: d.id, service: serviceName.get(d.id), locales: loc })
+      out.push({ key: `pricing:${d.id}`, type: 'pricing', label: `Tarifs — ${serviceName.get(d.id)}`, source: { kind: 'collection', collection: 'services', id: d.id, editable: false, tab: 'pricing' }, status: d.pricing?.pageNoindex ? 'hidden' : 'published', updatedAt: d.updatedAt, serviceId: d.id, service: serviceName.get(d.id), locales: loc })
     }
   } catch {
     /* registre des tarifs indisponible : les pages tarifs restent visibles via l'inventaire d'indexation */

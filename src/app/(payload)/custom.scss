@@ -1814,3 +1814,15 @@ html[data-hk-nav='rail'] .hk-nav__sub { display: none; }
     transition: none;
   }
 }
+.hk-ref {
+  display: block;
+  margin-top: 4px;
+  padding: 6px 8px;
+  border-inline-start: 3px solid var(--hk-accent);
+  border-radius: var(--hk-radius-sm);
+  background: var(--hk-accent-soft);
+  color: var(--hk-text);
+  font-weight: 400;
+  font-size: var(--hk-text-xs);
+  line-height: 1.45;
+}

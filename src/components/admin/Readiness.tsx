@@ -35,6 +35,8 @@ export async function Readiness({ payload }: { payload: Payload }) {
     kw,
     kwVol,
     prompts,
+    promptsAll,
+    promptsObserved,
     mediaCity,
     draftServices,
   ] = await Promise.all([
@@ -49,8 +51,11 @@ export async function Readiness({ payload }: { payload: Payload }) {
     count(payload, 'testimonials'),
     count(payload, 'testimonials', { verified: { equals: true } }),
     count(payload, 'keywords'),
-    count(payload, 'keywords', { dataStatus: { equals: 'measured' } }),
+    // Volumes réels : chiffre exact ou tranche Keyword Planner (compte sans dépenses publicitaires)
+    count(payload, 'keywords', { dataStatus: { in: ['measured', 'range'] } }),
     count(payload, 'ai-prompts', { active: { equals: true } }),
+    count(payload, 'ai-prompts'),
+    count(payload, 'ai-prompts', { origin: { equals: 'observed' } }),
     count(payload, 'media', { category: { equals: 'city' } }),
     count(payload, 'services', { _status: { equals: 'draft' } }),
   ])
@@ -154,15 +159,15 @@ export async function Readiness({ payload }: { payload: Payload }) {
     },
     ...review,
     {
-      label: 'Mots-clés avec volume réel',
-      value: `${kwVol} / ${kw}`,
+      label: 'Mots-clés avec volume Keyword Planner',
+      value: `${kwVol} / ${kw} (tranches de volume ; ${kw - kwVol} sans donnée)`,
       ok: kwVol > 0,
       href: '/admin/collections/keywords',
       hint: 'Importer un export Keyword Planner depuis l’écran Mots-clés.',
     },
     {
-      label: 'Prompts IA suivis',
-      value: String(prompts),
+      label: 'Prompts IA actifs (hypothèses à vérifier)',
+      value: `${prompts} actifs sur ${promptsAll} · ${promptsObserved} observé(s) chez des prospects ou outils`,
       ok: prompts > 0,
       href: '/admin/collections/ai-prompts',
     },

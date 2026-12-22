@@ -81,6 +81,11 @@ export async function PageManagerView(props: AdminViewServerProps) {
   const localPub = byType('local').filter((p) => p.status === 'published')
   const prio = (k: string) => all.filter((p) => priorityOf(p) === k).length
   const canBulk = hasRole(user, 'admin', 'seo')
+  // SEO / GEO en masse sur toutes les pages filtrées (ex. les P1), collection par collection, 300 au plus
+  const bulkGroups = new Map<string, number[]>()
+  for (const p of rows)
+    if (p.source.kind === 'collection' && p.source.editable && p.type !== 'pricing' && priorityOf(p) !== 'protect') bulkGroups.set(p.source.collection, [...(bulkGroups.get(p.source.collection) ?? []), p.source.id])
+  const bulkLinks = [...bulkGroups.entries()].map(([c, ids]) => ({ c, ids: [...new Set(ids)].slice(0, 300), total: new Set(ids).size }))
   const select = (name: string, label: string, opts: [string, string][]) => (
     <label className="hk-field">
       <span>{label}</span>
@@ -243,6 +248,17 @@ export async function PageManagerView(props: AdminViewServerProps) {
           </table>
         </div>
         {!shown.length && <p className="hk-empty">Aucune page ne correspond à ces filtres.</p>}
+        {canBulk && rows.length > 0 && rows.length < all.length && (
+          <div className="hk-note" style={{ marginTop: 12 }}>
+            <strong>Optimisation en masse des {nf(rows.length)} pages filtrées</strong> (simulation, puis brouillons validés par une personne ; rien n’est publié) :{' '}
+            {bulkLinks.map((b) => (
+              <a key={b.c} className="hk-link" style={{ marginInlineEnd: 12 }} href={`/admin/seo-bulk?collection=${b.c}&ids=${b.ids.join(',')}`}>
+                {b.c} ({nf(b.ids.length)}{b.total > b.ids.length ? ` sur ${nf(b.total)}` : ''})
+              </a>
+            ))}
+            {rows.some((p) => priorityOf(p) === 'protect') && <span className="hk-badge" data-tone="warning">Pages protégées exclues (aucune réécriture)</span>}
+          </div>
+        )}
         <nav className="hk-pager" aria-label="Pagination">
           {page > 1 && (
             <Link href={qs({ page: page - 1 })} className="hk-link" prefetch={false}>

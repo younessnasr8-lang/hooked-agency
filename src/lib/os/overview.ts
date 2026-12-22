@@ -99,32 +99,36 @@ export async function executiveOverview(req: PayloadRequest, can: Can, period: P
   }
   const indexMetrics = async (): Promise<Metric[]> => {
     if (!can('index-urls')) return []
-    const [active, indexed, notIndexed] = await Promise.all([
+    const [active, indexed, notIndexed, known] = await Promise.all([
       cnt('index-urls', activeUrls),
       cnt('index-urls', { and: [activeUrls, { googleStatus: { equals: 'indexed' } }] }),
       cnt('index-urls', { and: [activeUrls, { googleStatus: { in: ['not-indexed', 'crawled', 'discovered', 'error'] } }] }),
+      cnt('index-urls', { and: [activeUrls, { googleStatus: { not_equals: 'pending' } }] }),
     ])
     const gsc = gscConfigured()
     return [
       m({ id: 'urls', label: 'URL suivies (sitemaps)', value: active || null, state: active ? 'measured' : 'unavailable', source: 'Indexation Manager', href: '/admin/indexation', note: active ? undefined : 'Premier passage de l’inventaire pas encore effectué.' }),
-      m({ id: 'indexed', label: 'Pages indexées par Google', value: gsc && active ? indexed : null, state: gsc ? (active ? 'measured' : 'unavailable') : 'not-connected', source: 'Inspection d’URL Search Console', href: '/admin/collections/index-urls?where[googleStatus][equals]=indexed', tone: 'success' }),
-      m({ id: 'not-indexed', label: 'Pages non indexées', value: gsc && active ? notIndexed : null, state: gsc ? (active ? 'measured' : 'unavailable') : 'not-connected', source: 'Inspection d’URL Search Console', href: '/admin/collections/index-urls?where[googleStatus][not_equals]=indexed', tone: 'warning' }),
+      // État Google connu (inspections, relevés manuels) : compté même sans connexion API ; jamais « 0 » pour « inconnu »
+      m({ id: 'indexed', label: 'Pages indexées par Google (état connu)', value: known ? indexed : null, state: known ? 'measured' : gsc ? 'unavailable' : 'not-connected', source: gsc ? 'Inspection d’URL Search Console' : 'Inspections et relevés manuels', href: '/admin/collections/index-urls?where[googleStatus][equals]=indexed', tone: 'success', note: known ? `État connu pour ${known} URL sur ${active} ; ${active - known} non inspectée(s), état inconnu (≠ non indexée).` : undefined }),
+      m({ id: 'not-indexed', label: 'Pages non indexées (état connu)', value: known ? notIndexed : null, state: known ? 'measured' : gsc ? 'unavailable' : 'not-connected', source: gsc ? 'Inspection d’URL Search Console' : 'Inspections et relevés manuels', href: '/admin/collections/index-urls?where[googleStatus][in]=not-indexed,crawled,discovered,error', tone: 'warning', note: known ? 'Diagnostic URL par URL : Indexation → Audit du rapport Search Console.' : undefined }),
     ]
   }
 
   // --- Couverture commerciale
   const pub: Where = { _status: { equals: 'published' } }
   const coverageMetrics = async (): Promise<Metric[]> => {
-    const [services, sectors, cities, local] = await Promise.all([
+    const [services, sectors, cities, local, built] = await Promise.all([
       can('services') ? Promise.all([cnt('services', pub), cnt('services')]) : null,
       can('sectors') ? Promise.all([cnt('sectors', { and: [pub, { pageEnabled: { equals: true } }] }), cnt('sectors')]) : null,
       can('cities') ? cnt('cities', pub) : null,
       can('local-services') ? Promise.all([cnt('local-services', pub), cnt('local-services', { qualityChecked: { equals: true } })]) : null,
+      can('pages') ? Promise.all([cnt('pages', pub), cnt('pages')]) : null,
     ])
     const out: Metric[] = []
     if (services) out.push(m({ id: 'services', label: 'Services publiés', value: services[0], state: 'measured', source: 'CMS', href: '/admin/collections/services?where[_status][equals]=published', note: `${services[1]} au total` }))
     if (sectors) out.push(m({ id: 'sectors', label: 'Secteurs avec page publiée', value: sectors[0], state: 'measured', source: 'CMS', href: '/admin/collections/sectors', note: `${sectors[1]} secteurs au total` }))
     if (cities !== null) out.push(m({ id: 'cities', label: 'Villes publiées', value: cities, state: 'measured', source: 'CMS', href: '/admin/collections/cities' }))
+    if (built) out.push(m({ id: 'built', label: 'Pages Page Builder publiées', value: built[0], state: 'measured', source: 'CMS', href: '/admin/pages?type=page', note: `${built[1]} fiches au total (brouillons, modèles et pages légales compris) ; inventaire complet dans « Toutes les pages »` }))
     if (local) out.push(m({ id: 'local', label: 'Pages service × ville publiées', value: local[0], state: 'measured', source: 'CMS', href: '/admin/coverage', note: `${local[1]} contrôlées qualité` }))
     return out
   }

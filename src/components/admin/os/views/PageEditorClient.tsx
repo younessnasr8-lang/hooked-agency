@@ -32,6 +32,8 @@ export type EditorInit = {
   geo: Geo
   /** Faits non modifiables ici, nécessaires au score (image, éléments locaux, langues présentes) */
   facts: Pick<PageFields, 'hasImage' | 'localUnits' | 'localChars' | 'locales'> & { title?: string | null }
+  /** Textes FR de référence quand on édite EN / AR (aucune copie automatique) */
+  reference: Record<string, string> | null
   canSeo: boolean
   canPublish: boolean
   fullEditor: string
@@ -104,6 +106,15 @@ function Recos({ s }: { s: ScoreResult }) {
         </details>
       )}
     </div>
+  )
+}
+
+function Ref({ text }: { text?: string }) {
+  if (!text) return null
+  return (
+    <small className="hk-ref" dir="auto" lang="fr">
+      <strong>FR :</strong> {text.length > 400 ? `${text.slice(0, 400)}…` : text}
+    </small>
   )
 }
 
@@ -288,6 +299,7 @@ export function PageEditorClient({ init, initialTab, panels, header }: { init: E
                   ) : (
                     <textarea dir="auto" rows={c.name === 'localContent' ? 10 : 4} value={content[c.name] ?? ''} onChange={(e) => (setContent({ ...content, [c.name]: e.target.value }), touch())} />
                   )}
+                  <Ref text={init.reference?.[c.name]} />
                 </Field>
               ))}
               {init.hasFaq && (
@@ -345,9 +357,11 @@ export function PageEditorClient({ init, initialTab, panels, header }: { init: E
               </div>
               <Field label="Balise title" count={`${t.length} / 65`} help="Vide : générée automatiquement. Ce qui compte : clarté, requête principale, ville si locale.">
                 <input dir="auto" value={t} maxLength={70} disabled={!init.canSeo} onChange={(e) => (setSeo({ ...seo, title: e.target.value }), touch())} />
+                <Ref text={init.reference?.['seo.title']} />
               </Field>
               <Field label="Meta description" count={`${d.length} / 165`}>
                 <textarea dir="auto" rows={3} maxLength={170} value={d} disabled={!init.canSeo} onChange={(e) => (setSeo({ ...seo, description: e.target.value }), touch())} />
+                <Ref text={init.reference?.['seo.description']} />
               </Field>
               <div className="hk-filters">
                 <button type="button" className="hk-actions__btn" disabled={!!busy} onClick={propose}>
@@ -373,8 +387,9 @@ export function PageEditorClient({ init, initialTab, panels, header }: { init: E
                   </button>
                 </div>
               )}
-              <Field label="Mot-clé principal">
+              <Field label="Mot-clé principal" help={init.reference ? 'Adapter à la langue : choisir la requête réellement recherchée en ' + init.locale.toUpperCase() + ' (bouton ci-dessous, volumes Keyword Planner de cette langue), pas une traduction mot à mot.' : undefined}>
                 <input dir="auto" value={seo.primaryKeyword ?? ''} onChange={(e) => (setSeo({ ...seo, primaryKeyword: e.target.value }), touch())} />
+                <Ref text={init.reference?.['seo.primaryKeyword']} />
               </Field>
               <div className="hk-filters">
                 <button type="button" className="hk-actions__btn" disabled={!!busy} onClick={findKw}>
@@ -422,6 +437,7 @@ export function PageEditorClient({ init, initialTab, panels, header }: { init: E
               <p className="hk-muted">Champs de travail propres à la langue {init.locale.toUpperCase()}. La réponse directe et la FAQ (onglet Contenu) sont les éléments publiés repris par les moteurs.</p>
               <Field label="Résumé de la page (factuel)" count={`${(geo.summary ?? '').length} car.`}>
                 <textarea dir="auto" rows={3} value={geo.summary ?? ''} onChange={(e) => (setGeo({ ...geo, summary: e.target.value }), touch())} />
+                <Ref text={init.reference?.['geo.summary']} />
               </Field>
               <Field label="Questions ciblées (une par ligne)">
                 <textarea dir="auto" rows={4} value={lines(geo.targetQuestions)} onChange={(e) => (setGeo({ ...geo, targetQuestions: unlines(e.target.value) }), touch())} />

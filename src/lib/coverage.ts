@@ -150,6 +150,8 @@ export async function coverageMatrix(payload: Payload) {
     published: flat.filter((c) => c.status === 'published').length,
     drafts: flat.filter((c) => c.status === 'draft').length,
     missing: flat.filter((c) => c.status === 'missing').length,
+    // Sans page MAIS avec une décision documentée (consolidée, différée…) : un choix, pas un manque
+    missingDecided: flat.filter((c) => c.status === 'missing' && c.decision).length,
     toTranslate: flat.filter((c) => c.toTranslate).length,
     toOptimize: flat.filter((c) => c.toOptimize).length,
     confirmed: flat.filter((c) => c.demand === 'confirmed').length,

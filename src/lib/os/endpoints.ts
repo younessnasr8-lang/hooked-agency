@@ -204,4 +204,22 @@ const pagesVerify: Endpoint = {
   },
 }
 
-export const osEndpoints: Endpoint[] = [search, notifications, linkingExport, pagesExport, pagesVerify]
+/** Avancement de l'enrichissement d'une URL du plan P1/P2/P3 (choix humain ; seul ce champ est écrit). */
+const enrichStatus: Endpoint = {
+  path: '/os/pages/enrich-status',
+  method: 'post',
+  handler: async (req) => {
+    if (!hasRole(req.user as { roles?: Role[] } | null, 'admin', 'seo', 'editor')) return json({ error: 'Accès refusé' }, 403)
+    const b = ((await req.json?.()) ?? {}) as { id?: unknown; status?: unknown }
+    const id = Number(b.id)
+    if (!Number.isInteger(id) || id <= 0 || !['todo', 'draft', 'done'].includes(String(b.status))) return json({ error: 'Requête invalide' }, 400)
+    const doc = (await req.payload.findByID({ collection: 'index-urls', id, depth: 0, overrideAccess: true }).catch(() => null)) as { enrichPriority?: string | null } | null
+    if (!doc?.enrichPriority) return json({ error: 'URL hors plan d’enrichissement' }, 404)
+    await req.payload.update({ collection: 'index-urls', id, overrideAccess: true, data: { enrichStatus: String(b.status) } as never, context: { skipIndexation: true } })
+    const inv = await import('./pageInventory')
+    inv.invalidateInventory()
+    return json({ ok: true })
+  },
+}
+
+export const osEndpoints: Endpoint[] = [search, notifications, linkingExport, pagesExport, pagesVerify, enrichStatus]

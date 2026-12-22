@@ -14,6 +14,7 @@ export const BULK_ACTIONS = {
   slug: { label: 'Proposer les alias', writes: true },
   meta: { label: 'Générer title et meta description', writes: true },
   keywords: { label: 'Suggérer le mot-clé principal', writes: true },
+  geo: { label: 'Préparer les champs GEO (entités, zone servie, questions de la FAQ)', writes: true },
   links: { label: 'Recalculer le maillage interne', writes: true },
   faq: { label: 'Suggérer des questions FAQ', writes: false },
   schema: { label: 'Vérifier les données structurées', writes: false },
@@ -24,6 +25,30 @@ export const BULK_ACTIONS = {
 export type BulkAction = keyof typeof BULK_ACTIONS
 
 export type Change = { doc: string; locale: Locale | '—'; field: string; before: string; after: string; status: 'proposé' | 'appliqué' | 'ignoré' | 'info' | 'alerte' | 'erreur'; note?: string }
+
+/** Zone réellement servie : Hooked est basée à Casablanca et accompagne tout le Maroc (aucune fausse implantation). */
+const AREA: Record<Locale, (city?: string, hq?: boolean) => string> = {
+  fr: (c, hq) => (!c ? 'Tout le Maroc, depuis Casablanca' : hq ? `${c} (siège de Hooked) et tout le Maroc` : `${c}, accompagnement depuis Casablanca`),
+  en: (c, hq) => (!c ? 'All of Morocco, from Casablanca' : hq ? `${c} (Hooked headquarters) and all of Morocco` : `${c}, served from Casablanca`),
+  ar: (c, hq) => (!c ? 'جميع أنحاء المغرب، انطلاقاً من الدار البيضاء' : hq ? `${c} (مقر Hooked) وجميع أنحاء المغرب` : `${c}، انطلاقاً من الدار البيضاء`),
+}
+const idOf = (v: any) => (v && typeof v === 'object' ? v.id : v)
+/** Entités et zone d'une page, à partir des seules données du CMS (nom du service, de la ville, du secteur). */
+async function geoFacts(payload: Payload, collection: Routable, d: any, l: Locale) {
+  const get = (c: 'services' | 'cities', id: unknown) => (id ? (payload.findByID({ collection: c, id: idOf(id), locale: l, depth: 0, overrideAccess: true, fallbackLocale: false as never }).catch(() => null) as Promise<any>) : Promise.resolve(null))
+  let service: string | undefined
+  let city: any = null
+  let sector: string | undefined
+  if (collection === 'services') service = d.title
+  else if (collection === 'cities') city = d
+  else if (collection === 'sectors') sector = d.name
+  else if (collection === 'local-services') {
+    service = (await get('services', d.service))?.title
+    city = await get('cities', d.city)
+  }
+  const entities = ['Hooked Agency', service, city?.name, sector].filter((x): x is string => Boolean(x))
+  return { entities, geoArea: AREA[l](city?.name, Boolean(city?.isHeadquarters)) }
+}
 
 const heroOf = (d: any) => (Array.isArray(d?.layout) ? d.layout.find((b: any) => b?.blockType === 'hero') : undefined)
 const h1Of = (d: any) => String(d?.h1 || heroOf(d)?.title || d?.title || d?.name || '')
@@ -102,6 +127,15 @@ export async function runBulk(
       const d = await read(payload, collection, id, l)
       if (!d) continue
       const published = await isLive(payload, collection, id)
+      // Pages performantes protégées (plan d'enrichissement) : jamais modifiées en masse
+      const path = d.slug ? pathOf(collection, l, d.slug) : null
+      const protectedPage = path
+        ? (await payload.count({ collection: 'index-urls', where: { and: [{ or: [{ path: { equals: path } }, { path: { equals: encodeURI(path) } }] }, { enrichPriority: { equals: 'protect' } }] }, overrideAccess: true })).totalDocs > 0
+        : false
+      if (protectedPage && writes) {
+        changes.push({ doc: docKey, locale: l, field: '—', before: '', after: '', status: 'ignoré', note: 'page performante protégée : aucune modification en masse (éditeur individuel uniquement)' })
+        continue
+      }
       const canWrite = writes && apply && (!published || opts.includePublished)
       const write = async (data: Record<string, unknown>) => {
         await payload.update({ collection, id, locale: l, draft: true, overrideAccess: true, data: { ...data, _status: 'draft' } as never })
@@ -133,6 +167,25 @@ export async function runBulk(
             changes.push({ doc: docKey, locale: l, field: `seo.${field}`, before: cur, after: val, status: canWrite ? 'appliqué' : apply ? 'ignoré' : 'proposé', note: `${val.length} car.` })
           }
           if (canWrite && Object.keys(data).length) await write({ seo: { ...(d.seo ?? {}), ...data } })
+        } else if (action === 'geo') {
+          const g = d.geo ?? {}
+          const facts = await geoFacts(payload, collection, d, l)
+          const questions = (Array.isArray(d.faqs) ? d.faqs : []).map((x: any) => String(x?.question ?? '').trim()).filter(Boolean).slice(0, 8)
+          const proposal: Record<string, string | string[]> = { entities: facts.entities, geoArea: facts.geoArea, ...(questions.length ? { targetQuestions: questions } : {}) }
+          const data: Record<string, unknown> = {}
+          for (const [field, val] of Object.entries(proposal)) {
+            const cur = g[field]
+            const curText = Array.isArray(cur) ? cur.join(' · ') : String(cur ?? '')
+            const valText = Array.isArray(val) ? val.join(' · ') : val
+            if (!valText || valText === curText) continue
+            if (curText && !opts.overwrite) {
+              changes.push({ doc: docKey, locale: l, field: `geo.${field}`, before: curText, after: valText, status: 'ignoré', note: 'valeur existante conservée' })
+              continue
+            }
+            data[field] = val
+            changes.push({ doc: docKey, locale: l, field: `geo.${field}`, before: curText, after: valText, status: canWrite ? 'appliqué' : apply ? 'ignoré' : 'proposé', note: field === 'targetQuestions' ? 'questions reprises de la FAQ publiée' : 'déduit du CMS' })
+          }
+          if (canWrite && Object.keys(data).length) await write({ geo: { ...g, ...data } })
         } else if (action === 'keywords') {
           const k = await suggestKeywords(payload, h1Of(d), l, 5)
           const cur = String(d.seo?.primaryKeyword ?? '')

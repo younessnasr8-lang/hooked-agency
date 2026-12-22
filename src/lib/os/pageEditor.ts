@@ -71,6 +71,8 @@ export type EditorData = {
   prompts: { total: number; sample: Doc[]; observed: number; observations: number }
   versions: Doc[]
   label: string
+  /** Version FR (brouillon le plus récent) : référence pour traduire EN / AR */
+  fr: Doc | null
 }
 
 export async function loadEditor(payload: Payload, collection: EditableCollection, id: number, locale: Locale): Promise<EditorData | null> {
@@ -79,10 +81,12 @@ export async function loadEditor(payload: Payload, collection: EditableCollectio
   if (!doc) return null
   const published = (await payload.findByID({ ...opts, locale, draft: false }).catch(() => null)) as Doc | null
   const pubOk = published?._status === 'published'
+  let frDoc: Doc | null = locale === 'fr' ? doc : null
   const per = await Promise.all(
     locales.map(async (l) => {
       const d = l === locale ? doc : ((await payload.findByID({ ...opts, locale: l, draft: true }).catch(() => null)) as Doc | null)
       const p = l === locale ? published : ((await payload.findByID({ ...opts, locale: l, draft: false }).catch(() => null)) as Doc | null)
+      if (l === 'fr' && locale !== 'fr') frDoc = d
       return [l, { slug: d?.slug ?? null, published: Boolean(p?._status === 'published' && p?.slug), title: d?.h1 || d?.title || d?.name || '', updatedAt: d?.updatedAt }] as const
     }),
   )
@@ -157,5 +161,6 @@ export async function loadEditor(payload: Payload, collection: EditableCollectio
     prompts: { total: pr.totalDocs, sample: pr.docs as Doc[], observed: observed.totalDocs, observations: observations.totalDocs },
     versions,
     label: doc.h1 || doc.title || doc.name || doc.internalName || `#${id}`,
+    fr: frDoc,
   }
 }

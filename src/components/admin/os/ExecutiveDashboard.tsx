@@ -125,7 +125,8 @@ export async function ExecutiveDashboard(props: Props) {
         <Section id="agents" title="Agents IA" icon={<Bot size={18} aria-hidden />}>
           <Link href="/admin/agents" className="hk-card" prefetch={false}>
             <div className="hk-card__label">Agents déclarés</div>
-            <div className="hk-kpi">{nf(o.agents.total)}</div>
+            <div className="hk-kpi">{nf(Math.max(0, o.agents.total - 1))}</div>
+            <p className="hk-muted" style={{ margin: '4px 0 0', fontSize: 'var(--hk-text-xs)' }}>agents spécialisés + Hooked AI Director ({nf(o.agents.total)} au registre)</p>
             <p className="hk-muted" style={{ margin: '6px 0 0', fontSize: 'var(--hk-text-xs)' }}>
               Exécutés dans Claude Code, sur validation humaine ; aucun agent ne tourne sur le serveur. Registre mis à jour le {o.agents.updated ?? '—'}.
             </p>
