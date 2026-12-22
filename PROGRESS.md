@@ -11,7 +11,14 @@
     « brouillon plus récent » erroné après publication d'une seule langue.
 - **Opportunités resynchronisées sur staging** : 83 nouvelles propositions (données réelles, à valider), 11 types
   corrigés, 1 rejetée, aucune supprimée.
-- **Production** : voir ci-dessous.
+- **Production `6a81ca1`** :
+  - sauvegarde complète et restauration d'essai identique ; E2E 91/91 et 57/57 ; leads 1 → 1 ;
+  - signature SEO de 13 pages identique ; URL inchangées.
+- **Opportunités resynchronisées** comme sur staging ; sauvegarde ciblée préalable.
+- **Contrôle du Page Manager en production** :
+  - 1 271 / 1 271 URL publiées reliées à leur source ;
+  - 1 086 s'ouvrent dans l'éditeur de page et 185 dans leur fiche ou global d'origine ;
+  - 1 271 / 1 271 en HTTP 200, vérifiées une par une.
 
 ## 22/12/2026 — Hooked OS V2 : lots 1 à 6 et 9 en production (`b2e8cb4`)
 
