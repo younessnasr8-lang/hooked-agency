@@ -3,7 +3,7 @@ import { loadSiteConfig } from '@/lib/siteConfig'
 import { notFound } from 'next/navigation'
 import { isLocale, type Locale } from '@/i18n/config'
 import { getDictionary } from '@/i18n/dictionaries'
-import { getCategories, getPostList } from '@/lib/blog'
+import { getCategories, getLinkedCategories, getPostList } from '@/lib/blog'
 import { getPayloadClient } from '@/lib/payload'
 import { buildMetadata } from '@/lib/seo'
 import { PageShell } from '@/components/layout/PageShell'
@@ -62,10 +62,12 @@ export default async function CategoryPage({ params }: { params: Params }) {
   await loadSiteConfig(locale)
   const r = await load(locale, cat)
   if (!r) notFound()
-  const posts = await getPostList(locale, r.current.id)
+  const [posts, linked] = await Promise.all([getPostList(locale, r.current.id), getLinkedCategories(locale)])
+  // Navigation : catégories non vides seulement (+ la catégorie courante)
+  const navCats = r.cats.filter((c) => c.id === r.current.id || linked.some((l) => l.id === c.id))
   return (
     <PageShell locale={locale} alternates={r.alternates} pageType="blog">
-      <BlogIndex locale={locale} posts={posts} categories={r.cats} current={r.current} />
+      <BlogIndex locale={locale} posts={posts} categories={navCats} current={r.current} />
     </PageShell>
   )
 }

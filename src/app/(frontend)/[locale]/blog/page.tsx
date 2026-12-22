@@ -3,7 +3,7 @@ import { loadSiteConfig } from '@/lib/siteConfig'
 import { notFound } from 'next/navigation'
 import { isLocale } from '@/i18n/config'
 import { getDictionary } from '@/i18n/dictionaries'
-import { getCategories, getPostList } from '@/lib/blog'
+import { getLinkedCategories, getPostList } from '@/lib/blog'
 import { buildMetadata, systemMeta } from '@/lib/seo'
 import { PageShell } from '@/components/layout/PageShell'
 import { BlogIndex } from '@/components/blog/BlogTemplates'
@@ -32,7 +32,7 @@ export default async function BlogPage({ params }: { params: Params }) {
   const { locale } = await params
   if (!isLocale(locale)) notFound()
   await loadSiteConfig(locale)
-  const [posts, categories] = await Promise.all([getPostList(locale), getCategories(locale)])
+  const [posts, categories] = await Promise.all([getPostList(locale), getLinkedCategories(locale)])
   return (
     <PageShell locale={locale} alternates={ALT} pageType="blog">
       <BlogIndex locale={locale} posts={posts} categories={categories} />

@@ -29,7 +29,7 @@ export const IndexUrls: CollectionConfig = {
   admin: {
     group: 'Intelligence',
     useAsTitle: 'path',
-    defaultColumns: ['path', 'googleStatus', 'googleCoverage', 'blockingIssues', 'manualStatus', 'inspectedAt'],
+    defaultColumns: ['path', 'googleStatus', 'gscReportReason', 'auditAction', 'blockingIssues', 'manualStatus'],
     description: 'Une ligne par URL publique du sitemap, mise à jour automatiquement. Tableau de bord : Hooked OS → Indexation.',
   },
   access: {
@@ -113,6 +113,31 @@ export const IndexUrls: CollectionConfig = {
         },
         { name: 'manualPriority', type: 'number', defaultValue: 0, index: true, admin: { readOnly: true } },
         { name: 'manualDoneAt', type: 'date' },
+      ],
+    },
+    {
+      type: 'collapsible',
+      label: 'Audit « Indexation des pages » (rapport Search Console)',
+      admin: { description: 'Relevé manuel du rapport Search Console et diagnostic vérifié sur le site. Jamais écrasé par la tâche quotidienne.' },
+      fields: [
+        { name: 'gscReportReason', type: 'text', index: true, admin: { readOnly: true }, label: 'Motif dans le rapport' },
+        { name: 'gscReportSeenAt', type: 'date', admin: { readOnly: true }, label: 'Relevé le' },
+        {
+          name: 'auditAction',
+          type: 'select',
+          index: true,
+          label: 'Décision',
+          options: [
+            { label: 'Corrigée (à valider dans Search Console)', value: 'fixed' },
+            { label: 'Exclusion légitime (conservée)', value: 'legitimate' },
+            { label: 'Enrichir le contenu propre', value: 'enrich' },
+            { label: 'Renforcer le maillage interne', value: 'links' },
+            { label: 'Demander l’indexation', value: 'request' },
+            { label: 'À surveiller', value: 'watch' },
+          ],
+        },
+        { name: 'auditDiagnosis', type: 'textarea', label: 'Diagnostic vérifié et action' },
+        { name: 'auditAt', type: 'date', admin: { readOnly: true }, label: 'Audit du' },
       ],
     },
   ],

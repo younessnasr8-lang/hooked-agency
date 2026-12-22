@@ -89,6 +89,32 @@ export const getCategories = cache(async (locale: Locale): Promise<PostCategory[
   return r.docs as PostCategory[]
 })
 
+/**
+ * Catégories à afficher en liens dans la navigation du blog : seulement celles qui ont au moins un article
+ * publié dans la langue. Les catégories vides sont en « noindex » ; les lier faisait découvrir à Google
+ * des dizaines de pages exclues (rapport Search Console du 18/12/2026). La catégorie courante reste affichée.
+ */
+export const getLinkedCategories = cache(async (locale: Locale): Promise<PostCategory[]> => {
+  const payload = await getPayloadClient()
+  const [cats, posts] = await Promise.all([
+    getCategories(locale),
+    payload.find({
+      collection: 'posts',
+      locale,
+      fallbackLocale: false,
+      depth: 0,
+      limit: 1000,
+      pagination: false,
+      where: { and: [published, { title: { exists: true } }, { slug: { exists: true } }] },
+      select: { categories: true },
+    }),
+  ])
+  const used = new Set<number>()
+  for (const p of posts.docs as Pick<Post, 'categories'>[])
+    for (const c of p.categories ?? []) used.add(typeof c === 'object' ? c.id : c)
+  return cats.filter((c) => used.has(c.id))
+})
+
 export const getPostSlugs = cache(async (id: number, preview = false) => {
   const payload = await getPayloadClient()
   const d = await payload.findByID({

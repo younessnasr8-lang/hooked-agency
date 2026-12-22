@@ -2941,6 +2941,11 @@ export interface IndexUrl {
   manualStatus?: ('none' | 'todo' | 'done') | null;
   manualPriority?: number | null;
   manualDoneAt?: string | null;
+  gscReportReason?: string | null;
+  gscReportSeenAt?: string | null;
+  auditAction?: ('fixed' | 'legitimate' | 'enrich' | 'links' | 'request' | 'watch') | null;
+  auditDiagnosis?: string | null;
+  auditAt?: string | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -5611,6 +5616,11 @@ export interface IndexUrlsSelect<T extends boolean = true> {
   manualStatus?: T;
   manualPriority?: T;
   manualDoneAt?: T;
+  gscReportReason?: T;
+  gscReportSeenAt?: T;
+  auditAction?: T;
+  auditDiagnosis?: T;
+  auditAt?: T;
   updatedAt?: T;
   createdAt?: T;
 }

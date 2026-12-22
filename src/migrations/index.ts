@@ -42,6 +42,7 @@ import * as migration_20261217_211107_portfolio_lot19 from './20261217_211107_po
 import * as migration_20261217_214737_results_label_fr from './20261217_214737_results_label_fr';
 import * as migration_20261221_123354_gsc_search_performance_v2 from './20261221_123354_gsc_search_performance_v2';
 import * as migration_20261221_140422_gsc_oauth_connection from './20261221_140422_gsc_oauth_connection';
+import * as migration_20261221_234621_index_urls_gsc_audit from './20261221_234621_index_urls_gsc_audit';
 
 export const migrations = [
   {
@@ -262,6 +263,11 @@ export const migrations = [
   {
     up: migration_20261221_140422_gsc_oauth_connection.up,
     down: migration_20261221_140422_gsc_oauth_connection.down,
-    name: '20261221_140422_gsc_oauth_connection'
+    name: '20261221_140422_gsc_oauth_connection',
+  },
+  {
+    up: migration_20261221_234621_index_urls_gsc_audit.up,
+    down: migration_20261221_234621_index_urls_gsc_audit.down,
+    name: '20261221_234621_index_urls_gsc_audit'
   },
 ];

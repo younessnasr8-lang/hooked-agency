@@ -24,6 +24,10 @@ services:
       # Tâches planifiées (rappels CRM, publications programmées) : dans l'application par défaut ;
       # passer APP_JOBS_AUTORUN=false et lancer le profil « worker » pour les isoler dans un conteneur dédié.
       JOBS_AUTORUN: ${APP_JOBS_AUTORUN:-true}
+      # Tas JavaScript : sans réglage, Node se limite à ~50 % du conteneur (524 Mo pour 1 Go) et plantait
+      # (« heap out of memory ») dès 6 rendus simultanés de pages non mises en cache (21/12/2026).
+      # Garder APP_HEAP_MB à environ 75 % de APP_MEM_LIMIT.
+      NODE_OPTIONS: --max-old-space-size=${APP_HEAP_MB:-768}
     # Services partagés du VPS (LibreTranslate, Valkey) joignables via host.docker.internal (deploy/compose.shared.yml)
     extra_hosts:
       - 'host.docker.internal:host-gateway'
