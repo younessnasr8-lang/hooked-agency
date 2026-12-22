@@ -181,9 +181,12 @@ const pagesVerify: Endpoint = {
     const path = String(req.searchParams.get('path') ?? '')
     if (!/^\/(fr|en|ar)(\/[^?#\s]{1,200}){0,2}$/u.test(path)) return json({ error: 'Chemin invalide' }, 400)
     const bases = [process.env.INTERNAL_APP_URL, `http://127.0.0.1:${process.env.PORT || 3000}`].filter(Boolean) as string[]
-    for (const base of bases) {
+    // Premier rendu après invalidation du cache : peut être lent (page non encore régénérée) → délai large, 2 essais
+    const attempts = bases.length > 1 ? bases : [...bases, ...bases]
+    let last = ''
+    for (const base of attempts) {
       try {
-        const r = await fetch(base + encodeURI(decodeURI(path)), { redirect: 'manual', cache: 'no-store', headers: { 'user-agent': 'HookedOS-verify' }, signal: AbortSignal.timeout(15000) })
+        const r = await fetch(base + encodeURI(decodeURI(path)), { redirect: 'manual', cache: 'no-store', headers: { 'user-agent': 'HookedOS-verify' }, signal: AbortSignal.timeout(45000) })
         const html = r.status === 200 ? await r.text() : ''
         const pick = (re: RegExp) => (html.match(re)?.[1] ?? '').replace(/&amp;/g, '&').replace(/&#x27;|&#39;/g, "'").replace(/&quot;/g, '"').trim()
         const h1s = [...html.matchAll(/<h1[^>]*>([\s\S]*?)<\/h1>/gi)].map((m) => m[1]!.replace(/<[^>]+>/g, '').trim())
@@ -196,11 +199,11 @@ const pagesVerify: Endpoint = {
           h1: h1s,
           checkedAt: new Date().toISOString(),
         })
-      } catch {
-        /* hôte suivant */
+      } catch (e) {
+        last = (e as Error).name === 'TimeoutError' ? 'délai de 45 s dépassé' : (e as Error).message
       }
     }
-    return json({ error: 'Application injoignable depuis le serveur' }, 502)
+    return json({ error: `Vérification impossible (${last || 'application injoignable'}) : relancer la vérification ou ouvrir la page publique.` }, 502)
   },
 }
 

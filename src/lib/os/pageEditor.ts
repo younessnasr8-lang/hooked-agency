@@ -141,7 +141,8 @@ export async function loadEditor(payload: Payload, collection: EditableCollectio
   const promptIds = (pr.docs as Doc[]).map((p) => p.id)
   const observations = promptIds.length ? await payload.count({ collection: 'ai-observations', where: { prompt: { in: promptIds } }, overrideAccess: true }).catch(() => ({ totalDocs: 0 })) : { totalDocs: 0 }
 
-  const hasNewerDraft = Boolean(pubOk && doc._status === 'draft')
+  const strip = (d: Doc | null) => JSON.stringify(d ?? {}, (k, v) => (['updatedAt', 'createdAt', '_status', 'id'].includes(k) ? undefined : v))
+  const hasNewerDraft = Boolean(pubOk && doc._status === 'draft' && strip(doc) !== strip(published))
   return {
     collection,
     id,

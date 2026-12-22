@@ -276,7 +276,18 @@ export function PageEditorClient({ init, initialTab, panels, header }: { init: E
       )}
       {verify && (
         <div className="hk-note" data-tone={verify.status === 200 ? 'success' : 'danger'}>
+          {verify.error ? (
+            <>
+              <strong>HTML public (non vérifié) :</strong> {String(verify.error)}{' '}
+              <button type="button" className="hk-link" onClick={async () => setVerify(await fetch(`/api/os/pages/verify?path=${encodeURIComponent(init.path ?? '')}`, { credentials: 'include' }).then((x) => x.json()))}>
+                Revérifier
+              </button>
+            </>
+          ) : (
+            <>
           <strong>HTML public ({String(verify.status ?? 'erreur')}) :</strong> title « {String(verify.title ?? '')} » · meta « {String(verify.description ?? '').slice(0, 90)}… » · H1 : {Array.isArray(verify.h1) ? `${verify.h1.length} (« ${verify.h1[0] ?? ''} »)` : '—'} · robots : {String(verify.robots || '—')}
+            </>
+          )}
         </div>
       )}
 
