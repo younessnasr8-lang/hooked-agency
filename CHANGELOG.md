@@ -1,5 +1,39 @@
 # Changelog
 
+## 0.48.0 — 22/12/2026 — Hooked OS V2 : menu en 8 modules, Page Manager, éditeur de page SEO/GEO
+
+- **Menu** : 8 modules (Tableau de bord, Site web, SEO & GEO, Portfolio & Autorité, CRM & Ventes, Marketing &
+  Tracking, Agents IA & Automatisations, Paramètres & Sécurité).
+  - Les écrans redondants ou techniques deviennent des sous-entrées de leur rubrique. Aucune collection n'est
+    supprimée ; les anciens identifiants sont conservés.
+  - Accordéon : un seul module ouvert, le module actif reste ouvert, état mémorisé, mode icônes. Favoris et
+    recherche Ctrl+K couvrent aussi les sous-entrées.
+- **Toutes les pages** (`/admin/pages`) : inventaire calculé à la demande de toutes les URL publiques, hors articles.
+  - Sources couvertes : accueil, hubs, Page Builder, services, tarifs, villes, secteurs, services × villes, études
+    de cas, portfolio, outils.
+  - Chaque URL est reliée à sa source réelle, à l'inventaire d'indexation, à l'audit Search Console et au plan
+    P1/P2/P3.
+  - Filtres : type, langue, statut, service, ville, SEO, GEO, indexation, priorité. Tri, pagination serveur,
+    multi-sélection vers le SEO en masse et export CSV.
+- **Éditeur de page** (`/admin/page/<collection>/<id>?locale=xx`).
+  - Onglets : Contenu, SEO, GEO & AEO, Technique & indexation, Traductions, Performances, Historique.
+  - Brouillon par langue. La publication ne concerne que la langue ouverte (`publishSpecificLocale`) : les autres
+    langues gardent leur version publiée.
+  - Aperçu ordinateur, tablette et mobile. Après publication, le HTML public est vérifié (title, meta, H1,
+    robots).
+  - Une URL publiée est verrouillée. Les propositions (méta, mots-clés) ne sont jamais appliquées sans action.
+  - Scores SEO et GEO internes (vert, orange, rouge), jamais présentés comme une note Google. Performances :
+    « Source non connectée » ou « Non mesuré », jamais un faux zéro.
+- **Données** :
+  - groupe `geo` (résumé, questions, entités, zone, sources, preuves) sur les pages, services, villes,
+    secteurs, services × villes, études de cas et articles ;
+  - champs `enrich*` (priorité P1/P2/P3/protégée) dans l'inventaire d'indexation ;
+  - migration additive `20261222_093353_hooked_os_v2_page_manager`.
+- **Scripts** :
+  - `scripts/seo/import-enrich-plan.ts` : import du plan, en simulation par défaut ;
+  - `scripts/seo/record-gsc-actions.ts` : relevé des demandes et validations faites dans Search Console.
+- `reports/AUDIT-HOOKED-OS-V2-2026-12-22.md` : audit des fonctions et des données réelles.
+
 ## 0.47.0 — 22/12/2026 — Indexation : corrections du rapport Search Console (83 URL), audit dans Hooked OS
 
 - **robots.txt** : `Allow: /api/media/file/` avant `Disallow: /api/`. Les images publiques deviennent explorables ;

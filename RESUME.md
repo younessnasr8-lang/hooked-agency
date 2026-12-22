@@ -25,6 +25,25 @@ Contexte privé (identifiant du dossier Drive, inventaire nominatif) : `C:\Users
     `deploy/gsc-key-install.sh` ;
   - migration VPS : en attente de l'IP du nouveau serveur.
 
+## 0 ter. Hooked OS V2 (22/12/2026), à lire en premier
+
+- `b2e8cb4` sur develop :
+  - menu en 8 modules ;
+  - **Toutes les pages** (`/admin/pages`, `src/lib/os/pageInventory.ts`) ;
+  - **éditeur de page** (`/admin/page/<collection>/<id>`, `src/lib/os/pageEditor.ts`,
+    `views/PageEditor*.tsx`) ;
+  - scores internes `src/lib/os/pageScore.ts`.
+- **Production à `b2e8cb4`** (22/12/2026). Le plan P1/P2/P3 est importé. Retour arrière : `bash /root/pq-run.sh rollback`.
+- Déploiement :
+  - script calqué sur `/root/prod-indexation.sh` (FROM=5be8b5a), migration autorisée
+    `20261222_093353_hooked_os_v2_page_manager` ;
+  - puis `scripts/seo/import-enrich-plan.ts /srv/hooked-private/seo/plan-pages.json` : simulation, puis
+    `--apply`.
+- Publication d'une langue seule : `PATCH /api/<c>/<id>?locale=xx&publishSpecificLocale=xx` avec
+  `_status: 'published'`.
+- Test E2E `/root/os.spec.ts` (copie avant ajout : `.bak-v2`) : parcours brouillon puis publication AR sur
+  services × villes n° 15 (staging).
+
 ## 0 bis. État au 21/12/2026, après-midi
 
 - Search Console dans Hooked OS (CHANGELOG 0.45.0 et 0.46.0, `docs/SEARCH-CONSOLE.md`), `3f3476c` en production.

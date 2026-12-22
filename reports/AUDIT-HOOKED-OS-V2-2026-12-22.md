@@ -86,3 +86,13 @@ Aucun doublon n'est détecté : une seule fiche par couple service × ville, et 
 | Combinaisons locales « manquantes » | 248/248 publiées | le Page Manager les liste et les filtre par service et par ville |
 | Indexation à 0 | statut inconnu ≠ non indexé | « Non inspectée » au lieu de 0 |
 | Intégrations | statut réel par intégration | inchangé, référencé dans Performances |
+
+## 6. Contrôle de l'inventaire du Page Manager (staging, 22/12/2026)
+
+- 1 313 URL inventoriées, calculées en 1,25 s avec un tas de 156 Mo :
+  - 3 pour l'accueil, 27 pour les hubs, 40 pour le Page Builder, 234 pour les services ;
+  - 87 pages tarifs, 24 pour les villes, 54 pour les secteurs, 747 pour les services × villes ;
+  - 27 études de cas, non publiques, 22 pour le portfolio et 48 pour les outils.
+- 249 pages service × ville sur 249 sont reliées à l'inventaire d'indexation.
+- 2 chemins en double, sans conflit public : les brouillons Page Builder n° 7 et 8 (FR) portent les alias des hubs
+  `/fr/realisations` et `/fr/etudes-de-cas`. À supprimer ou renommer par une personne, jamais à publier.

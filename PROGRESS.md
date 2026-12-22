@@ -1,5 +1,36 @@
 # Progression — 21 décembre 2026
 
+## 22/12/2026 — Hooked OS V2 : lots 1 à 6 et 9 en production (`b2e8cb4`)
+
+- **Lot 1** (fait) :
+  - validation Search Console lancée pour le motif robots.txt ;
+  - 7 demandes d'indexation (blog, Académie, catégories EN), enregistrées dans Hooked OS. Une demande n'est pas
+    une indexation.
+- **Lot 2** : audit `reports/AUDIT-HOOKED-OS-V2-2026-12-22.md` ; couverture 864/864 confirmée sur la base de
+  production.
+- **Lot 3** : menu en 8 modules avec accordéon et sous-entrées. Tests unitaires de navigation : 8 modules,
+  sous-entrées, permissions (une sous-entrée autorisée remonte), fil d'Ariane, vues déclarées.
+- **Lot 4** : Page Manager `/admin/pages`.
+- **Lots 5-6** : éditeur de page (SEO, GEO, contenu, aperçu, brouillon, publication d'une seule langue,
+  vérification du HTML public).
+- **Lot 9** : priorités P1/P2/P3 dans `index-urls`, avec un script d'import en simulation par défaut. Il n'est pas
+  encore lancé en production.
+- **CI** : typecheck OK, 111/111 tests unitaires, lint OK.
+- **Staging** :
+  - CI verte ;
+  - E2E Hooked OS 6/6, dont le parcours brouillon, publication AR et HTML public 200 ;
+  - E2E publics 93/93 (ordinateur) et 56/56 (mobile) ; verify-release OK.
+- **Production** (`5be8b5a` → `b2e8cb4`) :
+  - sauvegarde `avant-os-v2-20261222-1008`, restaurée à l'essai avec des comptages identiques ;
+  - migration appliquée ; signature SEO de 13 pages identique ;
+  - E2E 91/91 et 57/57 ; leads 1 → 1 ; 249 services × villes publiés ;
+  - 328 médias autorisés sur 328 en 200, après un échec transitoire au redémarrage ;
+  - les nouvelles API refusent les accès anonymes (403).
+- **Plan importé** dans `index-urls` : P1 67, P2 185, P3 492, protégées 3. Aucune page modifiée.
+- **Reste** :
+  - lots 7, 10 et 11 (traduction assistée dans l'éditeur, SEO en masse depuis le plan, harmonisation des
+    compteurs du tableau de bord).
+
 ## 21-22/12/2026 — Indexation : 83 URL du rapport Search Console analysées, corrections en production (`5be8b5a`)
 
 - **Méthode** : rapport « Indexation des pages » relevé dans Search Console via Chrome, en lecture seule.
