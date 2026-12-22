@@ -1,5 +1,61 @@
 # Progression — 21 décembre 2026
 
+## 21-22/12/2026 — Indexation : 83 URL du rapport Search Console analysées, corrections en production (`5be8b5a`)
+
+- **Méthode** : rapport « Indexation des pages » relevé dans Search Console via Chrome, en lecture seule.
+  - 550 URL indexées, dont 549 retrouvées dans le sitemap, et 83 non indexées.
+  - Statistiques d'exploration : 98 % de réponses 200, moins de 1 % d'erreurs 5xx, hôte sans problème. La
+    non-indexation ne vient donc pas de pannes.
+  - Exploration complète de staging (1 363 pages, 2 requêtes à la fois) et contrôles ciblés en production
+    (séquentiels, pages en cache).
+- **Résultats URL par URL** : diagnostic écrit dans Hooked OS (Indexation : URL, section « Audit »).
+  - **Exclue par noindex (25)** : 7 corrigées. Il s'agit du blog FR/EN/AR, de l'Académie EN/AR et de 2 catégories
+    EN, désormais en « index » ; à valider dans Search Console.
+    Les 18 autres sont des catégories vides, en noindex légitime. **Cause trouvée** : chaque page du blog les liait
+    (48 catégories vides). La navigation ne lie plus que les catégories non vides.
+  - **404 (7)** : légitimes, sans aucun lien interne en production. 6 anciennes adresses EN/AR de projets qui
+    n'existent qu'en français, et l'Observatoire non publié.
+  - **robots.txt (1)** : une image publique d'article. Corrigé par `Allow: /api/media/file/` ; les médias non
+    autorisés restent en 403.
+  - **Redirections (3)** : variantes http et www, légitimes.
+  - **Détectées (25) et explorées (22), non indexées** : techniquement saines (200, index, canonique
+    auto-référente, hreflang FR/EN/AR et x-default réciproques, un seul H1, 12 à 460 liens entrants).
+    La cause est la proximité des contenus : 55 à 58 % de paragraphes communs entre les villes d'un même service, et
+    des pages tarifs d'environ 300 mots. Elles sont reprises dans le plan d'enrichissement.
+- **Contrôle des 1 267 URL du sitemap (staging)** : 0 canonique en défaut, 0 H1 différent de 1, 0 hreflang non
+  réciproque ou sans x-default, 0 page orpheline, 0 lien interne cassé. Catégories indexables : hreflang vers des
+  pages indexables uniquement (vérifié en production).
+- **Plan d'enrichissement** (`reports/PLAN-ENRICHISSEMENT-LOCAL-2026-12-21.md`) : 747 pages service × ville
+  priorisées selon l'état Google, la demande Keyword Planner, le CPC et la faiblesse du contenu local.
+  - P1 : 67 pages ; P2 : 185 ; P3 : 492.
+  - 3 pages performantes sont protégées (position ≤ 10).
+  - Aucune réécriture n'a été faite. Détail page par page dans `/srv/hooked-private/seo/`.
+- **Mémoire** :
+  - Le 21/12 vers 21:50 UTC, mon exploration à 6 requêtes simultanées a fait planter la production (« heap out of
+    memory », tas Node par défaut de 524 Mo) : 3 redémarrages, environ 5 minutes de 502/503.
+  - Correctif : tas réglé (production 2 Go et 1 536 Mo, staging 768 Mo et 576 Mo) et exploration à 1 requête par
+    défaut.
+  - Test sur staging à 2, 4 et 6 rendus simultanés non mis en cache : 108 sur 108 en 200, pic de 626 Mo sur
+    768 Mo, 0 redémarrage. La production est restée saine pendant le test.
+- **Staging `5be8b5a`** : CI verte (TS 0, 108/108 tests, lint), E2E 6/6, 93/93 et 56/56, verify-release OK,
+  migration appliquée (5 colonnes).
+- **Production `3f3476c` → `5be8b5a`** (`/root/prod-indexation.sh`).
+  - Sauvegarde : `avant-indexation-20261222-0639` (base et médias), restaurée à l'essai avec des comptages
+    identiques.
+  - Mémoire : 2 Go, `--max-old-space-size=1536`.
+  - Migration appliquée. Signature SEO identique sur 13 pages ; médias 344 → 344, URL inchangées ; 328 médias
+    autorisés sur 328 en 200.
+  - robots.txt : `Allow /api/media/file/`, avec `Disallow /api/` conservé ; l'image signalée répond 200.
+  - Blog : 2 catégories liées par langue, au lieu de 18.
+  - verify-release OK ; E2E en lecture seule 91/91 et 57/57 ; leads 1 → 1.
+  - Retour arrière : `bash /root/pq-run.sh rollback`.
+- **À faire (humain)** :
+  - dans Search Console, « Valider la correction » pour les motifs noindex et robots.txt, puis demander
+    l'indexation des 7 pages corrigées et des P1 (10 par jour) ;
+  - valider le plan d'enrichissement P1.
+- **En pause** : connexion OAuth Search Console (un nouveau secret client sera à créer ; le fichier JSON n'a jamais
+  été téléchargé) et migration VPS.
+
 ## 21/12/2026 (après-midi) — Search Console branchée dans Hooked OS (code)
 
 - **Accès Google, au strict nécessaire**. Dans le projet Google Cloud existant `hooked-indexation`, le compte de

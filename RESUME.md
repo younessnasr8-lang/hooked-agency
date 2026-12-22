@@ -6,7 +6,26 @@ Le dépôt est **public** : aucun secret, e-mail, nom de client, nom de personne
 Contexte privé (identifiant du dossier Drive, inventaire nominatif) : `C:\Users\Youness NASR\hooked-private\` et
 `/srv/hooked-private/` (root, 700) sur le VPS.
 
-## 0. État au 21/12/2026, après-midi (à lire en premier)
+## 0. État au 22/12/2026 (à lire en premier)
+
+- **Indexation** (CHANGELOG 0.47.0, PROGRESS du 21-22/12) : `5be8b5a` en production.
+  - Les 83 URL non indexées du rapport Search Console sont diagnostiquées dans Hooked OS (Indexation : URL,
+    champs « Audit »).
+  - Corrections : robots.txt (images publiques), catégories vides du blog non liées, tas Node (production : 2 Go et
+    1 536 Mo).
+  - Actions humaines :
+    - « Valider la correction » dans Search Console (motifs noindex et robots.txt) ;
+    - demandes d'indexation, 10 par jour, en commençant par les P1 de
+      `reports/PLAN-ENRICHISSEMENT-LOCAL-2026-12-21.md` ;
+    - valider l'enrichissement P1 (aucune réécriture faite).
+  - Outils : `scripts/seo/crawl-audit.py`, à lancer avec `CRAWL_WORKERS=1` en production (jamais 6 : plantage du
+    21/12) ; `deploy/load-test/concurrent-render.sh` (staging uniquement).
+- **En pause** :
+  - OAuth Search Console : créer un nouveau secret client, que la personne télécharge elle-même, puis
+    `deploy/gsc-key-install.sh` ;
+  - migration VPS : en attente de l'IP du nouveau serveur.
+
+## 0 bis. État au 21/12/2026, après-midi
 
 - Search Console dans Hooked OS (CHANGELOG 0.45.0 et 0.46.0, `docs/SEARCH-CONSOLE.md`), `3f3476c` en production.
   - Connexion par OAuth en lecture seule : client « Hooked OS Search Console (lecture seule) » du projet

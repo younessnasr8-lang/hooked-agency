@@ -1,18 +1,18 @@
 #!/bin/bash
 # Test de rendus simultanés de pages NON mises en cache (STAGING uniquement : jamais sur la production).
-# Usage : bash deploy/load-test/concurrent-render.sh <conteneur> <port> <parallélisme> <nombre d'URL>
+# Usage : bash deploy/load-test/concurrent-render.sh <conteneur> <port> <parallélisme> <nombre d’URL> [décalage]
 #   ex. bash deploy/load-test/concurrent-render.sh hooked-staging-app-1 3010 6 60
 # Mesure : codes HTTP, temps maximal, pic mémoire du conteneur, redémarrages, « heap out of memory » dans les journaux.
 # Arrêt immédiat si le conteneur redémarre.
 set -uo pipefail
-C=${1:?conteneur}; PORT=${2:?port}; N=${3:?parallélisme}; COUNT=${4:-60}
+C=${1:?conteneur}; PORT=${2:?port}; N=${3:?parallélisme}; COUNT=${4:-60}; SKIP=${5:-0}
 case "$C" in *production*) echo "Refus : test réservé au staging." >&2; exit 1 ;; esac
 TMP=$(mktemp -d); trap 'kill $MON 2>/dev/null; rm -rf "$TMP"' EXIT
 R0=$(docker inspect -f '{{.RestartCount}}' "$C"); T0=$(date -u +%Y-%m-%dT%H:%M:%SZ)
-# URL du sitemap jamais demandées depuis le démarrage : on prend les dernières de chaque sitemap (ordre inverse)
+# URL du sitemap non encore rendues : les dernières de chaque sitemap (ordre inverse), décalées pour chaque passe
 for s in local-services services pricing tools sectors; do
   curl -s "http://127.0.0.1:$PORT/sitemaps/$s.xml" | grep -oE '<loc>[^<]+</loc>' | sed -E 's#<loc>https?://[^/]+##; s#</loc>##'
-done | tac | head -n "$COUNT" > "$TMP/urls"
+done | tac | tail -n +$((SKIP+1)) | head -n "$COUNT" > "$TMP/urls"
 ( while :; do docker stats --no-stream --format '{{.MemUsage}}' "$C" | cut -d/ -f1 >> "$TMP/mem"; sleep 2; done ) & MON=$!
 START=$(date +%s)
 xargs -P "$N" -I{} curl -s -o /dev/null -m 120 -w '%{http_code} %{time_total}\n' "http://127.0.0.1:$PORT{}" < "$TMP/urls" > "$TMP/res"

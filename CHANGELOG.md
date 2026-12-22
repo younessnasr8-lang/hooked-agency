@@ -1,5 +1,25 @@
 # Changelog
 
+## 0.47.0 — 22/12/2026 — Indexation : corrections du rapport Search Console (83 URL), audit dans Hooked OS
+
+- **robots.txt** : `Allow: /api/media/file/` avant `Disallow: /api/`. Les images publiques deviennent explorables ;
+  les médias non autorisés restent refusés par l'API (403).
+- **Blog** : la navigation des catégories ne lie plus que les catégories qui contiennent au moins un article publié
+  dans la langue (`getLinkedCategories`). Avant, 48 catégories vides en « noindex » étaient liées depuis chaque page
+  du blog : Google les découvrait et les classait « Exclue par la balise noindex ».
+- **Indexation : URL** : nouveaux champs d'audit qui ne sont pas écrasés par le passage nocturne (motif du rapport,
+  date, action, diagnostic vérifié). Migration additive `20261221_234621_index_urls_gsc_audit`.
+- `scripts/seo/` :
+  - `crawl-audit.py` : exploration en lecture seule (statut, robots, canonical, hreflang, H1, maillage), 1 requête à
+    la fois par défaut ;
+  - `build-gsc-diagnosis.py` : diagnostic URL par URL ;
+  - `import-gsc-report.ts` : import dans Hooked OS.
+- **Mémoire** : `NODE_OPTIONS=--max-old-space-size=${APP_HEAP_MB:-768}`, avec `APP_HEAP_MB` à environ 75 % de
+  `APP_MEM_LIMIT`. Production : 2 Go et 1 536 Mo ; staging : 768 Mo et 576 Mo.
+  `deploy/load-test/concurrent-render.sh` teste des rendus simultanés non mis en cache (staging uniquement).
+- `reports/PLAN-ENRICHISSEMENT-LOCAL-2026-12-21.md` : plan d'enrichissement des 747 pages service × ville
+  (P1 67, P2 185, P3 492, 3 pages performantes protégées).
+
 ## 0.46.1 — 21/12/2026 — Préparation de la migration VPS (aucune bascule)
 
 - `deploy/migration/` : lot complet de sauvegarde, référence SEO URL par URL et restauration sur le nouveau serveur.

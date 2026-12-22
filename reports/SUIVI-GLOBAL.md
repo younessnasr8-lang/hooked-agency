@@ -72,6 +72,18 @@ Statuts : ✅ fait et testé · 🟡 prêt, déploiement en attente · 🔵 en c
 | Hooked OS | 14 agents + AI Director : missions, sources, fréquence, historique, validation humaine | P1 | 🔵 | AI Director | — | Vue /admin/agents (staging 0.26) : missions, statut déclaré, sources, blocages, coût maîtrisé ; historique des exécutions non stocké sur le serveur | Aucun agent actif en production | Versement des rapports validés dans le Centre d'actions |
 | Sécurité | Dépôt GitHub privé, SSH par mot de passe désactivé, phrase de passe sur la clé | P1 | ⏳ | Security & Dev | — | — | Décision de la direction | — |
 
+## 22/12/2026 — Indexation : 83 URL analysées, corrections en production (`5be8b5a`)
+
+- Diagnostic URL par URL dans Hooked OS (Indexation : URL, section « Audit ») :
+  - 8 corrigées : blog, Académie, 2 catégories, l'image bloquée par robots.txt ;
+  - 28 légitimes : catégories vides, anciennes 404, redirections ;
+  - 47 à enrichir : pages « détectées » et « explorées » non indexées.
+- Cause du motif noindex : les catégories vides étaient liées depuis le blog ; corrigé.
+- Sitemap, canonical, hreflang, H1 et maillage : 0 anomalie sur 1 267 URL.
+- Mémoire stabilisée : tas Node réglé, 6 rendus simultanés testés sans plantage.
+- Plan d'enrichissement des 747 pages service × ville : `reports/PLAN-ENRICHISSEMENT-LOCAL-2026-12-21.md`.
+- Pause : OAuth Search Console, migration VPS.
+
 ## 21/12/2026 — Programme 32 familles en production (`9a61bf6`)
 
 864/864 pages-langue publiées (32 familles × Maroc + 8 villes × FR/EN/AR), 0 anomalie au contrôle public,
