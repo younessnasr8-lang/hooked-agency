@@ -10,7 +10,7 @@ import { runAll, runAndStore } from './checks'
 import { trackingDashboard } from './dashboard'
 import { canEditTracking, canReadTracking, strongAdmin, strongSuperAdmin, userOf } from './guard'
 import { logTracking } from './log'
-import { DATA_MANAGER_HEADER, LEGACY_HEADER, dataManagerRow, legacyRow } from './offline'
+import { DATA_MANAGER_HEADER, LEGACY_HEADER, conversionValue, dataManagerRow, legacyRow } from './offline'
 
 const deny = (msg = 'Accès refusé') => Response.json({ ok: false, message: msg }, { status: 403 })
 const body = async (req: PayloadRequest) => ((await req.json?.().catch(() => null)) ?? {}) as Record<string, unknown>
@@ -215,6 +215,7 @@ const logs: Endpoint[] = [
         const lead = (await req.payload.findByID({ collection: 'leads', id: r.lead, depth: 0, overrideAccess: true }).catch(() => null)) as {
           email?: string | null
           phone?: string | null
+          dealValue?: number | null
           attribution?: { gclid?: string | null; gbraid?: string | null; wbraid?: string | null; consentMarketing?: boolean | null }
         } | null
         if (!lead) continue
@@ -229,6 +230,8 @@ const logs: Endpoint[] = [
           wbraid: lead.attribution?.wbraid,
           email: lead.email,
           phone: lead.phone,
+          // Valeur réelle : seulement pour le contrat signé, montant saisi au CRM (MAD HT) ; aucune valeur inventée
+          value: conversionValue(r.eventKey, lead.dealValue),
         }
         const res = format === 'data-manager' ? dataManagerRow(input) : legacyRow(input)
         if ('skip' in res) skipped[res.skip] = (skipped[res.skip] ?? 0) + 1

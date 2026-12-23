@@ -47,6 +47,16 @@ export const sha256 = (v: string) => (v ? crypto.createHash('sha256').update(v, 
 /** Date ISO 8601 avec fuseau explicite (UTC) : 2026-12-22T21:05:00+00:00. */
 export const isoWithOffset = (d: string | Date) => new Date(d).toISOString().replace(/\.\d+Z$/, '+00:00')
 
+/**
+ * Valeur de conversion fondée sur les données commerciales réelles : uniquement pour le contrat signé
+ * (converted_lead), à partir du montant saisi dans le CRM (dealValue, MAD HT, à mettre au montant signé lors du passage
+ * en « Gagné »). Toute autre étape : pas de valeur (jamais de valeur estimée ou inventée).
+ */
+export function conversionValue(eventKey: string, dealValue: number | null | undefined): number | null {
+  if (eventKey !== 'converted_lead') return null
+  return typeof dealValue === 'number' && Number.isFinite(dealValue) && dealValue > 0 ? Math.round(dealValue * 100) / 100 : null
+}
+
 export type OfflineInput = {
   leadId: string | number
   eventKey: string

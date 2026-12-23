@@ -12,7 +12,12 @@
   - `?format=data-manager` : GCLID, sinon GBRAID, sinon WBRAID (casse conservée), e-mail et téléphone normalisés
     (E.164 Maroc) puis hachés SHA-256 (Enhanced Conversions for Leads), date ISO 8601 avec fuseau, Order ID stable ;
   - accord « publicité » obligatoire ; lignes écartées comptées (en-tête `x-hooked-skipped` et journal de sécurité).
-- Tests : 94/94 (2 nouveaux), typecheck OK. Consent Mode inchangé (basique).
+  - valeur de conversion : contrat signé (`converted_lead`) seulement, montant du CRM (`dealValue`, MAD HT) ; aucune
+    valeur pour les autres étapes ;
+- Google (hors dépôt) : GA4 « Hooked Digital Agency » (compte 421817087, propriété 571398061, G-NBGMMSX9XQ) associé à
+  Google Ads 272-708-2499 ; espace de travail GTM-PQ3D5HD2 préparé (15 éléments) et NON publié ; Google Ads suspendu
+  (solde impayé) : actions de conversion non créées.
+- Tests : unitaires OK, typecheck OK. Consent Mode inchangé (basique).
 
 ## 0.49.0 — 22/12/2026 — Hooked OS V2 : traduction assistée, SEO/GEO en masse depuis le plan, compteurs harmonisés
 

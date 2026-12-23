@@ -173,3 +173,13 @@ test('export hors ligne : GCLID / GBRAID / WBRAID, hachage, consentement', async
   }
   assert.deepEqual(O.dataManagerRow({ ...base, gclid: 'bad id!' }), { skip: 'no-identifier' })
 })
+
+test('valeur de conversion : contrat signé seulement, montant CRM réel', async () => {
+  const O = await import('../../src/lib/tracking/offline')
+  assert.equal(O.conversionValue('converted_lead', 25000), 25000)
+  assert.equal(O.conversionValue('converted_lead', 0), null)
+  assert.equal(O.conversionValue('converted_lead', null), null)
+  assert.equal(O.conversionValue('qualified_lead', 25000), null)
+  const r = O.dataManagerRow({ leadId: 3, eventKey: 'converted_lead', conversionName: 'ConvertedLead', at: '2026-12-22T10:00:00Z', consentMarketing: true, gclid: 'Cj0KCQiAxxxxxxxx', value: O.conversionValue('converted_lead', 18000) })
+  assert.ok('row' in r && r.row[7] === '18000' && r.row[8] === 'MAD')
+})
