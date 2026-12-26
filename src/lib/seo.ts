@@ -91,9 +91,12 @@ const ORG_ID = `${SITE_URL}/#organization`
  * ancien nom commercial (Hooked Digital, même société), description, domaines d'expertise et catalogue de services
  * publiés, profils officiels (sameAs). Uniquement des faits du CMS, jamais de note ni d'avis non vérifié.
  */
+/** Autre domaine officiel de la même entreprise (Hooked Digital) : une seule entité, sans redirection ni canonical. */
+const OTHER_OFFICIAL_SITES = ["https://hookeddigital.net/"]
+
 export function organizationJsonLd(settings: SiteSetting, locale: Locale, services: { title: string; slug: string; cardDescription?: string | null }[] = []) {
   const a = settings.address
-  const sameAs = (settings.socials || []).map((s) => s.url).filter(Boolean)
+  const sameAs = [...new Set([...(settings.socials || []).map((s) => s.url).filter(Boolean), ...OTHER_OFFICIAL_SITES])]
   return {
     '@context': 'https://schema.org',
     '@type': ['Organization', 'ProfessionalService'],
