@@ -51,17 +51,17 @@ export const revalidate = 300
 
 const META: Record<Locale, { title: string; description: string }> = {
   fr: {
-    title: 'Agence Marketing Digital au Maroc | Hooked Agency — Casablanca',
+    title: 'Agence Marketing Digital au Maroc | Hooked Digital Agency, Casablanca',
     description:
       'Agence de marketing digital à Casablanca pour tout le Maroc : SEO & GEO, Google Ads, Meta Ads, réseaux sociaux, sites web et IA. Demandez un diagnostic.',
   },
   en: {
-    title: 'Digital Marketing Agency in Morocco | Hooked Agency — Casablanca',
+    title: 'Digital Marketing Agency in Morocco | Hooked Digital Agency, Casablanca',
     description:
       'Casablanca-based digital marketing agency serving all of Morocco: SEO & GEO, Google Ads, Meta Ads, social media, websites and AI. Request a diagnosis.',
   },
   ar: {
-    title: 'وكالة تسويق رقمي في المغرب | Hooked Agency — الدار البيضاء',
+    title: 'وكالة تسويق رقمي في المغرب | Hooked Digital Agency، الدار البيضاء',
     description:
       'وكالة تسويق رقمي من الدار البيضاء لكل المغرب: SEO وGEO وإعلانات Google وMeta ووسائل التواصل والمواقع والذكاء الاصطناعي. اطلب تشخيصا.',
   },

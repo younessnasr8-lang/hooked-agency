@@ -15,6 +15,8 @@ test('ciblage : service ET ville dans le title ou le H1 = vérifié ; une simple
 test('ciblage : le suffixe de marque du title (« | Hooked Agency — Casablanca ») n’est pas un ciblage de ville', () => {
   const home = { title: 'Agence Marketing Digital au Maroc | Hooked Agency — Casablanca', h1Text: 'Agence marketing digital au Maroc' }
   assert.equal(targeting(home, ['agence marketing digital'], ['Casablanca']), 'absent')
+  const home2 = { title: 'Agence Marketing Digital au Maroc | Hooked Digital Agency, Casablanca', h1Text: 'Agence marketing digital au Maroc' }
+  assert.equal(targeting(home2, ['agence marketing digital'], ['Casablanca']), 'absent')
 })
 
 test('ciblage : accents et arabe normalisés (alef, ta marbouta, article)', () => {
