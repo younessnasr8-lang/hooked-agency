@@ -4,24 +4,50 @@ import { Fragment } from 'react'
 import { anchorId } from '@/lib/blog'
 import type { Linkify } from '@/lib/autolink'
 
-type N = { text?: string; children?: N[] }
+type N = { text?: string; children?: N[]; type?: string }
 const textOf = (n: N): string => (n.text ?? '') + (n.children ?? []).map(textOf).join('')
 
-/** Corps d'article : titres H2 / H3 ancrés (sommaire), liens internes en vrais liens HTML. */
-export function PostBody({ data, linkify }: { data: unknown; linkify?: Linkify }) {
+/** Mention de transparence en tête des comparatifs (FR / EN / AR). */
+const DISCLOSURE = /^\s*(Transparence\s*:|Transparency\s*:|شفافية\s*:)/
+/** Titre d'entrée numérotée d'un comparatif : « 1. Hooked Digital Agency ». */
+const RANKED = /^\s*(\d{1,2})\.\s+/
+
+/** Retire le préfixe « 1. » du premier nœud texte (le numéro est affiché dans une pastille). */
+function withoutRank(children: N[]): N[] {
+  let done = false
+  const strip = (n: N): N => {
+    if (done) return n
+    if (n.type === 'text' && typeof n.text === 'string') {
+      done = true
+      return { ...n, text: n.text.replace(RANKED, '') }
+    }
+    return n.children ? { ...n, children: n.children.map(strip) } : n
+  }
+  return children.map(strip)
+}
+
+/**
+ * Corps d'article : titres H2 / H3 ancrés (sommaire), liens internes en vrais liens HTML.
+ * Variante « comparison » (catégorie « Choisir une agence ») : mention de transparence en encadré, entrées
+ * numérotées en pastilles, première entrée (l'éditeur) signalée. Le texte publié n'est pas modifié ; l'ancre
+ * de chaque titre reste calculée sur le texte complet (liens du sommaire inchangés).
+ */
+export function PostBody({ data, linkify, variant }: { data: unknown; linkify?: Linkify; variant?: 'comparison' }) {
   if (!data) return null
+  const comparison = variant === 'comparison'
   return (
     <RichText
-      className="prose-hooked"
+      className={comparison ? 'prose-hooked prose-compare' : 'prose-hooked'}
       data={data as SerializedEditorState}
       converters={({ defaultConverters }) => ({
         ...defaultConverters,
         // maillage contextuel : texte simple des paragraphes (jamais dans un lien, un titre ou un texte mis en forme)
         paragraph: ({ node, nodesToJSX }) => {
-          const kids = (node as unknown as { children: (N & { type?: string; format?: number })[] }).children ?? []
-          if (!linkify) return <p>{nodesToJSX({ nodes: node.children })}</p>
+          const kids = (node as unknown as { children: (N & { format?: number })[] }).children ?? []
+          const className = comparison && DISCLOSURE.test(textOf({ children: kids })) ? 'compare-note' : undefined
+          if (!linkify) return <p className={className}>{nodesToJSX({ nodes: node.children })}</p>
           return (
-            <p>
+            <p className={className}>
               {kids.map((c, i) => (
                 <Fragment key={i}>
                   {c.type === 'text' && !c.format && c.text ? linkify(c.text, 1) : nodesToJSX({ nodes: [c as never] })}
@@ -33,8 +59,19 @@ export function PostBody({ data, linkify }: { data: unknown; linkify?: Linkify }
         heading: ({ node, nodesToJSX }) => {
           const n = node as unknown as { tag: string; children: N[] }
           const Tag = (['h2', 'h3', 'h4'].includes(n.tag) ? n.tag : 'h2') as 'h2' | 'h3' | 'h4'
+          const full = textOf(n)
+          const rank = comparison && Tag === 'h3' ? RANKED.exec(full)?.[1] : undefined
+          if (rank) {
+            return (
+              <Tag id={anchorId(full)} className={`scroll-mt-24 compare-entry${rank === '1' ? ' compare-entry--first' : ''}`}>
+                <span className="compare-rank" aria-hidden="true">{rank}</span>
+                <span className="sr-only">{rank}. </span>
+                <span>{nodesToJSX({ nodes: withoutRank(n.children) as never })}</span>
+              </Tag>
+            )
+          }
           return (
-            <Tag id={anchorId(textOf(n))} className="scroll-mt-24">
+            <Tag id={anchorId(full)} className="scroll-mt-24">
               {nodesToJSX({ nodes: node.children })}
             </Tag>
           )

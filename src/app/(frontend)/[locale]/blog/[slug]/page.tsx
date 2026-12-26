@@ -31,6 +31,12 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
     alternates: await getPostSlugs(post.id, preview),
     noindex: preview || post.seo?.noindex,
     image: post.seo?.ogImage || post.image,
+    article: {
+      publishedTime: post.publishedAt || post.createdAt,
+      modifiedTime: post.updatedOn || post.publishedAt || post.createdAt,
+      section: (post.categories ?? []).map((c) => (typeof c === 'object' ? c.name : null)).find(Boolean) ?? null,
+      authors: (post.authors ?? []).flatMap((a) => (typeof a === 'object' && a.published && a.name ? [a.name] : [])),
+    },
   })
 }
 

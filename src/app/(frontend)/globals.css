@@ -120,6 +120,51 @@
   .prose-hooked strong {
     font-weight: 700;
   }
+  .prose-hooked img {
+    max-width: 100%;
+    height: auto;
+  }
+
+  /* Comparatifs (catégorie « Choisir une agence ») : présentation seulement, texte inchangé */
+  .prose-compare .compare-note {
+    background: var(--color-lavande);
+    border-inline-start: 3px solid var(--color-violet);
+    border-radius: 1rem;
+    padding: 0.9em 1.15em;
+    font-size: 0.95rem;
+    color: var(--color-midnight-2);
+  }
+  .prose-compare .compare-entry {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 2em;
+    padding-top: 1.1em;
+    border-top: 1px solid var(--color-line);
+  }
+  .prose-compare .compare-rank {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 9999px;
+    background: var(--color-lavande);
+    color: var(--color-violet);
+    font-size: 0.95rem;
+    font-weight: 700;
+  }
+  .prose-compare .compare-entry--first {
+    border-top: 2px solid var(--color-violet);
+  }
+  .prose-compare .compare-entry--first .compare-rank {
+    background: var(--color-violet);
+    color: #fff;
+  }
+  .prose-compare h4 {
+    color: var(--color-hooked);
+  }
   .container-x {
     @apply mx-auto w-full max-w-[1200px] px-5 sm:px-8;
   }

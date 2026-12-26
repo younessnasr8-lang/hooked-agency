@@ -24,6 +24,8 @@ type BuildMetaArgs = {
   image?: Media | number | null
   /** Canonical personnalisée (URL absolue). Vide = URL de la page. */
   canonical?: string | null
+  /** Open Graph « article » (articles du blog) : dates, rubrique et auteurs. Absent = « website ». */
+  article?: { publishedTime?: string | null; modifiedTime?: string | null; section?: string | null; authors?: string[] }
 }
 
 export function buildMetadata({
@@ -35,6 +37,7 @@ export function buildMetadata({
   noindex,
   image,
   canonical,
+  article,
 }: BuildMetaArgs): Metadata {
   const languages: Record<string, string> = {}
   for (const [l, p] of Object.entries(alternates))
@@ -59,7 +62,15 @@ export function buildMetadata({
     },
     robots: index ? { index: true, follow: true } : { index: false, follow: true },
     openGraph: {
-      type: 'website',
+      ...(article
+        ? {
+            type: 'article' as const,
+            ...(article.publishedTime ? { publishedTime: article.publishedTime } : {}),
+            ...(article.modifiedTime ? { modifiedTime: article.modifiedTime } : {}),
+            ...(article.section ? { section: article.section } : {}),
+            ...(article.authors?.length ? { authors: article.authors } : {}),
+          }
+        : { type: 'website' as const }),
       siteName,
       title,
       description,

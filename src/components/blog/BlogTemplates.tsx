@@ -16,6 +16,7 @@ import { Breadcrumbs, FAQ } from '../sections/Sections'
 import { Button } from '../ui/Button'
 import { PostBody } from './PostBody'
 import { createAutoLinker } from '@/lib/autolink'
+import { PostCover, coverJsonLdImages, coverOf } from './PostCover'
 
 const fmt = (locale: Locale, d?: string | null) =>
   d
@@ -81,10 +82,24 @@ export function BlogIndex({
           <p className="text-muted">{t.empty}</p>
         ) : (
           <ul className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {posts.map((p) => {
+            {posts.map((p, i) => {
               const { minutes } = tocAndReading(p.body)
+              const cover = coverOf(p.image)
               return (
-                <li key={p.id} className="card card-hover relative flex flex-col p-6 focus-within:ring-2 focus-within:ring-violet">
+                <li key={p.id} className="card card-hover relative flex flex-col overflow-hidden focus-within:ring-2 focus-within:ring-violet">
+                  {cover && (
+                    <div className="aspect-[16/10] overflow-hidden bg-midnight">
+                      <PostCover
+                        media={cover}
+                        variant="card"
+                        sizes="(min-width: 1024px) 368px, (min-width: 768px) 50vw, 100vw"
+                        priority={i < 3}
+                        alt=""
+                        className="h-full w-full object-cover"
+                      />
+                    </div>
+                  )}
+                  <div className="flex flex-1 flex-col p-6">
                   <p className="text-xs text-muted">
                     {fmt(locale, p.updatedOn || p.publishedAt)} · {t.readTime(minutes)}
                   </p>
@@ -94,6 +109,7 @@ export function BlogIndex({
                     </Link>
                   </h2>
                   {p.excerpt && <p className="mt-2 text-sm text-muted">{p.excerpt}</p>}
+                  </div>
                 </li>
               )
             })}
@@ -120,6 +136,8 @@ export async function PostTemplate({ locale, post }: { locale: Locale; post: Pos
   const services = (
     (post.relatedServices ?? []).filter((s) => typeof s === 'object') as Service[]
   ).filter((s) => s._status !== 'draft')
+  const cover = coverOf(post.image)
+  const comparison = cats.some((c) => c.slug === 'choisir-une-agence')
   const crumbs = [
     { name: d.common.breadcrumbHome, path: homePath(locale) },
     { name: t.name, path: `/${locale}/blog` },
@@ -146,6 +164,7 @@ export async function PostTemplate({ locale, post }: { locale: Locale; post: Pos
     publisher: { '@id': `${SITE_URL}/#organization` },
     articleSection: cats.map((c) => c.name),
     wordCount: tocAndReading(post.body).words,
+    ...(coverJsonLdImages(cover) ? { image: coverJsonLdImages(cover) } : {}),
   }
   return (
     <>
@@ -180,6 +199,17 @@ export async function PostTemplate({ locale, post }: { locale: Locale; post: Pos
             {post.updatedOn ? ` · ${t.updated} ${fmt(locale, post.updatedOn)}` : ''} ·{' '}
             {t.readTime(minutes)}
           </p>
+          {cover && (
+            <div className="mt-10 overflow-hidden rounded-[var(--radius-panel)] border border-white/10 bg-midnight-2 shadow-2xl">
+              <PostCover
+                media={cover}
+                variant="hero"
+                sizes="(min-width: 960px) 896px, calc(100vw - 2.5rem)"
+                priority
+                className="aspect-video h-auto w-full object-cover"
+              />
+            </div>
+          )}
         </div>
       </section>
       <div className="container-x grid max-w-6xl gap-10 py-12 lg:grid-cols-[240px_1fr]">
@@ -200,7 +230,7 @@ export async function PostTemplate({ locale, post }: { locale: Locale; post: Pos
           <div />
         )}
         <article>
-          <PostBody data={post.body} linkify={linkify} />
+          <PostBody data={post.body} linkify={linkify} variant={comparison ? 'comparison' : undefined} />
           {(post.sources?.length ?? 0) > 0 && (
             <section className="mt-10 border-t border-line pt-6">
               <h2 className="text-lg font-bold text-ink">{t.sources}</h2>
