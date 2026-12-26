@@ -99,7 +99,9 @@ export function organizationJsonLd(settings: SiteSetting, locale: Locale, servic
     '@type': ['Organization', 'ProfessionalService'],
     '@id': ORG_ID,
     name: settings.brandName,
-    alternateName: ['Hooked Digital', 'Hooked Digital Agency'],
+    // une seule entité : les autres appellations de la même entreprise (HOOKED DIGITAL SARL AU)
+    alternateName: ['Hooked Digital', 'Hooked Agency'].filter((n) => n !== settings.brandName),
+    slogan: 'Where Strategy Meets Performance',
     legalName: settings.legalName,
     url: absolute(homePath(locale)),
     ...(settings.llmsIntro ? { description: settings.llmsIntro } : {}),
@@ -187,7 +189,8 @@ export function websiteJsonLd(locale: Locale) {
     '@type': 'WebSite',
     '@id': `${SITE_URL}/#website`,
     url: absolute(homePath(locale)),
-    name: 'Hooked Agency',
+    name: 'Hooked Digital Agency',
+    alternateName: ['Hooked Digital', 'Hooked Agency'],
     inLanguage: localeMeta[locale].hreflang,
     publisher: { '@id': ORG_ID },
   }

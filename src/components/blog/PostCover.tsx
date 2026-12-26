@@ -67,3 +67,19 @@ export function coverJsonLdImages(media: Media | null): string[] | undefined {
     .map((u) => absolute(mediaPath(u)))
   return [...new Set(urls)]
 }
+
+/**
+ * Couverture de remplacement quand un article publié n'a pas d'image : visuel décoratif aux couleurs Hooked
+ * (dégradé, marque, libellé), sans média ni requête supplémentaire. Masqué aux lecteurs d'écran.
+ */
+export function CoverFallback({ label, variant }: { label: string; variant: Variant }) {
+  return (
+    <div
+      aria-hidden="true"
+      className={`relative flex h-full w-full items-end overflow-hidden bg-gradient-to-br from-midnight via-midnight-2 to-violet ${variant === 'hero' ? 'aspect-video p-8 sm:p-12' : 'p-5'}`}
+    >
+      <img src="/brand/hooked-mark.svg" alt="" width={64} height={64} className={`absolute end-5 top-5 opacity-80 ${variant === 'hero' ? 'h-16 w-16' : 'h-10 w-10'}`} />
+      <span className={`font-bold leading-tight text-white ${variant === 'hero' ? 'text-3xl sm:text-4xl' : 'text-lg'}`}>{label}</span>
+    </div>
+  )
+}

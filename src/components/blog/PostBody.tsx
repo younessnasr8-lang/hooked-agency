@@ -32,9 +32,29 @@ function withoutRank(children: N[]): N[] {
  * numérotées en pastilles, première entrée (l'éditeur) signalée. Le texte publié n'est pas modifié ; l'ancre
  * de chaque titre reste calculée sur le texte complet (liens du sommaire inchangés).
  */
+/**
+ * Paragraphes des fiches concurrentes d'un comparatif : du titre H3 « 2. » (ou plus) jusqu'au H2 suivant.
+ * Ils sont rendus sans maillage automatique, pour ne jamais placer un lien vers un service Hooked dans la
+ * présentation d'une autre agence (les liens écrits dans le contenu sont conservés).
+ */
+function competitorParagraphs(data: unknown): Set<string> {
+  const skip = new Set<string>()
+  const nodes = ((data as { root?: { children?: (N & { tag?: string })[] } })?.root?.children ?? [])
+  let inCompetitor = false
+  for (const n of nodes) {
+    if (n.type === 'heading' && n.tag === 'h2') inCompetitor = false
+    else if (n.type === 'heading' && n.tag === 'h3') {
+      const rank = Number(RANKED.exec(textOf(n))?.[1] ?? 0)
+      inCompetitor = rank >= 2
+    } else if (inCompetitor && n.type === 'paragraph') skip.add(textOf(n))
+  }
+  return skip
+}
+
 export function PostBody({ data, linkify, variant }: { data: unknown; linkify?: Linkify; variant?: 'comparison' }) {
   if (!data) return null
   const comparison = variant === 'comparison'
+  const noAutoLink = comparison ? competitorParagraphs(data) : new Set<string>()
   return (
     <RichText
       className={comparison ? 'prose-hooked prose-compare' : 'prose-hooked'}
@@ -45,7 +65,7 @@ export function PostBody({ data, linkify, variant }: { data: unknown; linkify?: 
         paragraph: ({ node, nodesToJSX }) => {
           const kids = (node as unknown as { children: (N & { format?: number })[] }).children ?? []
           const className = comparison && DISCLOSURE.test(textOf({ children: kids })) ? 'compare-note' : undefined
-          if (!linkify) return <p className={className}>{nodesToJSX({ nodes: node.children })}</p>
+          if (!linkify || noAutoLink.has(textOf({ children: kids }))) return <p className={className}>{nodesToJSX({ nodes: node.children })}</p>
           return (
             <p className={className}>
               {kids.map((c, i) => (

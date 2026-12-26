@@ -16,7 +16,10 @@ import { Breadcrumbs, FAQ } from '../sections/Sections'
 import { Button } from '../ui/Button'
 import { PostBody } from './PostBody'
 import { createAutoLinker } from '@/lib/autolink'
-import { PostCover, coverJsonLdImages, coverOf } from './PostCover'
+import { CoverFallback, PostCover, coverJsonLdImages, coverOf } from './PostCover'
+
+/** Catégorie « Choisir une agence » (même ID en staging et en production ; slug traduit selon la langue). */
+const COMPARISON_CATEGORY_ID = 1
 
 const fmt = (locale: Locale, d?: string | null) =>
   d
@@ -87,8 +90,8 @@ export function BlogIndex({
               const cover = coverOf(p.image)
               return (
                 <li key={p.id} className="card card-hover relative flex flex-col overflow-hidden focus-within:ring-2 focus-within:ring-violet">
-                  {cover && (
-                    <div className="aspect-[16/10] overflow-hidden bg-midnight">
+                  <div className="aspect-[16/10] overflow-hidden bg-midnight">
+                    {cover ? (
                       <PostCover
                         media={cover}
                         variant="card"
@@ -97,8 +100,10 @@ export function BlogIndex({
                         alt=""
                         className="h-full w-full object-cover"
                       />
-                    </div>
-                  )}
+                    ) : (
+                      <CoverFallback variant="card" label={((p.categories ?? []).find((c) => typeof c === 'object') as PostCategory | undefined)?.name || t.name} />
+                    )}
+                  </div>
                   <div className="flex flex-1 flex-col p-6">
                   <p className="text-xs text-muted">
                     {fmt(locale, p.updatedOn || p.publishedAt)} · {t.readTime(minutes)}
@@ -137,7 +142,7 @@ export async function PostTemplate({ locale, post }: { locale: Locale; post: Pos
     (post.relatedServices ?? []).filter((s) => typeof s === 'object') as Service[]
   ).filter((s) => s._status !== 'draft')
   const cover = coverOf(post.image)
-  const comparison = cats.some((c) => c.slug === 'choisir-une-agence')
+  const comparison = cats.some((c) => c.id === COMPARISON_CATEGORY_ID)
   const crumbs = [
     { name: d.common.breadcrumbHome, path: homePath(locale) },
     { name: t.name, path: `/${locale}/blog` },
@@ -199,8 +204,8 @@ export async function PostTemplate({ locale, post }: { locale: Locale; post: Pos
             {post.updatedOn ? ` · ${t.updated} ${fmt(locale, post.updatedOn)}` : ''} ·{' '}
             {t.readTime(minutes)}
           </p>
-          {cover && (
-            <div className="mt-10 overflow-hidden rounded-[var(--radius-panel)] border border-white/10 bg-midnight-2 shadow-2xl">
+          <div className="mt-10 overflow-hidden rounded-[var(--radius-panel)] border border-white/10 bg-midnight-2 shadow-2xl">
+            {cover ? (
               <PostCover
                 media={cover}
                 variant="hero"
@@ -208,8 +213,10 @@ export async function PostTemplate({ locale, post }: { locale: Locale; post: Pos
                 priority
                 className="aspect-video h-auto w-full object-cover"
               />
-            </div>
-          )}
+            ) : (
+              <CoverFallback variant="hero" label={cats[0]?.name || t.name} />
+            )}
+          </div>
         </div>
       </section>
       <div className="container-x grid max-w-6xl gap-10 py-12 lg:grid-cols-[240px_1fr]">
