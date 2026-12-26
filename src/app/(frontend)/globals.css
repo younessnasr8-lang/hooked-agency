@@ -209,6 +209,10 @@
     font-weight: 700;
     color: var(--color-midnight);
   }
+  .compare-table tbody th,
+  .compare-table tbody td {
+    overflow-wrap: anywhere;
+  }
   .compare-table tbody tr:last-child > * {
     border-bottom: 0;
   }
