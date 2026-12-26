@@ -72,6 +72,15 @@ Statuts : ✅ fait et testé · 🟡 prêt, déploiement en attente · 🔵 en c
 | Hooked OS | 14 agents + AI Director : missions, sources, fréquence, historique, validation humaine | P1 | 🔵 | AI Director | — | Vue /admin/agents (staging 0.26) : missions, statut déclaré, sources, blocages, coût maîtrisé ; historique des exécutions non stocké sur le serveur | Aucun agent actif en production | Versement des rapports validés dans le Centre d'actions |
 | Sécurité | Dépôt GitHub privé, SSH par mot de passe désactivé, phrase de passe sur la clé | P1 | ⏳ | Security & Dev | — | — | Décision de la direction | — |
 
+## 22/12/2026 — Hooked OS V2 lots 7, 10, 11 en production (`6a81ca1`)
+
+- **Traduction assistée** : FR → EN et AR, validation humaine, texte FR de référence ; aucune API payante.
+- **GEO en masse** : action factuelle ; les pages protégées sont exclues.
+- **Compteurs** : tirés des données réelles.
+- **Opportunités** : resynchronisées avec les pages publiées.
+- **Brouillons n° 7 et 8** : vérifiés, sans modification.
+- **Validation** : staging, puis E2E 6/6 Hooked OS ; en production, 91/91 et 57/57, leads 1 → 1.
+
 ## 22/12/2026 — Hooked OS V2 en production (`b2e8cb4`)
 
 - Menu en 8 modules avec accordéon ; « Toutes les pages » (inventaire de 1 313 URL) ; éditeur de page par langue :

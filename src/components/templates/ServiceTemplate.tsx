@@ -786,6 +786,8 @@ export async function ServiceTemplate({
               context={{
                 sourcePage: path,
                 pageType: local ? 'local-service' : 'service',
+                // Demande d'audit : pages des services d'audit (slug français stable dans les 3 langues)
+                intent: frSlug?.startsWith('audit-') ? 'audit' : undefined,
                 service: serviceName,
                 city: city?.name,
               }}

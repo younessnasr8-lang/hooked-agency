@@ -1,5 +1,34 @@
 # Progression — 21 décembre 2026
 
+## 22/12/2026 — Bandeau « Ils nous font confiance » publié (noms seuls)
+
+- Décision de la direction : les 18 fiches clients dont les droits de publication sont « accordé » (saisis le 18/12
+  dans Hooked OS) sont cochées « vérifié ».
+- Les noms s'affichent sur l'accueil, les services, les villes et les pages locales, en FR, EN et AR. Les logos
+  seront ajoutés plus tard dans Hooked OS (Preuves → Clients) et remplaceront automatiquement le nom.
+- Script `scripts/proof/publish-client-names.ts` (simulation par défaut) ; sauvegarde
+  `clients-avant-publication-20261222-1444.dump`. Aucune autre donnée modifiée.
+
+## 22/12/2026 (après-midi) — Hooked OS V2 : lots 7, 10, 11 (`6a81ca1`)
+
+- Voir CHANGELOG 0.49.0.
+- **Staging** :
+  - CI verte ; E2E Hooked OS 6/6, dont la traduction simulée, la référence FR, les compteurs, la simulation GEO en
+    masse, ainsi que le brouillon, la publication AR et le HTML public ;
+  - E2E publics 93/93 et 56/56.
+  - Un premier essai a révélé 2 défauts, corrigés : délai de vérification du HTML public trop court, et statut
+    « brouillon plus récent » erroné après publication d'une seule langue.
+- **Opportunités resynchronisées sur staging** : 83 nouvelles propositions (données réelles, à valider), 11 types
+  corrigés, 1 rejetée, aucune supprimée.
+- **Production `6a81ca1`** :
+  - sauvegarde complète et restauration d'essai identique ; E2E 91/91 et 57/57 ; leads 1 → 1 ;
+  - signature SEO de 13 pages identique ; URL inchangées.
+- **Opportunités resynchronisées** comme sur staging ; sauvegarde ciblée préalable.
+- **Contrôle du Page Manager en production** :
+  - 1 271 / 1 271 URL publiées reliées à leur source ;
+  - 1 086 s'ouvrent dans l'éditeur de page et 185 dans leur fiche ou global d'origine ;
+  - 1 271 / 1 271 en HTTP 200, vérifiées une par une.
+
 ## 22/12/2026 — Hooked OS V2 : lots 1 à 6 et 9 en production (`b2e8cb4`)
 
 - **Lot 1** (fait) :

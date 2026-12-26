@@ -1,5 +1,59 @@
 # Changelog
 
+## 0.50.0 — 22/12/2026 — Tracking Google Ads : tarifs, demande d'audit, export hors ligne GBRAID/WBRAID et EC4L (non déployé)
+
+- Événements (bibliothèque, ajoutés par « Créer les événements manquants », jamais d'écrasement) :
+  - `pricing_view` (GA4 `view_pricing`) : pages tarifs (index et tarif d'un service), nouveau type de page `pricing` ;
+  - `audit_request` (GA4 `request_audit`) : formulaire enregistré sur une page service `audit-*` (FR/EN/AR).
+  - Secondaires, jamais comptés comme lead : `generate_lead` reste la seule conversion principale de formulaire ;
+    `form_type` du lead vaut `audit` sur ces pages ; devis et audit ne sont pas comptés deux fois.
+- Export hors ligne Google Ads (`/api/tracking-logs/ads-offline.csv`) :
+  - `?format=legacy` (défaut) : modèle historique GCLID, inchangé ; une ligne par lead et par étape ;
+  - `?format=data-manager` : GCLID, sinon GBRAID, sinon WBRAID (casse conservée), e-mail et téléphone normalisés
+    (E.164 Maroc) puis hachés SHA-256 (Enhanced Conversions for Leads), date ISO 8601 avec fuseau, Order ID stable ;
+  - accord « publicité » obligatoire ; lignes écartées comptées (en-tête `x-hooked-skipped` et journal de sécurité).
+  - valeur de conversion : contrat signé (`converted_lead`) seulement, montant du CRM (`dealValue`, MAD HT) ; aucune
+    valeur pour les autres étapes ;
+- Google (hors dépôt) : GA4 « Hooked Digital Agency » (compte 421817087, propriété 571398061, G-NBGMMSX9XQ) associé à
+  Google Ads 272-708-2499 ; espace de travail GTM-PQ3D5HD2 préparé (15 éléments) et NON publié ; Google Ads suspendu
+  (solde impayé) : actions de conversion non créées.
+- Tests : unitaires OK, typecheck OK. Consent Mode inchangé (basique).
+
+## 0.49.0 — 22/12/2026 — Hooked OS V2 : traduction assistée, SEO/GEO en masse depuis le plan, compteurs harmonisés
+
+- **Traduction assistée** (éditeur, onglet Traductions, versions EN et AR), sur la mémoire de traduction existante :
+  - état de chaque champ : manquant, obsolète, validé, à revoir ;
+  - simulation, et traduction en brouillon si un moteur est configuré ;
+  - validation humaine : un champ validé n'est plus jamais écrasé ;
+  - texte FR de référence sous chaque champ ; le mot-clé est adapté à la langue à partir des volumes de cette
+    langue.
+  - Le fournisseur reste `claude-code` : aucune API de traduction payante n'est activée.
+- **Plan P1/P2/P3** : l'avancement de l'enrichissement est choisi par une personne (à faire, en cours, enrichie).
+- **SEO/GEO en masse** :
+  - nouvelle action GEO factuelle : entités et zone réellement servie déduites du CMS, questions reprises de la
+    FAQ publiée ; brouillons uniquement ;
+  - les pages protégées ne sont jamais modifiées en masse ;
+  - le Page Manager envoie toutes les pages filtrées (par exemple les P1).
+- **Compteurs** :
+  - mots-clés avec volume Keyword Planner : 20 669 sur 30 450, au lieu de 0 « mesuré » ;
+  - prompts : 3 582 actifs sur 6 417, présentés comme des hypothèses, avec 0 observé ;
+  - 14 agents + Hooked AI Director ;
+  - indexation : « état connu », au lieu de « non connecté » ;
+  - Page Builder : pages publiées sur le nombre de fiches ;
+  - Couverture : « sans page, décision documentée » est distingué de « sans page ni décision ».
+- **Opportunités** : `scripts/keywords/sync-opportunities.ts`. 5 « nouvelles pages locales » proposées pour des
+  pages déjà publiées, et 6 « compléter un service » pour des services publiés, deviennent « optimiser
+  l'existant ».
+- **Contrôle** : `scripts/seo/check-page-manager.ts`. Les 1 267 URL publiées sont reliées à leur source et à leur
+  éditeur réel : 1 083 dans l'éditeur de page, 184 dans la fiche ou le global d'origine.
+- **Éditeur** :
+  - vérification du HTML public après publication : délai de 45 s, second essai, bouton « Revérifier » ;
+  - le statut « publiée » est exact après la publication d'une seule langue.
+- **Brouillons Page Builder n° 7 et 8** (alias des hubs `/fr/realisations` et `/fr/etudes-de-cas`) :
+  - jamais publiés, sans lien interne ;
+  - publication déjà bloquée par l'audit de collision d'URL ;
+  - aucune modification faite.
+
 ## 0.48.0 — 22/12/2026 — Hooked OS V2 : menu en 8 modules, Page Manager, éditeur de page SEO/GEO
 
 - **Menu** : 8 modules (Tableau de bord, Site web, SEO & GEO, Portfolio & Autorité, CRM & Ventes, Marketing &
