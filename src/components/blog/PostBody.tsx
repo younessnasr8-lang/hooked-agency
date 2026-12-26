@@ -3,6 +3,7 @@ import type { SerializedEditorState } from '@payloadcms/richtext-lexical/lexical
 import { Fragment } from 'react'
 import { anchorId } from '@/lib/blog'
 import type { Linkify } from '@/lib/autolink'
+import { CompareTable, type CompareTableFields } from './CompareTable'
 
 type N = { text?: string; children?: N[]; type?: string }
 const textOf = (n: N): string => (n.text ?? '') + (n.children ?? []).map(textOf).join('')
@@ -61,6 +62,9 @@ export function PostBody({ data, linkify, variant }: { data: unknown; linkify?: 
       data={data as SerializedEditorState}
       converters={({ defaultConverters }) => ({
         ...defaultConverters,
+        blocks: {
+          compareTable: ({ node }: { node: unknown }) => <CompareTable fields={(node as { fields: CompareTableFields }).fields} />,
+        },
         // maillage contextuel : texte simple des paragraphes (jamais dans un lien, un titre ou un texte mis en forme)
         paragraph: ({ node, nodesToJSX }) => {
           const kids = (node as unknown as { children: (N & { format?: number })[] }).children ?? []

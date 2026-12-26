@@ -8172,6 +8172,35 @@ export interface TaskSchedulePublish {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CompareTableBlock".
+ */
+export interface CompareTableBlock {
+  caption: string;
+  labels: {
+    rank: string;
+    agency: string;
+    city: string;
+    specialty: string;
+    source: string;
+  };
+  rows: {
+    rank: number;
+    agency: string;
+    city?: string | null;
+    specialty: string;
+    /**
+     * Origine vérifiable de la ligne (site, annuaire, article).
+     */
+    source: string;
+    publisher?: boolean | null;
+    id?: string | null;
+  }[];
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'compareTable';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "auth".
  */
 export interface Auth {

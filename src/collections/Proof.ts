@@ -1,5 +1,7 @@
 import path from 'node:path'
 import type { CollectionConfig } from 'payload'
+import { BlocksFeature, lexicalEditor } from '@payloadcms/richtext-lexical'
+import { CompareTableBlock } from '../blocks/compareTable'
 import { canEditContent, canManageContent, publicPublished, publicRead, publicVerified } from '../access/roles'
 import { faqField, reviewField, seoGroup, geoGroup, slugField, verifiedField } from '../fields/common'
 import { revalidateAfterChange, revalidateAfterDelete } from '../lib/revalidate'
@@ -347,7 +349,13 @@ export const Posts: CollectionConfig = {
     reviewField,
     { name: 'image', type: 'upload', relationTo: 'media' },
     { name: 'excerpt', type: 'textarea', localized: true },
-    { name: 'body', type: 'richText', localized: true },
+    {
+      name: 'body',
+      type: 'richText',
+      localized: true,
+      // Bloc « Tableau comparatif » (comparatifs) : stocké dans le JSON du corps, aucune table SQL.
+      editor: lexicalEditor({ features: ({ defaultFeatures }) => [...defaultFeatures, BlocksFeature({ blocks: [CompareTableBlock] })] }),
+    },
     {
       name: 'sources',
       type: 'array',
