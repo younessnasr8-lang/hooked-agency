@@ -27,3 +27,14 @@ docker run --rm --user 0 --memory 1g --cpus 1 --network hooked-staging_backend \
 - Sauvegardes : `/srv/hooked-backups/staging/`.
 - Instantanés : `/root/brand-out/`.
 - `snap-pages.sh` compare le texte visible des pages services et tarifs avant et après une opération.
+
+## Articles « 16 articles » (27/12/2026)
+
+Sources : `articles/newart/` (un fichier `a<N>-*.mjs` par article, FR EN AR ; `cfactory.mjs` pour les comparatifs ; `lib.mjs` contrôle les liens, les promesses interdites, les longueurs et les FAQ). `node build.mjs` (depuis `articles/newart/`, sans argument) régénère `posts-new.json`, identique au fichier importé.
+
+| Lot | Articles (clé → post) | Sauvegarde préalable |
+|---|---|---|
+| 1 | prix → #2 (brouillon réutilisé), cm → #4 (brouillon réutilisé), site #48, ads #49, seogeo #50, budget #51, roi #52 | avant-articles-lot1b-20261227T005157Z.dump + media-…tgz |
+| 2 | meta #53, perf #54, mb #55, pub #56, shopify #57, brand #58, genleads #59, chatgpt #60 ; médias #635–642 | avant-articles-lot2-20261227T074838Z.dump + media-…tgz |
+
+Tous les posts restent `_status: draft` (aucune version publiée). `go-articles.sh` lance `create-posts.ts` (simulation par défaut ; `--apply`, `--only=clé,…`) avec le volume média du staging monté ; les couvertures PNG sont lues dans le dossier monté sur `/x`.
