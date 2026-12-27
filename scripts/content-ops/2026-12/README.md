@@ -38,3 +38,5 @@ Sources : `articles/newart/` (un fichier `a<N>-*.mjs` par article, FR EN AR ; `c
 | 2 | meta #53, perf #54, mb #55, pub #56, shopify #57, brand #58, genleads #59, chatgpt #60 ; médias #635–642 | avant-articles-lot2-20261227T074838Z.dump + media-…tgz |
 
 Tous les posts restent `_status: draft` (aucune version publiée). `go-articles.sh` lance `create-posts.ts` (simulation par défaut ; `--apply`, `--only=clé,…`) avec le volume média du staging monté ; les couvertures PNG sont lues dans le dossier monté sur `/x`.
+
+| Post #41 (publié) | upd41.ts : 2 liens ajoutés dans « Articles complémentaires » (FR, EN, AR) en **version brouillon** ; version publiée inchangée (vérifiée) | avant-post41-brouillon-20261227T075811Z.dump |
