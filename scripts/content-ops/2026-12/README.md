@@ -40,3 +40,15 @@ Sources : `articles/newart/` (un fichier `a<N>-*.mjs` par article, FR EN AR ; `c
 Tous les posts restent `_status: draft` (aucune version publiée). `go-articles.sh` lance `create-posts.ts` (simulation par défaut ; `--apply`, `--only=clé,…`) avec le volume média du staging monté ; les couvertures PNG sont lues dans le dossier monté sur `/x`.
 
 | Post #41 (publié) | upd41.ts : 2 liens ajoutés dans « Articles complémentaires » (FR, EN, AR) en **version brouillon** ; version publiée inchangée (vérifiée) | avant-post41-brouillon-20261227T075811Z.dump |
+
+## Révision et préparation de la mise en production (27/12/2026, après-midi)
+
+| Script | Objet | Statut |
+|---|---|---|
+| (sources) | sections « mesurer la rentabilité » (CM, site, SEO/GEO, Shopify, publicité, branding), 2 FAQ reformulées, grille de l'article Prix scindée en 2 tableaux (le bloc accepte au plus 15 lignes) | appliqué au staging (brouillons #2, #4, #48, #50, #52, #56–58) ; sauvegardes avant-revision-perf-20261227T113148Z.dump, avant-prix-tableaux-20261227T114514Z.dump |
+| publish-batch.ts | publication groupée (16 posts) ; refuse `--apply` sans `LINKS_AUTO_REBUILD=off` et `INDEXATION_AUTO_SCAN=off` ; contrôle de résolution des liens entre articles ; vérification après écriture ; un recalcul du maillage et une revalidation à la fin | testé sur copie jetable (réseau isolé) : 16 posts en 256 s, 0 lien non résolu ; **non exécuté sur le staging ni en production** |
+| activate-pricing.ts | `rangesValidated = true` sur 17 services (`--revert` pour annuler) ; refuse si un brouillon de service est en attente | simulation seulement |
+| revert-publication.ts | retour en brouillon des 15 articles et restauration du #41 publié depuis l'instantané | **exécuté sur le staging le 27/12 après l'incident** ; sauvegarde incident-publication-20261227T114810Z.dump |
+| run-test.sh | lanceur de test : base jetable `tmp-pubtest` uniquement (refus sinon) ; à utiliser avec un réseau Docker isolé | — |
+
+**Incident (staging, 27/12, 11:45–11:48 UTC)** : `run.sh` réécrit `DATABASE_URL` vers la base staging ; un test de `publish-batch.ts` lancé avec ce lanceur a publié les 16 posts sur le staging. Corrigé par `revert-publication.ts` ; aucune soumission d'indexation ; production non concernée.

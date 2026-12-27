@@ -162,7 +162,7 @@ export default {
         ]],
       ],
       faqs: [
-        { q: 'How do I calculate digital marketing ROI?', a: 'ROI = (margin generated − total cost) ÷ total cost. Total cost includes media budget, fees, production and tools. A 60% ROI means each dirham invested returns MAD 1.60 in margin.' },
+        { q: 'How do I calculate digital marketing ROI?', a: 'Subtract everything you spent (ads, agency fees, production, tools) from the margin generated, then divide by that same spend. A 60% ROI means each dirham invested returns MAD 1.60 in margin.' },
         { q: 'What is the difference between ROI and ROAS?', a: 'ROAS divides revenue by ad spend only. ROI accounts for all costs and margin. ROAS steers campaigns; ROI measures profitability.' },
         { q: 'What is a good ROAS?', a: 'It depends on your margin. The minimum ROAS to cover ad spend is 1 ÷ margin rate: 2.5 with a 40% margin, 4 with 25%.' },
         { q: 'How do I measure sales made by phone or WhatsApp?', a: 'Log each lead with its source in a CRM, mark sales, then import them into Google Ads and Meta as offline conversions.' },

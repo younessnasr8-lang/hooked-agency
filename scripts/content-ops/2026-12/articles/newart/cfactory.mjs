@@ -118,6 +118,7 @@ export function comparative(c) {
       ...others.flatMap((o, i) => [['h3', `${i + 2}. ${o.name}`], ['p', t(o.d)], ['p', `${H.src} : [${host(o.url)}](${o.url}), ${H.checked}.`.replace(' :', l === 'fr' ? ' :' : ':')]]),
       ['h2', H.choose],
       ['ul', t(c.choose)],
+      ...(c.perf ? [['h2', t(c.perf)[0]], ['p', t(c.perf)[1]], ['ul', t(c.perf)[2]]] : []),
       ['h2', H.ask],
       ['ol', ask],
       ['h2', H.who],

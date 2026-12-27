@@ -69,6 +69,8 @@ export default {
           ['Audit SEO / GEO', 'Ponctuel', '3 000 à 12 000 DH', 'Taille du site, profondeur de l’analyse'],
           ['Community management', 'Mensuel', '4 500 à 15 000 DH', 'Réseaux, publications, modération'],
           ['Social media management', 'Mensuel', '6 000 à 25 000 DH', 'Production de reels, campagnes associées'],
+        ]),
+        tbl("Fourchettes indicatives HT de Hooked Digital Agency, grille 2027 (suite) : stratégie, création, marque et accompagnement. Honoraires uniquement : licences, production lourde et budget média en sus.", LBL.fr, [
           ['Stratégie digitale', 'Projet', '5 000 à 25 000 DH', 'Audit, personas, plan à 90 jours'],
           ['Site vitrine', 'Projet', '6 000 à 35 000 DH', 'Nombre de pages, langues, sur mesure'],
           ['Site e-commerce', 'Projet', '12 000 à 60 000 DH', 'Catalogue, paiement, intégrations'],
@@ -187,6 +189,8 @@ export default {
           ['SEO / GEO audit', 'One-off', 'MAD 3,000–12,000', 'Site size, depth of analysis'],
           ['Community management', 'Monthly', 'MAD 4,500–15,000', 'Networks, posts, moderation'],
           ['Social media management', 'Monthly', 'MAD 6,000–25,000', 'Reels production, related campaigns'],
+        ]),
+        tbl("Hooked Digital Agency indicative ranges excl. VAT, 2027 grid (continued): strategy, websites, brand and ongoing support. Fees only: licences, heavy production and media budget extra.", LBL.en, [
           ['Digital strategy', 'Project', 'MAD 5,000–25,000', 'Audit, personas, 90-day plan'],
           ['Showcase website', 'Project', 'MAD 6,000–35,000', 'Pages, languages, custom build'],
           ['E-commerce website', 'Project', 'MAD 12,000–60,000', 'Catalogue, payment, integrations'],
@@ -305,6 +309,8 @@ export default {
           ['تدقيق السيو / GEO', 'مرة واحدة', 'من 3 000 إلى 12 000 درهم', 'حجم الموقع وعمق التحليل'],
           ['تنشيط الحسابات', 'شهري', 'من 4 500 إلى 15 000 درهم', 'الشبكات، المنشورات، الإشراف'],
           ['إدارة وسائل التواصل', 'شهري', 'من 6 000 إلى 25 000 درهم', 'إنتاج الريلز والحملات المرتبطة'],
+        ]),
+        tbl("نطاقات تقديرية دون ضريبة لدى Hooked Digital Agency، شبكة 2027 (تتمة): الاستراتيجية والمواقع والهوية والمرافقة. أتعاب فقط: التراخيص والإنتاج الكبير وميزانية الإعلان تُضاف.", LBL.ar, [
           ['الاستراتيجية الرقمية', 'مشروع', 'من 5 000 إلى 25 000 درهم', 'تدقيق، شخصيات العملاء، خطة 90 يوماً'],
           ['موقع تعريفي', 'مشروع', 'من 6 000 إلى 35 000 درهم', 'عدد الصفحات واللغات والتطوير الخاص'],
           ['متجر إلكتروني', 'مشروع', 'من 12 000 إلى 60 000 درهم', 'الكتالوج، الدفع، الربط'],
