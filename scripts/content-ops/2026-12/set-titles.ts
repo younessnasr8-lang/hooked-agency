@@ -1,5 +1,5 @@
 import { getPayload } from 'payload'
-import config from './src/payload.config'
+import config from '@payload-config'
 import fs from 'node:fs'
 // Titles SEO des 13 pages institutionnelles (29 versions) : « Hooked Agency » -> « Hooked Digital Agency ».
 // Seul seo.title change ; le statut (publié / brouillon) de chaque page est conservé.

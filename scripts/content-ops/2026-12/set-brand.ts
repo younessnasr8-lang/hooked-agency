@@ -1,5 +1,5 @@
 import { getPayload } from 'payload'
-import config from './src/payload.config'
+import config from '@payload-config'
 import fs from 'node:fs'
 // Identité : nom du site (titles, og:site_name) et introduction llms.txt / description Organization, FR EN AR.
 // Raison sociale reprise du réglage legalName (HOOKED DIGITAL SARL AU, RC 620129), concordante avec le registre (Hooked Digital, SARL, capital 100 000 DH, RC 620129).

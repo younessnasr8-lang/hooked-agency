@@ -1,5 +1,5 @@
 import { getPayload } from 'payload'
-import config from './src/payload.config'
+import config from '@payload-config'
 import fs from 'node:fs'
 // Grille de travail 2027 validée par la direction le 27/12/2026 comme base rédactionnelle (staging).
 // Uniquement services.pricing.ranges (FR, EN, AR). rangesValidated reste false : aucun montant n'est affiché publiquement.
