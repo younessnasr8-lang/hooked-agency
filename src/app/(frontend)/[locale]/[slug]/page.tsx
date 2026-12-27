@@ -128,35 +128,35 @@ const SYSTEM_META: Record<SystemPageKey, Record<Locale, { title: string; descrip
   },
   tools: {
     fr: {
-      title: 'Outils marketing gratuits : Ads, SEO et GEO | Hooked',
+      title: 'Outils marketing gratuits : Ads, SEO et GEO | Hooked Digital Agency',
       description:
         'Calculateurs Google Ads, ROAS, coût par lead, générateurs UTM, schema, robots.txt et llms.txt : 16 outils gratuits, sans inscription.',
     },
     en: {
-      title: 'Free marketing tools: Ads, SEO and GEO | Hooked Agency',
+      title: 'Free marketing tools: Ads, SEO and GEO | Hooked Digital Agency',
       description:
         'Google Ads, ROAS and cost-per-lead calculators, UTM, schema, robots.txt and llms.txt generators: 16 free tools, no sign-up.',
     },
     ar: {
-      title: 'أدوات تسويق مجانية: الإعلانات وSEO وGEO | Hooked Agency',
+      title: 'أدوات تسويق مجانية: الإعلانات وSEO وGEO | Hooked Digital Agency',
       description:
         'حاسبات ميزانية Google Ads والعائد وتكلفة العميل، ومولدات UTM وschema وrobots.txt وllms.txt: 16 أداة مجانية دون تسجيل.',
     },
   },
   quote: {
     fr: {
-      title: 'Demander un devis | Hooked Agency',
+      title: 'Demander un devis marketing digital | Hooked Digital Agency',
       description:
         'Décrivez votre projet de marketing digital en quelques lignes : réponse sous 24 h ouvrées avec une première recommandation, sans engagement.',
     },
     en: {
-      title: 'Get a digital marketing quote | Hooked Agency',
+      title: 'Get a digital marketing quote | Hooked Digital Agency',
       description:
         'Describe your digital marketing project in a few lines: we reply within one business day with a first recommendation, no commitment.',
     },
     ar: {
-      title: 'اطلب عرض سعر للتسويق الرقمي | Hooked Agency',
-      description: 'صف مشروعك في التسويق الرقمي في بضعة أسطر: يرد عليك فريق Hooked Agency خلال يوم عمل بتوصية أولى تناسب أهدافك.',
+      title: 'اطلب عرض سعر للتسويق الرقمي | Hooked Digital Agency',
+      description: 'صف مشروعك في التسويق الرقمي في بضعة أسطر: يرد عليك فريق Hooked Digital Agency خلال يوم عمل بتوصية أولى تناسب أهدافك.',
     },
   },
   services: {

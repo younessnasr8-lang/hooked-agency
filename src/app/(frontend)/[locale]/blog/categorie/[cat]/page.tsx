@@ -47,7 +47,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const posts = await getPostList(locale, r.current.id)
   return buildMetadata({
     locale,
-    title: `${r.current.name} — ${t.name} | Hooked Agency`,
+    title: `${r.current.name} — ${t.name} | Hooked Digital Agency`,
     description: r.current.description || t.intro,
     path: `/${locale}/blog/categorie/${r.current.slug}`,
     alternates: r.alternates,

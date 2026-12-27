@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   // Blog sans article publié : non indexé (pas de page mince)
   return buildMetadata({
     locale,
-    ...systemMeta(locale, 'blog', { title: `${t.name} | Hooked Agency`, description: t.intro }),
+    ...systemMeta(locale, 'blog', { title: `${t.name} | Hooked Digital Agency`, description: t.intro }),
     path: `/${locale}/blog`,
     alternates: ALT,
     noindex: posts.length === 0,

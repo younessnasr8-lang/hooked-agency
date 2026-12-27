@@ -109,14 +109,14 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
     // Titles d'outils trop courts (< 30 car.) : précision « outil gratuit » (intention de recherche), sinon titre court
     const free = { fr: 'outil gratuit', en: 'free tool', ar: 'أداة مجانية' }[r.locale]
     // Jamais de coupure au milieu d'un mot : titre complet, sinon version courte, sinon version courte sans la marque.
-    const base = [`${L.title} | Hooked`, `${short} | Hooked`, short].find((t) => t.length <= 65) ?? short.slice(0, 65).replace(/\s+\S*$/, '')
+    const base = [`${L.title} | Hooked Digital Agency`, `${L.title} | Hooked`, `${short} | Hooked Digital Agency`, `${short} | Hooked`, short].find((t) => t.length <= 65) ?? short.slice(0, 65).replace(/\s+\S*$/, '')
     // Trop court : on précise « outil gratuit » sur la version courte (jamais au-delà de 65 caractères).
-    const withFree = [`${short} (${free}) | Hooked Agency`, `${short} (${free}) | Hooked`].find((t) => t.length <= 65)
+    const withFree = [`${short} (${free}) | Hooked Digital Agency`, `${short} (${free}) | Hooked`].find((t) => t.length <= 65)
     const title = base.length < 30 ? (withFree ?? base) : base
     const suffix = {
-      fr: ' Outil gratuit Hooked Agency, calcul dans votre navigateur.',
-      en: ' Free Hooked Agency tool that runs in your browser.',
-      ar: ' أداة مجانية من Hooked Agency تعمل في متصفحك دون إرسال بياناتك.',
+      fr: ' Outil gratuit Hooked Digital Agency, calcul dans votre navigateur.',
+      en: ' Free Hooked Digital Agency tool that runs in your browser.',
+      ar: ' أداة مجانية من Hooked Digital Agency تعمل في متصفحك دون إرسال بياناتك.',
     }[r.locale]
     const description =
       L.description.length < 110 ? `${L.description}${suffix}`.slice(0, 165) : L.description
