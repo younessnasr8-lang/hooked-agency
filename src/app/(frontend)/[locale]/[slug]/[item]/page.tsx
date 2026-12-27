@@ -157,7 +157,9 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   return buildMetadata({
     locale: r.locale,
     title: full.length <= 65 ? full : P.title(r.service.title).slice(0, 65),
-    description: P.meta(r.service.title),
+    description: r.service.pricing?.rangesValidated && r.service.pricing.ranges?.length
+      ? P.metaRanges(r.service.title)
+      : P.meta(r.service.title),
     path: pricingPath(r.locale, r.service.slug),
     alternates: r.alternates,
     // Noindex temporaire décidé page par page dans la fiche service (Tarifs → « Page tarif : ne pas indexer »)

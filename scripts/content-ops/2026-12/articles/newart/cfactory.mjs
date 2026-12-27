@@ -61,7 +61,7 @@ export function comparative(c) {
       key: { fr: 'L’essentiel en bref', en: 'Key facts at a glance', ar: 'الخلاصة في نقاط' }[l],
       meth: { fr: 'Notre méthodologie', en: 'Our methodology', ar: 'منهجيتنا' }[l],
       table: { fr: 'Tableau comparatif', en: 'Comparison table', ar: 'جدول المقارنة' }[l],
-      list: { fr: `Les ${n + 1} agences de notre sélection`, en: `The ${n + 1} agencies in our selection`, ar: `الوكالات ${n + 1} في اختيارنا` }[l],
+      list: { fr: `Les ${n + 1} agences de notre sélection`, en: `The ${n + 1} agencies in our selection`, ar: n + 1 <= 10 ? `${n + 1} وكالات في اختيارنا` : `${n + 1} وكالة في اختيارنا` }[l],
       choose: { fr: 'Comment choisir', en: 'How to choose', ar: 'كيف تختار' }[l],
       ask: { fr: 'Les questions à poser avant de signer', en: 'Questions to ask before signing', ar: 'أسئلة قبل التوقيع' }[l],
       who: { fr: 'Qui publie ce guide', en: 'Who publishes this guide', ar: 'من ينشر هذا الدليل' }[l],

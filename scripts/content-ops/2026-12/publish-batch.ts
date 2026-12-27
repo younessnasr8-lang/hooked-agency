@@ -10,7 +10,9 @@ import { revalidateAll } from '@/lib/revalidate'
 // slugs uniques, et chaque lien /xx/blog/<slug> du lot vise un post du lot ou un post déjà publié.
 // Pendant le lot : LINKS_AUTO_REBUILD=off et INDEXATION_AUTO_SCAN=off (vérifiés au démarrage), sinon chaque publication
 // relance le recalcul du maillage et le contrôle d'indexation, qui s'accumulent. À la fin : un recalcul du maillage et
-// une revalidation du site, une seule fois.
+// une revalidation du site, une seule fois (FINAL_REVALIDATE_URL). Lancer le conteneur avec --add-host app:127.0.0.1 et
+// INTERNAL_APP_URL vide : les revalidations déclenchées par chaque enregistrement échouent alors immédiatement (pas de
+// rafale de revalidations sur la production, pas d'attente de 5 s par cible).
 // Contrôles APRÈS : statut publié, version publiée identique à la dernière version brouillon (titre, slug, corps), par langue.
 type Loc = 'fr' | 'en' | 'ar'
 const LOCS: Loc[] = ['fr', 'en', 'ar']
@@ -54,6 +56,7 @@ async function main() {
   if (broken.length) stop('liens non résolus :\n' + broken.join('\n'))
   for (const id of IDS) console.log(`#${id} prêt : ${LOCS.map((l) => l + ' /' + l + '/blog/' + latest[id + l].slug).join(' | ')}`)
   if (APPLY && (process.env.LINKS_AUTO_REBUILD !== 'off' || process.env.INDEXATION_AUTO_SCAN !== 'off')) stop('lancer avec LINKS_AUTO_REBUILD=off et INDEXATION_AUTO_SCAN=off')
+  if (APPLY && process.env.NODE_ENV === 'production' && !process.env.FINAL_REVALIDATE_URL && process.env.ALLOW_NO_REVALIDATE !== '1') stop('indiquer FINAL_REVALIDATE_URL (ex. http://hooked-production-app-1:3000) ou ALLOW_NO_REVALIDATE=1 (test)')
   if (!APPLY) { console.log('MODE CONTRÔLE : rien publié'); process.exit(0) }
   const snap: any = {}
   for (const id of IDS) snap[id] = await payload.findByID({ collection: 'posts', id, draft: false, depth: 0, overrideAccess: true, locale: 'all' as any })
@@ -72,8 +75,12 @@ async function main() {
     const same = p._status === 'published' && p.title === d.title && p.slug === d.slug && JSON.stringify(p.body) === JSON.stringify(d.body)
     if (!same) { ok = false; console.log(`✘ #${id} ${l} : version publiée différente de la version préparée`) }
   }
+  console.log(ok ? 'contrôle des versions publiées : OK' : 'contrôle des versions publiées : ÉCARTS')
+  const r0 = Date.now()
   const r = await rebuildLinks(payload).catch((e: Error) => ({ error: e.message }))
-  console.log('maillage recalculé :', JSON.stringify(r))
+  console.log(`maillage recalculé (${Math.round((Date.now() - r0) / 1000)} s) :`, JSON.stringify(r))
+  // Une seule revalidation, vers l'application réelle (pendant le lot, les revalidations échouent immédiatement : --add-host app:127.0.0.1)
+  if (process.env.FINAL_REVALIDATE_URL) process.env.INTERNAL_APP_URL = process.env.FINAL_REVALIDATE_URL
   console.log('revalidation du site :', await revalidateAll())
   console.log(ok ? `FIN OK : ${IDS.length} articles publiés (FR, EN, AR)` : 'FIN AVEC ÉCARTS : voir ci-dessus')
   process.exit(ok ? 0 : 1)

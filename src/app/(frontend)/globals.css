@@ -194,7 +194,7 @@
   }
   .compare-table th,
   .compare-table td {
-    padding: 0.7em 0.9em;
+    padding: 0.7em 0.7em;
     text-align: start;
     vertical-align: top;
     border-bottom: 1px solid var(--color-line);
@@ -209,9 +209,12 @@
     font-weight: 700;
     color: var(--color-midnight);
   }
+  /* Mots jamais coupés au milieu (« Casablan-ca ») : coupure seulement d'un mot plus large que la cellule (URL) ;
+     chaque colonne prend au moins la largeur de son mot le plus long. Vérifié sans débordement à 1366 px
+     sur les 48 versions des articles 2027. */
   .compare-table tbody th,
   .compare-table tbody td {
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
   }
   .compare-table tbody tr:last-child > * {
     border-bottom: 0;

@@ -11,9 +11,9 @@ const POSTE = {
   ar: { rank: 'رقم', agency: 'بند الإنفاق', city: 'يُدفع إلى', specialty: 'طريقة الفوترة', source: 'ما يجب التحقق منه في العرض' },
 }
 const SIM = {
-  fr: { rank: 'N°', agency: 'Scénario (exemple illustratif)', city: 'Honoraires HT / mois', specialty: 'Budget média / mois', source: 'Total mensuel estimé' },
-  en: { rank: 'No.', agency: 'Scenario (illustrative example)', city: 'Fees excl. VAT / month', specialty: 'Media budget / month', source: 'Estimated monthly total' },
-  ar: { rank: 'رقم', agency: 'سيناريو (مثال توضيحي)', city: 'الأتعاب دون ضريبة / شهرياً', specialty: 'ميزانية الإعلان / شهرياً', source: 'المجموع الشهري التقديري' },
+  fr: { rank: 'N°', agency: 'Scénario', city: 'Honoraires HT', specialty: 'Budget média', source: 'Total / mois' },
+  en: { rank: 'No.', agency: 'Scenario', city: 'Fees excl. VAT', specialty: 'Media budget', source: 'Total / month' },
+  ar: { rank: 'رقم', agency: 'السيناريو', city: 'الأتعاب', specialty: 'ميزانية الإعلان', source: 'المجموع شهرياً' },
 }
 
 export default {
@@ -108,7 +108,7 @@ export default {
         ['p', 'Notre positionnement est volontairement au-dessus des offres d’entrée de gamme : le tracking des conversions, le reporting orienté chiffre d’affaires et la production en plusieurs langues sont inclus dans nos accompagnements.'],
         ['h2', 'Trois simulations de budget mensuel'],
         ['p', 'Les simulations suivantes sont des **exemples illustratifs**, construits avec notre grille 2027. Ce ne sont pas des moyennes ni des résultats de clients.'],
-        tbl('Exemples illustratifs, montants HT. Le budget média dépend de vos objectifs et se règle directement aux plateformes.', SIM.fr, [
+        tbl('Exemples illustratifs, montants mensuels HT. Le budget média dépend de vos objectifs et se règle directement aux plateformes.', SIM.fr, [
           ['Commerce local : SEO local + Meta Ads', '6 500 DH (3 500 + 3 000)', '3 000 DH', '9 500 DH'],
           ['PME B2B : Google Ads + LinkedIn Ads', '11 000 DH (5 000 + 6 000)', '15 000 DH', '26 000 DH'],
           ['E-commerce : Meta Ads + Google Ads + social media', '20 000 DH (6 000 + 6 000 + 8 000)', '30 000 DH', '50 000 DH'],
@@ -228,7 +228,7 @@ export default {
         ['p', 'We deliberately price above entry-level offers: conversion tracking, revenue-focused reporting and multilingual production are part of our retainers.'],
         ['h2', 'Three sample monthly budgets'],
         ['p', 'The following scenarios are **illustrative examples** built with our 2027 grid. They are neither averages nor client results.'],
-        tbl('Illustrative examples, amounts excl. VAT. Media budget depends on your goals and is paid directly to the platforms.', SIM.en, [
+        tbl('Illustrative examples, monthly amounts excl. VAT. Media budget depends on your goals and is paid directly to the platforms.', SIM.en, [
           ['Local business: local SEO + Meta Ads', 'MAD 6,500 (3,500 + 3,000)', 'MAD 3,000', 'MAD 9,500'],
           ['B2B SME: Google Ads + LinkedIn Ads', 'MAD 11,000 (5,000 + 6,000)', 'MAD 15,000', 'MAD 26,000'],
           ['E-commerce: Meta Ads + Google Ads + social media', 'MAD 20,000 (6,000 + 6,000 + 8,000)', 'MAD 30,000', 'MAD 50,000'],
@@ -348,7 +348,7 @@ export default {
         ['p', 'نتموقع عمداً فوق عروض الدخول: تتبع التحويلات والتقارير الموجهة نحو رقم المعاملات والإنتاج بعدة لغات جزء من مرافقتنا.'],
         ['h2', 'ثلاثة أمثلة لميزانية شهرية'],
         ['p', 'السيناريوهات التالية **أمثلة توضيحية** مبنية على شبكتنا لسنة 2027، وليست متوسطات ولا نتائج عملاء.'],
-        tbl('أمثلة توضيحية، المبالغ دون ضريبة. ميزانية الإعلان حسب أهدافك وتُدفع مباشرة للمنصات.', SIM.ar, [
+        tbl('أمثلة توضيحية، مبالغ شهرية دون ضريبة. ميزانية الإعلان حسب أهدافك وتُدفع مباشرة للمنصات.', SIM.ar, [
           ['تجارة محلية: سيو محلي + إعلانات Meta', '6 500 درهم (3 500 + 3 000)', '3 000 درهم', '9 500 درهم'],
           ['مقاولة B2B: إعلانات Google + LinkedIn', '11 000 درهم (5 000 + 6 000)', '15 000 درهم', '26 000 درهم'],
           ['تجارة إلكترونية: Meta + Google + وسائل التواصل', '20 000 درهم (6 000 + 6 000 + 8 000)', '30 000 درهم', '50 000 درهم'],

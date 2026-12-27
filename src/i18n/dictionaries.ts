@@ -313,7 +313,13 @@ const fr = {
       'Nos prix sont établis sur devis, après un diagnostic de vos objectifs et de votre marché. Pour chaque service, découvrez ce qui est inclus, ce qui fait varier le budget et les formats d’accompagnement possibles.',
     title: (s: string) => `Tarifs ${s} : prix, prestations et devis`,
     answer: (s: string) =>
-      `Le prix d’une prestation « ${s} » dépend du périmètre, des objectifs et du volume de travail. Hooked Agency établit un devis après un diagnostic, avec un détail des prestations incluses et une séparation claire entre honoraires et budgets tiers (publicité, abonnements).`,
+      `Le prix d’une prestation « ${s} » dépend du périmètre, des objectifs et du volume de travail. Hooked Digital Agency établit un devis après un diagnostic, avec un détail des prestations incluses et une séparation claire entre honoraires et budgets tiers (publicité, abonnements).`,
+    answerRanges: (s: string) =>
+      `Le prix d’une prestation « ${s} » dépend du périmètre, des objectifs et du volume de travail. Hooked Digital Agency publie des fourchettes indicatives hors taxes, puis établit un devis écrit après diagnostic, en séparant clairement honoraires et budgets tiers (publicité, production, abonnements).`,
+    metaRanges: (s: string) =>
+      `Tarifs ${s} au Maroc : fourchettes indicatives HT en dirhams, prestations incluses, facteurs de budget et livrables. Devis écrit après diagnostic.`,
+    rangesText:
+      'Fourchettes indicatives hors taxes, hors budget média et frais tiers. Le montant exact est chiffré par écrit après diagnostic, avant tout engagement.',
     meta: (s: string) =>
       `Tarifs ${s} au Maroc : prestations incluses, facteurs de budget, formats d’accompagnement et livrables. Prix sur devis après diagnostic.`,
     onQuote: 'Sur devis',
@@ -744,7 +750,13 @@ const en: Dict = {
       'Our prices are quoted after a diagnosis of your goals and market. For each service, see what is included, what drives the budget and the possible engagement formats.',
     title: (s: string) => `${s} pricing: costs, scope and quotes`,
     answer: (s: string) =>
-      `The price of a “${s}” engagement depends on scope, goals and workload. Hooked Agency provides a quote after a diagnosis, detailing what is included and clearly separating fees from third-party budgets (advertising, subscriptions).`,
+      `The price of a “${s}” engagement depends on scope, goals and workload. Hooked Digital Agency provides a quote after a diagnosis, detailing what is included and clearly separating fees from third-party budgets (advertising, subscriptions).`,
+    answerRanges: (s: string) =>
+      `The price of a “${s}” engagement depends on scope, goals and workload. Hooked Digital Agency publishes indicative ranges excluding VAT, then provides a written quote after a diagnosis, clearly separating fees from third-party budgets (advertising, production, subscriptions).`,
+    metaRanges: (s: string) =>
+      `${s} pricing in Morocco: indicative ranges in MAD excluding VAT, what is included, budget drivers and deliverables. Written quote after a diagnosis.`,
+    rangesText:
+      'Indicative ranges excluding VAT, media budget and third-party costs. The exact amount is quoted in writing after a diagnosis, before any commitment.',
     meta: (s: string) =>
       `${s} pricing in Morocco: what is included, budget drivers, engagement formats and deliverables. Price on quote after a diagnosis.`,
     onQuote: 'On quote',
@@ -1163,7 +1175,13 @@ const ar: Dict = {
       'نحدد أسعارنا حسب عرض سعر بعد تشخيص أهدافك وسوقك. اكتشف لكل خدمة ما يشمله العرض وما يغير الميزانية وصيغ المواكبة الممكنة.',
     title: (s: string) => `أسعار ${s}: التكلفة والخدمات وعرض السعر`,
     answer: (s: string) =>
-      `يتوقف ثمن خدمة «${s}» على النطاق والأهداف وحجم العمل. تقدم Hooked Agency عرض سعر بعد التشخيص، مع تفصيل الخدمات المشمولة وفصل واضح بين الأتعاب والميزانيات الخارجية (الإعلان والاشتراكات).`,
+      `يتوقف ثمن خدمة «${s}» على النطاق والأهداف وحجم العمل. تقدم Hooked Digital Agency عرض سعر بعد التشخيص، مع تفصيل الخدمات المشمولة وفصل واضح بين الأتعاب والميزانيات الخارجية (الإعلان والاشتراكات).`,
+    answerRanges: (s: string) =>
+      `يتوقف ثمن خدمة «${s}» على النطاق والأهداف وحجم العمل. تنشر Hooked Digital Agency نطاقات أسعار تقديرية دون احتساب الضريبة، ثم تقدم عرض سعر مكتوبا بعد التشخيص، مع فصل واضح بين الأتعاب والميزانيات الخارجية (الإعلان والإنتاج والاشتراكات).`,
+    metaRanges: (s: string) =>
+      `أسعار ${s} في المغرب: نطاقات تقديرية بالدرهم دون احتساب الضريبة، والخدمات المشمولة وعوامل الميزانية والمخرجات. عرض سعر مكتوب بعد التشخيص.`,
+    rangesText:
+      'نطاقات تقديرية دون احتساب الضريبة وخارج ميزانية الإعلان والتكاليف الخارجية. يُحدَّد المبلغ الدقيق كتابيا بعد التشخيص وقبل أي التزام.',
     meta: (s: string) =>
       `أسعار ${s} في المغرب: الخدمات المشمولة وعوامل الميزانية وصيغ المواكبة والمخرجات. الثمن حسب عرض سعر بعد التشخيص.`,
     onQuote: 'حسب عرض السعر',

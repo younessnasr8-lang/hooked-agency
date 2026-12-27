@@ -1,8 +1,8 @@
 import { L, tbl } from './lib.mjs'
 const B = {
-  fr: { rank: 'N°', agency: 'Profil (exemple illustratif)', city: 'Honoraires HT / mois', specialty: 'Budget média / mois', source: 'Canaux prioritaires' },
-  en: { rank: 'No.', agency: 'Profile (illustrative example)', city: 'Fees excl. VAT / month', specialty: 'Media budget / month', source: 'Priority channels' },
-  ar: { rank: 'رقم', agency: 'الملف (مثال توضيحي)', city: 'الأتعاب دون ضريبة / شهرياً', specialty: 'ميزانية الإعلان / شهرياً', source: 'القنوات ذات الأولوية' },
+  fr: { rank: 'N°', agency: 'Profil', city: 'Honoraires HT', specialty: 'Budget média', source: 'Canaux' },
+  en: { rank: 'No.', agency: 'Profile', city: 'Fees excl. VAT', specialty: 'Media budget', source: 'Channels' },
+  ar: { rank: 'رقم', agency: 'الملف', city: 'الأتعاب', specialty: 'ميزانية الإعلان', source: 'القنوات' },
 }
 const M = {
   fr: { rank: 'Étape', agency: 'Question', city: 'Exemple', specialty: 'Calcul', source: 'Résultat' },
@@ -49,7 +49,7 @@ export default {
         ]],
         ['h2', 'Trois exemples de budget mensuel'],
         ['p', 'Ces profils sont des **exemples illustratifs** construits avec notre grille 2027 ; ils ne décrivent pas des clients réels.'],
-        tbl('Exemples illustratifs, montants HT. Production et outils en sus selon les besoins.', B.fr, [
+        tbl('Exemples illustratifs, montants mensuels HT. Production et outils en sus selon les besoins.', B.fr, [
           ['Commerce local (restaurant, salon, clinique)', '6 000 à 8 000 DH', '2 000 à 5 000 DH', 'SEO local, fiche Google, Meta Ads'],
           ['PME B2B (industrie, services aux entreprises)', '10 000 à 15 000 DH', '8 000 à 20 000 DH', 'Google Ads, LinkedIn Ads, SEO'],
           ['E-commerce en croissance', '15 000 à 25 000 DH', '20 000 à 60 000 DH', 'Meta Ads, Google Shopping, social media'],
@@ -118,7 +118,7 @@ export default {
         ]],
         ['h2', 'Three sample monthly budgets'],
         ['p', 'These profiles are **illustrative examples** built with our 2027 grid; they do not describe real clients.'],
-        tbl('Illustrative examples, amounts excl. VAT. Production and tools extra as needed.', B.en, [
+        tbl('Illustrative examples, monthly amounts excl. VAT. Production and tools extra as needed.', B.en, [
           ['Local business (restaurant, salon, clinic)', 'MAD 6,000–8,000', 'MAD 2,000–5,000', 'Local SEO, Google Business Profile, Meta Ads'],
           ['B2B SME (industry, business services)', 'MAD 10,000–15,000', 'MAD 8,000–20,000', 'Google Ads, LinkedIn Ads, SEO'],
           ['Growing e-commerce', 'MAD 15,000–25,000', 'MAD 20,000–60,000', 'Meta Ads, Google Shopping, social media'],
@@ -187,7 +187,7 @@ export default {
         ]],
         ['h2', 'ثلاثة أمثلة لميزانية شهرية'],
         ['p', 'هذه الملفات **أمثلة توضيحية** مبنية على شبكتنا لسنة 2027، ولا تصف عملاء حقيقيين.'],
-        tbl('أمثلة توضيحية، المبالغ دون ضريبة. الإنتاج والأدوات تُضاف حسب الحاجة.', B.ar, [
+        tbl('أمثلة توضيحية، مبالغ شهرية دون ضريبة. الإنتاج والأدوات تُضاف حسب الحاجة.', B.ar, [
           ['تجارة محلية (مطعم، صالون، عيادة)', 'من 6 000 إلى 8 000 درهم', 'من 2 000 إلى 5 000 درهم', 'سيو محلي، بطاقة جوجل، إعلانات ميتا'],
           ['مقاولة B2B (صناعة، خدمات للشركات)', 'من 10 000 إلى 15 000 درهم', 'من 8 000 إلى 20 000 درهم', 'إعلانات جوجل، لينكدإن، سيو'],
           ['تجارة إلكترونية في نمو', 'من 15 000 إلى 25 000 درهم', 'من 20 000 إلى 60 000 درهم', 'إعلانات ميتا، Google Shopping، وسائل التواصل'],

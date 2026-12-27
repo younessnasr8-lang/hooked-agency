@@ -13,6 +13,7 @@ import { RelatedLinks } from '../sections/RelatedLinks'
 import { AuthoritySection } from '../authority/AuthoritySection'
 import { Button } from '../ui/Button'
 import { JsonLd } from '../JsonLd'
+import { rangeOffers } from '@/lib/pricingSchema'
 
 export const pricingPath = (locale: Locale, serviceSlug: string) =>
   `/${locale}/${PRICING_SECTION[locale]}/${serviceSlug}`
@@ -75,14 +76,17 @@ export function PricingTemplate({
     '@type': 'Service',
     name: service.title,
     url: `${SITE_URL}${pagePath(locale, service.slug)}`,
-    provider: { '@type': 'Organization', name: 'Hooked Agency', url: SITE_URL },
+    provider: { '@type': 'Organization', '@id': `${SITE_URL}/#organization`, name: 'Hooked Digital Agency', url: SITE_URL },
     areaServed: { '@type': 'Country', name: 'Morocco' },
-    offers: {
-      '@type': 'Offer',
-      url: `${SITE_URL}${path}`,
-      priceCurrency: 'MAD',
-      description: P.onQuoteText,
-    },
+    // Fourchettes validées : une offre par ligne affichée, montants identiques au texte visible ; sinon « sur devis ».
+    offers: ranges.length
+      ? rangeOffers(ranges, `${SITE_URL}${path}`)
+      : {
+          '@type': 'Offer',
+          url: `${SITE_URL}${path}`,
+          priceCurrency: 'MAD',
+          description: P.onQuoteText,
+        },
   }
   return (
     <>
@@ -95,14 +99,14 @@ export function PricingTemplate({
             items={[
               { name: crumbs[0].name, href: crumbs[0].path },
               { name: crumbs[2].name, href: crumbs[2].path },
-              { name: P.onQuote, href: systemPath(locale, 'pricing') },
+              { name: ranges.length ? P.navLabel : P.onQuote, href: systemPath(locale, 'pricing') },
               { name: P.title(service.title) },
             ]}
           />
         }
         eyebrow={service.title}
         title={P.title(service.title)}
-        lead={P.answer(service.title)}
+        lead={ranges.length ? P.answerRanges(service.title) : P.answer(service.title)}
       />
       <section className="container-x grid gap-8 py-12 lg:grid-cols-[1fr_340px]">
         <div className="grid gap-6 md:grid-cols-2">
@@ -131,7 +135,7 @@ export function PricingTemplate({
         </div>
         <aside
           className="card h-fit space-y-4 border-violet/30 bg-lavande p-6"
-          data-pricing="on-quote"
+          data-pricing={ranges.length ? 'ranges' : 'on-quote'}
         >
           <p className="text-sm font-semibold text-violet">
             <Link href={pagePath(locale, service.slug)} className="hover:underline">
@@ -150,7 +154,7 @@ export function PricingTemplate({
           ) : (
             <p className="text-3xl font-bold text-hooked">{P.onQuote}</p>
           )}
-          <p className="text-sm text-ink/80">{P.onQuoteText}</p>
+          <p className="text-sm text-ink/80">{ranges.length ? P.rangesText : P.onQuoteText}</p>
           <Button href={systemPath(locale, 'quote')}>{P.cta}</Button>
           <p className="text-sm">
             <Link
