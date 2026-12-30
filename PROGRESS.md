@@ -1,5 +1,17 @@
 # Progression — 21 décembre 2026
 
+## 30/12/2026 — Diagnostic indexation Search Console (237 pages non indexées)
+
+- 404 (23) : traduction EN/AR de réalisations FR seules + `/ar/المرصد`. Les 22 redirections du 25/12 n'étaient pas
+  déployées (vérifié en direct : 404). Correctif code 0.50.1 (301 automatique vers FR), à déployer staging puis prod.
+- Détectée non indexée (188) : 178 pages service × ville (FR 77, AR 79, EN 32). Textes partagés à 58–77 % entre
+  villes d'un même service (5-grammes, 3 paires testées). 747 URL local-services dans le sitemap. Décision de
+  périmètre demandée à Youness avant toute désindexation.
+- 5 pages villes faibles toujours `index, follow` en production (noindex du 25/12 non appliqué).
+- Noindex (19) : catégories de blog vides, voulu ; `/ar/الاكاديمية` est désormais indexable.
+- Redirection (4) : racine et variantes www/http → `/fr`, normal. robots.txt (2) : images avif d'un article, robots
+  désormais `Allow: /api/media/file/`.
+
 ## 22/12/2026 — Bandeau « Ils nous font confiance » publié (noms seuls)
 
 - Décision de la direction : les 18 fiches clients dont les droits de publication sont « accordé » (saisis le 18/12

@@ -1,7 +1,7 @@
 import { loadSiteConfig } from '@/lib/siteConfig'
 import type { Metadata } from 'next'
 import { draftMode } from 'next/headers'
-import { notFound } from 'next/navigation'
+import { notFound, permanentRedirect } from 'next/navigation'
 import { isLocale, locales, systemPages, type Locale } from '@/i18n/config'
 import { getDictionary } from '@/i18n/dictionaries'
 import type { CaseStudy, PortfolioProject, Service } from '@/payload-types'
@@ -169,7 +169,13 @@ export default async function SectionItemPage({ params }: { params: Params }) {
   const p = await params
   const preview = (await draftMode()).isEnabled
   const r = await resolve(p.locale, p.slug, p.item, preview)
-  if (!r) notFound()
+  if (!r) {
+    // Projet publié seulement en français, demandé en EN/AR (anciens liens, ancien sélecteur de langue) :
+    // redirection 301 vers la version française plutôt qu'une 404.
+    const fallback = await frenchOnlyProjectPath(p.locale, p.slug, p.item)
+    if (fallback) permanentRedirect(fallback)
+    notFound()
+  }
   if (r.kind === 'tool')
     return (
       <PageShell locale={r.locale} alternates={r.alternates} pageType="tools">
@@ -228,4 +234,13 @@ function clipMeta(s?: string | null): string {
   if (t.length <= 160) return t
   const cut = t.slice(0, 159)
   return `${cut.slice(0, Math.max(cut.lastIndexOf(' '), 120)).replace(/[\s,;:.–—-]+$/, '')}…`
+}
+
+/** Chemin FR d'un projet de réalisation sans version dans la langue demandée (sinon null). */
+async function frenchOnlyProjectPath(locale: string, slug: string, item: string): Promise<string | null> {
+  if (!isLocale(locale) || locale === 'fr') return null
+  if (dec(slug) !== systemPages.portfolio[locale]) return null
+  const fr = await getPortfolioProject('fr', dec(item))
+  if (!fr || fr.slugs[locale]) return null
+  return portfolioPath('fr', fr.slugs.fr ?? dec(item))
 }

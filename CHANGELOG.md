@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.50.1 — 30/12/2026 — Indexation : réalisations FR seules demandées en EN/AR → 301 vers la version française (non déployé)
+
+- `/en/portfolio/<slug>` et `/ar/اعمالنا/<slug>` d'un projet sans version dans la langue demandée renvoient désormais
+  une redirection permanente (308, `permanentRedirect`) vers `/fr/realisations/<slug>` au lieu d'une 404.
+  Corrige 22 des 23 URL « Introuvable (404) » de la Search Console (relevé du 30/12/2026). `/ar/المرصد` reste en 404
+  (observatoire masqué, voulu).
+- Aucune donnée CMS modifiée. Tests unitaires 114/114, typecheck OK.
+
 ## 0.50.0 — 22/12/2026 — Tracking Google Ads : tarifs, demande d'audit, export hors ligne GBRAID/WBRAID et EC4L (non déployé)
 
 - Événements (bibliothèque, ajoutés par « Créer les événements manquants », jamais d'écrasement) :
