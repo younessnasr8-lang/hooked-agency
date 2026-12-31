@@ -1,7 +1,7 @@
 import type { Locale } from '@/i18n/config'
 
 /**
- * Présentation de Hooked Academy, initiative pédagogique de Hooked Digital (future unité dédiée).
+ * Présentation de Hooked Academy, initiative pédagogique de Hooked Agency (future unité dédiée).
  * Règles : aucune formation, certification, partenariat, formateur ou nombre d'apprenants inventé.
  * Ce qui existe est marqué « disponible » ; tout le reste est « prévu » (feuille de route, sans date promise).
  */
@@ -68,12 +68,12 @@ export const ACADEMY_COPY: Record<Locale, Copy> = {
   fr: {
     heroTitle: 'Hooked Academy : apprendre le marketing digital au Maroc',
     heroLead:
-      'L’initiative pédagogique de Hooked Digital pour comprendre, construire et faire grandir une présence digitale rentable : des ressources gratuites aujourd’hui, des parcours complets demain.',
+      'L’initiative pédagogique de Hooked Agency pour comprendre, construire et faire grandir une présence digitale rentable : des ressources gratuites aujourd’hui, des parcours complets demain.',
     ctaPrimary: 'Découvrir les outils gratuits',
     ctaSecondary: 'Former mon équipe',
     definitionTitle: 'Qu’est-ce que Hooked Academy ?',
     definition:
-      'Hooked Academy est le programme d’éducation de Hooked Digital, appelé à devenir une unité dédiée. Elle transmet les méthodes que l’agence applique pour ses clients : stratégie, SEO et GEO, publicité, réseaux sociaux, web, marque, intelligence artificielle, CRM et données.',
+      'Hooked Academy est le programme d’éducation de Hooked Agency, appelé à devenir une unité dédiée. Elle transmet les méthodes que l’agence applique pour ses clients : stratégie, SEO et GEO, publicité, réseaux sociaux, web, marque, intelligence artificielle, CRM et données.',
     directAnswer:
       'En bref : Hooked Academy aide les entreprises, les équipes marketing et les indépendants au Maroc à apprendre le marketing digital par la pratique, en français, en anglais et en arabe, à partir de ressources gratuites (guides et outils) puis de parcours de formation à venir.',
     positioning: [
@@ -164,12 +164,12 @@ export const ACADEMY_COPY: Record<Locale, Copy> = {
   en: {
     heroTitle: 'Hooked Academy: learn digital marketing in Morocco',
     heroLead:
-      'Hooked Digital’s education initiative to understand, build and grow a profitable digital presence: free resources today, complete learning paths tomorrow.',
+      'Hooked Agency’s education initiative to understand, build and grow a profitable digital presence: free resources today, complete learning paths tomorrow.',
     ctaPrimary: 'Explore the free tools',
     ctaSecondary: 'Train my team',
     definitionTitle: 'What is Hooked Academy?',
     definition:
-      'Hooked Academy is Hooked Digital’s education programme, intended to become a dedicated business unit. It shares the methods the agency applies for its clients: strategy, SEO and GEO, advertising, social media, web, branding, artificial intelligence, CRM and data.',
+      'Hooked Academy is Hooked Agency’s education programme, intended to become a dedicated business unit. It shares the methods the agency applies for its clients: strategy, SEO and GEO, advertising, social media, web, branding, artificial intelligence, CRM and data.',
     directAnswer:
       'In short: Hooked Academy helps businesses, marketing teams and freelancers in Morocco learn digital marketing through practice, in French, English and Arabic, starting with free resources (guides and tools) and, later, structured training paths.',
     positioning: [
@@ -260,12 +260,12 @@ export const ACADEMY_COPY: Record<Locale, Copy> = {
   ar: {
     heroTitle: 'Hooked Academy: تعلّم التسويق الرقمي في المغرب',
     heroLead:
-      'مبادرة Hooked Digital التعليمية لفهم حضور رقمي مربح وبنائه وتنميته: موارد مجانية اليوم، ومسارات تعليمية متكاملة لاحقا.',
+      'مبادرة Hooked Agency التعليمية لفهم حضور رقمي مربح وبنائه وتنميته: موارد مجانية اليوم، ومسارات تعليمية متكاملة لاحقا.',
     ctaPrimary: 'اكتشف الأدوات المجانية',
     ctaSecondary: 'تدريب فريقي',
     definitionTitle: 'ما هي Hooked Academy؟',
     definition:
-      'Hooked Academy هي برنامج التعليم لدى Hooked Digital، ومن المقرر أن تصبح وحدة مستقلة. تنقل الأساليب التي تطبقها الوكالة لعملائها: الاستراتيجية، وSEO وGEO، والإعلان، ووسائل التواصل، والمواقع، والهوية، والذكاء الاصطناعي، وCRM، والبيانات.',
+      'Hooked Academy هي برنامج التعليم لدى Hooked Agency، ومن المقرر أن تصبح وحدة مستقلة. تنقل الأساليب التي تطبقها الوكالة لعملائها: الاستراتيجية، وSEO وGEO، والإعلان، ووسائل التواصل، والمواقع، والهوية، والذكاء الاصطناعي، وCRM، والبيانات.',
     directAnswer:
       'باختصار: تساعد Hooked Academy الشركات وفرق التسويق والمستقلين في المغرب على تعلّم التسويق الرقمي بالممارسة، بالفرنسية والإنجليزية والعربية، انطلاقا من موارد مجانية (أدلة وأدوات) ثم مسارات تدريبية لاحقة.',
     positioning: [

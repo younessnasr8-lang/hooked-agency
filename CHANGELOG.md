@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.50.2 — 31/12/2026 — Marque unique « Hooked Agency » sur hookeddigitalagency.com (non déployé)
+
+- Textes publics : « Hooked Digital » remplacé par « Hooked Agency » (réalisations FR/EN/AR et leurs métadonnées,
+  Hooked Academy FR/EN/AR, `parentOrganization` du JSON-LD de l'académie).
+- JSON-LD Organization : `alternateName` « Hooked Digital / Hooked Digital Agency » retiré, pour ne plus viser la
+  requête de marque de hookeddigital.net. `legalName` (HOOKED DIGITAL SARL) conservé.
+- Inchangé, volontairement : raison sociale et mentions légales, source des avis Google (la fiche s'appelle
+  Hooked Digital et n'est pas modifiée), libellés d'administration.
+- Tests unitaires 114/114, typecheck OK.
+
 ## 0.50.1 — 30/12/2026 — Indexation : réalisations FR seules demandées en EN/AR → 301 vers la version française (non déployé)
 
 - `/en/portfolio/<slug>` et `/ar/اعمالنا/<slug>` d'un projet sans version dans la langue demandée renvoient désormais

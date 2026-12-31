@@ -57,9 +57,9 @@ function systemKey(locale: Locale, slug: string): SystemPageKey | undefined {
 
 const SYSTEM_META: Record<SystemPageKey, Record<Locale, { title: string; description: string }>> = {
   portfolio: {
-    fr: { title: 'Réalisations : sites, SEO, publicité, branding | Hooked Agency', description: 'Projets réalisés par Hooked Digital pour ses clients au Maroc : sites web, SEO et GEO, publicité, réseaux sociaux, branding, production audiovisuelle, IA et CRM.' },
-    en: { title: 'Portfolio: websites, SEO, ads, branding | Hooked Agency', description: 'Projects delivered by Hooked Digital for clients in Morocco: websites, SEO and GEO, advertising, social media, branding, video production, AI and CRM.' },
-    ar: { title: 'أعمالنا: مواقع، SEO، إعلانات، هوية بصرية | Hooked Agency', description: 'مشاريع أنجزتها Hooked Digital لعملائها في المغرب: مواقع إلكترونية، SEO و GEO، إعلانات، تواصل اجتماعي، هوية بصرية، إنتاج سمعي بصري، ذكاء اصطناعي و CRM.' },
+    fr: { title: 'Réalisations : sites, SEO, publicité, branding | Hooked Agency', description: 'Projets réalisés par Hooked Agency pour ses clients au Maroc : sites web, SEO et GEO, publicité, réseaux sociaux, branding, production audiovisuelle, IA et CRM.' },
+    en: { title: 'Portfolio: websites, SEO, ads, branding | Hooked Agency', description: 'Projects delivered by Hooked Agency for clients in Morocco: websites, SEO and GEO, advertising, social media, branding, video production, AI and CRM.' },
+    ar: { title: 'أعمالنا: مواقع، SEO، إعلانات، هوية بصرية | Hooked Agency', description: 'مشاريع أنجزتها Hooked Agency لعملائها في المغرب: مواقع إلكترونية، SEO و GEO، إعلانات، تواصل اجتماعي، هوية بصرية، إنتاج سمعي بصري، ذكاء اصطناعي و CRM.' },
   },
   caseStudies: {
     fr: {

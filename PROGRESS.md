@@ -1,5 +1,12 @@
 # Progression — 21 décembre 2026
 
+## 31/12/2026 — Répartition des requêtes entre les deux domaines, marque « Hooked Agency »
+
+- Search Console 28 j : 237 requêtes communes à hookeddigital.net et hookeddigitalagency.com ; .net mieux classé sur
+  174. Feuille « répartition des mots-clés » (126 requêtes, site recommandé) : https://claude.ai/artifact/PP98me4XfkCHxcmRPGhyXd
+- Validé par Youness : « Hooked Agency » partout sur .com et dans les annuaires. Code 0.50.2 (non déployé).
+- À vérifier dans le CMS (Hooked OS > Réglages du site) : nom de marque, textes llms, réseaux — rien de modifié.
+
 ## 30/12/2026 — Diagnostic indexation Search Console (237 pages non indexées)
 
 - 404 (23) : traduction EN/AR de réalisations FR seules + `/ar/المرصد`. Les 22 redirections du 25/12 n'étaient pas

@@ -64,7 +64,7 @@ export async function AcademyTemplate({ locale }: { locale: Locale }) {
     description: a.definition,
     url: `${SITE_URL}${path}`,
     inLanguage: ['fr', 'en', 'ar'],
-    parentOrganization: { '@type': 'Organization', name: 'Hooked Digital', url: SITE_URL },
+    parentOrganization: { '@type': 'Organization', name: 'Hooked Agency', url: SITE_URL },
   }
   const course = {
     '@context': 'https://schema.org',

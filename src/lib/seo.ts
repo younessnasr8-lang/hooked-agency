@@ -77,7 +77,7 @@ const ORG_ID = `${SITE_URL}/#organization`
 
 /**
  * Entité Hooked Agency (Organization + ProfessionalService). Signaux d'entité pour les moteurs et les IA :
- * ancien nom commercial (Hooked Digital, même société), description, domaines d'expertise et catalogue de services
+ * raison sociale (HOOKED DIGITAL SARL, legalName), description, domaines d'expertise et catalogue de services
  * publiés, profils officiels (sameAs). Uniquement des faits du CMS, jamais de note ni d'avis non vérifié.
  */
 export function organizationJsonLd(settings: SiteSetting, locale: Locale, services: { title: string; slug: string; cardDescription?: string | null }[] = []) {
@@ -88,7 +88,6 @@ export function organizationJsonLd(settings: SiteSetting, locale: Locale, servic
     '@type': ['Organization', 'ProfessionalService'],
     '@id': ORG_ID,
     name: settings.brandName,
-    alternateName: ['Hooked Digital', 'Hooked Digital Agency'],
     legalName: settings.legalName,
     url: absolute(homePath(locale)),
     ...(settings.llmsIntro ? { description: settings.llmsIntro } : {}),
